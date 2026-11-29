@@ -1,0 +1,113 @@
+== 2026-11-29T10:57:09-05:00 web[build] · task M0-D229 · box laserax-ai :: bash tests/web/check.sh {case}
+== 2026-11-29T10:57:10-05:00 web[ready] · task M0-D229 · box laserax-ai :: bash tests/web/check.sh {case}
+== 2026-11-29T10:57:12-05:00 web[no-webgpu] · task M0-D229 · box laserax-ai :: bash tests/web/check.sh {case}
+-- web[build] · exit=0 · 6.21 s
+web build: trunk 0.21.14, 5.5M wasm; check on line 38, wasm on line 48
+=== GO ===
+
+== 2026-11-29T10:57:15-05:00 web[preset] · task M0-D229 · box laserax-ai :: bash tests/web/check.sh {case}
+== 2026-11-29T10:57:16-05:00 web[ready-held] · task M0-D229 · box laserax-ai :: bash tests/web/check.sh {case}
+== 2026-11-29T10:57:20-05:00 web[calibration] · task M0-D229 · box laserax-ai :: bash tests/web/check.sh {case}
+-- web[preset] · exit=1 · 35.99 s
+web: ready on port 47840, 0.0s (log /home/ybelanger/private/sandbox_reactions/milestones/m0/logs/M0-D229.launch.web.log)
+services: 1, ready: 1
+web smoke preset: /usr/bin/google-chrome (157.0.8103.78) on linux, flags --headless=new --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu, http://127.0.0.1:47840
+sandbox: on (--no-sandbox absent from Chrome's command line)
+=== NO-GO: preset: srState is "loading" after 30 s; never ready - console.error: Failed to load resource: the server responded with a status of 404 (File not found) | console.warning: A valid external Instance reference no longer exists. ===
+
+-- web[ready] · exit=1 · 85.77 s
+web: ready on port 47840, 0.1s (log /home/ybelanger/private/sandbox_reactions/milestones/m0/logs/M0-D229.launch.web.log)
+services: 1, ready: 1
+web smoke ready: /usr/bin/google-chrome (157.0.8103.78) on linux, flags --headless=new --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu, http://127.0.0.1:47840
+sandbox: on (--no-sandbox absent from Chrome's command line)
+=== NO-GO: ready: srState is "loading" after 30 s; never ready - console.error: Failed to load resource: the server responded with a status of 404 (File not found) | console.warning: A valid external Instance reference no longer exists. ===
+
+-- web[ready-held] · exit=1 · 137.39 s
+web build: trunk 0.21.14, 5.5M wasm; check on line 38, wasm on line 48
+web: ready on port 47841, 0.1s (port 47840 held by a process we did not start) (log /home/ybelanger/private/sandbox_reactions/milestones/m0/logs/M0-D229.launch.web.log)
+services: 1, ready: 1
+web ready-held: 47840 held, the server on 47841
+web smoke ready: /usr/bin/google-chrome (157.0.8103.78) on linux, flags --headless=new --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu, http://127.0.0.1:47841
+sandbox: on (--no-sandbox absent from Chrome's command line)
+=== NO-GO: ready: srState is "loading" after 30 s; never ready - console.error: Failed to load resource: the server responded with a status of 404 (File not found) | console.warning: A valid external Instance reference no longer exists. ===
+
+-- web[no-webgpu] · exit=0 · 151.44 s
+web build: trunk 0.21.14, 5.5M wasm; check on line 38, wasm on line 48
+web: ready on port 47840, 0.1s (log /home/ybelanger/private/sandbox_reactions/milestones/m0/logs/M0-D229.launch.web.log)
+services: 1, ready: 1
+web smoke no-webgpu: /usr/bin/google-chrome (157.0.8103.78) on linux, flags --headless=new --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu, http://127.0.0.1:47840
+sandbox: on (--no-sandbox absent from Chrome's command line)
+no-webgpu: srState "no-webgpu" after 0.0 s, the three web.no_webgpu_* texts exact, no wasm fetched
+=== GO ===
+
+-- web[calibration] · exit=0 · 151.84 s
+web build: trunk 0.21.14, 5.5M wasm; check on line 38, wasm on line 48
+web: ready on port 47840, 0.1s (log /home/ybelanger/private/sandbox_reactions/milestones/m0/logs/M0-D229.launch.web.log)
+services: 1, ready: 1
+web smoke calibration: /usr/bin/google-chrome (157.0.8103.78) on linux, flags --headless=new --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu, http://127.0.0.1:47840
+sandbox: on (--no-sandbox absent from Chrome's command line)
+SR-ADAPTER  (BrowserWebGpu, Other, driver )
+SR-CHROME-ADAPTER vendor=nvidia architecture=turing device= description= fallback=false
+calibration: srState "error" after 1.5 s; srError "This build's star calibration is out of date, so Sandbox Reactions cannot start. The build needs recalibrating (sandbox-reactions calibrate)."; srErrorDetail "SR-ERROR calibration out of date: it was measured on the 1x1 world, the default world is 800x800 (calibrate again on it: sandbox-reactions calibrate)"
+=== GO ===
+
+== 2026-11-29T11:23:14-05:00 web[build] · task M0-D229 · box laserax-ai :: bash tests/web/check.sh {case}
+== 2026-11-29T11:23:14-05:00 web[ready] · task M0-D229 · box laserax-ai :: bash tests/web/check.sh {case}
+== 2026-11-29T11:23:19-05:00 web[no-webgpu] · task M0-D229 · box laserax-ai :: bash tests/web/check.sh {case}
+-- web[build] · exit=0 · 6.45 s
+web build: trunk 0.21.14, 5.5M wasm; check on line 38, wasm on line 48
+=== GO ===
+
+== 2026-11-29T11:23:21-05:00 web[preset] · task M0-D229 · box laserax-ai :: bash tests/web/check.sh {case}
+-- web[preset] · exit=0 · 11.09 s
+web: ready on port 47840, 0.1s (log /home/ybelanger/private/sandbox_reactions/milestones/m0/logs/M0-D229.launch.web.log)
+services: 1, ready: 1
+web smoke preset: /usr/bin/google-chrome (157.0.8103.78) on linux, flags --headless=new --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu, http://127.0.0.1:47840
+sandbox: on (--no-sandbox absent from Chrome's command line)
+SR-ADAPTER  (BrowserWebGpu, Other, driver )
+SR-CHROME-ADAPTER vendor=nvidia architecture=turing device= description= fallback=false
+preset: srState "ready" after 7.2 s
+SR-PIXELS world 440 44 800 800 (CSS px), canvas image 1760x940: 5237 of the 100x100 at the world's centre (790, 394) drawn off bg.space #05070D (more than 2 levels); world corners 05070dff 05070dff (2/2 bg.space, ±1)
+=== GO ===
+
+== 2026-11-29T11:23:32-05:00 web[ready-held] · task M0-D229 · box laserax-ai :: bash tests/web/check.sh {case}
+== 2026-11-29T11:23:32-05:00 web[calibration] · task M0-D229 · box laserax-ai :: bash tests/web/check.sh {case}
+-- web[ready-held] · exit=0 · 8.33 s
+web: ready on port 47841, 0.1s (port 47840 held by a process we did not start) (log /home/ybelanger/private/sandbox_reactions/milestones/m0/logs/M0-D229.launch.web.log)
+services: 1, ready: 1
+web ready-held: 47840 held, the server on 47841
+web smoke ready: /usr/bin/google-chrome (157.0.8103.78) on linux, flags --headless=new --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu, http://127.0.0.1:47841
+sandbox: on (--no-sandbox absent from Chrome's command line)
+SR-ADAPTER  (BrowserWebGpu, Other, driver )
+SR-CHROME-ADAPTER vendor=nvidia architecture=turing device= description= fallback=false
+ready: srState "ready" after 7.2 s
+=== GO ===
+
+-- web[ready] · exit=0 · 35.60 s
+web: ready on port 47840, 0.1s (log /home/ybelanger/private/sandbox_reactions/milestones/m0/logs/M0-D229.launch.web.log)
+services: 1, ready: 1
+web smoke ready: /usr/bin/google-chrome (157.0.8103.78) on linux, flags --headless=new --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu, http://127.0.0.1:47840
+sandbox: on (--no-sandbox absent from Chrome's command line)
+SR-ADAPTER  (BrowserWebGpu, Other, driver )
+SR-CHROME-ADAPTER vendor=nvidia architecture=turing device= description= fallback=false
+ready: srState "ready" after 8.5 s
+=== GO ===
+
+-- web[no-webgpu] · exit=0 · 33.08 s
+web: ready on port 47840, 0.1s (log /home/ybelanger/private/sandbox_reactions/milestones/m0/logs/M0-D229.launch.web.log)
+services: 1, ready: 1
+web smoke no-webgpu: /usr/bin/google-chrome (157.0.8103.78) on linux, flags --headless=new --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu, http://127.0.0.1:47840
+sandbox: on (--no-sandbox absent from Chrome's command line)
+no-webgpu: srState "no-webgpu" after 0.0 s, the three web.no_webgpu_* texts exact, no wasm fetched
+=== GO ===
+
+-- web[calibration] · exit=0 · 23.07 s
+web: ready on port 47840, 0.1s (log /home/ybelanger/private/sandbox_reactions/milestones/m0/logs/M0-D229.launch.web.log)
+services: 1, ready: 1
+web smoke calibration: /usr/bin/google-chrome (157.0.8103.78) on linux, flags --headless=new --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu, http://127.0.0.1:47840
+sandbox: on (--no-sandbox absent from Chrome's command line)
+SR-ADAPTER  (BrowserWebGpu, Other, driver )
+SR-CHROME-ADAPTER vendor=nvidia architecture=turing device= description= fallback=false
+calibration: srState "error" after 1.9 s; srError "This build's star calibration is out of date, so Sandbox Reactions cannot start. The build needs recalibrating (sandbox-reactions calibrate)."; srErrorDetail "SR-ERROR calibration out of date: it was measured on the 1x1 world, the default world is 800x800 (calibrate again on it: sandbox-reactions calibrate)"
+=== GO ===
+

@@ -1,0 +1,11 @@
+--- a/tools/pb/verify.py
++++ b/tools/pb/verify.py
+@@ -241,7 +241,7 @@
+     starts = list(CASE_START_RE.finditer(text))
+     if not lines or (starts and starts[-1].start() > lines[-1].start()):
+         return []
+-    case, step, of = lines[-1].group(1), int(lines[-1].group(2)), lines[-1].group(3)
++    case, step, of = lines[-1].group(1), int(lines[-1].group(2)) + 1, lines[-1].group(3)   # PLANT: the step read one too high
+     total = int(of) if of != "?" else 0
+     fin = read_finished(progress_dir(root) / f"{case}.txt") if root is not None else None
+     bits = [f"now {case}", f"step {step:,} of " + (f"≈{total:,}" if total else "?")]

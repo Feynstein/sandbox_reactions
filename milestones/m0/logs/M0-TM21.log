@@ -1,0 +1,64 @@
+# M0-TM21 log — opened 2026-11-29 10:26:40 EST on laserax-ai
+## rung_record.py now (launch): model=claude-opus-5-5 level=max plugin=installed
+## probe (§B.3):
+CLAUDECODE=1
+CLAUDE_EFFORT=xhigh
+AI_AGENT=claude-code_2-1-332_agent
+claude --version: 2.1.332 (Claude Code)
+## plan at start: 953032 bytes, sha1 1cda9fb24c7a910c10aadd976e0bc2376df535dd
+2550: - Status: DEFERRED (wake: reports/lives.md or M0-V14's tuned lives measure §1.6.4's failure — S1's unbound envelope under 30 %, or S2's under 50 % at f_dep = 0.1) ||| ## M0-TJ1 · Direction ruling — the stand-ins S1 and S2, only on a measured failure · **PLAN + LEAD answers** · Fable 5.2, high · switch · (AFTER M0-T97)
+3203: - Status: TODO ||| ## M0-TM21 · Rating pass: open BUILD blocks have carried flags past the refresh count since 2026-11-23 · **PLAN** · Opus 5.5, max · switch · (AFTER M0-D228)
+3212: - Status: TODO ||| ## M0-D229 · G-AGE's grader reads its visits off the clock's stage, not the shown label (§0.5 [M0-D228]) · **BUILD** · Sonnet 5.5, high · switch · (AFTER M0-D228; filed by M0-D228)
+3227: - Status: TODO ||| ## M0-T99b · Every life fits the world (G-FIT) · **BUILD** · Opus 5.5, high · switch · (AFTER M0-R16)
+3264: - Status: TODO ||| ## M0-T100 · Virial equilibrium (G-VIR) · **BUILD** · Sonnet 5.5, high · switch · (AFTER M0-T99b)
+3278: - Status: TODO ||| ## M0-T101 · The thermostat (G-THERMO) · **BUILD** · Sonnet 5.5, high · switch · (AFTER M0-T100)
+3294: - Status: TODO ||| ## M0-T108 · Docs — readouts.md (the stages over a life) and lot 15's testing rows · **BUILD** · Sonnet 5.5, high · switch · (AFTER M0-T101)
+3309: - Status: TODO ||| ## M0-T109 · The bench · **BUILD** · Sonnet 5.5, high · switch · (AFTER M0-V15)
+3330: - Status: TODO ||| ## M0-T124 · The burning star's step on the Quadro — where its cost goes, and the cheapest cut that changes no physics · **BUILD** · Opus 5.5, high · switch · (AFTER M0-T109)
+3364: - Status: TODO ||| ## M0-T110 · Warps never touch the physics (G-WARP) · **BUILD** · Sonnet 5.5, high · switch · (AFTER M0-T124)
+3378: - Status: TODO ||| ## M0-T111 · The collapse caught within one step — G-LATCH's scenario · **BUILD** · Sonnet 5.5, medium · switch · (AFTER M0-T110)
+3397: - Status: TODO ||| ## M0-T112 · The frame rate (G-FPS) · **BUILD** · Sonnet 5.5, high · switch · (AFTER M0-T111)
+3418: - Status: TODO ||| ## M0-T113 · The top speed, as fast as the card goes (G-TOP) · **BUILD** · Sonnet 5.5, high · switch · (AFTER M0-T112)
+3455: - Status: TODO ||| ## M0-T115 · Docs — time_control.md (the bench and the frame budget), running.md (long runs) · **BUILD** · Sonnet 5.5, high · switch · (AFTER M0-T114)
+3470: - Status: TODO ||| ## M0-V16 · Validation — lot 16: speed and frame rate · **CHECK** · Fable 5.2, high · switch · (AFTER M0-T115)
+3498: - Status: TODO ||| ## M0-V17 · Final validation — the whole milestone, contract against code · **CHECK** · Fable 5.2, high · switch · (AFTER M0-V16)
+3517: - Status: TODO ||| ## M0-TD · Show-off demo — a star's life staged and polished · **BUILD** · Sonnet 5.5, high · switch · (AFTER M0-V17)
+3540: - Status: TODO ||| ## M0-TW · Live walk — the user gate: a star's life · **LEAD walk + CHECK scribe** · Fable 5.2, high · switch · (AFTER the push that follows M0-V17 and M0-TD)
+3559: - Status: TODO ||| ## M0-T116 · Documentation — the tracker and the docs aligned with what shipped · **BUILD** · Sonnet 5.5, high · switch · (AFTER M0-TW)
+3573: - Status: TODO ||| ## M0-TZ · Next-plan authoring — M1 · **PLAN** · Fable 5.2, high · switch · (LAST)
+register: checks=1 failed=0 warnings=0 · set=1 · replaced=1 · appended=0
+=== GO ===
+lint: checks=982 failed=4 warnings=7 · blocks=476 · flow_rows=476 · verify_fences=0 · history=0 · flow=per-task · header=598/600 · pipeline=9/60 · ladder=6 rungs · refresh=5/5
+plan_lint  982/0/0      0.11 s  GO
+logs: milestones/m0/logs/M0-TM21.<scope>.log · record: loop_times.jsonl · tree 3d08e150592e+06b02d857efd
+anchor: 1 path×scope entries moved by this run
+anchor: 484 paths checked · 514 skipped (3 classes) · 4 never checked · 0 stale · 0 unclassified · 0 owed · 488 covered of 1002 visible
+verify: 982 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 0.12 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 3.93->3.93
+=== GO ===
+## diff against the start snapshot (before the close):
+23c23
+593c593
+3294c3294
+changed lines: 3
+--- word diff of each changed line:
+Models: Claude Code — Fable 5.2, high {+(gate)+} · Opus 5.5, max[-(gate)-] · Opus 5.5, xhigh · Opus 5.5, high (usual) · Sonnet 5.5, high · Sonnet 5.5, medium — strongest first; read [-2026-11-23-]{+2026-11-29+} from the claude-api skill's model table (Claude Code [-2.1.330,-]{+2.1.332,+} cached 2026-11-03) and platform.claude.com's live models overview and pricing pages, the probe and the lead's answer (the canonical repository's ladder, 2026-10-10, its last rung added 2026-10-11 on the lead's word; Haiku 5.5, high struck 2026-10-28 on the lead's word, «remove haiku completely from being usable in this project» — its six open blocks re-rated Sonnet 5.5, medium; .claude/settings.
+- Model ratings: [-2026-11-23-]{+2026-11-29+} by [-M0-TM20-]{+M0-TM21+}
+## M0-T108 · Docs — readouts.md (the stages over a life) and lot 15's testing rows · **BUILD** · [-Sonnet-]{+Opus+} 5.5, high · switch · (AFTER M0-T101)
+M0-T99b: [M0-T133, 2026-11-24]
+M0-T99b: [M0-D225, 2026-11-27]
+M0-T99b: [M0-T99b, 2026-11-29]
+M0-T99b: [M0-D228, 2026-11-29]
+M0-T108: [M0-V15, 2026-11-26]
+close: checks=3 failed=0 warnings=1 · handoff_lines=1 · flow=per-task
+WARN: block M0-TM21 had no `- Handoff:` field; one was appended at the end of the block
+=== GO ===
+verify: 981 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 0.12 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 9.58->9.58
+=== GO ===
+lint: checks=981 failed=0 warnings=6 · blocks=476 · flow_rows=476 · verify_fences=0 · history=0 · flow=per-task · header=598/600 · pipeline=9/60 · ladder=6 rungs · refresh=0/5
+--- whole diff vs start:
+23c23
+491c491
+593c593
+3204c3204
+3210a3211
+3294c3295

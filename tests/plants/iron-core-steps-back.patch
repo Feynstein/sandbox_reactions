@@ -8,4 +8,4 @@
 +    if burning && past_iron && false {
          return true;
      }
-     if let (Some(r), Some(q)) = (ladder_rank(stage), shown.and_then(ladder_rank)) {
+     if shown.is_some_and(|q| ladder_holds(stage, q)) {

@@ -55,12 +55,12 @@ ROOT = TOOL_DIR.parent.parent                       # the repository: tools/pb/v
 MANIFEST = TOOL_DIR / "verify.json"
 PROG = "python3 tools/pb/verify.py"
 PARSERS = ("gonogo", "pytest", "jest", "regex", "exit")
-COMMANDS = ("list", "report", "selftest", "start", "touched")
+COMMANDS = ("list", "progress", "report", "selftest", "start", "touched")
 BASELINES_KEPT = 20                                 # the newest starts a box keeps (M0-T62)
 CALLS = ("<scope>... --task <ID>", "--all --task <ID>", "<scope> --case <id> --task <ID>",
          "--changed [--base <commit>] --task <ID>", "--force <scope>... --task <ID>", "--redarm <scope> [--with-clean] --task <ID>", "--redarm --moved --task <ID>", "list",
          "report [--since YYYY-MM-DD] [--budget <s>]", "start [--fresh] --task <ID>",
-         "touched [--task <ID>] [--path <glob>]", "selftest")
+         "touched [--task <ID>] [--path <glob>]", "progress [--task <ID>]", "selftest")
 TOUCH_KINDS = ("added", "modified", "deleted")
 NAME_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 ID_RE = re.compile(r"^[\w./@+-]+$")             # a case id lands in a command: no space, no shell character
@@ -214,20 +214,75 @@ def heartbeat_s():
     return 60.0
 
 
+PB_PROGRESS_RE = re.compile(r"^(?:test \S+ \.\.\. )?PB-PROGRESS (\S+) step=(\d+) of=(\d+|\?)[ \t]*$", re.M)
+PROGRESS_DIR = ("build", "progress")           # <root>/build/progress/<case>.txt: `<steps> <seconds>` of a life's last finished run
+
+
+def progress_dir(root):
+    return Path(root).joinpath(*PROGRESS_DIR)
+
+
+def read_finished(path):
+    """(steps, seconds) a life wrote when it ended, or None - a missing or torn file is no past run (M0-D230)."""
+    with contextlib.suppress(OSError, ValueError, IndexError):
+        steps, secs = Path(path).read_text(encoding="utf-8").split()[:2]
+        if int(steps) > 0 and float(secs) > 0:
+            return int(steps), float(secs)
+    return None
+
+
+def life_bits(text, root, scope, elapsed, whole, now=None):
+    """The running life a part file's text says (M0-D230), display only - no verdict, count or `Pass:` reads it: the
+    last `PB-PROGRESS <case> step=<n> of=<N|?>` line if no test started after it, as `now <case> · step 9,600 of
+    ≈28,000 · ≈ 14m left by its step pace` (N and the life's seconds from `<root>/build/progress/<case>.txt`, a finished
+    run's: `of=?` says so and gives no ETA); for a whole scope also the lives still to run - the scope's other files
+    that no run of this one has rewritten since it began - at their past length. [] when no life is running."""
+    lines = list(PB_PROGRESS_RE.finditer(text))
+    starts = list(CASE_START_RE.finditer(text))
+    if not lines or (starts and starts[-1].start() > lines[-1].start()):
+        return []
+    case, step, of = lines[-1].group(1), int(lines[-1].group(2)), lines[-1].group(3)
+    total = int(of) if of != "?" else 0
+    fin = read_finished(progress_dir(root) / f"{case}.txt") if root is not None else None
+    bits = [f"now {case}", f"step {step:,} of " + (f"≈{total:,}" if total else "?")]
+    left = None
+    if total and fin and total >= step:
+        left = (total - step) / total * fin[1]
+        bits.append(f"≈ {dur(left)} left by its step pace")
+    elif total and fin:
+        bits.append(f"over its last run's {total:,} steps")
+    else:
+        bits.append("no ETA - no finished run of this life on this box")
+    if whole and left is not None and root is not None:
+        began = (time.time() if now is None else now) - elapsed
+        rest = []
+        for f in sorted(progress_dir(root).glob(f"{scope}-*.txt")):
+            with contextlib.suppress(OSError):
+                if f.stem != case and f.stat().st_mtime < began and (g := read_finished(f)):
+                    rest.append(g[1])
+        if rest:
+            bits.append(f"{len(rest)} more at its past length: ≈ {dur(left + sum(rest))} left in all")
+    return bits
+
+
 def beat_line(sr, label, part, elapsed):
     """A running command's heartbeat (M0-D179), display only: its elapsed time, the cases its streamed output says
-    ended and the one running (libtest's lines, `--nocapture`'s split ones too), and an ETA - by its own pace once a case ended and the scope's `expected` is known, else
-    by this box's last run of the scope (`sr.past`), else none."""
-    done, now = 0, None
+    ended and the one running (libtest's lines, `--nocapture`'s split ones too), and an ETA - from the running life's
+    own `PB-PROGRESS` line when it prints one (M0-D230), by its own pace once a case ended and the scope's `expected`
+    is known, else by this box's last run of the scope (`sr.past`), else none."""
+    done, now, text = 0, None, ""
     with contextlib.suppress(OSError):
         text = Path(part).read_bytes().decode("utf-8", "replace").replace("\r\n", "\n")
         done, started = len(CASE_DONE_RE.findall(text)), CASE_START_RE.findall(text)
         now = started[-1] if len(started) > done else None          # one at a time: the last started, not ended
     whole = label == sr.name                                  # a cased scope's unit is one case of it: no scope ETA
+    lives = life_bits(text, sr.root, sr.name, elapsed, whole)
     n, past = (sr.expected, sr.past) if whole else (0, None)
     bits = [f".. {label}{sr.tag} · running {dur(elapsed)}"]
     if done or now:
         bits.append(f"{done}{f' of {n}' if n else ''} case{'s' if (n or done) != 1 else ''} done")
+    if lives:
+        return " · ".join(bits + lives)
     if now:
         bits.append(f"now {now}")
     if done and n and done < n:
@@ -842,6 +897,7 @@ class ScopeRun:
         self.green = None                                    # (ts, entry) of the record it was already GO in (M0-T64c)
         self.step = None                                     # (its number, the run's steps) when the run has several
         self.past, self.tag = None, ""                       # this box's last seconds for it; a red-arm arm's tag (M0-D179)
+        self.root = None                                     # the folder it runs in: where a life's progress files sit (M0-D230)
 
     def ran(self):
         return not (self.skip or self.owed or self.notrun or self.green)
@@ -2569,7 +2625,7 @@ def run_scopes(man, names, root, task, jobs, case=None, mode="scope", box=None, 
         units_left[u[0].name] = units_left.get(u[0].name, 0) + 1
     hist = past_seconds(logs, box) if live() and steps else {}
     for sr in steps:
-        sr.past, sr.tag = hist.get(sr.name), live_tag
+        sr.past, sr.tag, sr.root = hist.get(sr.name), live_tag, root
     exp, unknown = guesses([sr.name for sr in steps], hist) if live() and len(steps) > 1 else ({}, 0)
     if exp:                                            # the plain ones share the jobs, the exclusive ones run alone
         first_guess = (sum(exp[sr.name] for sr in steps if not sr.spec.get("exclusive")) / max(1, jobs)
@@ -3083,6 +3139,64 @@ def cmd_report(man, root, since=None, budget=None):
               + (f" · TR {', '.join(trs) or 'none'} (budget {budget:g} s)" if budget is not None else ""))
     return result(counts, lines=lines, redundant=len(redundant), loops=len(loops), first_try=sum(first.values()),
                   tasks=len(first), tr=trs, foreign=foreign)
+
+
+PART_RE = re.compile(r"^(?P<task>.+)\.(?P<scope>[a-z][a-z0-9_]*)\.log\.(?P<pid>\d+)\.\d+\.part$")
+HEADER_RE = re.compile(r"^== (\S+) ", re.M)
+
+
+def pid_alive(pid):
+    """Whether a process of this pid exists. POSIX: signal 0. Windows: OpenProcess - never `os.kill`, which there
+    would end the process."""
+    if os.name == "nt":
+        import ctypes
+        k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        h = k32.OpenProcess(0x1000, False, pid)                  # PROCESS_QUERY_LIMITED_INFORMATION
+        if not h:
+            return False
+        code = ctypes.c_ulong()
+        ok = k32.GetExitCodeProcess(h, ctypes.byref(code))
+        k32.CloseHandle(h)
+        return bool(ok) and code.value == 259                     # STILL_ACTIVE
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except OSError:
+        return True
+    return True
+
+
+def cmd_progress(man, root, task=None):
+    """Where each running scope has got to (M0-D230), read-only - it starts nothing and writes nothing, so a second
+    terminal can ask while a run's output goes to a file: per scope the newest `<logs>/<task>.<scope>.log.<pid>.<n>.part`
+    whose pid is alive (a dead pid's part file is a crash's leftover, never shown as running), through the heartbeat's
+    own line with the time since its command's header in the log. Display only - always GO."""
+    logs = logs_of(man, root)
+    found = {}
+    for f in logs.glob("*.part"):
+        m = PART_RE.match(f.name)
+        if not m or (task and m["task"] != task) or m["scope"] not in man.get("scopes", {}):
+            continue
+        with contextlib.suppress(OSError):
+            if pid_alive(int(m["pid"])):
+                key = (m["task"], m["scope"])
+                if key not in found or f.stat().st_mtime > found[key][0].stat().st_mtime:
+                    found[key] = (f, m)
+    past, lines = past_seconds(logs, this_box()), []
+    for (tk, scope), (f, m) in sorted(found.items()):
+        spec = man["scopes"][scope]
+        log = f.with_name(f"{tk}.{scope}.log")
+        elapsed = 0.0
+        with contextlib.suppress(OSError, ValueError):
+            heads = HEADER_RE.findall(log.read_text(encoding="utf-8", errors="replace"))
+            elapsed = max(0.0, time.time() - _dt.datetime.fromisoformat(heads[-1]).timestamp())
+        sr = ScopeRun(scope, spec, int(spec.get("expected", 0)), log)
+        sr.root, sr.past = root, past.get(scope)
+        lines.append(beat_line(sr, scope, f, elapsed).replace(f".. {scope} · running", f".. {scope} · task {tk} · running", 1))
+    if not lines:
+        lines.append("no run is in progress here: no part file of a live pid" + (f" for task {task}" if task else ""))
+    return result(f"progress: {len(found)} running", lines=lines)
 
 
 def cmd_touched(man, root, task=None, pattern=None):
@@ -5263,6 +5377,68 @@ def selftest():
             check("a red-arm's lone arm says its start and its heartbeat, the arm named on each line",
                   not r3["failures"] and r3["data"]["red"] == 1 and hl3[:1] == [">> slow · plant b · started"]
                   and any(x.startswith(".. slow · plant b · running ") for x in hl3), hl3)
+
+            # -- L3 · a ⏱ life's progress and ETA, from its own part file (M0-D230) ----------------------------------
+            pg_root = tmp / "progress"
+            (pg_root / "build/progress").mkdir(parents=True)
+            (pg_root / "logs").mkdir()
+            (pg_root / "build/progress/x-touch.txt").write_text("28000 1400.0\n", encoding="utf-8")
+            (pg_root / "build/progress/x-sun.txt").write_text("179000 9000.0\n", encoding="utf-8")
+            old = time.time() - 86400
+            for f_ in (pg_root / "build/progress").iterdir():         # a past run's files: older than this run
+                os.utime(f_, (old, old))
+            life_txt = ("test x::graders ... ok\ntest x::touch ... PB-PROGRESS x-touch step=3200 of=28000\n"
+                        "touch step=3200 age=1e6 yr\nPB-PROGRESS x-touch step=9600 of=28000\ntouch step=9600 age=2e6 yr\n")
+            pg_spec = {"cmd": "x", "expected": 3}
+            pg_sr = ScopeRun("x", pg_spec, 3, pg_root / "logs/T1.x.log")
+            pg_sr.root = pg_root
+            (pg_root / "logs/T1.x.log.1.1.part").write_text(life_txt, encoding="utf-8")
+            left_ = dur((28000 - 9600) / 28000 * 1400.0)
+            all_ = dur((28000 - 9600) / 28000 * 1400.0 + 9000.0)
+            beat = beat_line(pg_sr, "x", pg_root / "logs/T1.x.log.1.1.part", 600.0)
+            check("a life's heartbeat: the last PB-PROGRESS step, its total from the finished run, an ETA by its step "
+                  "pace, the lives still to run at their past length (M0-D230)",
+                  beat == f".. x · running 10m00s · 1 of 3 cases done · now x-touch · step 9,600 of ≈28,000 · ≈ {left_} "
+                         f"left by its step pace · 1 more at its past length: ≈ {all_} left in all", beat)
+            (pg_root / "logs/T1.x.log.1.1.part").write_text(life_txt.replace("of=28000", "of=?"), encoding="utf-8")
+            beat = beat_line(pg_sr, "x", pg_root / "logs/T1.x.log.1.1.part", 600.0)
+            check("... a life with `of=?` says so and gives no ETA",
+                  beat.endswith("now x-touch · step 9,600 of ? · no ETA - no finished run of this life on this box"), beat)
+            (pg_root / "logs/T1.x.log.1.1.part").write_text(life_txt + "test x::sun ... \n", encoding="utf-8")
+            beat = beat_line(pg_sr, "x", pg_root / "logs/T1.x.log.1.1.part", 600.0)
+            check("... a PB-PROGRESS line older than the test that started after it is no running life",
+                  "PB-PROGRESS" not in beat and "step 9,600" not in beat and "now x::sun" in beat, beat)
+            (pg_root / "logs/T1.x.log.1.1.part").write_text(life_txt, encoding="utf-8")
+            real_lb = life_bits
+            wrong = swap_("life_bits", lambda text, *a_, **k_: real_lb(text.replace("step=9600", "step=9601"), *a_, **k_),
+                          lambda: beat_line(pg_sr, "x", pg_root / "logs/T1.x.log.1.1.part", 600.0))
+            plant_("a parser that reads the step wrong: red - the heartbeat no longer says step 9,600", "step 9,600" not in wrong,
+                   wrong)
+            gone_pid = subprocess.run([sys.executable, "-c", "import os; print(os.getpid())"], capture_output=True,
+                                      text=True, timeout=60).stdout.strip()
+            (pg_root / "logs/T1.x.log").write_text(
+                f"== {(_dt.datetime.now().astimezone() - _dt.timedelta(seconds=600)).isoformat(timespec='seconds')} x"
+                f" · task T1 · box B :: x\n", encoding="utf-8")
+            (pg_root / "logs/T1.x.log.1.1.part").unlink()
+            live_part = pg_root / f"logs/T1.x.log.{os.getpid()}.3.part"
+            dead_part = pg_root / f"logs/T1.x.log.{gone_pid}.9.part"
+            live_part.write_text(life_txt, encoding="utf-8")
+            dead_part.write_text(life_txt.replace("step=9600", "step=100"), encoding="utf-8")   # the newer file
+            os.utime(live_part, (old, old))
+            pman = {"logs_dir": "logs", "scopes": {"x": pg_spec}}
+            prog = lambda **kw: cmd_progress(pman, pg_root, **kw)  # noqa: E731
+            res_ = prog(task="T1")
+            check("`progress`: the newest part file of a live pid - a dead pid's leftover is never shown as running - "
+                  "through the heartbeat's line, the task and the time since its command began; read-only, whatever the "
+                  "terminal", res_["counts"] == "progress: 1 running" and res_["nogo"] is None and len(res_["lines"]) == 1
+                  and re.fullmatch(r"\.\. x · task T1 · running 1[01]m\d\ds · 1 of 3 cases done · now x-touch · step 9,600 of "
+                                   r"≈28,000 · ≈ \S+ left by its step pace · 1 more at its past length: ≈ \S+ left in all",
+                                   res_["lines"][0]) is not None, res_)
+            check("... another task's, or none: nothing in progress, still GO",
+                  prog(task="T2")["counts"] == "progress: 0 running" and prog(task="T2")["nogo"] is None, prog(task="T2"))
+            res_w = swap_("pid_alive", lambda pid: True, lambda: prog(task="T1"))
+            plant_("a dead pid read as alive: red - its leftover part file shown as the running life",
+                   "step 100 of" in " ".join(res_w["lines"]), res_w["lines"])
     except Exception as exc:                   # a crash is a failed check, never a traceback in place of the verdict
         failed.append(f"crashed after {len(checks)} checks: {type(exc).__name__}: {exc} "
                       f"({traceback.format_exc().strip().splitlines()[-3].strip()})")
@@ -5399,7 +5575,8 @@ def main(argv=None):
             man = load_manifest(manifest)
             res = (cmd_list(man) if cmd == "list" else cmd_report(man, root, a.since, a.budget) if cmd == "report"
                    else cmd_start(man, a, root, manifest) if cmd == "start"
-                   else cmd_touched(man, root, a.task, a.path) if cmd == "touched" else cmd_run(man, a, root, manifest))
+                   else cmd_touched(man, root, a.task, a.path) if cmd == "touched"
+                   else cmd_progress(man, root, a.task) if cmd == "progress" else cmd_run(man, a, root, manifest))
     except CallError as exc:
         res = wrong_call(exc)
     except Refused as exc:

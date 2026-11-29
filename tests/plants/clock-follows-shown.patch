@@ -1,0 +1,11 @@
+--- a/crates/sr-physics/src/observe/stages.rs
++++ b/crates/sr-physics/src/observe/stages.rs
+@@ -452,7 +452,7 @@
+     /// followed (§0.5 [M0-D201]: a collapsing core's mixed-in hydrogen is no main sequence), nor before a stage has shown.
+     pub fn burning(&self) -> Option<Stage> {
+         match self.shown {
+-            Some(q) if self.streak >= HOLD && ladder_holds(self.raw, q) => Some(self.raw),
++            Some(q) if self.streak >= HOLD && ladder_holds(self.raw, q) && false => Some(self.raw),
+             shown => shown,
+         }
+     }

@@ -16,9 +16,12 @@
 //!   between two consecutive ticks of one object, per t.u. of sim time between them (ticks fall every 16 steps in the one-step
 //!   chunks an unspent edit trigger forces and every frame otherwise, so a raw per-tick increment would differ 16-fold within one
 //!   stage on the chunking alone). It is banked to the stage in effect over the interval, the earlier tick's, as the clock banks it
-//!   (the tick that shows a new stage carries the old one's last share). «Its stage's median increment» is the median of the
-//!   increments of one *visit* — the run of ticks of one object showing one stage without a break — and the ticks graded are
-//!   those before the first that shows `core_collapse` (the star's life, not the collapse transient). Measured on the RTX 5090
+//!   (the tick that shows a new stage carries the old one's last share). The stage a tick carries is the *clock's* (§0.5
+//!   [M0-D228]: `Star::burning`, the Watch's own — the shown stage, save the burning stage the ladder holds the display above),
+//!   never the shown label and never recomputed here: a tick without one is an error. «Its stage's median increment» is the
+//!   median of the increments of one *visit* — the run of ticks of one object whose clock's stage is one without a break, so the
+//!   1.4 t.u. helium flash of a touched star and the hydrogen it burns under the held he_core label are two visits — and the ticks
+//!   graded are those before the first that shows `core_collapse` (the shown label: the star's life, not the collapse transient). Measured on the RTX 5090
 //!   (M0-T107): the displayed stage of a touched star flaps (main_sequence ↔ he_core ↔ o_burn after the paint, and
 //!   main_sequence shown again for the collapsing remnant at X_H,c ≈ 0.1, earning ~100 × the main sequence's rate), so one median
 //!   over a whole stage reads 5,572 × there; it is printed beside the graded reading, never graded. A visit with fewer than
@@ -62,10 +65,19 @@ struct Sample {
     step: u64,
     sim_time: f64,
     id: u32,
+    /// The shown stage (the display's label): where the collapse is cut, and printed beside `banked` where the two differ.
     stage: String,
+    /// The stage the age clock banks (`Star::burning`, §0.5 [M0-D228]): what a visit and a stage's share are read off.
+    banked: String,
     age: f64,
     mass: f64,
     x_h_c: f64,
+}
+
+/// Where a life's progress file sits (M0-D230): `build/progress/age-<id>.txt`, `<steps> <seconds>` of its last finished run — what
+/// verify.py reads for the `of=` of `PB-PROGRESS` and the life's ETA. Display only; no grader reads it.
+fn progress_file(id: &str) -> std::path::PathBuf {
+    std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../build/progress").join(format!("age-{id}.txt"))
 }
 
 fn scenes_dir() -> std::path::PathBuf {
@@ -78,6 +90,8 @@ struct Life {
     summary: Value,
     samples: Vec<Sample>,
     steps: u64,
+    /// The first step whose tick had an age and no `burning` (the clock's stage): `grade_banked` refuses it.
+    unbanked: Option<u64>,
 }
 
 /// The preset at `mass` run to its ending (with `edits` when given, in the world `edge`) on the physics adapter, summary.json kept.
@@ -96,18 +110,40 @@ fn life(id: &str, preset: &str, mass: f64, edits: Option<&str>, edge: &str) -> L
     if let Ok(a) = std::env::var("SR_TEST_ADAPTER") {
         args.extend(["--adapter".to_string(), a]);
     }
+    // The last finished run's step count, measured and never typed: `of=?` when there is none.
+    let of = std::fs::read_to_string(progress_file(id))
+        .ok()
+        .and_then(|s| s.split_whitespace().next().and_then(|n| n.parse::<u64>().ok()))
+        .filter(|n| *n > 0)
+        .map_or("?".to_string(), |n| n.to_string());
+    let began = std::time::Instant::now();
     let mut samples: Vec<Sample> = Vec::new();
     let mut last_step = 0u64;
     let mut ticks = 0u64;
+    let mut unbanked: Option<u64> = None;
     let mut tick = |t: &Tick| {
         last_step = t.step;
         ticks += 1;
         let Some(star) = &t.star else { return };
         let Some(age) = star.age_years else { return };
-        samples.push(Sample { step: t.step, sim_time: t.sim_time, id: star.id, stage: t.stage.to_string(), age, mass: star.mass, x_h_c: star.x_h_c });
+        let Some(banked) = star.burning else {
+            unbanked.get_or_insert(t.step);
+            return;
+        };
+        samples.push(Sample {
+            step: t.step,
+            sim_time: t.sim_time,
+            id: star.id,
+            stage: t.stage.to_string(),
+            banked: banked.to_string(),
+            age,
+            mass: star.mass,
+            x_h_c: star.x_h_c,
+        });
         if ticks.is_multiple_of(200) {
+            println!("PB-PROGRESS age-{id} step={} of={of}", t.step);
             println!(
-                "{id} step={} t={:.2} stage={} id={} M={:.1} X_H,c={:.3} Σ_c={:.3} R={:.1} age={:.4e} yr",
+                "{id} step={} t={:.2} stage={} banked={banked} id={} M={:.1} X_H,c={:.3} Σ_c={:.3} R={:.1} age={:.4e} yr",
                 t.step, t.sim_time, t.stage, star.id, star.mass, star.x_h_c, star.sigma_c, star.radius, age
             );
         }
@@ -116,6 +152,7 @@ fn life(id: &str, preset: &str, mass: f64, edits: Option<&str>, edge: &str) -> L
     let progress = Progress { every: 16, tick: &mut tick, checkpoint_every: None, saved: &mut saved };
     let (code, lines) = run_scene_captured(parse_args(&args).unwrap(), scene, Some(progress));
     assert!(code == 0 || code == 2, "{id}: the run ended with exit {code}: {lines:?}");
+    let secs = began.elapsed().as_secs_f64();
     let text = std::fs::read_to_string(out.join("summary.json")).unwrap_or_else(|e| panic!("{id}: no summary.json: {e}"));
     let _ = std::fs::remove_dir_all(&out);
     let summary: Value = serde_json::from_str(&text).expect("summary.json parses");
@@ -123,12 +160,32 @@ fn life(id: &str, preset: &str, mass: f64, edits: Option<&str>, edge: &str) -> L
     if let Some(dir) = std::env::var_os("SR_AGE_DUMP") {
         let rows: String = samples
             .iter()
-            .map(|s| format!("{},{:.9},{},{},{:.9e},{:.6},{:.6}\n", s.step, s.sim_time, s.id, s.stage, s.age, s.mass, s.x_h_c))
+            .map(|s| format!("{},{:.9},{},{},{},{:.9e},{:.6},{:.6}\n", s.step, s.sim_time, s.id, s.stage, s.banked, s.age, s.mass, s.x_h_c))
             .collect();
         let path = std::path::Path::new(&dir).join(format!("{id}.csv"));
-        let _ = std::fs::write(&path, format!("step,sim_time,id,stage,age_years,mass_sb,x_h_c\n{rows}"));
+        let _ = std::fs::write(&path, format!("step,sim_time,id,stage,banked,age_years,mass_sb,x_h_c\n{rows}"));
     }
-    Life { code, summary, samples, steps: last_step }
+    // The life ended: its step count and seconds, for the next run's `of=` and ETA (a failed write costs the display only).
+    let file = progress_file(id);
+    if let Some(dir) = file.parent() {
+        let _ = std::fs::create_dir_all(dir);
+    }
+    let _ = std::fs::write(&file, format!("{last_step} {secs:.1}\n"));
+    Life { code, summary, samples, steps: last_step, unbanked }
+}
+
+/// The life's ticks all carried the clock's stage: `Err` names the first step that had an age and none — never a fall back to the
+/// shown label.
+fn grade_banked(l: &Life) -> Result<(), String> {
+    match l.unbanked {
+        Some(step) => Err(format!("step {step}: the tick has an age and no `burning` (the clock's stage, §0.5 [M0-D228]); a visit is read off it, never off the shown label")),
+        None => Ok(()),
+    }
+}
+
+/// A stage's name for a message: the clock's stage, the shown label beside it where the two differ.
+fn named(s: &Sample) -> String {
+    if s.banked == s.stage { s.banked.clone() } else { format!("{} (shown {})", s.banked, s.stage) }
 }
 
 fn median(v: &[f64]) -> f64 {
@@ -154,9 +211,12 @@ struct StageAge {
     worst_stage: f64,
 }
 
-/// One visit: consecutive ticks of one object showing one stage — the run of increments the clock banked to that stage.
+/// One visit: consecutive ticks of one object whose clock's stage is one — the run of increments the clock banked to that stage.
 struct Visit {
+    /// The clock's (banked) stage.
     stage: String,
+    /// The shown labels the visit's ticks carried where they differ from `stage`, in order of first appearance.
+    shown: Vec<String>,
     rates: Vec<f64>,
     steps: Vec<u64>,
 }
@@ -172,8 +232,9 @@ fn bound_median(rates: &[f64]) -> Option<f64> {
 }
 
 /// Each stage's tally and each visit's increments; `Err` names the first tick whose age fell (between two ticks of one object).
-/// An interval's increment is banked to the stage in effect over it — the earlier tick's, as the clock does (a stage that ends is
-/// banked up to the frame that ends it) — so a tick that shows a new stage carries the old stage's last share, not the new one's.
+/// An interval's increment is banked to the clock's stage in effect over it — the earlier tick's `banked`, as the clock does (a
+/// stage that ends is banked up to the frame that ends it) — so a tick that banks a new stage carries the old stage's last share,
+/// not the new one's; a visit is a run of ticks of one object with one `banked` stage.
 fn tally(samples: &[Sample]) -> Result<(BTreeMap<String, StageAge>, Vec<Visit>), String> {
     let mut stages: BTreeMap<String, StageAge> = BTreeMap::new();
     let mut visits: Vec<Visit> = Vec::new();
@@ -187,10 +248,16 @@ fn tally(samples: &[Sample]) -> Result<(BTreeMap<String, StageAge>, Vec<Visit>),
         if !(b.age >= a.age) {
             return Err(format!(
                 "the age fell between step {} and step {} (object {}, stage {} → {}): {:.6e} → {:.6e} years",
-                a.step, b.step, a.id, a.stage, b.stage, a.age, b.age
+                a.step,
+                b.step,
+                a.id,
+                named(a),
+                named(b),
+                a.age,
+                b.age
             ));
         }
-        let entry = stages.entry(a.stage.clone()).or_default();
+        let entry = stages.entry(a.banked.clone()).or_default();
         entry.gained += b.age - a.age;
         let dt = b.sim_time - a.sim_time;
         if dt <= 0.0 {
@@ -198,11 +265,14 @@ fn tally(samples: &[Sample]) -> Result<(BTreeMap<String, StageAge>, Vec<Visit>),
         }
         let rate = (b.age - a.age) / dt;
         entry.rates.push(rate);
-        if open.as_ref() != Some(&(a.id, a.stage.clone())) {
-            visits.push(Visit { stage: a.stage.clone(), rates: Vec::new(), steps: Vec::new() });
-            open = Some((a.id, a.stage.clone()));
+        if open.as_ref() != Some(&(a.id, a.banked.clone())) {
+            visits.push(Visit { stage: a.banked.clone(), shown: Vec::new(), rates: Vec::new(), steps: Vec::new() });
+            open = Some((a.id, a.banked.clone()));
         }
         let v = visits.last_mut().expect("a visit is open");
+        if a.stage != a.banked && !v.shown.contains(&a.stage) {
+            v.shown.push(a.stage.clone());
+        }
         v.rates.push(rate);
         v.steps.push(b.step);
     }
@@ -234,8 +304,9 @@ fn grade_series(samples: &[Sample]) -> Result<BTreeMap<String, StageAge>, String
         let entry = stages.get_mut(&v.stage).expect("a visit's stage is tallied");
         entry.worst_visit = entry.worst_visit.max(v.rates.iter().copied().fold(0.0, f64::max) / m);
         if let Some(i) = v.rates.iter().position(|r| *r > JUMP * m) {
+            let shown = if v.shown.is_empty() { String::new() } else { format!(" (shown {})", v.shown.join(", ")) };
             return Err(format!(
-                "the age jumped in {} at step {}: {:.4e} years per t.u., {:.1} × the median {m:.4e} of this visit of the stage (bound {JUMP} ×)",
+                "the age jumped in {}{shown} at step {}: {:.4e} years per t.u., {:.1} × the median {m:.4e} of this visit of the stage (bound {JUMP} ×)",
                 v.stage,
                 v.steps[i],
                 v.rates[i],
@@ -251,16 +322,23 @@ fn shares(samples: &[Sample], stages: &BTreeMap<String, StageAge>) -> String {
     let total: f64 = stages.values().map(|s| s.gained).sum();
     let mut order: Vec<&str> = Vec::new();
     for s in samples {
-        if !order.contains(&s.stage.as_str()) {
-            order.push(&s.stage);
+        if !order.contains(&s.banked.as_str()) {
+            order.push(&s.banked);
         }
     }
     order
         .iter()
         .filter_map(|name| stages.get(*name).map(|s| (name, s)))
         .map(|(name, s)| {
+            let mut shown: Vec<&str> = Vec::new();
+            for t in samples.iter().filter(|t| t.banked == **name && t.stage != t.banked) {
+                if !shown.contains(&t.stage.as_str()) {
+                    shown.push(&t.stage);
+                }
+            }
+            let shown = if shown.is_empty() { String::new() } else { format!(" (shown {})", shown.join(", ")) };
             format!(
-                "{name}: {:.3e} yr = {:.2} % (worst {:.1} × its visit's median, {:.1} × the stage's)",
+                "{name}{shown}: {:.3e} yr = {:.2} % (worst {:.1} × its visit's median, {:.1} × the stage's)",
                 s.gained,
                 100.0 * s.gained / total,
                 s.worst_visit,
@@ -339,7 +417,17 @@ fn touched() -> &'static Life {
 }
 
 fn sample(step: u64, id: u32, stage: &str, age: f64, mass: f64, x_h_c: f64) -> Sample {
-    Sample { step, sim_time: step as f64, id, stage: stage.to_string(), age, mass, x_h_c }
+    Sample { step, sim_time: step as f64, id, stage: stage.to_string(), banked: stage.to_string(), age, mass, x_h_c }
+}
+
+/// A sample whose clock banks `banked` while the display shows `shown` (the ladder holding a label over a burning stage).
+fn held(step: u64, id: u32, banked: &str, shown: &str, age: f64) -> Sample {
+    Sample { banked: banked.to_string(), ..sample(step, id, shown, age, 9000.0, 0.4) }
+}
+
+/// The same ticks read off the shown label: every sample banks what the display shows (what the grader did before M0-D229).
+fn read_shown(samples: &[Sample]) -> Vec<Sample> {
+    samples.iter().map(|s| Sample { banked: s.stage.clone(), ..s.clone() }).collect()
 }
 
 /// The graders on hand-made values, before any life: a steady series passes; an age that falls (one tick, and a fall across a
@@ -356,6 +444,7 @@ fn graders_are_graded() {
     let mut across = steady(40);
     for s in across[21..].iter_mut() {
         s.stage = "h_shell".to_string();
+        s.banked = "h_shell".to_string();
         s.age -= 30.0;
     }
     assert!(grade_series(&across).unwrap_err().contains("fell"), "accepted a fall across a stage change");
@@ -431,6 +520,38 @@ fn graders_are_graded() {
         s.mass = 12000.0;
     }
     assert!(grade_series(&massed).is_ok(), "refused a steady age under a mass jump");
+    // M0-D228's pattern: the display holds he_core (the ladder) over the touched Massive's hydrogen burning. 20 ticks at rate 5 and
+    // 20 at rate 100 banked he_core (the flash), then 40 at rate 5 banked main_sequence — all shown he_core. The clock's stage
+    // splits it into the flash's visit and the hydrogen's; the shown label reads it as one visit and a 20 × jump.
+    let mut age = 0.0;
+    let mut hold: Vec<Sample> = Vec::new();
+    for (i, (banked, rate)) in std::iter::repeat_n(("he_core", 5.0), 20).chain(std::iter::repeat_n(("he_core", 100.0), 20)).chain(std::iter::repeat_n(("main_sequence", 5.0), 40)).enumerate() {
+        age += rate;
+        hold.push(held(i as u64 + 1, 1, banked, "he_core", age));
+    }
+    // The visit a tick opens is read off the earlier tick, so the he_core visit holds the increments up to the 40th tick's.
+    let (_, visits) = tally(&hold).expect("the held series tallies");
+    let seen: Vec<(&str, usize)> = visits.iter().map(|v| (v.stage.as_str(), v.rates.len())).collect();
+    assert_eq!(seen, [("he_core", 40), ("main_sequence", 39)], "the held he_core over a banked main_sequence is not two visits");
+    let stages = grade_series(&hold).expect("refused the flash and the hydrogen as two visits");
+    assert!(shares(&hold, &stages).contains("he_core (shown he_core)") == false, "the shown label named beside itself");
+    assert!(shares(&hold, &stages).contains("main_sequence (shown he_core)"), "the table hides the shown label: {}", shares(&hold, &stages));
+    assert!(grade_series(&read_shown(&hold)).unwrap_err().contains("jumped in he_core"), "the shown label no longer reads the held flash as a jump");
+    // A one-tick flip of the clock's stage inside a visit opens a visit of its own, under MIN_TICKS: not graded, the rest still is.
+    let mut flip = steady(40);
+    flip[20].banked = "he_core".to_string();
+    for s in flip[21..].iter_mut() {
+        s.age += 500.0;
+    }
+    let (_, visits) = tally(&flip).expect("the flipped series tallies");
+    let seen: Vec<(&str, usize)> = visits.iter().map(|v| (v.stage.as_str(), v.rates.len())).collect();
+    assert_eq!(seen, [("main_sequence", 20), ("he_core", 1), ("main_sequence", 18)], "a one-tick flip of `banked` is not a visit of its own");
+    assert!(grade_series(&flip).is_ok(), "graded a visit under MIN_TICKS");
+    // A tick with an age and no clock's stage is an error naming its step, never read off the shown label.
+    let none = Life { code: 0, summary: Value::Null, samples: Vec::new(), steps: 0, unbanked: Some(7) };
+    assert!(grade_banked(&none).unwrap_err().contains("step 7"), "accepted a tick with no clock's stage");
+    assert!(grade_banked(&Life { unbanked: None, ..none }).is_ok(), "refused a life whose ticks all carry the clock's stage");
+
     // Zero increments are no median: the positive ones are.
     let mut idle: Vec<Sample> = (0..40).map(|i| sample(i + 1, 1, "he_core", 7.0, 9000.0, 0.0)).collect();
     for (k, s) in idle[30..].iter_mut().enumerate() {
@@ -496,6 +617,7 @@ fn the_graders_refuse_a_falling_age_a_jump_and_a_clock_off_the_suns_life() {
 fn the_age_of_the_massive_star_never_falls_and_never_jumps_under_a_paint_and_an_erase() {
     graders_are_graded();
     let l = touched();
+    grade_banked(l).unwrap_or_else(|e| panic!("touch: {e}"));
     println!("touch: the edits: {:?}", grade_edits(&l.samples));
     match grade_edits(&l.samples) {
         Ok((rise, share)) => println!("touch: the paint raised X_H,c by {rise:.3}; the erase took {:.1} % of the mass", 100.0 * share),
@@ -511,6 +633,7 @@ fn the_sun_like_star_reaches_its_white_dwarf_reading_about_the_age_the_table_sum
     graders_are_graded();
     let cal = calibration();
     let l = life("sun", "sun", cal.preset_mass_sb.sun, None, "leave");
+    grade_banked(&l).unwrap_or_else(|e| panic!("sun: {e}"));
     let (stages, _) = tally(&l.samples).unwrap_or_else(|e| panic!("sun: {e}"));
     println!("sun: {} steps, exit {}; each stage's share of the age: {}", l.steps, l.code, shares(&l.samples, &stages));
     let age = grade_sun(&l.summary, l.code).unwrap_or_else(|e| panic!("sun: {e}"));

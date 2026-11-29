@@ -341,10 +341,8 @@ pub fn steps_back(stage: Stage, shown: Option<Stage>, ignited: bool) -> bool {
     if burning && past_iron {
         return true;
     }
-    if let (Some(r), Some(q)) = (ladder_rank(stage), shown.and_then(ladder_rank)) {
-        if stage != Stage::HeShell && r < q {
-            return true;
-        }
+    if shown.is_some_and(|q| ladder_holds(stage, q)) {
+        return true;
     }
     let rank = |s: Stage| match s {
         Stage::Cloud => Some(0),
@@ -358,6 +356,16 @@ pub fn steps_back(stage: Stage, shown: Option<Stage>, ignited: bool) -> bool {
         Some(Stage::FailedStar) => r == 0,
         Some(s) => rank(s).is_some_and(|q| r < q),
         None => false,
+    }
+}
+
+/// Whether the ladder alone keeps `stage` from showing while `shown` is shown (§0.5 [M0-D227]): both burning stages below
+/// iron_core, `stage` the lower rung and not he_shell. [`steps_back`] reads it, and so does [`ObjectStage::burning`] — the
+/// display holds the later label while the centre burns the earlier stage's fuel (§0.5 [M0-D228]).
+pub fn ladder_holds(stage: Stage, shown: Stage) -> bool {
+    match (ladder_rank(stage), ladder_rank(shown)) {
+        (Some(r), Some(q)) => stage != Stage::HeShell && r < q,
+        _ => false,
     }
 }
 
@@ -431,6 +439,23 @@ pub struct ObjectStage {
     /// does not step back ([`steps_back`]).
     pub shown: Option<Stage>,
     pub history: History,
+    /// How many frames in a row the raw stage has read what it reads now.
+    pub streak: u32,
+}
+
+impl ObjectStage {
+    /// The stage whose progress the age clock banks (§1.10.4 as §0.5 [M0-D228] reads it; the lead, «Clock follows the burn
+    /// (Recommended)»): the shown stage, except where the ladder alone holds the display above a burning stage the raw result
+    /// has read for the display hold's 3 frames — then that stage, the one the centre burns. The touched Massive shows he_core
+    /// over 11,600 steps of hydrogen burning after a 1.4 t.u. helium flash (tasks/M0-D228.md): he_core's helium rises there, so
+    /// a clock on the shown label earned nothing while main_sequence's hydrogen burned. Past iron_core no burning stage is
+    /// followed (§0.5 [M0-D201]: a collapsing core's mixed-in hydrogen is no main sequence), nor before a stage has shown.
+    pub fn burning(&self) -> Option<Stage> {
+        match self.shown {
+            Some(q) if self.streak >= HOLD && ladder_holds(self.raw, q) => Some(self.raw),
+            shown => shown,
+        }
+    }
 }
 
 struct State {
@@ -501,7 +526,7 @@ impl StageTracker {
 
     /// An object's stage after the last [`update`](StageTracker::update), none for an id not in that frame.
     pub fn stage(&self, id: u32) -> Option<ObjectStage> {
-        self.states.get(&id).map(|s| ObjectStage { raw: s.raw, shown: s.shown, history: s.history })
+        self.states.get(&id).map(|s| ObjectStage { raw: s.raw, shown: s.shown, history: s.history, streak: s.streak })
     }
 
     /// What the next frame reads, for the observers' snapshot (§0.5 [M0-D76]): per object its history (`ignited`, the last
@@ -1067,6 +1092,63 @@ mod tests {
         with_x(&mut iron, X_FE, 0.6);
         assert_eq!(shown_after(&mut t, &iron, 122.0, 10), Some(Stage::IronCore));
         assert_eq!(shown_after(&mut t, &he_shell, 132.0, 10), Some(Stage::IronCore), "he_shell past iron_core (§0.5 [M0-D201])");
+    }
+
+    #[test]
+    fn the_age_clock_banks_the_stage_the_ladder_holds_back() {
+        // §0.5 [M0-D228] (the lead, «Clock follows the burn (Recommended)»): where the ladder alone holds the display above a
+        // burning stage the raw result has read for 3 frames, the clock banks that stage; otherwise the shown one. The pattern
+        // of tasks/M0-D228.md: the touched Massive's main_sequence, a helium flash shown he_core, then hydrogen burning again.
+        let mut lit = cloud();
+        lit.l_group = [10.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+        lit.l_nuc = 10.0;
+        let mut he_core = lit.clone();
+        he_core.l_group[1] = 5.0;
+        he_core.x_c[X_H] = 0.7;
+        he_core.x_c[X_HE] = 0.3;
+        let mut o_burn = burning([0.0, 0.0, 0.0, 0.0, 5.0, 0.0, 0.0]);
+        o_burn.x_c[FUEL_O] = 0.1;
+        let he_shell = burning([0.0; 7]);
+        let mut iron = cloud();
+        with_x(&mut iron, X_FE, 0.6);
+        let banked = |t: &StageTracker| t.stage(1).unwrap().burning();
+        let mut t = StageTracker::new(M_CH);
+        shown_after(&mut t, &lit, 0.0, 2);
+        assert_eq!(banked(&t), None, "nothing shown yet: the clock waits");
+        assert_eq!(shown_after(&mut t, &lit, 2.0, 8), Some(Stage::MainSequence));
+        assert_eq!(banked(&t), Some(Stage::MainSequence));
+        assert_eq!(shown_after(&mut t, &he_core, 10.0, 10), Some(Stage::HeCore));
+        assert_eq!(banked(&t), Some(Stage::HeCore), "the flash: shown and banked he_core");
+        // Hydrogen burns again under the held he_core: 2 frames are the hold's, the 3rd banks main_sequence.
+        shown_after(&mut t, &lit, 20.0, 2);
+        assert_eq!(banked(&t), Some(Stage::HeCore), "2 frames of main_sequence's row: not yet held");
+        assert_eq!(shown_after(&mut t, &lit, 22.0, 1), Some(Stage::HeCore), "the display still holds he_core");
+        assert_eq!(banked(&t), Some(Stage::MainSequence), "3 frames: the clock banks the hydrogen that burns");
+        shown_after(&mut t, &he_core, 23.0, 1);
+        assert_eq!(banked(&t), Some(Stage::HeCore), "one frame of he_core's row: the shown stage, no other");
+        shown_after(&mut t, &lit, 24.0, 10);
+        assert_eq!(banked(&t), Some(Stage::MainSequence));
+        // A later rung shows: the clock follows it; the earlier rows under it are again the burning stage.
+        assert_eq!(shown_after(&mut t, &o_burn, 34.0, 10), Some(Stage::OBurn));
+        assert_eq!(banked(&t), Some(Stage::OBurn));
+        shown_after(&mut t, &he_core, 44.0, 10);
+        assert_eq!(banked(&t), Some(Stage::HeCore), "he_core's row under o_burn");
+        // he_shell shows beside the cores: no hold, shown and banked alike; under it main_sequence's row is banked.
+        assert_eq!(shown_after(&mut t, &he_shell, 54.0, 10), Some(Stage::HeShell));
+        assert_eq!(banked(&t), Some(Stage::HeShell));
+        shown_after(&mut t, &lit, 64.0, 10);
+        assert_eq!(banked(&t), Some(Stage::MainSequence), "main_sequence's row under he_shell");
+        // Past iron_core the shown stage alone (§0.5 [M0-D201]): a collapsing core's hydrogen earns no main sequence.
+        assert_eq!(shown_after(&mut t, &iron, 74.0, 10), Some(Stage::IronCore));
+        shown_after(&mut t, &lit, 84.0, 10);
+        assert_eq!(t.stage(1).unwrap().raw, Stage::MainSequence);
+        assert_eq!(banked(&t), Some(Stage::IronCore), "main_sequence's row past iron_core");
+        for (q, shown) in stage_order().into_iter().enumerate() {
+            for (r, s) in stage_order().into_iter().enumerate() {
+                let held = ladder_rank(s).zip(ladder_rank(shown)).is_some_and(|(a, b)| a < b) && s != Stage::HeShell;
+                assert_eq!(ladder_holds(s, shown), held, "{s:?} under {shown:?} ({r}, {q})");
+            }
+        }
     }
 
     #[test]

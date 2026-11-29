@@ -1,0 +1,16 @@
+tools_selftest · clean: proven by M0-D230 2026-11-29T11:57:08-05:00 (a run of the scope; fingerprint c22be1035aa7) - not re-run
+tools_selftest · plant tools-selftest-scratch · RED (proven: tools_selftest[scratch_copy]: 1 failed; tools_selftest[scratch_copy]: its own verdict NO-GO: 3 check(s) failed) · arm 1/9, 8 left
+tools_selftest · plant tools-selftest-box-list (case verify) · RED (proven: tools_selftest[verify]: 1 failed; tools_selftest[verify]: its own verdict NO-GO: 1 check(s) failed) · arm 2/9, 7 left
+tools_selftest · plant tools-selftest-arms-at-once (case verify) · RED (proven: tools_selftest[verify]: 1 failed; tools_selftest[verify]: its own verdict NO-GO: 4 check(s) failed) · arm 3/9, 6 left
+tools_selftest · plant tools-selftest-launch-records (case launch) · RED (proven: tools_selftest[launch]: 1 failed; tools_selftest[launch]: its own verdict NO-GO: 1 failure(s)) · arm 4/9, 5 left
+tools_selftest · plant tools-selftest-sigint (case verify) · RED (proven: tools_selftest[verify]: 1 failed; tools_selftest[verify]: its own verdict NO-GO: 1 check(s) failed) · arm 5/9, 4 left
+tools_selftest · plant redarm-runs-clean (case verify) · RED (proven: tools_selftest[verify]: 1 failed; tools_selftest[verify]: its own verdict NO-GO: 1 check(s) failed) · arm 6/9, 3 left
+tools_selftest · plant redarm-stale-record (case verify) · RED (proven: tools_selftest[verify]: 1 failed; tools_selftest[verify]: its own verdict NO-GO: 7 check(s) failed) · arm 7/9, 2 left
+tools_selftest · plant guard (case verify) · RED (proven: tools_selftest[verify]: 1 failed; tools_selftest[verify]: its own verdict NO-GO: 3 check(s) failed) · arm 8/9, 1 left
+tools_selftest · plant progress-step (case verify) · RED (proven: tools_selftest[verify]: 1 failed; tools_selftest[verify]: its own verdict NO-GO: 4 check(s) failed) · arm 9/9, 0 left
+redarm: 9 plants · 9 red · 0 green · 0 errors · scope tools_selftest · 43.18 s · 8 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-D230.tools_selftest.redarm.log
+=== GO ===
+
+real	0m43.473s
+user	0m48.968s
+sys	0m29.572s

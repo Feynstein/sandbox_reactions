@@ -82,6 +82,9 @@ pub struct Star {
     pub sink_mass: f64,
     pub raw: Option<&'static str>,
     pub shown: Option<&'static str>,
+    /// The stage the age clock banks this frame ([`sr_physics::observe::stages::ObjectStage::burning`], §0.5 [M0-D228]): the
+    /// shown one, or the burning stage the ladder holds the display above.
+    pub burning: Option<&'static str>,
     /// Its history's `ignited` flag (§1.9.4), for stage_order's grade (§0.5 [M0-D141]).
     pub ignited: bool,
     /// The tracker's id and the age clock's reading (§1.10.4; `None` before a stage has held or with no calibration embedded).
@@ -352,10 +355,11 @@ impl Watch {
                 RunEvent { step: at.step, sim_time: e.time, kind: e.kind.id(), object: e.object, detail }
             })
             .collect();
-        // The age clock, every frame on each object's displayed stage (§1.10.4): the frame's sim time stands for its wall time.
+        // The age clock, every frame on each object's displayed stage — the burning stage where the ladder holds the display
+        // above it (§1.10.4 as §0.5 [M0-D228] reads it) — the frame's sim time standing for its wall time.
         let stages = &self.stages;
         if let Some(r) = self.readouts.as_mut() {
-            r.ages.update(at.sim_time, at.sim_time, &objects, |id| stages.stage(id).and_then(|s| s.shown));
+            r.ages.update(at.sim_time, at.sim_time, &objects, |id| stages.stage(id).and_then(|s| s.burning()));
         }
         self.lives.retain(|id, _| objects.iter().any(|o| o.id == *id));
         self.remnants.retain(|id, _| objects.iter().any(|o| o.id == *id));
@@ -468,6 +472,7 @@ impl Watch {
             sink_mass: o.sink_mass,
             raw: state.map(|s| s.raw.id()),
             shown: state.and_then(|s| s.shown).map(Stage::id),
+            burning: state.and_then(|s| s.burning()).map(Stage::id),
             ignited: state.is_some_and(|s| s.history.ignited),
             id: o.id,
             age_years: self.readouts.as_ref().and_then(|r| r.ages.age(o.id)),

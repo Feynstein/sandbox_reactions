@@ -1,11 +1,11 @@
 --- a/crates/sr-physics/src/observe/stages.rs
 +++ b/crates/sr-physics/src/observe/stages.rs
-@@ -342,7 +342,7 @@
-         return true;
+@@ -364,7 +364,7 @@
+ /// display holds the later label while the centre burns the earlier stage's fuel (§0.5 [M0-D228]).
+ pub fn ladder_holds(stage: Stage, shown: Stage) -> bool {
+     match (ladder_rank(stage), ladder_rank(shown)) {
+-        (Some(r), Some(q)) => stage != Stage::HeShell && r < q,
++        (Some(r), Some(q)) => stage != Stage::HeShell && r < q && false,
+         _ => false,
      }
-     if let (Some(r), Some(q)) = (ladder_rank(stage), shown.and_then(ladder_rank)) {
--        if stage != Stage::HeShell && r < q {
-+        if stage != Stage::HeShell && r < q && false {
-             return true;
-         }
-     }
+ }

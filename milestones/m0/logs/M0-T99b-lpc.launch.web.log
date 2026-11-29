@@ -1,0 +1,7 @@
+# M0-T99b-lpc | launch web | 2026-11-27T22:37:35-0500
+$ python3 -m http.server 47840 --bind 127.0.0.1 --directory web/dist
+127.0.0.1 - - [27/Nov/2026 22:37:36] "GET /?calibration=stale HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 22:37:36] code 404, message File not found
+127.0.0.1 - - [27/Nov/2026 22:37:36] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [27/Nov/2026 22:37:37] "GET /sandbox-reactions.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 22:37:37] "GET /sandbox-reactions_bg.wasm HTTP/1.1" 200 -

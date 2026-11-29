@@ -160,8 +160,10 @@ impl Stars {
         self.last_sim = at.sim_time;
         let objects = self.tracker.update(&report(summary, self.world_width, sim_dt)).to_vec();
         self.stages.update(&objects, at.sim_time);
+        // The clock banks the shown stage, or the burning one the ladder holds the display above (§0.5 [M0-D228]).
+        let banked = |id: u32| self.stages.stage(id).and_then(|s| s.burning());
+        self.ages.update(at.sim_time, wall, &objects, banked);
         let shown = |id: u32| self.stages.stage(id).and_then(|s| s.shown);
-        self.ages.update(at.sim_time, wall, &objects, shown);
         self.remnants.retain(|id, _| objects.iter().any(|o| o.id == *id));
         for o in &objects {
             match shown(o.id).filter(|s| Ending::of_stage(*s).is_some()) {

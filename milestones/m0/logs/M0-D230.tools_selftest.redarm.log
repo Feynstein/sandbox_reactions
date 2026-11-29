@@ -1,0 +1,154 @@
+==== 2026-11-29T11:57:53-05:00 tools_selftest · clean: proven by M0-D230 2026-11-29T11:57:08-05:00 (a run of the scope; fingerprint c22be1035aa7) - not re-run
+==== 2026-11-29T11:57:12-05:00 tools_selftest · plant tools-selftest-scratch · a fresh scratch copy of the tree
+planted tools-selftest-scratch: tests/plants/tools-selftest-scratch.patch -> tools/pb/scratch_copy.sh
+== 2026-11-29T11:57:19-05:00 tools_selftest[plan] · task M0-D230 · box laserax-ai :: {python} tools/pb/plan.py selftest
+-- tools_selftest[plan] · exit=0 · 4.07 s
+selftest: checks=260 failed=0 warnings=0 · plants=80
+=== GO ===
+
+== 2026-11-29T11:57:23-05:00 tools_selftest[verify] · task M0-D230 · box laserax-ai :: {python} tools/pb/verify.py selftest
+-- tools_selftest[verify] · exit=0 · 17.70 s
+selftest: checks=391 · failed=0 · plants=166/166 red
+=== GO ===
+
+== 2026-11-29T11:57:41-05:00 tools_selftest[launch] · task M0-D230 · box laserax-ai :: {python} tools/pb/launch.py selftest
+-- tools_selftest[launch] · exit=0 · 3.72 s
+checks: 62, failures: 0
+=== GO ===
+
+== 2026-11-29T11:57:45-05:00 tools_selftest[review_page] · task M0-D230 · box laserax-ai :: {python} tools/pb/review_page.py selftest
+-- tools_selftest[review_page] · exit=0 · 1.02 s
+  read back verbatim from the report on disk after a served POST: 2/2 (JSON + text/plain beacon shape)
+  unknown capture id POST: HTTP 422, remarks.json + report unchanged; the unflagged capture's POST: HTTP 422
+  red arms: accept_unknown → red · memory_only → red · drop_outside → red · show_unflagged → red · raw_paths → red
+checks 45 · passed 45 · failed 0 · skipped 0
+=== GO ===
+
+== 2026-11-29T11:57:46-05:00 tools_selftest[status_page] · task M0-D230 · box laserax-ai :: {python} tools/pb/status_page.py selftest
+-- tools_selftest[status_page] · exit=0 · 1.17 s
+  block lists: the page's == the fixture's 6 · plan.py lint GO, blocks 6, Flow rows 6
+  round trip: 1 answered question(s) read back by poll after a served POST
+  red arms: own_parser → red · critical_ignored → red · rewrite_state → red · accept_unknown → red · no_lock → red
+checks 43 · passed 43 · failed 0
+=== GO ===
+
+== 2026-11-29T11:57:47-05:00 tools_selftest[content_gate] · task M0-D230 · box laserax-ai :: {python} tools/pb/content_gate.py selftest
+-- tools_selftest[content_gate] · exit=0 · 0.36 s
+checks: 87 · passed: 87 · failed: 0
+=== GO ===
+
+== 2026-11-29T11:57:47-05:00 tools_selftest[rung_record] · task M0-D230 · box laserax-ai :: {python} tools/pb/rung_record.py selftest
+-- tools_selftest[rung_record] · exit=0 · 0.11 s
+selftest: checks=73 passed=73 failed=0 · plants red 31/31
+=== GO ===
+
+== 2026-11-29T11:57:47-05:00 tools_selftest[capture_web] · task M0-D230 · box laserax-ai :: node tools/pb/capture_web.mjs selftest
+-- tools_selftest[capture_web] · exit=0 · 1.02 s
+NOTE no tools/pb/routes.json beside the tool: nothing of the project's to validate
+NOTE live tier NOT RUN (--live: a real browser, through the project's Playwright)
+selftest: checks=85 · failed=0 · plants=38 · live=0 · seconds=0.97
+=== GO ===
+
+== 2026-11-29T11:57:48-05:00 tools_selftest[switch] · task M0-D230 · box laserax-ai :: node tools/pb/switch.mjs selftest
+-- tools_selftest[switch] · exit=0 · 0.03 s
+selftest: checks=45 passed=45 failed=0 · plants red 13/13
+=== GO ===
+
+== 2026-11-29T11:57:48-05:00 tools_selftest[scratch_copy] · task M0-D230 · box laserax-ai :: bash tools/pb/scratch_copy.sh --selftest
+-- tools_selftest[scratch_copy] · exit=1 · 0.27 s
+checks=12 · passed=9 · failed=3
+FAIL no file of §A.7's 13 excluded folders is copied, top level or nested
+FAIL .venv and node_modules are symlinks to the source's
+FAIL PLANT `models` removed from the list → its two files appear → the leak check turns red
+=== NO-GO: 3 check(s) failed ===
+
+==== 2026-11-29T11:57:12-05:00 tools_selftest · plant tools-selftest-box-list · a fresh scratch copy of the tree
+planted tools-selftest-box-list: tests/plants/tools-selftest-box-list.patch -> tools/pb/verify.py
+== 2026-11-29T11:57:19-05:00 tools_selftest[verify] · task M0-D230 · box laserax-ai :: {python} tools/pb/verify.py selftest
+-- tools_selftest[verify] · exit=1 · 19.09 s
+FAILED:
+  a `box` list runs on each box it names and owes on every other (M0-D111): (['src/b.py'], True)
+selftest: checks=391 · failed=1 · plants=166/166 red
+=== NO-GO: 1 check(s) failed ===
+
+==== 2026-11-29T11:57:12-05:00 tools_selftest · plant tools-selftest-arms-at-once · a fresh scratch copy of the tree
+planted tools-selftest-arms-at-once: tests/plants/tools-selftest-arms-at-once.patch -> tools/pb/verify.py
+== 2026-11-29T11:57:19-05:00 tools_selftest[verify] · task M0-D230 · box laserax-ai :: {python} tools/pb/verify.py selftest
+-- tools_selftest[verify] · exit=1 · 18.75 s
+FAILED:
+  a run stopped by SIGKILL mid-command: its command's group gone within 5 s, the part file kept under its name, the log noting it, exit 137; the queued scope never started, no part left, its log (if any) NOT RUN (M0-D220): child 3921341 ended=True parts=[PosixPath('/tmp/pb-verify-fw_st89j/logs/T9.stop_sigkill.log.3921301.1.part')] queued=True '' rc=-9 out=''
+  arm_workers: never more than the scope's `arms_at_once` (M0-D108)
+  --redarm: an `arms_at_once: 1` scope's arms one at a time, its record says so (M0-D108): [('go', 1795971450.353333, 1795971450.503578), ('nogo', 1795971450.354692, 1795971450.504855), ('nogo', 1795971450.357731, 1795971450.507869)]
+  PLANT `arms_at_once` ignored: red - the arms side by side, the serial case sees them overlap: [('nogo', 1795971450.529608, 1795971450.679748), ('nogo', 1795971450.531883, 1795971450.682052)]
+selftest: checks=391 · failed=4 · plants=165/166 red
+=== NO-GO: 4 check(s) failed ===
+
+==== 2026-11-29T11:57:12-05:00 tools_selftest · plant tools-selftest-launch-records · a fresh scratch copy of the tree
+planted tools-selftest-launch-records: tests/plants/tools-selftest-launch-records.patch -> tools/pb/launch.py
+== 2026-11-29T11:57:19-05:00 tools_selftest[launch] · task M0-D230 · box laserax-ai :: {python} tools/pb/launch.py selftest
+-- tools_selftest[launch] · exit=1 · 6.08 s
+checks: 62, failures: 1
+FAIL 8 starts at once on one pid file: each GO, every record kept
+=== NO-GO: 1 failure(s) ===
+
+==== 2026-11-29T11:57:12-05:00 tools_selftest · plant tools-selftest-sigint · a fresh scratch copy of the tree
+planted tools-selftest-sigint: tests/plants/tools-selftest-sigint.patch -> tools/pb/verify.py
+== 2026-11-29T11:57:19-05:00 tools_selftest[verify] · task M0-D230 · box laserax-ai :: {python} tools/pb/verify.py selftest
+-- tools_selftest[verify] · exit=1 · 33.43 s
+FAILED:
+  a run handed SIGINT ignored still stops a hung command at its SIGINT, not 15 s on (M0-D125): .<scope>.log · record: loop_times.jsonl · tree 5006f00a34af
+FAILED:
+  a: timed out after 0.2 s · log logs/T9.a.log
+verify: 1 passed, 0 failed, 0 skipped · 1/2 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 15.20 s + loop 0.00 s · mode all · jobs 8 · box SELFBOX · python 3.12.3 · load 14.95->12.52 · base: none — every plant
+=== NO-GO: a: timed out after 0.2 s · log logs/T9.a.log ===
+
+selftest: checks=391 · failed=1 · plants=166/166 red
+=== NO-GO: 1 check(s) failed ===
+
+==== 2026-11-29T11:57:12-05:00 tools_selftest · plant redarm-runs-clean · a fresh scratch copy of the tree
+planted redarm-runs-clean: tests/plants/tools-selftest-redarm-runs-clean.patch -> tools/pb/verify.py
+== 2026-11-29T11:57:19-05:00 tools_selftest[verify] · task M0-D230 · box laserax-ai :: {python} tools/pb/verify.py selftest
+-- tools_selftest[verify] · exit=1 · 19.65 s
+FAILED:
+  through the CLI: --redarm before the scope's run refused, naming it; after it, the plant alone, the clean read; --with-clean the clean arm too (M0-D178): ['rc · clean · GO · arm 1/2, 1 left\nrc · plant b · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed) · arm 2/2, 0 left\nredarm: 1 plants · 1 red · 0 green · 0 errors · scope rc · 0.28 s · 2 arm(s) at a time · box SELFBOX · log logs/R12.rc.redarm.log\n=== GO ===\n', ' skipped (0 classes) · 0 never checked · 0 stale · 172 unclassified · 0 owed · 1 covered of 173 visible\nverify: 1 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 0.01 s · mode scope · jobs 8 · box SELFBOX · python 3.12.3 · load 13.26->13.26\n=== GO ===\n', 'rc · clean · GO · arm 1/2, 1 left\nrc · plant b · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed) · arm 2/2, 0 left\nredarm: 1 plants · 1 red · 0 green · 0 errors · scope rc · 0.32 s · 2 arm(s) at a time · box SELFBOX · log logs/R12.rc.redarm.log\n=== GO ===\n', 'rc · clean · GO · arm 1/2, 1 left\nrc · plant b · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed) · arm 2/2, 0 left\nredarm: 1 plants · 1 red · 0 green · 0 errors · scope rc · 0.31 s · 2 arm(s) at a time · box SELFBOX · log logs/R12.rc.redarm.log\n=== GO ===\n']
+selftest: checks=391 · failed=1 · plants=166/166 red
+=== NO-GO: 1 check(s) failed ===
+
+==== 2026-11-29T11:57:12-05:00 tools_selftest · plant redarm-stale-record · a fresh scratch copy of the tree
+planted redarm-stale-record: tests/plants/tools-selftest-redarm-stale-record.patch -> tools/pb/verify.py
+== 2026-11-29T11:57:19-05:00 tools_selftest[verify] · task M0-D230 · box laserax-ai :: {python} tools/pb/verify.py selftest
+-- tools_selftest[verify] · exit=1 · 19.00 s
+FAILED:
+  PLANT --redarm: a clean copy that is already red is NO-GO, its plants not run: ['plant diff: the patch plants/bug.patch does not apply: data.txt @@ -1 +1 @@: its old lines appear 0 times in the file, not once - an error, not a red']
+  PLANT the clean arm re-runs when a file the plants patch, outside `paths`, changed: ['par · clean: proven by Q1 2026-11-29T11:57:28-05:00 (its clean arm; fingerprint 6c2f7b5e6b45) - not re-run', 'par · plant p1 · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed) · arm 1/3, 2 left', 'par · plant p2 · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed) · arm 2/3, 1 left', 'par · plant p3 · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed) · arm 3/3, 0 left']
+  PLANT a clean arm skipped whatever the bytes: red - the moved-bytes case runs it: ('par · clean: proven by MUTANT 0 (x; fingerprint 6c2f7b5e6b45) - not re-run', 'par · clean: proven by Q1 2026-11-29T11:57:28-05:00 (its clean arm; fingerprint 6c2f7b5e6b45) - not re-run')
+  a clean arm that ran GO is reused: the next red-arm on the same bytes reads it, the plants only (M0-D178): (['par · clean: proven by Q1 2026-11-29T11:57:28-05:00 (its clean arm; fingerprint 6c2f7b5e6b45) - not re-run', 'par · plant p1 · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed) · arm 1/3, 2 left', 'par · plant p2 · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed) · arm 2/3, 1 left', 'par · plant p3 · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed) · arm 3/3, 0 left'], [('nogo', 1795971451.571813, 1795971451.72199), ('nogo', 1795971451.573098, 1795971451.723264), ('nogo', 1795971451.573339, 1795971451.723516)])
+  PLANT the clean proof: a whole green run on its own box, fingerprint and adapter; never a record from before the adapter, a `--case` or partly vouched run (M0-D178): (('RUN', 't2', 'a run of the scope'), ('GPU', 't5', 'a run of the scope'))
+  --redarm after a path of the scope was edited since its green run: refused, nothing run (a stale record): (None, ['rd · clean: proven by R2 2026-11-29T11:57:32-05:00 (a run of the scope; fingerprint 48b534b78b96) - not re-run', 'rd · plant p1 · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed) · arm 1/2, 1 left', 'rd · plant p2 · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed) · arm 2/2, 0 left'], [('nogo', 1795971452.278057, 1795971452.428183), ('nogo', 1795971452.279386, 1795971452.429539)])
+  --redarm --moved: a moved scope with no green run on these bytes - the campaign runs the clean arm, as before: ['m1 · clean: proven by Q17s 2026-11-29T11:57:33-05:00 (a run of the scope; fingerprint 032ff4a142ec) - not re-run', 'm1 · plant a · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed)', 'redarm: 1 plants · 1 red · 0 green · 0 errors · scope m1 · 0.02 s · 1 arm(s) at a time · box SELFBOX · log logs/Q18.m1.redarm.log', 'm2 · proven by Q17 2026-11-29T11:57:33-05:00 (fingerprint ec011906b5af) - not moved', 'far · owed on OTHERBOX (this box: SELFBOX) - swept there, never NO-GO here']
+selftest: checks=391 · failed=7 · plants=162/166 red
+=== NO-GO: 7 check(s) failed ===
+
+==== 2026-11-29T11:57:12-05:00 tools_selftest · plant guard · a fresh scratch copy of the tree
+planted guard: tests/plants/tools-selftest-guard.patch -> tools/pb/verify.py
+== 2026-11-29T11:57:19-05:00 tools_selftest[verify] · task M0-D230 · box laserax-ai :: {python} tools/pb/verify.py selftest
+-- tools_selftest[verify] · exit=1 · 33.37 s
+FAILED:
+  a run stopped by SIGTERM mid-command: its command's group gone within 5 s, the part file kept under its name, the log noting it, exit 143; the queued scope never started, no part left, its log (if any) NOT RUN (M0-D220): child 3921244 ended=False parts=[PosixPath('/tmp/pb-verify-2vnbom9i/logs/T9.stop_sigterm.log.3921219.1.part')] queued=True '' rc=143 out='=== NO-GO: stopped by SIGTERM - its commands stopped, their part files kept ===\n'
+  a run stopped by SIGINT mid-command: its command's group gone within 5 s, the part file kept under its name, the log noting it, exit 130; the queued scope never started, no part left, its log (if any) NOT RUN (M0-D220): child 3923194 ended=False parts=[PosixPath('/tmp/pb-verify-2vnbom9i/logs/T9.stop_sigint.log.3923075.1.part')] queued=True '' rc=130 out='=== NO-GO: stopped by SIGINT - its commands stopped, their part files kept ===\n'
+  a run stopped by SIGKILL mid-command: its command's group gone within 5 s, the part file kept under its name, the log noting it, exit 137; the queued scope never started, no part left, its log (if any) NOT RUN (M0-D220): child 3926553 ended=False parts=[PosixPath('/tmp/pb-verify-2vnbom9i/logs/T9.stop_sigkill.log.3926514.1.part')] queued=True '' rc=-9 out=''
+selftest: checks=391 · failed=3 · plants=166/166 red
+=== NO-GO: 3 check(s) failed ===
+
+==== 2026-11-29T11:57:25-05:00 tools_selftest · plant progress-step · a fresh scratch copy of the tree
+planted progress-step: tests/plants/tools-selftest-progress.patch -> tools/pb/verify.py
+== 2026-11-29T11:57:26-05:00 tools_selftest[verify] · task M0-D230 · box laserax-ai :: {python} tools/pb/verify.py selftest
+-- tools_selftest[verify] · exit=1 · 17.64 s
+FAILED:
+  a life's heartbeat: the last PB-PROGRESS step, its total from the finished run, an ETA by its step pace, the lives still to run at their past length (M0-D230): .. x · running 10m00s · 1 of 3 cases done · now x-touch · step 9,601 of ≈28,000 · ≈ 15m20s left by its step pace · 1 more at its past length: ≈ 2h45m left in all
+  ... a life with `of=?` says so and gives no ETA: .. x · running 10m00s · 1 of 3 cases done · now x-touch · step 9,601 of ? · no ETA - no finished run of this life on this box
+  `progress`: the newest part file of a live pid - a dead pid's leftover is never shown as running - through the heartbeat's line, the task and the time since its command began; read-only, whatever the terminal: {'counts': 'progress: 1 running', 'failures': [], 'lines': ['.. x · task T1 · running 10m01s · 1 of 3 cases done · now x-touch · step 9,601 of ≈28,000 · ≈ 15m20s left by its step pace · 1 more at its past length: ≈ 2h45m left in all'], 'nogo': None, 'data': {}}
+  PLANT a dead pid read as alive: red - its leftover part file shown as the running life: ['.. x · task T1 · running 10m01s · 1 of 3 cases done · now x-touch · step 101 of ≈28,000 · ≈ 23m15s left by its step pace · 1 more at its past length: ≈ 2h53m left in all']
+selftest: checks=391 · failed=4 · plants=165/166 red
+=== NO-GO: 4 check(s) failed ===
+

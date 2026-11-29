@@ -1522,6 +1522,17 @@ access date; "my arithmetic" and "opinion" keep the research reports' meaning.
     si_burn 3.6 → 10.5 t.u. against o_burn's 12.3, and the Sun-like's he_shell after si_burn stays — the lead at M0-V15,
     2026-11-26: «File a D (Recommended)»; at M0-D227, 2026-11-27: «Whole ladder (Recommended)», «Beside the cores
     (Recommended)».
+  - [M0-D228] §1.10.4's «φ is the current stage's progress» as [M0-D227] reads it (the shown stage) · **the age clock banks
+    the shown stage, save where the ladder alone holds the display above a burning stage whose row the raw result has read
+    for the display hold's 3 frames — then that stage, the one the centre burns (`ObjectStage::burning`); never past
+    iron_core ([M0-D201]), nothing before a stage shows; the display, the summary's stage list and `stage_durations_sb` keep
+    the shown stage** — amended in place in §1.10.4 · measured by M0-D228 on linux-pc's RTX 5090, 2026-11-29 (tasks/M0-D228.md,
+    logs/M0-D228.probe.log): the touched Massive's paint (step 7,032) sets off a 1.4 t.u. helium flash at the centre (X_He
+    0.396 → 0.008, X_C → 0.11, raw he_core 7,106 to ≈ 7,302), then burns hydrogen again under the held he_core until o_burn
+    (18,897); on the shown label the clock earned nothing for the hydrogen burned (age 5.5437 × 10⁶ → 5.5446 × 10⁶ yr from step
+    7,314 to 12,800, X_H,c 0.586 → 0.363) and G-AGE's he_core visit read the flash 19.5 × its median — the lead at M0-D228,
+    2026-11-29: «Clock follows the burn (Recommended)», «Filed as its own D (Recommended)» (G-AGE's visits read off the
+    clock's stage: M0-D229).
 - **0.6 Arithmetic corrections:** none.
 - **0.7 Words.** *cell* — one square of the ~~600 × 400~~ [M0-D203] 800 × 800 world (§2.8); *step* — one pass sequence P0–P9
   (§1.3.2); *rung* — a speed setting (§1.8); *object* — a connected body of gas (§1.9.2); *star* —
@@ -1892,7 +1903,8 @@ inspector, colours). The sandbox side must increase strictly (calibration fails 
 then translated.
 
 **1.10.4 Age → years: a stage clock** (TW-R7; D8). Each summary: age += max(Δφ, 0) · τ_s(M_suns),
-where φ is the current stage's progress: for a stage with a fuel (§1.9.3), φ = (X_f,c,start −
+where φ is the current stage's progress ([M0-D228]: the shown stage's, save the burning stage the ladder holds the
+display above, §0.5): for a stage with a fuel (§1.9.3), φ = (X_f,c,start −
 X_f,c) / (X_f,c,start − 10⁻³) (SP-E2's end of the main sequence at 10⁻³); for other stages,
 φ = sandbox time in the stage ÷ that stage's calibrated sandbox duration at this mass
 (`stage_durations_sb`, log-log in mass; 10 t.u. where unmeasured); remnant stages add

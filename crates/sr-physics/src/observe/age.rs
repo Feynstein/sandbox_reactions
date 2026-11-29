@@ -1,7 +1,8 @@
 //! The age clock (m0_contrat.md §1.10.4; M0-T73).
 //!
 //! Display only: the physics never reads it (G-WATCH). Each summary an object's age grows by `max(Δφ, 0) · τ_s(M_suns)`,
-//! φ the progress of the stage it shows. A stage with a fuel (§1.9.3: main_sequence H, he_core He, c_burn C, ne_burn Ne,
+//! φ the progress of the stage it shows — the caller passes [`super::stages::ObjectStage::burning`], which is the shown stage
+//! save where the ladder holds the display above the stage the centre burns (§0.5 [M0-D228]). A stage with a fuel (§1.9.3: main_sequence H, he_core He, c_burn C, ne_burn Ne,
 //! o_burn O, si_burn Si) measures φ = (X_f,c,start − X_f,c) / (X_f,c,start − 10⁻³); any other stage measures it in
 //! calibrated sandbox time (`stage_durations_sb`, 10 t.u. where unmeasured); a remnant stage adds 10⁸ years per t.u.
 //!
