@@ -85,6 +85,10 @@ pub struct Star {
     /// The stage the age clock banks this frame ([`sr_physics::observe::stages::ObjectStage::burning`], §0.5 [M0-D228]): the
     /// shown one, or the burning stage the ladder holds the display above.
     pub burning: Option<&'static str>,
+    /// §2.5.2 [M0-D165]'s burn clock at c, k ≥ 1 (exactly 1 under q_max; [`sr_physics::observe::Tracker::burn_clock`]): where
+    /// k > 1 the centre burns at its sound crossings' pace, not its fuel's law, and G-AGE leaves the tick ungraded for jumps
+    /// (§0.5 [M0-D231]).
+    pub burn_clock: f64,
     /// Its history's `ignited` flag (§1.9.4), for stage_order's grade (§0.5 [M0-D141]).
     pub ignited: bool,
     /// The tracker's id and the age clock's reading (§1.10.4; `None` before a stage has held or with no calibration embedded).
@@ -473,6 +477,7 @@ impl Watch {
             raw: state.map(|s| s.raw.id()),
             shown: state.and_then(|s| s.shown).map(Stage::id),
             burning: state.and_then(|s| s.burning()).map(Stage::id),
+            burn_clock: self.tracker.burn_clock(o),
             ignited: state.is_some_and(|s| s.history.ignited),
             id: o.id,
             age_years: self.readouts.as_ref().and_then(|r| r.ages.age(o.id)),

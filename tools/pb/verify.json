@@ -976,7 +976,7 @@
       ]
     },
     "age": {
-      "desc": "The age clock over a touched life (contract §5.4's G-AGE; M0-T107; ⏱, R12): crates/sr-engine/tests/gpu/age.rs — `bash tests/gpu.sh age physics`, three cases (expected 3): the graders on hand-made values (a falling age, a jump, a clock off the Sun's life, a short visit, another object's clock, the Sun-like reading either side of its factor, the paint and the erase each refused when they did not land); the Massive preset under scenes/age_touch.json (twelve radius-20 hydrogen paints of 8 frames at the core when X_H,c first falls under 0.5, then sixteen radius-40 erase disks at 100 cells and two at 80 when it first falls under 0.3, ≈ 32 % of the mass) to its ending, through `run_scene_captured`'s progress hook; and the Sun-like preset to its white dwarf. Pass: the age (`Tick::star.age_years`, the Watch's AgeClock) never decreases between two ticks of one object across the whole life; before the first core_collapse tick no increment (years per t.u. between ticks, banked to the earlier tick's stage) is over 10 × the median of its visit of its stage (the lead's reading, 2026-11-19: «Per-visit, to core collapse»; the stage-wide ratio is printed beside it, never graded); the paint raised X_H,c at least 0.02 (the clock's Δφ < 0 exercised) and the erase took at least 20 % of the mass; the Sun-like life's white dwarf reads `age_years` within a factor 1.5 of 1.21 × 10¹⁰ years in summary.json; each stage's share of the age is printed (the adversarial reading). Fail: NO-GO. The lives are long — the touched Massive's about 28,000 steps and 6 minutes, the Sun-like's about 179,000 steps and over 10 minutes — so the lead's run, `timeout_s` 21,600. Plant phi-unclamped (§5.4: Δφ < 0 not clamped in the clock). Paths: its own test, the edits file, `tests/gpu.sh` and the plant — not crates/** (R12).",
+      "desc": "The age clock over a touched life (contract §5.4's G-AGE; M0-T107; ⏱, R12): crates/sr-engine/tests/gpu/age.rs — `bash tests/gpu.sh age physics`, three cases (expected 3): the graders on hand-made values (a falling age, a jump, a clock off the Sun's life, a short visit, another object's clock, the Sun-like reading either side of its factor, the paint and the erase each refused when they did not land); the Massive preset under scenes/age_touch.json (twelve radius-20 hydrogen paints of 8 frames at the core when X_H,c first falls under 0.5, then sixteen radius-40 erase disks at 100 cells and two at 80 when it first falls under 0.3, ≈ 32 % of the mass) to its ending, through `run_scene_captured`'s progress hook; and the Sun-like preset to its white dwarf. Pass: the age (`Tick::star.age_years`, the Watch's AgeClock) never decreases between two ticks of one object across the whole life; before the first core_collapse tick no increment (years per t.u. between ticks, banked to the earlier tick's stage) is over 10 × the median of its visit of its stage (the lead's reading, 2026-11-19: «Per-visit, to core collapse»; the stage-wide ratio is printed beside it, never graded; M0-D232: an increment whose earlier tick has `burn_clock` > 1, §2.5.2's burn clock at c, is not tested for a jump — still in its visit's median and share, printed as skipped); the paint raised X_H,c at least 0.02 (the clock's Δφ < 0 exercised) and the erase took at least 20 % of the mass; the Sun-like life's white dwarf reads `age_years` within a factor 1.5 of 1.21 × 10¹⁰ years in summary.json; each stage's share of the age is printed (the adversarial reading). Fail: NO-GO. The lives are long — the touched Massive's about 28,000 steps and 6 minutes, the Sun-like's about 179,000 steps and over 10 minutes — so the lead's run, `timeout_s` 21,600. Plant phi-unclamped (§5.4: Δφ < 0 not clamped in the clock); plant burn-clock-skips-all (M0-D232: the grader skips every increment). Paths: its own test, the edits file, `tests/gpu.sh` and the plant — not crates/** (R12).",
       "cmd": "bash tests/gpu.sh age physics",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
@@ -987,12 +987,17 @@
         "crates/sr-engine/tests/gpu/age.rs",
         "scenes/age_touch.json",
         "tests/gpu.sh",
-        "tests/plants/phi-unclamped.patch"
+        "tests/plants/phi-unclamped.patch",
+        "tests/plants/burn-clock-skips-all.patch"
       ],
       "plants": [
         {
           "id": "phi-unclamped",
           "patch": "tests/plants/phi-unclamped.patch"
+        },
+        {
+          "id": "burn-clock-skips-all",
+          "patch": "tests/plants/burn-clock-skips-all.patch"
         }
       ]
     },

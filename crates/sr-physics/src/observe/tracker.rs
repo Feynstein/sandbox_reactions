@@ -80,7 +80,8 @@ const R_ACC_MIN: f64 = 2.0;
 
 /// What the tracker needs of the constants: Σ_obj and the block edge (§2.7), G (§2.1), the light speed c_sb of the
 /// accretion radius (§2.6), the wisp mass (§1.9.2), and the burning at c (§0.5 [M0-D169]): each enabled record's group, q and
-/// rate law, and the ladder's temperatures T_H … T_Si by group.
+/// rate law, and the ladder's temperatures T_H … T_Si by group; and the burn clock at c (§0.5 [M0-D231]): K_burn and each
+/// species' (Z + 1)/A, 1/μ's weights (§1.5).
 #[derive(Clone, Debug, PartialEq)]
 pub struct TrackerConfig {
     pub sigma_obj: f64,
@@ -90,6 +91,8 @@ pub struct TrackerConfig {
     pub wisp_mass: f64,
     pub burning: Vec<(usize, f64, Omega)>,
     pub ladder: [f64; 6],
+    pub burn_k: f64,
+    pub inv_mu: [f64; 10],
 }
 
 /// The free neutrons' index in §1.5's order (a block's `species`, an object's `x_c`).
@@ -101,13 +104,14 @@ const LADDER_KEYS: [&str; 6] = ["t_h", "t_he", "t_c", "t_ne", "t_o", "t_si"];
 impl TrackerConfig {
     /// `physics`' Σ_obj, block edge and c_sb, G = 1, wisps under 1 % of `sun_mass` (calibration's `preset_mass_sb.sun`).
     pub fn from_physics(physics: &Physics, sun_mass: f64) -> TrackerConfig {
+        let elements = Elements::shipped().expect("the shipped elements load");
         TrackerConfig {
             sigma_obj: physics.get("sigma_obj").expect("sigma_obj is a physics.json key"),
             block: physics.get("block").expect("block is a physics.json key") as u32,
             g: 1.0,
             c_sb: physics.get("c_sb").expect("c_sb is a physics.json key"),
             wisp_mass: WISP_FRACTION * sun_mass,
-            burning: Reactions::shipped(&Elements::shipped().expect("the shipped elements load"), physics)
+            burning: Reactions::shipped(&elements, physics)
                 .expect("the shipped reactions load against the run's physics")
                 .records()
                 .iter()
@@ -115,6 +119,11 @@ impl TrackerConfig {
                 .map(|r| (GROUPS.iter().position(|g| *g == r.group).expect("a record books into a §1.9.1 group"), r.q(physics), Omega::new(r)))
                 .collect(),
             ladder: LADDER_KEYS.map(|k| physics.get(k).expect("the ladder's temperatures are physics.json keys")),
+            burn_k: physics.get("burn_k").expect("burn_k is a physics.json key"),
+            inv_mu: std::array::from_fn(|i| {
+                let s = &elements.species()[i];
+                (f64::from(s.z) + 1.0) / f64::from(s.a)
+            }),
         }
     }
 
@@ -225,6 +234,28 @@ impl Tracker {
     /// The objects after the last [`update`](Tracker::update), by id.
     pub fn objects(&self) -> &[Object] {
         &self.objects
+    }
+
+    /// §2.5.2 [M0-D165]'s clock ratio at an object's c (§0.5 [M0-D231]): k = q̇/q_max where the specific heating q̇ = Σ_r q_r ω_r
+    /// at (Σ_c, X_c, T_c) — every enabled record by its own law, with no ladder gate, as P6 burns the cell — passes
+    /// q_max = ε_th c_s / K_burn (ε_th = T_c/μ_c, c_s = √(2ε_th)); else exactly 1, and 1 with K_burn = 0 or no gas at c. Where
+    /// k > 1 the centre burns at its sound crossings' pace, not at its fuel's law (the touched Massive after its helium flash,
+    /// M0-D231: k 5,807 → 1 over steps 7,286–7,406): G-AGE leaves such a tick ungraded for jumps (§5.4).
+    pub fn burn_clock(&self, o: &Object) -> f64 {
+        let c = &self.config;
+        let inv_mu: f64 = c.inv_mu.iter().zip(&o.x_c).map(|(w, x)| w * x).sum();
+        if c.burn_k <= 0.0 || inv_mu <= 0.0 || o.t_c <= 0.0 || o.sigma_c <= 0.0 {
+            return 1.0;
+        }
+        let y_e = electron_fraction(&o.x_c);
+        let qdot: f64 = c.burning.iter().map(|(_, q_r, omega)| q_r * omega.omega(o.sigma_c, &o.x_c, o.t_c, y_e)).sum();
+        let eps_th = o.t_c * inv_mu;
+        let q_max = eps_th * (2.0 * eps_th).sqrt() / c.burn_k;
+        if qdot > q_max {
+            qdot / q_max
+        } else {
+            1.0
+        }
     }
 
     /// A frame's report in: its objects out, by id. Every id is new or inherited by §1.9.2's rule, never reused.
@@ -818,7 +849,17 @@ mod tests {
     use super::*;
 
     fn cfg() -> TrackerConfig {
-        TrackerConfig { sigma_obj: 1e-3, block: 4, g: 1.0, c_sb: 400.0, wisp_mass: WISP_FRACTION * SUN_MASS_NOMINAL, burning: vec![], ladder: [0.0; 6] }
+        TrackerConfig {
+            sigma_obj: 1e-3,
+            block: 4,
+            g: 1.0,
+            c_sb: 400.0,
+            wisp_mass: WISP_FRACTION * SUN_MASS_NOMINAL,
+            burning: vec![],
+            ladder: [0.0; 6],
+            burn_k: 0.0,
+            inv_mu: [0.0; 10],
+        }
     }
 
     /// An empty report of `cols` × `rows` blocks over a world as wide as the box, one sim time unit.
@@ -1410,6 +1451,48 @@ mod tests {
         let mut old = snap;
         old.as_object_mut().unwrap().remove("q_c");
         assert_eq!(Object::restore(&old), Ok(Object { q_c: [0.0; 7], ..o[0].clone() }));
+    }
+
+    #[test]
+    fn the_burn_clock_at_c_is_p6_s_ratio_there() {
+        // §0.5 [M0-D231]: k = q̇/q_max at c, by §2.5.2 [M0-D165]'s rule. Two frames of the touched Massive (M0-D231's probe,
+        // RTX 5090): step 7,326, the hot centre after the helium flash, on the clock (k ≈ 160 by hand); step 7,436, cooled,
+        // off it (exactly 1).
+        let physics = Physics::shipped().unwrap();
+        let config = TrackerConfig::from_physics(&physics, SUN_MASS_NOMINAL);
+        let reactions = Reactions::shipped(&Elements::shipped().unwrap(), &physics).unwrap();
+        let k_burn = physics.get("burn_k").unwrap();
+        // §1.5's (A, Z), typed here and not read from the registry.
+        const AZ: [(f64, f64); 10] =
+            [(1.0, 1.0), (4.0, 2.0), (12.0, 6.0), (16.0, 8.0), (20.0, 10.0), (24.0, 12.0), (28.0, 14.0), (32.0, 16.0), (56.0, 26.0), (1.0, 0.0)];
+        let hand = |sigma: f64, t: f64, x: &[f64; 10]| -> f64 {
+            let y_e = electron_fraction(x);
+            let qdot: f64 = reactions.records().iter().filter(|r| r.enabled).map(|r| r.q(&physics) * Omega::new(r).omega(sigma, x, t, y_e)).sum();
+            let eps = t * AZ.iter().zip(x).map(|((a, z), xi)| xi * (z + 1.0) / a).sum::<f64>();
+            let q_max = eps * (2.0 * eps).sqrt() / k_burn;
+            if qdot > q_max { qdot / q_max } else { 1.0 }
+        };
+        let tracker = Tracker::new(config.clone());
+        let hot = Object {
+            sigma_c: 8.374619,
+            t_c: 145.695923,
+            x_c: [0.58184457, 0.00853167, 0.08456845, 0.32335141, 0.00098904, 0.00025378, 0.00032295, 0.00013803, 6.4454e-8, 0.0],
+            ..Object::default()
+        };
+        let k = tracker.burn_clock(&hot);
+        assert!((100.0..300.0).contains(&k), "k {k} at the flash's hot centre (≈ 160 by hand)");
+        assert!((k - hand(hot.sigma_c, hot.t_c, &hot.x_c)).abs() <= 1e-12 * k, "k {k} against the hand ratio");
+        let cool = Object {
+            sigma_c: 3.627154,
+            t_c: 75.41468,
+            x_c: [0.56669247, 0.02252925, 0.08114871, 0.32767513, 0.00109966, 0.00028356, 0.00040015, 0.00017099, 9.1514e-8, 0.0],
+            ..Object::default()
+        };
+        assert_eq!(hand(cool.sigma_c, cool.t_c, &cool.x_c), 1.0, "the cooled centre is under q_max by hand");
+        assert_eq!(tracker.burn_clock(&cool), 1.0, "a centre under q_max reads exactly 1");
+        // K_burn 0 turns the clock off; a lone sink (no gas at c) reads 1.
+        assert_eq!(Tracker::new(TrackerConfig { burn_k: 0.0, ..config }).burn_clock(&hot), 1.0);
+        assert_eq!(tracker.burn_clock(&Object::default()), 1.0);
     }
 
     /// A sink at (`x`, `y`) moving at (`vx`, `vy`).

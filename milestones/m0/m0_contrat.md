@@ -1533,6 +1533,16 @@ access date; "my arithmetic" and "opinion" keep the research reports' meaning.
     7,314 to 12,800, X_H,c 0.586 → 0.363) and G-AGE's he_core visit read the flash 19.5 × its median — the lead at M0-D228,
     2026-11-29: «Clock follows the burn (Recommended)», «Filed as its own D (Recommended)» (G-AGE's visits read off the
     clock's stage: M0-D229).
+  - [M0-D231] §5.4's G-AGE «no summary adds more than 10 × its stage's median increment» · **a summary whose interval starts
+    with the centre on the burn clock (§2.5.2 [M0-D165]: k = q̇/q_max > 1 at c, the tick's `burn_clock`) is not graded for a
+    jump — the 10 × and the visit's median stand for every other; «never decreases» still reads every summary** — amended in
+    place in §5.4 · measured by M0-D231 on linux-pc's RTX 5090, 2026-11-30 (tasks/M0-D231.md, logs/M0-D231.probe.log): after
+    the touched Massive's helium flash the clock banks main_sequence from step 7,303, and the centre (one cell throughout,
+    T_c 158 against 92 before the flash) burns hydrogen at the burn clock's pace — observed against law ÷ k 0.94–1.08, k
+    5,807 → 1 over steps 7,286–7,406 — 0.586 → 0.568 in 0.75 t.u., 2.6 × 10⁵ yr at 3.5–5.5 × 10⁵ yr per t.u.; the core then
+    cools and spreads (T_c 30, Σ_c 1.6 at 7,600), the rate falls to 2 × 10³ and sets the visit's median (1.75 × 10⁴), so the
+    burst read 22.7 × — burning, not mixing (the composition budget at c closes on H → He and C_alpha) — the lead at M0-D231,
+    2026-11-30: «Skip burn-clock ticks (Recommended)» (the grader reads `burn_clock`: M0-D232).
 - **0.6 Arithmetic corrections:** none.
 - **0.7 Words.** *cell* — one square of the ~~600 × 400~~ [M0-D203] 800 × 800 world (§2.8); *step* — one pass sequence P0–P9
   (§1.3.2); *rung* — a speed setting (§1.8); *object* — a connected body of gas (§1.9.2); *star* —
@@ -2980,7 +2990,8 @@ over 10 minutes on the Quadro (§6.4). A row's scripted edits come from an edits
   construction*. Scope `readouts`. Plant `anchor-reverse`: two mass anchors swapped.
 - **G-AGE · the age clock** (TW-R7). Over the Massive preset's life with G-TOUCH-style edits (paint
   +50 % hydrogen onto the core at X_H,c = 0.5; erase 30 % of the envelope later) the age never
-  decreases and no summary adds more than 10 × its stage's median increment; the Sun-like preset
+  decreases and no summary adds more than 10 × its stage's median increment ([M0-D231]: save one whose interval starts
+  with the centre on the burn clock, k > 1 at c, §2.5.2 [M0-D165]); the Sun-like preset
   reaches its white-dwarf stage reading within a factor 1.5 of 1.21 × 10¹⁰ years (the τ_s sum at
   1 Sun, §1.10.4; SP's ~11 Gyr arithmetic). *By construction* and by calibration. Scope `age` ⏱.
   Plant `phi-unclamped`: Δφ < 0 not clamped.

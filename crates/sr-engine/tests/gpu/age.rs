@@ -26,7 +26,11 @@
 //!   main_sequence shown again for the collapsing remnant at X_H,c ≈ 0.1, earning ~100 × the main sequence's rate), so one median
 //!   over a whole stage reads 5,572 × there; it is printed beside the graded reading, never graded. A visit with fewer than
 //!   [`MIN_TICKS`] increments is not graded; a visit's median is of its positive increments when that is 0; no increment of it is
-//!   over [`JUMP`] × that median.
+//!   over [`JUMP`] × that median — save one whose interval starts at a tick with the centre on the burn clock (§0.5 [M0-D231]:
+//!   `Star::burn_clock` > 1, §2.5.2 [M0-D165]'s k = q̇/q_max at c; the earlier tick, the one the interval is banked to), which is
+//!   not tested for a jump: the hot centre left by a helium flash burns hydrogen at the burn clock's pace and then slows ~200-fold
+//!   (measured, tasks/M0-D231.md). That increment still counts toward its visit's median and its stage's share; the case prints
+//!   how many it skipped and over which steps. The Watch's `burn_clock` is read, never recomputed here.
 //! - **The Sun-like age** is read at the ending, after the remnant held `ending_hold` (§0.5 [M0-D95]): the remnant's 10⁸ years
 //!   per t.u. are in it (about 10⁹ years), well inside the factor 1.5.
 //! - Each case prints each stage's share of the age, so a clock that ignores the measured stage durations and still lands on
@@ -72,6 +76,8 @@ struct Sample {
     age: f64,
     mass: f64,
     x_h_c: f64,
+    /// `Star::burn_clock` (§0.5 [M0-D231]): k ≥ 1 at c, > 1 while the centre is on the burn clock.
+    burn_clock: f64,
 }
 
 /// Where a life's progress file sits (M0-D230): `build/progress/age-<id>.txt`, `<steps> <seconds>` of its last finished run — what
@@ -139,6 +145,7 @@ fn life(id: &str, preset: &str, mass: f64, edits: Option<&str>, edge: &str) -> L
             age,
             mass: star.mass,
             x_h_c: star.x_h_c,
+            burn_clock: star.burn_clock,
         });
         if ticks.is_multiple_of(200) {
             println!("PB-PROGRESS age-{id} step={} of={of}", t.step);
@@ -160,10 +167,10 @@ fn life(id: &str, preset: &str, mass: f64, edits: Option<&str>, edge: &str) -> L
     if let Some(dir) = std::env::var_os("SR_AGE_DUMP") {
         let rows: String = samples
             .iter()
-            .map(|s| format!("{},{:.9},{},{},{},{:.9e},{:.6},{:.6}\n", s.step, s.sim_time, s.id, s.stage, s.banked, s.age, s.mass, s.x_h_c))
+            .map(|s| format!("{},{:.9},{},{},{},{:.9e},{:.6},{:.6},{:.6e}\n", s.step, s.sim_time, s.id, s.stage, s.banked, s.age, s.mass, s.x_h_c, s.burn_clock))
             .collect();
         let path = std::path::Path::new(&dir).join(format!("{id}.csv"));
-        let _ = std::fs::write(&path, format!("step,sim_time,id,stage,banked,age_years,mass_sb,x_h_c\n{rows}"));
+        let _ = std::fs::write(&path, format!("step,sim_time,id,stage,banked,age_years,mass_sb,x_h_c,burn_clock\n{rows}"));
     }
     // The life ended: its step count and seconds, for the next run's `of=` and ETA (a failed write costs the display only).
     let file = progress_file(id);
@@ -209,6 +216,10 @@ struct StageAge {
     /// graded), and the largest increment over the median of all the stage's increments (printed, never graded).
     worst_visit: f64,
     worst_stage: f64,
+    /// The increments of a graded visit the jump test skipped (§0.5 [M0-D231]: the interval starts on the burn clock), as the
+    /// (earlier tick's step, later tick's step) of each, and how many of them were over [`JUMP`] × their visit's median.
+    skipped: Vec<(u64, u64)>,
+    skipped_over: usize,
 }
 
 /// One visit: consecutive ticks of one object whose clock's stage is one — the run of increments the clock banked to that stage.
@@ -219,6 +230,10 @@ struct Visit {
     shown: Vec<String>,
     rates: Vec<f64>,
     steps: Vec<u64>,
+    /// The step of the earlier tick of each increment (the later one is in `steps`).
+    starts: Vec<u64>,
+    /// Per increment: its interval starts at a tick with the centre on the burn clock (`burn_clock` > 1): not tested for a jump.
+    clocked: Vec<bool>,
 }
 
 /// The median an increment is bound by: the median of the increments, of the positive ones when that is 0, `None` when none is.
@@ -266,7 +281,7 @@ fn tally(samples: &[Sample]) -> Result<(BTreeMap<String, StageAge>, Vec<Visit>),
         let rate = (b.age - a.age) / dt;
         entry.rates.push(rate);
         if open.as_ref() != Some(&(a.id, a.banked.clone())) {
-            visits.push(Visit { stage: a.banked.clone(), shown: Vec::new(), rates: Vec::new(), steps: Vec::new() });
+            visits.push(Visit { stage: a.banked.clone(), shown: Vec::new(), rates: Vec::new(), steps: Vec::new(), starts: Vec::new(), clocked: Vec::new() });
             open = Some((a.id, a.banked.clone()));
         }
         let v = visits.last_mut().expect("a visit is open");
@@ -275,6 +290,8 @@ fn tally(samples: &[Sample]) -> Result<(BTreeMap<String, StageAge>, Vec<Visit>),
         }
         v.rates.push(rate);
         v.steps.push(b.step);
+        v.starts.push(a.step);
+        v.clocked.push(a.burn_clock > 1.0);
     }
     Ok((stages, visits))
 }
@@ -303,7 +320,11 @@ fn grade_series(samples: &[Sample]) -> Result<BTreeMap<String, StageAge>, String
         let Some(m) = bound_median(&v.rates) else { continue };
         let entry = stages.get_mut(&v.stage).expect("a visit's stage is tallied");
         entry.worst_visit = entry.worst_visit.max(v.rates.iter().copied().fold(0.0, f64::max) / m);
-        if let Some(i) = v.rates.iter().position(|r| *r > JUMP * m) {
+        for (i, _) in v.clocked.iter().enumerate().filter(|(_, c)| **c) {
+            entry.skipped.push((v.starts[i], v.steps[i]));
+            entry.skipped_over += usize::from(v.rates[i] > JUMP * m);
+        }
+        if let Some(i) = (0..v.rates.len()).find(|i| !v.clocked[*i] && v.rates[*i] > JUMP * m) {
             let shown = if v.shown.is_empty() { String::new() } else { format!(" (shown {})", v.shown.join(", ")) };
             return Err(format!(
                 "the age jumped in {}{shown} at step {}: {:.4e} years per t.u., {:.1} × the median {m:.4e} of this visit of the stage (bound {JUMP} ×)",
@@ -337,8 +358,14 @@ fn shares(samples: &[Sample], stages: &BTreeMap<String, StageAge>) -> String {
                 }
             }
             let shown = if shown.is_empty() { String::new() } else { format!(" (shown {})", shown.join(", ")) };
+            let skipped = match (s.skipped.first(), s.skipped.last()) {
+                (Some(first), Some(last)) => {
+                    format!(", {} increments on the burn clock skipped over steps {}–{}, {} of them over {JUMP} ×", s.skipped.len(), first.0, last.1, s.skipped_over)
+                }
+                _ => String::new(),
+            };
             format!(
-                "{name}{shown}: {:.3e} yr = {:.2} % (worst {:.1} × its visit's median, {:.1} × the stage's)",
+                "{name}{shown}: {:.3e} yr = {:.2} % (worst {:.1} × its visit's median, {:.1} × the stage's{skipped})",
                 s.gained,
                 100.0 * s.gained / total,
                 s.worst_visit,
@@ -417,7 +444,7 @@ fn touched() -> &'static Life {
 }
 
 fn sample(step: u64, id: u32, stage: &str, age: f64, mass: f64, x_h_c: f64) -> Sample {
-    Sample { step, sim_time: step as f64, id, stage: stage.to_string(), banked: stage.to_string(), age, mass, x_h_c }
+    Sample { step, sim_time: step as f64, id, stage: stage.to_string(), banked: stage.to_string(), age, mass, x_h_c, burn_clock: 1.0 }
 }
 
 /// A sample whose clock banks `banked` while the display shows `shown` (the ladder holding a label over a burning stage).
@@ -475,6 +502,41 @@ fn graders_are_graded() {
     };
     assert!(grade_series(&banked(10.0)).is_ok(), "refused a banked remainder of 3 × the median");
     assert!(grade_series(&banked(150.0)).unwrap_err().contains("jumped in main_sequence"), "accepted a banked jump of 30 ×");
+    // M0-D231's pattern: a 20 × burst on the burn clock (the hot centre a helium flash leaves) is not tested for a jump; the same
+    // burst off the clock is. The interval is read off its earlier tick's `burn_clock` (the one it is banked to), never the later's.
+    let burst = |clock_at: usize, clock: f64| -> Vec<Sample> {
+        let mut v = steady(40);
+        for s in v[25..].iter_mut() {
+            s.age += 500.0;
+        }
+        v[clock_at].burn_clock = clock;
+        v
+    };
+    let on_clock = grade_series(&burst(24, 50.0)).expect("refused a 20 × burst whose interval starts on the burn clock");
+    let table = shares(&burst(24, 50.0), &on_clock);
+    assert!(table.contains("1 increments on the burn clock skipped over steps 25–26, 1 of them over 10 ×"), "the skipped increment is not printed: {table}");
+    assert!(grade_series(&burst(24, 1.0)).unwrap_err().contains("jumped"), "accepted a 20 × burst with the centre off the burn clock");
+    assert!(grade_series(&burst(25, 50.0)).unwrap_err().contains("jumped"), "skipped an increment by the burn clock of its later tick");
+    assert!(shares(&steady(40), &grade_series(&steady(40)).unwrap()).contains("skipped") == false, "a series off the clock prints a skip");
+    // The age falling on the burn clock is still red: «never decreases» reads every tick.
+    let mut fall_clock = steady(40);
+    fall_clock[20].age -= 50.0;
+    fall_clock[19].burn_clock = 50.0;
+    fall_clock[20].burn_clock = 50.0;
+    assert!(grade_series(&fall_clock).unwrap_err().contains("fell"), "accepted an age that fell on the burn clock");
+    // A skipped increment still counts toward its visit's median: 25 increments of 100 on the clock, one of 100 off it and 13 of 5
+    // make a median of 100 (the off-clock 100 passes); a median read off the unskipped ones (5) would call it a 20 × jump.
+    let mut age = 0.0;
+    let mut median_kept: Vec<Sample> = Vec::new();
+    for i in 0..40usize {
+        let mut s = sample(i as u64 + 1, 1, "main_sequence", age, 9000.0, 0.6);
+        s.burn_clock = if i < 25 { 50.0 } else { 1.0 };
+        age += if i < 26 { 100.0 } else { 5.0 };
+        median_kept.push(s);
+    }
+    assert!(grade_series(&median_kept).is_ok(), "took the skipped increments out of the visit's median");
+    // The skip is by `burn_clock` > 1: a hair over 1 is on the clock (exactly 1, under q_max, is off it: `burst(24, 1.0)` above).
+    assert!(grade_series(&burst(24, 1.0 + 1e-9)).is_ok(), "read a burn clock over 1 as off the clock");
     // A rate that drifts (the mass changed: ×8 over the visit) is no jump; one tick far over the visit's median is.
     let mut age = 0.0;
     let drift: Vec<Sample> = (0..120)
