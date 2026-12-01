@@ -53,7 +53,14 @@ block that builds their feature and are refused with exit 4 until then:
   § Calibrating below. (sr-app's usage line lists `--only`, `--resume`, `--progress-every` and `--checkpoint-every`; `--max-steps` and `--bracket` are refused with exit 4 where they
   do not apply.)
 - **`--measure-ui <frames> [--calibration FILE]`** (M0-T95): § Measuring the UI below — a visible window, asked of the lead each time (R4).
-- Later blocks add `bench` and the headless run's `--until`, `--frames-every`, `--edits` (§3.3).
+- **`bench`** (M0-T109): `bench --scene <file | preset:…> --rung <label|max> (--frames N | --until <condition>) --adapter S
+  [--slowdown on|off] [--load-dump FILE] [--max-steps N] --out DIR` — §1.8's frame loop with every frame drawn offscreen (Glow,
+  no vsync); `--rung` takes a numbered rung's label or `max` (M0-TJ2); `--until` is the headless run's condition and ends
+  exit 2 when unmet inside `--max-steps` (default 2,000,000 — a `stage:white_dwarf` life needs it set above the life's steps).
+  Writes `DIR/bench.json` (§3.3's keys: frame_ms p50/p95/max, steps_per_frame, `off_cap`, `f_target_switches`, `life_wall_s`,
+  `until`) and ends with `SR-BENCH DONE frames=… sim_time=… life_wall_s=… until=<met|unmet|none>`. What it measures and what is
+  graded: `docs/agent/time_control.md` § The bench and the frame budget.
+- Later blocks add the headless run's `--until`, `--frames-every`, `--edits` (§3.3).
 
 ## The window (§4.1–§4.3, §4.10, §1.11; `crates/sr-app/src/desktop.rs`, `ui/`)
 What the window holds (M0-T84–M0-T93b, M0-T126–M0-T129, M0-D119–M0-D123): the top bar, the world, the banner and the status bar here; the left
@@ -341,7 +348,24 @@ M0-V13 names the gap. `--redarm web` is ≈ 10–11 min, the lead's (Rule 4).
 
 ## Long runs (§6.4)
 `calibrate`, the ⏱ scopes and benches at low rungs can pass 10 minutes on the Quadro: **the lead's**, in one visible
-terminal, placed in the V windows. A run over 10 minutes is never an agent's (PLAYBOOK §4 Rule 4).
+terminal, placed in the V windows. A run over 10 minutes is never an agent's (PLAYBOOK §4 Rule 4). Who runs what, on which
+adapter (R21: GPU runs are linux-pc's; every number names its adapter, R13):
+
+| Run | Adapter | Who | Cost (the rows of `docs/agent/testing.md` hold the dated figures) |
+|---|---|---|---|
+| `bench`, `warp`, `latch` scopes, `headless` and every physics-only scope | RTX 5090 (`SR_TEST_ADAPTER`, `--adapter "RTX 5090"`) | the agent | seconds to ≈ 2 minutes each |
+| `fps` — its refusal and the seven numbered rungs (`bash tests/gpu.sh fps physics <test>` with `SR_TEST_ADAPTER="Quadro RTX 4000"`) | Quadro RTX 4000 only | the agent, case by case | ≈ 2 minutes for the rungs |
+| `fps` whole (its `the_whole_life_at_max` case), `top_speed`'s `the_life_at_max` and both `--redarm` runs (the clean arm runs every case, the life too) | Quadro RTX 4000 only | **the lead's**, one visible terminal | over 10 minutes (the life's first frames ≈ 43 ms) |
+| `top_speed`'s refusal and `frames` (60 frames from the drop) | Quadro RTX 4000 only | the agent | seconds |
+| a bench of a numbered rung's whole life, or any `bench --until stage:…` | the Quadro for a timing, the 5090 for physics | **the lead's** over 10 minutes | read `bench.json`, never a rerun to « check » |
+| `calibrate` | the Quadro (§2.11) | the lead's | item by item with `--only` (§ Calibrating) |
+| win-laptop | RTX 4080 Laptop for physics (longer, same oracles); timing never — `owed on laserax-ai` (R15) | the agent below 10 minutes, else the lead's | — |
+
+A timing scope never runs on the RTX 5090: a bench there passes for the mid-range card, and `fps` and `top_speed` refuse it.
+Run one case by hand with a test-name prefix that is not a prefix of another (`fps::rung_10` also runs `rung_100`). The `fps`
+and `top_speed` lines (`SR-FPS`, `SR-TOP`) and `bench.json` are REPORTED, never graded (M0-TJ2): a slow frame or life is
+carried to M0-V16's report, never a NO-GO and never a D. A figure quoted anywhere else goes stale at the next bench — point to
+`bench.json` and the V's report.
 
 ## Calibrating (§2.11, §3.3, §6.4; `crates/sr-engine/src/calibrate.rs`)
 `calibrate` measures the sandbox's own scales — the cold ceilings, the ignition and ending masses, the presets' masses and

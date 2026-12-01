@@ -1,0 +1,99 @@
+M0-V16 opened 2026-12-01T11:48:04-05:00 on laserax-ai
+2026-12-01T11:52:16-05:00 V16 probe: scratch copy /tmp/claude-1000/-home-ybelanger-private-sandbox-reactions/f34543aa-63af-42f4-a2cd-132f8e80ff1b/scratchpad/pre, heat.wgsl at HEAD; building sr-app (pre-cut binary)
+== 2026-12-01T11:52:39-05:00 pre m0-t112_sun_mid_ms_s68417 RTX 5090
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=200 sim_time=782.294121 until=none
+exit 0
+== 2026-12-01T11:52:42-05:00 pre s_5000 RTX 5090
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=200 sim_time=60.841394 until=none
+exit 0
+== 2026-12-01T11:52:46-05:00 post m0-t112_sun_mid_ms_s68417 RTX 5090
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=200 sim_time=782.294121 until=none
+exit 0
+== 2026-12-01T11:52:48-05:00 post s_5000 RTX 5090
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=200 sim_time=60.841394 until=none
+exit 0
+-- 2026-12-01T11:53:03-05:00 load 9.41 7.30 6.20 · Quadro apps:
+0, NVIDIA GeForce RTX 5090, 0 %, 22 MiB
+1, Quadro RTX 4000, 0 %, 323 MiB
+== 2026-12-01T11:53:03-05:00 pre mid-MS round 1 Quadro RTX 4000
+SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=200 sim_time=782.294076 until=none
+exit 0
+== 2026-12-01T11:53:07-05:00 post mid-MS round 1 Quadro RTX 4000
+SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=200 sim_time=782.294076 until=none
+exit 0
+== 2026-12-01T11:53:10-05:00 pre mid-MS round 2 Quadro RTX 4000
+SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=200 sim_time=782.294076 until=none
+exit 0
+== 2026-12-01T11:53:14-05:00 post mid-MS round 2 Quadro RTX 4000
+SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=200 sim_time=782.294076 until=none
+exit 0
+== 2026-12-01T11:53:17-05:00 pre mid-MS round 3 Quadro RTX 4000
+SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=200 sim_time=782.294076 until=none
+exit 0
+== 2026-12-01T11:53:20-05:00 post mid-MS round 3 Quadro RTX 4000
+SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=200 sim_time=782.294076 until=none
+exit 0
+-- 2026-12-01T11:53:23-05:00 load 8.52 7.24 6.21 · Quadro apps:
+0, NVIDIA GeForce RTX 5090, 0 %, 22 MiB
+1, Quadro RTX 4000, 37 %, 323 MiB
+SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=200 sim_time=60.841393 until=none
+SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=200 sim_time=60.841393 until=none
+== 2026-12-01T11:54:48-05:00 bench probe (scratch binary /tmp/claude-1000/-home-ybelanger-private-sandbox-reactions/f34543aa-63af-42f4-a2cd-132f8e80ff1b/scratchpad/bins/bench-probe-bin, SR_BENCH_PROBE), load 3.74 6.16 5.93
+exit 1 Quadro RTX 4000 x1
+exit 1 Quadro RTX 4000 x10
+exit 1 RTX 5090 x1
+exit 1 RTX 5090 x10
+   (the four exit 1 above: the probe's output folder was missing, nothing ran) — re-run 2026-12-01T11:54:57-05:00, load 3.24 5.98 5.87
+exit 0 Quadro RTX 4000 x1
+SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-BENCH DONE frames=300 sim_time=785.004414 life_wall_s=5.429 until=none
+  steps=1 n=109 enc=0.06 submit_done=0.58 after_first_wait=0.0 polls=1 frame=16.21 step_ms(gpu)=2.65
+  steps=2 n=91 enc=0.09 submit_done=1.01 after_first_wait=0.0 polls=1 frame=19.36 step_ms(gpu)=2.66
+exit 0 Quadro RTX 4000 x10
+SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-BENCH DONE frames=300 sim_time=796.683869 life_wall_s=8.533 until=none
+  steps=5 n=200 enc=0.19 submit_done=2.29 after_first_wait=0.0 polls=1.0 frame=28.7 step_ms(gpu)=2.68
+exit 0 RTX 5090 x1
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-BENCH DONE frames=300 sim_time=785.016098 life_wall_s=5.016 until=none
+  steps=1 n=108 enc=0.06 submit_done=0.63 after_first_wait=0.0 polls=1.0 frame=3.54 step_ms(gpu)=1.14
+  steps=2 n=92 enc=0.09 submit_done=1.14 after_first_wait=0.0 polls=1.0 frame=5.18 step_ms(gpu)=1.14
+exit 0 RTX 5090 x10
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-BENCH DONE frames=300 sim_time=818.102225 life_wall_s=6.135 until=none
+  steps=11 n=130 enc=0.38 submit_done=5.79 after_first_wait=0.0 polls=1.0 frame=20.02 step_ms(gpu)=1.14
+  steps=12 n=70 enc=0.41 submit_done=8.0 after_first_wait=0.0 polls=1.0 frame=21.52 step_ms(gpu)=1.14
+== 2026-12-01T11:57:22-05:00 verify.py bench warp latch --task M0-V16 (RTX 5090; bench.rs moved at M0-T111 after bench's and warp's last runs)
+bench     7/0/0       16.11 s  GO
+warp      5/0/0       82.30 s  GO
+latch     7/0/0       26.74 s  GO
+logs: milestones/m0/logs/M0-V16.<scope>.log · record: loop_times.jsonl · tree baa2682361d7+0d633a392d97
+anchor: 17 path×scope entries moved by this run
+anchor: 479 paths checked · 533 skipped (3 classes) · 11 never checked · 16 stale · 10 unclassified · 0 owed · 506 covered of 1049 visible
+verify: 19 passed, 0 failed, 0 skipped · 3/3 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 82.39 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 0.44->0.82
+=== GO ===
+2026-12-01T12:04:23-05:00 session 1 ends: status IN PROGRESS (awaiting the lead's runs); D237-D239 filed; reports/v16.md, tasks/M0-V16.md written
+== 2026-12-01T14:03-05:00 session 2 starts (rung_record.py now: model=claude-fable-5-2 level=high plugin=installed)
+read-only probes, each exit 0, linux-pc:
+  plan: M0-D237 DONE 13:10, M0-D238 DONE 13:18, M0-D239 DONE 13:31
+  loop_times.jsonl: 1 record of task M0-V16 (11:58, scope bench warp latch, GO); the file's last record is M0-D239's claim, 13:31
+  logs/: no M0-V16.fps*, M0-V16.top_speed*, no loop or sweep log -> the lead's five runs are NOT RUN
+  verify.py list: 101 scopes, 101 runnable, 0 NOT RUN, 0 placeholder -> GO
+  ~/.cache/sandbox-reactions/dumps: m0-t112_sun_mid_ms_s68417.{bin,observers.json} (10:48), m0-d237_massive_iron_core_s21400.{bin,observers.json} (13:09)
+  df: 97 G free on / (90 % used); build/m0-d237 8.9 G (M0-D237's dumps, the lead's to delete)
+  box NOT quiet at 14:03: load 3.4-5.1; nvidia-smi RTX 5090 0 %, Quadro RTX 4000 56 %, 65 %, 65 %, 65 % - two headless Chrome gpu-processes
+    (playwright, 122 + 212 MiB) under other projects' verify.py: --redarm e2e --task M1-D16 (tykun_singularity), site_build --task M2-T112 (tykun_games), ui --task M0-D29
+no verify.py run by this session; nothing to read back
+2026-12-01T14:10-05:00 session 2 ends on the lead's word: the five runs written as owed (reports/v16.md § Owed), tasks/M0-V16.md § Pick-up written, status IN PROGRESS; then git add -A, commit, push (the lead's instruction)

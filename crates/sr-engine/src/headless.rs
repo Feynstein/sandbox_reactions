@@ -620,13 +620,13 @@ pub fn git_rev() -> String {
 }
 
 /// The exit-5 line (§3.3): the step the value was found at, its cell and its channel's §2.2 name.
-fn non_finite_line(step: u64, x: u64, y: u64, channel: &str) -> String {
+pub(crate) fn non_finite_line(step: u64, x: u64, y: u64, channel: &str) -> String {
     format!("SR-ERROR non-finite value in the state at step {step}, cell ({x}, {y}), channel {channel}")
 }
 
 /// The first non-finite value in `planes` (§2.2's channel-major layout) by cell and then channel, as P9's guard finds
 /// it: (cell, channel).
-fn first_non_finite(planes: &[f32]) -> Option<(usize, usize)> {
+pub(crate) fn first_non_finite(planes: &[f32]) -> Option<(usize, usize)> {
     let n = planes.len() / CHANNELS.len();
     (0..n).find_map(|i| (0..CHANNELS.len()).find(|&c| !planes[c * n + i].is_finite()).map(|c| (i, c)))
 }

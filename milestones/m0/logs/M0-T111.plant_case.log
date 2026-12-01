@@ -1,0 +1,17 @@
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 10.65s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test latch::the_latch_cuts_the_frame_at_the_first_n_fe_step_and_the_next_runs_at_a_tenth_with_the_banner ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ERROR GPU error: Validation Error
+
+Caused by:
+  In Device::create_bind_group, label = 'latch_check'
+    Number of bindings in bind group descriptor (6) does not match the number of bindings defined in the bind group layout (4)
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+Caused by:
+  process didn't exit successfully: `/home/ybelanger/private/sandbox_reactions/build/target/release/deps/gpu-2b2e5ebd221682e6 'latch::the_latch_cuts' --nocapture --test-threads=1` (exit status: 3)

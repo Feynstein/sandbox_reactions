@@ -352,6 +352,12 @@ impl TimeControl {
         SpeedText { rung: self.rungs[self.rung].label.clone(), running, paused: self.paused }
     }
 
+    /// N_max at the frame rate now in force (§1.8.3): the cap the next `plan_frame` plans under — `bench` records it beside
+    /// each frame's steps (§3.3's `off_cap`).
+    pub fn current_n_max(&self) -> u32 {
+        self.n_max(self.f_target)
+    }
+
     /// N_max = max(1, ⌊(1000 / f − R_reserve) / c_step⌋), c_step the mean of the last 16 frames' cost per step; 1 until a
     /// cost is read back.
     fn n_max(&self, f: u32) -> u32 {

@@ -1,0 +1,226 @@
+   Compiling sr-physics v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-physics)
+    Checking sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+    Checking sr-app v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.21s
+   Compiling sr-physics v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 12.88s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 6 tests
+test bench::bad_arguments_are_exit_4 ... SR-ERROR bad arguments: --adapter is needed
+SR-ERROR bad arguments: exactly one of --frames and --until is needed
+SR-ERROR bad arguments: exactly one of --frames and --until is needed
+SR-ERROR bad arguments: --rung is needed
+SR-ERROR bad arguments: --frames "0": not a frame count
+SR-ERROR bad arguments: --slowdown "maybe": on or off
+SR-ERROR bad arguments: unknown argument "--bogus"
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ERROR bad arguments: --rung "7": one of 0.1, 0.3, 1, 3, 10, 30, 100 or max
+ok
+test bench::frame_cost_includes_the_drawing ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test bench::life_wall_s_follows_its_formula_from_the_frame_list ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test bench::off_cap_is_zero_at_a_numbered_rung_and_at_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test bench::the_switch_is_counted ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test bench::writes_bench_json_with_every_key ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-BENCH DONE frames=12 sim_time=0.205715 life_wall_s=0.200 until=none
+ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 555 filtered out; finished in 3.94s
+
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 4.23s
+build
+deps
+examples
+incremental
+libsr_engine.d
+libsr_engine.rlib
+libsr_physics.d
+libsr_physics.rlib
+probe
+probe.d
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-BENCH DONE frames=40 sim_time=0.631231 life_wall_s=0.672 until=none
+{
+  "adapter": "NVIDIA GeForce RTX 5090",
+  "f_target_switches": 0,
+  "frame_ms": {
+    "max": 22.447518,
+    "p50": 4.936877,
+    "p95": 9.043521
+  },
+  "frames": 40,
+  "life_wall_s": 0.6724475180000005,
+  "off_cap": 0,
+  "rung": "1",
+  "sim_time": 0.6312307044863701,
+  "steps_per_frame": {
+    "max": 1,
+    "p50": 1
+  },
+  "until": {
+    "condition": "frames:40",
+    "met": true
+  }
+}
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-BENCH DONE frames=30 sim_time=4.228727 life_wall_s=1.128 until=none
+{
+  "adapter": "NVIDIA GeForce RTX 5090",
+  "f_target_switches": 0,
+  "frame_ms": {
+    "max": 64.917969,
+    "p50": 32.293873,
+    "p95": 55.020061000000005
+  },
+  "frames": 30,
+  "life_wall_s": 1.1281575806666666,
+  "off_cap": 0,
+  "rung": "max",
+  "sim_time": 4.228726993314922,
+  "steps_per_frame": {
+    "max": 18,
+    "p50": 10
+  },
+  "until": {
+    "condition": "frames:30",
+    "met": true
+  }
+}
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 8.61s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test bench::until_stops_on_its_condition_or_runs_out ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-BENCH DONE frames=6 sim_time=0.218593 life_wall_s=0.108 until=met
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-BENCH DONE frames=14 sim_time=0.491080 life_wall_s=0.240 until=unmet
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 561 filtered out; finished in 0.79s
+
+--- verify.py bench
+bench     7/0/0        4.67 s  GO
+logs: milestones/m0/logs/M0-T109.<scope>.log · record: loop_times.jsonl · tree baa2682361d7+4649623a88da
+anchor: 131 path×scope entries moved by this run
+anchor: 482 paths checked · 526 skipped (3 classes) · 3 never checked · 14 stale · 10 unclassified · 0 owed · 499 covered of 1035 visible
+verify: 7 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 4.76 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 4.95->5.12
+=== GO ===
+--- verify.py --redarm bench
+bench · clean · GO
+bench · plant bench-no-render · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope bench · 42.48 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-T109.bench.redarm.log
+=== GO ===
+--- clippy
+    Checking sr-physics v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-physics)
+    Checking sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+    Checking sr-app v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 2.01s
+--- claim
+bench     GO (already GO on these bytes at 2026-12-01T08:57:50-05:00 by M0-T109, fingerprint 116442c82227 — not re-run)
+bench · red-arm proven by M0-T109 2026-12-01T08:58:36-05:00 (bench-no-render) - not re-run
+FLAG oracle: crates/sr-engine/tests/gpu/bench.rs changed since M0-T109's start - a test, case or check M0-T109's Deliver: does not name
+FLAG oracle: crates/sr-engine/tests/gpu/main.rs changed since M0-T109's start - a test, case or check M0-T109's Deliver: does not name
+FLAG oracle: tools/pb/verify.json changed since M0-T109's start - a test, case or check M0-T109's Deliver: does not name
+logs: milestones/m0/logs/M0-T109.<scope>.log · record: loop_times.jsonl · tree baa2682361d7+bcf5e3a8212a
+anchor: 0 path×scope entries moved by this run
+anchor: 482 paths checked · 526 skipped (3 classes) · 3 never checked · 14 stale · 10 unclassified · 0 owed · 499 covered of 1035 visible
+uncommitted: 15 path(s) not committed (11 changed, 4 untracked)
+left to the V: adapter (5 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: age_clock (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: blackbody (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: booking (5 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: boot (7 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: box (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: build (7 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: burn_cell (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: burn_order (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: calibrate_bisect (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: calibrate_cold (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: calibrate_order (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: calibration (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: capture (7 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: classify (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: cold_core (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: collapse (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: cpu_gpu (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: desktop (7 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: dt (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: dump (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: edges (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: edits (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: edits_file (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ending (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: eos (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: extents (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: fft (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: floors (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: formats (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: frames (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: glow (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: grav_force (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: grav_selfforce (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: heat_gauss (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: heat_implicit (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: heat_limiter (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: heat_multigrid (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: heat_stiff (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: held_core (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: jeans (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: latch (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ledger (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: measure_ui (7 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: multi (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: neutrino (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: nu_heat (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: objects (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: observe_run (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: preset_cloud (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: radiation_force (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: rates (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: readouts (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: registry (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: scene (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: sink (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: sod (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: stage_order (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: state (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: summary (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: time_control (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: timing (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: twin (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_banner (7 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_display (7 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_inspect (7 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_legend (7 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_presets (7 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_remnant (7 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_star (7 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_theme (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_tools (7 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_topbar (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_world (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_zoom (7 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: views (6 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: web (7 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+verify: 7 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 1 not re-run · 0 NOT RUN · 0 not impacted · 0.09 s + loop 0.24 s · mode claim · jobs 8 · box laserax-ai · python 3.12.3 · load 7.32->7.32 · base: M0-T109's start 2026-12-01T08:52:07-05:00
+=== GO ===

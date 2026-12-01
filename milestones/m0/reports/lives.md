@@ -145,6 +145,7 @@ laserax-ai-server, with their observers' snapshots beside them (`<name>.observer
 |---|---|---|---|---|
 | `m0-t97_sun_mid_ms_s70100.bin` | the Sun-like mid main sequence (G-FPS, G-THERMO): X_H,c 0.436, Σ_c 11.78, 3,115.1 sb, stage main_sequence | 70,100 · 800.011 | C4a (the run's own end dump) | `23b27d197e836ab6` |
 | `m0-t97_massive_iron_core_s800.bin` | the Massive's iron core (G-LATCH, G-CONS): X_Fe,c 1.0, Σ_c 247.4, 6,670.9 sb, stage iron_core, N_Fe not yet converting; core_collapse fires at step 881 (81 steps on) | 800 · 7.227 | C3a (`--dump-every 100`) | `b74e56cce32c5f54` |
+| `m0-d237_massive_iron_core_s21400.bin` | the Massive's iron core on today's physics (`8e2de6e4…`) and the 800 × 800 world (G-LATCH): stage iron_core, N_Fe not yet converting; the latch cuts at step 21,430 (30 steps on), the core_collapse event at 21,432 | 21,400 · 181.207 | M0-D237: `build/target/release/sandbox-reactions headless --scene preset:massive --until event:core_collapse --max-steps 40000 --adapter "RTX 5090" --out build/m0-d237/massive --dump-every 100` (21,432 steps, 5 min 24 s; the dump is `dumps/s_21400.bin`) · RTX 5090 | `0168021fce44500e` |
 
 (observers' snapshots: sun `7f93ced2f4018a9c`, massive `49063e6f0d0558de`.) Each is the heaviest, only object. Both carry the adapter that made
 them (RTX 4090, laserax-ai-server, git `255ec37-dirty` = the tree above) — a `--load-dump … --continue` on another adapter is the reader's check, not

@@ -1,0 +1,16 @@
+   Compiling sr-physics v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 16.55s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 2 tests
+test fps::rung_10 ... SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="Quadro RTX 4000" rung=10 from=mid_main_sequence frames=600 frame_ms p50=68.56 p95=75.49 max=378.50 | p95 over 16.7 ms, slowest over 50 ms | steps_per_frame p50=15 max=29 | off_cap=599 f_target_switches=0 sim_time=880.012 life_wall_s=41.026
+
+thread 'fps::rung_10' (1546850) panicked at crates/sr-engine/tests/gpu/fps.rs:133:5:
+assertion `left == right` failed: ×10: a frame planned more steps than its N_max
+  left: 599
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test fps::rung_100 ... SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA

@@ -1,0 +1,11 @@
+--- a/crates/sr-engine/src/bench.rs
++++ b/crates/sr-engine/src/bench.rs
+@@ -374,7 +374,7 @@
+             }
+             step.encode_frame(&FramePlan { steps: plan.steps, slow_down: plan.slow_down }, &mut encoder);
+         }
+-        renderer.render(View::Glow, 1.0, &target, &mut encoder);
++        // planted: the frames are not drawn
+         queue.submit([encoder.finish()]);
+         let mut read = Vec::new();
+         for _ in 0..1000 {

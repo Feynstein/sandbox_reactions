@@ -1,0 +1,5 @@
+M0-T112 started 2026-12-01; dump copied
+T112: fps.rs written; running cases
+T112 redarm-by-hand: plant applied in place, fps::rung_10, then reversed
+patching file crates/sr-physics/src/time.rs
+patching file crates/sr-physics/src/time.rs

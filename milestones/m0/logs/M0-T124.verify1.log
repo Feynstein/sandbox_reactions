@@ -1,0 +1,21 @@
+# M0-T124 Verify 1, 2026-12-01T09:41:30-05:00, laserax-ai
+heat_multigrid  4/0/0       14.04 s  GO
+heat_implicit   8/0/0       14.34 s  GO
+heat_stiff      16/0/0      17.30 s  GO
+heat_gauss      14/0/0      15.74 s  GO
+heat_limiter    8/0/0       15.29 s  GO
+logs: milestones/m0/logs/M0-T124.<scope>.log · record: loop_times.jsonl · tree baa2682361d7+6b17b610f2bd
+anchor: 40 path×scope entries moved by this run
+anchor: 481 paths checked · 527 skipped (3 classes) · 3 never checked · 15 stale · 10 unclassified · 0 owed · 499 covered of 1036 visible
+verify: 50 passed, 0 failed, 0 skipped · 5/5 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 17.38 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 3.75->3.98
+=== GO ===
+dump      14/0/0      27.62 s  GO
+cpu_gpu   3/0/0        5.53 s  GO
+twin      6/0/0        1.97 s  GO
+latch     5/0/0        1.92 s  GO
+timing    5/0/0       13.74 s  GO
+logs: milestones/m0/logs/M0-T124.<scope>.log · record: loop_times.jsonl · tree baa2682361d7+6b17b610f2bd
+anchor: 40 path×scope entries moved by this run
+anchor: 481 paths checked · 527 skipped (3 classes) · 3 never checked · 15 stale · 10 unclassified · 0 owed · 499 covered of 1036 visible
+verify: 33 passed, 0 failed, 0 skipped · 5/5 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 27.71 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 3.98->3.89
+=== GO ===

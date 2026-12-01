@@ -165,3 +165,99 @@ M0-V8 reads for M0-TJ2 (the plan's wake condition).
 - Not measured: the star's temperature (the engine's summary.json carries no T), which pass costs fell with the box's growth between
   checkpoints (the dumps' boxes are the ones read at 100-step intervals), and the number of Newton passes and PCG rounds behind
   P5's 11.1 ms at step 500 (M0-T122 probed them with a throwaway test; `headless` prints none).
+
+## The burning star [M0-TJ2]
+
+*M0-T124, 2026-12-01.* Every number here is the **Quadro RTX 4000** (`--adapter "Quadro RTX 4000"`, `SR-ADAPTER name=Quadro RTX
+4000 backend=Vulkan driver=NVIDIA`), box linux-pc (laserax-ai), the per-pass numbers GPU timestamps (`source: gpu-timestamp`), each a
+median of 3 runs of 200 steps unless named. Tree: **SHA baa2682 with a dirty tree** (lot 16's M0-T108/M0-T109 work uncommitted,
+plus this block's cut); assets/physics.json cc268513…, assets/calibration.json 59b7bb46… (800 × 800). The box's 1-min load and the
+Quadro's other processes were logged around each run (logs/M0-T124.log); from the early-MS sets on, a sampler read the Quadro's
+compute apps every 0.5 s during each run: **none** in any of them. Load 0.8–18 (other users' jobs), which GPU timestamps ignore and
+the wall per step does not.
+
+**The dump.** `preset:sun` on the day's physics, run on the RTX 5090 (R21) to t 780 (the main sequence runs t ≈ 9 → 1,550,
+calibration's `stage_durations_sb`): step 68,417, t 780.006, stage `main_sequence` since step 705, X_H 0.427 at the densest cell
+(Σ 12.05, cell (400, 399)), 3,117.19 sb on the grid; **the box 144 × 144** at (328, 328), FFT 512 × 512. File
+build/m0-t124/life/dumps/s_68417.bin (sha256 0a46b767…, 16.3 MB, not in the tree; the life's dumps every 5,000 steps beside it).
+
+[ALREADY RUN — PASS (exit 0, `until=met`, 68,417 steps, 521 s) on linux-pc, RTX 5090]
+```
+build/target/release/sandbox-reactions headless --scene preset:sun --until sim_time:780 --max-steps 80000 --dump-every 5000 --adapter "RTX 5090" --out build/m0-t124/life
+```
+
+The box over that life (the dumps' `resume.box`): **the whole world 800 × 800 (FFT 2048²) at steps 5,000 and 10,000**, 528 × 528 at
+15,000, then 112 × 112 → 128 × 128 → 144 × 144 from step 20,000 to 68,417. At step 5,000 99.78 % of the mass sits in an 80 × 80
+box (Σ ≥ 10⁻⁴) and a halo of Σ 10⁻⁶–10⁻⁵ (0.05 % of the mass) holds the box at the world; by t ≈ 225 it has left.
+
+### The step (Deliver 1)
+
+[ALREADY RUN — PASS (3 runs, exit 0) on linux-pc, Quadro RTX 4000]
+```
+build/target/release/sandbox-reactions headless --scene preset:sun --load-dump build/m0-t124/life/dumps/s_68417.bin --steps 200 --timing --adapter "Quadro RTX 4000" --out build/m0-t124/base-1
+```
+(`-2`, `-3`; the same with `--load-dump …/s_5000.bin` for the early main sequence.) ms a step:
+
+| state (box) | step, 3 runs | **step** | P5 heat | P4 hydro | P2 gravity | P6 | P3 | P8 | P9 | P0+P1+P7 | wall / step |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| mid-MS s_68417 (144²), before the cut | 5.615 · 5.341 · 5.352 | **5.352** | 3.633 | 1.019 | 0.176 | 0.174 | 0.118 | 0.026 | 0.025 | 0.033 | 12.2 |
+| mid-MS, P5 at the engine's settled 16 slots (probe) | 3.051 · 3.052 · 3.053 | **3.052** | 1.339 | 1.037 | 0.179 | 0.175 | 0.120 | 0.026 | 0.025 | 0.033 | 5.5 |
+| early MS s_5000 (800², the whole world) | 46.469 · 46.943 · 47.270 | **46.943** | 10.821 | 28.975 | 2.486 | 2.770 | 1.085 | 0.459 | 0.143 | 0.071 | 51.6 |
+
+- **P5's Newton passes and PCG rounds** (a probe, one step a submission, 200 steps of s_68417): every step **2 passes and 1 round**
+  (median, p95 and max alike), 0 unconverged; ≈ 9 slots used (rounds + 3 × passes + 2, my reading of heat.rs's `SLOTS`).
+- **Most of the 200-step reading is idle slots.** The engine records 128 slots for the first step after a start (heat.rs
+  `FIRST_ROUNDS`) and lowers its choice by at most a quarter a read, so a 200-step run (the first step alone, then one submission of
+  199) records 96 slots a step for 9 used. P5 at fixed slot counts (state bit-identical by §0.5 [M0-TJ4] (6)): 96 → 3.650 ms, 16 → 1.339,
+  10 → 1.169 — **0.029 ms an idle slot** (on the V-cycle a slot is ≈ 30 indirect dispatches of zero workgroups). The engine settles at
+  16 slots here within ≈ 8 reads; a long run or the game (a read a frame) runs the 3.052 ms row. Every earlier P5 number taken this way
+  (M0-T63, M0-T122, reports/top_speed.md, M0-R16) carries the same warm start. Wall per step is 2.3× the GPU's at 96 slots (recording ≈
+  96 × 30 dispatches a step on the CPU), 1.8× at 16.
+- **Where P5 goes** (a probe timing each dispatch as its own pass, 100 steps, 16 slots; each pass's own overhead inflates the sum):
+  `mg_smooth` 0.589 ms a step, **`mg_coarse` 0.558** (16 dispatches, of which the 3 that work cost 0.17–0.18 ms each), `mg_coarsen`
+  0.366, `mg_restrict` 0.298, `heat_round` 0.110; P4's `hydro_update` 0.327 and `hydro_update_mid` 0.320 lead the rest.
+- **The box cut to the star's extent** (a probe: the box fit on Σ ≥ 10⁻⁴ in place of Σ_vac): mid-MS 144² → 128², FFT 512² → 256²:
+  5.352 → 5.131 at the 200-step reading, **3.052 → 2.792 (−0.260 ms, −8.5 %) at 16 slots**; early MS 800² → 80²: **46.943 → 7.080
+  (−39.9 ms, −85 %)**, P4 28.98 → 1.80.
+
+### The levers (Deliver 2), by the ms each saves on the Quadro's burning star (mid-MS, 16 slots, 3.052 ms)
+
+| # | lever | kind | saves (measured) |
+|---|---|---|---|
+| 1 | **the coarsest level's 200 red-black half-sweeps in workgroup memory** (heat.wgsl `mg_coarse`: each cell's own, faces and b held by its invocation, z in `mg_last`; the same update in the same order) | **changes no physics** — bit-identical dumps | **−0.348 ms (−11.4 %)**; built (below) |
+| 2 | the levels between the first of ≤ 256 cells and the coarsest in workgroup memory too (their 2 × 8 half-sweeps and the gathers, still through storage) | changes no physics (the same update, if kept in order) | ≤ 0.2 ms: `mg_coarse` after lever 1 reads 0.215 ms a step (3 × 0.06), the bound; not built — a second change of the same kernel, this block's split |
+| 3 | a tighter slot margin (heat.rs `learn`: used + 1 in place of used + used/4 + 4, keeping the quarter fall) | changes no physics (the engine's choice, §0.5 [M0-TJ4] (6)) | −0.163 ms (−5.3 %) at its settled 10 slots against 16 (fixed-slot runs); not built: it shows only after the quarter fall has run out (≈ 8 reads after a start or a hard step — 3.878 against 3.885 ms over 2,000 steps), and a jump past a thin margin carries (a submission more; in a frame, the frame ends there) — its carry count over a life is not measured (the early 1,000-step set was disturbed: P4, which it does not touch, swung 20–32 ms) |
+| 4 | no quarter-fall memory (the choice is used + used/4 + 4 at every read) | changes no physics | 0 at the settled state; −0.83 ms a step averaged over a start's first 2,000 steps (3.885 → 3.054); +2 carries in 1,000 early steps (5 → 7 submissions, same disturbed set); not built |
+| 5 | **the box cut to the star** (Σ ≥ 10⁻⁴ for the fit; the halo frozen outside it) | **changes the physics** (§1.3.3: outside the box, vacuum) | −0.260 ms (−8.5 %) mid-MS; **−39.9 ms (−85 %) while the halo holds the world (the first ≈ 12,000–15,000 steps)**; routed past M0 |
+| 6 | the gravity cadence k = 4 (§1.4.4) | changes the physics | not run: bounded by ¾ of P2, ≤ 0.13 ms mid-MS, ≤ 1.9 ms early (P2 0.176, 2.486); routed past M0 |
+| 7 | a looser P5 tolerance | changes the physics | not run: mid-MS steps already end at 2 passes and 1 round; routed past M0 |
+
+Bit-identity of lever 1: 200 steps from s_68417 and from s_5000, the engine before the cut (the probe binary, its hooks off) against the
+cut, on the Quadro and on the RTX 5090: the four output dumps **byte for byte identical** (s_68617 f9153dfb… Quadro, 421b93ac… RTX 5090;
+s_5200 8cf07d6c… Quadro, 8fecb296… RTX 5090). The contract's text (§0.5 [M0-D82]: "the coarsest by 50 symmetric sweep pairs", "in one
+workgroup") is unchanged.
+
+### Before and after the cut (Deliver 3 → Verify 2)
+
+The step from s_68417, before (today's tree with heat.wgsl at HEAD, built in a scratch copy) and after (the tree's binary), interleaved
+one run each, three rounds, no other process on the Quadro:
+
+[ALREADY RUN — PASS (6 runs, exit 0) on linux-pc, Quadro RTX 4000]
+```
+build/target/release/sandbox-reactions headless --scene preset:sun --load-dump build/m0-t124/life/dumps/s_68417.bin --steps 200 --timing --adapter "Quadro RTX 4000" --out build/m0-t124/v2i-after1-1
+```
+
+| round | step before → after | P5 before → after | P4 (untouched) before → after | wall / step before → after |
+|---|---|---|---|---|
+| 1 | 5.526 → 5.194 | 3.706 → 3.356 | 1.085 → 1.096 | 13.1 → 14.2 |
+| 2 | 5.368 → 5.032 | 3.636 → 3.303 | 1.026 → 1.024 | 13.4 → 11.6 |
+| 3 | 5.611 → 5.023 | 3.744 → 3.294 | 1.116 → 1.025 | 13.6 → 10.5 |
+| **median** | **5.526 → 5.032 (−0.494)**; paired median −0.336 | **3.706 → 3.303 (−0.403)**; paired −0.350 | 1.085 → 1.025 | 13.4 → 11.6 |
+
+- The cut pass's own cost: **`mg_coarse` 0.558 → 0.215 ms a step**, each working call 0.175 → 0.061 ms (the per-dispatch probe).
+- At the settled 16 slots: **3.052 → 2.704 ms a step (−0.348, −11.4 %)**, P5 1.339 → 0.995.
+- Early MS (the whole world): 46.943 → 46.427 (−1.1 %), P5 10.821 → 10.017.
+- No work moved: the change is inside one shader's one dispatch — the dispatch lists, the slots and the CPU's recording are the same;
+  the wall per step fell with the GPU's (its spread is the box's load, 14–16).
+- A first back-to-back set read before 5.350, after 5.177 — but there P4 and P2, which the cut does not touch, ran 7 % slower in the
+  after set (the Quadro also draws the desktop, which no compute-app sampler sees): the reason for the interleaved set above.

@@ -1,0 +1,14 @@
+--- a/crates/sr-engine/src/step/latch.rs
++++ b/crates/sr-engine/src/step/latch.rs
+@@ -455,6 +455,11 @@
+             super::record_dispatches(&mut cpass, std::slice::from_ref(d));
+         };
+         own(encoder, "frame begin", &latch.begin);
++        // planted: the frame's first step takes its Δt from the frame's owed time (1 ms over its steps), not from the state
++        let owed = latch.device.create_buffer(&wgpu::BufferDescriptor { label: Some("planted.owed"), size: 4, usage: wgpu::BufferUsages::COPY_SRC, mapped_at_creation: true });
++        owed.get_mapped_range_mut(..).expect("mapped at creation").copy_from_slice(&(1.0e-3f32 / plan.steps.max(1) as f32).to_le_bytes());
++        owed.unmap();
++        encoder.copy_buffer_to_buffer(&owed, 0, &latch.dt_record, 4, 4);
+         for _ in 0..plan.steps {
+             self.encode_step(encoder, Some(latch));
+         }

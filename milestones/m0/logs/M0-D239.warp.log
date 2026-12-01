@@ -1,0 +1,87 @@
+== 2026-12-01T13:28:14-05:00 warp · task M0-D239 · box laserax-ai :: bash tests/gpu.sh warp physics
+-- warp · exit=0 · 74.27 s
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+warning: unused import: `std::path::PathBuf`
+  --> crates/sr-engine/tests/gpu/top.rs:17:5
+   |
+17 | use std::path::PathBuf;
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-engine` (test "gpu") generated 1 warning (run `cargo fix --test "gpu" -p sr-engine` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 7.59s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 5 tests
+test warp::every_run_stops_at_exactly_step_2000 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test warp::max_dump_is_the_references ... ok
+test warp::the_clocks_really_differ ... SR-TMP 1x1 1x6 1x7 2x8 1x9 1x10 1x11 1x12 2x13 1x14 3x15 2x16 1x18 1x20 1x22 1x23 1x22 1x18 1x13 1x8 1x7 3x5 13x4 1x5 1x6 11x8 1x7 2x8 2x7 12x8 3x9 3x10 2x11 2x12 2x13 1x2 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 1x2 1x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 1x2 1x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 1x2 1x1 1x3 2x1 1x3 2x1 1x3 1x2 1x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 1x2 1x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 2x1 1x3 1x2 2x1 1x3 2x1 2x2 2x1 1x3 2x1 2x2 2x1 1x3 2x1 2x2 2x1 1x3 2x1 2x2 2x1 1x3 2x1 2x2 2x1 1x3 2x1 2x2 2x1 1x3 2x1 2x2 2x1 1x3 2x1 2x2 2x1 1x3 2x1 2x2 2x1 1x3 2x1 2x2 2x1 1x3 2x1 2x2 2x1 1x3 2x1 2x2 2x1 1x3 2x1 2x2 2x1 1x3 2x1 2x2 2x1 1x3 2x1 2x2 2x1 1x3 2x1 3x2 1x1 2x2 1x1 1x2 1x1 1x3 1x1 1x2 1x1 1x3 1x1 1x2 1x1 1x3 1x1 1x2 1x1 1x3 1x1 1x2 1x1 1x3 1x1 1x2 1x1 1x3 1x1 1x2 1x1 1x3 1x1 1x2 1x1 1x3 1x1 1x2 1x1 1x3 1x1 1x2 1x1 1x3 1x1 1x2 1x1 1x3 1x1 1x2 1x1 1x3 1x1 1x2 1x1 1x3 1x1 1x2 1x1 1x3 1x1 1x2 1x1 1x3 1x2 1x1 1x3 1x1 1x3 2x1 1x3 1x1 1x3 2x1 1x3 1x1 1x3 1x2 1x1 1x3 1x1 1x3 2x1 1x3 1x2 1x1 1x3 2x1 1x2 1x3 2x1 1x3 2x1 2x3 1x2 1x1 1x3 2x1 1x3 1x2 1x1 1x3 1x1 1x3 2x1 1x3 2x1 1x3 1x1 1x3 2x1 1x3 1x2 1x1 1x3 1x1 1x3 2x1 1x3 2x1 1x3 2x2 2x1 1x3 2x1 1x3 1x1 1x2 2x1 1x2 1x1 1x3 2x1 1x3 1x1 
+SR-WARP x0.1 slow-down off: 15213 frames, steps a frame up to 1, sim_time 24.628881
+SR-WARP x0.1 slow-down on: 15213 frames, steps a frame up to 1, sim_time 24.628881
+SR-WARP x1 slow-down off: 1324 frames, steps a frame up to 4, sim_time 24.628881
+SR-WARP x1 slow-down on: 1324 frames, steps a frame up to 4, sim_time 24.628881
+SR-WARP xmax slow-down off: 212 frames, steps a frame up to 22, sim_time 24.628881
+SR-WARP xmax slow-down on: 900 frames, steps a frame up to 22, sim_time 24.628881
+ok
+test warp::x0_1_dump_is_the_references ... ok
+test warp::x1_dump_is_the_references ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 576 filtered out; finished in 66.58s
+
+
+== 2026-12-01T13:29:39-05:00 warp · task M0-D239 · box laserax-ai :: bash tests/gpu.sh warp physics
+-- warp · exit=0 · 80.49 s
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+warning: unused import: `std::path::PathBuf`
+  --> crates/sr-engine/tests/gpu/top.rs:17:5
+   |
+17 | use std::path::PathBuf;
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-engine` (test "gpu") generated 1 warning (run `cargo fix --test "gpu" -p sr-engine` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 8.03s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 5 tests
+test warp::every_run_stops_at_exactly_step_2000 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test warp::max_dump_is_the_references ... ok
+test warp::the_clocks_really_differ ... SR-WARP x0.1 slow-down off: 15213 frames, steps a frame up to 1, sim_time 24.628881
+SR-WARP x0.1 slow-down on: 15213 frames, steps a frame up to 1, sim_time 24.628881
+SR-WARP x1 slow-down off: 1324 frames, steps a frame up to 4, sim_time 24.628881
+SR-WARP x1 slow-down on: 1324 frames, steps a frame up to 4, sim_time 24.628881
+SR-WARP xmax slow-down off: 211 frames, steps a frame up to 23, sim_time 24.628881
+SR-WARP xmax slow-down on: 900 frames, steps a frame up to 23, sim_time 24.628881
+ok
+test warp::x0_1_dump_is_the_references ... ok
+test warp::x1_dump_is_the_references ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 576 filtered out; finished in 72.34s
+
+

@@ -1559,6 +1559,13 @@ access date; "my arithmetic" and "opinion" keep the research reports' meaning.
     of its prior at t = 2) but the star's own burning (X_H,c 0.50 → ~0.38 over the window) leaves T_c +9.1 % of its value at the kick
     by 3 τ_KH = 347 t.u., so the literal reading grades the star's evolution, not the kick — the lead at M0-T101, 2026-11-30:
     «Against an unkicked control (Recommended)».
+  - [M0-T108] §5.4's G-AGE «paint +50 % hydrogen onto the core at X_H,c = 0.5; erase 30 % of the envelope later» · **the edits
+    the test asks: hydrogen painted onto the core at X_H,c = 0.5, raising X_H,c by ≥ 0.02; later, ≥ 20 % of the mass erased from
+    the envelope; the edits file, the test and every tolerance unchanged, nothing re-run** — amended in place in §5.4 · measured
+    by M0-V15 on laserax-ai-server's RTX 4090, 2026-11-26 (logs/M0-V15.age.log; again on linux-pc's RTX 5090, 2026-11-30,
+    logs/M0-T99b-r4.age.log): scenes/age_touch.json raises X_H,c by 0.093 and erases 34.2 % of the mass, and age.rs asks a rise
+    ≥ 0.02 and an erase ≥ 20 % — the lead at M0-V15, 2026-11-26: «Reword the contract (Recommended)» (reports/v15.md § Questions,
+    Q2).
 - **0.6 Arithmetic corrections:** none.
 - **0.7 Words.** *cell* — one square of the ~~600 × 400~~ [M0-D203] 800 × 800 world (§2.8); *step* — one pass sequence P0–P9
   (§1.3.2); *rung* — a speed setting (§1.8); *object* — a connected body of gas (§1.9.2); *star* —
@@ -3005,8 +3012,9 @@ over 10 minutes on the Quadro (§6.4). A row's scripted edits come from an edits
   their whole range; each anchor maps exactly (10⁻⁹ relative); the presets read 1.00, 15.0 and
   40.0 Suns; the Sun-like preset's mid-main-sequence surface reads 5,772 K within 1 %. *By
   construction*. Scope `readouts`. Plant `anchor-reverse`: two mass anchors swapped.
-- **G-AGE · the age clock** (TW-R7). Over the Massive preset's life with G-TOUCH-style edits (paint
-  +50 % hydrogen onto the core at X_H,c = 0.5; erase 30 % of the envelope later) the age never
+- **G-AGE · the age clock** (TW-R7). Over the Massive preset's life with G-TOUCH-style edits (~~paint
+  +50 % hydrogen onto the core at X_H,c = 0.5; erase 30 % of the envelope later~~ [M0-T108] hydrogen painted onto the core
+  at X_H,c = 0.5, raising X_H,c by ≥ 0.02; later, ≥ 20 % of the mass erased from the envelope — an edits file, §2.12.5) the age never
   decreases and no summary adds more than 10 × its stage's median increment ([M0-D231]: save one whose interval starts
   with the centre on the burn clock, k > 1 at c, §2.5.2 [M0-D165]); the Sun-like preset
   reaches its white-dwarf stage reading within a factor 1.5 of 1.21 × 10¹⁰ years (the τ_s sum at

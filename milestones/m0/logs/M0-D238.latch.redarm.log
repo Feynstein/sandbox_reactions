@@ -1,0 +1,89 @@
+latch · clean: proven by M0-D238 2026-12-01T13:17:26-05:00 (fingerprint 955b02eaa636) · a copy passed for M0-T111 2026-12-01T10:32:04-05:00
+latch · plant latch-off · RED (proven: 6 failed) · re-armed: (b) tests/plants/latch-off.patch moved since its red
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope latch · 37.71 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-D238.latch.redarm.log
+=== GO ===
+hysics
+-- latch · exit=101 · 36.26 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-oq5l7zan/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-oq5l7zan/arm1/crates/sr-engine)
+warning: unused import: `std::path::PathBuf`
+  --> crates/sr-engine/tests/gpu/top.rs:17:5
+   |
+17 | use std::path::PathBuf;
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-engine` (test "gpu") generated 1 warning (run `cargo fix --test "gpu" -p sr-engine` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 12.03s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 7 tests
+test latch::a_flag_set_at_step_k_of_a_40_step_frame_runs_exactly_k_steps_bit_identical_to_a_k_step_run ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+k = 1: FrameReport { steps_run: 1, advanced: 0.44721362, sim_time: 17.88854479789734, dt: 0.44721362, dt_next: 0.44721362, steps: 40, latch_fired: Some(1), carried: false, cost: None }, box-sized hook dispatches run 39
+
+thread 'latch::a_flag_set_at_step_k_of_a_40_step_frame_runs_exactly_k_steps_bit_identical_to_a_k_step_run' (2246312) panicked at crates/sr-engine/tests/gpu/latch.rs:129:9:
+assertion `left == right` failed: k = 1
+  left: (1, Some(1), 40)
+ right: (1, Some(1), 1)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test latch::an_edit_flagged_on_the_step_the_latch_fires_refits_the_box_once_then_nothing_runs ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+edit flagged, latch at the frame's step 1: FrameReport { steps_run: 1, advanced: 0.44721362, sim_time: 19.23018565773964, dt: 0.44721362, dt_next: 0.44721362, steps: 43, latch_fired: Some(1), carried: false, cost: None }, box BoxReport { x0: 88, y0: 40, w: 32, h: 32, fft: [64, 64], from_step: 3, fits: 3, tiles: [4, 4, 1], cells: [4, 1, 1] }
+
+thread 'latch::an_edit_flagged_on_the_step_the_latch_fires_refits_the_box_once_then_nothing_runs' (2246318) panicked at crates/sr-engine/tests/gpu/latch.rs:112:5:
+assertion `left == right` failed: P0's gate left open after the latch: the Δt record
+  left: DtReport { dt: 0.44721362, dt_next: 0.44721362, steps: 43, sim_time: 19.23018565773964, non_finite: None }
+ right: DtReport { dt: 0.44721362, dt_next: 0.44721362, steps: 4, sim_time: 1.7888544797897339, non_finite: None }
+FAILED
+test latch::poll_never_waits_and_reports_each_frame_once_in_order ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+0 report(s) on the first poll after submit; [FrameReport { steps_run: 20, advanced: 8.944271, sim_time: 8.94427239894867, dt: 0.44721362, dt_next: 0.44721362, steps: 20, latch_fired: None, carried: false, cost: None }, FrameReport { steps_run: 11, advanced: 4.9193497, sim_time: 17.88854479789734, dt: 0.44721362, dt_next: 0.44721362, steps: 40, latch_fired: Some(11), carried: false, cost: None }]
+
+thread 'latch::poll_never_waits_and_reports_each_frame_once_in_order' (2246323) panicked at crates/sr-engine/tests/gpu/latch.rs:237:9:
+assertion `left == right` failed
+  left: (11, Some(11), 40)
+ right: (11, Some(11), 31)
+FAILED
+test latch::the_latch_cuts_the_frame_at_the_first_n_fe_step_and_the_next_runs_at_a_tenth_with_the_banner ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+
+thread 'latch::the_latch_cuts_the_frame_at_the_first_n_fe_step_and_the_next_runs_at_a_tenth_with_the_banner' (2246328) panicked at crates/sr-engine/src/step/latch.rs:429:9:
+assertion `left == right` failed: a dump at a step's end only: a step's P5 is carried over (§0.5 [M0-TJ4] (6))
+  left: 1
+ right: 0
+FAILED
+test latch::the_latch_re_arms_only_after_1_tu_without_a_set ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+Δt of the start 0.44721362
+frame 0, hook (4, 5, 1): FrameReport { steps_run: 5, advanced: 2.236068, sim_time: 17.88854479789734, dt: 0.44721362, dt_next: 0.44721362, steps: 40, latch_fired: Some(5), carried: false, cost: None }
+
+thread 'latch::the_latch_re_arms_only_after_1_tu_without_a_set' (2246376) panicked at crates/sr-engine/tests/gpu/latch.rs:175:9:
+assertion `left == right` failed: frame 0, hook (4, 5, 1)
+  left: (5, Some(5), 40)
+ right: (5, Some(5), 5)
+FAILED
+test latch::with_the_slow_down_off_the_frame_runs_all_40_steps_through_the_flag ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+slow-down off, flag at step 15: FrameReport { steps_run: 40, advanced: 17.888538, sim_time: 17.88854479789734, dt: 0.44721362, dt_next: 0.44721362, steps: 40, latch_fired: None, carried: false, cost: None }, box-sized hook dispatches run 40
+ok
+test latch::with_the_slow_down_off_the_frames_run_whole_through_the_collapse_and_stay_at_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+
+thread 'latch::with_the_slow_down_off_the_frames_run_whole_through_the_collapse_and_stay_at_max' (2246386) panicked at crates/sr-engine/src/step/latch.rs:429:9:
+assertion `left == right` failed: a dump at a step's end only: a step's P5 is carried over (§0.5 [M0-TJ4] (6))
+  left: 1
+ right: 0
+FAILED
+
+failures:
+
+failures:
+    latch::a_flag_set_at_step_k_of_a_40_step_frame_runs_exactly_k_steps_bit_identical_to_a_k_step_run
+    latch::an_edit_flagged_on_the_step_the_latch_fires_refits_the_box_once_then_nothing_runs
+    latch::poll_never_waits_and_reports_each_frame_once_in_order
+    latch::the_latch_cuts_the_frame_at_the_first_n_fe_step_and_the_next_runs_at_a_tenth_with_the_banner
+    latch::the_latch_re_arms_only_after_1_tu_without_a_set
+    latch::with_the_slow_down_off_the_frames_run_whole_through_the_collapse_and_stay_at_max
+
+test result: FAILED. 1 passed; 6 failed; 0 ignored; 0 measured; 574 filtered out; finished in 24.14s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

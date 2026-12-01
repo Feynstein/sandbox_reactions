@@ -1,0 +1,11 @@
+--- a/crates/sr-physics/src/time.rs
++++ b/crates/sr-physics/src/time.rs
+@@ -284,7 +284,7 @@
+         }
+         let n_max = self.n_max(self.f_target);
+         let (steps, planned, bind) = match self.dt_est {
+-            _ if at_max => (n_max, 0.0, false),
++            _ if at_max => (n_max / 2, 0.0, false), // planted: Max plans half
+             Some(dt) => {
+                 let need = steps_for(self.owed, dt);
+                 (need.min(n_max), need.min(n_max) as f64 * dt, need > n_max)

@@ -1,0 +1,51 @@
+== 2026-12-01T11:17:52-05:00 top_speed[frames] · task M0-T113 · box laserax-ai :: SR_TEST_ADAPTER="Quadro RTX 4000" bash tests/gpu.sh top physics max_plans
+-- top_speed[frames] · exit=not started: 'SR_TEST_ADAPTER=Quadro RTX 4000' is not on PATH · 0.00 s
+
+== 2026-12-01T11:17:56-05:00 top_speed[frames] · task M0-T113 · box laserax-ai :: env SR_TEST_ADAPTER="Quadro RTX 4000" bash tests/gpu.sh top physics max_plans
+-- top_speed[frames] · exit=0 · 17.20 s
+   Compiling sr-physics v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+warning: unused import: `std::path::PathBuf`
+  --> crates/sr-engine/tests/gpu/top.rs:17:5
+   |
+17 | use std::path::PathBuf;
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-engine` (test "gpu") generated 1 warning (run `cargo fix --test "gpu" -p sr-engine` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 13.33s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test top::max_plans_exactly_n_max ... SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-TOP adapter="Quadro RTX 4000" rung=max from=drop frames_only frames=60 frame_ms p50=41.56 p95=62.80 max=65.20 | steps_per_frame p50=5 max=12 | off_cap=0 f_target_switches=0 sim_time=4.802 life_wall_s=2.693 mean_speed=1.783 met=true
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 3.80s
+
+
+== 2026-12-01T11:18:16-05:00 top_speed[refuse] · task M0-T113 · box laserax-ai :: env SR_TEST_ADAPTER="Quadro RTX 4000" bash tests/gpu.sh top physics refuses
+-- top_speed[refuse] · exit=0 · 0.11 s
+warning: unused import: `std::path::PathBuf`
+  --> crates/sr-engine/tests/gpu/top.rs:17:5
+   |
+17 | use std::path::PathBuf;
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-engine` (test "gpu") generated 1 warning (run `cargo fix --test "gpu" -p sr-engine` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test top::refuses_every_adapter_but_the_quadro ... 
+thread 'top::refuses_every_adapter_but_the_quadro' (1907102) panicked at crates/sr-engine/tests/gpu/top.rs:66:51:
+G-TOP is read on the Quadro RTX 4000 only (§5.3, R12, R21): "RTX 5090" refused
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 0.00s
+
+

@@ -1,0 +1,28 @@
+    Finished `release` profile [optimized] target(s) in 0.07s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 7 tests
+test fps::rung_0_1 ... SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="Quadro RTX 4000" rung=0.1 from=mid_main_sequence frames=600 frame_ms p50=0.41 p95=18.22 max=68.57 | p95 over 16.7 ms, slowest over 50 ms | steps_per_frame p50=0 max=1 | off_cap=0 f_target_switches=0 sim_time=781.013 life_wall_s=10.248
+ok
+test fps::rung_0_3 ... SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="Quadro RTX 4000" rung=0.3 from=mid_main_sequence frames=600 frame_ms p50=0.69 p95=18.37 max=36.86 | p95 over 16.7 ms, slowest within 50 ms | steps_per_frame p50=0 max=1 | off_cap=0 f_target_switches=0 sim_time=783.015 life_wall_s=10.409
+ok
+test fps::rung_1 ... SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="Quadro RTX 4000" rung=1 from=mid_main_sequence frames=600 frame_ms p50=18.58 p95=22.16 max=34.65 | p95 over 16.7 ms, slowest within 50 ms | steps_per_frame p50=1 max=2 | off_cap=0 f_target_switches=0 sim_time=790.011 life_wall_s=11.834
+ok
+test fps::rung_10 ... SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="Quadro RTX 4000" rung=10 from=mid_main_sequence frames=600 frame_ms p50=32.97 p95=33.41 max=43.28 | p95 over 16.7 ms, slowest within 50 ms | steps_per_frame p50=5 max=5 | off_cap=0 f_target_switches=0 sim_time=813.814 life_wall_s=19.440
+ok
+test fps::rung_100 ... SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="Quadro RTX 4000" rung=100 from=mid_main_sequence frames=600 frame_ms p50=30.74 p95=33.46 max=56.01 | p95 over 16.7 ms, slowest over 50 ms | steps_per_frame p50=5 max=5 | off_cap=0 f_target_switches=0 sim_time=811.850 life_wall_s=18.697
+ok
+test fps::rung_3 ... SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="Quadro RTX 4000" rung=3 from=mid_main_sequence frames=600 frame_ms p50=29.45 p95=33.26 max=47.78 | p95 over 16.7 ms, slowest within 50 ms | steps_per_frame p50=4 max=5 | off_cap=0 f_target_switches=0 sim_time=808.687 life_wall_s=17.761
+ok
+test fps::rung_30 ... SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="Quadro RTX 4000" rung=30 from=mid_main_sequence frames=600 frame_ms p50=29.46 p95=33.08 max=47.01 | p95 over 16.7 ms, slowest within 50 ms | steps_per_frame p50=4 max=5 | off_cap=0 f_target_switches=0 sim_time=807.694 life_wall_s=17.583
+ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 571 filtered out; finished in 103.57s
+

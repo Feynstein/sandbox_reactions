@@ -1,11 +1,13 @@
 --- a/crates/sr-engine/shaders/latch.wgsl
 +++ b/crates/sr-engine/shaders/latch.wgsl
-@@ -110,7 +110,7 @@
-         latch.since = 0.0;
+@@ -89,8 +89,9 @@
+ 
+ // Every later indirect size of the frame zeroed; the box's and the gate's kept for `latch_end`.
+ fn zero_sizes() {
++    // planted: the fixed-size dispatches of a stopped frame are left open (each slot rewritten as it was)
+     for (var i = 0u; i < 3u * arrayLength(&sizes); i++) {
+-        args[i] = 0u;
++        args[i] = args[i];
      }
-     if (latch.stopped != 0u) {
--        zero_sizes();
-+        // planted: the controller never zeroes the dispatches
-     } else {
-         open_sizes(dt.steps);
-     }
+     for (var i = 0u; i < 6u; i++) {
+         latch.saved[i] = box_args[i];

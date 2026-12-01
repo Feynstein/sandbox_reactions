@@ -1034,6 +1034,53 @@
         }
       ]
     },
+    "fps": {
+      "desc": "G-FPS, the frame rate (contract §5.3, §1.8.3, §1.8.6; M0-T112; ⏱, R12; box laserax-ai = linux-pc, the Quadro RTX 4000 only): crates/sr-engine/tests/gpu/fps.rs — `bash tests/gpu.sh fps` (no `physics`: SR_TEST_ADAPTER unset opens \"Quadro RTX 4000\"; set to any other card the cases are refused), nine cases through `bench::execute` on the Sun-like preset: (1) refuses_every_adapter_but_the_quadro, the adversarial case — the query and the adapter a run reports are graded on hand-made names (the RTX 5090, 4090, 4080, llvmpipe, Intel Arc refused) and a bench asked for the 5090 is refused before any card opens; (2-8) rung_0_1 … rung_100, the numbered rungs under TOP 180 — 600 frames each from the mid-main-sequence dump ~/.cache/sandbox-reactions/dumps/m0-t112_sun_mid_ms_s68417.bin (+ .observers.json; refused when its physics_hash is not the calibration's; tasks/M0-T112.md § The dump), slow-down off so the rung holds, bench.json's off_cap = 0 (no frame plans more steps than its N_max); (9) the_whole_life_at_max — the drop to stage:white_dwarf at Max, slow-down off, every frame exactly its N_max, met. Pass: GO, 9 cases, off_cap 0 everywhere, each `SR-FPS` line printing p50, p95 and the slowest frame beside 16.7 ms (numbered), 33.3 ms (Max) and 50 ms, the Quadro named — REPORTED, never graded: a frame over its target is a line, never a NO-GO and never a D [M0-TJ2]. Fail: NO-GO on a frame off its cap, a card but the Quadro, a stale or missing dump, a life that does not reach the white dwarf. Cost: the seven rungs 104 s; the life is over 10 minutes (the lead's run, R9). Plant no-clamp: N_max ignored at a numbered rung.",
+      "box": "laserax-ai",
+      "cmd": "bash tests/gpu.sh fps",
+      "parse": "regex",
+      "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
+      "expected": 9,
+      "timeout_s": 21600,
+      "arms_at_once": 1,
+      "paths": [
+        "crates/sr-engine/tests/gpu/fps.rs",
+        "tests/gpu.sh",
+        "tests/plants/no-clamp.patch"
+      ],
+      "plants": [
+        {
+          "id": "no-clamp",
+          "patch": "tests/plants/no-clamp.patch"
+        }
+      ]
+    },
+    "top_speed": {
+      "desc": "G-TOP, the top speed as fast as the card goes (contract §5.3, §1.8.2–§1.8.4, §1.8.6; M0-T113; ⏱, R12; box laserax-ai = linux-pc, the Quadro RTX 4000 only): crates/sr-engine/tests/gpu/top.rs — `bash tests/gpu.sh top`, three cases through `bench::execute` on the Sun-like preset at Max, the slow-down off: (1) refuses_every_adapter_but_the_quadro, the adversarial case — the query and the adapter a run reports are graded on hand-made names and a bench asked for the 5090 is refused before any card opens; (2) max_plans_exactly_n_max — the first 60 frames from the drop, every one a Max frame at f_target 30, bench.json's off_cap = 0 (every frame plans exactly its N_max; a Max that keeps a numbered rung's arithmetic, sim time owed, plans fewer), seconds; (3) the_life_at_max — the drop to stage:white_dwarf at Max, slow-down off (a life with it on drops to ×1 at ignition and never measures Max), off_cap = 0, met. Pass: GO, 3 cases, off_cap 0, each `SR-TOP` line printing the frame times, life_wall_s and mean_speed (sim_time ÷ life_wall_s), the Quadro named — REPORTED, never bounded: a slow life is a line, never a NO-GO and never a D [M0-TJ2]. Fail: NO-GO on a Max frame off its cap, a card but the Quadro, a life that does not reach the white dwarf, or no figure. Cost: the refusal and the 60 frames ≈ a minute; the life is over 10 minutes (the lead's run, R9). Plant max-half: Max plans ⌊N_max / 2⌋ steps (case frames).",
+      "box": "laserax-ai",
+      "cases": {
+        "refuse": "env SR_TEST_ADAPTER=\"Quadro RTX 4000\" bash tests/gpu.sh top physics refuses",
+        "frames": "env SR_TEST_ADAPTER=\"Quadro RTX 4000\" bash tests/gpu.sh top physics max_plans",
+        "life": "env SR_TEST_ADAPTER=\"Quadro RTX 4000\" bash tests/gpu.sh top physics the_life"
+      },
+      "parse": "regex",
+      "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
+      "expected": 3,
+      "timeout_s": 21600,
+      "arms_at_once": 1,
+      "paths": [
+        "crates/sr-engine/tests/gpu/top.rs",
+        "tests/gpu.sh",
+        "tests/plants/max-half.patch"
+      ],
+      "plants": [
+        {
+          "id": "max-half",
+          "patch": "tests/plants/max-half.patch",
+          "case": "frames"
+        }
+      ]
+    },
     "virial": {
       "desc": "G-VIR, virial equilibrium (contract §5.1, SM-O3, SM-E2 with n = −1; M0-T100; UNVERIFIED §5.5; ⏱, R12): crates/sr-engine/tests/gpu/virial.rs — `bash tests/gpu.sh virial physics`, one case (expected 1): the Sun-like preset at calibration's mass in the default world, run twice on the physics adapter under the same progress hook (frames of 16 steps) — to `--until event:ignition`, the hook reading the first frame whose object has `ignited` (its sim time and τ_dyn, §1.9.2), then from the start to `--until sim_time:<ignition + 20 τ_dyn>` (its ignition frame must be the first run's), the end dump read in f64: K = Σ ½|mom|²/Σ, ∫Π dA = Σ Π (`Eos::pi` at the cell's ε_th), W = ½ΣΣφ (φ the §1.4.2 kernel's solve by the CPU reference over Σ ≥ σ_vac; a state with a sink is refused), W checked against the run's ledger (`ledger.end.energy.potential`) within 1 % so W summed with the wrong half or source is red first. The case grades its graders on hand-made values first (W of two cells against −G(SELF_CELL + 1/d), K, Π, the verdict's bound either side, a NaN, a sink and a short plane refused). Pass: |(2K + 2∫Π dA)/W + 1| ≤ 3 %. Fail: NO-GO — G-VIR is UNVERIFIED (§5.5): a red is a D, or a question when the tolerance is at stake, never a looser number. Plant pressure-scale: the pressure in hydro.wgsl's momentum flux × 1.2. Paths: its own test, `tests/gpu.sh` and the plant — not crates/** (R12).",
       "cmd": "bash tests/gpu.sh virial physics",
@@ -2172,11 +2219,11 @@
       ]
     },
     "latch": {
-      "desc": "a frame of steps and the collapse latch (contract §1.8.3, §1.8.5, §1.8.7, §3.1; G-LATCH's mechanism — its contract scenario arrives with M0-T111, until then NOT PROVEN (synthetic)): a test hook sets the flag in P6 at step k of a 40-step frame (k = 1, 15, 40; 15 puts the re-fit after step index 16 inside the stopped stretch) → exactly k steps run, the state, the Δt record and the box bit-identical to a k-step run, no box-sized dispatch after step k, the next frame whole; slow-down off → all 40; re-armed only after 1.0 t.u. without a set (Δt ≈ 0.447 checked first); P0's gate zeroed when an edit is flagged on the firing step; poll() reports each frame once, in order, without waiting (M0-T22); on the physics adapter (R12, R15)",
+      "desc": "a frame of steps and the collapse latch (contract §1.8.3, §1.8.5, §1.8.7, §3.1; G-LATCH, its mechanism on a synthetic start and its contract scenario, M0-T111: the Massive preset from M0-D237's iron-core dump (step 21,400, today's physics hash and the 800 × 800 world — a dump of another physics or world is refused with the remake named) at Max, the slow-down on — the frame is cut at its first N_Fe step (planned 2, ran 1, step 21,430) and the next frame is planned at ×0.1 with banner.core_collapse; the slow-down off, no cut, Max throughout; the mechanism cases: a test hook sets the flag in P6 at step k of a 40-step frame (k = 1, 15, 40; 15 puts the re-fit after step index 16 inside the stopped stretch) → exactly k steps run, the state, the Δt record and the box bit-identical to a k-step run, no box-sized dispatch after step k, the next frame whole; slow-down off → all 40; re-armed only after 1.0 t.u. without a set (Δt ≈ 0.447 checked first); P0's gate zeroed when an edit is flagged on the firing step; poll() reports each frame once, in order, without waiting (M0-T22); on the physics adapter (R12, R15)",
       "cmd": "bash tests/gpu.sh latch physics",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
-      "expected": 5,
+      "expected": 7,
       "timeout_s": 900,
       "arms_at_once": 1,
       "paths": [
@@ -2196,6 +2243,64 @@
         {
           "id": "latch-off",
           "patch": "tests/plants/latch-off.patch"
+        }
+      ]
+    },
+    "bench": {
+      "desc": "the bench (contract §3.3's `bench`, §1.8, §5.3's G-FPS and G-TOP mechanism; M0-T109; a mechanism scope, not a ⏱ one — no speed is graded, R12): crates/sr-engine/src/bench.rs — `sandbox-reactions bench --scene … --rung <label|max> (--frames N | --until <condition>) --adapter S [--slowdown on|off] [--load-dump FILE] --out DIR`, §1.8's frame loop (TimeControl, N_max from c_step and render_reserve_ms, Max at 30 frames with N_max steps a frame) with every frame drawn offscreen (Glow with glow), on the physics adapter, `crates/sr-engine/tests/gpu/bench.rs` on a 104 × 64 hot-disk world: (1) `bench::run` writes DIR/bench.json with every §3.3 key (and none else), the frame count, the adapter and rung named, `SR-ADAPTER` first and `SR-BENCH DONE` last; (2) life_wall_s = Σ max(frame_ms, 1000/f_target)/1000 and the nearest-rank percentiles recomputed from a real run's frame list, then on hand-made lists (the 1000/f_target floor at 60 and at 30); (3) f_target_switches counted (hand-made lists, NOT PROVEN (synthetic) past them — the Max → numbered slow-down needs a star's life) and 0 at one rate (60 at a numbered rung, 30 at Max); (4) off_cap 0 at ×1, ×10 and at Max, where every frame plans exactly its N_max (and N_max > 1 once a cost is read), the counter graded on lists both ways at Max; (5) the adversarial case, frame_cost_includes_the_drawing — the last frame's image read back is the disk's Glow (not black, the centre brighter than the corner): a bench that skips the drawing reads fast frames the window never gets; (6) bad arguments are exit 4 before any card opens, the refusal of a rung naming the ladder; (7) `--until` met (exit 0) and unmet inside `--max-steps` (exit 2, bench.json still written). Seven cases. G-FPS and G-TOP's own runs (the Quadro, the whole life) are the ⏱ scopes `fps` and `top_speed` (M0-T112, M0-T113).",
+      "cmd": "bash tests/gpu.sh bench physics",
+      "parse": "regex",
+      "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
+      "expected": 7,
+      "timeout_s": 900,
+      "arms_at_once": 1,
+      "paths": [
+        "crates/sr-engine/**",
+        "crates/sr-physics/**",
+        "assets/physics.json",
+        "assets/elements.json",
+        "assets/calibration.json",
+        "tests/gpu.sh",
+        "Cargo.toml",
+        "Cargo.lock",
+        "rust-toolchain.toml",
+        ".cargo/**",
+        "tests/cargo.sh",
+        "tests/plants/bench-*.patch"
+      ],
+      "plants": [
+        {
+          "id": "bench-no-render",
+          "patch": "tests/plants/bench-no-render.patch"
+        }
+      ]
+    },
+    "warp": {
+      "desc": "G-WARP, warps never touch the physics (contract §5.3, §1.3.4, §1.8.7; M0-T110): crates/sr-engine/tests/gpu/warp.rs on the Sun-like preset (`preset:sun`, the calibrated mass), 2,000 steps at x0.1, x1 and Max, the slow-down on and off — six runs through the bench's frame loop (`bench::execute_steps`: TimeControl's plan, the frame's steps, the offscreen drawing, the report read back; the last frame's plan cut to the steps left, the count the reports'), each dumped after its last step (`dump_state`): (1) every run stops at exactly step 2,000 (the dump's step; the frames planned at least that many — a step P5 carries over a frame's end is planned again), the adversarial case; (2) the clocks really differ — frame counts x0.1 > x1 > Max, x0.1 with frames planning no step, Max planning the most per frame, the slow-down on at Max taking more frames than off (an observers' ignition drops it to x1, §1.8.5); (3-5) the dump of each speed, the slow-down on and off, is the reference's (x1, slow-down off) bit for bit — step, sim_time, every plane's f32 bits, the resume records, sinks, flux, rate, hold. One adapter (the physics adapter, R12): across adapters the contract promises agreement within a tolerance only. NOT PROVEN: a latch's cut frame inside 2,000 steps (none fires; G-LATCH's `latch` grades the cut). A mechanism scope, not ⏱: no speed is graded.",
+      "cmd": "bash tests/gpu.sh warp physics",
+      "parse": "regex",
+      "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
+      "expected": 5,
+      "timeout_s": 900,
+      "arms_at_once": 1,
+      "paths": [
+        "crates/sr-engine/**",
+        "crates/sr-physics/**",
+        "assets/physics.json",
+        "assets/elements.json",
+        "assets/calibration.json",
+        "tests/gpu.sh",
+        "Cargo.toml",
+        "Cargo.lock",
+        "rust-toolchain.toml",
+        ".cargo/**",
+        "tests/cargo.sh",
+        "tests/plants/dt-from-frame.patch"
+      ],
+      "plants": [
+        {
+          "id": "dt-from-frame",
+          "patch": "tests/plants/dt-from-frame.patch"
         }
       ]
     },

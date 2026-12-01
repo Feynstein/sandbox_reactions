@@ -1203,6 +1203,8 @@ struct MgStep {
 @group(0) @binding(24) var<uniform> mg_step: MgStep;
 
 var<workgroup> mg_tile: array<f32, 324>;
+// `mg_coarse`'s coarsest level, z (M0-T124): both sides ≤ MG_LAST, so a cell an invocation.
+var<workgroup> mg_last: array<f32, 16>;
 
 // Level l's sides over the box.
 fn mg_dims(l: u32) -> vec2<u32> {
@@ -1466,6 +1468,24 @@ fn mg_gather(l: u32, fine: vec2<u32>, cx: u32, cy: u32, z: u32) -> f32 {
     return sum;
 }
 
+// mg_near on `mg_last`, the coarsest level's z in workgroup memory (cell i of a level of sides d).
+fn mg_near_last(d: vec2<u32>, i: u32, f: vec4<f32>) -> vec4<f32> {
+    var v = vec4<f32>(0.0);
+    if (f.x != 0.0) {
+        v.x = mg_last[i - 1u];
+    }
+    if (f.y != 0.0) {
+        v.y = mg_last[i + 1u];
+    }
+    if (f.z != 0.0) {
+        v.z = mg_last[i - d.x];
+    }
+    if (f.w != 0.0) {
+        v.w = mg_last[i + d.x];
+    }
+    return v;
+}
+
 // One red-black half-sweep of colour `colour` over level l in z's up plane, by `mg_coarse`'s one workgroup.
 fn mg_half(l: u32, li: u32, colour: u32) {
     let d = mg_dims(l);
@@ -1493,10 +1513,37 @@ fn mg_coarse(@builtin(local_invocation_index) li: u32) {
         }
         storageBarrier();
         if (l == last) {
-            // The coarsest, a few cells: MG_SOLVE symmetric pairs, red, black, black, red.
-            for (var s = 0u; s < 4u * MG_SOLVE; s++) {
-                mg_half(l, li, ((s + 1u) / 2u) % 2u);
+            // The coarsest, a few cells: MG_SOLVE symmetric pairs, red, black, black, red — mg_half's update, in its order,
+            // with each cell's own, faces and right side held by its invocation and z in workgroup memory (M0-T124: 200
+            // half-sweeps through storage cost ~0.17 ms on the Quadro RTX 4000 for at most 16 cells).
+            let n = d.x * d.y;
+            let z = mg_z(l, 1u);
+            var x = 0u;
+            var y = 0u;
+            var own = -1.0;
+            var f = vec4<f32>(0.0);
+            var b = 0.0;
+            if (li < n) {
+                x = li % d.x;
+                y = li / d.x;
+                own = mg_coef[mg_layout.level[l].coef + li];
+                if (own >= 0.0) {
+                    f = mg_faces(l, d, x, y);
+                    b = mg_vec[mg_layout.level[l].vec + li];
+                }
+                mg_last[li] = mg_vec[z + li];
             }
+            workgroupBarrier();
+            for (var s = 0u; s < 4u * MG_SOLVE; s++) {
+                if (li < n && (x + y) % 2u == ((s + 1u) / 2u) % 2u && own >= 0.0) {
+                    mg_last[li] = (b + dot(f, mg_near_last(d, li, f))) / (own + f.x + f.y + f.z + f.w);
+                }
+                workgroupBarrier();
+            }
+            if (li < n) {
+                mg_vec[z + li] = mg_last[li];
+            }
+            storageBarrier();
             break;
         }
         for (var s = 0u; s < 2u * MG_SWEEPS; s++) {

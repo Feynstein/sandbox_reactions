@@ -354,3 +354,17 @@ mod virial;
 
 /// M0-T101 — the thermostat: the Sun-like at X_H,c = 0.5 takes a +10 % kick to its centre (contract §5.1's G-THERMO).
 mod thermostat;
+
+/// M0-T109 — the bench: §1.8's frame loop drawn offscreen, bench.json, `life_wall_s` and `off_cap` (contract §3.3, §5.3's G-FPS and G-TOP).
+mod bench;
+
+/// M0-T110 — G-WARP: 2,000 steps of the Sun-like at ×0.1, ×1 and Max, the slow-down on and off, bit-identical dumps (contract §5.3).
+mod warp;
+
+/// M0-T112 — G-FPS: the Sun-like preset's frames on the Quadro RTX 4000, 600 at each numbered rung and the whole life at Max
+/// (contract §5.3).
+mod fps;
+
+/// M0-T113 — G-TOP: the Sun-like life at Max on the Quadro RTX 4000, every frame exactly its N_max; `life_wall_s` and the mean speed
+/// reported (contract §5.3).
+mod top;

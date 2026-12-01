@@ -240,3 +240,90 @@ fn poll_never_waits_and_reports_each_frame_once_in_order() {
     }
     assert_eq!(run.step.read_dt(&gpu.device, &gpu.queue).steps, 31);
 }
+
+// ---- M0-T111 — G-LATCH's contract scenario (contract §1.8.5, §5.3, §4.3; TW-R4) ----
+
+/// The Massive's iron core on today's physics and the default world: made by M0-D237 on the RTX 5090 (`headless --scene
+/// preset:massive --until event:core_collapse --dump-every 100`; step 21,400, N_Fe not yet converting, the collapse event at
+/// step 21,432 — reports/lives.md's dumps table). Re-make it by that row's command when the physics changes.
+const IRON_CORE_DUMP: &str = "m0-d237_massive_iron_core_s21400.bin";
+
+/// The dump and its path, refused when it is not of the physics the build holds or not of the default world (a star of
+/// another physics on another world is not the Massive the game runs: M0-V14's dump was `05b52c15…` on 600 × 400).
+fn iron_core() -> (std::path::PathBuf, sr_engine::dump::Dump) {
+    let home = std::env::var("HOME").expect("HOME");
+    let bin = std::path::Path::new(&home).join(".cache/sandbox-reactions/dumps").join(IRON_CORE_DUMP);
+    assert!(bin.exists(), "{} is absent: remake it by reports/lives.md's M0-D237 row (the Massive to its core collapse on the RTX 5090, ≈ 6 min)", bin.display());
+    let observers = bin.with_extension("observers.json");
+    let text = std::fs::read_to_string(&observers).unwrap_or_else(|e| panic!("{}: {e}", observers.display()));
+    let held: serde_json::Value = serde_json::from_str(&text).unwrap_or_else(|e| panic!("{}: {e}", observers.display()));
+    let cal = sr_physics::calibration::resolve(sr_physics::calibration::EMBEDDED, true).ok().flatten().expect("the embedded calibration");
+    assert_eq!(
+        held["physics_hash"].as_str(),
+        Some(cal.physics_hash.as_str()),
+        "the iron-core dump is of another physics than this build's: re-make it (reports/lives.md's M0-D237 row)"
+    );
+    let dump = sr_engine::dump::Dump::read(&bin).unwrap();
+    assert_eq!(
+        dump.world,
+        WorldConfig::default(),
+        "the iron-core dump is of another world than the default's (800 × 800): re-make it (reports/lives.md's M0-D237 row)"
+    );
+    (bin, dump)
+}
+
+/// The Massive preset from the iron-core dump at Max, the slow-down on, frame by frame (`bench::execute_traced`: the clock, the
+/// frames, the latch's controller, the report read back), until the first frame the latch cuts and one frame after it.
+#[test]
+fn the_latch_cuts_the_frame_at_the_first_n_fe_step_and_the_next_runs_at_a_tenth_with_the_banner() {
+    use sr_engine::bench;
+    use sr_physics::time::Event;
+    let (dump_path, dump) = iron_core();
+    let out = std::env::temp_dir().join(format!("sr-latch-{}", std::process::id()));
+    let argv: Vec<String> = [
+        "--scene", "preset:massive", "--rung", "max", "--slowdown", "on", "--load-dump", dump_path.to_str().unwrap(),
+        "--frames", "400", "--adapter", &device().info.name, "--out", out.to_str().unwrap(),
+    ]
+    .map(String::from)
+    .to_vec();
+    let args = bench::parse_args(&argv).unwrap();
+    // 60 steps on: the collapse event is 32 steps past the dump, the frame after the cut is one more at ×0.1.
+    let (run, _, traces) = bench::execute_traced(&args, Some(dump.step + 60)).unwrap_or_else(|f| panic!("bench: exit {} {}", f.code, f.line));
+    let cut = traces.iter().position(|t| t.latch_fired.is_some()).expect("the latch never fired in 60 steps from the iron core");
+    let (t, steps_before) = (traces[cut], traces[..cut].iter().map(|t| u64::from(t.steps_run)).sum::<u64>());
+    println!("frames {}, cut at frame {cut}: {t:?}, steps run before it {steps_before}; planned {:?}", run.records.len(), traces.iter().map(|t| t.planned).collect::<Vec<_>>());
+    // N_Fe is off at the dump's step and on within the frame: no frame before the cut fired, the cut is past the dump's step, and the
+    // frame ran exactly the steps up to the first N_Fe step.
+    assert!(traces[..cut].iter().all(|t| t.latch_fired.is_none()));
+    assert!(dump.step + steps_before + u64::from(t.latch_fired.unwrap()) > dump.step, "N_Fe on at the dump's step");
+    assert!(steps_before > 0 || t.latch_fired.unwrap() > 1, "N_Fe was already converting at the dump's step");
+    assert_eq!(t.latch_fired, Some(t.steps_run), "no step runs after the first N_Fe step within the frame");
+    assert!(t.steps_run < t.planned, "the cut frame was planned whole ({} steps) and ran {}", t.planned, t.steps_run);
+    assert_eq!(t.steps_begun, dump.step + steps_before + u64::from(t.steps_run), "the step count after the cut");
+    // The next frame: ×0.1, the core collapse banner, no longer at Max.
+    let next = traces.get(cut + 1).expect("a frame after the cut");
+    assert_eq!(next.rung_value, 0.1, "the frame after the cut runs at ×0.1");
+    assert_eq!(next.banner.map(Event::banner_key), Some("banner.core_collapse"));
+    assert_eq!(Event::CoreCollapse.banner_key(), "banner.core_collapse");
+    assert_eq!(traces[cut].banner, None, "the cut frame was planned before any banner");
+}
+
+/// The adversarial case: a dump past the collapse's first step catches nothing — here, the same run with the slow-down off
+/// runs through the N_Fe steps (no latch, no cut — a frame's carried step aside, P5) and never changes rung (so the case above cannot pass by a clock that is slow
+/// anyway).
+#[test]
+fn with_the_slow_down_off_the_frames_run_whole_through_the_collapse_and_stay_at_max() {
+    use sr_engine::bench;
+    let (dump_path, dump) = iron_core();
+    let out = std::env::temp_dir().join(format!("sr-latch-off-{}", std::process::id()));
+    let argv: Vec<String> = [
+        "--scene", "preset:massive", "--rung", "max", "--slowdown", "off", "--load-dump", dump_path.to_str().unwrap(),
+        "--frames", "400", "--adapter", &device().info.name, "--out", out.to_str().unwrap(),
+    ]
+    .map(String::from)
+    .to_vec();
+    let args = bench::parse_args(&argv).unwrap();
+    let (_, _, traces) = bench::execute_traced(&args, Some(dump.step + 60)).unwrap_or_else(|f| panic!("bench: exit {} {}", f.code, f.line));
+    assert!(traces.iter().all(|t| t.latch_fired.is_none()), "a latch fired with the slow-down off");
+    assert!(traces.iter().all(|t| t.rung_value.is_infinite() && t.banner.is_none()), "the rung or banner changed");
+}

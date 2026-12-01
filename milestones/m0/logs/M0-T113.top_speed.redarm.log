@@ -1,0 +1,30 @@
+==== 2026-12-01T11:20:32-05:00 top_speed · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai - one clean copy runs, and is recorded
+==== 2026-12-01T11:18:17-05:00 top_speed · clean · a fresh scratch copy of the tree
+== 2026-12-01T11:18:18-05:00 top_speed[life] · task M0-T113 · box laserax-ai :: env SR_TEST_ADAPTER="Quadro RTX 4000" bash tests/gpu.sh top physics the_life
+== 2026-12-01T11:18:18-05:00 top_speed[refuse] · task M0-T113 · box laserax-ai :: env SR_TEST_ADAPTER="Quadro RTX 4000" bash tests/gpu.sh top physics refuses
+== 2026-12-01T11:18:18-05:00 top_speed[frames] · task M0-T113 · box laserax-ai :: env SR_TEST_ADAPTER="Quadro RTX 4000" bash tests/gpu.sh top physics max_plans
+-- top_speed[refuse] · exit=stopped by SIGTERM · 134.15 s
+(died of a native fault: signal 15 SIGTERM)
+
+-- top_speed[frames] · exit=stopped by SIGTERM · 134.16 s
+(died of a native fault: signal 15 SIGTERM)
+
+-- top_speed[life] · exit=stopped by SIGTERM · 134.16 s
+(died of a native fault: signal 15 SIGTERM)
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-z5sk1yeu/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-z5sk1yeu/arm0/crates/sr-engine)
+warning: unused import: `std::path::PathBuf`
+  --> crates/sr-engine/tests/gpu/top.rs:17:5
+   |
+17 | use std::path::PathBuf;
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-engine` (test "gpu") generated 1 warning (run `cargo fix --test "gpu" -p sr-engine` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 12.84s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test top::the_life_at_max ... SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+

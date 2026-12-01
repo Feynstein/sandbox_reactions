@@ -1,0 +1,10 @@
+== 2026-12-01T08:48:13-05:00 plan_lint · task M0-T108 · box laserax-ai :: {python} tools/pb/plan.py lint --plan milestones/m0/m0_implementation_plan.md
+-- plan_lint · exit=0 · 0.12 s
+lint: checks=999 failed=0 warnings=5 · blocks=485 · flow_rows=485 · verify_fences=2 · history=0 · flow=per-task · header=607/600 · pipeline=9/60 · budgets=Rules · plan=3840/4000 · ladder=8 rungs
+WARN: M0-TJ1: `Read:` names milestones/m0/reports/lives.md whole (677 lines > 500) - name a section or a line range
+WARN: M0-T111: `Read:` names milestones/m0/reports/lives.md whole (677 lines > 500) - name a section or a line range
+WARN: M0-T112: `Read:` names milestones/m0/reports/lives.md whole (677 lines > 500) - name a section or a line range
+WARN: M0-TD: `Read:` names milestones/m0/reports/lives.md whole (677 lines > 500) - name a section or a line range
+WARN: `Deliver:` items no Verify step names (write `→ Verify <n>`, a step the block has, or `→ none — <why>`): M0-T108 1 · M0-T109 1 · M0-T124 3 · M0-T110 1 · M0-T111 1 · M0-T112 1 · M0-T115 1
+=== GO ===
+

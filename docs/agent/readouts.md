@@ -225,6 +225,60 @@ The rules (significant digits, the unit ladders, the cut-offs) are §4.12's; the
 - **Grouping applies to every fixed number**; ladder rungs print as written (×1000, not ×1,000). Zero reads "0.00"; a NaN or an infinity prints as Rust writes it — a bug upstream, not a state.
 - **Not wired yet.** The module sits under `allow(dead_code)` until the readout panel, the inspector, the top bar and the status line call it (the drawing lots). Display only (G-WATCH).
 
+## Stages over a life
+Written by M0-T108 (2026-12-01) from contract §1.9.3–§1.9.5, §5.1, §5.2, §5.4 and the handoffs of M0-T98b, M0-T99b, M0-T100,
+M0-T101, M0-T103–M0-T107. **What the whole lives showed when the ⏱ scopes last read them — never what the contract promises.** Each
+line below names its run's box, adapter, date and log; a newer run supersedes it (`milestones/m0/logs/loop_times.jsonl`,
+`verify.py report`). The rows that grade a life, who runs them and their plants are `docs/agent/testing.md` (`stages`, `endings`,
+`touch`, `conservation`, `age`, `squeeze`, `fit`, `virial`, `thermostat`); each is ⏱ (R12) and, but `virial`, the lead's run —
+over 10 minutes, one visible terminal on linux-pc's RTX 5090 (R21). The thresholds, masses and tolerances are the contract's
+and calibration's: read there, never here.
+
+**The probe's lives, history only.** `milestones/m0/reports/lives.md` is M0-T97's life probe (2026-11-05, laserax-ai-server's
+RTX 4090) and M0-T98a / M0-T99a's tuning (K1, the mass ladder, G-FIT's density floor) — measured on the 600 × 400 world and
+calibrations since replaced (§0.5 [M0-D203], 2026-11-23); its stage lists are not today's. Read it for why the ladder is
+squeezed as it is; read the scopes for what a life shows now.
+
+**The last verdicts** (M0-T108's read of `loop_times.jsonl`; linux-pc `laserax-ai`, RTX 5090 unless named):
+| Scope | Guarantee | Last verdict | Run, log |
+|---|---|---|---|
+| `stages` | G-STAGES (§5.2 as §0.5 [M0-T103]) | GO 3/0 — the lists below | 2026-11-28, M0-T99b-lpc's claim, logs/M0-T99b-lpc.stages.log |
+| `endings` | G-END (§5.2) | GO 9/0 — every life met the ending its case names, the three presets and the six clouds either side of M_ign, M_up and M_BH | 2026-11-28, M0-T99b-lpc, logs/M0-T99b-lpc.endings.log |
+| `touch` | G-TOUCH (§5.2) | GO 2/0 — the painted Sun-like's prediction turned from white dwarf to supernova (edit at step 50,616); the erased Massive's from supernova to white dwarf (step 7,053) | 2026-11-28, M0-T99b-lpc, logs/M0-T99b-lpc.touch.log |
+| `conservation` | G-CONS (§5.1) | GO 7/0 — the Sun-like in bounce to its white dwarf, the Massive in leave through its supernova | 2026-11-28, M0-T99b-lpc, logs/M0-T99b-lpc.conservation.log |
+| `age` | G-AGE (§5.4 as §0.5 [M0-T108]) | GO 3/0 — the touched Massive's age never falls, its 22.7 × burst inside M0-D232's burn-clock skip; the Sun-like white dwarf reads 1.0479 × 10¹⁰ yr, 0.87 × §5.4's target | 2026-11-30, M0-T99b-r4's claim, logs/M0-T99b-r4.age.log |
+| `squeeze` | G-SQUEEZE (§5.2) | GO 5/0 — the Sun-like's τ_KH/τ_dyn worst 25.9, τ_nuc/τ_KH worst 15.2; the durations below | 2026-11-28, M0-T99b-lpc, logs/M0-T99b-lpc.squeeze.log |
+| `fit` | G-FIT (§5.2) | GO 3/0 — every checkpoint of the three lives fits | 2026-11-27, M0-T99b-lpc, logs/M0-T99b-lpc.fit.log |
+| `virial` | G-VIR (§5.1) | GO 1/0 — residual +0.815 % at 20 τ_dyn after ignition | 2026-11-30, M0-T100, logs/M0-T100.virial.log |
+| `thermostat` | G-THERMO (§5.1 as §0.5 [M0-T101]) | GO 2/0 — the kick at X_H,c 0.5 back in the band at 0.75 t.u., +0.54 % at 3 τ_KH | 2026-11-30, M0-T101-r2 (the lead's), logs/M0-T101-r2.thermostat.log |
+Since the 2026-11-27/28 runs M0-D228–M0-D232 changed the tree (the age clock's stage, the age grader, the runner's progress):
+`stages`, `endings`, `touch`, `conservation`, `squeeze` and `fit` are read again by M0-V16's forced loop. laserax-ai-server's
+RTX 4090 last read them at M0-V15 (2026-11-26): `stages` and `endings` NO-GO with 0 cases (the 21,600 s cap shared by every
+life, reports/v15.md), `touch`, `conservation`, `age`, `squeeze` and `fit` GO; `virial` and `thermostat` did not exist yet.
+win-laptop has run none of the nine (R15, owed).
+
+**The stages shown** (the heaviest object's displayed stage, each at the step it first showed — `stages`, 2026-11-28, RTX 5090):
+- **Sun-like** — collapsing (65) → main_sequence (705) → he_core (135,761) → o_burn (147,873) → si_burn (151,585) → he_shell
+  (152,865) ⇄ si_burn, three swaps to 154,369 → iron_core (156,225) → white_dwarf (169,457). **Not shown:** cloud, protostar,
+  h_shell, planetary_nebula — each parenthesised in §5.2's row, so the row holds. **Shown though a real 1-Sun star never burns them:**
+  o_burn, si_burn, iron_core — §5.2 lets other stages fall between; seen since M0-T103 (tasks/M0-T103.md) and M0-D227's ladder
+  (tasks/M0-D227.md), no D filed. The age clock banks these as main_sequence (§0.5 [M0-D228]: the burn the centre still runs).
+- **Massive** — protostar (33) → main_sequence (721) → he_core (10,913; the "Supergiant" label, its mass above m_up_sb) → o_burn
+  (14,673) → si_burn (16,161) → iron_core (17,537) → core_collapse (21,441) → supernova (21,442) → neutron_star (25,458). **Not
+  shown:** cloud, collapsing, h_shell, c_burn, ne_burn — all parenthesised in §5.2's row since §0.5 [M0-T103] and [M0-D169].
+- **Giant** — protostar (33) → main_sequence (769) → he_core (1,169) → o_burn (6,961) → si_burn (7,409) → core_collapse (8,481)
+  → supernova (8,482) → black_hole (8,562). **Not shown:** cloud, collapsing (parenthesised). Its supernova is parenthesised too,
+  and shown.
+
+**How long each stage showed** (`squeeze`, 2026-11-28, RTX 5090; t.u. before the first core_collapse): the Massive's main_sequence
+94.4 > he_core 36.3 > o_burn 12.3 > si_burn 10.3 (iron_core 23.9 after them); the main sequences Sun-like 1,506.9 > Massive 94.4 >
+Giant 2.1. G-SQUEEZE grades the order only.
+
+**The endings** (`endings`, 2026-11-28, RTX 5090; steps to the `ending` event): Sun-like white_dwarf 170,849 · Massive neutron_star
+27,458 · Giant black_hole 25,426 · the clouds — under M_ign failed_star 2,241, over it white_dwarf 143,041; under M_up white_dwarf
+53,217, over it neutron_star 31,251; under M_BH neutron_star 24,274, over it black_hole 25,202. Every drop read a sure fate (no
+close call) and the stand-ins were off (summary.json's `standins`).
+
 ## What is not here yet
 The selected star (§1.9.6), the labels (§4.6) and the
 readout panel (the drawing lots). When they land their sections go on this page; a number that calibration holds is pointed to, never copied.

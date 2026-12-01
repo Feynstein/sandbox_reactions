@@ -87,8 +87,8 @@ per step is the physics', not the rung's).
 - Ignition and supernova are the observers' events (§1.9.4), not the latch's: the app feeds the `Watch`'s events to
   `on_event` (M0-T86). An ignition whose slow-down shows no banner — the setting off, or the rung already at ×1 or slower — is
   told by the app's **notice** instead, which never touches the rung (§ The frame loop in the app, M0-D139).
-- **G-LATCH is NOT PROVEN (synthetic)** until M0-T111: the `latch` scope proves the mechanism on a test hook; the
-  contract's scenario (the Massive preset from an iron-core dump) is M0-T111's.
+- **G-LATCH's scenario** is graded since M0-T111 (§ The bench and the frame budget, the latch's scenario below): the
+  `latch` scope proves the mechanism on a test hook and the contract's scenario on the Massive preset's iron-core dump.
 
 ## The 30 frames at Max (§1.8.6 — FROZEN, Q2; M0-TJ2)
 f_target is 60 at every numbered rung (`F_TARGET`) and 30 at Max (`F_TARGET_MAX`) — no switch, no window: selecting Max
@@ -96,6 +96,51 @@ sets it, leaving Max sets it back, so N_max = ⌊(1000 / 30 − R_reserve) / c_s
 wall second at Max is what the card advances, shown by the readout; no performance number stops the build or holds a
 lot (the lead, 2026-10-18, M0-TJ2: «we do not block anything on performance»). The earlier 30-frames switch at TOP
 (`F_TARGET_TOP`, `QUIET_FRAMES`, the 30-of-60 and 120-quiet counts) is removed.
+
+## The bench and the frame budget (§3.3's `bench`, §1.8.3, §1.8.6, §5.3; M0-T109–M0-T113, M0-T124; `crates/sr-engine/src/bench.rs`)
+The bench is the frame loop of this page with no window: `sandbox-reactions bench` (the flags are in `running.md` § The
+binary) runs `TimeControl`'s plan, the steps, an offscreen Glow drawing and the report read-back as **one submission waited
+for per frame**, `frame_ms` that frame's wall time, and hands the clock the next `wall_s` the window would hold. It is the
+only place the frame budget is measured; the window's own cost (the panels) is `R_reserve`, read by `--measure-ui`
+(`running.md`). Every figure below names its adapter (R13) and none is restated here — the numbers are in the run's
+`bench.json`, in `docs/agent/testing.md`'s rows and in M0-V16's report, and a figure copied into this page is stale at
+the next bench.
+
+- **The cap.** A numbered rung plans N = min(N_max, ⌈owed / Δt_est⌉) steps (§1.8.3); `bench.json`'s `off_cap` counts the
+  frames whose plan exceeded that frame's N_max. It is **graded**: 0 at every rung (`fps`, G-FPS; the plant `no-clamp`
+  ignores N_max and reads 599 of 600).
+- **Max at 30 frames** (§1.8.6, M0-TJ2). No sim time is owed: every frame plans exactly N_max at `f_target` 30, so at Max
+  `off_cap` counts every frame whose plan *differs* from N_max (`top_speed`, G-TOP; the plant `max-half` plans ⌊N_max / 2⌋
+  and reads every frame off). There is no 30-frames switch to engage; `f_target_switches` stays 0 unless the slow-down
+  drops a Max life to a numbered rung (§1.8.5), and then it counts that move.
+- **Reported, never graded** (M0-TJ2: «we do not block anything on performance»). p50, p95 and the slowest `frame_ms` are
+  printed beside 16.7 ms (numbered rungs), 33.3 ms (Max) and 50 ms, and `life_wall_s` (Σ max(frame_ms, 1000 / f_target) /
+  1000, the wall time the life would take on screen) and the mean speed (`sim_time` ÷ `life_wall_s`) as `SR-FPS` and
+  `SR-TOP` lines; a frame over its target is a line, never a NO-GO and never a D. The Quadro RTX 4000 stands for the
+  mid-range card — a bench on the RTX 5090 or the 4080 Laptop never does, and `fps` and `top_speed` refuse every other adapter
+  (`refuses_every_adapter_but_the_quadro`).
+- **What the budget does not cover.** N_max holds the *steps* of a frame, not the frame: a frame of one or more steps costs a
+  fixed overhead before its first step (`tasks/M0-T112.md` § Read from the figures — cause not separated: the bench's
+  wait, the clock ramp or P9), so the frame can be over its target with N_max = 1. The step's own cost by pass, and the
+  one cut that changes no physics (`mg_coarse`'s coarsest sweeps in workgroup memory, M0-T124), are in
+  `milestones/m0/reports/step_cost.md` § The burning star; the cuts that would change the physics (a box cut to the star,
+  the gravity cadence) are routed past M0 (§1.8.6) — there is no cadence lever (M0-T114 is N/A).
+- **The warps' scenario** (G-WARP, `warp`; M0-T110): 2,000 steps of the Sun-like preset at ×0.1, ×1 and Max, the slow-down on
+  and off, through `bench::execute_steps` (each frame's plan cut to the steps left, so every run stops at exactly step 2,000 —
+  a frame overshooting would compare dumps of different steps), the six dumps bit-identical on one adapter (§1.8.7).
+- **The latch's scenario** (G-LATCH, `latch`; M0-T111): the Massive preset from the iron-core dump
+  (`m0-d237_massive_iron_core_s21400.bin` in `~/.cache/sandbox-reactions/dumps/`, made by M0-D237 on today's physics and the
+  default world — the case refuses a dump whose observers' `physics_hash` is not the calibration's or whose world is not
+  800 × 800; N_Fe off at the dump's step, on at step 21,430) at Max with the slow-down on, through `bench::execute_traced` (a trace per frame: planned, `steps_run`,
+  `latch_fired`, rung, banner): no step runs after the first step whose N_Fe rate is > 0, and the next frame is planned at
+  ×0.1 with `banner.core_collapse`. Its twin with the slow-down off asserts no cut and Max throughout. Run on the RTX 5090
+  (the latch is physics, not timing); the plant `latch-off` (M0-D238: `zero_sizes` rewrites each fixed-size slot as it was, so a
+  stopped frame's later dispatches stay open; every binding still in use, so the shader validates) fails six of the scope's seven
+  cases on their own assertions, the contract case on «a dump at a step's end only: a step's P5 is carried over» — only the
+  slow-down-off 40-step case stays green, the latch never firing there.
+- **Not proven**: exit 5 in the bench (no scene makes a non-finite value); the real Max → numbered `f_target` move on a
+  full life; the window's frame rate (the bench draws offscreen at the world's size). Who runs which of these, and
+  where, is `running.md` § Long runs.
 
 ## The frame loop in the app (§1.8.3, §1.8.5, §3.1, §4.2; `crates/sr-app/src/desktop.rs` `mod sim`, `ui/banner.rs`)
 M0-T84–M0-T87. `sr_physics::time` stays pure; the app owns the wall clock, the engine and the texture. `Sim` holds the
@@ -164,5 +209,6 @@ over §1.8 and §3.2 with a zero-latency driver, plants `slowdown-auto-return`, 
 dropped, M0-D127) and `time-max-paced` (Max paced like a numbered rung, `docs/agent/testing.md`). The app side is graded by
 `ui_topbar` (15 cases, the bar, its fixed widths and the keys), `ui_banner` (18, `views`' pass order, `Frames`' routing and the ignition notice),
 `ui_world` (7) and `ui_theme` (8, the window's colours and the status line's 12 px), all without a window, and the `capture` scope's
-`actions` case (the bar on screen) and the `desktop` scope's `world` case (the loop drawing) — `docs/agent/testing.md`. G-WARP (M0-T110),
-G-TOP and G-FPS (⏱, the Quadro only, R12) grade it in the running game later.
+`actions` case (the bar on screen) and the `desktop` scope's `world` case (the loop drawing) — `docs/agent/testing.md`. The bench's
+scopes grade the loop with no window (§ The bench and the frame budget): `bench` (the mechanism), `warp` (G-WARP), `latch` (G-LATCH),
+and, ⏱ on the Quadro only (R12), `fps` (G-FPS) and `top_speed` (G-TOP).
