@@ -1,0 +1,20 @@
+--- a/tools/pb/launch.json
++++ b/tools/pb/launch.json
+@@ -128,7 +128,7 @@
+           "python3",
+           "-m",
+           "http.server",
+-          "{port}",
++          "47840",
+           "--bind",
+           "127.0.0.1",
+           "--directory",
+@@ -139,7 +139,7 @@
+           "-3.12",
+           "-m",
+           "http.server",
+-          "{port}",
++          "47840",
+           "--bind",
+           "127.0.0.1",
+           "--directory",

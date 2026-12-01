@@ -2,6 +2,7 @@
   "_note": "M0-TH's manifest. One scope per thing checkable today; each lot that builds a §5 surface adds its scopes (docs/agent/testing.md). Plants: tests/plants/<plant>.patch, or a command for a plant on a file that moves (plan_lint).",
   "logs_dir": "milestones/m0/logs",
   "jobs_cap": 8,
+  "adapter_vars": ["SR_TEST_ADAPTER"],
   "scopes": {
     "plan_lint": {
       "desc": "the plan's structure: every block, Flow row, status word, budget (plan.py lint)",
@@ -32,9 +33,12 @@
         "rung_record": "{python} tools/pb/rung_record.py selftest",
         "capture_web": "node tools/pb/capture_web.mjs selftest",
         "switch": "node tools/pb/switch.mjs selftest",
-        "scratch_copy": "bash tools/pb/scratch_copy.sh --selftest"
+        "scratch_copy": "bash tools/pb/scratch_copy.sh --selftest",
+        "capture_web_py": "{python} tools/pb/capture_web.py selftest",
+        "plants": "{python} tools/pb/plants.py selftest",
+        "reconnect": "{python} tools/pb/reconnect.py selftest"
       },
-      "expected": 10,
+      "expected": 13,
       "timeout_s": 600,
       "paths": [
         "tools/pb/*.py",
@@ -46,11 +50,6 @@
         {
           "id": "tools-selftest-scratch",
           "patch": "tests/plants/tools-selftest-scratch.patch"
-        },
-        {
-          "id": "tools-selftest-box-list",
-          "patch": "tests/plants/tools-selftest-box-list.patch",
-          "case": "verify"
         },
         {
           "id": "tools-selftest-arms-at-once",
@@ -78,11 +77,6 @@
           "case": "verify"
         },
         {
-          "id": "guard",
-          "patch": "tests/plants/tools-selftest-guard.patch",
-          "case": "verify"
-        },
-        {
           "id": "progress-step",
           "patch": "tests/plants/tools-selftest-progress.patch",
           "case": "verify"
@@ -97,7 +91,6 @@
         "trunk"
       ],
       "case_cmd": "bash tests/toolchain/check.sh {case}",
-      "box": ["laserax-ai", "Laser2025-20"],
       "expected": 3,
       "timeout_s": 900,
       "paths": [
@@ -1062,7 +1055,7 @@
       ]
     },
     "thermostat": {
-      "desc": "G-THERMO, the thermostat (contract §5.1, SM-O13, SM-E24, SP-E1; M0-T101; UNVERIFIED §5.5; ⏱, R12): crates/sr-engine/tests/gpu/thermostat.rs — `bash tests/gpu.sh thermostat physics`, two cases (expected 2): (1) the graders graded on hand-made series (a relaxation inside and past the 3 τ_KH window, the return band's edges at 1.0199 and 1.0201, a return that leaves the band again, an undershoot, a kick erased one step on, a peak of 1.6 and of 1.5, a late peak, a NaN, a run short of the window, W and τ_KH on closed forms, a sink refused); (2) one life — the Sun-like at calibration's mass in the default world run through `run_scene_captured` on the physics adapter with an edits file (§2.12.5) whose one entry is the heat tool, two frames at the centre, radius 3 (ε_th × 1.05², the central 5 × 5 and four cells), fired at the first step boundary whose heaviest object has X_H,c under 0.5, a progress hook of every step reading T_c, X_H,c and L and a checkpoint every 2,000 steps read for W (the §1.4.2 kernel's solve by the CPU reference), to sim time 1,400; τ_KH = |W| / 2L at the kick, the window 3 τ_KH. Pass: T_c one step after the kick at least 2 % over its prior value (the kick read back) and the ledger's tools energy positive, T_c never above 1.5 × its prior value from the kick to the window's end, and back within 2 % of the prior value and staying there to the window's end (the last in-band stretch begins inside the window). Fail: NO-GO — G-THERMO is UNVERIFIED (§5.5): a red is a D, or a question when the tolerance is at stake, never a looser number. Plant burn-heat-to-ledger: react.wgsl books the burning heat to its group's accumulator but leaves it out of the cell's energy. Paths: its own test, `tests/gpu.sh` and the plant — not crates/** (R12).",
+      "desc": "G-THERMO, the thermostat (contract §5.1, SM-O13, SM-E24, SP-E1; M0-T101; UNVERIFIED §5.5; ⏱, R12): crates/sr-engine/tests/gpu/thermostat.rs — `bash tests/gpu.sh thermostat physics`, two cases (expected 2): (1) the graders graded on hand-made series (a relaxation inside and past the 3 τ_KH window, the return band's edges at 1.0199 and 1.0201, a return that leaves the band again, an undershoot, a kick erased one step on, a peak of 1.6 and of 1.5, a late peak, a NaN, a run short of the window, the comparator against a drifting control — the drift graded out, a kick that stays, an undershoot, a control short of the window, off at the kick, NaN, sparse — W and τ_KH on closed forms, a sink refused); (2) two lives, one after the other — the Sun-like at calibration's mass in the default world run through `run_scene_captured` on the physics adapter with an edits file (§2.12.5): the kicked life, whose first entry is the heat tool at step 50,600 (X_H,c 0.5 ± 0.005, read), two frames at the centre, radius 3 (ε_th × 1.05², the central 5 × 5 and four cells) and whose second, at the next step, is a heat on a vacuum corner cell that only cuts the chunk, a progress hook of every step reading T_c, X_H,c and L and a checkpoint every 2,000 steps read for W (the §1.4.2 kernel's solve by the CPU reference), to sim time 1,000; then the control, the same two cuts with no kick, to the kicked window's end + 5 (contract §0.5 [M0-T101], the lead: «Against an unkicked control»); the readings are T_c(kicked) / T_c(control) at the same sim time (the control interpolated), the two agreeing at the kick's step within 10⁻³; τ_KH = |W| / 2L at the kick, the window 3 τ_KH. Pass: that ratio one step after the kick at least 2 % over its value at the kick (the kick read back) and the ledger's tools energy positive, never above 1.5 × its value at the kick from the kick to the window's end, and back within 2 % of it and staying there to the window's end (the last in-band stretch begins inside the window). Fail: NO-GO — G-THERMO is UNVERIFIED (§5.5): a red is a D, or a question when the tolerance is at stake, never a looser number. Plant burn-heat-to-ledger: react.wgsl books the burning heat to its group's accumulator but leaves it out of the cell's energy. Paths: its own test, `tests/gpu.sh` and the plant — not crates/** (R12).",
       "cmd": "bash tests/gpu.sh thermostat physics",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
@@ -2365,10 +2358,6 @@
         "world"
       ],
       "case_cmd": "bash tests/smoke.sh {case}",
-      "box": [
-        "laserax-ai",
-        "Laser2025-20"
-      ],
       "expected": 5,
       "timeout_s": 900,
       "paths": [
@@ -2441,10 +2430,6 @@
         "calibration"
       ],
       "case_cmd": "bash tests/web/check.sh {case}",
-      "box": [
-        "laserax-ai",
-        "Laser2025-20"
-      ],
       "expected": 6,
       "timeout_s": 900,
       "paths": [
@@ -2494,6 +2479,10 @@
           "patch": "tests/plants/web-port-ignored.patch"
         },
         {
+          "id": "web-port-literal",
+          "patch": "tests/plants/web-port-literal.patch"
+        },
+        {
           "id": "web-stop-lost",
           "patch": "tests/plants/web-stop-lost.patch"
         },
@@ -2515,10 +2504,6 @@
         "actions"
       ],
       "case_cmd": "bash tests/capture/check.sh {case}",
-      "box": [
-        "laserax-ai",
-        "Laser2025-20"
-      ],
       "expected": 3,
       "timeout_s": 900,
       "paths": [
@@ -2583,10 +2568,6 @@
         "refuse"
       ],
       "case_cmd": "bash tests/measure/check.sh {case}",
-      "box": [
-        "laserax-ai",
-        "Laser2025-20"
-      ],
       "expected": 2,
       "timeout_s": 900,
       "paths": [

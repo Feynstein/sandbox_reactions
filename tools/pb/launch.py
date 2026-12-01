@@ -18,14 +18,20 @@ THE GUARD, AND THE WHOLE REASON THIS TOOL EXISTS. A pid is not an identity: the 
 the moment its process dies. Every entry records the process's START TIME, and `stop` re-reads it
 live and signals only on a match. When the start time cannot be read at all, the tool REFUSES to
 signal — it fails CLOSED, because the failure it guards against is killing someone else's process.
-`start` refuses a port that is already listening rather than adopting the stack behind it — unless
-the service declares a `port_range`: then it takes the next free port of the range, says which, and
-carries on (M0-D107). And nothing runs UNRECORDED: a child whose record the pid file refuses (held open, on Windows) is
+`start` refuses a port that is already listening rather than adopting the stack behind it, and one
+that is bound and not listening (no connect answers there, yet no server could open it) — or, when
+the service declares `port_next`, steps over either to the first free port of that many above, the
+holder never reused or signalled (a launcher on a busy 8000 takes 8001). And
+nothing runs UNRECORDED: a child whose record the pid file refuses (held open, on Windows) is
 stopped at once through the Popen that spawned it, before the NO-GO naming the pid file.
 `smoke` stops only what it started itself: a service already running from an earlier `start` is a
 refusal, and that instance is left running and recorded — a smoke never stops the lead's own stack.
-Two launch.py runs at once never drop each other's records: every write re-reads the pid file under
-its lock (`<pid_file>.lock`, flock / msvcrt) and changes only the entries this run changed (M0-D131).
+Two runs at once never drop each other's records: every write re-reads the pid file under its lock
+(`<pid_file>.lock`, flock on POSIX, msvcrt on Windows; held over LOCK_WAIT_S, a refusal naming it)
+and changes only the entries this run set, changed or dropped since it last read them.
+`stop` waits its 5 s grace only for a process the polite stop REACHED: `terminate` says whether it
+was delivered (on Windows taskkill's exit code, never its words), and a refused one — a windowless
+process has no window to close — is killed at once if it is still ours, never waited on.
 
 Three readiness kinds, declared per service by `ready` (inferred from `ready_url` / `port`):
   `url`   `ready_url` answers JSON whose `ready_key` carries one of `ready_values`   (§A.3)
@@ -34,6 +40,9 @@ Three readiness kinds, declared per service by `ready` (inferred from `ready_url
           `ready_forbid` line — for a service that opens no port and serves no URL, such as a
           desktop app or a game whose boot smoke is a real headless boot that quits on its own flag.
           Shutdown noise a clean run prints is not a boot failure unless `ready_forbid` lists it.
+A `url` or `port` service's `ready_forbid` line, printed before it is ready, is a NO-GO at once — its
+own failure to listen, read from its log rather than waited for to the deadline. Only the service's
+output is read, never the lines the tool writes above it (its `$ <cmd>` echo).
 
 A PRIVATE X DISPLAY, for a windowed app on a box with no display to spare (`xvfb`, Linux by
 default): the tool starts ITS OWN Xvfb on the first display in `displays` whose lock file and socket
@@ -48,10 +57,10 @@ Manifest `launch.json` (§A.3, widened):
   services.<name>.cmd          argv list, or {"posix": [...], "nt": [...]}
   services.<name>.cwd/env      cwd relative to the root; env entries ADD to the parent environment
   services.<name>.port/host/ready_url/ready_key/ready_values/ready/ready_forbid/deadline_s
-  services.<name>.port_range   [first, last] — `port` held by a process we did not start, the service
-                               starts on the first free port of the range instead (`port` as a whole
-                               argv word and in `ready_url` swapped); `start` prints «on port <n>»,
-                               `status` carries it, and the record keeps it (M0-D107)
+  services.<name>.port_next    N -> a `port` held by a process we did not start (listening, or bound
+                               and not listening) is stepped over to the first free port of
+                               port+1 .. port+N; absent or 0: refused. `{port}` in any of the service's
+                               strings (cmd, env, ready_url) is the port taken, recorded in the pid file
   services.<name>.ask          true -> a windowed or irreversible start is asked EVERY time, so the
                                tool refuses without --asked (PLAYBOOK §13 OPT-C)
   services.<name>.xvfb         true, or {"displays": [99, 109], "screen": "1920x1080x24", "args": [],
@@ -61,19 +70,24 @@ Manifest `launch.json` (§A.3, widened):
                                its lock and socket (the selftest points it at its own fixture)
   smoke                        the service names `smoke` runs (default: every service without `ask`)
   pid_file / deadline_s / logs_dir / root (default: the folder two above this file)
+  logs_dir                     absent: the runner's, `<root>/tools/pb/verify.json`'s `logs_dir`, read by
+                               start and smoke; unreadable, or naming none, they refuse naming both
+                               files and nothing starts — never a silent `logs/`
 In `cmd` and `env`, `${NAME}` and `${NAME:-default}` expand from the environment and `{tmpdir}`
 expands to a throwaway directory this run creates and removes — which is how a boot smoke gets a
 throwaway user-data folder (XDG_DATA_HOME on Linux, %APPDATA% on Windows) and never reads or writes
 a real user's saved state.
 """
-import argparse, contextlib, io, json, os, re, shutil, signal, socket, subprocess, sys, tempfile, time
+import argparse, concurrent.futures, contextlib, io, itertools, json, os, re, shutil, signal, socket, subprocess, sys, tempfile, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = Path(__file__).resolve().with_name('launch.json')
+RUNNER = 'tools/pb/verify.json'  # under the root: the `logs_dir` a manifest naming none takes
 ENVVAR = re.compile(r'\$\{([A-Za-z_][A-Za-z0-9_]*)(?::-([^}]*))?\}')
 REPLACE_TRIES, REPLACE_WAIT_S = 6, 0.05  # a held pid file: the wait doubles 0.05 -> 0.8 s, 1.55 s in all (plan.py's)
-LOCK_WAIT_S = 30  # the records' lock, held by another launch.py for a read and a write: a bounded wait, then a verdict
+GRACE_S = 5  # `stop`'s wait on a process the polite stop reached, before the kill
+LOCK_WAIT_S = 30  # the records' lock, held by another launch.py for one read and one write: a bounded wait, then a verdict
 PROC = Path('/proc/self/stat').is_file()  # Linux; a box without it (macOS, BSD) reads ps
 XVFB = {'displays': [99, 109], 'screen': '1920x1080x24', 'args': [], 'env_drop': [], 'platforms': ['linux'],
         'exe': 'Xvfb', 'x_dir': '/tmp'}
@@ -248,8 +262,9 @@ def dropped(tmp):
 def records_lock(path):
     """The pid file's lock for one read-modify-write: `<pid_file>.lock`, flock on POSIX, msvcrt on
     Windows — the OS drops it with a process that dies holding it, so no stale lock is ever left. Two
-    runs each writing back the whole file they read at start dropped each other's entries and, on one
-    shared temp, tore it [M0-D128's probe (c)]. Held over LOCK_WAIT_S: WriteRefused naming the lock."""
+    runs each writing back the whole file they had read dropped each other's entries, and on the one
+    shared temp tore it [measured in a project: 6 of 6 rounds bad, 20 of 20 clean after]. Held over
+    LOCK_WAIT_S: WriteRefused naming the lock, the pid file unchanged."""
     path = Path(path)
     lock, began, n = path.with_name(path.name + '.lock'), time.monotonic(), 0
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -319,21 +334,50 @@ def port_busy(port, host='127.0.0.1'):
         return sock.connect_ex((host, int(port))) == 0
 
 
-def free_port_in(svc, taken):
-    """The first port of the service's `port_range` that nothing listens on (and is not `taken`), or None."""
-    first, last = svc['port_range']
-    host = svc.get('host', '127.0.0.1')
-    return next((p for p in range(int(first), int(last) + 1) if p != taken and not port_busy(p, host)), None)
+def port_unbindable(port, host='127.0.0.1'):
+    """Why `port` cannot be bound here, else None. `port_busy` reads a port free when nothing ANSWERS a
+    connect, and a socket that is bound and not listening (the source port of any outgoing connection)
+    answers nothing: the service then starts, cannot listen, and the ready wait runs its whole deadline
+    [measured in a project: 60 s, one loop of three red]. Bound the way a server binds — SO_REUSEADDR on
+    POSIX only, where it is what a server sets; on Windows it would let a second socket in — and closed
+    at once, never listened on."""
+    with socket.socket() as sock:
+        if os.name == 'posix':
+            sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        try:
+            sock.bind((host, int(port)))
+        except OSError as exc:
+            return exc.strerror or str(exc)
+    return None
 
 
-def moved_to(svc, old, new):
-    """`svc` as it runs on port `new`: `old` as a whole argv word, in `ready_url`, and `port` itself."""
-    swap = lambda argv: [str(new) if str(a) == str(old) else a for a in argv]
-    cmd = svc.get('cmd')
-    moved = dict(svc, port=new, cmd=swap(cmd) if isinstance(cmd, list) else {k: swap(v) for k, v in cmd.items()})
-    if svc.get('ready_url'):
-        moved['ready_url'] = re.sub(r':%s(?=[/?#]|$)' % old, ':%s' % new, svc['ready_url'])
-    return moved
+def take_port(svc):
+    """(port, note) — the declared `port`, the note None; else, when it is held by a process we did not
+    start, the first free one of the `port_next` ports above it, the note naming the step — or (None,
+    the refusal). A held port is only ever stepped over: never reused, never signalled."""
+    first, host = int(svc['port']), svc.get('host', '127.0.0.1')
+    span = int(svc.get('port_next') or 0)
+    last, why_first = min(first + span, 65535), None
+    for port in range(first, last + 1):
+        if port_busy(port, host):
+            why = 'held by a process we did not start'
+        else:
+            bound = port_unbindable(port, host)
+            if not bound:
+                return port, (None if port == first else
+                              'port %d %s - not reusing it, took %d' % (first, why_first, port))
+            why = 'cannot be bound (%s) - held by a socket that is not listening' % bound
+        why_first = why_first or why
+    if span:
+        return None, ('ports %d-%d all held by processes we did not start (listening, or bound and not '
+                      'listening) - not reusing them, nothing started' % (first, last))
+    return None, 'port %d %s - not reusing it, nothing started' % (first, why_first)
+
+
+def with_port(svc, port):
+    """The service with `{port}` in its strings (cmd, env, ready_url) read as the port taken: the one
+    number the service binds and readiness is read on."""
+    return json.loads(json.dumps(svc).replace('{port}', str(port)))
 
 
 def url_ready(svc):
@@ -351,13 +395,17 @@ def url_ready(svc):
     return str(body.get(key)) in [str(v) for v in (svc.get('ready_values') or [])]
 
 
-def forbidden(svc, log_path):
-    """The `exit` kind's second half: a line the boot must not have printed."""
+def forbidden(svc, log_path, since=0):
+    """A line the service must not have printed: the `exit` kind's second half, and a `url` or `port`
+    service's failure to listen before it is ready. Read from byte `since`, where the service's own
+    output starts — the lines the tool wrote above it (its `$ <cmd>` echo) are never its output."""
     patterns = svc.get('ready_forbid') or []
     if not patterns:
         return None
     try:
-        text = Path(log_path).read_text(encoding='utf-8', errors='replace')
+        with open(log_path, 'rb') as handle:
+            handle.seek(since)
+            text = handle.read().decode('utf-8', 'replace')
     except OSError:
         return None
     for line in text.splitlines():
@@ -373,7 +421,9 @@ def terminate(pid, hard=False):
     pid in its caller's group (a `stop` run bare from a script, `bash -c`, ssh) takes the caller with
     it: the selftest once SIGTERMed itself that way on Linux. So a leader's group, else the pid alone —
     the shell's `kill -- -PID || kill PID`, the leadership asked outright because killpg(pid) also
-    reaches a group the pid has left. Every pid start_one records leads a session of its own."""
+    reaches a group the pid has left. Every pid start_one records leads a session of its own.
+    -> True when the signal was delivered: on Windows taskkill's exit code 0, never its words (they
+    answer in the box's language) — a windowless process refuses the soft one (255; a gone pid 128)."""
     try:
         if os.name == 'posix':
             sig = signal.SIGKILL if hard else signal.SIGTERM
@@ -382,16 +432,18 @@ def terminate(pid, hard=False):
             else:
                 os.kill(pid, sig)
         else:
-            subprocess.run(['taskkill', '/PID', str(pid), '/T'] + (['/F'] if hard else []),
-                           capture_output=True)
+            return subprocess.run(['taskkill', '/PID', str(pid), '/T'] + (['/F'] if hard else []),
+                                  capture_output=True).returncode == 0
     except (OSError, ProcessLookupError):
-        pass
+        return False
+    return True
 
 
 def end(entry):
-    """Stop one identified process: its group, wait, then kill -> (still running, needed the kill)."""
-    terminate(entry['pid'])
-    hard = not settle(entry, 5)
+    """Stop one identified process: its group, wait, then kill -> (still running, needed the kill).
+    The 5 s grace is for a process the polite stop reached; one it never reached is killed at once,
+    and only while it is still ours — a pid gone in between is neither waited on nor signalled."""
+    hard = not settle(entry, GRACE_S if terminate(entry['pid']) else 0)
     if hard:
         terminate(entry['pid'], hard=True)
         settle(entry, 3)
@@ -454,12 +506,29 @@ class Context:
         self.root = Path(self.manifest.get('root', ROOT))
         self.services = self.manifest.get('services', {})
         self.pid_file = self.root / self.manifest.get('pid_file', 'tools/pb/.launch.pid.json')
-        self.logs = Path(args.logs_dir) if args.logs_dir else self.root / self.manifest.get('logs_dir', 'logs')
+        self.where, given = args.manifest, self.manifest.get('logs_dir')
+        # None until runner_logs(): a manifest naming no `logs_dir` takes the runner's, never `logs/`
+        self.logs = Path(args.logs_dir) if args.logs_dir else self.root / given if given else None
         self.task = args.task or os.environ.get('PB_TASK')
         self.deadline = args.deadline or self.manifest.get('deadline_s', 90)
         self.pids = read_pids(self.pid_file)
         self.seen = json.loads(json.dumps(self.pids))  # the records as last read: `save` writes only what differs
         self.refused = []  # every pid-file write that did not land
+
+    def runner_logs(self):
+        """No --logs-dir and no manifest `logs_dir`: the runner's, read here — by start and smoke, before
+        any service is touched. Unreadable, or naming none: Unreadable naming both files, never `logs/`."""
+        if self.logs is not None:
+            return
+        runner = self.root / RUNNER
+        try:
+            found = json.loads(runner.read_text(encoding='utf-8-sig')).get('logs_dir')
+        except (OSError, ValueError, AttributeError) as exc:
+            raise Unreadable("no logs_dir in manifest %s, and the runner's %s is unreadable - %s"
+                             % (self.where, runner, exc)) from None
+        if not isinstance(found, str) or not found:
+            raise Unreadable("no logs_dir in manifest %s, nor in the runner's %s" % (self.where, runner))
+        self.logs = self.root / found
 
     def log_path(self, name):
         return self.logs / ('%s.launch.%s.log' % (self.task, name))
@@ -515,15 +584,12 @@ def start_one(ctx, name, asked, deadline=None):
                        '(PLAYBOOK 13, OPT-C) - re-run with --asked once the go is given' % name)
     if not argv_for(svc, None):
         return False, '%s: no cmd for os %s' % (name, os.name)
-    port, moved = svc.get('port'), ''
-    if port and port_busy(port, svc.get('host', '127.0.0.1')):
-        held = '%s: port %s held by a process we did not start - not reusing' % (name, port)
-        if not svc.get('port_range'):
-            return False, held
-        free = free_port_in(svc, port)
-        if free is None:
-            return False, '%s, and none of %s-%s is free' % ((held,) + tuple(svc['port_range']))
-        svc, moved, port = moved_to(svc, port, free), ' (port %s held by a process we did not start)' % port, free
+    port, moved = svc.get('port'), None
+    if port:
+        port, moved = take_port(svc)
+        if not port:
+            return False, '%s: %s' % (name, moved)
+        svc = with_port(svc, port)
 
     recipe = xvfb_recipe(svc)
     tmpdir = tempfile.mkdtemp(prefix='pb-launch-%s-' % name) if '{tmpdir}' in json.dumps(svc) else None
@@ -535,6 +601,8 @@ def start_one(ctx, name, asked, deadline=None):
     ctx.logs.mkdir(parents=True, exist_ok=True)
     with open(log_path, 'w', encoding='utf-8') as log:  # opened BEFORE anything is spawned (§4 Rule 4)
         log.write('# %s | launch %s | %s\n' % (ctx.task, name, time.strftime('%Y-%m-%dT%H:%M:%S%z')))
+        if moved:
+            log.write('# %s\n' % moved)
         if recipe:
             got, why = start_xvfb(name, recipe)
             if not got:
@@ -549,6 +617,7 @@ def start_one(ctx, name, asked, deadline=None):
             log.write('# private X display :%d, its X server pid %d\n' % (display, xproc.pid))
         log.write('$ %s\n' % ' '.join(argv))
         log.flush()
+        since = log.tell()  # the service's own output starts here: `forbidden` never reads the lines above
         try:
             proc = subprocess.Popen(argv, stdout=log, **popen)
         except OSError as exc:
@@ -559,10 +628,10 @@ def start_one(ctx, name, asked, deadline=None):
             return False, '%s: could not spawn (%s)' % (name, exc)
     entry = {'pid': proc.pid, 'start_time': start_time(proc.pid), 'cmd': argv, 'service': name,
              'log': str(log_path), 'tmpdir': tmpdir, 'started': time.strftime('%Y-%m-%dT%H:%M:%S%z')}
-    if port:
-        entry['port'] = port
     if xproc:
         entry['xvfb'] = {'pid': xproc.pid, 'start_time': start_time(xproc.pid), 'display': display}
+    if port:
+        entry['port'] = port
     ctx.pids[name] = entry
     recorded = False
     try:
@@ -593,15 +662,20 @@ def start_one(ctx, name, asked, deadline=None):
                         name, proc.returncode, log_path)
                 if proc.returncode != 0:
                     return False, '%s: exited %d (log %s)' % (name, proc.returncode, log_path)
-                bad = forbidden(svc, log_path)
+                bad = forbidden(svc, log_path, since)
                 if bad:
                     return False, '%s: forbidden line %r in its output (log %s)' % (name, bad, log_path)
                 return True, '%s: ready - exit 0, %.1fs (log %s)' % (name, time.monotonic() - began, log_path)
         elif proc.poll() is not None:
             return False, '%s: died before ready, exit %s (log %s)' % (name, proc.returncode, log_path)
-        elif url_ready(svc) if kind == 'url' else port_busy(port, svc.get('host', '127.0.0.1')):
-            return True, '%s: ready on %s, %.1fs%s (log %s)' % (
-                name, svc.get('ready_url') or 'port %s' % port, time.monotonic() - began, moved, log_path)
+        else:
+            early = forbidden(svc, log_path, since)  # its own failure to listen: a NO-GO now, not at the deadline
+            if early:
+                return False, '%s: forbidden line %r in its output before ready (log %s)' % (name, early, log_path)
+            if url_ready(svc) if kind == 'url' else port_busy(port, svc.get('host', '127.0.0.1')):
+                return True, '%s: ready on %s, %.1fs%s (log %s)' % (
+                    name, svc.get('ready_url') or 'port %s' % port, time.monotonic() - began,
+                    ' - ' + moved if moved else '', log_path)
         pause(n)
         n += 1
     return False, '%s: not ready within %ss (log %s)' % (name, deadline, log_path)
@@ -674,6 +748,7 @@ def cmd_start(args):
     ctx = Context(args)
     if not ctx.task:
         return finish(args, {'services': 0, 'ready': 0}, reason=NO_TASK)
+    ctx.runner_logs()
     names, unknown = ctx.names(args.services)
     lines, failures = [], ['unknown service %r' % n for n in unknown]
     for name in names:
@@ -682,8 +757,9 @@ def cmd_start(args):
         if not ok:
             failures.append(message)
     total = len(names) + len(unknown)
+    ports = {n: ctx.pids[n]['port'] for n in names if is_ours(ctx.pids.get(n)) and ctx.pids[n].get('port')}
     return finish(args, {'services': total, 'ready': total - len(failures)}, failures, (), lines,
-                  ctx.reason(None if total else 'no service selected'))
+                  ctx.reason(None if total else 'no service selected'), {'ports': ports})
 
 
 def cmd_stop(args):
@@ -709,8 +785,7 @@ def cmd_status(args):
             running += 1
             xv = entry.get('xvfb')
             lines.append('%s running pid %s since %s%s%s' % (
-                name, entry['pid'], entry.get('started'),
-                ' on port %s' % entry['port'] if entry.get('port') else '',
+                name, entry['pid'], entry.get('started'), ' on port %s' % entry['port'] if entry.get('port') else '',
                 ' on private X display :%s' % xv.get('display') if is_ours(xv) else ''))
         elif entry:
             lines.append('%s STALE entry pid %s - that pid is not ours any more' % (name, entry.get('pid')))
@@ -739,8 +814,9 @@ def cmd_smoke(args):
     ctx = Context(args)
     if not ctx.task:
         return finish(args, {'services': 0, 'ready': 0, 'failures': 1}, reason=NO_TASK)
+    ctx.runner_logs()
     names, unknown = ctx.names(args.services, for_smoke=True)
-    lines, failures, ready = [], ['unknown service %r' % n for n in unknown], 0
+    lines, failures, ready, ports = [], ['unknown service %r' % n for n in unknown], 0, {}
     for name in names:
         before = ctx.pids.get(name)
         ok, message = start_one(ctx, name, args.asked, args.deadline)
@@ -751,6 +827,8 @@ def cmd_smoke(args):
             failures.append(message)
         entry = ctx.pids.get(name)
         if entry is not None and entry is not before:  # this smoke's own spawn, and nothing else
+            if entry.get('port'):
+                ports[name] = entry['port']
             # stop_one fails for any process of the entry still ours after the kill: a survivor is its NO-GO
             stopped, stop_message = stop_one(ctx, name)
             lines.append(stop_message)
@@ -759,7 +837,7 @@ def cmd_smoke(args):
         if ctx.log_path(name).is_file():
             lines.append('%s: log %s' % (name, ctx.log_path(name)))
     return finish(args, {'services': len(names), 'ready': ready, 'failures': len(failures)},
-                  failures, (), lines, ctx.reason(None if names else 'no smoke service declared'))
+                  failures, (), lines, ctx.reason(None if names else 'no smoke service declared'), {'ports': ports})
 
 
 # ------------------------------------------------------------------ selftest
@@ -795,6 +873,57 @@ bye()
 SERVE = ('import http.server as h, os, pathlib, sys, threading; pathlib.Path(sys.argv[2]).write_text(str(os.getpid())); '
          'threading.Timer(60, os._exit, (0,)).start(); '
          'h.test(HandlerClass=h.SimpleHTTPRequestHandler, port=int(sys.argv[1]), bind="127.0.0.1")')
+
+# Runs at once (L-66): one run of the tool at <argv 1>, loaded first and then held at a barrier — a file
+# in the folder <argv 2>, waited for until <argv 4> are there — so the runs' reads and writes of the
+# pid file overlap, never one finished before the next began; then main(<argv 5...>). Exit 3: no barrier.
+CROWD = '''import importlib.util, pathlib, sys, time
+sys.dont_write_bytecode = True
+spec = importlib.util.spec_from_file_location("pb_launch_crowd", sys.argv[1])
+tool = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(tool)
+gate, began = pathlib.Path(sys.argv[2]), time.monotonic()
+(gate / sys.argv[3]).write_text("")
+while len(list(gate.iterdir())) < int(sys.argv[4]):
+    if time.monotonic() - began > 20:
+        sys.exit(3)
+    time.sleep(0.001)
+sys.exit(tool.main(sys.argv[5:]))
+'''
+
+# The stop's grace (L-69, L-70): end() of the tool at <argv 1> on a fresh sleeper of its own, its polite
+# stop answered four ways — the real one, delivered (the sleeper then ends on its own, as a window
+# closing would), refused with the pid still ours, refused with the pid gone in between. The grace is
+# scaled to 2 s here; the cases count the calls and read the seconds against it. Prints one JSON object.
+STOPS = '''import importlib.util, json, os, subprocess, sys, time
+sys.dont_write_bytecode = True
+spec = importlib.util.spec_from_file_location("pb_launch_stops", sys.argv[1])
+tool = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(tool)
+tool.GRACE_S, real = 2, tool.terminate
+def ends(how, lasts=60):
+    proc = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(%s)" % lasts], stdin=subprocess.DEVNULL,
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=os.name == "posix")
+    entry, calls = {"pid": proc.pid, "start_time": tool.start_time(proc.pid)}, []
+    def answer(pid, hard=False):
+        calls.append(hard)
+        if hard or how == "real":
+            return real(pid, hard)
+        if how == "gone":
+            proc.kill()
+            proc.wait()
+        return how == "delivered"
+    tool.terminate, began = answer, time.monotonic()
+    try:
+        still, hard = tool.end(entry)
+    finally:
+        tool.terminate, took = real, time.monotonic() - began
+        if proc.poll() is None:
+            proc.kill()
+        proc.wait()
+    return {"still": still, "hard": hard, "took": took, "calls": calls}
+print(json.dumps({how: ends(how, 0.5 if how == "delivered" else 60) for how in ("real", "delivered", "refused", "gone")}))
+'''
 
 
 def selftest(args):
@@ -871,12 +1000,12 @@ def selftest(args):
             sock.close()
         return port
 
-    def served(port):
-        return {'cmd': [sys.executable, '-c', SERVE, str(port), str(tmp / ('web.%d.pid' % port))],
+    def served(port, root=None):
+        return {'cmd': [sys.executable, '-c', SERVE, str(port), str((root or tmp) / ('web.%s.pid' % port))],
                 'port': port, 'deadline_s': 20}
 
-    def server_pid(port):
-        return waited(lambda: int((tmp / ('web.%d.pid' % port)).read_text(encoding='utf-8')), 2)
+    def server_pid(port, root=None):
+        return waited(lambda: int(((root or tmp) / ('web.%s.pid' % port)).read_text(encoding='utf-8')), 2)
 
     sleep = 'import time; time.sleep(%d)'
     say = lambda out, code=0: [sys.executable, '-c',
@@ -888,6 +1017,7 @@ def selftest(args):
     # port-probe and never-signal plants]. The fixture is torn down by hand instead, after every
     # process is accounted for, and a leftover is a NAMED check failure.
     tmp, pid_file = Path(tempfile.mkdtemp(prefix='launch_selftest_')), 'pids.json'
+    pool = None  # the probes' threads (below): every one is done before the sweep in `finally`
     try:
         echoed = {'cmd': [sys.executable, '-c', 'import os, sys; print(os.environ["PB_TEST_DIR"]);'
                                                 ' sys.exit(0)'],
@@ -895,25 +1025,273 @@ def selftest(args):
                   'env': {'PB_TEST_DIR': '{tmpdir}'}, 'deadline_s': 20}
         windowed = {'cmd': say('never'), 'ready': 'exit', 'ask': True}
 
-        def cli(manifest, *argv, env=None, task='ST'):
-            """The real CLI, in its own process: the pid file and the guard are the subject."""
+        def cli(manifest, *argv, env=None, task='ST', tool=__file__):
+            """The real CLI, in its own process: the pid file and the guard are the subject. `tool` is
+            this file, or a planted copy of it (the source plants below)."""
             try:
-                done = subprocess.run([sys.executable, __file__, '--manifest', str(manifest)]
+                done = subprocess.run([sys.executable, str(tool), '--manifest', str(manifest)]
                                       + (['--task', task] if task else []) + list(argv),
                                       capture_output=True, text=True, timeout=60, env=env)
             except subprocess.TimeoutExpired:
                 return None, ''
             return done.returncode, done.stdout + done.stderr[-300:]
 
-        def run(services, *argv, env=None, task='ST', **extra):
-            path = tmp / 'launch.json'
+        def manifest(services, root=tmp, **extra):
+            path = root / 'launch.json'
             path.write_text(json.dumps(dict({'services': services, 'pid_file': pid_file,
-                                             'logs_dir': 'logs', 'root': str(tmp)}, **extra)))
-            code, text = cli(path, *argv, '--json', env=env, task=task)
+                                             'logs_dir': 'logs', 'root': str(root)}, **extra)))
+            return path
+
+        def run(services, *argv, env=None, task='ST', tool=__file__, root=tmp, **extra):
+            code, text = cli(manifest(services, root, **extra), *argv, '--json', env=env, task=task, tool=tool)
             try:
                 return code, json.loads(text.splitlines()[0])
             except (ValueError, IndexError):
                 return code, {'counts': {}, 'failures': [text[-300:]], 'reason': 'no json'}
+
+        # --- six features, each a probe run twice: on this file, where its every check must pass, and
+        # on a copy carrying a SOURCE PLANT (below), where one at least must fail — a plant that stays
+        # green is a check that cannot fail. Every port is bound by the process that holds it, so its
+        # number never passes through a hand-off window. Each run has a fixture folder of its own (its
+        # manifest, pid file, logs and runner's manifest), so the thirteen runs go side by side: the planted
+        # waits (`bound_port_waited`, `forbid_read_late`, `stop_grace_always`) are each one wait, not their sum.
+        seq = itertools.count(1)  # one `next` is atomic across the threads
+
+        def holder(listen, pair=False):
+            """A process this tool did not start, holding a port (and the one above it with `pair`), bound
+            and listening or bound alone -> (its Popen, the first port, its start time)."""
+            said = tmp / ('held.%d' % next(seq))
+            proc = spawn('import socket, sys, time\n'
+                         'while True:\n'
+                         '    a, b = socket.socket(), socket.socket(); a.bind(("127.0.0.1", 0)); p = a.getsockname()[1]\n'
+                         '    if not %r:\n'
+                         '        break\n'
+                         '    try:\n'
+                         '        b.bind(("127.0.0.1", p + 1)); break\n'
+                         '    except (OSError, OverflowError):\n'
+                         '        a.close(); b.close()\n'
+                         'if %r:\n'
+                         '    a.listen(5)\n'
+                         '    if %r:\n'
+                         '        b.listen(5)\n'
+                         'open(sys.argv[1], "w").write(str(p)); time.sleep(60)' % (pair, listen, pair), said)
+            return proc, waited(lambda: int(said.read_text(encoding='utf-8'))), start_time(proc.pid)
+
+        def still(proc, born):
+            """The holder alive after the call, and the SAME process: its start time unmoved."""
+            return proc.poll() is None and born is not None and start_time(proc.pid) == born
+
+        def scrub(root):
+            """After a probe: what it left recorded is stopped and dropped (a planted tool spawns what the
+            real one refuses) — only ever an entry of the probe's own pid file."""
+            for entry in read_pids(root / pid_file).values():
+                if is_ours(entry):
+                    terminate(entry['pid'], hard=True)
+                    settle(entry, 3)
+                _clean_tmp(entry)
+
+        def probe_logs(tool, root):
+            """L-63: no `logs_dir` in the manifest takes the runner's; no runner's, a refusal naming it."""
+            runner = root / RUNNER
+            runner.parent.mkdir(parents=True, exist_ok=True)
+            runner.write_text(json.dumps({'logs_dir': 'mlogs'}), encoding='utf-8')
+            plain = root / 'plain.json'
+            plain.write_text(json.dumps({'services': lone, 'pid_file': pid_file, 'root': str(root)}))
+            code, text = cli(plain, 'smoke', task='RUN1', tool=tool)
+            first = (code == 0 and (root / 'mlogs' / 'RUN1.launch.lone.log').is_file()
+                     and not (root / 'logs' / 'RUN1.launch.lone.log').exists())
+            runner.unlink()
+            code, text = cli(plain, 'smoke', task='RUN2', tool=tool)
+            return [("no logs_dir in the manifest: the runner's verify.json names the log folder, never logs/", first),
+                    ("PLANT no logs_dir and no runner's verify.json: smoke REFUSED naming it, no log, nothing recorded",
+                     code == 1 and str(runner) in text and 'Traceback' not in text
+                     and not list(root.rglob('RUN2.*')) and 'lone' not in read_pids(root / pid_file))]
+
+        # a server that cannot open its port and keeps running, as one that retries: a tool that spawns it
+        # on a bound port waits for it to the deadline
+        retries = ('import socket, sys, time\ns = socket.socket()\ntry:\n    s.bind(("127.0.0.1", int(sys.argv[1])))'
+                   '\n    s.listen(5)\nexcept OSError:\n    pass\ntime.sleep(60)')
+
+        def probe_bound(tool, root):
+            """L-64: a port bound and not listening — no connect answers there — is refused before a spawn."""
+            bound, bport, born = holder(listen=False)
+            began = time.monotonic()
+            code, out = run({'web': {'cmd': [sys.executable, '-c', retries, str(bport or 1)],
+                                     'port': bport or 1, 'deadline_s': 1}}, 'start', tool=tool, root=root)
+            result = [('PLANT bound, not listening: start REFUSES at once, naming the port, nothing started or recorded',
+                       bport is not None and code == 1 and 'cannot be bound' in failed(out)
+                       and 'port %d ' % bport in failed(out) and time.monotonic() - began < 1
+                       and read_pids(root / pid_file) == {}),
+                      ('PLANT bound, not listening: the holder is STILL ALIVE, the same process', still(bound, born))]
+            bound.kill()
+            bound.wait()
+            return result
+
+        def probe_forbid(tool, root):
+            """L-64: a port service's `ready_forbid` line before ready is a NO-GO at once; the tool's own
+            `$ <cmd>` echo above the service's output is never read as it."""
+            line = 'ERROR: pb-ready: cannot listen\n'.encode('utf-8').hex()  # in hex: its cmd never carries it
+            code, out = run({'web': {'cmd': [sys.executable, '-c', 'import sys, time; sys.stdout.buffer.write('
+                                             'bytes.fromhex(%r)); sys.stdout.flush(); time.sleep(60)' % line],
+                                     'port': release(reserve()), 'ready_forbid': ['cannot listen'],
+                                     'deadline_s': 2}}, 'smoke', tool=tool, root=root)
+            early = code == 1 and 'before ready' in failed(out) and read_pids(root / pid_file) == {}
+            code, out = run({'web': dict(served(release(reserve())), ready_forbid=['import http'])}, 'smoke',
+                            tool=tool, root=root)
+            return [('PLANT a port service that prints its failure to listen: NO-GO from its log, not at the deadline',
+                     early),
+                    ("CONTROL a ready_forbid pattern in the service's own command line: its echo is not its output, GO",
+                     code == 0 and counts(out) == {'services': 1, 'ready': 1, 'failures': 0})]
+
+        def probe_next(tool, root):
+            """L-65, L-67: a held port is stepped over to the next free one of `port_next`, never reused or
+            signalled — over start, status, stop and smoke, the holder the same process after each."""
+            foreign, fport, born = holder(listen=True, pair=True)
+            res = []
+            code, out = run({'web': dict(served(fport or 1, root), port_next=1)}, 'start', tool=tool, root=root)
+            res.append(('PLANT foreign ports, every one within port_next held: start REFUSES naming them, '
+                        'nothing recorded, the holder STILL ALIVE',
+                        fport is not None and code == 1 and 'all held' in failed(out)
+                        and read_pids(root / pid_file) == {} and still(foreign, born)))
+            nextdoor = {'web': dict(served('{port}', root), port=fport or 1, port_next=10)}
+            code, out = run(nextdoor, 'start', tool=tool, root=root)
+            web = read_pids(root / pid_file).get('web') or {}
+            took = web.get('port')
+            log = root / 'logs' / 'ST.launch.web.log'
+            res.append(('PLANT foreign ports, port_next 10: start TAKES the next free port above them, the holder '
+                        'STILL ALIVE', fport is not None and code == 0 and isinstance(took, int)
+                        and fport + 2 <= took <= fport + 10 and is_ours(web) and still(foreign, born)))
+            res.append(('PLANT foreign ports: one number - the port the service bound, the recorded one, '
+                        "start --json's ports and the log's note",
+                        isinstance(took, int) and server_pid(took, root) == web.get('pid') and port_busy(took)
+                        and (out.get('ports') or {}).get('web') == took and log.is_file()
+                        and 'took %d' % took in log.read_text(encoding='utf-8')))
+            code, text = cli(manifest(nextdoor, root), 'status', tool=tool)
+            res.append(('PLANT foreign ports: status names the port taken, the holder STILL ALIVE',
+                        code == 0 and 'on port %s\n' % took in text and still(foreign, born)))
+            code, out = run(nextdoor, 'stop', tool=tool, root=root)
+            res.append(('PLANT foreign ports: stop ends what it took, the holder STILL ALIVE, nothing recorded',
+                        code == 0 and ended(web.get('pid')) and still(foreign, born)
+                        and read_pids(root / pid_file) == {}))
+            code, out = run(nextdoor, 'smoke', tool=tool, root=root)
+            took = (out.get('ports') or {}).get('web')
+            res.append(('PLANT foreign ports: smoke takes the next port too, names it, leaves nothing behind, '
+                        'the holder STILL ALIVE',
+                        code == 0 and counts(out) == {'services': 1, 'ready': 1, 'failures': 0}
+                        and isinstance(took, int) and fport + 2 <= took <= fport + 10 and not port_busy(took)
+                        and read_pids(root / pid_file) == {} and still(foreign, born)))
+            foreign.kill()
+            foreign.wait()
+            return res
+
+        def probe_crowd(tool, root):
+            """L-66: eight runs at once on one pid file, each held at a barrier until all eight are loaded,
+            so no run reads and writes before another began — each keeps the others' records, and each
+            stop signals the one pid its own start recorded."""
+            crowd = ['p%d' % i for i in range(8)]
+            ports = {n: release(reserve()) for n in crowd}
+            path = manifest({n: served(ports[n], root) for n in crowd}, root)
+
+            def at_once(verb):
+                gate = root / ('gate.%s' % verb)
+                gate.mkdir()
+                procs = [subprocess.Popen([sys.executable, '-c', CROWD, str(tool), str(gate), n, str(len(crowd)),
+                                           '--manifest', str(path), '--task', 'ST', verb, n],
+                                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                          stderr=subprocess.DEVNULL) for n in crowd]
+                strays.extend(procs)
+                codes = []
+                for proc in procs:
+                    try:
+                        codes.append(proc.wait(timeout=60))
+                    except subprocess.TimeoutExpired:
+                        codes.append(None)
+                return codes
+
+            codes = at_once('start')
+            pids = read_pids(root / pid_file)
+            servers = {n: server_pid(ports[n], root) for n in crowd}
+            alive_at = [{'pid': p, 'start_time': start_time(p)} for p in servers.values() if p]
+            res = [('8 starts at once on one pid file, held at a barrier: each GO, every record kept, each the pid '
+                    'its own server wrote', codes == [0] * len(crowd) and sorted(pids) == crowd
+                    and all(is_ours(pids[n]) and pids[n].get('pid') == servers[n] for n in crowd))]
+            codes = at_once('stop')
+            res.append(('8 stops at once on one pid file: each GO, no record left, every server ended',
+                        codes == [0] * len(crowd) and read_pids(root / pid_file) == {}
+                        and len(alive_at) == len(crowd) and all(ended(rec['pid']) for rec in alive_at)))
+            for rec in alive_at:  # a planted run's unrecorded servers: started by this probe, still the same process
+                if is_ours(rec):
+                    terminate(rec['pid'], hard=True)
+            return res
+
+        def probe_stop(tool, root):
+            """L-69, L-70: the stop's grace is for a process the polite stop reached; one it never reached
+            is killed at once while still ours, never waited on — and a pid gone in between is neither."""
+            done = subprocess.run([sys.executable, '-c', STOPS, str(tool)], capture_output=True, text=True,
+                                  timeout=60, cwd=str(root))
+            try:
+                got = json.loads(done.stdout.splitlines()[-1])
+            except (ValueError, IndexError):
+                got = {}
+            case = lambda how: got.get(how) or {'still': True, 'hard': None, 'took': 99, 'calls': None}
+            real, sent, refused, gone = case('real'), case('delivered'), case('refused'), case('gone')
+            if os.name == 'nt':
+                first = ('a windowless sleeper: its soft taskkill refused, end() skips the grace - killed at once',
+                         not real['still'] and real['hard'] and real['took'] < 1.5 and real['calls'] == [False, True])
+            else:
+                first = ('a sleeper: SIGTERM honoured, end() returns at once, no kill',
+                         not real['still'] and not real['hard'] and real['took'] < 1.5 and real['calls'] == [False])
+            return [first,
+                    ('CONTROL a soft stop delivered (a windowed process closing on its WM_CLOSE): end() waits on it, '
+                     'no kill', not sent['still'] and not sent['hard'] and 0.3 < sent['took'] < 2
+                     and sent['calls'] == [False]),
+                    ('PLANT a soft stop refused, the pid still ours: killed at once, never the grace',
+                     not refused['still'] and refused['hard'] and refused['took'] < 1.5
+                     and refused['calls'] == [False, True]),
+                    ('PLANT a soft stop refused and the pid gone in between: end() never kills it, never waits',
+                     not gone['still'] and not gone['hard'] and gone['took'] < 1.5 and gone['calls'] == [False])]
+
+        # The SOURCE PLANTS: one line of the tool above its selftest, changed in a copy the probe then runs.
+        # The copy must still run (`list` GO), and its anchor must sit there exactly once, else the plant is
+        # stale — a red check either way, never a plant that silently arms nothing.
+        plants = (  # name · the text the plant changes · what it becomes · the probe that must go red
+            ('silent_logs_fallback', "args.manifest, self.manifest.get('logs_dir')",
+             "args.manifest, self.manifest.get('logs_dir', 'logs')", probe_logs),
+            ('bound_port_waited', 'bound = port_unbindable(port, host)', 'bound = None', probe_bound),
+            ('forbid_read_late', 'early = forbidden(svc, log_path, since)', 'early = None', probe_forbid),
+            ('forbid_reads_echo', 'handle.seek(since)', 'handle.seek(0)', probe_forbid),
+            ('launch_next_port_off', "span = int(svc.get('port_next') or 0)", 'span = 0', probe_next),
+            ('merge_as_last_read', 'fresh = read_pids(self.pid_file)', 'fresh = json.loads(json.dumps(self.seen))',
+             probe_crowd),
+            ('stop_grace_always', "GRACE_S if terminate(entry['pid']) else 0", "(terminate(entry['pid']), GRACE_S)[1]",
+             probe_stop),
+        )
+        source = Path(__file__).read_text(encoding='utf-8')
+        cut = re.search(r'^# -+ selftest$', source, re.M)
+        head = source[:cut.start()] if cut else ''
+
+        def probed(probe, name=None, old=None, new=None):
+            """One run in a fixture folder of its own -> (did the tool run, [(label, ok)]); a plant whose
+            anchor is not in the tool exactly once runs nothing: (False, None)."""
+            root, tool = tmp / ('fx.%s' % (name or probe.__name__)), __file__
+            root.mkdir()
+            if name:
+                if head.count(old) != 1:
+                    return False, None
+                tool = root / ('launch_%s.py' % name)
+                tool.write_text(head.replace(old, new) + source[cut.start():], encoding='utf-8')
+                if cli(manifest({'boot': echoed}, root), 'list', tool=tool)[0] != 0:
+                    return False, None
+            try:
+                return True, probe(tool, root)
+            finally:
+                scrub(root)
+
+        lone = {'lone': dict(echoed, cmd=say('lone ran'))}
+        probes = (probe_crowd, probe_stop, probe_logs, probe_bound, probe_forbid, probe_next)  # the longest first
+        pool = concurrent.futures.ThreadPoolExecutor(len(probes) + len(plants))  # shut down in the `finally`
+        clean = [pool.submit(probed, p) for p in probes]
+        armed = [(name, pool.submit(probed, probe, name, old, new)) for name, old, new, probe in plants]
 
         # --- the clean fixture: §A.3's own http.server service, start -> ready -> stop
         port = release(reserve())
@@ -960,25 +1338,6 @@ def selftest(args):
         check('PLANT foreign port: the foreign process is STILL ALIVE',
               foreign.poll() is None and alive(foreign.pid))
         check('PLANT foreign port: nothing was recorded for it', read_pids(tmp / pid_file) == {})
-
-        # --- port_range (M0-D107): the same held port, a range declared — the service starts on the next
-        # free port of the range, says so, records it, and the foreign process is untouched
-        wide = dict(served(fport or 1), port_range=[fport or 1, (fport or 1) + 30])
-        code, out = run({'web': wide}, 'start')
-        entry = read_pids(tmp / pid_file).get('web', {})
-        moved = entry.get('port')
-        check('port_range: the held port, start GO on another port of the range, recorded',
-              fport is not None and code == 0 and moved not in (None, fport) and fport < moved <= fport + 30
-              and server_pid(fport) == entry.get('pid'))
-        code, plain = cli(tmp / 'launch.json', 'status')
-        check('port_range: status names the port the service runs on',
-              code == 0 and 'web running' in plain and 'on port %s' % moved in plain)
-        check('port_range: the foreign process is STILL ALIVE', foreign.poll() is None and alive(foreign.pid))
-        code, out = run({'web': wide}, 'stop')
-        check('port_range: stop -> GO and the process is gone', code == 0 and ended(entry.get('pid')))
-        code, out = run({'web': dict(served(fport or 1), port_range=[fport or 1, fport or 1])}, 'start')
-        check('port_range: none free -> start REFUSES, naming the range, nothing recorded',
-              fport is not None and code == 1 and 'none of' in failed(out) and read_pids(tmp / pid_file) == {})
         foreign.kill()
         foreign.wait()
 
@@ -1102,7 +1461,6 @@ def selftest(args):
 
         # --- the task names the log (§A.0): no --task and no $PB_TASK -> refused before anything runs
         bare = {k: v for k, v in os.environ.items() if k != 'PB_TASK'}
-        lone = {'lone': dict(echoed, cmd=say('lone ran'))}
         for verb in ('smoke', 'start'):
             code, out = run(lone, verb, env=bare, task=None)
             check('PLANT no --task and no $PB_TASK: %s REFUSED naming --task, no log, nothing recorded' % verb,
@@ -1111,6 +1469,18 @@ def selftest(args):
         code, out = run(lone, 'smoke', env=dict(bare, PB_TASK='ENV1'), task=None)
         check('$PB_TASK names the log when --task is absent',
               code == 0 and (tmp / 'logs' / 'ENV1.launch.lone.log').is_file())
+
+        # --- the six features' probes and their source plants, submitted at the top, read here
+        for job in clean:
+            for label, ok in job.result()[1]:
+                check(label, ok)
+        if os.name != 'nt':
+            skips.append('a windowless sleeper whose soft taskkill is refused: Windows only - NOT RUN, owed on a '
+                         'Windows box')
+        for name, job in armed:
+            runs, results = job.result()
+            check('SOURCE PLANT %s: its anchor once, the copy runs, and its checks go red' % name,
+                  runs and results is not None and not all(ok for _, ok in results))
 
         # --- the manifest: unreadable -> a verdict, never a traceback; saved with a byte-order mark -> read
         code, text = cli(tmp / 'nope.json', 'status', '--json')
@@ -1233,26 +1603,6 @@ def selftest(args):
         else:
             skips.append('private X display: an X server is POSIX only - NOT RUN on os %s' % os.name)
 
-        # --- runs at once on one pid file (M0-D131): each writes back only its own entry, under the
-        # records' lock — runs writing back the whole file they had read dropped each other's entries
-        crowd = ['p%d' % i for i in range(8)]
-        (tmp / 'launch.json').write_text(json.dumps({'services': {n: echoed for n in crowd}, 'pid_file': pid_file,
-                                                     'logs_dir': 'logs', 'root': str(tmp)}))
-
-        def at_once(verb):
-            procs = [subprocess.Popen([sys.executable, __file__, '--manifest', str(tmp / 'launch.json'), '--task',
-                                       'ST', verb, n], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-                     for n in crowd]
-            strays.extend(procs)
-            return [p.wait(timeout=60) for p in procs]
-
-        codes = at_once('start')
-        check('%d starts at once on one pid file: each GO, every record kept' % len(crowd),
-              codes == [0] * len(crowd) and sorted(read_pids(tmp / pid_file)) == crowd)
-        codes = at_once('stop')
-        check('%d stops at once on one pid file: each GO, no record left' % len(crowd),
-              codes == [0] * len(crowd) and read_pids(tmp / pid_file) == {})
-
         # --- the ask gate, the default smoke set, and the empty arms
         code, out = run({'game': windowed}, 'start')
         check('PLANT windowed start without --asked: REFUSED, naming the ask',
@@ -1285,6 +1635,8 @@ def selftest(args):
         # Only ever what this selftest itself started: its own strays, and anything the tool
         # recorded and failed to stop. A leftover is already a named failure above; killing it
         # here is what keeps the verdict printable and the box clean.
+        if pool is not None:
+            pool.shutdown(wait=True)
         for entry in read_pids(tmp / pid_file).values():
             for rec in (entry, entry.get('xvfb') or {}):
                 if is_ours(rec):

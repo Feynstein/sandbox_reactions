@@ -1,0 +1,13 @@
+== Verify 1 2026-11-30T20:00:44-05:00
+copy: PLAYBOOK.md - its version: 13 - the Rules name: 13 - its record: milestones/m0/tasks/M0-TE-V13.md present
+=== GO ===
+exit=0
+== Verify 2 2026-11-30T20:00:44-05:00
+lint: checks=994 failed=0 warnings=5 · blocks=481 · flow_rows=481 · verify_fences=2 · history=0 · flow=per-task · header=603/600 · pipeline=9/60 · ladder=8 rungs · refresh=0/5
+WARN: M0-TJ1: `Read:` names milestones/m0/reports/lives.md whole (677 lines > 500) - name a section or a line range
+WARN: M0-T101: `Read:` names milestones/m0/reports/lives.md whole (677 lines > 500) - name a section or a line range
+WARN: M0-T111: `Read:` names milestones/m0/reports/lives.md whole (677 lines > 500) - name a section or a line range
+WARN: M0-T112: `Read:` names milestones/m0/reports/lives.md whole (677 lines > 500) - name a section or a line range
+WARN: M0-TD: `Read:` names milestones/m0/reports/lives.md whole (677 lines > 500) - name a section or a line range
+=== GO ===
+exit=0

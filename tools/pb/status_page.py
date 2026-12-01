@@ -21,6 +21,10 @@ top and marked, each with an answer form (POST /answer). GET /api/state is the s
 {"status": "ready"}. --host tailscale resolves the address with `tailscale ip -4` at run time and prints the URL; the
 address is never written into any file, and an address that cannot be resolved stops the serve (no fallback). The
 page's port is its own: a port that tools/pb/launch.json gives a service is refused, a held port is never shared.
+A POST refused before its body is read (404, 403, 413) first reads and drops a declared body up to 1 MiB, within 5 s
+in all, then answers: bytes left unread at the close reset the socket on Windows and the client reads no status. A state
+file's read refused for an instant (a writer's atomic replace) is retried, plan.py's six attempts (≈1.5 s); refused on
+every attempt it stays a state problem.
 poll prints the answered questions as JSON (one line each; --json: one document) and exits 3 while a critical question
 is unanswered — the orchestrator halts that block (§7 O8): exit 0 go on, 3 halt, 1 the state cannot be read.
 Every command ends with one counts line, failures only when non-zero, and `=== GO ===` / `=== NO-GO: <reason> ===`
@@ -60,13 +64,20 @@ QID = re.compile(r"q[1-9][0-9]*$")
 DEFAULT_STATE = os.path.join("tools", "pb", ".status")
 DEFAULT_PORT = 8790
 MAX_BODY = 64 * 1024
+DRAIN_MAX = 16 * MAX_BODY  # a refused body up to this is read and discarded before the answer; past it, not read
+DRAIN_S = 5.0  # the drain's whole budget in seconds: a client that declares more than it sends costs at most this
 REFRESH_S = 15
 TAILSCALE = ["tailscale", "ip", "-4"]  # run by serve --host tailscale only; the selftest swaps it in memory
 LAUNCH_JSON = os.path.join(HERE, "launch.json")  # the product's services and ports (§A.3): never the page's port
 POLL_STEP_S = 1.0
-APPEND_DELAY_S = 0.0  # selftest seam: widens read → write so the lock is proven, not hoped for
+APPEND_HOOK = None  # selftest seam: called as hook(point) at an append's `lock` · `locked` · `read` · `wrote`
+POLL_HOOK = None  # selftest seam: called as hook([qid]) at each hold of `poll --wait` on an open critical question
 CLOCK = None  # selftest seam: a fixed aware datetime for the running times; else the wall clock
-INJECTS = ("own_parser", "critical_ignored", "rewrite_state", "accept_unknown", "no_lock")
+READ_ATTEMPTS = pb_plan.REPLACE_ATTEMPTS  # a state file's open, retried as plan.py retries its replace
+READ_REFUSE = 0  # selftest seam: the next n opens of a state file refused, as Windows refuses one mid-replace
+READ_OPENS = 0  # selftest seam: the opens tried, refused or not
+INJECTS = ("own_parser", "critical_ignored", "rewrite_state", "accept_unknown", "no_lock", "oversize_post_not_drained",
+           "read_not_retried", "read_refusal_hidden", "poll_sleeps_to_deadline", "poll_ignores_wait")
 INJECT = set()  # in-memory bug switches: set only by `selftest` (its red arms), never by a real call
 
 
@@ -132,14 +143,21 @@ def ensure_state(state):
         pb_plan.write_text(ignore, "*\n", "\n")
 
 
+def hook(point):
+    if APPEND_HOOK is not None:
+        APPEND_HOOK(point)
+
+
 @contextlib.contextmanager
 def locked(state, kind):
     """plan.py's lock on the state file (a sibling `.<file>.lock`), held across a whole read-modify-write."""
     ensure_state(state)
     lock = None if "no_lock" in INJECT else pb_plan.PlanLock(state_file(state, kind))
+    hook("lock")
     if lock is not None and not lock.acquire():
         raise StateError(f"{state_file(state, kind)}: lock not taken within {lock.timeout:.0f}s — another write is in "
                          "progress; nothing written")
+    hook("locked")
     try:
         yield
     finally:
@@ -152,13 +170,13 @@ def write_event(state, kind, event):
     as they are — the file is append-only; a last line left without its newline by a hand edit is closed first."""
     path = state_file(state, kind)
     text, nl = pb_plan.read_text(path) if os.path.exists(path) else ("", "\n")
-    if APPEND_DELAY_S:
-        time.sleep(APPEND_DELAY_S)
+    hook("read")
     if "rewrite_state" in INJECT:
         text = ""
     elif text and not text.endswith("\n"):
         text += "\n"
     pb_plan.write_text(path, text + json.dumps(event, ensure_ascii=False) + "\n", nl)
+    hook("wrote")
 
 
 def append(state, kind, event):
@@ -166,12 +184,35 @@ def append(state, kind, event):
         write_event(state, kind, event)
 
 
+def read_state_text(path):
+    """plan.py's read, its open retried on a PermissionError only: a writer's `os.replace` (plan.py's atomic write)
+    swaps the file under a reader, and Windows refuses an open in that window. Bounded by plan.py's own attempts and
+    backoff (≈1.5 s); a file refused on every attempt raises and stays a state problem, any other error at once."""
+    global READ_REFUSE, READ_OPENS
+    attempts = 1 if "read_not_retried" in INJECT else READ_ATTEMPTS
+    delay = pb_plan.backoff()
+    for i in range(attempts):
+        try:
+            READ_OPENS += 1
+            if READ_REFUSE > 0:
+                READ_REFUSE -= 1
+                raise PermissionError(13, "Permission denied (planted: a replace's window, READ_REFUSE)")
+            return pb_plan.read_text(path)
+        except PermissionError:
+            if i == attempts - 1:
+                if "read_refusal_hidden" in INJECT:  # the fault the retry must never hide: a lasting refusal read as empty
+                    return "", "\n"
+                raise
+            time.sleep(delay)
+            delay *= 2
+
+
 def read_events(state, kind, problems):
     path = state_file(state, kind)
     if not os.path.exists(path):
         return []
     try:
-        text, _ = pb_plan.read_text(path)
+        text, _ = read_state_text(path)
     except (OSError, UnicodeDecodeError) as e:
         problems.append(f"{path}: unreadable — {e}")
         return []
@@ -395,17 +436,30 @@ def handler(st):
             self.end_headers()
             self.wfile.write(data)
 
-        def drain(self, n):  # a refused body is read first: a close on unread bytes is a reset on Windows (10053)
-            left = min(n, 16 * MAX_BODY)
+        def drain(self, n):
+            """Read and discard a refused body of n ≤ DRAIN_MAX bytes, nothing kept, within DRAIN_S in all. A close with
+            request bytes still unread is abortive on Windows — a reset that throws away the answer already sent. A
+            longer body, or a malformed length, is not read; a client that stalls or goes costs the budget, no more."""
+            if n <= 0 or n > DRAIN_MAX:
+                return
+            deadline = time.monotonic() + DRAIN_S
             try:
-                self.connection.settimeout(2)
-                while left > 0:
-                    chunk = self.rfile.read(min(left, MAX_BODY))
-                    if not chunk:
+                while n > 0 and deadline > time.monotonic():
+                    self.connection.settimeout(max(0.001, deadline - time.monotonic()))
+                    got = len(self.rfile.read1(min(n, MAX_BODY)))
+                    if not got:
                         break
-                    left -= len(chunk)
-            except OSError:
+                    n -= got
+                self.connection.settimeout(None)
+            except OSError:  # a timeout or a client gone: the answer is still sent
                 pass
+
+        def refuse(self, code, body, n):
+            """A POST refused before its body is read (404, 403, 413): the declared body read off first, then answered."""
+            self.close_connection = True
+            if "oversize_post_not_drained" not in INJECT:
+                self.drain(n)
+            return self.reply(code, body)
 
         def do_GET(self):
             path = urllib.parse.urlsplit(self.path).path
@@ -421,18 +475,16 @@ def handler(st):
             return self.reply(200, page_html(v).encode("utf-8"), "text/html; charset=utf-8")
 
         def do_POST(self):
-            if urllib.parse.urlsplit(self.path).path != "/answer":
-                return self.reply(404, {"ok": False, "error": "POST /answer only"})
-            if self.headers.get("Origin") not in (None, "http://" + str(self.headers.get("Host"))):
-                return self.reply(403, {"ok": False, "error": "cross-origin POST refused"})
             try:
                 n = int(self.headers.get("Content-Length") or 0)
             except ValueError:
                 n = -1
+            if urllib.parse.urlsplit(self.path).path != "/answer":
+                return self.refuse(404, {"ok": False, "error": "POST /answer only"}, n)
+            if self.headers.get("Origin") not in (None, "http://" + str(self.headers.get("Host"))):
+                return self.refuse(403, {"ok": False, "error": "cross-origin POST refused"}, n)
             if n < 0 or n > MAX_BODY:
-                self.close_connection = True
-                self.drain(n)
-                return self.reply(413, {"ok": False, "error": f"a body of 0 to {MAX_BODY} bytes"})
+                return self.refuse(413, {"ok": False, "error": f"a body of 0 to {MAX_BODY} bytes"}, n)
             is_json = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower() == "application/json"
             qid = text = None
             try:
@@ -627,9 +679,11 @@ def cmd_poll(a):
         _, questions, _, problems = load(a.state)
         crit = open_critical(questions)
         left = deadline - time.monotonic()
-        if problems or not crit or left <= 0:
+        if "poll_ignores_wait" in INJECT or problems or not crit or left <= 0:
             break
-        time.sleep(min(POLL_STEP_S, left))
+        if POLL_HOOK is not None:
+            POLL_HOOK([q["id"] for q in crit])
+        time.sleep(left if "poll_sleeps_to_deadline" in INJECT else min(POLL_STEP_S, left))
     answered = [{"id": q["id"], "question": q["text"], "critical": q["critical"], "answer": q["answers"][-1]["text"],
                  "answered": q["answers"][-1]["time"].isoformat(), "via": q["answers"][-1]["via"]}
                 for q in questions.values() if q["answers"]]
@@ -740,9 +794,18 @@ C_PARSER = ("the served block list (GET /api/state) is the fixture's six blocks 
 C_CRITICAL = "an unanswered critical question makes poll NO-GO with exit 3, naming it (the non-critical one not named)"
 C_APPEND = "every state file is append-only: its bytes before the page's answers are a prefix of its bytes after"
 C_UNKNOWN = "a POST /answer for an unknown question id is rejected (HTTP 422), questions.jsonl byte-identical"
-C_CONCURRENT = "four concurrent appends, the read → write window forced wide, all land: plan.py's lock held around each"
+C_CONCURRENT = ("four concurrent appends, the overlap forced by events where nothing holds them apart: all land, and no "
+                "writer reads inside another's read → write window — plan.py's lock held around each")
+C_DRAIN = ("a POST refused before its body is read — 413 (over 64 KiB), 403 (a foreign Origin), 404 (another path) — is "
+           "answered only once the body is whole, then closed, never reset")
+C_READ = "a state file's open refused once (a replace's window, Errno 13) is retried: poll GO, the answers read back"
+C_READ_LASTING = ("a state file refused on every attempt is still a state problem: poll NO-GO exit 1, the file named "
+                  "unreadable, after exactly the bounded attempts; any other read error reported at once, never retried")
+C_POLL = ("poll --wait holds while q3 (critical) is open and returns GO on the page's answer, not on its deadline: one "
+          "hold, back within half the window after the answer")
 RED_ARMS = {"own_parser": C_PARSER, "critical_ignored": C_CRITICAL, "rewrite_state": C_APPEND,
-            "accept_unknown": C_UNKNOWN, "no_lock": C_CONCURRENT}
+            "accept_unknown": C_UNKNOWN, "no_lock": C_CONCURRENT, "oversize_post_not_drained": C_DRAIN,
+            "read_not_retried": C_READ, "read_refusal_hidden": C_READ_LASTING, "poll_sleeps_to_deadline": C_POLL, "poll_ignores_wait": C_POLL}
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -760,9 +823,45 @@ def fetch(method, url, body=None, headers=None):
         with OPENER.open(req, timeout=10) as r:
             return r.status, r.read(), r.headers
     except urllib.error.HTTPError as e:
-        return e.code, e.read(), e.headers
+        try:
+            return e.code, e.read(), e.headers
+        except OSError:  # an error answer whose body read fails (a reset): the status stands, the suite goes on
+            return e.code, b"", e.headers
     except (urllib.error.URLError, OSError):
         return 0, b"", {}
+
+
+def post_to_close(url, body, headers, first=1024, wait_s=0.5, path=None, declared=None):
+    """One POST on a raw socket: the headers (Content-Length `declared`, else the body's) and the body's first `first`
+    bytes, a `wait_s` pause, the rest, then read to the end → (status, early, clean). early: the server answered before
+    the body was whole (it did not read it first — deterministic, where the reset it causes is not); clean: the server
+    closed (FIN), never a reset; status 0 when no status line arrived. One attempt, never a retry."""
+    u = urllib.parse.urlsplit(url)
+    head = dict(headers, Host=u.netloc, Connection="close", **{"Content-Length": str(len(body) if declared is None else declared)})
+    req = (f"POST {path or u.path} HTTP/1.1\r\n" + "".join(f"{k}: {v}\r\n" for k, v in head.items()) + "\r\n").encode("latin-1")
+    data, early, clean = b"", False, False
+    try:
+        with socket.create_connection((u.hostname, u.port), timeout=10) as sk:
+            sk.sendall(req + body[:first])
+            sk.settimeout(wait_s)
+            try:
+                data = sk.recv(65536)
+                early = True
+            except socket.timeout:
+                pass
+            sk.settimeout(10)
+            if declared is None:
+                sk.sendall(body[first:])
+            while True:
+                chunk = sk.recv(65536)
+                if not chunk:
+                    clean = True
+                    break
+                data += chunk
+    except OSError:
+        pass
+    m = re.match(rb"HTTP/1\.[01] (\d{3}) ", data)
+    return (int(m.group(1)) if m else 0), early, clean
 
 
 def call(argv):
@@ -786,11 +885,13 @@ def lint_reading(path):
 
 def suite(check, bugs, lint, full=True):
     """One pass over a throwaway fixture with `bugs` switched on in memory. Deletes only its own temp dir. → evidence."""
-    global CLOCK, TAILSCALE, LAUNCH_JSON, POLL_STEP_S, APPEND_DELAY_S
-    saved = (TAILSCALE, LAUNCH_JSON, POLL_STEP_S, APPEND_DELAY_S)
+    global CLOCK, TAILSCALE, LAUNCH_JSON, POLL_STEP_S, APPEND_HOOK, POLL_HOOK, DRAIN_S, READ_REFUSE, READ_OPENS
+    saved = (TAILSCALE, LAUNCH_JSON, POLL_STEP_S, APPEND_HOOK, POLL_HOOK, DRAIN_S)
     INJECT.clear()
     INJECT.update(bugs)
     tmp, httpd, ev = tempfile.mkdtemp(prefix="pb_status_selftest_"), None, {}
+    arm = lambda *names: full or bool(INJECT & set(names))  # noqa: E731 — an arm runs the one case its plant turns red
+    poll_case = arm("poll_sleeps_to_deadline", "poll_ignores_wait")
     try:
         plan = os.path.join(tmp, "plan.md")
         for d in pb_plan.DIRS:
@@ -883,6 +984,25 @@ def suite(check, bugs, lint, full=True):
         check("POST /answer refuses a foreign Origin (403), an empty answer and malformed JSON (400), a body over 64 KiB "
               "(413); nothing written", codes == [403, 400, 400, 413]
               and open(state_file(state, "questions"), "rb").read() == before)
+        # the refusals sent before the body is read (M0-D7 and its seven): answered once the body is whole, closed, no reset
+        if arm("oversize_post_not_drained"):
+            big = form("q2", "x" * MAX_BODY)
+            got = [post_to_close(base + "answer", big, fh, wait_s=0.2),
+                   post_to_close(base + "answer", big, dict(fh, Origin="http://elsewhere.invalid"), wait_s=0.2),
+                   post_to_close(base + "other", big, fh, wait_s=0.2)]
+            check(C_DRAIN, [g[0] for g in got] == [413, 403, 404] and not any(g[1] for g in got)
+                  and all(g[2] for g in got) and open(state_file(state, "questions"), "rb").read() == before)
+        if full:  # the drain's bounds: a body over DRAIN_MAX is not read at all, a stalled one only for DRAIN_S
+            DRAIN_S = 3.0
+            status, early, _ = post_to_close(base + "answer", b"x" * 1024, fh, declared=DRAIN_MAX + 1, wait_s=1.5)
+            check(f"a refused body declared over {DRAIN_MAX // 1024} KiB is not read: the 413 comes while the client "
+                  "has sent 1 KiB of it", status == 413 and early)
+            DRAIN_S = 0.3
+            t_stall = time.monotonic()
+            status, early, clean = post_to_close(base + "answer", b"x" * 1024, fh, declared=MAX_BODY + 4096, wait_s=0.15)
+            check("a refused body that stalls (over 64 KiB declared, 1 KiB sent, the socket open) is drained for its budget "
+                  "and no longer: nothing answered inside it, the 413 and a clean close after it",
+                  status == 413 and not early and clean and time.monotonic() - t_stall < 5)
         code, _, hdrs = fetch("POST", base + "answer", form("q2", "Yes, push it.\r\nThen tag it."), fh)
         check("the page's form answers q2: 303 back to #q2", code == 303 and (hdrs.get("Location") or "") == "/#q2")
         code, out = call(["poll"] + s)
@@ -903,25 +1023,56 @@ def suite(check, bugs, lint, full=True):
               (c1, c2, c3) == (0, 0, 1) and "supersedes" in out2 and "no question 'q9'" in out3
               and ans == {"q1": "Save changes", "q2": "Yes, push it.\nThen tag it."})
 
-        # poll --wait: a critical question answered on the page while the orchestrator waits
-        if full:
+        # poll --wait: the page answers q3 at poll's first hold; graded on the holds and on poll coming back, not on a timer
+        if poll_case:
             call(["ask", "Delete the old build folder?", "--critical"] + s)
-            timer = threading.Timer(0.15, fetch, ("POST", base + "answer", json.dumps({"id": "q3", "text": "No"}).encode(),
-                                                  {"Content-Type": "application/json"}))
-            t_start = time.monotonic()
-            timer.start()
-            code, out = call(["poll", "--wait", "5"] + s)
-            waited = time.monotonic() - t_start
-            timer.join()
-            check("poll --wait 5 holds while q3 (critical) is open and returns GO once the page answers it (≈0.15 s)",
-                  code == 0 and 0.1 <= waited < 3 and '"q3"' in out)
+            holds, answered_at, window = [], [], 1.0
+
+            def poll_hook(ids):
+                holds.append(ids)
+                if not answered_at:
+                    fetch("POST", base + "answer", json.dumps({"id": "q3", "text": "No"}).encode(),
+                          {"Content-Type": "application/json"})
+                    answered_at.append(time.monotonic())
+            POLL_HOOK = poll_hook
+            code, out = call(["poll", "--wait", str(window)] + s)
+            back = time.monotonic() - (answered_at[0] if answered_at else time.monotonic())
+            POLL_HOOK = None
+            check(C_POLL, code == 0 and '"q3"' in out and holds == [["q3"]] and 0 <= back < window / 2)
+        if arm("read_not_retried", "read_refusal_hidden"):
+            # the replace's window: one open refused is retried; a file refused every time stays a state problem
+            READ_REFUSE = 1
+            c1, o1 = call(["poll"] + s)
+            once = READ_REFUSE
+            backoff_was = os.environ.get("PB_PLAN_TEST_BACKOFF")
+            os.environ["PB_PLAN_TEST_BACKOFF"] = "0.001"
+            try:
+                READ_REFUSE, READ_OPENS = 10 ** 6, 0
+                c2, o2 = call(["poll"] + s)
+                tried = READ_OPENS
+                READ_REFUSE, READ_OPENS = 0, 0
+                bad = os.path.join(tmp, "bad")
+                ensure_state(bad)
+                with open(state_file(bad, "attention"), "wb") as f:
+                    f.write(b"\xff\xfe not UTF-8\n")
+                c3, o3 = call(["poll", "--state", bad])
+                other = READ_OPENS
+            finally:
+                READ_REFUSE = 0
+                if backoff_was is None:
+                    os.environ.pop("PB_PLAN_TEST_BACKOFF", None)
+                else:
+                    os.environ["PB_PLAN_TEST_BACKOFF"] = backoff_was
+            check(C_READ, c1 == 0 and once == 0 and '"q2"' in o1 and "unreadable" not in o1)
+            check(C_READ_LASTING, c2 == 1 and "unreadable" in o2 and "Permission denied" in o2 and "state problem" in o2
+                  and tried == 3 * READ_ATTEMPTS and c3 == 1 and "unreadable" in o3 and other == 1)
         httpd.shutdown()
         httpd.server_close()
         httpd = None
 
         after = {k: open(state_file(state, k), "rb").read() for k in FILES}
         check(C_APPEND, all(after[k].startswith(snapshot[k]) for k in FILES) and after["questions"] != snapshot["questions"]
-              and after["runs"].count(b"\n") == 5 and after["questions"].count(b"\n") == (7 if full else 5))
+              and after["runs"].count(b"\n") == 5 and after["questions"].count(b"\n") == (7 if poll_case else 5))
         check("the state folder holds a .gitignore of `*` (the run's record is never committed)",
               open(os.path.join(state, ".gitignore"), encoding="utf-8").read() == "*\n")
         texts = b"".join(open(os.path.join(root, f), "rb").read() for root, _, fs in os.walk(tmp) for f in fs)
@@ -930,10 +1081,20 @@ def suite(check, bugs, lint, full=True):
         with open(plan, "rb") as f:
             check("the plan is byte-identical: the page only reads it", f.read() == plan_bytes)
 
-        # concurrency: plan.py's lock around the read-modify-write
-        if full or "no_lock" in bugs:
-            APPEND_DELAY_S, conc = 0.04, os.path.join(tmp, "conc")
+        # concurrency: plan.py's lock around the read-modify-write. No sleep widens the window: where nothing holds the
+        # writers apart (no_lock), the hook at `read` keeps each until all four have read — the overlap is forced, never
+        # hoped for — and the event log is graded: a writer that reads while another is between its read and its write
+        if arm("no_lock"):
+            conc, log, cv = os.path.join(tmp, "conc"), [], threading.Condition()
             ensure_state(conc)
+
+            def append_hook(point):
+                with cv:
+                    log.append((threading.get_ident(), point))
+                    if point == "read" and "no_lock" in INJECT:
+                        cv.notify_all()
+                        cv.wait_for(lambda: sum(1 for _, p in log if p == "read") >= 4, timeout=10)
+            APPEND_HOOK = append_hook
             gate, errs = threading.Barrier(4), []
 
             def writer(i):
@@ -943,13 +1104,20 @@ def suite(check, bugs, lint, full=True):
                 except Exception as e:  # a crash is a lost line, never a hang
                     errs.append(e)
             threads = [threading.Thread(target=writer, args=(i,)) for i in range(4)]
-            for t in threads:
-                t.start()
-            for t in threads:
-                t.join(30)
-            APPEND_DELAY_S = 0.0
+            for t_ in threads:
+                t_.start()
+            for t_ in threads:
+                t_.join(30)
+            APPEND_HOOK = None
+            open_windows, overlap = set(), False
+            for who, point in log:
+                if point == "read":
+                    overlap = overlap or bool(open_windows - {who})
+                    open_windows.add(who)
+                elif point == "wrote":
+                    open_windows.discard(who)
             items = [a["text"] for a in load(conc)[2]]
-            check(C_CONCURRENT, not errs and sorted(items) == [f"writer {i}" for i in range(4)])
+            check(C_CONCURRENT, not errs and not overlap and sorted(items) == [f"writer {i}" for i in range(4)])
 
         if full:
             # the refusals of serve: no fallback address, the product's port, a held port
@@ -1001,7 +1169,8 @@ def suite(check, bugs, lint, full=True):
             httpd.server_close()
         INJECT.clear()
         CLOCK = None
-        TAILSCALE, LAUNCH_JSON, POLL_STEP_S, APPEND_DELAY_S = saved
+        TAILSCALE, LAUNCH_JSON, POLL_STEP_S, APPEND_HOOK, POLL_HOOK, DRAIN_S = saved
+        READ_REFUSE = 0
         shutil.rmtree(tmp, ignore_errors=True)
     check("fixture removed (only the selftest's own temp dir)", not os.path.exists(tmp))
     return ev

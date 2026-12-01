@@ -251,3 +251,109 @@ the swapped switch's `RUNGS` holds all seven rungs of the 2026-10-11 ladder.
    owed). The annex's §A.2 says nothing of a run's end. Measured on linux-pc: selftest checks=384 · plants 164/164 red,
    GO; `--redarm tools_selftest` 8/8 RED, GO; `timeout -s TERM|KILL 60 verify.py conservation` with `gpu-…` live on the
    RTX 5090: nothing of the run left 5 s after (logs/M0-D220.log).
+
+---
+
+# v13 swap — the project's tools/pb/ against PLAYBOOK v13's annex §A (M0-TH-adopt-b, 2026-11-30)
+
+Box: linux-pc (hostname laserax-ai), Python 3 (`python3`), Node. Log: logs/M0-TH-adopt-b.log; raw `diff -u` of each
+replaced build against the v13 annex: logs/M0-TH-adopt-b.toolkit_diff.log (15,546 lines). Backup of every replaced
+build, byte for byte (md5 checked): `.pb-backup/2026-11-30/tools/pb/` (10 files).
+
+## How it was read
+- v13's annex: §B.4's one line over PLAYBOOK.md (v13) into a scratch folder — `extracted: 13 - refused: 0`, GO (Verify 1).
+- v12.3's annex: the same line over `git show a6309e6^:PLAYBOOK.md` — 10 extracted, 0 refused; the project ↔ v12.3 diff
+  reproduces the local fixes recorded above (items 1–14), nothing else.
+- Each local fix looked up in the v13 annex by its code and its behaviour (source read — NOT PROVEN beyond v13's own
+  selftests, which ran GO).
+
+## Before the swap — `python3 tools/pb/verify.py list --task M0-TH-adopt-b` (project build, linux-pc)
+One manifest: `tools/pb/verify.json` (no `tools/pb/tracks/`; no `--manifest` or `--root` in Repo facts).
+`list: 97 scopes · 97 runnable · 0 placeholder(s) · 0 NOT RUN · 97 with paths · 97 with plants` — GO.
+
+## Per tool
+| Tool | project ↔ v13 (diff lines) | project's local fixes (items above) | in v13's annex? | Action |
+|---|---|---|---|---|
+| plan.py | 1606 | 2 (`bigname`) | yes (`basename(big)`) | swapped |
+| verify.py | 7586 | 1, 1b, 1c, 5, 8, 9, 11, 12, 13, 14 | 1/1b/1c yes (`PB_PYTHON`, `case_env`, `spans`); 9 yes (`arms_at_once`); 11 yes (`sigint_default`); 12 yes in v13's form (record of passes, `--with-clean`, `adapter_vars`); 5 and 13 replaced by v13's one progress line with its ETA (DEC-10); 14 TERM/INT/HUP yes (`stop_path`, `on_signal`), **the KILL guard no**; **8 no** (`box` one string) | swapped — 8 → M0-D233; 14's guard named below, re-added by no hand |
+| launch.py | 568 | 10 (records lock and merge) | yes (`records_lock`, `LOCK_WAIT_S`) | swapped |
+| rung_record.py | 897 | 4, 6, 7 | yes (`windows()`, `QUOTE_RE`, `FULL_BLOCK_RE` / `handoff_chunks`) | swapped |
+| content_gate.py | 4 | 3 | yes | swapped |
+| status_page.py | 267 | v12.2's `drain()` | yes | swapped |
+| scratch_copy.sh | 284 | v12.2's `canon()` | yes | swapped |
+| review_page.py, capture_web.mjs, switch.mjs | 178 / 542 / 143 | none (= v12.3 annex) | — | swapped |
+| capture_web.py, plants.py, reconnect.py | new | — | — | added; `tools_selftest` cases `capture_web_py`, `plants`, `reconnect` (expected 10 → 13) |
+
+## Local fixes the v13 annex lacks — named, re-added by no hand
+- **verify.py — M0-D111's `box` list.** v13's `scope_errors` refuses any `box` but one non-empty string; no other key names
+  two boxes. Five scopes newly NOT RUN (below) → **M0-D233**.
+  Answered by M0-D233, 2026-11-30, on the lead's pick: `box` dropped from the five (R15 keeps laserax-ai-server's owed
+  reading as text); `list` 97 runnable · 0 NOT RUN on linux-pc.
+- **verify.py — M0-D220's guard (a KILL of verify.py stops its commands).** v13 stops every live group on SIGINT, SIGTERM
+  and SIGHUP (`stop_path`), not on SIGKILL: a `kill -9` of the runner leaves its `tests/gpu.sh` groups running, as before
+  M0-D220. Source read only — NOT PROVEN (source only); a v13 fix is a ledger row with its red plant (PLAYBOOK §16 v13).
+- **verify.py — M0-D178's adapter in a pass's key.** v13 keys it on the manifest's `adapter_vars`; verify.json has none, so
+  `SR_TEST_ADAPTER` no longer splits passes — a manifest line, the project's → M0-D233's item (2).
+  Answered by M0-D233, 2026-11-30: `"adapter_vars": ["SR_TEST_ADAPTER"]` at verify.json's top (the lead: «Add the line
+  (Recommended)»).
+
+- **launch.py — M0-D107's `port_range` (a held port → the next free one of a declared range, the port swapped as a whole
+  argv word).** Not named at the swap (the table's launch.py row lists item 10 alone); measured by M0-D233's claim on
+  linux-pc, 2026-11-30: `web[ready-held]` and `desktop[launcher]`'s decoy NO-GO on a held 47840 → **M0-D236**.
+  Answered by M0-D236, 2026-11-30: no annex change — v13's launch.py has the same behaviour under its own key; launch.json's
+  `web` declares `port_next: 19` and `{port}` in its argv (contract §0.5 [M0-D236]); plant `web-no-port-range` re-cut,
+  `web-port-literal` added; `verify.py web desktop` 6/0/0 and 5/0/0 GO on linux-pc; win-laptop owed (R15).
+
+## Refused forms and stale plants under the swapped runner
+| Scope / plant | Refusal | Answer |
+|---|---|---|
+| toolchain, desktop, web, capture, measure_ui | `NOT RUN (\`box\` names the one box that can run it)` — `"box": ["laserax-ai", "Laser2025-20"]` | no other spelling → M0-D233 |
+| tools_selftest plants tools-selftest-scratch, -box-list, -arms-at-once, -sigint, redarm-runs-clean, redarm-stale-record, guard, progress-step | `stale … occurs 0 times in the file … refused, never armed` | → M0-D234 (tools-selftest-launch-records still applies) |
+
+## After the swap — the same `list` call, swapped build (linux-pc)
+`list: 97 scopes · 92 runnable · 0 placeholder(s) · 5 NOT RUN · 92 with paths · 92 with plants · 0 rerun mark(s) (exempt
+nothing since v13) · tree_extra 0 file(s): 0 in every key, 0 in some, 0 in none · 5 function plant(s) with no reach on
+this box (each arms once)` — NO-GO on the eight stale plants. Runnable 97 → 92: the five, each holding M0-D233.
+
+Each line answered:
+- **Function plants with no recorded reach (5):** plan_lint's plan-bad-status (1), watch_only's two, calibrate_status's
+  two — each arms once and the runner records its reach; nothing to write.
+- **`rerun: true` scopes:** none in verify.json (0 marks) — nothing to mark `outside`.
+- **`tree_extra` files:** 0 — none held by some scopes and loaded by others; nothing to name in `paths`.
+- **The pass record:** `tools/pb/verify.anchor.json` is at version 3, v13's `ANCHOR_VERSION` — read whole, no entry
+  dropped; no migration written.
+
+## The swapped tools' selftests, in place (linux-pc, 2026-11-30)
+| Tool | selftest |
+|---|---|
+| plan.py | GO — checks=361 · plants=104 |
+| verify.py | GO — checks=730 · plants=307/307 red, 35 s |
+| launch.py | GO (one Windows-only check NOT RUN, owed on win-laptop) |
+| review_page.py | GO — 54 checks |
+| status_page.py | GO — 53 checks |
+| content_gate.py | GO — 87 checks |
+| rung_record.py | GO — prices 64 cells |
+| scratch_copy.sh | GO — 53 checks |
+| switch.mjs | GO — 64 checks · plants 22/22 |
+| capture_web.mjs | GO — 131 checks · plants 68 |
+| capture_web.py | GO — 209 passed · 6 not run · plants 122/122 |
+| plants.py | GO — 45 checks · plants 8/8 |
+| reconnect.py | GO — 17 checks · plants 10/10, 25 s |
+The same in the scratch folder before the swap: all GO, the same counts. win-laptop: owed (R15).
+
+`rung_record.py now` after the swap: `model=claude-opus-5-5 level=high plugin=installed`; switch.mjs's `RUNGS` holds all
+eight rungs of the 2026-11-30 ladder (Fable 5.2 xhigh and Fable 5.1 high included) — none missing.
+
+## M0-D234 — the eight stale `tools_selftest` plants (2026-11-30, linux-pc)
+Six re-cut on v13's code (same file names, same behaviour proved; verify.json's entries unchanged), two removed with their patch files.
+| Plant | Answer |
+|---|---|
+| tools-selftest-scratch | re-cut: `node_modules` dropped from scratch_copy.sh's `ANY` list (v13 spells v12.3's `EXCLUDES` as `ANY` / `ROOT`) |
+| tools-selftest-arms-at-once | re-cut: `arm_workers` ignores the scope's `arms_at_once` cap (`min(jobs, n, cap or n)` → `min(jobs, n)`) |
+| tools-selftest-sigint | re-cut: `main()` no longer calls `sigint_default()` |
+| redarm-runs-clean | re-cut: `run_call` passes `clean="fresh"` whatever `--with-clean` says |
+| redarm-stale-record | re-cut: `evidence()` reads a red arm's clean-arm record without the `fingerprint == fp` test (v13's form of the old stale-record read) |
+| progress-step | re-cut on v13's one progress line: `Live.text()` reads the done count one too high (`[1/3]` for a run with none done) — v12.3's per-case `step N of M` line is gone (DEC-10) |
+| tools-selftest-box-list | **removed** with tests/plants/tools-selftest-box-list.patch — the behaviour is gone: M0-D233 dropped the two-box `box` list, v13's `owed_on` reads one string |
+| guard | **removed** with tests/plants/tools-selftest-guard.patch — the behaviour is gone: M0-D220's KILL guard (`GUARD.hold`) is not in v13; a v13 fix is a ledger row with its own red plant (PLAYBOOK §16 v13), never a tool edit here |
+tools-selftest-launch-records still applies, untouched. `tools_selftest`'s plants 9 → 7. Red-arm: logs/M0-D234.redarm.log.

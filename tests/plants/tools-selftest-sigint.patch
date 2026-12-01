@@ -1,10 +1,10 @@
 --- a/tools/pb/verify.py
 +++ b/tools/pb/verify.py
-@@ -4891,7 +4891,6 @@
- 
- def main(argv=None):
-     global PROGRESS
--    live_sigint()
-     for stream in (sys.stdout, sys.stderr):      # a cp1252 pipe must not eat the verdict
-         with contextlib.suppress(AttributeError, ValueError, OSError, io.UnsupportedOperation):
-             stream.reconfigure(encoding="utf-8", errors="backslashreplace")
+@@ -9956,7 +9956,6 @@
+         return emit(wrong_call(exc), as_json)
+     PROGRESS = PROGRESS and a.progress
+     what = cmd or ("redarm" if a.redarm else "changed" if a.changed else "all" if a.all else "claim" if a.claim else "verify")
+-    sigint_default()                             # an inherited ignored SIGINT never reaches a command (census L-54, L-114)
+     try:
+         with (contextlib.nullcontext() if cmd == "selftest" else stop_path()):
+             res = run_main(a, cmd, what)

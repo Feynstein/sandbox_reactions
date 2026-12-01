@@ -1,0 +1,26 @@
+### plant web-no-port-range
+patching file tools/pb/launch.json
+web       0/1/0        0.31 s  NO-GO
+logs: milestones/m0/logs/M0-D236-web-no-port-range.<scope>.log · record: loop_times.jsonl · tree a6309e682bf6+f1cdd847d5d1
+web · plant smoke-no-sandbox · stale - tests/plants/smoke-no-sandbox.patch: its anchor - the old lines of web/smoke.mjs @@ -61,7 +61,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+web · plant web-no-port-range · stale - tests/plants/web-no-port-range.patch: its anchor - the old lines of tools/pb/launch.json @@ -148,7 +148,6 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+FAILED:
+  web: web[ready-held]: 1 failed; web[ready-held]: its own verdict NO-GO: launch.py start web did not end GO · log milestones/m0/logs/M0-D236-web-no-port-range.web.log
+  web · plant smoke-no-sandbox · stale - tests/plants/smoke-no-sandbox.patch: its anchor - the old lines of web/smoke.mjs @@ -61,7 +61,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+  web · plant web-no-port-range · stale - tests/plants/web-no-port-range.patch: its anchor - the old lines of tools/pb/launch.json @@ -148,7 +148,6 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+verify: 0 passed, 1 failed, 0 skipped · 0/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 0.40 s · mode case · PARTIAL, not the loop (--case ready-held) · jobs 8 · box laserax-ai · python 3.12.3 · load 5.86->5.86
+=== NO-GO: web: web[ready-held]: 1 failed; web[ready-held]: its own verdict NO-GO: launch.py start web did not end GO · log milestones/m0/logs/M0-D236-web-no-port-range.web.log; web · plant smoke-no-sandbox · stale - tests/plants/smoke-no-sandbox.patch: its anchor - the old lines of web/smoke.mjs @@ -61,7 +61,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code ... ===
+patching file tools/pb/launch.json
+### plant web-port-literal
+patching file tools/pb/launch.json
+web       0/1/0        0.42 s  NO-GO
+logs: milestones/m0/logs/M0-D236-web-port-literal.<scope>.log · record: loop_times.jsonl · tree a6309e682bf6+f1776045e9b1
+web · plant smoke-no-sandbox · stale - tests/plants/smoke-no-sandbox.patch: its anchor - the old lines of web/smoke.mjs @@ -61,7 +61,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+web · plant web-port-literal · stale - tests/plants/web-port-literal.patch: its anchor - the old lines of tools/pb/launch.json @@ -128,7 +128,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+FAILED:
+  web: web[ready-held]: 1 failed; web[ready-held]: its own verdict NO-GO: launch.py start web did not end GO · log milestones/m0/logs/M0-D236-web-port-literal.web.log
+  web · plant smoke-no-sandbox · stale - tests/plants/smoke-no-sandbox.patch: its anchor - the old lines of web/smoke.mjs @@ -61,7 +61,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+  web · plant web-port-literal · stale - tests/plants/web-port-literal.patch: its anchor - the old lines of tools/pb/launch.json @@ -128,7 +128,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+verify: 0 passed, 1 failed, 0 skipped · 0/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 0.51 s · mode case · PARTIAL, not the loop (--case ready-held) · jobs 8 · box laserax-ai · python 3.12.3 · load 5.86->5.55
+=== NO-GO: web: web[ready-held]: 1 failed; web[ready-held]: its own verdict NO-GO: launch.py start web did not end GO · log milestones/m0/logs/M0-D236-web-port-literal.web.log; web · plant smoke-no-sandbox · stale - tests/plants/smoke-no-sandbox.patch: its anchor - the old lines of web/smoke.mjs @@ -61,7 +61,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code a... ===
+patching file tools/pb/launch.json

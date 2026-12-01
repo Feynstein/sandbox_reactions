@@ -1,0 +1,10 @@
+web       6/0/0      110.98 s  GO
+desktop   5/0/0       70.91 s  GO
+logs: milestones/m0/logs/M0-D236.<scope>.log · record: loop_times.jsonl · tree a6309e682bf6+9d64c6dd7871
+anchor: 168 path×scope entries moved by this run
+anchor: 492 paths checked · 523 skipped (3 classes) · 3 never checked · 3 stale · 10 unclassified · 0 owed · 498 covered of 1031 visible
+web · plant smoke-no-sandbox · stale - tests/plants/smoke-no-sandbox.patch: its anchor - the old lines of web/smoke.mjs @@ -61,7 +61,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+FAILED:
+  web · plant smoke-no-sandbox · stale - tests/plants/smoke-no-sandbox.patch: its anchor - the old lines of web/smoke.mjs @@ -61,7 +61,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+verify: 11 passed, 0 failed, 0 skipped · 2/2 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 31.43 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 6.59->6.65
+=== NO-GO: web · plant smoke-no-sandbox · stale - tests/plants/smoke-no-sandbox.patch: its anchor - the old lines of web/smoke.mjs @@ -61,7 +61,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads) ===

@@ -1,0 +1,22 @@
+web        GO (already GO on these bytes at 2026-11-30T20:50:00-05:00 by M0-D236, fingerprint de6b3889c2c0 — not re-run)
+desktop    GO (already GO on these bytes at 2026-11-30T20:50:00-05:00 by M0-D236, fingerprint aa5c86689d3e — not re-run)
+plan_lint  1003/0/0     0.11 s  GO
+web · refused (`web`: plant `smoke-no-sandbox` stale - tests/plants/smoke-no-sandbox.patch: its anchor - the old lines of web/smoke.mjs @@ -61,7 +61,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now)
+FLAG oracle: tests/plants/web-no-port-range.patch changed since M0-D236's start - a test, case or check M0-D236's Deliver: does not name
+FLAG oracle: tests/plants/web-port-literal.patch changed since M0-D236's start - a test, case or check M0-D236's Deliver: does not name
+FLAG oracle: tests/web/check.sh changed since M0-D236's start - a test, case or check M0-D236's Deliver: does not name
+FLAG oracle: tools/pb/verify.json changed since M0-D236's start - a test, case or check M0-D236's Deliver: does not name
+FLAG oracle: scope `web` changed in tools/pb/verify.json - M0-D236's Deliver: names neither it nor the manifest
+logs: milestones/m0/logs/M0-D236.<scope>.log · record: loop_times.jsonl · tree a6309e682bf6+bf9ca79d68c0
+anchor: 1 path×scope entries moved by this run
+anchor: 492 paths checked · 524 skipped (3 classes) · 3 never checked · 3 stale · 10 unclassified · 0 owed · 498 covered of 1032 visible
+uncommitted: 39 path(s) not committed (21 changed, 18 untracked)
+left to the V: boot (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: strings (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: watch_only (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+web · plant smoke-no-sandbox · stale - tests/plants/smoke-no-sandbox.patch: its anchor - the old lines of web/smoke.mjs @@ -61,7 +61,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+FAILED:
+  redarm web: `web`: plant `smoke-no-sandbox` stale - tests/plants/smoke-no-sandbox.patch: its anchor - the old lines of web/smoke.mjs @@ -61,7 +61,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+  web · plant smoke-no-sandbox · stale - tests/plants/smoke-no-sandbox.patch: its anchor - the old lines of web/smoke.mjs @@ -61,7 +61,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+verify: 1014 passed, 0 failed, 0 skipped · 3/3 scopes GO · 0 skipped · 0 owed · 2 not re-run · 0 NOT RUN · 0 not impacted · 0.20 s + loop 0.24 s · mode claim · jobs 8 · box laserax-ai · python 3.12.3 · load 3.73->3.73 · base: M0-D236's start 2026-11-30T20:48:13-05:00
+=== NO-GO: redarm web: `web`: plant `smoke-no-sandbox` stale - tests/plants/smoke-no-sandbox.patch: its anchor - the old lines of web/smoke.mjs @@ -61,7 +61,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now; web · plant smoke-no-sandbox · stale - tests/plants/smoke-no-sandbox.patch: its anchor - the old lines of web/smoke.mjs @@ -61,7 +61,7 @@... ===

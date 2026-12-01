@@ -1,7 +1,7 @@
 --- a/web/smoke.mjs
 +++ b/web/smoke.mjs
-@@ -61,7 +61,7 @@
-   return { title: get('web.no_webgpu_title'), body: get('web.no_webgpu_body'), browsers: get('web.no_webgpu_browsers') };
+@@ -76,7 +76,7 @@
+   return { title: stringText('web.no_webgpu_title'), body: stringText('web.no_webgpu_body'), browsers: stringText('web.no_webgpu_browsers') };
  }
  
 -const browser = await chromium.launch({ executablePath: chrome, headless: true, args: chromeArgs, chromiumSandbox: true });

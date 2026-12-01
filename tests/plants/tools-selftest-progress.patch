@@ -1,11 +1,11 @@
 --- a/tools/pb/verify.py
 +++ b/tools/pb/verify.py
-@@ -241,7 +241,7 @@
-     starts = list(CASE_START_RE.finditer(text))
-     if not lines or (starts and starts[-1].start() > lines[-1].start()):
-         return []
--    case, step, of = lines[-1].group(1), int(lines[-1].group(2)), lines[-1].group(3)
-+    case, step, of = lines[-1].group(1), int(lines[-1].group(2)) + 1, lines[-1].group(3)   # PLANT: the step read one too high
-     total = int(of) if of != "?" else 0
-     fin = read_finished(progress_dir(root) / f"{case}.txt") if root is not None else None
-     bits = [f"now {case}", f"step {step:,} of " + (f"≈{total:,}" if total else "?")]
+@@ -1244,7 +1244,7 @@
+         eta = self.eta()
+         names = sorted(self.running, key=self.running.get)
+         what = (names[0] + (f" +{len(names) - 1}" if len(names) > 1 else "")) if names else "..."
+-        return (f"{self.head}[{len(self.done_s)}/{self.total}] {what} · {clock_text(self.clock() - self.t0)} · "
++        return (f"{self.head}[{len(self.done_s) + 1}/{self.total}] {what} · {clock_text(self.clock() - self.t0)} · "
+                 f"ETA {'?' if eta is None else '~' + clock_text(eta)}")
+ 
+     def draw(self, clear=False):

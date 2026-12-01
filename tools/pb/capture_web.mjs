@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /* capture_web.mjs - deterministic captures for web stacks (PLAYBOOK annex §A.5).
  *
- *   node tools/pb/capture_web.mjs --routes tools/pb/routes.json --base <url> --out <dir>
+ *   node tools/pb/capture_web.mjs --routes tools/pb/routes.json --base <url> [--base <name>=<url> ...] --out <dir>
  *        [--viewports 1280x800,390x844] [--fail-on-overflow] [--only <route>[/<state>],...]
- *        [--langs <code>,...] [--timeout-ms 20000] [--browser <exe>] [--channel <name>]
+ *        [--langs <code>,...] [--timeout-ms 20000] [--lanes <1-8>] [--browser <exe>] [--channel <name>]
  *        [--playwright <dir>] [--task <ID>] [--json]
  *   node tools/pb/capture_web.mjs --routes ... --boot-seed --task <ID> --out <dir>    this run owns the stack
  *   node tools/pb/capture_web.mjs browsers [--playwright <dir>]           which browser a capture would launch
@@ -11,7 +11,7 @@
  *
  * The ONE Node file in tools/pb (§A.0): node builtins, and the Playwright the project already has -
  * resolved from the manifest's "playwright" folder (default: the project root), never installed.
- * Per route x state x language x viewport: navigate, wait for networkidle and the ready selector,
+ * Per route x state x language x viewport: navigate, wait for the network to go quiet and the ready selector,
  * run the actions, full-page PNG to `<id>[__<state>][__<lang>]__<w>x<h>.png`, measure overflow,
  * then `captions.json` for review_page.py (§A.4): a list of {id, file, route, path, state, lang,
  * viewport, overflow, overflow_doc, overflow_px, overflow_at, caption} - the TV adds flag and note.
@@ -24,6 +24,13 @@
  *   captures one unnamed state; with states, exactly those. Ids - route, state, language - match
  *   [A-Za-z0-9][A-Za-z0-9.-]*: no "_", so a stem cut on "__" gives its parts back. An unknown key is
  *   refused (a misspelt key is a value silently dropped); a key starting with "_" is a note.
+ * - `--base` repeats: `<url>` is the default, `<name>=<url>` a named stack a route picks with its
+ *   `"base": "<name>"`; every base a planned shot uses is probed before anything is written. `{w}` in a
+ *   route's path and in the text of an action is the viewport's width, each viewport walking its own
+ *   story. `{"shot": {"id", "caption", "frame": "viewport"}}` mid-story captures the page where the story
+ *   stands, named `<state>-<id>` in the stem and the caption's state: a story (route x state x language x
+ *   viewport) with shots is walked in one page and captures only at them. `capture_web.py` (§A.11) reads
+ *   the same three the same way.
  * - Overflow is measured at EVERY viewport, two ways: §A.5's document metric (documentElement's or
  *   body's scrollWidth past innerWidth), and each live element's right edge - outside aria-hidden,
  *   inert and visibility:hidden, a non-zero box, not inside a container that scrolls sideways - more
@@ -32,8 +39,18 @@
  *   there. A capture overflows when either does; its caption carries both, the worst element's px
  *   and its selector.
  * - A route is NO-GO when its response is >= 400, when the ready selector never appears, when an
- *   action throws, or when the page renders BLANK; networkidle timing out is a NOTE (§A.5 puts the
- *   NO-GO on ready). A `--base` that does not answer is refused before anything is written.
+ *   action throws, or when the page renders BLANK; the network never going quiet is a NOTE (§A.5 puts
+ *   the NO-GO on ready). A `--base` that does not answer is refused before anything is written.
+ * - The network wait: Playwright's `networkidle` holds every shot a fixed 500 ms past the last request;
+ *   the tool counts the requests in flight instead (armed before the navigation, clamped at 0) and
+ *   moves on once none has been in flight for QUIET_MS (100 ms). The first ready wait, on a page
+ *   loaded and quiet, is capped at READY_MS (5 s): a ready selector that never appears is named then.
+ * - The screenshot: a browser's `Unable to capture screenshot` (Chromium's first capture in a fresh
+ *   browser can find no frame to copy; under load, any capture) is taken again once on the same page,
+ *   noted and counted (`retried`); any other error, or the same one twice, fails the shot.
+ * - `--lanes <n>` (a whole number from 1 to 8, default 1): walks up to n of the (viewport x language)
+ *   groups at once, each in its own context with its shots in order; captions.json and the failures
+ *   read in the plan's order at any n, every wait and deadline unchanged. Only the time moves.
  * - `--only` captures the named routes (each with every state) and route/state rows; every name
  *   must be declared. `--langs` (else the manifest's "langs") captures each language: "lang_key"
  *   names the localStorage key set before the page's first script; languages without it are refused.
@@ -59,9 +76,10 @@ const HERE = path.dirname(SELF);
 const ROOT = path.resolve(HERE, '..', '..');
 const ID_RE = /^[A-Za-z0-9][A-Za-z0-9.-]*$/;          // no `_`: every part of a stem survives a cut on `__`
 const VP_RE = /^(\d{2,5})x(\d{2,5})$/;
-const ACTIONS = ['click', 'fill', 'press', 'wait', 'waitMs'];
+const ACTIONS = ['click', 'fill', 'press', 'wait', 'waitMs', 'shot'];   // `shot`: a capture mid-story
 const TOP_KEYS = ['routes', 'base', 'viewports', 'locale', 'timezone', 'lang_key', 'langs', 'playwright', 'boot'];
-const ROUTE_KEYS = ['id', 'path', 'ready', 'actions', 'states', 'viewports', 'caption'];
+const ROUTE_KEYS = ['id', 'path', 'ready', 'actions', 'states', 'viewports', 'caption', 'base'];   // `base`: a named --base
+const SHOT_KEYS = ['id', 'caption', 'frame'];
 const STATE_KEYS = ['id', 'ready', 'actions', 'caption'];
 const BOOT_KEYS = ['base', 'start', 'stop', 'deadline_s'];
 const DEFAULTS = { viewports: '1280x800,390x844', locale: 'en-US', timezone: 'UTC', timeoutMs: 20000, deadlineS: 120 };
@@ -70,15 +88,18 @@ const FREEZE = '*,*::before,*::after{animation:none!important;transition:none!im
                'caret-color:transparent!important;scroll-behavior:auto!important}';
 const NO_BROWSER = "Playwright browser absent - the install is the lead's";
 const NOT_RUN = 'NOT RUN (a stack this run did not start)';
-const TUNE = { rename: fs.renameSync, tries: 6, delayMs: 50, pollMs: 100, graceMs: 10000 };   // the selftest's seams
+const QUIET_MS = 100;                            // no request in flight this long: the page is quiet enough to shoot
+const READY_MS = 5000;                           // the first ready wait, on a page already loaded and quiet
+const NO_FRAME = /Unable to capture screenshot/; // the one screenshot error taken again, once
+const TUNE = { rename: fs.renameSync, tries: 6, delayMs: 50, pollMs: 100, graceMs: 10000, quietMs: QUIET_MS };   // the selftest's seams
 
-const VALUE_FLAGS = ['routes', 'base', 'out', 'viewports', 'only', 'langs', 'task', 'timeout-ms', 'browser', 'channel', 'playwright'];
+const VALUE_FLAGS = ['routes', 'base', 'out', 'viewports', 'only', 'langs', 'task', 'timeout-ms', 'lanes', 'browser', 'channel', 'playwright'];
 const BOOL_FLAGS = ['json', 'fail-on-overflow', 'boot-seed', 'live', 'verbose', 'help'];
 const COMMANDS = ['capture', 'browsers', 'selftest'];
 const USAGE = [
-  'usage: node tools/pb/capture_web.mjs --routes tools/pb/routes.json --base <url> --out <dir>',
+  'usage: node tools/pb/capture_web.mjs --routes tools/pb/routes.json --base <url> [--base <name>=<url> ...] --out <dir>',
   '         [--viewports 1280x800,390x844] [--fail-on-overflow] [--only <route>[/<state>],...] [--langs <code>,...]',
-  '         [--timeout-ms 20000] [--browser <exe>] [--channel <name>] [--playwright <dir>] [--task <ID>] [--json]',
+  '         [--timeout-ms 20000] [--lanes <1-8>] [--browser <exe>] [--channel <name>] [--playwright <dir>] [--task <ID>] [--json]',
   '       node tools/pb/capture_web.mjs --routes ... --boot-seed --task <ID> --out <dir>   (the manifest\'s "boot")',
   '       node tools/pb/capture_web.mjs browsers [--routes <file>] [--playwright <dir>] [--browser <exe>] [--json]',
   '       node tools/pb/capture_web.mjs selftest [--live] [--verbose] [--playwright <dir>] [--json]',
@@ -153,7 +174,7 @@ function camel(k) { return k.replace(/-([a-z])/g, (_m, c) => c.toUpperCase()); }
 
 /** §A.5's flag interface, strictly: an unknown option or a value flag with no value is refused, never guessed. */
 function parseArgs(argv) {
-  const a = { _: [] };
+  const a = { _: [], bases: [] };                // --base repeats: <url>, or <name>=<url>
   for (let i = 0; i < argv.length; i++) {
     const t = argv[i];
     if (t === '-h') { a.help = true; continue; }
@@ -167,6 +188,7 @@ function parseArgs(argv) {
       const v = eq > 0 ? t.slice(eq + 1) : argv[++i];
       if (v === undefined || v === '' || (eq < 0 && v.startsWith('--'))) throw new Refuse(`--${k} needs a value`);
       a[camel(k)] = v;
+      if (k === 'base') a.bases.push(v);
     } else {
       throw new Refuse(`unknown option --${k} (known: --${[...VALUE_FLAGS, ...BOOL_FLAGS].join(' --')})`);
     }
@@ -236,6 +258,15 @@ function checkActions(where, actions) {
     if (bad.length) throw new Refuse(`${where}: unknown action ${bad.join(', ')} (known: ${ACTIONS.join(', ')})`);
     if (keys.length !== 1) throw new Refuse(`${where}: one action per object, got ${keys.length}`);
     if ('fill' in act && !(Array.isArray(act.fill) && act.fill.length === 2)) throw new Refuse(`${where}: fill takes [selector, text]`);
+    if ('shot' in act) {
+      const sh = act.shot;
+      if (!sh || typeof sh !== 'object' || Array.isArray(sh) || !ID_RE.test(String(sh.id || ''))) {
+        throw new Refuse(`${where}: shot takes an object with an "id" matching ${ID_RE} (it joins the stem)`);
+      }
+      knownKeys(`${where}: shot`, sh, SHOT_KEYS);
+      if (sh.caption !== undefined && typeof sh.caption !== 'string') throw new Refuse(`${where}: shot caption is a text`);
+      if (sh.frame !== undefined && !['page', 'viewport'].includes(sh.frame)) throw new Refuse(`${where}: shot frame is "page" (the default) or "viewport"`);
+    }
   }
   return actions;
 }
@@ -276,6 +307,7 @@ function loadManifest(file) {
     knownKeys(`route ${r.id}`, r, ROUTE_KEYS);
     if (typeof r.path !== 'string' || !r.path.startsWith('/')) throw new Refuse(`route ${r.id}: path must be a string starting with "/"`);
     if (r.ready !== undefined && typeof r.ready !== 'string') throw new Refuse(`route ${r.id}: ready is a selector`);
+    if (r.base !== undefined && !ID_RE.test(String(r.base))) throw new Refuse(`route ${r.id}: base names a --base <name>=<url> and matches ${ID_RE}`);
     if (r.caption !== undefined && typeof r.caption !== 'string') throw new Refuse(`route ${r.id}: caption is a text`);
     checkActions(`route ${r.id}`, r.actions);
     if (r.viewports !== undefined) parseViewports(r.viewports);
@@ -328,7 +360,16 @@ function langScript(key, lang) {
   return `try { localStorage.setItem(${JSON.stringify(key)}, ${JSON.stringify(lang)}); } catch (e) {}`;
 }
 
-/** route x state x language x viewport, in manifest order - one shot per PNG. */
+/** `{w}` is the viewport's width, in a path and in the text of an action: each viewport walks its own story. */
+function subW(v, w) {
+  if (typeof v === 'string') return v.split('{w}').join(String(w));
+  if (Array.isArray(v)) return v.map((x) => subW(x, w));
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, subW(x, w)]));
+  return v;
+}
+
+/** route x state x language x viewport, in manifest order - one shot per PNG. A story (one such cell) with `shot`
+ *  actions has one shot at each, named `<state>-<id>` in the stem and the caption's state, and none at its end. */
 function plan(doc, viewports, langs = [''], only = null) {
   const shots = [];
   for (const r of doc.routes) {
@@ -338,18 +379,26 @@ function plan(doc, viewports, langs = [''], only = null) {
       if (only && !only.has(r.id) && !only.has(`${r.id}/${s.id}`)) continue;
       for (const lang of langs) {
         for (const vp of vps) {
-          const stem = [r.id, s.id, lang, vp.label].filter(Boolean).join('__');
-          shots.push({
-            route: r.id, path: r.path, state: s.id || '', lang, vp, stem, file: `${stem}.png`,
-            ready: s.ready || r.ready || 'body',
-            actions: [...(r.actions || []), ...(s.actions || [])],
-            caption: s.caption || r.caption || '',
-          });
+          const actions = subW([...(r.actions || []), ...(s.actions || [])], vp.w);
+          const marks = actions.filter((x) => 'shot' in x).map((x) => x.shot);
+          for (const mark of marks.length ? marks : [null]) {
+            const part = [s.id, mark && mark.id].filter(Boolean).join('-');
+            const stem = [r.id, part, lang, vp.label].filter(Boolean).join('__');
+            shots.push({
+              route: r.id, path: subW(r.path, vp.w), state: part, lang, vp, stem, file: `${stem}.png`, base: r.base ?? null,
+              story: [r.id, s.id, lang, vp.label].join(' '), frame: (mark && mark.frame) || null,
+              ready: s.ready || r.ready || 'body', actions,
+              caption: (mark && mark.caption) || s.caption || r.caption || '',
+            });
+          }
         }
       }
     }
   }
   if (!shots.length) throw new Refuse('the manifest declares no route');
+  const names = shots.map((x) => x.stem);
+  const twice = [...new Set(names.filter((n, i) => names.indexOf(n) !== i))].sort();
+  if (twice.length) throw new Refuse(`two captures share a stem: ${twice.slice(0, 3).join(', ')}`);
   return shots;
 }
 
@@ -484,6 +533,23 @@ function answering(base, ms = 1000) {
   });
 }
 
+/** The --base values as a Map {name -> url}: `<url>` is the default (key null), `<name>=<url>` a named one a route picks
+ *  with its "base". A second default, a name twice, a name off the id rule or a value that is no URL is refused. */
+function resolveBases(raws) {
+  const out = new Map();
+  for (const raw of raws) {
+    const at = raw.indexOf('=');
+    let name = at < 0 ? null : raw.slice(0, at);
+    let url = at < 0 || name.includes('://') ? raw : raw.slice(at + 1);
+    if (name !== null && name.includes('://')) name = null;
+    else if (name !== null && !ID_RE.test(name)) throw new Refuse(`--base ${JSON.stringify(raw)}: a name matches ${ID_RE}`);
+    if (out.has(name)) throw new Refuse(`--base: ${name === null ? 'a second unnamed one - name it <name>=<url>' : `the name ${name} twice`}`);
+    checkUrl(name === null ? '--base' : `--base ${name}`, url);
+    out.set(name, url);
+  }
+  return out;
+}
+
 /** Wait until the base answers (want = true) or goes quiet (false); false when the time runs out first. */
 async function settle(base, want, ms) {
   const end = Date.now() + ms;
@@ -547,100 +613,196 @@ async function ownedStack(boot, task, fn) {
 
 // ------------------------------------------------------------------ the capture
 
-async function shoot(ctx, shot, base, outDir, timeout, caps, fails, notes) {
-  const page = await ctx.newPage();
+/**
+ * The requests in flight on a page, counted from its `request` / `requestfinished` / `requestfailed` events;
+ * armed before the navigation, so a request made on the way to `load` is counted. The counter is clamped at 0:
+ * an answer to a request seen before the watch began cannot take it below and hide a later one.
+ */
+function watchNetwork(page) {
+  let inflight = 0;
+  let last = Date.now();
+  const on = () => { inflight += 1; last = Date.now(); };
+  const off = () => { inflight = Math.max(0, inflight - 1); last = Date.now(); };
+  page.on('request', on);
+  page.on('requestfinished', off);
+  page.on('requestfailed', off);
+  return {
+    /** true once no request has been in flight for quietMs; false when timeout runs out first. */
+    async settled(quietMs, timeout) {
+      const end = Date.now() + timeout;
+      for (;;) {
+        const idle = inflight === 0 ? Date.now() - last : 0;
+        if (inflight === 0 && idle >= quietMs) return true;
+        const left = end - Date.now();
+        if (left <= 0) return false;
+        await new Promise((ok) => setTimeout(ok, Math.max(1, Math.min(left, inflight === 0 ? quietMs - idle : 10))));
+      }
+    },
+    stop() {
+      page.off('request', on);
+      page.off('requestfinished', off);
+      page.off('requestfailed', off);
+    },
+  };
+}
+
+/** The full-page PNG (the viewport's, for a shot that asks); `Unable to capture screenshot` alone is taken again,
+ *  once, on the same page, noted and counted. */
+async function screenshot(page, stem, notes, retried, full = true) {
+  const take = () => page.screenshot({ fullPage: full, animations: 'disabled' });
   try {
-    const url = new URL(shot.path, base).toString();
+    return await take();
+  } catch (e) {
+    if (!NO_FRAME.test(String(e.message || e))) throw e;
+    retried.push(stem);
+    notes.push(`${stem}: the browser could not capture the screenshot (Unable to capture screenshot) - taken again once`);
+    return take();
+  }
+}
+
+/** One capture of the page as it stands: freeze, the blank test, overflow, the PNG (the viewport's alone for
+ *  `"frame": "viewport"`, a modal being fixed to it), its caption. */
+async function snap(page, shot, outDir, r) {
+  await page.addStyleTag({ content: FREEZE });
+  if (!(await page.evaluate(ALIVE_JS))) throw new Error('the page rendered BLANK (ready matched, nothing drawn)');
+  const m = await page.evaluate(OVERFLOW_JS);
+  writeAtomic(path.join(outDir, shot.file), await screenshot(page, shot.stem, r.notes, r.retried, shot.frame !== 'viewport'));
+  r.caps.push(captionOf(shot, m));
+}
+
+/** One story - the shots of a route x state x language x viewport - in one page: navigate, settle, the ready selector,
+ *  then its actions in order, a `shot` snapping where the page stands and the story's one shot with none at its end.
+ *  A failure is a line in r.fails naming the first shot not taken, never a half-written PNG. */
+async function shoot(ctx, story, base, outDir, timeout, r) {
+  const first = story[0];
+  const left = [...story];
+  const page = await ctx.newPage();
+  const net = watchNetwork(page);
+  try {
+    const url = new URL(first.path, base).toString();
     const resp = await page.goto(url, { waitUntil: 'load', timeout });
     if (resp && resp.status() >= 400) throw new Error(`HTTP ${resp.status()} at ${url}`);
-    try {
-      await page.waitForLoadState('networkidle', { timeout });
-    } catch { notes.push(`${shot.stem}: networkidle never settled - captured after load`); }
-    await page.waitForSelector(shot.ready, { timeout, state: 'attached' });
-    for (const act of shot.actions) {
-      if ('click' in act) await page.click(act.click, { timeout });
+    if (!(await net.settled(TUNE.quietMs, timeout))) r.notes.push(`${first.stem}: the network never went quiet - captured after load`);
+    await page.waitForSelector(first.ready, { timeout: Math.min(timeout, READY_MS), state: 'attached' });
+    for (const act of first.actions) {
+      if ('shot' in act) { await snap(page, left[0], outDir, r); left.shift(); }
+      else if ('click' in act) await page.click(act.click, { timeout });
       else if ('fill' in act) await page.fill(act.fill[0], act.fill[1], { timeout });
       else if ('press' in act) await page.press(Array.isArray(act.press) ? act.press[0] : 'body', Array.isArray(act.press) ? act.press[1] : act.press, { timeout });
       else if ('wait' in act) await page.waitForSelector(act.wait, { timeout });
       else if ('waitMs' in act) await page.waitForTimeout(act.waitMs);
     }
-    await page.addStyleTag({ content: FREEZE });
-    if (!(await page.evaluate(ALIVE_JS))) throw new Error('the page rendered BLANK (ready matched, nothing drawn)');
-    const m = await page.evaluate(OVERFLOW_JS);
-    writeAtomic(path.join(outDir, shot.file), await page.screenshot({ fullPage: true, animations: 'disabled' }));
-    caps.push(captionOf(shot, m));
+    if (left.length) { await snap(page, left[0], outDir, r); left.shift(); }
   } catch (e) {
-    fails.push(`${shot.stem} at ${shot.path}: ${String(e.message || e).split('\n')[0]}`);
+    r.fails.push(`${(left[0] || first).stem} at ${first.path}: ${String(e.message || e).split('\n')[0]}`);
   } finally {
+    net.stop();
     await page.close().catch(() => {});
   }
 }
 
-async function capture(a, doc, shots, outDir, base, browser, log = () => {}) {
+async function capture(a, doc, shots, outDir, bases, browser, log = () => {}) {
   fs.mkdirSync(outDir, { recursive: true });
   const caps = [];
   const fails = [];
   const notes = [];
-  const groups = new Map();                      // one context per viewport x language
+  const retried = [];
+  const stories = new Map();                     // a story's shots, in plan order
   for (const s of shots) {
-    const k = `${s.vp.label} ${s.lang}`;
-    if (!groups.has(k)) groups.set(k, []);
-    groups.get(k).push(s);
+    if (!stories.has(s.story)) stories.set(s.story, []);
+    stories.get(s.story).push(s);
   }
-  for (const group of groups.values()) {
-    const { vp, lang } = group[0];
-    const ctx = await browser.newContext({
-      viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: 1, reducedMotion: 'reduce',
-      locale: doc.locale || DEFAULTS.locale, timezoneId: doc.timezone || DEFAULTS.timezone,
-    });
-    try {
-      if (lang) await ctx.addInitScript(langScript(doc.lang_key, lang));
-      for (const shot of group) {
-        const before = caps.length;
-        await shoot(ctx, shot, base, outDir, a.timeoutMs, caps, fails, notes);
-        log(`  ${caps.length > before ? 'ok  ' : 'FAIL'} ${shot.stem}`);
-      }
-    } finally { await ctx.close().catch(() => {}); }
+  const groups = new Map();                      // one context per viewport x language
+  for (const st of stories.values()) {
+    const k = `${st[0].vp.label} ${st[0].lang}`;
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(st);
+  }
+  // Up to `lanes` groups at once, each in its own context, its shots in order; every group keeps its own
+  // lists, joined in the groups' order afterwards, so the failures and notes read the same at any number of lanes.
+  const list = [...groups.values()];
+  const mine = list.map(() => ({ caps: [], fails: [], notes: [], retried: [] }));
+  let next = 0;
+  const lane = async () => {
+    while (next < list.length) {
+      const at = next++;
+      const group = list[at];
+      const { vp, lang } = group[0][0];
+      const r = mine[at];
+      const ctx = await browser.newContext({
+        viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: 1, reducedMotion: 'reduce',
+        locale: doc.locale || DEFAULTS.locale, timezoneId: doc.timezone || DEFAULTS.timezone,
+      });
+      try {
+        if (lang) await ctx.addInitScript(langScript(doc.lang_key, lang));
+        for (const story of group) {
+          await shoot(ctx, story, bases.get(story[0].base), outDir, a.timeoutMs, r);
+          for (const shot of story) log(`  ${r.caps.some((c) => c.id === shot.stem) ? 'ok  ' : 'FAIL'} ${shot.stem}`);
+        }
+      } finally { await ctx.close().catch(() => {}); }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(a.lanes || 1, list.length) }, lane));
+  for (const r of mine) {
+    caps.push(...r.caps);
+    fails.push(...r.fails);
+    notes.push(...r.notes);
+    retried.push(...r.retried);
   }
   const order = new Map(shots.map((s, i) => [s.stem, i]));
   caps.sort((x, y) => order.get(x.id) - order.get(y.id));
   writeAtomic(path.join(outDir, 'captions.json'), `${JSON.stringify(caps, null, 1)}\n`);
-  const mine = new Set(caps.map((c) => c.file));
-  const stale = fs.readdirSync(outDir).filter((f) => /\.png$/i.test(f) && !mine.has(f));
+  const named = new Set(caps.map((c) => c.file));
+  const stale = fs.readdirSync(outDir).filter((f) => /\.png$/i.test(f) && !named.has(f));
   if (stale.length) {
     notes.push(`${stale.length} PNG(s) in ${outDir} are not this run's and were left untouched (review_page.py refuses an image no entry names - use a fresh --out): ${stale.slice(0, 5).join(', ')}`);
   }
-  return { caps, fails, notes };
+  return { caps, fails, notes, retried };
 }
 
 /** The capture command, up to its verdict: {counts, reason, fails, notes}; a refusal throws, having written nothing. */
 async function runCapture(a, log = () => {}) {
   const doc = loadManifest(a.routes ? path.resolve(a.routes) : path.join(HERE, 'routes.json'));
-  if (a.bootSeed && a.base) throw new Refuse('--base and --boot-seed name two different stacks - pass one (--boot-seed starts and stops its own)');
+  if (a.bootSeed && a.bases.length) throw new Refuse('--base and --boot-seed name two different stacks - pass one (--boot-seed starts and stops its own)');
   if (!a.out) throw new Refuse('--out <dir> is required');
   const task = a.task || process.env.PB_TASK || '';
   if (a.bootSeed && !doc.boot) throw new Refuse('--boot-seed: the manifest declares no "boot" {base, start, stop}');
   if (a.bootSeed && !task) throw new Refuse('--boot-seed needs --task <ID> (or $PB_TASK): the launcher keys its logs by task');
-  const base = a.bootSeed ? doc.boot.base : a.base || doc.base;
-  if (!base) throw new Refuse('--base <url> is required (or a "base" in the manifest, or --boot-seed)');
-  checkUrl('--base', base);
+  const bases = resolveBases(a.bases);
+  if (a.bootSeed) { bases.clear(); bases.set(null, doc.boot.base); }
+  else if (!bases.has(null) && doc.base) bases.set(null, doc.base);
   const timeoutMs = a.timeoutMs === undefined ? DEFAULTS.timeoutMs : Number(a.timeoutMs);
   if (!(Number.isInteger(timeoutMs) && timeoutMs > 0)) throw new Refuse(`--timeout-ms ${JSON.stringify(a.timeoutMs)}: a whole number of milliseconds`);
+  const lanesRaw = String(a.lanes === undefined ? 1 : a.lanes);
+  const lanes = Number(lanesRaw);
+  if (!(/^\d+$/.test(lanesRaw) && lanes >= 1 && lanes <= 8)) throw new Refuse(`--lanes ${JSON.stringify(a.lanes)}: a whole number from 1 to 8`);
   const viewports = parseViewports(a.viewports || doc.viewports || DEFAULTS.viewports);
   const shots = plan(doc, viewports, pickLangs(doc, a.langs), onlyCells(doc, a.only));
-  const up = await answering(base);
-  if (a.bootSeed && up) throw new Refuse(`--boot-seed: ${NOT_RUN} - ${base} already answers; not reused, not stopped, nothing started`);
-  if (!a.bootSeed && !up) throw new Refuse(`--base ${base}: not answering - nothing started, nothing written`);
+  const key = (n) => (n === null ? 'None' : n);   // the order the Python driver reads them in
+  const used = [...new Set(shots.map((x) => x.base))].sort((x, y) => (key(x) < key(y) ? -1 : key(x) > key(y) ? 1 : 0));
+  if (used.includes(null) && !bases.has(null)) throw new Refuse('--base <url> is required (or a "base" in the manifest, or --boot-seed)');
+  if (a.bootSeed && !(used.length === 1 && used[0] === null)) {
+    throw new Refuse(`--boot-seed starts one stack: a route names the base ${used.filter((n) => n !== null).join(', ')}`);
+  }
+  const lost = used.filter((n) => !bases.has(n));
+  if (lost.length) throw new Refuse(`a route names the base ${lost.join(', ')} and no --base <name>=<url> gives it`);
+  for (const n of used) {
+    const up = await answering(bases.get(n));
+    if (a.bootSeed && up) throw new Refuse(`--boot-seed: ${NOT_RUN} - ${bases.get(n)} already answers; not reused, not stopped, nothing started`);
+    if (!a.bootSeed && !up) throw new Refuse(`--base ${bases.get(n)}: not answering - nothing started, nothing written`);
+  }
   const { pw, from } = loadPlaywright(a.playwright ? path.resolve(a.playwright) : path.resolve(ROOT, doc.playwright || '.'));
   if (!pw) throw new Refuse(`Playwright is not on disk (${PW_PACKAGES.join(', ')}, resolved from ${shown(from)}) - the install is the lead's`);
-  log(`capture ${shots.length} shot(s) at ${base}${task ? ` · ${task}` : ''}`);
+  log(`capture ${shots.length} shot(s) at ${[...bases.values()].join(' ')}${task ? ` · ${task}` : ''}`);
   const { browser, how } = await openBrowser(a, pw);
   const notes = [`browser: ${how}`];
   const fails = [];
   let caps = [];
+  let retried = 0;
   const run = async () => {
-    const r = await capture({ ...a, timeoutMs }, doc, shots, path.resolve(a.out), base, browser, log);
+    const r = await capture({ ...a, timeoutMs, lanes }, doc, shots, path.resolve(a.out), bases, browser, log);
     caps = r.caps;
+    retried = r.retried.length;
     fails.push(...r.fails);
     notes.push(...r.notes);
   };
@@ -655,7 +817,8 @@ async function runCapture(a, log = () => {}) {
   } finally {
     await browser.close().catch(() => {});
   }
-  return { ...tally(shots, caps, fails, a.failOnOverflow), fails, notes };
+  const { counts, reason } = tally(shots, caps, fails, a.failOnOverflow);
+  return { counts: { ...counts, retried }, reason, fails, notes };   // `retried` last: the four counts before it read as before
 }
 
 function cmdBrowsers(a) {
@@ -687,6 +850,8 @@ const PAGES = {
     + '<div id="row" style="width:100vw;overflow-x:auto"><div id="cards" style="width:2400px">cards that scroll sideways</div></div>'
     + '<p id="front">the screen shown</p></div></body>',
   '/blank': '<!doctype html><title>blank</title><body></body>',
+  '/u/1280': '<!doctype html><title>u</title><body><div id="app"><input id="name-1280"></div></body>',
+  '/u/390': '<!doctype html><title>u</title><body><div id="app"><input id="name-390"></div></body>',
 };
 
 /** The synthetic Playwright's view of the same pages: the nodes present, and the boxes the probe measures. */
@@ -703,6 +868,8 @@ const FAKE_PAGES = {
     { id: 'cards', parent: 3, width: 2400, height: 40 },
     { id: 'front', tag: 'p', parent: 0, width: 'vw' }] },
   '/blank': { ids: [], blank: true, docW: 'vw', els: [] },
+  '/u/1280': { ids: ['app', 'name-1280'], text: 'user', docW: 'vw', els: [{ id: 'app', width: 'vw', height: 300 }] },
+  '/u/390': { ids: ['app', 'name-390'], text: 'user', docW: 'vw', els: [{ id: 'app', width: 'vw', height: 300 }] },
 };
 const FAKE_404 = { ids: ['app'], text: '404 - nothing here', docW: 'vw', els: [{ id: 'app', width: 'vw' }] };
 
@@ -747,8 +914,13 @@ function stubModule(module, require, dir, fakeDom) {
     const q = http.get(url, (res) => { res.resume(); res.on('end', () => ok(res)); });
     q.on('error', (e) => no(new Error(`page.goto: net::ERR_CONNECTION_REFUSED at ${url} (${e.code})`)));
   });
+  // ?pb_shot=noframe,closed: the errors this page's screenshots throw, one per call, in order ·
+  // ?pb_slow=<w>: the navigation takes 60 ms more in a context <w> px wide (groups that end out of order)
+  const SHOT_ERR = { noframe: 'page.screenshot: Protocol error (Page.captureScreenshot): Unable to capture screenshot',
+    closed: 'page.screenshot: Target page, context or browser has been closed' };
+  const live = { open: 0 };
   const page = (ctx) => {
-    const st = { spec: null, url: null, seen: new Set(), actions: [], css: 0, ls: {}, server: '' };
+    const st = { spec: null, url: null, seen: new Set(), actions: [], css: 0, ls: {}, server: '', shots: 0, ons: {} };
     const need = async (sel, o) => {
       if (st.seen.has(sel)) return;
       const t = (o && o.timeout) || 0;
@@ -759,6 +931,7 @@ function stubModule(module, require, dir, fakeDom) {
       async goto(url) {
         const res = await get(url);
         st.url = new URL(url);
+        if (st.url.searchParams.get('pb_slow') === String(ctx.opts.viewport.width)) await pause(60);
         st.server = String(res.headers['x-pb-server'] || '');
         st.spec = FIX.pages[st.url.pathname] || FIX.notFound;
         st.seen = new Set(['body', ...st.spec.ids.map((i) => `#${i}`)]);
@@ -766,7 +939,8 @@ function stubModule(module, require, dir, fakeDom) {
         for (const s of ctx.init) new Function('localStorage', s)({ setItem: (k, v) => { st.ls[k] = String(v); } });
         return { status: () => res.statusCode };
       },
-      async waitForLoadState() {},
+      on(ev, fn) { (st.ons[ev] = st.ons[ev] || new Set()).add(fn); },
+      off(ev, fn) { (st.ons[ev] || new Set()).delete(fn); },
       async waitForSelector(sel, o) { await need(sel, o); },
       async click(sel, o) {
         await need(sel, o);
@@ -782,9 +956,11 @@ function stubModule(module, require, dir, fakeDom) {
         return new Function('window', 'document', `return (${expr});`)(win, doc);
       },
       async screenshot(o) {
+        const err = (st.url.searchParams.get('pb_shot') || '').split(',')[st.shots++];
+        if (err) throw new Error(SHOT_ERR[err]);
         return Buffer.concat([PNG, Buffer.from(JSON.stringify({ path: st.url.pathname, viewport: ctx.opts.viewport,
           locale: ctx.opts.locale, timezone: ctx.opts.timezoneId, ls: st.ls, actions: st.actions, css: st.css,
-          server: st.server, fullPage: !!(o && o.fullPage) }))]);
+          server: st.server, fullPage: !!(o && o.fullPage), open: live.open, listening: Object.values(st.ons).reduce((n, s) => n + s.size, 0) }))]);
       },
       async close() {},
     };
@@ -793,7 +969,10 @@ function stubModule(module, require, dir, fakeDom) {
     how,
     async newContext(opts) {
       const ctx = { opts, init: [] };
-      return { async addInitScript(s) { ctx.init.push(String(s)); }, async newPage() { return page(ctx); }, async close() {} };
+      live.open += 1;
+      let closed = false;
+      return { async addInitScript(s) { ctx.init.push(String(s)); }, async newPage() { return page(ctx); },
+        async close() { if (!closed) { closed = true; live.open -= 1; } } };
     },
     async close() {},
   });
@@ -908,10 +1087,12 @@ async function selftest(a) {
   };
   let srv = null;
   let holder = null;
+  let second = null;
   try {
     TUNE.delayMs = 1;
     TUNE.pollMs = 25;
     TUNE.graceMs = 3000;
+    TUNE.quietMs = 5;                            // the synthetic pages make no request; the live tier gets QUIET_MS back
     delete process.env.PB_CAPTURE_BROWSER;
 
     // 1 · the manifest and the plan: §A.5's shapes, the stem, the caption review_page.py reads
@@ -1048,12 +1229,41 @@ async function selftest(a) {
     check('the first browser tried: PB_CAPTURE_BROWSER when set, else the pinned one',
       first(other).label === 'PB_CAPTURE_BROWSER' && first(other).executablePath === other && first(null).label === 'playwright pinned chromium', [first(other), first(null)]);
 
+    // 5b · the network watch, on a fake page that emits the request events a real Playwright page does
+    const emitter = () => {
+      const h = {};
+      return { on: (ev, fn) => { (h[ev] = h[ev] || new Set()).add(fn); }, off: (ev, fn) => { (h[ev] = h[ev] || new Set()).delete(fn); },
+        emit: (ev) => { for (const fn of h[ev] || []) fn(); }, count: () => Object.values(h).reduce((k, s) => k + s.size, 0) };
+    };
+    const quiet = async (setup, quietMs, timeout) => {
+      const pg = emitter();
+      const net = watchNetwork(pg);
+      const t1 = Date.now();
+      setup(pg);
+      const ok = await net.settled(quietMs, timeout);
+      const end = Date.now();
+      net.stop();
+      return { ok, ms: end - t1, left: pg.count(), end };
+    };
+    const w0 = await quiet(() => {}, 40, 1000);
+    check('the network watch: no request at all settles after the quiet period, listeners removed', w0.ok && w0.ms >= 35 && w0.ms < 500 && w0.left === 0, w0);
+    const w1 = await quiet((pg) => { pg.emit('request'); setTimeout(() => pg.emit('requestfinished'), 120); }, 40, 2000);
+    check('PLANT a request in flight holds the settle until it finishes, then the quiet period runs on', w1.ok && w1.ms >= 155, w1);
+    const w2 = await quiet((pg) => { pg.emit('request'); pg.emit('request'); setTimeout(() => pg.emit('requestfinished'), 30); setTimeout(() => pg.emit('requestfailed'), 90); }, 20, 2000);
+    check('PLANT two requests, one finished and one failed: settled only after both', w2.ok && w2.ms >= 105, w2);
+    const w3 = await quiet((pg) => { pg.emit('request'); }, 20, 150);
+    check('PLANT a request that never ends: not settled at the cap, the caller notes it', !w3.ok && w3.ms >= 145 && w3.ms < 600, w3);
+    let done = null;                             // the later request's end, read just before it is emitted: the settle is timed from it
+    const w4 = await quiet((pg) => { pg.emit('requestfinished'); pg.emit('requestfinished'); setTimeout(() => { pg.emit('request'); setTimeout(() => { done = Date.now(); pg.emit('requestfinished'); }, 40); }, 10); }, 20, 2000);
+    check('PLANT the in-flight counter is clamped at 0: answers seen before the watch cannot hide a later request',
+      w4.ok && done !== null && w4.end - done >= 20, { ...w4, done });
+
     // 6 · the capture, end to end, through the synthetic Playwright
     const fixture = await serveFixture('selftest');
     srv = fixture.srv;
     const { base } = fixture;
     const man = (routes, extra = {}) => put(`m${seq++}.json`, { playwright: pwDir, ...extra, routes });
-    const cap6 = (file, extra = {}) => runCapture({ routes: file, base, timeoutMs: 400, ...extra });
+    const cap6 = (file, extra = {}) => runCapture({ routes: file, bases: [base], timeoutMs: 400, ...extra });
     const okRoute = { id: 'ok', path: '/ok', ready: '#app', states: [{ id: 'base' }, { id: 'open', actions: [{ click: '#more' }, { wait: '#panel' }] }] };
     const out1 = path.join(tmp, 'shots');
     const r1 = await cap6(man([okRoute], { lang_key: 'pb.lang', langs: ['en', 'fr'], locale: 'en-GB', timezone: 'Etc/GMT-3' }), { out: out1 });
@@ -1070,6 +1280,8 @@ async function selftest(a) {
       i1['ok__open__en__390x844'].actions.join() === 'click #more' && i1['ok__base__en__390x844'].actions.length === 0, [i1['ok__open__en__390x844'], i1['ok__base__en__390x844']]);
     check('every shot: its viewport, full page, animations frozen, from the stack at --base',
       c1.every((c) => i1[c.id].viewport.width === Number(c.viewport.split('x')[0]) && i1[c.id].fullPage && i1[c.id].css === 1 && i1[c.id].server === 'selftest'), Object.values(i1)[0]);
+    check('the network watch is armed on every page the capture opens (its three listeners there at the shot), and the counts carry retried=0',
+      c1.every((c) => i1[c.id].listening === 3) && r1.counts.retried === 0, Object.values(i1).map((x) => x.listening));
     const out2 = path.join(tmp, 'defaults');
     await cap6(man([{ id: 'ok', path: '/ok', ready: '#app' }]), { out: out2, viewports: '390x844' });
     const i2 = pngInfo(out2, 'ok__390x844.png');
@@ -1098,12 +1310,121 @@ async function selftest(a) {
     const r5 = await cap6(man([okRoute], { lang_key: 'pb.lang', langs: ['en', 'fr'] }), { out: path.join(tmp, 'only'), only: 'ok/open', langs: 'fr', viewports: '390x844' });
     check('--only and --langs through the capture: one shot, the one named', !r5.reason && r5.counts.declared === 1
       && fs.readdirSync(path.join(tmp, 'only')).filter((f) => f.endsWith('.png')).join() === 'ok__open__fr__390x844.png', r5);
+    // the screenshot taken again: `Unable to capture screenshot` alone, once, on the same page
+    const shotRun = (errs) => cap6(man([{ id: 'shot', path: `/ok?pb_shot=${errs}`, ready: '#app' }]), { out: path.join(tmp, `shot-${errs}`), viewports: '390x844' });
+    const nf1 = await shotRun('noframe');
+    check("a first screenshot with no frame to copy (Unable to capture screenshot): taken again once, captured, counted and noted",
+      !nf1.reason && nf1.counts.captured === 1 && nf1.counts.retried === 1 && nf1.notes.some((x) => /^shot__390x844: .*taken again once/.test(x)), nf1);
+    const nf2 = await shotRun('noframe,noframe');
+    check('PLANT no frame twice: NO-GO, the second failure is the shot\'s, never taken a third time',
+      nf2.counts.captured === 0 && nf2.counts.retried === 1 && !!nf2.reason && /shot__390x844 at \/ok.*Unable to capture screenshot/.test(nf2.fails.join(' ')), nf2);
+    const nf3 = await shotRun('closed');
+    check('PLANT another screenshot error: NO-GO at once, not taken again', nf3.counts.captured === 0 && nf3.counts.retried === 0 && /has been closed/.test(nf3.fails.join(' ')), nf3);
+    // --lanes: only the time moves - the 1280 px groups end last at four lanes, their failures still read in plan order
+    const lroutes = [okRoute, { id: 'nope', path: '/ok?pb_slow=1280', ready: '#nothing-here' }, { id: 'ok2', path: '/ok?pb_shot=noframe', ready: '#app' }];
+    const lman = man(lroutes, { lang_key: 'pb.lang', langs: ['en', 'fr'] });
+    const l1 = await cap6(lman, { out: path.join(tmp, 'lanes1'), lanes: 1 });
+    const l4 = await cap6(lman, { out: path.join(tmp, 'lanes4'), lanes: 4 });
+    const lcap = (d) => fs.readFileSync(path.join(tmp, d, 'captions.json'), 'utf8');
+    const lj1 = JSON.parse(lcap('lanes1'));
+    const lj4 = JSON.parse(lcap('lanes4'));
+    const keyDiff = lj1.length !== lj4.length ? `length ${lj1.length} != ${lj4.length}`
+      : lj1.flatMap((x, i) => [...new Set([...Object.keys(x), ...Object.keys(lj4[i])])].filter((k) => JSON.stringify(x[k]) !== JSON.stringify(lj4[i][k])).map((k) => `${i}.${k}`))[0] || '';
+    check('--lanes 4 against --lanes 1: captions.json equal key for key, the same failures and notes in the same order, the same counts',
+      !keyDiff && lcap('lanes1') === lcap('lanes4') && l1.fails.length === 4 && l1.fails.join('|') === l4.fails.join('|')
+      && l1.notes.join('|') === l4.notes.join('|') && JSON.stringify(l1.counts) === JSON.stringify(l4.counts)
+      && l1.counts.captured === 12 && l1.counts.retried === 4, { keyDiff, f1: l1.fails, f4: l4.fails, c1: l1.counts, c4: l4.counts });
+    const peak = (d) => Math.max(...JSON.parse(lcap(d)).map((c) => pngInfo(path.join(tmp, d), c.file).open));
+    check('PLANT --lanes 4 really walks groups at once (contexts open together), --lanes 1 never', peak('lanes4') > 1 && peak('lanes1') === 1, { p1: peak('lanes1'), p4: peak('lanes4') });
+    check('PLANT a bad ready selector in four groups at four lanes: every failure still reported, NO-GO',
+      l4.fails.length === 4 && !!l4.reason && l4.fails.every((f) => /nothing-here/.test(f)), l4);
+    const lbad = [];
+    for (const v of ['0', 'x', '9', '1.5', '']) lbad.push(await refusalOf(() => runCapture({ routes: lman, bases: [base], out: path.join(tmp, 'unwritten'), lanes: v })));
+    check('PLANT --lanes 0, x, 9, 1.5 and empty: each refused, naming the flag, nothing written',
+      lbad.every((r) => /--lanes/.test(r || '')) && !fs.existsSync(path.join(tmp, 'unwritten')), lbad);
+    const lflag = refusal(() => parseArgs(['--lanes']));
+    check('PLANT --lanes with no value: refused by the parse', /--lanes needs a value/.test(lflag || ''), lflag);
     const deadBase = `http://127.0.0.1:${await freePort()}`;
-    const nb = await refusalOf(() => runCapture({ routes: man([ok]), base: deadBase, out: path.join(tmp, 'unwritten') }));
+    const nb = await refusalOf(() => runCapture({ routes: man([ok]), bases: [deadBase], out: path.join(tmp, 'unwritten') }));
     check('PLANT a --base that does not answer: refused, and --out never created', /not answering/.test(nb || '') && !fs.existsSync(path.join(tmp, 'unwritten')), nb);
-    const nopw = await refusalOf(() => runCapture({ routes: put(`m${seq++}.json`, { playwright: path.join(tmp, 'nowhere'), routes: [ok] }), base, out: path.join(tmp, 'unwritten') }));
+    const nopw = await refusalOf(() => runCapture({ routes: put(`m${seq++}.json`, { playwright: path.join(tmp, 'nowhere'), routes: [ok] }), bases: [base], out: path.join(tmp, 'unwritten') }));
     check('PLANT no Playwright where the manifest points: refused, naming the folder, nothing written',
       /Playwright is not on disk/.test(nopw || '') && /nowhere/.test(nopw || '') && !fs.existsSync(path.join(tmp, 'unwritten')), nopw);
+
+    // 6b · what `capture_web.py` (§A.11) also reads: --base repeated and named, {w}, mid-story shots
+    second = await serveFixture('second');
+    const ids6 = (doc, vp = '390x844') => plan(loadManifest(put(`p${seq++}.json`, doc)), parseViewports(vp)).map((x) => x.stem).join();
+    const tour = { id: 'tour', path: '/ok', ready: '#app', states: [{ id: 'menu', caption: 'the menu', actions: [
+      { click: '#more' }, { shot: { id: 'open', caption: 'menu open' } }, { fill: ['#app', 'x'] }, { shot: { id: 'typed', frame: 'viewport' } }] }] };
+    const planned = plan(loadManifest(put('tour.json', [tour])), parseViewports('390x844'));
+    check('a story with two `shot`s plans two captures, <route>__<state>-<id>__<viewport>, one story, the shot in the state field',
+      planned.map((x) => x.stem).join() === 'tour__menu-open__390x844,tour__menu-typed__390x844' && new Set(planned.map((x) => x.story)).size === 1
+      && planned.map((x) => x.state).join() === 'menu-open,menu-typed', planned.map((x) => x.stem));
+    check('a state with no shot has its one capture at the end of its story, named as before; a shot of a stateless route is <id>',
+      ids6([{ ...ok, states: [{ id: 'a', actions: [{ click: '#x' }] }] }]) === 'home__a__390x844'
+      && ids6([{ ...ok, actions: [{ shot: { id: 's' } }] }]) === 'home__s__390x844');
+    check("a shot's caption, else the state's, else the route's",
+      planned.map((x) => x.caption).join('|') === 'menu open|the menu' && captionOf(planned[0], { document: false, px: 0, at: '' }).state === 'menu-open');
+    const wp = plan(loadManifest(put('w.json', [{ id: 'me', path: '/u/{w}', actions: [{ fill: ['#name-{w}', 'x-{w}'] }, { shot: { id: 's', caption: 'at {w}' } }] }])), parseViewports('1280x800,390x844'));
+    check('`{w}` is the viewport\'s width in the path, in every string of an action and in a shot\'s caption, per viewport, at plan time',
+      wp.map((x) => x.path).join() === '/u/1280,/u/390' && JSON.stringify(wp[1].actions[0]) === '{"fill":["#name-390","x-390"]}' && wp[1].caption === 'at 390', wp);
+    refuses('a shot with no id', [{ ...ok, actions: [{ shot: {} }] }], 'shot takes an object');
+    refuses('a shot that is not an object', [{ ...ok, actions: [{ shot: 'a' }] }], 'shot takes an object');
+    refuses('a shot id carrying an underscore', [{ ...ok, actions: [{ shot: { id: 'a_b' } }] }], 'shot takes an object');
+    refuses('a misspelt shot key (frm for frame)', [{ ...ok, actions: [{ shot: { id: 'a', frm: 'viewport' } }] }], 'frm');
+    refuses('a shot frame that is neither page nor viewport', [{ ...ok, actions: [{ shot: { id: 'a', frame: 'full' } }] }], 'shot frame');
+    refuses('a shot caption that is no text', [{ ...ok, actions: [{ shot: { id: 'a', caption: 3 } }] }], 'shot caption');
+    refuses('a route base off the id rule', [{ ...ok, base: 'a_b' }], 'base names');
+    const twice = refusal(() => ids6([{ ...ok, actions: [{ shot: { id: 'a' } }, { shot: { id: 'a' } }] }]));
+    const clash = refusal(() => ids6([{ ...ok, states: [{ id: 'm', actions: [{ shot: { id: 'a' } }] }, { id: 'm-a' }] }]));
+    check('PLANT two captures with one stem (a shot named twice, a state named like a state-shot): refused at plan time, naming it',
+      /share a stem: home__a__390x844/.test(twice || '') && /share a stem: home__m-a__390x844/.test(clash || ''), [twice, clash]);
+    const pa = parseArgs(['--base', 'http://a.test', '--base=adm=http://b.test']);
+    check('--base repeats: every value kept, in order, none dropped', pa.bases.join() === 'http://a.test,adm=http://b.test', pa.bases);
+    const rb = resolveBases(['http://127.0.0.1:1/x?a=b', 'adm=http://127.0.0.1:2']);
+    check('`<url>` is the default, `<name>=<url>` a named one; an `=` inside a URL\'s query is no name', rb.get(null) === 'http://127.0.0.1:1/x?a=b' && rb.get('adm') === 'http://127.0.0.1:2', [...rb]);
+    for (const [what, list, want] of [['a second unnamed one', ['http://a.test', 'http://b.test'], 'second unnamed'], ['a name twice', ['x=http://a.test', 'x=http://b.test'], 'name x twice'],
+      ['a name off the id rule', ['a_b=http://a.test'], 'a name matches'], ['a value that is no URL', ['adm=nope'], 'http(s) URL'], ['a default that is no URL', ['127.0.0.1:9'], 'http(s) URL']]) {
+      const msg = refusal(() => resolveBases(list));
+      check(`PLANT --base ${what}: refused by name`, !!msg && !msg.startsWith('wrong error') && msg.includes(want), msg || 'accepted');
+    }
+    const dir6 = path.join(tmp, 'story');
+    const r6 = await cap6(man([tour]), { out: dir6, viewports: '390x844' });
+    const c6 = JSON.parse(fs.readFileSync(path.join(dir6, 'captions.json'), 'utf8'));
+    const i6 = c6.map((c) => pngInfo(dir6, c.file));
+    check('a story with two `shot`s: one PNG at each, none at its end, both from one page', !r6.reason && r6.counts.captured === 2 && c6.length === 2
+      && fs.readdirSync(dir6).filter((f) => f.endsWith('.png')).join() === 'tour__menu-open__390x844.png,tour__menu-typed__390x844.png', r6);
+    check('each shot was taken where the story stood (1 action done, then 2), the viewport\'s alone for "frame": "viewport"; the shot in the caption\'s state',
+      i6[0].actions.join() === 'click #more' && i6[1].actions.join() === 'click #more,fill #app=x' && i6[0].fullPage === true && i6[1].fullPage === false
+      && c6.map((c) => `${c.state}/${c.caption}`).join() === 'menu-open/menu open,menu-typed/the menu', [i6, c6]);
+    const cutR = await cap6(man([{ id: 'cut', path: '/ok', ready: '#app', actions: [{ shot: { id: 'a' } }, { click: '#missing' }, { shot: { id: 'b' } }] }]), { out: path.join(tmp, 'cut'), viewports: '390x844' });
+    check('PLANT a story that fails after its first shot: that PNG stays, the next shot is the failure, 1 of 2',
+      cutR.counts.captured === 1 && cutR.counts.failed === 1 && /^cut__b__390x844 at \/ok: .*#missing/.test(cutR.fails[0] || '')
+      && fs.existsSync(path.join(tmp, 'cut', 'cut__a__390x844.png')) && !fs.existsSync(path.join(tmp, 'cut', 'cut__b__390x844.png')), cutR);
+    const blankR = await cap6(man([{ id: 'bl', path: '/blank', ready: 'body', actions: [{ shot: { id: 'a' } }, { shot: { id: 'b' } }] }]), { out: path.join(tmp, 'blankshots'), viewports: '390x844' });
+    check('PLANT a shot taken on a BLANK page: the failure names that shot, not the next one', /^bl__a__390x844 at \/blank: .*BLANK/.test(blankR.fails[0] || '') && blankR.counts.captured === 0, blankR);
+    const wr = await cap6(man([{ id: 'me', path: '/u/{w}', ready: '#app', actions: [{ fill: ['#name-{w}', 'x'] }] }]), { out: path.join(tmp, 'wide-w') });
+    const wc = JSON.parse(fs.readFileSync(path.join(tmp, 'wide-w', 'captions.json'), 'utf8'));
+    check('`{w}` reaches the page: each viewport asks for its own path and fills its own node', !wr.reason && wc.map((c) => c.path).join() === '/u/1280,/u/390'
+      && wc.every((c) => pngInfo(path.join(tmp, 'wide-w'), c.file).actions.join() === `fill #name-${c.viewport.split('x')[0]}=x`), wr);
+    const wrong = await cap6(man([{ id: 'me', path: '/u/{width}', ready: '#app' }]), { out: path.join(tmp, 'wide-wrong'), viewports: '390x844' });
+    check('PLANT a token that is not `{w}` is left as written: the path is asked for as it stands and fails', wrong.counts.captured === 0 && /HTTP 404/.test(wrong.fails.join(' ')), wrong);
+    const named = [{ id: 'home', path: '/ok', ready: '#app' }, { id: 'admin', path: '/ok', ready: '#app', base: 'adm' }];
+    const nd = path.join(tmp, 'named');
+    const rn = await cap6(man(named), { out: nd, viewports: '390x844', bases: [base, `adm=${second.base}`] });
+    check('`--base` repeated and named: a route picks its stack by name, the others the unnamed one', !rn.reason && rn.counts.captured === 2
+      && pngInfo(nd, 'home__390x844.png').server === 'selftest' && pngInfo(nd, 'admin__390x844.png').server === 'second', rn);
+    const rm = await cap6(man([named[0]], { base: `${second.base}/` }), { out: path.join(tmp, 'doc-base'), viewports: '390x844', bases: [] });
+    check('the manifest\'s "base" is the default when no unnamed --base is given', pngInfo(path.join(tmp, 'doc-base'), 'home__390x844.png').server === 'second', rm);
+    const unused = await cap6(man([named[0]]), { out: path.join(tmp, 'unused'), viewports: '390x844', bases: [base, `adm=http://127.0.0.1:${await freePort()}`] });
+    check('a named base no planned shot uses is not probed: GO', !unused.reason && unused.counts.captured === 1, unused);
+    const deadAdm = `adm=http://127.0.0.1:${await freePort()}`;
+    const gone = await refusalOf(() => cap6(man(named), { out: path.join(tmp, 'unwritten'), bases: [base, deadAdm] }));
+    check('PLANT a named base that does not answer: refused naming it, nothing written', /not answering/.test(gone || '') && /--base http:\/\/127\.0\.0\.1:/.test(gone || '') && !fs.existsSync(path.join(tmp, 'unwritten')), gone);
+    const none = await refusalOf(() => cap6(man(named), { out: path.join(tmp, 'unwritten') }));
+    check('PLANT a route naming a base no --base gives: refused naming it, nothing written', /route names the base adm and no --base <name>=<url> gives it/.test(none || '') && !fs.existsSync(path.join(tmp, 'unwritten')), none);
+    const nodef = await refusalOf(() => cap6(man([named[0]]), { out: path.join(tmp, 'unwritten'), bases: [`adm=${second.base}`] }));
+    check('PLANT only a named base given and a route on the default: refused, --base <url> required', /--base <url> is required/.test(nodef || ''), nodef);
 
     // 7 · --boot-seed: the stack this run owns, through a synthetic launcher
     put('pages.json', PAGES);
@@ -1119,7 +1440,7 @@ async function selftest(a) {
         start: [process.execPath, launcher, startVerb, p, st], stop: [process.execPath, launcher, stopVerb, p, st] }, routes: [{ id: 'ok', path: '/ok', ready: '#app' }] });
       return { file, st, calls: () => (fs.existsSync(st) ? JSON.parse(fs.readFileSync(st, 'utf8')).calls : []) };
     };
-    const own = (b, extra = {}) => runCapture({ routes: b.file, bootSeed: true, task: 'SELFTEST', out: path.join(tmp, `own${seq++}`), viewports: '390x844', timeoutMs: 400, ...extra });
+    const own = (b, extra = {}) => runCapture({ routes: b.file, bases: [], bootSeed: true, task: 'SELFTEST', out: path.join(tmp, `own${seq++}`), viewports: '390x844', timeoutMs: 400, ...extra });
     const b1 = boot('start', 'stop');
     const o1 = await own(b1);
     const o1dir = path.join(tmp, `own${seq - 1}`);
@@ -1155,8 +1476,14 @@ async function selftest(a) {
     const o6 = await refusalOf(() => own(boot('start', 'stop'), { task: undefined }));
     if (savedEnv.PB_TASK !== undefined) process.env.PB_TASK = savedEnv.PB_TASK;
     check('PLANT --boot-seed with no --task and no $PB_TASK: refused', /needs --task/.test(o6 || ''), o6);
-    const o7 = await refusalOf(() => own(boot('start', 'stop'), { base }));
+    const o7 = await refusalOf(() => own(boot('start', 'stop'), { bases: [base] }));
     check('PLANT --boot-seed beside --base: refused', /two different stacks/.test(o7 || ''), o7);
+    const b8 = boot('start', 'stop');
+    const m8 = JSON.parse(fs.readFileSync(b8.file, 'utf8'));
+    m8.routes[0].base = 'adm';
+    const o8 = await refusalOf(() => own({ ...b8, file: put(`b${seq++}.json`, m8) }, { out: path.join(tmp, 'unwritten') }));
+    check('PLANT a route naming a base under --boot-seed: refused (one stack), the launcher never called, nothing written',
+      /--boot-seed starts one stack: a route names the base adm/.test(o8 || '') && b8.calls().length === 0 && !fs.existsSync(path.join(tmp, 'unwritten')), o8);
 
     // 8 · the command line: §A.5's flag interface, run as a child
     const cliMan = man([{ id: 'ok', path: '/ok', ready: '#app' }, { id: 'wide', path: '/wide', ready: '#app' }]);
@@ -1171,8 +1498,8 @@ async function selftest(a) {
       childRun(['--routes', cliMan, '--base', base, '--out', path.join(tmp, 'cli7'), '--only', 'ok', '--json'], {}, tmp),
     ]);
     const last = (r) => r.out.trim().split('\n').pop();
-    check("§A.5's literal call: --routes --base --out --viewports -> GO, captions.json beside the PNGs",
-      c1r.code === 0 && last(c1r) === '=== GO ===' && /declared=4 · captured=4 · failed=0 · overflow=1/.test(c1r.out)
+    check("§A.5's literal call: --routes --base --out --viewports -> GO, captions.json beside the PNGs; the four counts first as before, retried last",
+      c1r.code === 0 && last(c1r) === '=== GO ===' && /^capture: declared=4 · captured=4 · failed=0 · overflow=1 · retried=0$/m.test(c1r.out)
       && JSON.parse(fs.readFileSync(path.join(cliOut, 'captions.json'), 'utf8')).length === 4, c1r.out);
     check('--fail-on-overflow on the command line: exit 1, NO-GO', c2r.code === 1 && /NO-GO: 1 capture\(s\) overflow/.test(last(c2r)), c2r.out);
     check('PLANT an unknown option (--viewport): exit 1, refused by name, nothing written',
@@ -1203,7 +1530,8 @@ async function selftest(a) {
       check('review_page.py builds its page once the TV flags a capture with its note', rp1.status === 0 && /flagged 1/.test(rp1.tail), rp1.tail);
     }
 
-    if (a.live) await liveTier(a, tmp, check, { base, put, launcher, freePort, stackFiles });
+    TUNE.quietMs = saved.quietMs;
+    if (a.live) await liveTier(a, tmp, check, { base, put, launcher, freePort, stackFiles, notes });
     else notes.push("live tier NOT RUN (--live: a real browser, through the project's Playwright)");
   } catch (e) {
     fails.push(`the selftest itself crashed: ${e && e.stack ? e.stack.split('\n').slice(0, 3).join(' | ') : e}`);
@@ -1215,7 +1543,7 @@ async function selftest(a) {
       try { st = JSON.parse(fs.readFileSync(f, 'utf8')); } catch { continue; }
       if (await answering(`http://127.0.0.1:${st.port}`)) for (const pid of st.pids) { try { process.kill(pid); } catch { /* gone */ } }
     }
-    for (const s of [srv, holder]) if (s) await new Promise((done) => s.close(done));
+    for (const s of [srv, holder, second && second.srv]) if (s) await new Promise((done) => s.close(done));
     fs.rmSync(tmp, { recursive: true, force: true });
   }
   const counts = { checks: checks.length, failed: fails.length, plants, live: a.live ? 1 : 0, seconds: ((Date.now() - t0) / 1000).toFixed(2) };
@@ -1230,39 +1558,55 @@ async function liveTier(a, tmp, check, t) {
   if (!pw) return;
   let n = 0;
   const man = (routes, extra = {}) => t.put(`live${n++}.json`, { playwright: pwDir, ...extra, routes });
-  const out = path.join(tmp, 'live');
-  const run = (routes, extra = {}, mextra = {}) => runCapture({ routes: man(routes, mextra), base: t.base, out, browser: a.browser, channel: a.channel, ...extra });
-  const png = (f) => { const b = fs.readFileSync(path.join(out, f)); return b.subarray(0, 8).toString('hex') === '89504e470d0a1a0a' ? b : null; };
+  // One folder per capture, so no capture reads another's captions.json: the seven are independent and run
+  // together; the checks read each one's own folder afterwards, in order.
+  const outOf = (id) => path.join(tmp, `live-${id}`);
+  const run = (id, routes, extra = {}, mextra = {}) => runCapture({ routes: man(routes, mextra), bases: [t.base], out: outOf(id), browser: a.browser, channel: a.channel, ...extra });
+  const png = (id, f) => { const b = fs.readFileSync(path.join(outOf(id), f)); return b.subarray(0, 8).toString('hex') === '89504e470d0a1a0a' ? b : null; };
+  const captions = (id) => JSON.parse(fs.readFileSync(path.join(outOf(id), 'captions.json'), 'utf8'));
   const okRoute = { id: 'ok', path: '/ok', ready: '#app', states: [{ id: 'base' }, { id: 'open', actions: [{ click: '#more' }, { wait: '#panel' }] }] };
-  const r = await run([okRoute], { viewports: '390x844' }, { lang_key: 'pb.lang', langs: ['en', 'fr'] });
-  const caps = JSON.parse(fs.readFileSync(path.join(out, 'captions.json'), 'utf8'));
-  check('live: 4 real PNGs (2 states x 2 languages) and captions.json matches the folder',
-    !r.reason && r.counts.captured === 4 && caps.length === 4 && caps.every((c) => png(c.file)), r);
-  check("live: the state's actions really ran (its PNG differs from the base state's)",
-    !png('ok__base__en__390x844.png').equals(png('ok__open__en__390x844.png')));
-  check('live: the language reached the page (the two languages\' PNGs differ)',
-    !png('ok__base__en__390x844.png').equals(png('ok__base__fr__390x844.png')));
-  const o = await run([{ id: 'wide', path: '/wide', ready: '#app' }, { id: 'clipped', path: '/clipped', ready: '#long' }, { id: 'stacked', path: '/stacked', ready: '#front' }]);
-  const c = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(out, 'captions.json'), 'utf8')).map((x) => [x.id, x]));
-  check('live: the document metric - wide overflows at 390, not at 1280', c['wide__390x844'].overflow_doc === true && c['wide__1280x800'].overflow === false, c);
-  check('PLANT live: a clipping container with a wider child - the document metric misses it, the element one flags it',
-    c['clipped__1280x800'].overflow_doc === false && c['clipped__1280x800'].overflow_px > 600 && c['clipped__1280x800'].overflow_at === 'p#long', c['clipped__1280x800']);
-  check('live: an aria-hidden stacked screen and a row that scrolls sideways are not overflow',
-    c['stacked__1280x800'].overflow === false && c['stacked__390x844'].overflow === false, [c['stacked__1280x800'], c['stacked__390x844']]);
-  check('live: --fail-on-overflow turns it NO-GO', /overflow/.test((await run([{ id: 'clipped', path: '/clipped', ready: '#long' }], { failOnOverflow: true })).reason || ''));
-  const dead = await run([{ id: 'dead', path: '/dead', ready: '#app' }], { timeoutMs: 3000, viewports: '390x844' });
-  check('PLANT live: a dead path that RENDERS a 404 page: NO-GO on the status alone', dead.counts.captured === 0 && /HTTP 404/.test(dead.fails.join(' ')), dead.fails);
-  const blank = await run([{ id: 'blank', path: '/blank', ready: 'body' }], { timeoutMs: 3000, viewports: '390x844' });
-  check('PLANT live: a page that renders BLANK: NO-GO', blank.counts.captured === 0 && /BLANK/.test(blank.fails.join(' ')), blank.fails);
-  const never = await run([{ id: 'nope', path: '/ok', ready: '#nothing-here' }], { timeoutMs: 3000, viewports: '390x844' });
-  check('PLANT live: a ready selector that never appears: NO-GO', never.counts.captured === 0 && !!never.reason, never.fails);
   const port = await t.freePort();
   const st = path.join(tmp, 'live-stack.json');
   t.stackFiles.push(st);
   const bootFile = t.put('live-boot.json', { playwright: pwDir, boot: { base: `http://127.0.0.1:${port}`, deadline_s: 10,
     start: [process.execPath, t.launcher, 'start', String(port), st], stop: [process.execPath, t.launcher, 'stop', String(port), st] },
   routes: [{ id: 'ok', path: '/ok', ready: '#app' }] });
-  const b = await runCapture({ routes: bootFile, bootSeed: true, task: 'SELFTEST', out: path.join(tmp, 'live-own'), viewports: '390x844', browser: a.browser, channel: a.channel });
+  const ids = ['ok', 'three', 'over', 'dead', 'blank', 'nope', 'own'];
+  const all = await Promise.all([
+    run('ok', [okRoute], { viewports: '390x844' }, { lang_key: 'pb.lang', langs: ['en', 'fr'] }),
+    run('three', [{ id: 'wide', path: '/wide', ready: '#app' }, { id: 'clipped', path: '/clipped', ready: '#long' }, { id: 'stacked', path: '/stacked', ready: '#front' }]),
+    run('over', [{ id: 'clipped', path: '/clipped', ready: '#long' }], { failOnOverflow: true }),
+    run('dead', [{ id: 'dead', path: '/dead', ready: '#app' }], { timeoutMs: 3000, viewports: '390x844' }),
+    run('blank', [{ id: 'blank', path: '/blank', ready: 'body' }], { timeoutMs: 3000, viewports: '390x844' }),
+    run('nope', [{ id: 'nope', path: '/ok', ready: '#nothing-here' }], { timeoutMs: 3000, viewports: '390x844' }),
+    runCapture({ routes: bootFile, bases: [], bootSeed: true, task: 'SELFTEST', out: outOf('own'), viewports: '390x844', browser: a.browser, channel: a.channel }),
+  ]);
+  const [r, , over, dead, blank, never, b] = all;
+  const retried = all.reduce((k, x) => k + (x.counts.retried || 0), 0);
+  if (retried) t.notes.push(`live: ${retried} screenshot(s) taken again once after Unable to capture screenshot`);
+  const foreign = ids.flatMap((id) => {
+    if (!fs.existsSync(path.join(outOf(id), 'captions.json'))) return [`${id}: no captions.json`];
+    const named = new Set(captions(id).map((x) => x.file));
+    return fs.readdirSync(outOf(id)).filter((f) => f.endsWith('.png') && !named.has(f)).map((f) => `${id}/${f}`);
+  });
+  check('PLANT live: the seven captures run together, each folder holding only the PNGs its own captions.json names', !foreign.length, foreign);
+  const caps = captions('ok');
+  check('live: 4 real PNGs (2 states x 2 languages) and captions.json matches the folder',
+    !r.reason && r.counts.captured === 4 && caps.length === 4 && caps.every((x) => png('ok', x.file)), r);
+  check("live: the state's actions really ran (its PNG differs from the base state's)",
+    !png('ok', 'ok__base__en__390x844.png').equals(png('ok', 'ok__open__en__390x844.png')));
+  check('live: the language reached the page (the two languages\' PNGs differ)',
+    !png('ok', 'ok__base__en__390x844.png').equals(png('ok', 'ok__base__fr__390x844.png')));
+  const c = Object.fromEntries(captions('three').map((x) => [x.id, x]));
+  check('live: the document metric - wide overflows at 390, not at 1280', c['wide__390x844'].overflow_doc === true && c['wide__1280x800'].overflow === false, c);
+  check('PLANT live: a clipping container with a wider child - the document metric misses it, the element one flags it',
+    c['clipped__1280x800'].overflow_doc === false && c['clipped__1280x800'].overflow_px > 600 && c['clipped__1280x800'].overflow_at === 'p#long', c['clipped__1280x800']);
+  check('live: an aria-hidden stacked screen and a row that scrolls sideways are not overflow',
+    c['stacked__1280x800'].overflow === false && c['stacked__390x844'].overflow === false, [c['stacked__1280x800'], c['stacked__390x844']]);
+  check('live: --fail-on-overflow turns it NO-GO', /overflow/.test(over.reason || ''), over);
+  check('PLANT live: a dead path that RENDERS a 404 page: NO-GO on the status alone', dead.counts.captured === 0 && /HTTP 404/.test(dead.fails.join(' ')), dead.fails);
+  check('PLANT live: a page that renders BLANK: NO-GO', blank.counts.captured === 0 && /BLANK/.test(blank.fails.join(' ')), blank.fails);
+  check('PLANT live: a ready selector that never appears: NO-GO', never.counts.captured === 0 && !!never.reason, never.fails);
   check('live: --boot-seed starts the stack, captures it in a real browser, stops it', !b.reason && b.counts.captured === 1
     && !(await answering(`http://127.0.0.1:${port}`)), b);
 }

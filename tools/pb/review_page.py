@@ -3,7 +3,7 @@
 
 Python 3.9+, standard library only, Windows and POSIX. Relative paths resolve from the current directory.
   review_page.py build --images <dir> [--captions captions.json] --report reports/review<k>.md [--out <dir>/review.html]
-  review_page.py serve <same> [--host 127.0.0.1] [--port 8765]
+  review_page.py serve <same> [--host 127.0.0.1] [--port N]   (no --port: 8765, else each next port up to 8864)
   review_page.py selftest [--inject <bug>]
 The page holds only the captures the TV flagged for the lead (captions.json's `flag`), each with the TV's `note`: one
 capture at a time, previous / next buttons and ← → keys, a counter (`7 / 12`), the caption (route · state · viewport ·
@@ -22,10 +22,14 @@ the home folder, and the home folder's name never printed (it names a person).
 Every command ends with one counts line, failures only when non-zero, and `=== GO ===` / `=== NO-GO: <reason> ===`
 (exit 0 / 1); `--json` behind a flag. UTF-8 (a byte-order mark read), atomic writes retried while another process holds
 the file, line endings preserved, never deletes a file, never runs git.
+`serve` with no `--port` takes the first free port from 8765 to 8864 and says which, the held one never disturbed; `--port N` is
+that port or a refusal. A POST refused before its body is read (404, 403, 413) is answered, half-closed and drained (at most
+4 × 1 MiB and 5 s), so the close is a FIN, never the reset that loses the answer.
 """
 import argparse
 import contextlib
 import datetime
+import errno
 import functools
 import html
 import http.server
@@ -35,6 +39,7 @@ import os
 import re
 import shutil
 import signal
+import socket
 import struct
 import subprocess
 import sys
@@ -51,8 +56,10 @@ IMAGE_MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", 
 BEGIN, END = "<!-- review_page:remarks:begin -->", "<!-- review_page:remarks:end -->"
 BAD_ID = re.compile(r"[`|<>\x00-\x1f\x7f]")
 MAX_BODY = 1 << 20
+FIRST_PORT, LAST_PORT = 8765, 8864  # `serve` with no --port: the first free one of these
+DRAIN_BYTES, DRAIN_S = 4 * MAX_BODY, 5.0  # a refused POST's body is read at most this far, this long, then the socket closes
 REPLACE_TRIES, REPLACE_WAIT_S = 6, 0.05
-INJECTS = ("accept_unknown", "memory_only", "drop_outside", "show_unflagged", "raw_paths")
+INJECTS = ("accept_unknown", "memory_only", "drop_outside", "show_unflagged", "raw_paths", "scan_off", "refuse_unread", "drain_no_bytes", "drain_no_time")
 INJECT = set()  # in-memory bug switches: set only by `selftest` (its red arms), never by build / serve
 
 
@@ -609,6 +616,29 @@ def handler(st):
             self.end_headers()
             self.wfile.write(data)
 
+        def refuse(self, code, body):
+            """Answer a POST refused before its body was read, then half-close and read what the client still sends, until it
+            closes, DRAIN_BYTES or DRAIN_S: the close is then a FIN, never the reset that loses the answer (Windows; refuse_unread: the bug)."""
+            st["refused"] += 1
+            self.reply(code, body)
+            self.close_connection = True
+            if "refuse_unread" in INJECT:
+                return
+            t0 = time.monotonic()
+            end, got = t0 + DRAIN_S, 0
+            try:
+                self.wfile.flush()
+                self.connection.shutdown(socket.SHUT_WR)
+                while ("drain_no_bytes" in INJECT or got < DRAIN_BYTES) and ("drain_no_time" in INJECT or time.monotonic() < end):
+                    self.connection.settimeout(None if "drain_no_time" in INJECT else max(end - time.monotonic(), 0.01))
+                    chunk = self.connection.recv(65536)
+                    if not chunk:
+                        break
+                    got += len(chunk)
+            except OSError:  # the client left, or the wait ended: nothing more to read
+                pass
+            st["drains"].append((got, time.monotonic() - t0))  # what each drain read and how long it took (the selftest reads it)
+
         def do_GET(self):
             path = urllib.parse.unquote(urllib.parse.urlsplit(self.path).path)
             if path == "/":
@@ -626,9 +656,9 @@ def handler(st):
 
         def do_POST(self):
             if urllib.parse.urlsplit(self.path).path != "/remark":
-                return self.reply(404, {"ok": False, "error": "POST /remark only"})
+                return self.refuse(404, {"ok": False, "error": "POST /remark only"})
             if self.headers.get("Origin") not in (None, "http://" + str(self.headers.get("Host"))):
-                return self.reply(403, {"ok": False, "error": "cross-origin POST refused"})
+                return self.refuse(403, {"ok": False, "error": "cross-origin POST refused"})
             too_big, body = False, None
             try:
                 n = int(self.headers.get("Content-Length") or 0)
@@ -637,8 +667,7 @@ def handler(st):
             except (ValueError, UnicodeDecodeError):
                 pass
             if too_big:
-                self.close_connection = True
-                return self.reply(413, {"ok": False, "error": f"body over {MAX_BODY} bytes"})
+                return self.refuse(413, {"ok": False, "error": f"body over {MAX_BODY} bytes"})
             if not isinstance(body, dict) or not isinstance(body.get("id"), str) or not isinstance(body.get("text"), str):
                 return self.reply(400, {"ok": False, "error": "body must be JSON {id: string, text: string}"})
             with st["lock"]:
@@ -655,8 +684,22 @@ def handler(st):
     return Handler
 
 
-def serve_start(images, captions, report, out, host, port):
-    """build → bind (a held port is refused, never shared) → the report written from remarks.json → a server thread."""
+def bind(host, port, scan, hand):
+    """→ (server, None) on the first free port of port .. port+scan, else (None, the error). Only a held port is stepped over."""
+    err = None
+    for p in range(port, port + (0 if "scan_off" in INJECT else scan) + 1):
+        try:
+            return Server((host, p), hand), None
+        except OSError as e:
+            err = e
+            if e.errno not in (errno.EADDRINUSE, errno.EACCES) and getattr(e, "winerror", 0) not in (10048, 10013):
+                break
+    return None, err
+
+
+def serve_start(images, captions, report, out, host, port, scan=0):
+    """build → bind (a held port is refused, never shared; with scan, the next free of port .. port+scan) → the report written
+    from remarks.json → a server thread. res['stepped'] = the port asked for, when another was taken."""
     res = build(images, captions, report, out)
     if res["failures"]:
         return None, None, res
@@ -666,12 +709,13 @@ def serve_start(images, captions, report, out, host, port):
         fs = os.path.join(os.path.abspath(images), *c["file"].split("/"))
         files[url(fs)] = (fs, IMAGE_MIME[os.path.splitext(fs)[1].lower()])
     st = {"report": report, "captures": res["captures"], "ids": {c["id"] for c in res["captures"]}, "remarks": res["remarks"],
-          "files": files, "page_url": url(res["out"]), "lock": threading.Lock(), "saved": 0, "rejected": 0, "errors": 0}
-    try:
-        httpd = Server((host, port), handler(st))
-    except OSError as e:
-        res["failures"].append(f"{host}:{port}: {e.strerror or e} — a held port is not reused")
+          "files": files, "page_url": url(res["out"]), "lock": threading.Lock(), "saved": 0, "rejected": 0, "errors": 0, "refused": 0, "drains": []}
+    httpd, e = bind(host, port, scan, handler(st))
+    if httpd is None:
+        span = f"{port}-{port + scan}" if scan else str(port)
+        res["failures"].append(f"{host}:{span}: {e.strerror or e} — a held port is not reused")
         return None, st, res
+    res["stepped"] = port if httpd.server_address[1] != port else None
     try:
         write_report(report, res["captures"], res["remarks"])
     except (OSError, ValueError) as e:
@@ -690,8 +734,13 @@ def cmd_build(a):
                        [] if reason else [f"page {res['out']}"], res["failures"], res["warnings"])
 
 
+def ports_for(port):
+    """→ (first port, ports to scan after it): no --port scans FIRST_PORT..LAST_PORT; --port N is N alone."""
+    return (FIRST_PORT, LAST_PORT - FIRST_PORT) if port is None else (port, 0)
+
+
 def cmd_serve(a):
-    httpd, st, res = serve_start(a.images, a.captions, a.report, a.out, a.host, a.port)
+    httpd, st, res = serve_start(a.images, a.captions, a.report, a.out, a.host, *ports_for(a.port))
     if httpd is None:
         return verdict_out([("captures", res["total"]), ("flagged", len(res["captures"])), ("remarks saved", 0)],
                            f"{len(res['failures'])} problem(s) — not serving", a.json, (), res["failures"], res["warnings"])
@@ -701,6 +750,8 @@ def cmd_serve(a):
                 "stop with Ctrl-C or SIGTERM"), file=err, flush=True)
     for w in res["warnings"]:
         print(shown(f"WARN {w}"), file=err, flush=True)
+    if res.get("stepped"):
+        print(f"NOTE port {res['stepped']} is held by something else, left alone — serving on {httpd.server_address[1]}", file=err, flush=True)
     stop = threading.Event()
     for sig in (signal.SIGINT, signal.SIGTERM):
         signal.signal(sig, lambda *_: stop.set())
@@ -723,8 +774,13 @@ C_UNKNOWN = "a POST for an unknown capture id is rejected (HTTP 422), remarks.js
 C_OUTSIDE = "text outside the markers (a Review verdict: line) survives a save"
 C_FLAGGED = "the page holds only the captures the TV flagged (2 of 3), each with its note; the unflagged one is absent"
 C_PRINTED = "build prints the page's path through shown(): repo-relative, no absolute path (text and --json)"
+C_SCAN = "serve with a scan on a held port → the next free port within the scan, the held one untouched and both still answer"
+C_DRAIN = "a refused POST (413 · 404 · 403) whose 3 MiB body is still being sent: the answer is read whole, the close is a FIN, never a reset"
+C_BYTES = "a body that never ends: the drain stops at its byte bound (4 MiB), the server's handler returns"
+C_TIME = "a body that stalls with the socket open: the drain stops at its time bound (5 s), the server's handler returns"
 RED_ARMS = {"accept_unknown": C_UNKNOWN, "memory_only": C_READBACK, "drop_outside": C_OUTSIDE,
-            "show_unflagged": C_FLAGGED, "raw_paths": C_PRINTED}
+            "show_unflagged": C_FLAGGED, "raw_paths": C_PRINTED, "scan_off": C_SCAN, "refuse_unread": C_DRAIN,
+            "drain_no_bytes": C_BYTES, "drain_no_time": C_TIME}
 
 # shown() on synthetic roots — nothing of this box is printed; each case: (name, text, what must be printed)
 POSIX = ({"/home/jdoe/src/proj"}, {"/home/jdoe"}, {"jdoe"})
@@ -836,9 +892,40 @@ def check_shown(check):
           and not any(len(n) >= 3 and n in shown(probe).lower() for n in names) and this_box() is this_box())
 
 
+def talk(port, path, declared, chunks, wait, headers="", hold=0):
+    """A POST over a raw socket: the head (Content-Length: declared), then `chunks` sent without reading a byte, then everything the
+    server sends until it closes, then holds the socket open `hold` s. → (reply bytes, sent bytes, reset: the send or the read failed, timed_out: `wait` s with no close)."""
+    sent, data, reset, timed_out = 0, b"", False, False
+    s = socket.create_connection(("127.0.0.1", port), timeout=10)
+    try:
+        s.sendall((f"POST {path} HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Type: application/json\r\n{headers}"
+                   f"Content-Length: {declared}\r\n\r\n").encode())
+        for c in chunks:
+            s.sendall(c)
+            sent += len(c)
+    except OSError:
+        reset = True  # the server closed with our bytes unread: a reset
+    s.settimeout(wait)
+    try:
+        while True:
+            c = s.recv(65536)
+            if not c:
+                break
+            data += c
+    except socket.timeout:
+        timed_out = True
+    except OSError:
+        reset = True
+    time.sleep(hold)  # the client's socket stays open this long after the server's FIN: a body that stalls
+    s.close()
+    return data, sent, reset, timed_out
+
+
 def suite(check, bugs, node=True):
     """One pass over a throwaway fixture with `bugs` switched on in memory. Deletes only its own temp dir. → evidence."""
-    global REWRITE, REPLACE_WAIT_S
+    global REWRITE, REPLACE_WAIT_S, DRAIN_S
+    drain_s = DRAIN_S
+    DRAIN_S = 0.4  # the time bound, short for the stall case; restored below
     INJECT.clear()
     INJECT.update(bugs)
     tmp, servers, ev = tempfile.mkdtemp(prefix="pb_review_selftest_"), [], {}
@@ -1012,6 +1099,61 @@ def suite(check, bugs, node=True):
         disk = read_text(rep).replace("\r\n", "\n")
         check("an emptied box clears its remark from remarks.json and the report",
               caps[1]["id"] not in load_remarks(rep) and t2 not in disk and disk.count("_no remark_") == 1)
+        # the port scan: the held port is a running review's, or (the default range) a plain socket of the selftest's own
+        port = httpd.server_address[1]
+        h2, _, r2 = serve_start(img, None, os.path.join(tmp, "reports", "scan.md"), os.path.join(tmp, "scan.html"), "127.0.0.1", port, 5)
+        servers += [h2] if h2 else []
+        p2 = h2.server_address[1] if h2 else 0
+        check(C_SCAN, h2 is not None and port < p2 <= port + 5 and r2.get("stepped") == port
+              and fetch("GET", base + "/health")[0] == 200 and fetch("GET", f"http://127.0.0.1:{p2}/health")[0] == 200)
+        first, span = ports_for(None)
+        mine = socket.socket()
+        try:  # hold the first default port when it is free (another process holding it is the same case, but proves less)
+            mine.bind(("127.0.0.1", first))
+            mine.listen(1)
+            mine_held = True
+        except OSError:
+            mine_held = False
+        h3, _, r3 = serve_start(img, None, os.path.join(tmp, "reports", "dflt.md"), os.path.join(tmp, "dflt.html"), "127.0.0.1",
+                                *ports_for(None))
+        servers += [h3] if h3 else []
+        p3 = h3.server_address[1] if h3 else 0
+        probe = socket.socket()
+        try:
+            probe.settimeout(2)
+            held = probe.connect_ex(("127.0.0.1", first)) == 0  # the first port still accepts: not taken from its holder
+        finally:
+            probe.close()
+            mine.close()
+        check("serve with no --port: the first of 8765..8864 held → the next free one within the range, the holder untouched",
+              h3 is not None and first <= p3 <= first + span and (not mine_held or (
+                  p3 > first and r3.get("stepped") == first and held))
+              and fetch("GET", f"http://127.0.0.1:{p3}/health")[0] == 200 and ports_for(7)[1] == 0)
+        big = 3 << 20  # over MAX_BODY, under DRAIN_BYTES
+        sent_all = lambda n: (b"x" * 65536 for _ in range(n // 65536))  # noqa: E731
+        runs = [talk(port, "/remark", big, sent_all(big), 5), talk(port, "/other", big, sent_all(big), 5),
+                talk(port, "/remark", big, sent_all(big), 5, "Origin: http://evil.example\r\n")]
+        check(C_DRAIN, all(not rs and not to and sent == big and reply.split(b" ", 2)[1:2] == [code] and reply.rstrip().endswith(b"}")
+                           for (reply, sent, rs, to), code in zip(runs, (b"413", b"404", b"403"))))
+
+
+        def drained(send):  # the next drain the server finishes after `send()`: (bytes read, seconds), None if it never ends
+            end = time.monotonic() + DRAIN_S * 5
+            while len(st["drains"]) < st["refused"] and time.monotonic() < end:  # the drains of earlier refusals finish first
+                time.sleep(0.01)
+            n = len(st["drains"])
+            send()
+            end = time.monotonic() + DRAIN_S * 5
+            while len(st["drains"]) == n and time.monotonic() < end:
+                time.sleep(0.01)
+            return st["drains"][n] if len(st["drains"]) > n else None
+
+        if not bugs or bugs & {"drain_no_bytes"}:  # a body that never ends: 48 MiB offered, the drain stops at its byte bound
+            d = drained(lambda: talk(port, "/remark", 48 << 20, sent_all(48 << 20), 5))
+            check(C_BYTES, d is not None and d[0] <= DRAIN_BYTES + 65536 and d[1] < DRAIN_S + 0.5)
+        if not bugs or bugs & {"drain_no_time"}:  # a body that stalls: ten bytes, then nothing, the client's socket open
+            d = drained(lambda: talk(port, "/remark", big, [b"0123456789"], DRAIN_S, hold=DRAIN_S * 3))
+            check(C_TIME, d is not None and d[0] <= 10 and d[1] < DRAIN_S + 0.5)
         stop(httpd)
         httpd, st, res = serve_start(img, None, rep, None, "127.0.0.1", 0)
         servers += [httpd] if httpd else []
@@ -1044,7 +1186,7 @@ def suite(check, bugs, node=True):
         for s in list(servers):
             stop(s)
         INJECT.clear()
-        REWRITE = None
+        REWRITE, DRAIN_S = None, drain_s
         shutil.rmtree(tmp, ignore_errors=True)
     check("fixture removed (only the selftest's own temp dir)", not os.path.exists(tmp))
     return ev
@@ -1089,7 +1231,7 @@ def main(argv=None):
         sp.add_argument("--json", action="store_true")
         if name == "serve":
             sp.add_argument("--host", default="127.0.0.1")
-            sp.add_argument("--port", type=int, default=8765)
+            sp.add_argument("--port", type=int)
     sp = sub.add_parser("selftest")
     sp.add_argument("--inject", action="append", choices=INJECTS)
     sp.add_argument("--json", action="store_true")

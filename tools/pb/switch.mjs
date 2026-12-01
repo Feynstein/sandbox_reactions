@@ -10,8 +10,10 @@
  * environment of its own - no Node, no import of any kind, every read through `$` - and on each model
  * request of the main loop (a `turn.step` without `agentId`) it
  *   1. finds the block: the session's first typed prompt, tags stripped - `execute <id>` (§14.5) or
- *      `do task <id>`, a whole id or the plan's local one; the plan is the one .md path that prompt
- *      names, else the file the IDE had open (`<ide_opened_file>`); no id, two ids, no plan -> none;
+ *      `do task <id>`, a whole id or the plan's local one, in any case; the plan is the one .md path
+ *      that prompt names, else the file the IDE had open (`<ide_opened_file>`), else plan.py's default
+ *      (the newest milestones/<m>/<m>_implementation_plan.md holding a TODO or IN PROGRESS block);
+ *      no id, two ids, no plan -> none;
  *   2. reads that plan's heading for the id - outside code fences, exactly one: the segment after the
  *      type tag is the rating, and `switch` must be the segment after it (§3.2);
  *   3. maps the rating through RUNGS to a model id and a level and sends the request on with them.
@@ -26,13 +28,15 @@
  * Nothing here writes outside `build`'s folder and the selftest's own temp folder.
  */
 
-const VERSION = '12.3.1'
+const VERSION = '12.3.13'
 const PLUGIN = 'pb-switch'
 const MARKET = 'pb'
 
 // The ladder's rungs, in the heading's words -> [model id, level] (the ids the rung skills named).
 // A rung the ladder adds is added here; a rating not listed passes untouched.
 const RUNGS = {
+  'Fable 5.2, xhigh': ['claude-fable-5-2', 'xhigh'],
+  'Fable 5.2, high': ['claude-fable-5-2', 'high'],     // the gate rung of this repository's ladder (a project's own local 12.3.11 held it first)
   'Fable 5.1, high': ['claude-fable-5-1', 'high'],
   'Opus 5.5, max': ['claude-opus-5-5', 'max'],
   'Opus 5.5, xhigh': ['claude-opus-5-5', 'xhigh'],
@@ -58,11 +62,16 @@ const F = {
     }
     return null
   },
-  // Every id the prompt names after `task` or `execute`; the caller wants exactly one.
+  // Every id the prompt names after `task` or `execute`, in any case (`t37d` is `T37d`); the caller wants
+  // exactly one. A lowercase word with no digit is prose (`the task agent`), never an id.
   idsOf(prompt) {
-    const ids = new Set()
-    for (const m of prompt.matchAll(/\b(?:[Tt]ask|[Ee]xecute)\s+([A-Z0-9][\w.-]*)/g)) ids.add(m[1].replace(/[.-]+$/, ''))
-    return [...ids]
+    const ids = new Map()
+    for (const m of prompt.matchAll(/\b(?:[Tt]ask|[Ee]xecute)\s+([A-Za-z0-9][\w.-]*)/g)) {
+      const id = m[1].replace(/[.-]+$/, '')
+      if (!/^[A-Z0-9]/.test(id) && !/\d/.test(id)) continue
+      if (!ids.has(id.toLowerCase())) ids.set(id.toLowerCase(), id)
+    }
+    return [...ids.values()]
   },
   // The plan: the one .md path the prompt names (one implementation plan among several), else the opened file.
   planOf(launch) {
@@ -74,9 +83,27 @@ const F = {
     }
     return launch.opened && /\.md$/.test(launch.opened) ? launch.opened : null
   },
-  // The one heading of that id outside code fences; a local id matches the part after the milestone prefix.
+  // plan.py's default plan, for a launch that names none and has no .md open: the newest
+  // milestones/*/*implementation_plan.md (by mtime) holding a TODO or IN PROGRESS block, else the newest.
+  async defaultPlan(root, list, read) {
+    const cands = []
+    for (const d of await list(joinPath(root, 'milestones'))) {
+      if (d.kind !== 'dir') continue
+      let files = []
+      try { files = await list(joinPath(root, `milestones/${d.name}`)) } catch (e) { continue }
+      for (const f of files) if (f.kind === 'file' && /implementation_plan\.md$/.test(f.name)) cands.push({ path: `milestones/${d.name}/${f.name}`, mtime: f.mtimeMs })
+    }
+    cands.sort((a, b) => b.mtime - a.mtime)
+    for (const c of cands) {
+      let text
+      try { text = String(await read(joinPath(root, c.path))) } catch (e) { continue }
+      if (/^- Status: *(TODO|IN PROGRESS)\b/m.test(text)) return c.path
+    }
+    return cands.length ? cands[0].path : null
+  },
+  // The one heading of that id outside code fences, the case ignored; a local id matches the part after the milestone prefix.
   headingFor(text, id) {
-    const whole = /^\d*M[\d.]+[a-z]?-/.test(id)
+    const whole = /^\d*M[\d.]+[a-z]?-/i.test(id), want = id.toLowerCase()
     const hits = []
     let fence = null
     for (const line of text.split(/\r?\n/)) {
@@ -88,7 +115,7 @@ const F = {
       }
       if (fence) continue
       const h = /^## (\d*M[\d.]+[a-z]?)-(\S+) · /.exec(line)
-      if (h && (whole ? `${h[1]}-${h[2]}` === id : h[2] === id)) hits.push(line)
+      if (h && (whole ? `${h[1]}-${h[2]}`.toLowerCase() === want : h[2].toLowerCase() === want)) hits.push(line)
     }
     return hits.length === 1 ? hits[0] : null
   },
@@ -130,12 +157,15 @@ function joinPath(root, p) {
 }
 
 // launch -> { id, plan, heading, rating, model, effort } or { why } (untouched). `read` may reject.
-async function decide(launch, root, read) {
+async function decide(launch, root, read, list) {
   if (!launch) return { why: 'no typed prompt' }
   const ids = F.idsOf(launch.prompt)
   if (ids.length !== 1) return { why: ids.length ? `the prompt names ${ids.length} ids: ${ids.join(', ')}` : 'the prompt names no block' }
-  const plan = F.planOf(launch)
-  if (!plan) return { why: 'no plan: the prompt names none and the IDE had no .md open', id: ids[0] }
+  let plan = F.planOf(launch)
+  if (!plan) {
+    try { plan = await F.defaultPlan(root, list, read) } catch (e) { plan = null }
+    if (!plan) return { why: 'no plan: the prompt names none, the IDE had no .md open and no milestones/*/*implementation_plan.md reads', id: ids[0] }
+  }
   const path = joinPath(root, plan)
   let text
   try { text = await read(path) } catch (e) { return { why: `the plan does not read: ${path}`, id: ids[0] } }
@@ -162,7 +192,7 @@ async function decision($) {
   if (messages.length >= TRANSCRIPT_CAP) return { why: 'the transcript is past the cap: its first prompt may be cut' }
   const launch = F.launchOf(messages)
   if (!launch) return { why: 'no typed prompt yet' }                 // not kept: the next request looks again
-  const d = await decide(launch, await $.session.root(), p => $.fs.read(p))
+  const d = await decide(launch, await $.session.root(), p => $.fs.read(p), p => $.fs.list(p))
   CACHE.set(sid, d)
   return d
 }
@@ -182,6 +212,12 @@ function out(P, json, obj, lines, ok, why) {
   if (json) P.stdout.write(JSON.stringify({ ...obj, verdict: ok ? 'GO' : 'NO-GO: ' + why }) + '\n')
   else P.stdout.write([...lines, ok ? '=== GO ===' : `=== NO-GO: ${why} ===`].join('\n') + '\n')
   P.exitCode = ok ? 0 : 1
+}
+
+// `$.fs.list`'s shape, from Node: { name, kind, mtimeMs } per entry.
+function listDir(fs, pathm, dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).map(e => ({ name: e.name, kind: e.isDirectory() ? 'dir' : e.isFile() ? 'file' : 'other',
+    mtimeMs: e.isFile() ? fs.statSync(pathm.join(dir, e.name)).mtimeMs : 0, isLink: e.isSymbolicLink() }))
 }
 
 function pluginFiles(source) {
@@ -243,7 +279,7 @@ async function main(P) {
   if (a.cmd === 'explain') {
     if (!a.prompt) return out(P, a.json, { cmd: 'explain' }, [usage], false, 'no --prompt')
     const opened = a.opened ? `<ide_opened_file>The user opened the file ${pathm.resolve(a.opened)} in the IDE.</ide_opened_file>` : ''
-    const d = await decide(F.launchOf([{ role: 'user', text: opened + a.prompt }]), pathm.resolve(a.root || P.cwd()), p => fs.readFileSync(p, 'utf8'))
+    const d = await decide(F.launchOf([{ role: 'user', text: opened + a.prompt }]), pathm.resolve(a.root || P.cwd()), p => fs.readFileSync(p, 'utf8'), p => listDir(fs, pathm, p))
     return out(P, a.json, { cmd: 'explain', ...d }, [
       `explain: switched=${d.model ? 1 : 0}`,
       d.model ? `switch: ${d.id} in ${d.plan} · ${d.rating} · switch -> model=${d.model} level=${d.effort}` : `untouched: ${d.why}`], true)
@@ -256,7 +292,7 @@ async function selftest(P, fs, pathm, os, json) {
   const checks = [], plants = []
   const check = (name, ok) => checks.push([name, !!ok])
   const ROOT = '/w', M9 = 'milestones/m9/m9_implementation_plan.md', M8 = 'milestones/m8/m8_implementation_plan.md'
-  const M7B = 'milestones/m7b/m7b_implementation_plan.md'
+  const M7B = 'milestones/m7b/m7b_implementation_plan.md', M10 = 'milestones/m10/m10_implementation_plan.md'
   const FILES = {
     [`${ROOT}/${M9}`]: [
       '# M9 - fixture plan', '',
@@ -269,10 +305,13 @@ async function selftest(P, fs, pathm, os, json) {
       '## M9-T5 · a gate where the lead plays a part · **BUILD + LEAD go** · Opus 5.5, max · switch · (AFTER M9-T4)', '- Status: TODO', '',
       '## M9-T6 · Closing live walk — **the USER GATE** · Sonnet 5.5, high · switch · (AFTER M9-T5)', '- Status: TODO', '',
       '## M9-T7 · a bold word in the title and a real tag — **the USER GATE** · **JUDGE (+ one JUDGE scribe)** · Opus 5.5, max · switch · (LAST)', '- Status: TODO', '',
-      '## M9-T8 · the ladder\'s lowest rung · **BUILD** · Haiku 5.5, high · switch · (AFTER M9-T7)', '- Status: TODO', ''].join('\n'),
+      '## M9-T8 · the ladder\'s lowest rung · **BUILD** · Haiku 5.5, high · switch · (AFTER M9-T7)', '- Status: TODO', '',
+      '## M9-T9 · the ladder\'s top rung · **JUDGE** · Fable 5.2, xhigh · switch · (LAST)', '- Status: DEFERRED (wake: v13)', ''].join('\n'),
     [`${ROOT}/${M7B}`]: ['# M7b - a letter-suffixed milestone', '',
       '## M7b-T5 · the suffixed block · **BUILD** · Opus 5.5, max · switch · (FIRST)', '- Status: TODO', '',
       '## M7bb-T8 · a heading the plan tool does not read · **BUILD** · Fable 5.1, high · switch · (AFTER M7b-T5)', '- Status: TODO', ''].join('\n'),
+    [`${ROOT}/${M10}`]: ['# M10 - the newest plan, all done', '',
+      '## M10-T1 · a finished block · **BUILD** · Opus 5.5, max · switch · (FIRST)', '- Status: DONE (2026-01-01 10:00)', ''].join('\n'),
     [`${ROOT}/${M8}`]: ['# M8', '', '## M8-T1 · the other plan · **BUILD** · Fable 5.1, high · switch · (FIRST)', '- Status: TODO', ''].join('\n'),
   }
   const user = text => ({ role: 'user', text, toolUses: [] })
@@ -288,6 +327,7 @@ async function selftest(P, fs, pathm, os, json) {
     noswitch: [user(opened(`${ROOT}/${M9}`) + 'read this and do task T2')],
     unmapped: [user(opened(`${ROOT}/${M9}`) + 'read this and do task T3')],
     haiku: [user(opened(`${ROOT}/${M9}`) + 'read this and do task T8')],
+    fable: [user(opened(`${ROOT}/${M9}`) + 'read this and do task T9')],
     nolaunch: [user(opened(`${ROOT}/${M9}`) + 'what does this plan say about tests?'), asst('It says…'), user('ok, do task T1')],
     followup: [user(opened(`${ROOT}/${M9}`) + 'read this and do task T4'), asst('Done.'), user('now do task T1')],
     leadgo: [user(opened(`${ROOT}/${M9}`) + 'read this and do task T5')],
@@ -298,13 +338,30 @@ async function selftest(P, fs, pathm, os, json) {
     suflocal: [user(opened(`${ROOT}/${M7B}`) + 'read this and do task T5')],
     sufbb: [user(opened(`${ROOT}/${M7B}`) + 'read this and do task M7bb-T8')],
     noplan: [user(opened(`${ROOT}/nope.md`) + 'read this and do task T1')],
+    nofile: [user('do task T1')],                                            // no .md named, none open: plan.py's default plan
+    nofileunknown: [user('do task T99')],
+    opened8: [user(opened(`${ROOT}/${M8}`) + 'do task T1')],                  // an open .md beats the default plan
+    lower: [user(opened(`${ROOT}/${M9}`) + 'read this and do task t1')],
+    lowerwhole: [user(opened(`${ROOT}/${M9}`) + 'read this and do task m9-t1')],
+    twocase: [user(opened(`${ROOT}/${M9}`) + 'do task T1 then task t1')],
+    prose: [user(opened(`${ROOT}/${M9}`) + 'read this and do task t1 - you are the task agent, not an orchestrator')],
     capped: Array.from({ length: TRANSCRIPT_CAP }, (_, i) => (i ? asst('…') : user(`Read ${M9} and execute M9-T1`))),
   }
   let n = 0
-  const fake = messages => {
-    const reads = [], sid = `s${++n}`, files = { ...FILES }          // a session's own copy: the lead edits it mid-session
+  const MTIME = { [`${ROOT}/${M10}`]: 400, [`${ROOT}/${M9}`]: 300, [`${ROOT}/${M8}`]: 200, [`${ROOT}/${M7B}`]: 100 }
+  const fake = (messages, own) => {
+    const reads = [], sid = `s${++n}`, files = { ...(own || FILES) }          // a session's own copy: the lead edits it mid-session
+    const list = async dir => {                                               // `$.fs.list`: name, kind, mtimeMs per entry
+      const pre = dir.replace(/\/+$/, '') + '/', seen = new Map()
+      for (const k of Object.keys(files)) if (k.startsWith(pre)) {
+        const rest = k.slice(pre.length), i = rest.indexOf('/')
+        seen.set(i < 0 ? rest : rest.slice(0, i), i < 0 ? { kind: 'file', mtimeMs: MTIME[k] || 1 } : { kind: 'dir', mtimeMs: 0 })
+      }
+      if (!seen.size) throw new Error(`ENOENT ${dir}`)
+      return [...seen].map(([name, e]) => ({ name, ...e, size: 1, isLink: false }))
+    }
     return { reads, files, $: { session: { id: async () => sid, root: async () => ROOT, messages: async () => messages },
-      fs: { read: async p => { reads.push(p); if (!(p in files)) throw new Error(`ENOENT ${p}`); return files[p] } } } }
+      fs: { read: async p => { reads.push(p); if (!(p in files)) throw new Error(`ENOENT ${p}`); return files[p] }, list } } }
   }
   let hook = null
   register((ev, h) => { if (ev === 'turn.step') hook = h })
@@ -319,8 +376,8 @@ async function selftest(P, fs, pathm, os, json) {
   }
   const on = (s, model, effort) => s && s.model === model && s.effort === effort
   const untouched = s => on(s, E.model, E.effort)
-  const probe = async (name, want) => step(fake(S[name]).$).then(s => want ? on(s, ...want) : untouched(s))
-  const SONNET_MED = ['claude-sonnet-5-5', 'medium'], HAIKU = ['claude-haiku-5-5', 'high']
+  const probe = async (name, want, own) => step(fake(S[name], own).$).then(s => want ? on(s, ...want) : untouched(s))
+  const SONNET_MED = ['claude-sonnet-5-5', 'medium'], HAIKU = ['claude-haiku-5-5', 'high'], FABLE = ['claude-fable-5-2', 'xhigh']
 
   check('§14.5 launch prompt -> the rung of M9-T1', await probe('launch', SONNET_MED))
   check("lead's form (IDE plan, local id, after /clear) -> M9-T1's rung, not the fenced copy's or M9-T12's", await probe('lead', SONNET_MED))
@@ -331,6 +388,7 @@ async function selftest(P, fs, pathm, os, json) {
   check('no ` · switch` -> untouched', await probe('noswitch'))
   check('a rung RUNGS lacks (`Haiku 4.5, low`) -> untouched', await probe('unmapped'))
   check('`Haiku 5.5, high` -> claude-haiku-5-5 at high', await probe('haiku', HAIKU))
+  check('`Fable 5.2, xhigh` on a deferred JUDGE block -> claude-fable-5-2 at xhigh', await probe('fable', FABLE))
   check('a type tag that names the lead\'s part (`BUILD + LEAD go`) -> the rung', await probe('leadgo', ['claude-opus-5-5', 'max']))
   check('a tag with a parenthesis and a plus (`JUDGE (+ one JUDGE scribe)`) after a bold title word -> the rung', await probe('boldtitletag', ['claude-opus-5-5', 'max']))
   check('a bold word in the title and no tag -> untouched', await probe('boldtitle'))
@@ -339,6 +397,22 @@ async function selftest(P, fs, pathm, os, json) {
   check('two ids in the launch prompt -> untouched', await probe('twoids'))
   check('a plan that does not read -> untouched, no throw', await probe('noplan'))
   check('a transcript at the cap -> untouched', await probe('capped'))
+  const FABLE51 = ['claude-fable-5-1', 'high']
+  check("no .md named or open -> plan.py's default plan (the newest with open work, not the newest done one)", await probe('nofile', SONNET_MED))
+  check('no .md named or open and the default plan has no heading for the id -> untouched', await probe('nofileunknown'))
+  check('no .md named or open and no plan on disk -> untouched, no throw', await probe('nofile', null, {}))
+  check("an open .md beats the default plan", await probe('opened8', FABLE51))
+  check('a lowercase local id (`t1`) -> the rung', await probe('lower', SONNET_MED))
+  check('a lowercase whole id (`m9-t1`) -> the rung', await probe('lowerwhole', SONNET_MED))
+  check('one id spelt in two cases -> one id, the rung', await probe('twocase', SONNET_MED))
+  check('a lowercase word with no digit after `task` (`the task agent`) is prose, not an id', await probe('prose', SONNET_MED))
+  {
+    const LADDER = [['Fable 5.2, xhigh', 'claude-fable-5-2', 'xhigh'], ['Fable 5.2, high', 'claude-fable-5-2', 'high'], ['Fable 5.1, high', 'claude-fable-5-1', 'high'],
+      ['Opus 5.5, max', 'claude-opus-5-5', 'max'], ['Opus 5.5, xhigh', 'claude-opus-5-5', 'xhigh'], ['Opus 5.5, high', 'claude-opus-5-5', 'high'],
+      ['Sonnet 5.5, high', 'claude-sonnet-5-5', 'high'], ['Sonnet 5.5, medium', 'claude-sonnet-5-5', 'medium'], ['Haiku 5.5, high', 'claude-haiku-5-5', 'high']]
+    check("every rung of this repository's ladder (its `Models:` line) maps to its model and level, and RUNGS holds no other",
+      LADDER.every(([w, m, l]) => on(F.mapRung(w), m, l)) && Object.keys(RUNGS).length === LADDER.length)
+  }
   {
     const f = fake(S.launch)
     const sub = await step(f.$, { ...E, agentId: 'a1' })
@@ -422,9 +496,32 @@ async function selftest(P, fs, pathm, os, json) {
   await plant('the Haiku 5.5 rung dropped from RUNGS', 'mapRung',
     r => r === 'Haiku 5.5, high' ? null : (Object.prototype.hasOwnProperty.call(RUNGS, r) ? { model: RUNGS[r][0], effort: RUNGS[r][1] } : null),
     () => probe('haiku', HAIKU))
+  await plant('the Fable 5.2 rung dropped from RUNGS', 'mapRung',
+    r => r === 'Fable 5.2, xhigh' ? null : (Object.prototype.hasOwnProperty.call(RUNGS, r) ? { model: RUNGS[r][0], effort: RUNGS[r][1] } : null),
+    () => probe('fable', FABLE))
   await plant('a session with no launch prompt switched', 'launchOf',
     msgs => { let o = null; for (const m of msgs) { const x = /opened the file (.+?) in the IDE/.exec(m.text); if (x) o = o || x[1]; const p = stripTags(m.text).trim(); if (m.role === 'user' && F.idsOf(p).length) return { prompt: p, opened: o, raw: m.text } } return null },
     () => probe('nolaunch'))
+  await plant('the default plan taken without the open-work test (the newest, done or not)', 'defaultPlan',
+    async (root, list, read) => { const ds = await list(`${root}/milestones`); let best = null; for (const d of ds) for (const f of await list(`${root}/milestones/${d.name}`)) if (!best || f.mtimeMs > best.m) best = { m: f.mtimeMs, p: `milestones/${d.name}/${f.name}` }; return best && best.p }, () => probe('nofile', SONNET_MED))
+  await plant('no default plan (a launch with no .md open left untouched)', 'defaultPlan', async () => null, () => probe('nofile', SONNET_MED))
+  await plant('the open .md ignored for the default plan', 'planOf', l => { const m = [...new Set(l.prompt.match(/[^\s'"`«»()<>]+\.md\b/g) || [])]; return m.length === 1 ? m[0] : null }, () => probe('opened8', FABLE51))
+  await plant('an id read in capitals only (`t1` untouched)', 'idsOf',
+    p => [...new Set([...p.matchAll(/\b(?:[Tt]ask|[Ee]xecute)\s+([A-Z0-9][\w.-]*)/g)].map(m => m[1].replace(/[.-]+$/, '')))],
+    async () => (await probe('lower', SONNET_MED)) && (await probe('lowerwhole', SONNET_MED)))
+  await plant('a lowercase word after `task` read as an id (`the task agent`)', 'idsOf',
+    p => [...new Set([...p.matchAll(/\b(?:[Tt]ask|[Ee]xecute)\s+([A-Za-z0-9][\w.-]*)/g)].map(m => m[1].toLowerCase().replace(/[.-]+$/, '')))], () => probe('prose', SONNET_MED))
+  await plant('one id in two cases counted as two', 'idsOf',
+    p => [...new Set([...p.matchAll(/\b(?:[Tt]ask|[Ee]xecute)\s+([A-Za-z0-9][\w.-]*)/g)].map(m => m[1].replace(/[.-]+$/, '')).filter(i => /^[A-Z0-9]/.test(i) || /\d/.test(i)))], () => probe('twocase', SONNET_MED))
+  await plant('the heading matched with the case kept', 'headingFor',
+    (text, id) => {
+      const whole = /^\d*M[\d.]+[a-z]?-/.test(id), hits = []
+      for (const line of text.split(/\r?\n/)) { const h = /^## (\d*M[\d.]+[a-z]?)-(\S+) · /.exec(line); if (h && (whole ? `${h[1]}-${h[2]}` === id : h[2] === id)) hits.push(line) }
+      return hits.length === 1 ? hits[0] : null
+    }, async () => (await probe('lower', SONNET_MED)) && (await probe('lowerwhole', SONNET_MED)))
+  await plant('a rung of the ladder mapped to the wrong level', 'mapRung',
+    r => Object.prototype.hasOwnProperty.call(RUNGS, r) ? { model: RUNGS[r][0], effort: r === 'Opus 5.5, max' ? 'xhigh' : RUNGS[r][1] } : null,
+    () => probe('leadgo', ['claude-opus-5-5', 'max']))
   await plant('the local id resolved in another plan than the opened one', 'planOf',
     l => (/(\S+_implementation_plan\.md)/.exec(l.raw) || [])[1] || l.opened, () => probe('lead', SONNET_MED))
 
@@ -460,7 +557,7 @@ async function selftest(P, fs, pathm, os, json) {
 
   const failed = checks.filter(c => !c[1])
   const red = plants.filter(p => p[1]).length
-  const ok = checks.length > 0 && !failed.length && red === plants.length && plants.length === 13
+  const ok = checks.length > 0 && !failed.length && red === plants.length && plants.length === 22
   out(P, json, { cmd: 'selftest', checks: checks.length, failed: failed.map(c => c[0]), plants_red: red, plants: plants.length }, [
     `selftest: checks=${checks.length} passed=${checks.length - failed.length} failed=${failed.length} · plants red ${red}/${plants.length}`,
     ...failed.map(c => `  FAIL ${c[0]}`)], ok, failed.length ? `${failed.length} failed` : 'a plant stayed green')

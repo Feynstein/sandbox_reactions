@@ -1,0 +1,120 @@
+M0-TH-adopt-b start 2026-11-30T20:02:05-05:00 on laserax-ai
+extracted: 13 - refused: 0
+=== GO ===
+== pre-swap list 2026-11-30T20:02:16-05:00
+ui_remnant        regex   1 command                       expected 6 · paths 14 · plants 1  - the remnant's ring (contract §0.5 [M0-D138], §4.2's Centre, §4.6; M0-D138): crates/sr-app/src/ui/remnant.rs - from core collapse on, the ring around each remnant's centre as a view model, no GPU and no window: the ring's centre on the remnant's own cell through `Zoom::cell_at` at z = 1 (the world's centre, an off-centre cell and both corners) and at z = 8 (centred on it and off it, at 1, 1.5 and 2 points per pixel, never where z = 1 would put it), none for a remnant the zoomed view does not show, none with no remnant, ringed for core_collapse, supernova, neutron_star and black_hole only (no ring before core collapse, nor around a white dwarf), the radius the same on screen at every z, and the readout's `star.remnant` line byte-exact under the fate or ending of a ringed star and absent otherwise. The bin's own unit tests, `ui::remnant::remnant_tests` (cpu.sh's --bin mode); a main-sequence star's no ring through the real Tracker is `ui_star`'s. NOT PROVEN by a case: the painter's ring on the window (the supernova is not reached by a capture under 10 minutes; M0-D138's Verify 2). Plant remnant-ring-unzoomed (the ring placed by z = 1's mapping, the zoom ignored).
+ui_inspect        regex   1 command                       expected 9 · paths 15 · plants 1  - the right panel's cell inspector (contract §3.1, §4.1, §4.6, §4.12; M0-T93b): crates/sr-app/src/ui/right.rs - the engine's reply for the hovered cell read as the panel shows it: the mix (up to three species of at least 0.5 % by mass, the largest share first, equal shares in species order), inspect.temperature (translated to kelvins as the star readout does), inspect.density, inspect.speed with Mach = |u| / sqrt(2 Pi / Sigma) (a hand value in thin gas, the pressure law's), inspect.vacuum below sigma_vac, inspect.empty outside the world (D6), each line byte-exact with §4.12's inspector numbers (scientific below 0.001 and from 100,000, three significant digits); and the Asker that keeps one request in flight while the cursor hovers every frame (120 frames, the frame time printed), the latest cell asked after each reply, nothing asked off the world. The bin's own unit tests, `ui::right::inspect_tests` (cpu.sh's --bin mode); the panel drawn and the hover on the window are `capture`'s `actions` (the hover action). The plan spells the scope `ui-inspect`; R17 makes it `ui_inspect`. Plant inspect-mix-four (a fourth species listed).
+smoke: none · logs: milestones/m0/logs · jobs: min(CPUs, 8) · anchor: tools/pb/verify.anchor.json · 3 skip class(es) · this box: laserax-ai
+list: 97 scopes · 97 runnable · 0 placeholder(s) · 0 NOT RUN · 97 with paths · 97 with plants
+=== GO ===
+== annex selftests in scratch 2026-11-30T20:02:32-05:00
+plan.py rc=0 3s :: selftest: checks=361 failed=0 warnings=0 · plants=104 === GO === 
+content_gate.py rc=0 0s :: checks: 87 · passed: 87 · failed: 0 === GO === 
+rung_record.py rc=0 3s :: prices: 64 cells, 64 checked === GO === 
+launch.py rc=0 4s :: SKIP a windowless sleeper whose soft taskkill is refused: Windows only - NOT RUN, owed on a Windows box === GO === 
+review_page.py rc=0 4s :: checks 54 · passed 54 · failed 0 · skipped 0 === GO === 
+status_page.py rc=0 4s :: checks 53 · passed 53 · failed 0 === GO === 
+plants.py rc=0 0s :: checks: 45 · failed: 0 · not run: 0 · plants: 8 · red: 8 · 0.05 s === GO === 
+reconnect.py rc=0 25s :: checks: 17 · failed: 0 · plants: 10 · red: 10 · s: 25.2 === GO === 
+capture_web.py rc=0 9s :: selftest: passed=209 · failed=0 · not_run=6 · plants_red=122/122 === GO === 
+switch.mjs rc=0 0s :: selftest: checks=64 passed=64 failed=0 · plants red 22/22 === GO === 
+capture_web.mjs rc=0 2s :: selftest: checks=131 · failed=0 · plants=68 · live=0 · seconds=2.42 === GO === 
+scratch_copy.sh rc=1 0s :: files=0 · dest=- === NO-GO: usage: scratch_copy.sh <src> <dest> [--also-exclude <name>]… === 
+scratch_copy.sh rc=0 :: checks=53 · passed=53 · failed=0 === GO === 
+verify.py rc=0 35s :: selftest: checks=730 · failed=0 · plants=307/307 red === GO === 
+== swap 2026-11-30T20:05:09-05:00
+swapped plan.py
+swapped verify.py
+swapped launch.py
+swapped review_page.py
+swapped capture_web.mjs
+swapped status_page.py
+swapped scratch_copy.sh
+swapped content_gate.py
+swapped rung_record.py
+swapped switch.mjs
+swapped capture_web.py
+swapped plants.py
+swapped reconnect.py
+== swapped selftests in place 2026-11-30T20:05:09-05:00
+plan.py rc=0 :: selftest: checks=361 failed=0 warnings=0 · plants=104 === GO === 
+content_gate.py rc=0 :: checks: 87 · passed: 87 · failed: 0 === GO === 
+rung_record.py rc=0 :: prices: 64 cells, 64 checked === GO === 
+launch.py rc=0 :: SKIP a windowless sleeper whose soft taskkill is refused: Windows only - NOT RUN, owed on a Windows box === GO === 
+review_page.py rc=0 :: checks 54 · passed 54 · failed 0 · skipped 0 === GO === 
+status_page.py rc=0 :: checks 53 · passed 53 · failed 0 === GO === 
+plants.py rc=0 :: checks: 45 · failed: 0 · not run: 0 · plants: 8 · red: 8 · 0.05 s === GO === 
+reconnect.py rc=0 :: checks: 17 · failed: 0 · plants: 10 · red: 10 · s: 25.2 === GO === 
+capture_web.py rc=0 :: selftest: passed=209 · failed=0 · not_run=6 · plants_red=122/122 === GO === 
+switch.mjs rc=0 :: === GO ===
+capture_web.mjs rc=0 :: === GO ===
+scratch_copy.sh rc=0 :: checks=53 · passed=53 · failed=0 === GO === 
+verify.py rc=0 :: selftest: checks=730 · failed=0 · plants=307/307 red === GO === 
+== post-swap list 2026-11-30T20:06:44-05:00
+== Verify 4 lint 2026-11-30T20:09:03-05:00
+lint: checks=999 failed=0 warnings=6 · blocks=483 · flow_rows=483 · verify_fences=2 · history=0 · flow=per-task · header=605/600 · pipeline=9/60 · budgets=Rules · plan=3802/4000 · ladder=8 rungs
+WARN: M0-TJ1: `Read:` names milestones/m0/reports/lives.md whole (677 lines > 500) - name a section or a line range
+WARN: M0-T101: `Read:` names milestones/m0/reports/lives.md whole (677 lines > 500) - name a section or a line range
+WARN: M0-T111: `Read:` names milestones/m0/reports/lives.md whole (677 lines > 500) - name a section or a line range
+WARN: M0-T112: `Read:` names milestones/m0/reports/lives.md whole (677 lines > 500) - name a section or a line range
+WARN: M0-TD: `Read:` names milestones/m0/reports/lives.md whole (677 lines > 500) - name a section or a line range
+WARN: `Deliver:` items no Verify step names (write `→ Verify <n>`, a step the block has, or `→ none — <why>`): M0-D233 1 · M0-D234 3 · M0-T101 1 · M0-T108 1 · M0-T109 1 · M0-T124 3 · M0-T110 1 · M0-T111 1 · M0-T112 1 · M0-T115 1
+=== GO ===
+== Verify 4 lint rerun 2026-11-30T20:09:20-05:00
+lint: checks=999 failed=0 warnings=6 · blocks=483 · flow_rows=483 · verify_fences=2 · history=0 · flow=per-task · header=605/600 · pipeline=9/60 · budgets=Rules · plan=3802/4000 · ladder=8 rungs
+WARN: M0-TJ1: `Read:` names milestones/m0/reports/lives.md whole (677 lines > 500) - name a section or a line range
+WARN: M0-T101: `Read:` names milestones/m0/reports/lives.md whole (677 lines > 500) - name a section or a line range
+WARN: M0-T111: `Read:` names milestones/m0/reports/lives.md whole (677 lines > 500) - name a section or a line range
+WARN: M0-T112: `Read:` names milestones/m0/reports/lives.md whole (677 lines > 500) - name a section or a line range
+WARN: M0-TD: `Read:` names milestones/m0/reports/lives.md whole (677 lines > 500) - name a section or a line range
+WARN: `Deliver:` items no Verify step names (write `→ Verify <n>`, a step the block has, or `→ none — <why>`): M0-D233 1 · M0-D234 1 · M0-T101 1 · M0-T108 1 · M0-T109 1 · M0-T124 3 · M0-T110 1 · M0-T111 1 · M0-T112 1 · M0-T115 1
+=== GO ===
+== Verify 4 lint rerun 2 2026-11-30T20:10:12-05:00
+lint: checks=999 failed=0 warnings=6 · blocks=483 · flow_rows=483 · verify_fences=2 · history=0 · flow=per-task · header=605/600 · pipeline=9/60 · budgets=Rules · plan=3804/4000 · ladder=8 rungs
+WARN: M0-TJ1: `Read:` names milestones/m0/reports/lives.md whole (677 lines > 500) - name a section or a line range
+WARN: M0-T101: `Read:` names milestones/m0/reports/lives.md whole (677 lines > 500) - name a section or a line range
+WARN: M0-T111: `Read:` names milestones/m0/reports/lives.md whole (677 lines > 500) - name a section or a line range
+WARN: M0-T112: `Read:` names milestones/m0/reports/lives.md whole (677 lines > 500) - name a section or a line range
+WARN: M0-TD: `Read:` names milestones/m0/reports/lives.md whole (677 lines > 500) - name a section or a line range
+WARN: `Deliver:` items no Verify step names (write `→ Verify <n>`, a step the block has, or `→ none — <why>`): M0-T101 1 · M0-T108 1 · M0-T109 1 · M0-T124 3 · M0-T110 1 · M0-T111 1 · M0-T112 1 · M0-T115 1
+=== GO ===
+== claim 2026-11-30T20:10:17-05:00
+tools_selftest  13/0/0      91.07 s  GO
+plan_lint       999/0/0      0.11 s  GO
+tools_selftest · refused (`tools_selftest`: plant `tools-selftest-scratch` stale - tests/plants/tools-selftest-scratch.patch: its anchor - the old lines of tools/pb/scratch_copy.sh @@ -12,7 +12,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now; plant `tools-selftest-box-list` stale - tests/plants/tools-selftest-box-list.patch: its anchor - the old lines of tools/pb/verify.py @@ -499,7 +499,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now; plant `tools-selftest-arms-at-once` stale - tests/plants/tools-selftest-arms-at-once.patch: its anchor - the old lines of tools/pb/verify.py @@ -1700,7 +1700,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now; plant `tools-selftest-sigint` stale - tests/plants/tools-selftest-sigint.patch: its anchor - the old lines of tools/pb/verify.py @@ -4891,7 +4891,6 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now; plant `redarm-runs-clean` stale - tests/plants/tools-selftest-redarm-runs-clean.patch: its anchor - the old lines of tools/pb/verify.py @@ -2529,7 +2529,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now; plant `redarm-stale-record` stale - tests/plants/tools-selftest-redarm-stale-record.patch: its anchor - the old lines of tools/pb/verify.py @@ -1718,7 +1718,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now; plant `guard` stale - tests/plants/tools-selftest-guard.patch: its anchor - the old lines of tools/pb/verify.py @@ -920,7 +920,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now; plant `progress-step` stale - tests/plants/tools-selftest-progress.patch: its anchor - the old lines of tools/pb/verify.py @@ -241,7 +241,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now)
+FLAG oracle: tools/pb/capture_web.mjs changed since M0-TH-adopt-b's start - a test, case or check M0-TH-adopt-b's Deliver: does not name
+FLAG oracle: tools/pb/capture_web.py changed since M0-TH-adopt-b's start - a test, case or check M0-TH-adopt-b's Deliver: does not name
+FLAG oracle: tools/pb/content_gate.py changed since M0-TH-adopt-b's start - a test, case or check M0-TH-adopt-b's Deliver: does not name
+FLAG oracle: tools/pb/launch.py changed since M0-TH-adopt-b's start - a test, case or check M0-TH-adopt-b's Deliver: does not name
+FLAG oracle: tools/pb/plan.py changed since M0-TH-adopt-b's start - a test, case or check M0-TH-adopt-b's Deliver: does not name
+FLAG oracle: tools/pb/plants.py changed since M0-TH-adopt-b's start - a test, case or check M0-TH-adopt-b's Deliver: does not name
+FLAG oracle: tools/pb/reconnect.py changed since M0-TH-adopt-b's start - a test, case or check M0-TH-adopt-b's Deliver: does not name
+FLAG oracle: tools/pb/review_page.py changed since M0-TH-adopt-b's start - a test, case or check M0-TH-adopt-b's Deliver: does not name
+FLAG oracle: tools/pb/rung_record.py changed since M0-TH-adopt-b's start - a test, case or check M0-TH-adopt-b's Deliver: does not name
+FLAG oracle: tools/pb/scratch_copy.sh changed since M0-TH-adopt-b's start - a test, case or check M0-TH-adopt-b's Deliver: does not name
+FLAG oracle: tools/pb/status_page.py changed since M0-TH-adopt-b's start - a test, case or check M0-TH-adopt-b's Deliver: does not name
+FLAG oracle: tools/pb/switch.mjs changed since M0-TH-adopt-b's start - a test, case or check M0-TH-adopt-b's Deliver: does not name
+logs: milestones/m0/logs/M0-TH-adopt-b.<scope>.log · record: loop_times.jsonl · tree a6309e682bf6+93c5ad67c6a8
+anchor: 23 path×scope entries moved by this run
+anchor: 446 paths checked · 521 skipped (3 classes) · 3 never checked · 1 stale · 57 unclassified · 0 owed · 450 covered of 1028 visible
+uncommitted: 30 path(s) not committed (16 changed, 14 untracked)
+tools_selftest · plant tools-selftest-scratch · stale - tests/plants/tools-selftest-scratch.patch: its anchor - the old lines of tools/pb/scratch_copy.sh @@ -12,7 +12,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+tools_selftest · plant tools-selftest-box-list · stale - tests/plants/tools-selftest-box-list.patch: its anchor - the old lines of tools/pb/verify.py @@ -499,7 +499,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+tools_selftest · plant tools-selftest-arms-at-once · stale - tests/plants/tools-selftest-arms-at-once.patch: its anchor - the old lines of tools/pb/verify.py @@ -1700,7 +1700,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+tools_selftest · plant tools-selftest-sigint · stale - tests/plants/tools-selftest-sigint.patch: its anchor - the old lines of tools/pb/verify.py @@ -4891,7 +4891,6 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+tools_selftest · plant redarm-runs-clean · stale - tests/plants/tools-selftest-redarm-runs-clean.patch: its anchor - the old lines of tools/pb/verify.py @@ -2529,7 +2529,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+tools_selftest · plant redarm-stale-record · stale - tests/plants/tools-selftest-redarm-stale-record.patch: its anchor - the old lines of tools/pb/verify.py @@ -1718,7 +1718,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+tools_selftest · plant guard · stale - tests/plants/tools-selftest-guard.patch: its anchor - the old lines of tools/pb/verify.py @@ -920,7 +920,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+tools_selftest · plant progress-step · stale - tests/plants/tools-selftest-progress.patch: its anchor - the old lines of tools/pb/verify.py @@ -241,7 +241,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+FAILED:
+  redarm tools_selftest: `tools_selftest`: plant `tools-selftest-scratch` stale - tests/plants/tools-selftest-scratch.patch: its anchor - the old lines of tools/pb/scratch_copy.sh @@ -12,7 +12,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now; plant `tools-selftest-box-list` stale - tests/plants/tools-selftest-box-list.patch: its anchor - the old lines of tools/pb/verify.py @@ -499,7 +499,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now; plant `tools-selftest-arms-at-once` stale - tests/plants/tools-selftest-arms-at-once.patch: its anchor - the old lines of tools/pb/verify.py @@ -1700,7 +1700,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now; plant `tools-selftest-sigint` stale - tests/plants/tools-selftest-sigint.patch: its anchor - the old lines of tools/pb/verify.py @@ -4891,7 +4891,6 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now; plant `redarm-runs-clean` stale - tests/plants/tools-selftest-redarm-runs-clean.patch: its anchor - the old lines of tools/pb/verify.py @@ -2529,7 +2529,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now; plant `redarm-stale-record` stale - tests/plants/tools-selftest-redarm-stale-record.patch: its anchor - the old lines of tools/pb/verify.py @@ -1718,7 +1718,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now; plant `guard` stale - tests/plants/tools-selftest-guard.patch: its anchor - the old lines of tools/pb/verify.py @@ -920,7 +920,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now; plant `progress-step` stale - tests/plants/tools-selftest-progress.patch: its anchor - the old lines of tools/pb/verify.py @@ -241,7 +241,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+  tools_selftest · plant tools-selftest-scratch · stale - tests/plants/tools-selftest-scratch.patch: its anchor - the old lines of tools/pb/scratch_copy.sh @@ -12,7 +12,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+  tools_selftest · plant tools-selftest-box-list · stale - tests/plants/tools-selftest-box-list.patch: its anchor - the old lines of tools/pb/verify.py @@ -499,7 +499,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+  tools_selftest · plant tools-selftest-arms-at-once · stale - tests/plants/tools-selftest-arms-at-once.patch: its anchor - the old lines of tools/pb/verify.py @@ -1700,7 +1700,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+  tools_selftest · plant tools-selftest-sigint · stale - tests/plants/tools-selftest-sigint.patch: its anchor - the old lines of tools/pb/verify.py @@ -4891,7 +4891,6 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+  tools_selftest · plant redarm-runs-clean · stale - tests/plants/tools-selftest-redarm-runs-clean.patch: its anchor - the old lines of tools/pb/verify.py @@ -2529,7 +2529,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+  tools_selftest · plant redarm-stale-record · stale - tests/plants/tools-selftest-redarm-stale-record.patch: its anchor - the old lines of tools/pb/verify.py @@ -1718,7 +1718,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+  tools_selftest · plant guard · stale - tests/plants/tools-selftest-guard.patch: its anchor - the old lines of tools/pb/verify.py @@ -920,7 +920,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+  tools_selftest · plant progress-step · stale - tests/plants/tools-selftest-progress.patch: its anchor - the old lines of tools/pb/verify.py @@ -241,7 +241,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+verify: 1012 passed, 0 failed, 0 skipped · 2/2 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 36.46 s + loop 0.23 s · mode claim · jobs 8 · box laserax-ai · python 3.12.3 · load 0.68->1.1 · base: M0-TH-adopt-b's start 2026-11-30T20:01:50-05:00
+=== NO-GO: redarm tools_selftest: `tools_selftest`: plant `tools-selftest-scratch` stale - tests/plants/tools-selftest-scratch.patch: its anchor - the old lines of tools/pb/scratch_copy.sh @@ -12,7 +12,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now; plant `tools-selftest-box-list` stale - tests/plants/tools-selftest-box-list.patch: its anch... ===

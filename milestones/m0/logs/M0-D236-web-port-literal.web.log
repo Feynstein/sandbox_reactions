@@ -1,0 +1,29 @@
+== 2026-11-30T20:50:13-05:00 web[ready-held] · task M0-D236-web-port-literal · box laserax-ai :: bash tests/web/check.sh {case}
+-- web[ready-held] · exit=1 · 0.42 s
+web: died before ready, exit 1 (log /home/ybelanger/private/sandbox_reactions/milestones/m0/logs/M0-D236-web-port-literal.launch.web.log)
+services: 1, ready: 0
+FAIL web: died before ready, exit 1 (log /home/ybelanger/private/sandbox_reactions/milestones/m0/logs/M0-D236-web-port-literal.launch.web.log)
+=== NO-GO: 1 failure(s) ===
+# port 47840 held by a process we did not start - not reusing it, took 47841
+$ python3 -m http.server 47840 --bind 127.0.0.1 --directory web/dist
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/lib/python3.12/http/server.py", line 1314, in <module>
+    test(
+  File "/usr/lib/python3.12/http/server.py", line 1261, in test
+    with ServerClass(addr, HandlerClass) as httpd:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socketserver.py", line 457, in __init__
+    self.server_bind()
+  File "/usr/lib/python3.12/http/server.py", line 1308, in server_bind
+    return super().server_bind()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/server.py", line 136, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/usr/lib/python3.12/socketserver.py", line 473, in server_bind
+    self.socket.bind(self.server_address)
+OSError: [Errno 98] Address already in use
+web ready-held: launch.py start web did not end GO
+=== NO-GO: launch.py start web did not end GO ===
+

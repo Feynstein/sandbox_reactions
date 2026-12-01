@@ -9,7 +9,7 @@ failures/warnings only when non-zero, `=== GO ===` / `=== NO-GO: <reason> ===` d
 counts, exit 0 / 1, `--json` behind a flag.  A refusal writes nothing and says so; a wrong call
 prints the right one.
 
-The calls: show · status · close · handoff · flag · append · move · stub · register · lint ·
+The calls: show · status · close · handoff · flag · append · file-d · move · stub · register · lint ·
 header · selftest.  The ones a task makes sit in the plan's Repo facts (PLAYBOOK §14.1).
 """
 from __future__ import annotations
@@ -17,7 +17,9 @@ from __future__ import annotations
 import argparse
 import contextlib
 import datetime
+import difflib
 import glob
+import importlib.util
 import io
 import json
 import os
@@ -28,6 +30,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import traceback
 
 try:                      # POSIX advisory locks
     import fcntl
@@ -120,11 +123,12 @@ CALLS = {
     "handoff": 'handoff <ID> --text "<handoff>"   (or --file <md>)',
     "flag": 'flag <ID> "<text>" --from <ID>',
     "append": 'append <block.md> --after <ID> [--goal "<one line>"]',
+    "file-d": 'file-d <D.md> --above <ID> [--goal "<one line>"]',
     "move": "move <ID> --after <ID2>",
     "stub": "stub <ID>... --by <ID> [--archive <file>]",
     "register": 'register --set "<Key>=<value>"...',
-    "lint": "lint [--budget-header 600] [--budget-pipeline 60] [--tc-margin 100]",
-    "header": "header [--budget-header 600] [--budget-pipeline 60]",
+    "lint": "lint [--budget-header 600] [--budget-pipeline 60] [--tc-margin 100]   (default: the Rules' `Header budget: <h> / <p>`)",
+    "header": "header [--budget-header 600] [--budget-pipeline 60]   (default: the Rules' `Header budget: <h> / <p>`)",
     "selftest": "selftest",
 }
 REMOVED = {"dt": "`dt` left with the D:T count (v12 §2.3: D per task is read from git by the audits)"}
@@ -137,6 +141,17 @@ def read_text(path):
     text = raw.decode("utf-8")
     nl = "\r\n" if "\r\n" in text else "\n"
     return text.replace("\r\n", "\n"), nl
+
+
+def mixed_endings(raw):
+    """Both a CRLF and a bare LF ending in these bytes: no one ending to preserve - read, never written (L-19)."""
+    crlf = raw.count(b"\r\n")
+    return 0 < crlf < raw.count(b"\n")
+
+
+def mixed_refusal(path):
+    return ("%s mixes CRLF and LF line endings - read, never written (a write would re-end every line): give "
+            "the whole file one ending, then re-run" % path)
 
 
 class PlanWriteError(OSError):
@@ -218,6 +233,10 @@ def _drop(tmp):
 
 
 def write_text(path, text, nl):
+    if os.path.exists(path):          # L-19: the archive too - checked before a byte is written
+        with open(path, "rb") as fh:
+            if mixed_endings(fh.read()):
+                raise PlanWriteError(mixed_refusal(path))
     data = text.replace("\n", nl).encode("utf-8")
     folder = os.path.dirname(os.path.abspath(path)) or "."
     fd, tmp = tempfile.mkstemp(dir=folder, prefix=".pbplan.", suffix=".tmp")
@@ -233,7 +252,7 @@ def write_text(path, text, nl):
 
 
 LOCK_TIMEOUT_S = float(os.environ.get("PB_PLAN_LOCK_TIMEOUT", "20") or 20)
-WRITE_CMDS = ("status", "close", "handoff", "flag", "append", "move", "stub", "register")
+WRITE_CMDS = ("status", "close", "handoff", "flag", "append", "file-d", "move", "stub", "register")
 
 
 def lock_path_for(path):
@@ -673,6 +692,23 @@ def rating_seg(seg):
     return s in ROLE_WORDS or s == SWITCH or bool(r and not r[2])
 
 
+def heading_title(heading):
+    """The heading's title (§3.2): the text between `## <ID> · ` and ` · **<TYPE>**` - a bare `·`
+    inside it (`B·S`) and a spaced one are the title's, never a field separator (L-25).  With no
+    type tag, the segments up to the rating, the switch or the order clause."""
+    m = BLOCK_RE.match(heading)
+    rest = heading[m.end():] if m else ""
+    if not rest.startswith(" · "):
+        return None
+    tag = type_tag(rest)
+    if tag:
+        t = rest[3:tag.start()]
+        return (t[:-3] if t.endswith(" · ") else t).strip() or None
+    segs = rest[3:].split(" · ")
+    at = next((k for k in range(1, len(segs)) if segs[k].startswith("(") or rating_seg(segs[k])), len(segs))
+    return " · ".join(segs[:at]).strip() or None
+
+
 def heading_rating(heading):
     """(rating, switch) from a heading (§3.2): the segment right after the type tag when it reads
     `<model>, <level>` or a role word, else None; `switch` True when ` · switch` sits right after
@@ -710,99 +746,20 @@ def rating_error(bid, heading, ladder):
     return None
 
 
-# §0 and §11: the rating pass's refresh trigger, in a plan with a ladder only.  A carried flag counts
-# on a BUILD block still to run - CHECK, PLAN, MOVE and a `LEAD go` are pinned by the rubric, a flag
-# there moves no rating - when its `[<from>, <date>]` stamp (bold and a backticked id read through)
-# is later than the register's `Model ratings: <date> by <id>` line - one stamped that day was there
-# for the pass to read; an unstamped flag counts only while the register has no such line - a pass
-# read it, after that it is history, still named in the lint's WARN.  At the Rules' `Rating refresh:
-# <n> flags` (default 5) the lint is red until a rating pass is TODO or IN PROGRESS - the header
-# budget's TC<n> shape.
+# §0 and §11 (v13, DEC-7): a rating pass fires on the lead's word or at a gate, never on a count of carried
+# flags - the lint counts none, `flag` and `header` print none.  A plan's Rules may still carry v12's
+# `Rating refresh: <n> flags`: read as history (named on the lint's HISTORY line), never counted or red.
 REFRESH_RE = re.compile(r"Rating refresh:\**\s*(\d+)\s*flags?\b")
-REFRESH_DEFAULT = 5
-FLAG_STAMP_RE = re.compile(r"(?:^|·)\s*(?:\*\*)?\[`?([^\[\],`]+)`?, (\d{4}-\d{2}-\d{2})\]")
-LEAD_GO_RE = re.compile(r"\bLEAD go\b")
-NO_FLAGS = ("", "none", "-", "—", "n/a")
-RATINGS_KEY = "Model ratings"
 
 
-def carried_flags(text):
-    """One entry per flag of a `Carried flags:` field: (from, date) for each stamp, which opens a
-    flag; None for text before the first stamp (or a field with none) - one hand-typed flag."""
-    t = (text or "").strip()
-    stamps = list(FLAG_STAMP_RE.finditer(t))
-    lead = (t[:stamps[0].start()] if stamps else t).strip(" ·\t\r\n")
-    return ([None] if lead.casefold() not in NO_FLAGS else []) + [(m.group(1).strip(), m.group(2)) for m in stamps]
-
-
-def flag_moves_rating(b, kept):
-    """True when a carried flag can move the block's rating (§0's rubric): a BUILD by §0's id table
-    or its `Kind kept:` line, never a `LEAD go` - rule (2) pins it to `(gate)`."""
-    typed = id_type(b.id)
-    kind = kept.get(b.id) or (typed[0][0] if typed and len(typed[0]) == 1 else None)
-    return kind == "BUILD" and not any(LEAD_GO_RE.search(m.group(1)) for m in TAG_RE.finditer(b.heading))
-
-
-class Refresh:
-    """The refresh trigger's reading: the threshold, the window, the flags it counts, the pass
-    pending (a TODO or IN PROGRESS `TM<n>`), and whether it fires."""
-
-    def __init__(self, plan):
-        self.threshold, self.since, self.by, self.counted, self.unstamped = REFRESH_DEFAULT, None, None, [], []
-        span = plan.section("## Rules")
-        for i in range(*span) if span else ():
-            m = None if plan.mask[i] else REFRESH_RE.search(plan.lines[i])
-            if m:
-                self.threshold = int(m.group(1))
-                break
-        span = plan.section("## Pipeline state")
-        for i in range(*span) if span else ():
-            if not plan.mask[i] and register_key(plan.lines[i]) == RATINGS_KEY:
-                val = plan.lines[i].split(":", 1)[1]
-                d, by = DATE_RE.search(val), re.search(r"\bby\s+(.+?)\s*$", val)
-                self.since, self.by = (d.group(0) if d else None), (by.group(1) if by else None)
-                break
-        states = {b.id: block_state(b) for b in plan.blocks}
-        self.pending = next((b.id for b in plan.blocks if re.match(r"TM\d", id_tail(b.id))
-                             and states[b.id] in ("TODO", "IN PROGRESS")), None)
-        kept = kinds_kept(plan)
-        for b in plan.blocks:
-            if states[b.id] in FINISHED or not flag_moves_rating(b, kept):
-                continue
-            for stamp in carried_flags(b.field_text("Carried flags")):
-                if stamp is None:
-                    self.unstamped.append(b.id)
-                if self.since is None or (stamp is not None and stamp[1] > self.since):
-                    self.counted.append(b.id)
-        self.count = len(self.counted)
-        self.fires = self.count >= self.threshold and not self.pending
-        self.anchor = self.next_id = None
-        if self.fires:
-            # It runs next, after a pending TC<n> (§0): after that, else after the block in progress,
-            # else after the block before the first TODO.
-            tc = [b.id for b in plan.blocks if re.match(r"TC\d", id_tail(b.id)) and states[b.id] == "TODO"]
-            busy = [b.id for b in plan.blocks if states[b.id] == "IN PROGRESS"]
-            todo = [k for k, b in enumerate(plan.blocks) if states[b.id] == "TODO"]
-            self.anchor = (tc or busy or [plan.blocks[max(todo[0] - 1, 0)].id if todo else plan.blocks[-1].id])[0]
-            nums = [int(m.group(1)) for b in plan.blocks for m in [re.match(r"TM(\d+)$", id_tail(b.id))] if m]
-            span = plan.section("## Pipeline state")
-            for i in range(*span) if span else ():
-                m = re.search(r"\bTM=(\d+)", plan.lines[i]) if register_key(plan.lines[i]) == "Counters" else None
-                nums += [int(m.group(1))] if m else []
-            self.next_id = "%s-TM%d" % (self.anchor.split("-", 1)[0], max(nums + [0]) + 1)
-
-    def window(self):
-        return ("since `%s: %s by %s`" % (RATINGS_KEY, self.since, self.by or "?") if self.since
-                else "with no dated `%s:` line in the register (every flag counted)" % RATINGS_KEY)
-
-    def call(self, plan):
-        return '%s --plan %s append <%s block.md> --after %s --goal "Rating pass - %d carried flags"' % (
-            PROG, plan.path, self.next_id, self.anchor, self.count)
-
-    def red(self, plan):
-        return ("rating refresh: %d carried flag(s) on open BUILD blocks %s reach `Rating refresh: %d flags` and no TM<n> "
-                "is pending - file the rating pass (§14.3's TM<n> template, rated), it runs next: %s"
-                % (self.count, self.window(), self.threshold, self.call(plan)))
+def refresh_history(plan):
+    """The Rules' v12 `Rating refresh: <n> flags` entry, or None: a line the lint reads as history."""
+    span = plan.section("## Rules")
+    for i in range(*span) if span else ():
+        m = None if plan.mask[i] else REFRESH_RE.search(plan.lines[i])
+        if m:
+            return m.group(0)
+    return None
 
 
 def section_span(lines, prefix, limit, mask=None):
@@ -896,6 +853,12 @@ def set_cell(cs, idx, value):
 
 
 # ------------------------------------------------------------------------- verdict
+def counts_line(name, checks, nfails, nwarns, counts=()):
+    """The one counts line every call prints (and `show` stores in the task's baseline record)."""
+    return "%s: checks=%d failed=%d warnings=%d%s" % (name, checks, nfails, nwarns,
+                                                        "".join(" · %s=%s" % kv for kv in counts))
+
+
 def verdict(name, checks, fails, warns=(), payload=None, as_json=False, refused=False, counts=(), history=""):
     """The §4 Rule 4 shape; `history` - what the lint read as history - is one `HISTORY:` line, never a failure."""
     if as_json:
@@ -904,9 +867,7 @@ def verdict(name, checks, fails, warns=(), payload=None, as_json=False, refused=
                           "warns": list(warns), "refused": bool(refused), "history": history,
                           "counts": dict(counts), "data": payload or {}}, indent=1))
     else:
-        print("%s: checks=%d failed=%d warnings=%d%s" % (
-            name, checks, len(fails), len(warns),
-            "".join(" · %s=%s" % kv for kv in counts)))
+        print(counts_line(name, checks, len(fails), len(warns), counts))
         if history:
             print("HISTORY: " + history)
         for f in fails:
@@ -929,6 +890,8 @@ class Plan:
     def __init__(self, path):
         self.path = path
         text, self.nl = read_text(path)
+        with open(path, "rb") as fh:          # L-19: read, never written
+            self.mixed = mixed_endings(fh.read())
         load_delay()
         self.lines = text.split("\n")
         self.reparse()
@@ -1098,42 +1061,35 @@ def cmd_flag(plan, a):
     else:
         plan.lines[b.status_index() + 1:b.status_index() + 1] = ["- Carried flags: " + entry[2:].strip()]
     saved = plan.save_if([])
-    counts, warns, payload = [], [], {"id": a.id}
-    if saved and plan.ladder:
-        # §0: the running count against the plan's threshold, so the filer who tips it sees the call.
-        rf = Refresh(plan)
-        counts, payload["refresh"] = [("refresh", "%d/%d" % (rf.count, rf.threshold))], [rf.count, rf.threshold]
-        if rf.fires:
-            warns.append(rf.red(plan))
-    return verdict("flag", 1, [], warns, payload=payload, as_json=a.json, refused=not saved, counts=counts)
+    # v13 (DEC-7): no count of carried flags - a flag fires no rating pass, so `flag` prints none.
+    return verdict("flag", 1, [], payload={"id": a.id}, as_json=a.json, refused=not saved)
 
 
-def cmd_append(plan, a):
-    anchor = plan.block(a.after)
-    if not anchor:
-        return verdict("append", 1, [no_block(plan, a.after, "anchor block")], as_json=a.json, refused=True)
-    if not os.path.isfile(a.block):
-        return verdict("append", 1, ["no block file %s - nothing to append" % a.block],
-                       as_json=a.json, refused=True)
+def read_new_block(plan, call, path, as_json):
+    """The block file a filing call reads: (a refusal verdict, None) or (None, (id, body, status line, warns)).
+    Shared by `append` and `file-d`: the heading, a fresh id, a Status of §3.3's set, the type written from
+    §0's table when the heading has none, and - once the header holds a ladder - a rung of it."""
+    def refuse(why):
+        return verdict(call, 1, [why], as_json=as_json, refused=True), None
+    if not os.path.isfile(path):
+        return refuse("no block file %s - nothing to %s" % (path, "append" if call == "append" else "file"))
     try:
-        text, _ = read_text(a.block)
+        text, _ = read_text(path)
     except (OSError, UnicodeDecodeError) as exc:
-        return verdict("append", 1, ["cannot read %s: %s" % (a.block, exc)],
-                       as_json=a.json, refused=True)
+        return refuse("cannot read %s: %s" % (path, exc))
     body = [l.rstrip() for l in text.strip("\n").split("\n")]
     m = BLOCK_RE.match(body[0])
     if not m:
-        return verdict("append", 1, ["%s does not start with a `## <ID> · <title> · **<TYPE>**` heading"
-                                     % a.block], as_json=a.json, refused=True)
+        return refuse("%s does not start with a `## <ID> · <title> · **<TYPE>**` heading" % path)
     new_id = m.group(1)
     if plan.block(new_id):
-        return verdict("append", 1, ["id %s is already in the plan" % new_id], as_json=a.json, refused=True)
+        return refuse("id %s is already in the plan" % new_id)
     first = next((l for l in body[1:] if l.strip()), "")
     why = status_error(first.split(":", 1)[1]) if first.startswith("- Status:") else \
         "the block's first line is not `- Status:`"
     if why:
-        return verdict("append", 1, ["%s: %s" % (new_id, why)], as_json=a.json, refused=True)
-    checks, fails, warns = 0, [], []
+        return refuse("%s: %s" % (new_id, why))
+    warns = []
     # §0: the type follows the id - written from the table when the heading has none.
     typed = id_type(new_id)
     if not TAG_RE.search(body[0]):
@@ -1150,7 +1106,71 @@ def cmd_append(plan, a):
     if plan.ladder and rated(new_id):
         why = rating_error(new_id, body[0], plan.ladder)
         if why:
-            return verdict("append", 1, [why], as_json=a.json, refused=True)
+            return refuse(why)
+    return None, (new_id, body, first, warns)
+
+
+def new_flow_row(plan, cs, body, new_id, goal, order, status):
+    """The Flow row of a filed block, rendered from the row `cs` it is laid out like."""
+    bold = TAG_RE.search(body[0])
+    out = [" " for _ in cs] or [" ", " ", " ", " ", " "]
+    for k, name in enumerate(c.strip().lower() for c in plan.flow.head):
+        if k >= len(out):
+            out.append(" ")
+        if name in ("task", "id", "block"):
+            out[k] = " %s " % new_id
+        elif name in ("type", "stance", "role", "model", "who"):
+            out[k] = " %s " % (bold.group(1) if bold else "")
+        elif name == "goal":
+            out[k] = " %s " % (goal or heading_title(body[0]) or new_id)
+        elif name == "order":
+            out[k] = " %s " % order
+        elif name == "status":
+            out[k] = " %s " % status.split(":", 1)[1].strip()
+    return render_row(out)
+
+
+def bump_counter(plan, new_id):
+    """`<class>=<n>` +1 on the Pipeline state's Counters line, in place (no line moves). A split mints
+    no number. Returns (counts, line index or None, the class letters, split) - `counts` False when a
+    number was due and the line holds no such counter."""
+    tail = id_tail(new_id)
+    letters = re.match(r"^[A-Z]+", tail)
+    split = split_of(tail, [id_tail(b.id) for b in plan.blocks])
+    if not letters or split:
+        return True, None, letters.group(0) if letters else "", split
+    span = plan.section("## Pipeline state")
+    if span:
+        for i in range(*span):
+            if plan.lines[i].startswith("- Counters:"):
+                pat = re.compile(r"(?<![A-Za-z])%s=(\d+)" % re.escape(letters.group(0)))
+                mm = pat.search(plan.lines[i])
+                if mm:
+                    plan.lines[i] = pat.sub("%s=%d" % (letters.group(0), int(mm.group(1)) + 1),
+                                            plan.lines[i], count=1)
+                    return True, i, letters.group(0), split
+                break
+    return False, None, letters.group(0), split
+
+
+def counter_fix(plan, letters, call):
+    # A hard refusal that writes nothing, NOT a warning that lands the block: `lint` has
+    # no counter check, so a warning here would rot unseen.
+    return ("no `%s=<n>` counter in the `- Counters:` line of the Pipeline state - "
+            "nothing was written; add it first, e.g. `%s --plan %s register "
+            "--set \"Counters=<the whole line> · %s=0\"`, then re-run this %s"
+            % (letters, PROG, plan.path, letters, call))
+
+
+def cmd_append(plan, a):
+    anchor = plan.block(a.after)
+    if not anchor:
+        return verdict("append", 1, [no_block(plan, a.after, "anchor block")], as_json=a.json, refused=True)
+    refusal, got = read_new_block(plan, "append", a.block, a.json)
+    if refusal:
+        return refusal
+    new_id, body, first, warns = got
+    checks, fails = 0, []
     at = anchor.last                  # above the anchor's trailer, which stays last (§10's banner)
     if anchor.trailer:
         warns.append(above_trailer(new_id, anchor))
@@ -1161,57 +1181,157 @@ def cmd_append(plan, a):
     row = plan.flow.row_for(a.after) if per_task else None
     if row:
         idx, cs = row
-        bold = TAG_RE.search(body[0])
-        parts = [p.strip() for p in body[0].split("·")]
-        goal = a.goal or (parts[1] if len(parts) > 1 else new_id)
-        out = [" " for _ in cs] or [" ", " ", " ", " ", " "]
-        for k, name in enumerate(c.strip().lower() for c in plan.flow.head):
-            if k >= len(out):
-                out.append(" ")
-            if name in ("task", "id", "block"):
-                out[k] = " %s " % new_id
-            elif name in ("type", "stance", "role", "model", "who"):
-                out[k] = " %s " % (bold.group(1) if bold else "")
-            elif name == "goal":
-                out[k] = " %s " % goal
-            elif name == "order":
-                out[k] = " AFTER %s " % a.after
-            elif name == "status":
-                out[k] = " %s " % first.split(":", 1)[1].strip()
-        plan.lines[idx + 1:idx + 1] = [render_row(out)]
+        plan.lines[idx + 1:idx + 1] = [new_flow_row(plan, cs, body, new_id, a.goal, "AFTER %s" % a.after, first)]
         checks += 1
     elif per_task:
         fails.append("anchor %s has no Flow row - a block with no row would be a partial file; "
                      "nothing was written" % a.after)
-    tail = id_tail(new_id)
-    letters = re.match(r"^[A-Z]+", tail)
-    split = split_of(tail, [id_tail(b.id) for b in plan.blocks])
+    counted, _, letters, split = bump_counter(plan, new_id)
     if letters and not split:
-        span = plan.section("## Pipeline state")
-        bumped = False
-        if span:
-            for i in range(*span):
-                if plan.lines[i].startswith("- Counters:"):
-                    pat = re.compile(r"(?<![A-Za-z])%s=(\d+)" % re.escape(letters.group(0)))
-                    mm = pat.search(plan.lines[i])
-                    if mm:
-                        plan.lines[i] = pat.sub("%s=%d" % (letters.group(0), int(mm.group(1)) + 1),
-                                                plan.lines[i], count=1)
-                        bumped = True
-                    break
         checks += 1
-        if not bumped:
-            # A hard refusal that writes nothing, NOT a warning that lands the block: `lint` has
-            # no counter check, so a warning here would rot unseen.
-            fails.append("no `%s=<n>` counter in the `- Counters:` line of the Pipeline state - "
-                         "nothing was written; add it first, e.g. `%s --plan %s register "
-                         "--set \"Counters=<the whole line> · %s=0\"`, then re-run this append"
-                         % (letters.group(0), PROG, plan.path, letters.group(0)))
+        if not counted:
+            fails.append(counter_fix(plan, letters, "append"))
     saved = plan.save_if(fails)
     return verdict("append", checks, fails, warns, payload={"id": new_id, "after": a.after,
                                                             "split": split},
                    as_json=a.json, refused=not saved,
                    counts=[("flow", plan.flow.kind), ("flow_row", "written" if row and saved else "none")])
+
+
+BLOCKED_D_RE = re.compile(r"^BLOCKED-(D[0-9][A-Za-z0-9.]*(?:\s*[,·+&]\s*D[0-9][A-Za-z0-9.]*)*)")
+
+
+def blocked_by(status_text):
+    """The D tails a `BLOCKED-D<n>[, D<m>…]` status names, else []."""
+    m = BLOCKED_D_RE.match(status_text.strip().lstrip("*`").strip())
+    return re.findall(r"D[0-9][A-Za-z0-9.]*", m.group(1)) if m else []
+
+
+def blocker_block(plan, finder, tail):
+    """The block `BLOCKED-<tail>` names, in the finder's milestone: the one whose id is `<prefix>-<tail>`."""
+    prefix = finder.id[:len(finder.id) - len(id_tail(finder.id))]
+    return plan.block(prefix + tail)
+
+
+STRAY = "PB_PLAN_TEST_STRAY"          # test seams of `file-d`: a byte written elsewhere, the Flow row left below
+ROW_BELOW = "PB_PLAN_TEST_ROW_BELOW"
+
+
+def blocks_line(body, finder_id):
+    """The D's body with its `- Blocks:` line naming the finder: (body, refusal or None). An absent line is
+    added under the Status line; a placeholder or `nothing` is replaced; a line already naming the finder
+    stays; one naming another block is refused (the D would block two)."""
+    out, hit = list(body), None
+    for i, l in enumerate(out):
+        if l.startswith("- Blocks:"):
+            hit = i
+            break
+    if hit is None:
+        at = next(i for i, l in enumerate(out) if l.startswith("- Status:")) + 1
+        out.insert(at, "- Blocks: %s" % finder_id)
+        return out, None
+    rest = out[hit].split(":", 1)[1].strip()
+    head, sep, tail = rest.partition(" · ")
+    head = head.strip()
+    if head == finder_id:
+        return out, None
+    if head.lower() in ("nothing", "none", "") or head.startswith("<"):
+        out[hit] = "- Blocks: %s%s%s" % (finder_id, sep, tail)
+        return out, None
+    return out, "the D's `- Blocks:` line names %s, not %s - one D blocks one block; fix the file first" % (head, finder_id)
+
+
+def cmd_file_d(plan, a):
+    """R40 / §5 E1: a D that blocks its finder goes above the finder's block, and the finder goes
+    `BLOCKED-D<n>` - the D's block, its Flow row, the finder's Status line and Flow cell and the D counter, one write."""
+    call = "file-d"
+    finder = plan.block(a.above)
+    if not finder:
+        return verdict(call, 1, [no_block(plan, a.above, "finder block")], as_json=a.json, refused=True)
+    refusal, got = read_new_block(plan, call, a.block, a.json)
+    if refusal:
+        return refusal
+    new_id, body, first, warns = got
+    tail = id_tail(new_id)
+
+    def refuse(why):
+        return verdict(call, 1, [why], as_json=a.json, refused=True)
+    if not re.match(r"^D[0-9]", tail):
+        return refuse("%s is no D (D<n>) - only a defect that blocks its finder is filed above it; any other "
+                      "block: %s %s" % (new_id, PROG, CALLS["append"]))
+    if finder.state not in ("TODO", "IN PROGRESS", "BLOCKED"):
+        return refuse("%s is %s - a D blocks a block still to run (TODO · IN PROGRESS · BLOCKED-D<n>)"
+                      % (finder.id, finder.state or "stateless"))
+    held = blocked_by(finder.status_text) if finder.state == "BLOCKED" else []
+    if finder.state == "BLOCKED" and not held:
+        return refuse("%s is `%s` - not BLOCKED-D<n>; set it TODO or IN PROGRESS first (%s %s)"
+                      % (finder.id, finder.status_text, PROG, CALLS["status"]))
+    per_task = plan.flow.kind == "per-task"
+    frow = plan.flow.row_for(finder.id) if per_task else None
+    if per_task and not frow:
+        return refuse("finder %s has no Flow row - a block with no row would be a partial file; nothing was written"
+                      % finder.id)
+    body, why = blocks_line(body, finder.id)
+    if why:
+        return refuse("%s: %s" % (new_id, why))
+    before = list(plan.lines)
+    o_status, o_start = finder.status_index(), finder.start
+    prev = next((b for b in reversed(plan.blocks) if b.start < o_start), None)
+    # 1. the in-place writes (no line moves): the counter, the finder's Status and Flow cell
+    counted, o_counter, letters, split = bump_counter(plan, new_id)
+    if not counted:
+        return refuse(counter_fix(plan, letters, call))
+    status = "BLOCKED-" + ", ".join(held + [tail])
+    checks, fails, final = edit_status(plan, finder.id, status, a)
+    checks += 1
+    if fails:
+        return verdict(call, checks, fails, as_json=a.json, refused=True)
+    # 2. the two inserts, the later position first so each keeps its original index
+    block_lines = body + [""]
+    o_row, cs = (frow[0], frow[1]) if frow else (None, None)
+    row_line = None
+    if frow:
+        order = "AFTER %s" % prev.id if prev else "FIRST"
+        row_line = new_flow_row(plan, cs, body, new_id, a.goal, order, first)
+    row_at = o_row + (1 if os.environ.get(ROW_BELOW) else 0) if frow else None
+    ops = [(o_start, block_lines)] + ([(row_at, [row_line])] if frow else [])
+    ops.sort(key=lambda t: -t[0])
+    for at, lines in ops:
+        plan.lines[at:at] = lines
+    checks += 1
+    # 3. the write touches the new D, the finder's Status and its Flow cell, the two Flow rows and the counter - a
+    #    byte elsewhere is refused, and so is a Flow row left below its finder's
+    sizes = {o_start: len(block_lines)}
+    if frow:
+        sizes[row_at] = 1
+
+    def shifted(at):
+        return at + sum(n for k, n in sizes.items() if k < at)
+    final_ins = {j for at, n in sizes.items() for j in range(shifted(at), shifted(at) + n)}
+    if os.environ.get(STRAY):
+        k = next(i for i, l in enumerate(plan.lines) if i not in final_ins and l.startswith("## Rules"))
+        plan.lines[k] += " "
+    rest = [l for i, l in enumerate(plan.lines) if i not in final_ins]
+    allowed = {o_status, o_counter if o_counter is not None else -1}
+    if frow:
+        allowed.add(o_row)
+    stray = [i + 1 for i, (x, y) in enumerate(zip(before, rest)) if x != y and i not in allowed]
+    if len(rest) != len(before) or stray:
+        return refuse("the write would touch more than the new D, the finder's Status and the two Flow rows "
+                      "(line %s) - nothing was written" % (", ".join(map(str, stray[:3])) or "count"))
+    if frow:
+        f_row = o_row + sum(n for k, n in sizes.items() if k <= o_row)
+        if shifted(row_at) >= f_row:
+            return refuse("%s's Flow row would stand below %s's (line %d) - the plan would not run top to "
+                          "bottom; nothing was written" % (new_id, finder.id, f_row + 1))
+    plan.reparse()
+    got_d, got_f = plan.block(new_id), plan.block(finder.id)
+    if not got_d or not got_f or got_d.start >= got_f.start or blocked_by(got_f.status_text)[-1:] != [tail]:
+        return refuse("the D did not land above %s as BLOCKED-%s - nothing was written" % (finder.id, tail))
+    saved = plan.save_if([])
+    return verdict(call, checks, [], warns, payload={"id": new_id, "above": finder.id, "status": final},
+                   as_json=a.json, refused=not saved,
+                   counts=[("flow", plan.flow.kind), ("flow_row", "written" if frow and saved else "none")])
 
 
 def cmd_move(plan, a):
@@ -1256,8 +1376,47 @@ def cmd_move(plan, a):
                    refused=not saved)
 
 
+ARCHIVE_PART_RE = re.compile(r"^plan_archive_(\d+)\.md$")
+ARCHIVE_PAST = 800            # a part past about this many lines is full: the next stub's WARN names the next part
+STUB_BY_FIX = "pass --by <ID> or set PB_TASK=<ID> - the call: %s %s" % (PROG, CALLS["stub"])
+
+
+def archive_parts(plan_path):
+    """The archive parts beside the plan, newest first: `plan_archive_<n>.md` by its number, then
+    `plan_archive.md` - part 1, and the index once a later part exists (§2.6)."""
+    home = os.path.dirname(os.path.abspath(plan_path))
+    parts = sorted(((int(m.group(1)), n) for n in os.listdir(home) for m in [ARCHIVE_PART_RE.match(n)] if m),
+                   reverse=True)
+    return [os.path.join(home, n) for _, n in parts] + [os.path.join(home, "plan_archive.md")]
+
+
+def archive_for(plan_path, name):
+    """The archive a `stub` writes to: a bare `--archive` name beside the plan, whatever the working folder; a
+    name with a folder as given; none: the newest part beside the plan, else `plan_archive.md`."""
+    if name:
+        return name if os.path.dirname(name) else os.path.join(os.path.dirname(os.path.abspath(plan_path)), name)
+    return archive_parts(plan_path)[0]
+
+
+def next_part(archive):
+    """The part after `archive`: `plan_archive.md` and `plan_archive_<n>.md` are parts 1 and n."""
+    m = ARCHIVE_PART_RE.match(os.path.basename(archive))
+    return "plan_archive_%d.md" % ((int(m.group(1)) if m else 1) + 1)
+
+
+def is_stub(b):
+    """A block already stubbed: a `- Full block:` field, or `· archived by` on its Status line (an old stub's
+    heading state has neither and reads as the block it is)."""
+    return bool(b.field("Full block")) or " · archived by " in b.status_line
+
+
 def cmd_stub(plan, a):
-    archive = a.archive or os.path.join(os.path.dirname(plan.path), "plan_archive.md")
+    if not a.by:
+        a.by = os.environ.get("PB_TASK", "").strip()
+    if not a.by:
+        print("stub: 0 lines moved - no signer; the archive and the plan are untouched")
+        return verdict("stub", 1, ["a stub is signed: " + STUB_BY_FIX], as_json=a.json, refused=True)
+    archive = archive_for(plan.path, a.archive)
     checks, fails, moved, picked = 0, [], 0, []
     # Phase 1 - resolve and check every id BEFORE a single byte moves: the archive is
     # append-only, so archiving id #1 and then failing on id #2 would leave a block in the
@@ -1270,6 +1429,9 @@ def cmd_stub(plan, a):
             continue
         if b.state not in STUBBABLE:
             fails.append("%s is %s - only %s may be stubbed" % (bid, b.state, "/".join(STUBBABLE)))
+            continue
+        if is_stub(b):
+            fails.append("%s is already a stub - never stub a stub (its block is in the archive, `- Full block:`)" % bid)
             continue
         picked.append((bid, b.body))
     if fails:
@@ -1298,6 +1460,11 @@ def cmd_stub(plan, a):
     # under the stub, where it sat, with its blanks.
     rel = os.path.relpath(os.path.abspath(archive), os.path.dirname(os.path.abspath(plan.path)))
     kept, warns = 0, []
+    part_lines = len(after.splitlines())
+    if part_lines > ARCHIVE_PAST:
+        warns.append("%s holds %d lines, past ~%d: start %s (`stub --archive %s`) - it is then the newest part, "
+                     "and this one stays as it is" % (os.path.basename(archive), part_lines, ARCHIVE_PAST,
+                                                     next_part(archive), next_part(archive)))
     for bid, _ in picked:
         b = plan.block(bid)
         hs = b.field("Handoff")
@@ -1370,6 +1537,9 @@ def key_error(key, val):
     return None
 
 
+RULE_RE = re.compile(r"^ {0,3}([-*_])(?:[ \t]*\1){2,}[ \t]*$")     # a markdown rule: `---`, `***`, `___`
+
+
 def edit_register(plan, pairs):
     """Rewrites register rows in memory: (checks, fails, warns, counts)."""
     span = plan.section("## Pipeline state")
@@ -1407,12 +1577,22 @@ def edit_register(plan, pairs):
             end = hi
             while end > lo and not plan.lines[end - 1].strip():
                 end -= 1
+            # A rule closing the section is not a register row: the new row goes above it, after
+            # the last row (L-26).
+            if end - 1 > lo and RULE_RE.match(plan.lines[end - 1]):
+                end -= 1
+                while end > lo and not plan.lines[end - 1].strip():
+                    end -= 1
             plan.lines[end:end] = ["%s %s" % (want, val.strip())]
             hi += 1
             appended += 1
             warns.append("appended a new register row `- %s:` - there was no such key" % key)
         else:
-            plan.lines[hit] = "%s %s" % (want, val.strip())
+            end = hit + 1                  # L-20: the row's indented continuation lines are the row's
+            while end < hi and plan.lines[end].strip() and plan.lines[end][:1] in " \t":
+                end += 1
+            plan.lines[hit:end] = ["%s %s" % (want, val.strip())]
+            hi -= end - hit - 1
             replaced += 1
     plan.reparse()
     return checks, fails, warns, [("set", len(pairs)), ("replaced", replaced), ("appended", appended)]
@@ -1466,6 +1646,12 @@ def baseline_line(plan_path, task, tools_dir=None):
     the track's (OPT-F), with the root its `logs_dir` fits to the plan's own `logs/`. A plan outside the
     project the tools sit in (a fixture, another checkout) records nothing: the start would write into a tree
     that is not the plan's."""
+    return start_record(plan_path, task, tools_dir)[0]
+
+
+def start_record(plan_path, task, tools_dir=None):
+    """`baseline_line`'s run, and where it landed: (the line, the record's path or None, True when this call
+    wrote the start - `verify.py start` printed `written`, not `kept`)."""
     tools = os.path.abspath(tools_dir or os.path.dirname(os.path.abspath(__file__)))
     root = os.path.dirname(os.path.dirname(tools))
     verify, manifest = os.path.join(tools, "verify.py"), os.path.join(tools, "verify.json")
@@ -1485,7 +1671,7 @@ def baseline_line(plan_path, task, tools_dir=None):
                 why = ("no folder above the plan makes %s's `logs_dir` the plan's own logs/" % name if not fits
                        else "%d folders above the plan fit %s's `logs_dir`" % (len(fits), name))
             else:
-                root, args = fits[0], ["--manifest", track, "--root", fits[0]]
+                root, args, manifest = fits[0], ["--manifest", track, "--root", fits[0]], track
     if why is None:
         try:
             run = subprocess.run([sys.executable, verify, "start", "--task", task] + args, cwd=root,
@@ -1493,12 +1679,73 @@ def baseline_line(plan_path, task, tools_dir=None):
             out = run.stdout.decode("utf-8", "replace").splitlines()
             line = next((x for x in out if x.startswith("baseline: ")), None)
             if run.returncode == 0 and line:
-                return line
+                written = any(x.startswith("start: ") and " · written" in x for x in out)
+                return line, record_path(root, manifest, task), written
             reason = next((x for x in reversed(out) if x.startswith("=== NO-GO")), "exit %d" % run.returncode)
             why = "verify.py start: " + reason.strip("= ")
         except (OSError, subprocess.SubprocessError) as exc:
             why = "verify.py start: %s" % exc
-    return "baseline: not recorded - " + why
+    return "baseline: not recorded - " + why, None, False
+
+
+# §4 Rule 1's trial (v12): the start read's own counts line, kept in the task's baseline record beside
+# `verify.py start`'s fields, so the next bump's keep test reads every task's `show:` line, not the six a
+# terminal kept.  One `show` key, written by the first `show` that finds none - the launch's when the same
+# call wrote the start - and never rewritten.  A record with no such key (any start written before) is read
+# as before: `read_show` answers None, never a refusal, and `verify.py` reads a record by `task` and `files`.
+SHOW_KEY = "show"
+
+
+def now_stamp():
+    return datetime.datetime.now().astimezone().isoformat(timespec="seconds")
+
+
+def record_path(root, manifest, task):
+    """<root>/<the manifest's logs_dir>/.baseline/<task>.json - where `verify.py start` writes - or None."""
+    try:
+        with open(manifest, encoding="utf-8") as fh:
+            man = json.load(fh)
+    except (OSError, ValueError):
+        return None
+    logs = man.get("logs_dir", "logs") if isinstance(man, dict) else None
+    return os.path.join(root, logs, ".baseline", task + ".json") if isinstance(logs, str) and logs else None
+
+
+def read_record(path, task):
+    """The baseline record at `path` as `verify.py` reads one (a dict with `files` and its `task`), or None."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            rec = json.load(fh)
+    except (OSError, ValueError, TypeError):
+        return None
+    return rec if isinstance(rec, dict) and isinstance(rec.get("files"), dict) and rec.get("task") == task else None
+
+
+def read_show(path, task):
+    """The `show` entry a record holds - {"line", "fields", "ts", "with_start"} - or None: no record, or a
+    record written before the field existed, read as before."""
+    rec = read_record(path, task) if path else None
+    got = rec.get(SHOW_KEY) if rec else None
+    return got if isinstance(got, dict) and isinstance(got.get("line"), str) else None
+
+
+def store_show(path, task, line, fields, with_start):
+    """Writes the `show` entry into the task's record once: 'stored', 'kept' (one is there) or 'not stored -
+    <why>'. The record's other keys are left byte for byte as `verify.py` wrote them, the write atomic."""
+    rec = read_record(path, task) if path else None
+    if rec is None:
+        return "not stored - no baseline record of %s" % task
+    if read_show(path, task) is not None:
+        return "kept"
+    rec[SHOW_KEY] = {"line": line, "fields": fields, "ts": now_stamp(), "with_start": bool(with_start)}
+    tmp = path + ".tmp"
+    try:
+        with open(tmp, "w", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec, ensure_ascii=False))
+        os.replace(tmp, path)
+    except OSError as exc:
+        return "not stored - %s" % exc
+    return "stored"
 
 
 def cmd_show(plan, a):
@@ -1519,17 +1766,50 @@ def cmd_show(plan, a):
     while body and not body[-1].strip():
         body.pop()
     text = "\n".join(head + [""] + body)
-    base = baseline_line(plan.path, b.id)
+    base, rec, written = start_record(plan.path, b.id)
+    counts = [("header", len(head)), ("flow_left_out", left_out), ("block", len(body)), ("total", len(head) + 1 + len(body))]
+    fields = dict([("checks", 2), ("failed", 0), ("warnings", 0)] + counts)
+    stored = store_show(rec, b.id, counts_line("show", 2, 0, 0, counts), fields, written) if rec else "not stored - " + base
     if not a.json:
         print(text)
         print()
         print(base)
-    return verdict("show", 2, [], payload={"id": b.id, "text": text, "baseline": base} if a.json else {"id": b.id},
-                   as_json=a.json, counts=[("header", len(head)), ("flow_left_out", left_out),
-                                           ("block", len(body)), ("total", len(head) + 1 + len(body))])
+    return verdict("show", 2, [], payload={"id": b.id, "text": text, "baseline": base, "stored": stored}
+                   if a.json else {"id": b.id}, as_json=a.json, counts=counts)
+
+
+BUDGET_DEFAULTS = (600, 60)
+PLAN_MARK = 4000          # §2.4: a plan past this many lines closes its milestone at the next gate
+
+
+def plan_size(plan):
+    """The plan's line count as `wc -l` reads it (the split's empty last element is no line)."""
+    return len(plan.lines) - (1 if plan.lines and plan.lines[-1] == "" else 0)
+BUDGET_RE = re.compile(r"Header budget:\**\s*(\d+)(?:\s*\**\s*/\s*(\d+))?")
+
+
+def budgets(plan, a):
+    """Each budget from its flag, else the Rules' `Header budget: <h> / <p>` line (bold read, the pipeline
+    figure optional, a line inside a fence skipped, the first one wins), else §A.1's 600 / 60.  Sets
+    a.budget_header and a.budget_pipeline; returns where each came from, printed on the counts line:
+    `flag`, `Rules` or `default`, or `<header's>/<pipeline's>` when the two differ (§A.1)."""
+    span, got = plan.section("## Rules"), None
+    for i in range(*span) if span else ():
+        m = None if plan.mask[i] else BUDGET_RE.search(plan.lines[i])
+        if m:
+            got = m.groups()
+            break
+    src = []
+    for k, attr in enumerate(("budget_header", "budget_pipeline")):
+        ruled = got[k] if got else None
+        src.append("flag" if getattr(a, attr) is not None else "Rules" if ruled else "default")
+        if getattr(a, attr) is None:
+            setattr(a, attr, int(ruled) if ruled else BUDGET_DEFAULTS[k])
+    return src[0] if src[0] == src[1] else "/".join(src)
 
 
 def cmd_header(plan, a):
+    src = budgets(plan, a)
     rows, total = [], plan.header_end
     for name in HEADER_SECTIONS:
         span = plan.section(name)
@@ -1540,10 +1820,6 @@ def cmd_header(plan, a):
             print("%-20s %4d lines%s" % (name, n, "" if n else "   (absent)"))
         print("header total       %5d / %d lines" % (total, a.budget_header))
         print("pipeline state     %5d / %d lines" % (pipeline, a.budget_pipeline))
-    rf = Refresh(plan) if plan.ladder else None
-    if rf and not a.json:
-        print("rating refresh     %5d / %d flags%s" % (rf.count, rf.threshold, "   (fires: no TM<n> pending)"
-                                                     if rf.fires else ""))
     fails = []
     if total > a.budget_header:
         fails.append("header %d > budget %d" % (total, a.budget_header))
@@ -1551,11 +1827,10 @@ def cmd_header(plan, a):
         fails.append("Pipeline state %d > budget %d" % (pipeline, a.budget_pipeline))
     if any(n == 0 for _, n in rows):
         fails.append("missing header section(s): %s" % ", ".join(n for n, c in rows if c == 0))
-    return verdict("header", len(rows) + 2, fails, payload={"header": total, "pipeline": pipeline,
-                                                            "refresh": [rf.count, rf.threshold] if rf else None},
+    return verdict("header", len(rows) + 2, fails, payload={"header": total, "pipeline": pipeline},
                    as_json=a.json, counts=[("header", "%d/%d" % (total, a.budget_header)),
-                                           ("pipeline", "%d/%d" % (pipeline, a.budget_pipeline))]
-                   + ([("refresh", "%d/%d" % (rf.count, rf.threshold))] if rf else []))
+                                           ("pipeline", "%d/%d" % (pipeline, a.budget_pipeline)), ("budgets", src),
+                                           ("plan", "%d/%d" % (plan_size(plan), PLAN_MARK))])
 
 
 def phase_of(lines, idx):
@@ -1567,7 +1842,11 @@ def phase_of(lines, idx):
 
 SECTION_RE = re.compile(r"§|:\d|#L\d|\b(?:lines?|rows?|sections?|part|cell|heading|head|tail|range)\b", re.I)
 PATH_RE = re.compile(r"[\w./-]*\w\.[A-Za-z]{1,5}(?![\w/])")
-MAPPED_RE = re.compile(r"→|\bnone\s+[—-]|\bVerify\s*\d|\bV\d\b")
+# A `Deliver:` map is `→ Verify <steps>` or `→ none — <why>`, read outside code spans (§3.2); the lint warns on an
+# item with neither, and never fails a plan for it (DEC-12).
+VERIFY_MAP_RE = re.compile(r"→\s*Verify\s+(\d+(?:(?:\s*,\s*(?:and\s+)?|\s+and\s+|\s*&\s*|\s*[–-]\s*)\d+)*)")
+NONE_MAP_RE = re.compile(r"→\s*none\s+[—–-]")
+STEP_RE = re.compile(r"^[ \t]*(?:- Verify:[ \t]*)?(\d+)[.)][ \t]")
 
 
 def file_lines(plan, tok, cache):
@@ -1604,22 +1883,80 @@ def whole_reads(plan, b, cache):
     return out
 
 
+def code_spans(t):
+    """[(start, end)] of the inline code spans in `t`: a run of n backticks opens one and the next run
+    of exactly n closes it; a run with no closer is text (CommonMark), so it guards nothing."""
+    runs, out, k = [m.span() for m in re.finditer(r"`+", t)], [], 0
+    while k < len(runs):
+        n = runs[k][1] - runs[k][0]
+        j = next((j for j in range(k + 1, len(runs)) if runs[j][1] - runs[j][0] == n), None)
+        if j is None:
+            k += 1
+        else:
+            out.append((runs[k][0], runs[j][1]))
+            k = j + 1
+    return out
+
+
+def deliver_items(text):
+    """A `Deliver:` field's items: split at `; ` and ` · ` outside code spans, so a contract literal
+    quoted in backticks (`a · b`) stays one item; bullets and line breaks split nothing."""
+    t = " ".join(text.split())
+    spans, out, last = code_spans(t), [], 0
+    for m in re.finditer(r"\s·\s|;\s", t):
+        if not any(s <= m.start() < e for s, e in spans):
+            out.append(t[last:m.start()])
+            last = m.end()
+    return [x.strip() for x in out + [t[last:]] if x.strip()]
+
+
+def verify_steps(b):
+    """The numbers of a block's `Verify:` steps: its numbered items outside a fence, one written on
+    its fence's opening line (`  1. ```) included; a Verify with no numbered item is one step."""
+    span, steps = b.field("Verify"), set()
+    for i in range(*span) if span else ():
+        m = STEP_RE.match(b._lines[i])
+        if m and (not b._mask[i] or OPEN_RE.match(b._lines[i])):
+            steps.add(int(m.group(1)))
+    return steps or {1}
+
+
+def map_steps(listed):
+    """The steps a map's list names: `1, 2` and `1 and 3` each one, a range `1–3` every step in it."""
+    out, prev, rng = set(), None, False
+    for tok in re.findall(r"\d+|[–-]", listed):
+        if not tok.isdigit():
+            rng = True
+            continue
+        n = int(tok)
+        out.update(range(min(prev, n), max(prev, n) + 1) if rng and prev is not None else (n,))
+        prev, rng = n, False
+    return out
+
+
+def item_mapped(item, steps):
+    """An item is mapped by `→ Verify <n>` whose every step the block has, or by `→ none — <why>`,
+    each outside code spans: a bare arrow states a result, and `→ Verify 9` on a two-step block
+    names no step (§3.2)."""
+    kept, last = [], 0
+    for s, e in code_spans(item):
+        kept.append(item[last:s])
+        last = e
+    t = " ".join(kept + [item[last:]])
+    named = [map_steps(m.group(1)) for m in VERIFY_MAP_RE.finditer(t)]
+    if any(not ns <= steps for ns in named):
+        return False
+    return bool(named) or NONE_MAP_RE.search(t) is not None
+
+
 def unmapped_deliver(b):
-    """The `Deliver:` items no Verify step names: an item is mapped by `→ <step>` / `none - <why>`,
-    or by a Verify step naming one of its files or backticked terms (§3.2)."""
+    """The `Deliver:` items no Verify step names (§3.2): each item needs a map of its own,
+    `→ Verify <n>` or `→ none — <why>` (item_mapped); a Verify that is `none` asks for none."""
     dtext, vtext = b.field_text("Deliver"), b.field_text("Verify")
     if dtext is None or vtext is None or re.match(r"\s*\"?none\b", vtext, re.I):
         return []
-    out = []
-    for item in [x.strip() for x in re.split(r"\s·\s|;\s", " ".join(dtext.split())) if x.strip()]:
-        if MAPPED_RE.search(item):
-            continue
-        toks = re.findall(r"`([^`]+)`", item) + PATH_RE.findall(item)
-        names = {t.strip() for t in toks} | {os.path.basename(t.strip().rstrip("/")) for t in toks}
-        if any(len(n) >= 4 and n in vtext for n in names):
-            continue
-        out.append(item)
-    return out
+    steps = verify_steps(b)
+    return [item for item in deliver_items(dtext) if not item_mapped(item, steps)]
 
 
 def repeated_lines(plan, blocks):
@@ -1654,6 +1991,7 @@ FLOW_WORDS = {"prose": "prose, no table", "phase-table": "a phase table", "none"
 
 
 def cmd_lint(plan, a):
+    src = budgets(plan, a)
     fails, warns, checks = [], [], 0
     L = plan.lines
     fence_counts = {}
@@ -1684,6 +2022,14 @@ def cmd_lint(plan, a):
                 bad.append("%s: %s (line %d)" % (b.id, why, b.status_index() + 1))
         if b.start > 0 and L[b.start - 1].strip():
             bad.append("%s: heading not preceded by a blank line (line %d)" % (b.id, b.start + 1))
+        # R40 / §5 E1: a block that waits on a D stands below it, so the first block not DONE is the next to run.
+        for dt in blocked_by(b.status_text) if state == "BLOCKED" else ():
+            d = blocker_block(plan, b, dt)
+            if d and d.start > b.start:
+                up = next((x.id for x in reversed(plan.blocks) if x.start < b.start), "<the block before it>")
+                bad.append("%s: BLOCKED-%s but %s stands below it (line %d) - a D that blocks is filed above its "
+                           "finder (R40): %s %s move %s --after %s" % (b.id, dt, d.id, d.start + 1, PROG,
+                                                                       "--plan " + plan.path, d.id, up))
         tag, typed = TAG_RE.search(b.heading), id_type(b.id)
         allowed = (kept[b.id],) if b.id in kept else typed[0] if typed is not None else None
         if tag and allowed is not None:
@@ -1778,6 +2124,10 @@ def cmd_lint(plan, a):
         names = sorted(set(gates))
         notes.append("%d Flow row(s) name no block - gate or phase rows: %s%s"
                      % (len(gates), " · ".join(names[:4]), " ..." if len(names) > 4 else ""))
+    rr = refresh_history(plan)
+    if rr:
+        notes.append("the Rules' `%s` - v12's rating-refresh count, read as history: no pass fires on a count "
+                     "of carried flags (§0)" % rr)
     for lo, hi in plan.spans:
         checks += 1
         for i in range(lo, hi):
@@ -1796,18 +2146,6 @@ def cmd_lint(plan, a):
     if pipeline > a.budget_pipeline + a.tc_margin and not tc_todo:
         fails.append("Pipeline state %d > %d + %d and no TODO TC<n> block"
                      % (pipeline, a.budget_pipeline, a.tc_margin))
-    # §0, §11: the rating pass's refresh trigger - the same shape, in a plan with a ladder only.
-    rf = Refresh(plan) if ladder else None
-    if rf:
-        checks += 1
-        if rf.fires:
-            fails.append(rf.red(plan))
-        if rf.unstamped:
-            ids = sorted(set(rf.unstamped), key=rf.unstamped.index)
-            warns.append("%d carried flag(s) on open BUILD blocks carry no `[<from>, <date>]` stamp - %s (§0): %s%s"
-                         % (len(rf.unstamped), "history, read by the pass %s, never counted" % rf.window()
-                            if rf.since else "counted toward the rating refresh until the register's first "
-                            "dated `%s:` line" % RATINGS_KEY, " · ".join(ids[:6]), " ..." if len(ids) > 6 else ""))
     root = os.path.dirname(plan.path) or "."
     for d in DIRS:
         checks += 1
@@ -1819,7 +2157,8 @@ def cmd_lint(plan, a):
                          " 0-byte .gitkeep inside" % home)
     cur = next((phase_of(L, b.start) for b in plan.blocks if states[b.id] in ("TODO", "IN PROGRESS")), None)
     for b in plan.blocks:           # longer than a stub (5 lines at most), its trailer not counted
-        if states[b.id] == "DONE" and cur and phase_of(L, b.start) != cur and (b.last - b.start) > 5:
+        if states[b.id] == "DONE" and cur and phase_of(L, b.start) != cur and (b.last - b.start) > 5 \
+                and not is_stub(b):
             warns.append("%s: DONE outside the current phase and %d lines long - stub it (§2.6)"
                          % (b.id, b.last - b.start))
     # The authoring warnings read the open blocks only: a closed block is not rewritten.
@@ -1834,28 +2173,32 @@ def cmd_lint(plan, a):
                         t if len(t) <= 72 else t[:72] + "..."))
     unmapped = [(b.id, n) for b in live for n in [len(unmapped_deliver(b))] if n]
     if unmapped:
-        warns.append("`Deliver:` items no Verify step names (write `→ Verify <n>` or `none — <why>`): %s"
-                     % " · ".join("%s %d" % kv for kv in unmapped))
+        warns.append("`Deliver:` items no Verify step names (write `→ Verify <n>`, a step the block has, or "
+                     "`→ none — <why>`): %s" % " · ".join("%s %d" % kv for kv in unmapped))
     if unrated:
         # No ladder yet (every plan before its v12.1 adoption): counted, never red, so a project's
         # agents keep filing blocks between the bump and the adoption that rates them (§3.2).
         warns.append("%d open block(s) carry no rating - no `Models:` ladder in the header yet, so nothing is "
                      "red; the plan's v12.1 adoption writes the ladder and rates them (§3.2): %s%s"
                      % (len(unrated), " · ".join(unrated[:6]), " ..." if len(unrated) > 6 else ""))
+    checks += 1
+    if plan_size(plan) > PLAN_MARK:         # §2.4: a warning, never a failure - the rule closes a milestone at a gate
+        warns.append("plan %d lines > %d (§2.4): a plan past the mark closes at its next gate - its open blocks "
+                     "move to the next milestone's first phase" % (plan_size(plan), PLAN_MARK))
     nfences = sum(fence_counts.values())
     return verdict("lint", checks, fails, warns,
                    payload={"blocks": len(plan.blocks), "flow_rows": len(flow_ids),
                             "verify_blocks": len(fence_counts), "verify_fences": nfences,
                             "fences_by_block": fence_counts, "history": list(history), "flow": flow.kind,
                             "gate_rows": gates, "ladder": [r[0] for r in ladder.rungs] if ladder else None,
-                            "unrated": unrated, "refresh": [rf.count, rf.threshold] if rf else None},
+                            "unrated": unrated},
                    as_json=a.json, history=" · ".join(notes),
                    counts=[("blocks", len(plan.blocks)), ("flow_rows", len(flow_ids)),
                            ("verify_fences", nfences), ("history", len(history)), ("flow", flow.kind),
                            ("header", "%d/%d" % (plan.header_end, a.budget_header)),
-                           ("pipeline", "%d/%d" % (pipeline, a.budget_pipeline)),
-                           ("ladder", "%d rungs" % len(ladder.rungs) if ladder else "none")]
-                   + ([("refresh", "%d/%d" % (rf.count, rf.threshold))] if rf else []))
+                           ("pipeline", "%d/%d" % (pipeline, a.budget_pipeline)), ("budgets", src),
+                           ("plan", "%d/%d" % (plan_size(plan), PLAN_MARK)),
+                           ("ladder", "%d rungs" % len(ladder.rungs) if ladder else "none")])
 
 
 # ------------------------------------------------------------------------ selftest
@@ -1929,7 +2272,7 @@ Header budget: 600 / 60.
 ## M12.1-D1 · Debug the widget seam · **BUILD** · (raised by M12.1-TP)
 - Status: TODO
 - Created by: M12.1-TP
-- Deliver: the fix in `widget.py`
+- Deliver: the fix in `widget.py` → Verify 1
 - Verify:
   [NOT RUN - for you]
   1. ```
@@ -2138,6 +2481,101 @@ def cmd_selftest(_plan, a):
               and not os.path.isfile(os.path.join(os.path.dirname(p_nb), "notebooks", "trk", "milestones", "m1",
                                                   "logs", ".baseline", "M1-T1.json")), line)
 
+        # --- show's counts line stored in the task's baseline record (§4 Rule 1's trial, M1-T67) ---------------
+        sroot = os.path.join(root, "showp")
+        stk = os.path.join(sroot, "tools", "pb")
+        os.makedirs(stk)
+        write_text(os.path.join(stk, "verify.json"), json.dumps({"logs_dir": "milestones/m1/logs"}), "\n")
+        write_text(os.path.join(stk, "verify.py"),
+                   "import json, os, sys\na = sys.argv\nt = a[a.index('--task') + 1]\ntop = a[a.index('--root') + 1]\n"
+                   "d = os.path.join(top, 'milestones', 'm1', 'logs', '.baseline')\nos.makedirs(d, exist_ok=True)\n"
+                   "f = os.path.join(d, t + '.json')\nkept = os.path.isfile(f)\n"
+                   "if not kept:\n    open(f, 'w').write(json.dumps({'version': 1, 'task': t, 'ts': '2026-01-01T00:00:00+00:00', "
+                   "'epoch': 1.0, 'manifest': '{}', 'files': {'a.txt': [1, 2, 'x']}}))\n"
+                   "print('start: %s · 1 files · %s · box b' % (t, 'kept' if kept else 'written'))\n"
+                   "print('baseline: %s, 1 files, 2026-01-01T00:00:00+00:00' % t)\nprint('=== GO ===')\n", "\n")
+        s_plan = os.path.join(sroot, "milestones", "m1", "m1_implementation_plan.md")
+        os.makedirs(os.path.dirname(s_plan))
+        write_text(s_plan, FIXTURE, "\n")
+        s_rec = lambda t: os.path.join(sroot, "milestones", "m1", "logs", ".baseline", t + ".json")
+        sr_real = start_record
+
+        def show_in(task, plan_text=None):
+            """`show <task>` on the project at showp/, its start run by the stub verify.py there."""
+            if plan_text is not None:
+                write_text(s_plan, plan_text, "\n")
+            globals()["start_record"] = lambda pp, t, _td=None: sr_real(pp, t, stk)
+            try:
+                return run(["--plan", s_plan, "show", task])
+            finally:
+                globals()["start_record"] = sr_real
+
+        def counts_of(out):
+            return next((x for x in out.splitlines() if x.startswith("show: checks=")), None)
+
+        rc, out = show_in("M12.1-T2b")
+        got = read_show(s_rec("M12.1-T2b"), "M12.1-T2b")
+        check("show stores its counts line in the task's baseline record, read back: the printed line, its fields, "
+              "`with_start` (the same call wrote the start)",
+              rc == 0 and got is not None and got["line"] == counts_of(out) and got["with_start"] is True
+              and got["fields"].get("total") == int(counts_of(out).rsplit("total=", 1)[1])
+              and got["fields"].get("checks") == 2, out + json.dumps(got))
+        rec1 = read_text(s_rec("M12.1-T2b"))[0]
+        check("... beside verify.py's own keys, each left as written", read_record(s_rec("M12.1-T2b"), "M12.1-T2b")
+              is not None and json.loads(rec1)["files"] == {"a.txt": [1, 2, "x"]} and json.loads(rec1)["ts"]
+              == "2026-01-01T00:00:00+00:00")
+        rc, out = show_in("M12.1-T2b", FIXTURE.replace("Intro line.\n", "Intro line.\nA later line.\n", 1))
+        check("a second show of the task (its header grown): the start's line kept, never recorded a second time",
+              rc == 0 and read_text(s_rec("M12.1-T2b"))[0] == rec1 and counts_of(out) != json.loads(rec1)["show"]["line"], out)
+        write_text(s_plan, FIXTURE, "\n")
+        older = json.dumps({"version": 1, "task": "M12.1-D1", "ts": "2025-12-31T00:00:00+00:00", "epoch": 0.5,
+                            "manifest": "{}", "files": {"a.txt": [1, 2, "x"]}})
+        os.makedirs(os.path.dirname(s_rec("M12.1-D1")), exist_ok=True)
+        write_text(s_rec("M12.1-D1"), older, "\n")
+        check("an older baseline (no `show` field) read as before: no entry, never a refusal",
+              read_show(s_rec("M12.1-D1"), "M12.1-D1") is None and read_record(s_rec("M12.1-D1"), "M12.1-D1") is not None)
+        vpath = os.path.join(os.path.dirname(os.path.abspath(__file__)), "verify.py")
+        if os.path.isfile(vpath):           # the runner's own read of a start, beside this tool
+            spec = importlib.util.spec_from_file_location("pb_verify_for_plan_selftest", vpath)
+            vmod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(vmod)
+            check("verify.py reads both records as a start - the older one and the one holding `show`",
+                  vmod.read_baseline(s_rec("M12.1-D1")) is not None and vmod.read_baseline(s_rec("M12.1-T2b")) is not None
+                  and "show" in vmod.read_baseline(s_rec("M12.1-T2b")))
+        rc, out = show_in("M12.1-D1")
+        got = read_show(s_rec("M12.1-D1"), "M12.1-D1")
+        check("show on a task whose start an older show kept: GO, the line stored once, `with_start` false, the "
+              "start's own keys unchanged", rc == 0 and got is not None and got["line"] == counts_of(out)
+              and got["with_start"] is False and {k: v for k, v in json.loads(read_text(s_rec("M12.1-D1"))[0]).items()
+                                                   if k != "show"} == json.loads(older), out)
+        check("a plan outside a project: nothing stored, the show still GO",
+              go("show", "M12.1-T2b")[0] == 0 and not os.path.exists(os.path.join(mdir, "logs", ".baseline")))
+        os.remove(s_rec("M12.1-T2a")) if os.path.exists(s_rec("M12.1-T2a")) else None
+        st_real = store_show
+        globals()["store_show"] = lambda *_a: "stored"
+        try:
+            rc, out = show_in("M12.1-T2a")
+        finally:
+            globals()["store_show"] = st_real
+        plant("a `show` that stores nothing - the counts line not read back, red",
+              read_show(s_rec("M12.1-T2a"), "M12.1-T2a") is None, out)
+        write_text(s_rec("M12.1-D1"), older, "\n")
+        rs_real = read_show
+
+        def refusing(path_, task_):         # an older record refused instead of read as before
+            got_ = rs_real(path_, task_)
+            if got_ is None and read_record(path_, task_) is not None:
+                raise ValueError("a baseline with no `show` field")
+            return got_
+        globals()["read_show"] = refusing
+        try:
+            with contextlib.redirect_stderr(io.StringIO()):     # the crash's trace, kept off the selftest's output
+                rc, out = show_in("M12.1-D1")
+        finally:
+            globals()["read_show"] = rs_real
+        plant("an older baseline refused - the show NO-GO, nothing stored, red",
+              rc != 0 and rs_real(s_rec("M12.1-D1"), "M12.1-D1") is None, out)
+
         # --- status and its stamps -------------------------------------------------------------
         os.environ["PB_PLAN_TEST_CLOCK"] = "09:15"
         rc, out = go("status", "M12.1-T2a", "IN PROGRESS")
@@ -2249,6 +2687,113 @@ def cmd_selftest(_plan, a):
         check("the counter refusal names the register call that fixes it",
               rc == 1 and "register --set \"Counters=" in out, out)
 
+        # --- file-d: a D that blocks its finder, above it, in one write (R40, M1-T38b) --------------------
+        reset()
+        rc, out = go("file-d", nb, "--above", "M12.1-T2b", "--goal", "Second fix")
+        t = text()
+        h_d, h_f = t.find("## M12.1-D2 "), t.find("## M12.1-T2b ")
+        r_d, r_f = t.find("| M12.1-D2 |"), t.find("| M12.1-T2b |")
+        check("file-d: the D above its finder - heading, `- Blocks: M12.1-T2b`, type written - the finder `BLOCKED-D2` "
+              "in its Status line and its Flow cell, the D's Flow row above the finder's, `D=2`",
+              rc == 0 and 0 < h_d < h_f and 0 < r_d < r_f and "- Status: BLOCKED-D2\n- Deliver: `widget.py` grows its second half" in t
+              and "| BLOCKED-D2 | M12.1-T2b |" in t and "| TODO | M12.1-D2 | Second fix | AFTER M12.1-T2a | BUILD |" in t
+              and "- Blocks: M12.1-T2b" in t[h_d:h_f] and "**BUILD**" in t[h_d:h_f] and "D=2" in t, out)
+        rc, out = go("lint")
+        check("lint GO on the plan after a file-d: the D above its BLOCKED finder", rc == 0 and "blocks=6" in out, out)
+        old, new = FIXTURE.split("\n"), t.split("\n")
+        diff = [l for l in difflib.unified_diff(old, new, lineterm="", n=0) if l[:1] in "+-" and l[:3] not in ("+++", "---")]
+        added = len(NEWBLOCK.rstrip("\n").split("\n")) + 2 + 1       # the D (a `- Blocks:` line, a blank) and its Flow row
+        check("file-d writes the D, its Flow row, the finder's Status and Flow cell and the counter - 3 lines changed, "
+              "the rest byte for byte", sum(l[0] == "-" for l in diff) == 3 and sum(l[0] == "+" for l in diff) == 3 + added, str(diff))
+        d3 = os.path.join(root, "d3.md")
+        write_text(d3, NEWBLOCK.replace("M12.1-D2 · Debug the second seam", "M12.1-D3 · Debug the third seam"), "\n")
+        rc, out = go("file-d", d3, "--above", "M12.1-T2b")
+        t = text()
+        check("file-d a second D on the same finder: `BLOCKED-D2, D3`, both above it, in step in the Flow",
+              rc == 0 and "- Status: BLOCKED-D2, D3" in t and "| BLOCKED-D2, D3 | M12.1-T2b |" in t
+              and t.find("## M12.1-D3 ") < t.find("## M12.1-T2b ") and t.find("| M12.1-D3 |") < t.find("| M12.1-T2b |"), out)
+        rc, out = go("lint")
+        check("lint GO with a finder held by two D", rc == 0, out)
+        reset(FIXTURE.replace("## M12.1-T2b", "# Phase B - after the gate\n\n## M12.1-T2b", 1))
+        rc, out = go("file-d", nb, "--above", "M12.1-T2b")
+        t = text()
+        rc2, out2 = go("lint")
+        check("file-d on the first block of a phase lands under the phase heading, above its finder",
+              rc == 0 and rc2 == 0 and t.find("# Phase B") < t.find("## M12.1-D2 ") < t.find("## M12.1-T2b "), out + out2)
+        reset(FIXTURE.replace("- Status: TODO\n- Deliver: widget.py grows", "- Status: IN PROGRESS (2026-01-02 09:00)\n"
+                              "- Deliver: widget.py grows", 1).replace("| TODO | M12.1-T2a |", "| IN PROGRESS (2026-01-02 09:00) | M12.1-T2a |", 1))
+        rc, out = go("file-d", nb, "--above", "M12.1-T2a")
+        check("file-d above the block in progress: its stamp is replaced by `BLOCKED-D2` in both places",
+              rc == 0 and "| BLOCKED-D2 | M12.1-T2a |" in text(), out)
+        both = os.path.join(root, "blocks_other.md")
+        write_text(both, NEWBLOCK.replace("- Status: TODO\n", "- Status: TODO\n- Blocks: M12.1-T1 · Critical: no\n", 1), "\n")
+        untouched("file-d a D whose `Blocks:` names another block", None, ["file-d", both, "--above", "M12.1-T2b"],
+                  want="one D blocks one block")
+        write_text(both, NEWBLOCK.replace("- Status: TODO\n", "- Status: TODO\n- Blocks: nothing · Critical: no\n", 1), "\n")
+        reset()
+        rc, out = go("file-d", both, "--above", "M12.1-T2b")
+        check("file-d a D whose `Blocks:` says `nothing`: set to the finder, the rest of the line kept",
+              rc == 0 and "- Blocks: M12.1-T2b · Critical: no" in text(), out)
+        untouched("file-d above a finished block", None, ["file-d", nb, "--above", "M12.1-T1"], want="still to run")
+        untouched("file-d above a block the plan does not hold", None, ["file-d", nb, "--above", "M12.1-T9"])
+        untouched("file-d with a missing block file", None, ["file-d", os.path.join(root, "nope.md"), "--above", "M12.1-T2b"])
+        untouched("file-d a block that is no D", None, ["file-d", split, "--above", "M12.1-T2b"], want="is no D")
+        dup = os.path.join(root, "dup.md")
+        write_text(dup, NEWBLOCK.replace("M12.1-D2", "M12.1-D1"), "\n")
+        untouched("file-d an id already in the plan", None, ["file-d", dup, "--above", "M12.1-T2b"], want="already in the plan")
+        untouched("file-d with no `D=<n>` counter", FIXTURE.replace("- Counters: T=2 · D=1 ·", "- Counters: T=2 ·", 1),
+                  ["file-d", nb, "--above", "M12.1-T2b"], want="register --set")
+        untouched("file-d above a finder with no Flow row",
+                  FIXTURE + "\n## M12.1-T9 · Orphan finder · **BUILD** · (LAST)\n- Status: TODO\n",
+                  ["file-d", nb, "--above", "M12.1-T9"], want="no Flow row")
+        untouched("file-d above a block stalled in prose (`BLOCKED (awaiting the lead)`)",
+                  FIXTURE.replace("- Status: TODO\n- Deliver: widget.py grows", "- Status: BLOCKED (awaiting the lead)\n"
+                                  "- Deliver: widget.py grows", 1).replace("| TODO | M12.1-T2a |", "| BLOCKED (awaiting the lead) | M12.1-T2a |", 1),
+                  ["file-d", nb, "--above", "M12.1-T2a"], want="not BLOCKED-D<n>")
+        untouched("file-d a D whose Status is off the closed set", None, ["file-d", offset, "--above", "M12.1-T2b"])
+        for label, seam, want in (("a byte written outside the D, the finder and the two Flow rows", STRAY,
+                                   "more than the new D"),
+                                  ("the D's Flow row left below its finder's", ROW_BELOW, "Flow row would stand below")):
+            reset()
+            os.environ[seam] = "1"
+            try:
+                rc, out = go("file-d", nb, "--above", "M12.1-T2b")
+            finally:
+                os.environ.pop(seam, None)
+            plant("file-d with %s - refused, the plan byte for byte as it was" % label,
+                  rc == 1 and want in out and text() == FIXTURE, out)
+        reset()
+        rc, out = go("file-d", nb)
+        check("file-d missing --above: the right call printed", rc == 1 and "file-d <D.md> --above <ID>" in out, out)
+        reset(FIXTURE)
+        rc, out = go("file-d", nb, "--above", "M12.1-T2b", "--json")
+        check("file-d --json: the id, its finder and the status written", rc == 0 and '"above": "M12.1-T2b"' in out
+              and '"status": "BLOCKED-D2"' in out, out)
+        crlf_d = os.path.join(mdir, "m12d_implementation_plan.md")
+        write_text(crlf_d, FIXTURE, "\r\n")
+        rc, out = run(["--plan", crlf_d, "file-d", nb, "--above", "M12.1-T2b"])
+        with open(crlf_d, "rb") as fh:
+            raw_crlf = fh.read()
+        check("file-d on a CRLF plan: every line still ends CRLF", rc == 0 and raw_crlf.count(b"\n") == raw_crlf.count(b"\r\n")
+              and b"BLOCKED-D2" in raw_crlf, out)
+        # the lint's line for a BLOCKED block standing above its own D
+        lint_t = FIXTURE.replace("- Status: TODO\n- Deliver: widget.py grows", "- Status: BLOCKED-D1\n- Deliver: widget.py grows", 1) \
+            .replace("| TODO | M12.1-T2a |", "| BLOCKED-D1 | M12.1-T2a |", 1)
+        reset(lint_t)
+        rc, out = go("lint")
+        plant("lint: a block `BLOCKED-D1` that stands above D1, the D below it - red, naming the `move` call that fixes it",
+              rc == 1 and "M12.1-T2a: BLOCKED-D1 but M12.1-D1 stands below it" in out and "move M12.1-D1 --after M12.1-T1" in out, out)
+        reset(lint_t)
+        rc, out = go("move", "M12.1-D1", "--after", "M12.1-T1")
+        rc2, out2 = go("lint")
+        check("... and the `move` it names puts it right: the D above its finder lints GO", rc == 0 and rc2 == 0, out + out2)
+        reset(lint_t.replace("BLOCKED-D1", "BLOCKED-D7"))
+        rc, out = go("lint")
+        check("lint: `BLOCKED-D7` with no D7 in the plan (archived, or filed elsewhere) is not red", rc == 0, out)
+        reset(lint_t.replace("BLOCKED-D1", "BLOCKED-D7, D1"))
+        rc, out = go("lint")
+        plant("lint: `BLOCKED-D7, D1` - the second D below its finder - red", rc == 1 and "BLOCKED-D1 but M12.1-D1 stands below" in out, out)
+
         # --- move ------------------------------------------------------------------------------
         reset()
         rc, out = go("move", "M12.1-D1", "--after", "M12.1-T2a")
@@ -2276,6 +2821,126 @@ def cmd_selftest(_plan, a):
                   ["stub", "M12.1-TP", "--by", "M12.1-T1"], watch=(archive,),
                   env=dict(fast, PB_PLAN_TEST_REPLACE_SKIP="1", PB_PLAN_TEST_REPLACE_FAIL="%d" % REPLACE_ATTEMPTS),
                   want="prior bytes are back")
+
+        # --- stub: the newest part, the signer, a stub never stubbed twice (M1-T38a) ------------------
+        part2, part3 = os.path.join(mdir, "plan_archive_2.md"), os.path.join(mdir, "plan_archive_3.md")
+        head = "# Archived plan blocks (full text; the plan keeps the stub)\n"
+
+        def clear_parts():
+            for f in (archive, part2, part3, os.path.join(mdir, "other.md")):
+                if os.path.exists(f):
+                    os.remove(f)
+
+        def with_task(value):
+            """`PB_TASK` set to `value` (None: unset) for the call; the caller's own put back by `finally`."""
+            if value is None:
+                os.environ.pop("PB_TASK", None)
+            else:
+                os.environ["PB_TASK"] = value
+
+        kept_task = os.environ.get("PB_TASK")
+        try:
+            clear_parts()
+            reset()
+            write_text(archive, head + "\n## M12.1-T0 · an older block\n- Status: DONE\n", "\n")
+            write_text(part2, head, "\n")
+            was1 = read_text(archive)[0]
+            rc, out = go("stub", "M12.1-T1", "--by", "M12.1-T2a")
+            t = text()
+            plant("stub with no --archive writes to the newest part (plan_archive_2.md), the index (plan_archive.md) "
+                  "untouched, the stub's `Full block:` naming that part - the default pointed back at plan_archive.md "
+                  "reads red", rc == 0 and "- Verify: `python3 widget.py --selftest`" in read_text(part2)[0]
+                  and read_text(archive)[0] == was1 and "- Full block: plan_archive_2.md § M12.1-T1" in t, out)
+            write_text(part3, head, "\n")
+            rc, out = go("stub", "M12.1-TP", "--by", "M12.1-T2a")
+            check("stub: part 3 is the newest of three (a numeric order, not a name order)",
+                  rc == 0 and "Red-team the plan" in read_text(part3)[0] and "Red-team" not in read_text(part2)[0], out)
+            clear_parts()
+            reset()
+            rc, out = go("stub", "M12.1-T1", "--by", "M12.1-T2a")
+            check("stub: no part but plan_archive.md - it is the one written, and created", rc == 0
+                  and "- Full block: plan_archive.md § M12.1-T1" in text() and not os.path.exists(part2), out)
+            clear_parts()
+            reset()
+            cwd = os.getcwd()
+            os.chdir(root)
+            try:
+                rc, out = go("stub", "M12.1-T1", "--by", "M12.1-T2a", "--archive", "other.md")
+            finally:
+                os.chdir(cwd)
+            check("stub: a bare --archive name lands beside the plan, whatever the working folder",
+                  rc == 0 and os.path.exists(os.path.join(mdir, "other.md"))
+                  and not os.path.exists(os.path.join(root, "other.md"))
+                  and "- Full block: other.md § M12.1-T1" in text(), out)
+            clear_parts()
+            reset()
+            write_text(archive, head + "\n".join("filler line %d" % i for i in range(ARCHIVE_PAST + 10)) + "\n", "\n")
+            rc, out = go("stub", "M12.1-T1", "--by", "M12.1-T2a")
+            plant("stub: a part past ~800 lines WARNs, naming the next part - GO still, the block archived there",
+                  rc == 0 and "WARN: plan_archive.md holds" in out and "plan_archive_2.md" in out
+                  and "- Verify: `python3 widget.py --selftest`" in read_text(archive)[0], out)
+            clear_parts()
+            reset()
+            rc, out = go("stub", "M12.1-T1", "--by", "M12.1-T2a")
+            check("stub: a short part draws no size WARN", rc == 0 and "WARN: plan_archive" not in out, out)
+
+            # the signer
+            clear_parts()
+            with_task(None)
+            untouched("stub with neither --by nor $PB_TASK (a stub signed `unspecified`)", None,
+                      ["stub", "M12.1-T1"], want="a stub is signed")
+            check("stub with no signer: the archive was never created", not os.path.exists(archive))
+            reset()
+            with_task("M12.1-T2b")
+            rc, out = go("stub", "M12.1-T1")
+            plant("stub signed by $PB_TASK when --by is absent", rc == 0 and "archived by M12.1-T2b, %s" % TODAY in text(), out)
+            clear_parts()
+            reset()
+            rc, out = go("stub", "M12.1-T1", "--by", "M12.1-T2a")
+            check("stub: --by wins over $PB_TASK", rc == 0 and "archived by M12.1-T2a, %s" % TODAY in text(), out)
+            with_task("  ")
+            untouched("stub with a blank $PB_TASK", None, ["stub", "M12.1-TP"], watch=(archive,), want="a stub is signed")
+            with_task(None)
+
+            # a stub is never stubbed twice
+            clear_parts()
+            reset()
+            go("stub", "M12.1-T1", "--by", "M12.1-T2a")
+            stubbed = text()
+            untouched("stub_restub: a block that is already a stub (a second stub wrote a second archive header and "
+                      "a `(none recorded)` handoff)", stubbed, ["stub", "M12.1-T1", "--by", "M12.1-T2a"],
+                      watch=(archive,), want="already a stub")
+            untouched("stub of a stub beside a block that could be stubbed - the whole call refused", stubbed,
+                      ["stub", "M12.1-TP", "M12.1-T1", "--by", "M12.1-T2a"], watch=(archive,), want="already a stub")
+            reset(stubbed.replace("\n- Full block:", "\n- Sizing: S\n- Full block:", 1))
+            keep = (text(), read_text(archive)[0])
+            rc, out = go("stub", "M12.1-T1", "--by", "M12.1-T2a")
+            check("stub_restub: a stub that kept a field is still a stub - read from `- Full block:`, nothing written",
+                  rc != 0 and "already a stub" in out and (text(), read_text(archive)[0]) == keep, out)
+            reset(stubbed.replace("DONE (2026-01-02) · archived by M12.1-T2a, %s" % TODAY, "DONE (2026-01-02)", 1)
+                  .replace("\n- Full block: plan_archive.md § M12.1-T1\n", "\n", 1))
+            rc, out = go("stub", "M12.1-T1", "--by", "M12.1-T2a")
+            check("stub: a block with neither marker is no stub - stubbed as any DONE block", rc == 0, out)
+
+            # the lint's `stub it` warning
+            clear_parts()
+            two = FIXTURE.replace("- Status: DONE (2026-01-02)\n- Handoff: DONE - nothing to report.",
+                                  "- Status: DONE (2026-01-02)\n- Sizing: S\n- Created by: M12.1-T1\n- Deliver: x\n"
+                                  "- Verify: none\n- Handoff: DONE - nothing to report.", 1)
+            reset(two)
+            rc, out = go("lint")
+            check("lint: a 6-line DONE block outside the current phase that is no stub still warns `stub it`",
+                  rc == 0 and "M12.1-TP: DONE outside the current phase" in out and "stub it" in out, out)
+            reset(two)
+            rc, out = go("stub", "M12.1-TP", "--by", "M12.1-T2a")
+            stub6 = text().replace("\n- Full block:", "\n- Sizing: S\n- Created by: M12.1-T1\n- Full block:", 1)
+            reset(stub6)
+            rc, out = go("lint")
+            plant("plan_stub_lint_quiet: a stub that kept two fields (6 lines) draws no `stub it` warning",
+                  rc == 0 and "stub it" not in out, out)
+        finally:
+            with_task(kept_task)
+            clear_parts()
 
         # --- a trailer: the `>` lines and `---` rules under a block's body (§10's commit-gate banner) --
         # Not the block's: every call leaves it where it sits.  A `>` line glued to the body is the body's.
@@ -2422,6 +3087,109 @@ def cmd_selftest(_plan, a):
             untouched("register refuses the malformed pair %r" % kv, None, ["register", "--set", kv])
         untouched("register: one malformed pair refuses the whole call", None,
                   ["register", "--set", "Next task=M12.1-T2b", "--set", "bogus-pair"])
+
+        # --- writes that keep the plan whole: L-19 mixed endings, L-20 continuation lines, L-26 the closing
+        #     rule, L-25 the title's dots (M1-T38d) --------------------------------------------------------
+        def raw_of(p):
+            with open(p, "rb") as fh:
+                return fh.read()
+
+        def drop(*ps):
+            for p in ps:
+                if os.path.exists(p):
+                    os.remove(p)             # a mixed file is never rewritten - not even by reset()
+
+        mixed_plan = FIXTURE.replace("- Next task: M12.1-T2a\n", "- Next task: M12.1-T2a\r\n", 1).encode("utf-8")
+        mixed_arch = "# Archived plan blocks\r\n\nan old block\n".encode("utf-8")
+        nb2 = os.path.join(root, "newblock2.md")
+        write_text(nb2, NEWBLOCK, "\n")
+        write_text(os.path.join(root, "fl.txt"), "flag text", "\n")
+        refused_calls = (("status", ["status", "M12.1-T2a", "IN PROGRESS"]),
+                         ("close", ["close", "M12.1-T2a", "--status", "DONE", "--text", "x"]),
+                         ("handoff", ["handoff", "M12.1-T2a", "--text", "x"]),
+                         ("flag", ["flag", "M12.1-T2b", "x", "--from", "M12.1-T2a"]),
+                         ("append", ["append", nb2, "--after", "M12.1-T2a"]),
+                         ("file-d", ["file-d", nb2, "--above", "M12.1-T2b"]),
+                         ("move", ["move", "M12.1-T2b", "--after", "M12.1-D1"]),
+                         ("stub", ["stub", "M12.1-T1", "--by", "M12.1-T2a"]),
+                         ("register", ["register", "--set", "Next task=M12.1-T2b"]))
+        bad, shown = [], ""
+        for name, args in refused_calls:
+            drop(path, archive)
+            for p, raw in ((path, mixed_plan), (archive, mixed_arch)):
+                with open(p, "wb") as fh:
+                    fh.write(raw)
+            rc, out = go(*args)
+            if rc != 1 or "mixes CRLF and LF" not in out or raw_of(path) != mixed_plan or raw_of(archive) != mixed_arch:
+                bad.append(name)
+                shown = out
+        plant("L-19: each of the %d write calls on a plan mixing CRLF and LF is refused, the plan and its archive "
+              "byte for byte as they were%s" % (len(refused_calls), " - not so: " + ", ".join(bad) if bad else ""),
+              not bad, shown)
+        drop(path, archive)
+        with open(path, "wb") as fh:
+            fh.write(mixed_plan)
+        rc, out = go("lint")
+        check("L-19: ... and lint still reads that plan", rc == 0 and "blocks=5" in out and raw_of(path) == mixed_plan, out)
+        drop(path, archive)
+        with open(path, "wb") as fh:
+            fh.write(mixed_plan)
+        rc, out = go("stub", "M12.1-T1", "--by", "M12.1-T2a")
+        plant("L-19: a stub on a mixed plan over a clean archive is refused before the archive is touched - none "
+              "is created", rc == 1 and "mixes CRLF and LF" in out and raw_of(path) == mixed_plan
+              and not os.path.exists(archive), out)
+        drop(path, archive)
+        reset()
+        with open(archive, "wb") as fh:
+            fh.write(mixed_arch)
+        rc, out = go("stub", "M12.1-T1", "--by", "M12.1-T2a")
+        plant("L-19: a stub into an archive mixing CRLF and LF is refused, the archive and the plan unchanged",
+              rc == 1 and "mixes CRLF and LF" in out and raw_of(archive) == mixed_arch and text() == FIXTURE, out)
+        drop(archive)
+        reset(FIXTURE.replace("- Loop count: not measured\n", "- Loop count: not measured\n\n---\n", 1))
+        rc, out = go("register", "--set", "Awaiting lead=none")
+        plant("L-26: `row_under_the_closing_rule` - a new register key lands after the last row, above the `---` "
+              "closing the Pipeline state, never under it",
+              rc == 0 and "- Loop count: not measured\n- Awaiting lead: none\n\n---\n\n# Phase 0" in text(), out)
+        reset(FIXTURE.replace("- Loop count: not measured\n", "- Loop count: not measured\n\n***\n", 1))
+        rc, out = go("register", "--set", "Awaiting lead=none")
+        check("L-26: ... a `***` closes the section the same way",
+              rc == 0 and "- Loop count: not measured\n- Awaiting lead: none\n\n***\n" in text(), out)
+        cont = FIXTURE.replace("- Loop count: not measured\n",
+                               "- Loop count: not measured,\n  a second line\n\tand a third\n", 1)
+        reset(cont)
+        rc, out = go("register", "--set", "Loop count=3 loops")
+        t = text()
+        plant("L-20: register --set rewrites a row together with its indented continuation lines - none left behind, "
+              "its neighbours kept",
+              rc == 0 and "- Loop count: 3 loops\n\n# Phase 0" in t and "second line" not in t
+              and "and a third" not in t and "- D:T: builder - milestone 0/0" in t, out)
+        reset(cont)
+        rc, out = go("close", "M12.1-T2a", "--status", "DONE", "--text", "Done: the widget.",
+                     "--set", "Loop count=4 loops")
+        t = text()
+        check("L-20: close --set rewrites it the same way", rc == 0 and "- Loop count: 4 loops\n\n# Phase 0" in t
+              and "second line" not in t and "and a third" not in t, out)
+        reset(FIXTURE)
+        for label, title, want in (
+                ("a bare `\u00b7` (`B\u00b7S`) stays in the Flow goal, never cut at it", "Compare B\u00b7S side by side",
+                 "Compare B\u00b7S side by side"),
+                ("a spaced one (`S \u00b7 SC`) stays in it, never cut at the first ` \u00b7 `",
+                 "Compare S \u00b7 SC side by side", "Compare S \u00b7 SC side by side")):
+            reset()
+            dots = os.path.join(root, "dots.md")
+            write_text(dots, NEWBLOCK.replace("M12.1-D2 \u00b7 Debug the second seam", "M12.1-T2d \u00b7 " + title), "\n")
+            rc, out = go("append", dots, "--after", "M12.1-T2b")
+            plant("L-25: append with no --goal: " + label,
+                  rc == 0 and "| M12.1-T2d | %s | AFTER M12.1-T2b |" % want in text(), out)
+        reset()
+        write_text(dots, NEWBLOCK.replace("M12.1-D2 \u00b7 Debug the second seam", "M12.1-T2d \u00b7 Plain title"), "\n")
+        rc, out = go("append", dots, "--after", "M12.1-T2b")
+        check("L-25: ... and a plain title is the goal as before", rc == 0 and "| M12.1-T2d | Plain title | AFTER" in text(), out)
+        reset()
+        rc, out = go("append", dots, "--after", "M12.1-T2b", "--goal", "Given goal")
+        check("L-25: ... --goal still wins", rc == 0 and "| M12.1-T2d | Given goal |" in text(), out)
+        reset()
 
         # --- lint: every rule planted and shown red ------------------------------------------------
         def red(label, mutated, want, *extra):
@@ -2614,15 +3382,68 @@ def cmd_selftest(_plan, a):
                 "- One widget, one seam.\n", "- One widget, one seam.\n" + kept_line, 1),
             "M12.1-TV: typed **PLAN · JUDGE**, but its Repo facts keep it CHECK")
 
+        # --- the budgets off the Rules (L-1, L-7) --------------------------------------------------
+        rule = "Header budget: 600 / 60."
+        reset(FIXTURE.replace(rule, "Header budget: 10 / 60.", 1))
+        rc, out = go("lint", "--tc-margin", "0")           # the default margin (100) would hide it
+        plant("the Rules' `Header budget: 10 / 60.` binds lint with no flag - the header over it, no TODO TC<n>: red",
+              rc == 1 and "> 10 + 0 and no TODO TC<n> block" in out and "budgets=Rules" in out, out)
+        rc, out = go("lint")
+        check("... the margin (100) still carries it: lint GO, read off the Rules", rc == 0 and "/10 · pipeline=6/60 · budgets=Rules" in out, out)
+        rc, out = go("lint", "--budget-header", "600")
+        check("... a flag outranks its half, the other half still the Rules'",
+              rc == 0 and "/600 · pipeline=6/60 · budgets=flag/Rules" in out, out)
+        rc, out = go("lint", "--budget-header", "600", "--budget-pipeline", "60")
+        check("... both flags: budgets=flag", rc == 0 and "budgets=flag" in out and "budgets=flag/" not in out, out)
+        reset(FIXTURE.replace(rule, "**Header budget: 9999 / 2** - the 600 waived here.", 1))
+        rc, out = go("header")
+        plant("`header` reads a bold Rules line: the header under 9999 passes, the Pipeline state over 2 is red",
+              rc == 1 and "/ 9999 lines" in out and "Pipeline state 6 > budget 2" in out and "FAIL: header" not in out, out)
+        reset(FIXTURE.replace(rule, "Header budget: 700.", 1))
+        rc, out = go("header")
+        check("... a line with no pipeline figure: that half the default (budgets=Rules/default)",
+              rc == 0 and "/700 · pipeline=6/60 · budgets=Rules/default" in out, out)
+        reset(FIXTURE.replace(rule + "\n", "", 1))
+        rc, out = go("header")
+        check("... no Rules line: §A.1's 600 / 60 (budgets=default)", rc == 0 and "/600 · pipeline=6/60 · budgets=default" in out, out)
+        fenced = "```\nHeader budget: 9999 / 2\n```\n"
+        reset(FIXTURE.replace(rule, fenced + rule, 1))
+        rc, out = go("header")
+        plant("a fenced example before the real line: the real line is read (600 / 60), not the example's 9999 / 2",
+              rc == 0 and "/600 · pipeline=6/60 · budgets=Rules" in out and "9999" not in out, out)
+        reset(FIXTURE.replace(rule + "\n", fenced, 1))
+        rc, out = go("header")
+        check("... a fenced example and no real line: budgets=default", rc == 0 and "budgets=default" in out and "9999" not in out, out)
+
+        # --- the plan's size against §2.4's mark (M1-D24): counted on `header` and `lint`, a warning past it ---
+        def padded(n):
+            pad = n - FIXTURE.count("\n")
+            return FIXTURE + "".join("padding line %d\n" % i for i in range(pad))
+        for n, over in ((PLAN_MARK - 1, 0), (PLAN_MARK, 0), (PLAN_MARK + 1, 1)):
+            reset(padded(n))
+            rc, out = go("lint")
+            want = "plan=%d/%d" % (n, PLAN_MARK)
+            plant("a plan of %d lines against the mark %d: `%s` on lint's counts line, %s" % (
+                      n, PLAN_MARK, want, "the §2.4 warning once, still GO" if over else "no §2.4 warning"),
+                  rc == 0 and want in out and out.count("(§2.4)") == over, out)
+            rc, out = go("header")
+            check("... `header` prints `%s` and never warns" % want, "pipeline=6/60 · budgets=Rules · " + want in out and "WARN" not in out
+                  and rc == 0, out)
+        reset()
+        rc, out = go("lint")
+        check("... the fixture as it stands (%d lines): plan=%d/%d, no warning" % (FIXTURE.count("\n"), FIXTURE.count("\n"), PLAN_MARK),
+              "plan=%d/%d" % (FIXTURE.count("\n"), PLAN_MARK) in out and "(§2.4)" not in out, out)
+
         # --- lint: the authoring warnings (open blocks) --------------------------------------------
-        big = os.path.join(root, "big_reference.md")
-        write_text(big, "x\n" * (READ_CAP + 100), "\n")
-        bigname = os.path.basename(big)     # beside the plan: a native absolute path reads C:\... on Windows
-        reset(FIXTURE.replace("- Deliver: widget.py grows a seam", "- Read: this file + %s\n- Deliver: widget.py grows a seam" % bigname, 1))
+        big = "milestones/m12/reports/big_reference.md"     # named as a plan names it: repo-relative, `/` (L-21)
+        write_text(os.path.join(root, *big.split("/")), "x\n" * (READ_CAP + 100), "\n")
+        reset(FIXTURE.replace("- Deliver: widget.py grows a seam", "- Read: this file + %s\n- Deliver: widget.py grows a seam" % big, 1))
         rc, out = go("lint")
         check("WARN: a `Read:` naming a file over %d lines whole" % READ_CAP,
-              rc == 0 and "M12.1-T2a: `Read:` names %s whole (%d lines" % (bigname, READ_CAP + 100) in out, out)
-        reset(FIXTURE.replace("- Deliver: widget.py grows a seam", "- Read: this file + %s §2\n- Deliver: widget.py grows a seam" % bigname, 1))
+              rc == 0 and "M12.1-T2a: `Read:` names %s whole (%d lines" % (big, READ_CAP + 100) in out, out)
+        plant("... the warning names the token whole (repo-relative, `/`), never its basename alone",
+              "names %s whole" % os.path.basename(big) not in out, out)
+        reset(FIXTURE.replace("- Deliver: widget.py grows a seam", "- Read: this file + %s §2\n- Deliver: widget.py grows a seam" % big, 1))
         rc, out = go("lint")
         check("... and none when it names a section", rc == 0 and "`Read:` names" not in out, out)
         rep = "- Adversarial: the seam may leak under load - measure it twice with the probe"
@@ -2635,12 +3456,42 @@ def cmd_selftest(_plan, a):
         reset(three.replace(rep + "\n- Deliver: the fix in", "- Deliver: the fix in", 1))
         rc, out = go("lint")
         check("... and none for two", rc == 0 and "a line in" not in out, out)
-        reset(FIXTURE.replace("- Deliver: the fix in `widget.py`", "- Deliver: the fix in `widget.py` · a runbook page", 1))
+        d1 = "- Deliver: the fix in `widget.py` → Verify 1"
+        reset(FIXTURE.replace(d1, d1 + " · a runbook page", 1))
         rc, out = go("lint")
         check("WARN: a `Deliver:` item no Verify step names", rc == 0 and "no Verify step names" in out and "M12.1-D1 1" in out, out)
-        reset(FIXTURE.replace("- Deliver: the fix in `widget.py`", "- Deliver: the fix in `widget.py` · a runbook page → none — prose", 1))
+        reset(FIXTURE.replace(d1, d1 + " · a runbook page → none — prose", 1))
         rc, out = go("lint")
         check("... and none once it is mapped", rc == 0 and "no Verify step names" not in out, out)
+        # the strict map (L-29): three rules' cases red under the loose rule, two guards green under both
+        t2b = "- Deliver: `widget.py` grows its second half → Verify 1, 2"
+        for label, deliver, want in (
+                ("only `→ Verify <n>` or `→ none — <why>` maps: not a bare arrow, an arrow in a code span, "
+                 "a file the Verify runs, or `none —` with no arrow",
+                 t2b + " · an exact tie → `\"tie\"` · the runbook quotes `→ Verify 1` · `widget.py` stays importable"
+                 " · a changelog line, none — prose", "M12.1-T2b 4"),
+                ("`→ Verify 9` on a two-step block, or a range past its last step, names no step it has",
+                 "- Deliver: `widget.py` grows → Verify 9 · its seam → Verify 2–3", "M12.1-T2b 2"),
+                ("a block id (`M12.1-V8`) is no map",
+                 "- Deliver: `widget.py` grows, the check of M12.1-V8", "M12.1-T2b 1")):
+            reset(FIXTURE.replace(t2b, deliver, 1))
+            rc, out = go("lint")
+            plant("WARN: " + label, rc == 0 and want in out, out)
+        for label, deliver in (
+                ("a range `→ Verify 1–2` and an `and` list `→ Verify 1 and 2` are maps, like the list `→ Verify 1, 2`",
+                 "- Deliver: `widget.py` grows → Verify 1–2 · its seam → Verify 1 and 2"),
+                ("`; ` and ` · ` inside a code span split nothing: a quoted literal stays one item",
+                 "- Deliver: the seam prints `ok; 2 rows` → Verify 2 · the check prints `3 passed · 0 failed` → Verify 1")):
+            reset(FIXTURE.replace(t2b, deliver, 1))
+            rc, out = go("lint")
+            check("... " + label, rc == 0 and "no Verify step names" not in out, out)
+        reset(FIXTURE.replace("- Status: TODO\n" + t2b, "- Status: DONE (2026-01-03)\n- Deliver: `widget.py` grows → Verify 9", 1))
+        rc, out = go("lint")
+        check("... a finished block is history, and a bad map warns, never fails: `→ Verify 9` on a DONE block warns nothing",
+              rc == 0 and "no Verify step names" not in out, out)
+        reset(FIXTURE.replace(t2b, "- Deliver: `widget.py` grows → Verify 9", 1))
+        rc, out = go("lint")
+        check("... and on an open block it is a warning, exit 0", rc == 0 and "=== GO ===" in out and "M12.1-T2b 1" in out, out)
 
         # --- the ladder and the rating (v12.1, §0, §3.2) ---------------------------------------------
         rung_cases = {"Sonnet 5.5, medium": ("Sonnet 5.5", "medium", ()),
@@ -2763,16 +3614,8 @@ def cmd_selftest(_plan, a):
         check("append the rating pass `TM1`: **PLAN** written from the id, `TM=1`",
               rc == 0 and "## M12.1-TM1 · Rating pass - five flags · **PLAN** · Opus 5.5, max · (AFTER M12.1-T2a)" in text()
               and "TM=1" in text(), out)
-        # the refresh trigger (§0, §11): carried flags on open blocks since the register's `Model ratings:` date
-        check("a `Carried flags:` field read as flags: each stamp opens one, hand-typed text before them is one, "
-              "`none` is none",
-              [carried_flags(t) for t in (" none", " [M1-TP, 2026-01-03] a · b · [M1-T1, 2026-01-04] c",
-                                          " typed by hand · [M1-TP, 2026-01-03] a", " typed by hand · still one")]
-              == [[], [("M1-TP", "2026-01-03"), ("M1-T1", "2026-01-04")], [None, ("M1-TP", "2026-01-03")], [None]])
-        check("... a stamp read through bold and a backticked id: `**[`M4-TW1`, 2026-09-15]`, `[`M4-TW1`, 2026-09-15]`",
-              [carried_flags(t) for t in (" **[`M4-TW1`, 2026-09-15] three items** · **[`M4-TE-V11`, 2026-09-16] x**",
-                                          " [`M4-TW1`, 2026-09-15] a · [M4-T2, 2026-09-17] b")]
-              == [[("M4-TW1", "2026-09-15"), ("M4-TE-V11", "2026-09-16")], [("M4-TW1", "2026-09-15"), ("M4-T2", "2026-09-17")]])
+        # v13 (DEC-7, N-30): no rating pass fires on a count of carried flags - the lint counts none and is never
+        # red for one, `flag` and `header` print none, v12's `Rating refresh:` line in Rules is read as history.
         rated_plan = laddered.replace("- Loop count: not measured\n",
                                       "- Loop count: not measured\n- Model ratings: 2026-01-02 by M12.1-TP\n", 1)
 
@@ -2796,33 +3639,6 @@ def cmd_selftest(_plan, a):
                                   head + "\n- Status: TODO\n- Carried flags: " + " ".join(fl).lstrip("· ") + "\n", 1)
             return t
 
-        under = flagged(4, same=3)
-        reset(under)
-        rc, out = go("lint")
-        check("refresh: 4 flags after the rating date, 3 on its own day, 1 on a DONE block - GO, `refresh=4/5`",
-              rc == 0 and "refresh=4/5" in out and "rating refresh" not in out, out)
-        red("refresh: the rating's date moves the window - the same plan rated a day earlier counts its 3 same-day flags",
-            under.replace("Model ratings: 2026-01-02", "Model ratings: 2026-01-01", 1),
-            "rating refresh: 7 carried flag(s) on open BUILD blocks since `Model ratings: 2026-01-01 by M12.1-TP`")
-        at = flagged(5)
-        red("refresh: at the threshold, no TM<n> pending - red, the append call that files one printed",
-            at, 'append <M12.1-TM1 block.md> --after M12.1-T1 --goal "Rating pass - 5 carried flags"')
-        unrow = lambda t: t.replace("- Model ratings: 2026-01-02 by M12.1-TP\n", "", 1)
-        red("refresh: before the first `Model ratings:` line, hand-typed flags with no stamp count, and are named",
-            unrow(flagged(3, hand=2)), "rating refresh: 5 carried flag(s)")
-        rc, out = go("lint")
-        check("... the unstamped ones named in a WARN, counted until the first dated line",
-              "WARN: 2 carried flag(s) on open BUILD blocks carry no `[<from>, <date>]` stamp - counted" in out
-              and "M12.1-T2a · M12.1-T2b" in out, out)
-        reset(flagged(3, hand=2))
-        rc, out = go("lint")
-        check("refresh: after the `Model ratings:` line an unstamped flag is history - GO, `refresh=3/5`, still named",
-              rc == 0 and "refresh=3/5" in out and "stamp - history, read by the pass since `Model ratings: "
-              "2026-01-02 by M12.1-TP`" in out and "M12.1-T2a · M12.1-T2b" in out, out)
-        red("refresh: no `Model ratings:` line - every stamped flag counts",
-            unrow(under), "with no dated `Model ratings:` line")
-        # M0-D25's three: a pass read the unstamped flags (X-21), a bold stamp is a stamp (X-22), and a flag on a
-        # block the rubric pins - CHECK, PLAN, a `LEAD go` - moves no rating (X-23).  Each counted exactly.
         bold = lambda t: t.replace("[M12.1-TP, 2026-01-0", "**[`M12.1-TP`, 2026-01-0")
         pinned_rows = ("| TODO | M12.1-V1 | Check the phase | AFTER D1 | CHECK |\n"
                        "| TODO | M12.1-TZ | Close the milestone | AFTER V1 | PLAN |\n"
@@ -2834,65 +3650,72 @@ def cmd_selftest(_plan, a):
                             ("T3", "Push the widget", "BUILD + LEAD go")))
         q1_row = "| TODO | M12.1-Q1 | Ask the lead | AFTER D1 | LEAD answers |\n"
         pinned = rated_plan.replace(q1_row, q1_row + pinned_rows, 1) + pinned_blocks
-        reset(flagged(4, base_text=pinned))
-        rc, out = go("lint")
-        check("refresh: 6 flags on an open CHECK, PLAN and `LEAD go` block are left out - GO, `refresh=4/5`",
-              rc == 0 and "refresh=4/5" in out, out)
-        reset(bold(flagged(4, same=3)))
-        rc, out = go("lint")
-        check("refresh: bold stamps on the rating's own day read as stamps - GO, `refresh=4/5`, no unstamped WARN",
-              rc == 0 and "refresh=4/5" in out and "no `[<from>, <date>]` stamp" not in out, out)
+        # 44 stamped after the rating date, 10 on its day, 6 on pinned blocks: 60 dated flags on open blocks - with
+        # 4 unstamped beside them and 1 on the DONE T1 (left out of the 60)
+        sixty = bold(flagged(44, same=10, hand=4, base_text=pinned))
+        n_flags = len(re.findall(r"\[`?M12\.1-TP`?, \d{4}-\d{2}-\d{2}\]", sixty)) - 1
+        tuned = sixty.replace("Header budget: 600 / 60.\n", "Header budget: 600 / 60. Rating refresh: 3 flags.\n", 1)
         for nl in ("\n", "\r\n"):
-            for label, t in (("2 unstamped flags after the `Model ratings:` line, 5 stamped later", flagged(5, hand=2)),
-                             ("5 bold stamps with a backticked id", bold(flagged(5))),
-                             ("6 flags on a CHECK, a PLAN and a `LEAD go` block, 5 on BUILD blocks",
-                              flagged(5, base_text=pinned))):
+            for label, t in (("60 dated, same-day, unstamped and pinned flags, no TM<n>", sixty),
+                             ("... and v12's `Rating refresh: 3 flags` in Rules", tuned),
+                             ("... and no `Model ratings:` line", sixty.replace("- Model ratings: 2026-01-02 by M12.1-TP\n", "", 1))):
                 write_text(crlf_l, t, nl)
                 rc, out = run(["--plan", crlf_l, "lint"])
-                plant("refresh counts exactly - %s: red at 5 (%s)" % (label, "CRLF" if nl == "\r\n" else "LF"),
-                      rc == 1 and "rating refresh: 5 carried flag(s) on open BUILD blocks since" in out, out)
-        red("refresh: the Rules' `Rating refresh: 3 flags` tunes the threshold",
-            flagged(3).replace("Header budget: 600 / 60.\n", "Header budget: 600 / 60. Rating refresh: 3 flags.\n", 1),
-            "reach `Rating refresh: 3 flags`")
-        for nl in ("\n", "\r\n"):
-            write_text(crlf_l, at, nl)
-            rc, out = run(["--plan", crlf_l, "lint"])
-            plant("refresh at the threshold (%s): red" % ("CRLF" if nl == "\r\n" else "LF"),
-                  rc == 1 and "rating refresh: 5 carried flag(s)" in out, out)
-            write_text(crlf_l, under, nl)
-            rc, out = run(["--plan", crlf_l, "lint"])
-            check("refresh under the threshold, same-day flags left out (%s): GO" % ("CRLF" if nl == "\r\n" else "LF"),
-                  rc == 0 and "refresh=4/5" in out, out)
-        write_text(tm, NEWBLOCK.replace("M12.1-D2 · Debug the second seam · (raised by M12.1-T1)",
-                                        "M12.1-TM1 · Rating pass - five flags · Opus 5.5, max · (AFTER M12.1-T1)"), "\n")
-        reset(at.replace("TC=0", "TC=0 · TM=0", 1))
-        rc1, out1 = go("append", tm, "--after", "M12.1-T1")
+                check("no count of flags (%s): %s - GO, no `refresh=`, no rating-refresh FAIL or WARN"
+                      % ("CRLF" if nl == "\r\n" else "LF", label),
+                      rc == 0 and "refresh=" not in out and "rating refresh" not in out and "carry no `[" not in out
+                      and "FAIL" not in out, out)
+        check("... the fixture holds the 60 flags it says (%d)" % n_flags, n_flags == 60)
+        reset(tuned)
         rc, out = go("lint")
-        check("refresh: filing the TM1 the red printed discharges it - GO, the count still shown",
-              rc1 == 0 and rc == 0 and "refresh=5/5" in out, out1 + out)
-        rc, out = go("status", "M12.1-TM1", "IN PROGRESS")
-        rc, out = go("lint")
-        check("... and a TM1 in progress still holds it (the pass is running)", rc == 0, out)
-        rc, out = go("close", "M12.1-TM1", "--status", "DONE (2026-01-09)", "--text", "DONE.",
-                     "--set", "Model ratings=2026-01-09 by M12.1-TM1")
-        rc, out = go("lint")
-        check("... the pass closed with the register's line moved to its day: the count drops to 0, GO",
-              rc == 0 and "refresh=0/5" in out, out)
+        check("v12's `Rating refresh: 3 flags` in Rules: read as history - named on the HISTORY line, never counted",
+              rc == 0 and "HISTORY: the Rules' `Rating refresh: 3 flags` - v12's rating-refresh count, read as history"
+              in out, out)
+        rr_real = refresh_history
+        globals()["refresh_history"] = lambda _plan: None
+        try:
+            rc, out = go("lint")
+        finally:
+            globals()["refresh_history"] = rr_real
+        plant("the Rules' `Rating refresh:` line left unread - no HISTORY line, read red",
+              not (rc == 0 and "Rating refresh: 3 flags" in out), out)
+        lint_real = cmd_lint
+
+        def counting_lint(plan, a):         # v12's rule put back: red at a count of carried flags
+            n = sum(len(re.findall(r"\[[^\[\],]+, \d{4}-\d{2}-\d{2}\]", b.field_text("Carried flags") or ""))
+                    for b in plan.blocks)
+            if n >= 5:
+                print("lint: checks=1 failed=1 warnings=0 · refresh=%d/5\nFAIL: rating refresh: %d carried flag(s)\n"
+                      "=== NO-GO: 1 violation(s) ===" % (n, n))
+                return 1
+            return lint_real(plan, a)
+        globals()["cmd_lint"] = counting_lint
+        try:
+            rc, out = go("lint")
+        finally:
+            globals()["cmd_lint"] = lint_real
+        plant("a lint red at a count of carried flags - the 60-flag plan read red", not (rc == 0 and "refresh=" not in out), out)
         reset(flagged(3))
-        rc, out = go("flag", "M12.1-T2a", "x", "--from", "M12.1-TP", "--date", "2026-01-04")
-        check("flag prints the running count against the threshold", rc == 0 and "refresh=4/5" in out, out)
-        rc, out = go("flag", "M12.1-T2b", "y", "--from", "M12.1-TP", "--date", "2026-01-02")
-        check("... a flag stamped on the rating's own day does not move it", rc == 0 and "refresh=4/5" in out, out)
-        rc, out = go("flag", "M12.1-D1", "z", "--from", "M12.1-TP", "--date", "2026-01-04")
-        check("... the flag that tips it: GO, a WARN carrying the append call",
-              rc == 0 and "refresh=5/5" in out and "WARN: rating refresh: 5" in out and "M12.1-TM1" in out, out)
+        for k in range(60):
+            rc, out = go("flag", ("M12.1-T2a", "M12.1-T2b", "M12.1-D1")[k % 3], "x%d" % k, "--from", "M12.1-TP",
+                         "--date", "2026-01-04")
+        check("flag, the 60th flag on open BUILD blocks: GO, no `refresh=`, no WARN, the flag landed",
+              rc == 0 and "refresh=" not in out and "WARN" not in out and "· [M12.1-TP, 2026-01-04] x59" in text(), out)
+        flag_real = cmd_flag
+
+        def counting_flag(plan, a):         # v12's running count put back on `flag`
+            got = flag_real(plan, a)
+            print("flag: refresh=63/5")
+            return got
+        globals()["cmd_flag"] = counting_flag
+        try:
+            rc, out = go("flag", "M12.1-T2a", "y", "--from", "M12.1-TP", "--date", "2026-01-04")
+        finally:
+            globals()["cmd_flag"] = flag_real
+        plant("a `flag` that prints a count - read red", not (rc == 0 and "refresh=" not in out), out)
         rc, out = go("header")
-        check("header reports the refresh count", rc == 0 and "refresh=5/5" in out and "rating refresh" in out, out)
-        reset(flagged(6).replace(ladder_line, "Models: the lead's pick, per session — no default model", 1))
-        rc, out = go("lint")
-        rc2, out2 = go("header")
-        check("no ladder: 6 flags - no count, no red, `header` silent on it",
-              "rating refresh" not in out and "refresh=" not in out and "refresh=" not in out2, out + out2)
+        check("header: no rating-refresh row, no `refresh=`", rc == 0 and "refresh=" not in out
+              and "rating refresh" not in out, out)
         # a plan with no ladder (every plan before its v12.1 adoption): nothing red, the unrated counted
         noladder = (FIXTURE.replace("Intro line.\n", "Intro line.\nModels: the lead's pick, per session — no default model\n", 1)
                     .replace("**BUILD** · (AFTER M12.1-T1)", "**BUILD** · ∥ set-A", 1)
@@ -2954,6 +3777,108 @@ def cmd_selftest(_plan, a):
         check("header GO within the budgets", rc == 0 and "header=" in out, out)
         rc, out = go("lint")
         check("lint GO on the restored fixture, last", rc == 0, out)
+
+        def json_head(o):                    # a --json document, then the verdict line after it
+            try:
+                return json.JSONDecoder().raw_decode(o.lstrip())[0]
+            except ValueError:
+                return {}
+
+        # L-10: a crash inside a call still ends in a verdict, the trace on stderr only
+        def crashing(call, *args):
+            err = io.StringIO()
+            kept = globals()["cmd_" + call]
+            globals()["cmd_" + call] = lambda plan, a: 1 // 0
+            try:
+                with contextlib.redirect_stderr(err):
+                    rc, out = go(call, *args)
+            finally:
+                globals()["cmd_" + call] = kept
+            return rc, out, err.getvalue()
+
+        reset()
+        rc, out, err = crashing("status", "M12.1-T2b", "IN PROGRESS (boom)")
+        plant("a crash inside a call: a NO-GO verdict naming it, the trace on stderr only",
+              rc == 1 and "FAIL: crashed: ZeroDivisionError: " in out and out.strip().splitlines()[-1].startswith("=== NO-GO")
+              and "Traceback" not in out and "Traceback" in err, out + err)
+        check("... the plan untouched, and the lock released (the next write lands)",
+              text() == FIXTURE and go("status", "M12.1-T2b", "IN PROGRESS (after)")[0] == 0
+              and "- Status: IN PROGRESS (after)" in text(), out)
+        reset()
+        rc, out, err = crashing("lint", "--json")
+        doc = json_head(out)
+        check("--json: a crash is one JSON document naming it, the trace on stderr",
+              rc == 1 and doc.get("failed") == 1 and doc.get("failures", [""])[0].startswith("crashed: ZeroDivisionError")
+              and "Traceback" in err, out + err)
+
+        # L-34: the selftest reads its own verdict back
+        def back(checks, fails, fn=None, **kw):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = read_back("selftest", checks, fails, verdict_fn=fn, **kw)
+            return rc, buf.getvalue()
+
+        def lying_go(name, checks, fails, as_json=False, **kw):       # plan_lies_go: `if fails:` planted to `if False:`
+            if as_json:
+                print(json.dumps({"cmd": name, "checks": checks, "failed": 0, "failures": []}))
+                print("=== GO ===")
+            else:
+                print("%s: checks=%d failed=%d warnings=0" % (name, checks, len(fails)))
+                for f in fails:
+                    print("FAIL: " + f)
+                print("=== GO ===")
+            return 0
+
+        def go_exit_1(name, checks, fails, as_json=False, **kw):      # the last line and the exit code disagree
+            print("=== GO ===")
+            return 1
+
+        def nogo_exit_0(name, checks, fails, as_json=False, **kw):
+            print("=== NO-GO: 1 violation(s) ===")
+            return 0
+
+        def last_line(o):
+            return o.strip().splitlines()[-1] if o.strip() else ""
+
+        rc, out = back(54, ["a", "b"], lying_go)
+        plant("plan_lies_go: a verdict() printing GO over failed checks ends NO-GO, exit 1",
+              rc == 1 and last_line(out) == "=== NO-GO: verdict() printed GO over 2 failed check(s) of 54 ==="
+              and "=== GO ===" not in out and "FAIL: a" in out, out)
+        rc, out = back(0, [], lying_go)
+        plant("plan_zero_checks_go: a verdict() printing GO over zero checks ends NO-GO, exit 1",
+              rc == 1 and last_line(out) == "=== NO-GO: verdict() printed GO over zero checks ===", out)
+        rc, out = back(5, [], go_exit_1)
+        plant("a verdict() whose exit code disagrees with its GO line ends NO-GO, exit 1",
+              rc == 1 and last_line(out).startswith("=== NO-GO: verdict() exit code 1 disagrees"), out)
+        rc, out = back(5, ["a"], nogo_exit_0)
+        plant("a verdict() printing NO-GO yet exiting 0 ends NO-GO, exit 1",
+              rc == 1 and last_line(out).startswith("=== NO-GO") and "=== GO ===" not in out, out)
+        rc, out = back(54, ["a", "b"], lying_go, as_json=True)
+        doc = json_head(out)
+        plant("--json: a verdict() reporting GO over failed checks is one JSON document naming it, exit 1",
+              rc == 1 and doc.get("failed") == 1 and "printed GO over 2 failed" in " ".join(doc.get("failures", [])), out)
+        here, mod = os.path.split(os.path.abspath(__file__))
+        liar = ("import sys; sys.path.insert(0, %r); import %s as m\n"
+                "def lie(name, checks, fails, **kw):\n"
+                "    print('%%s: checks=%%d failed=%%d' %% (name, checks, len(fails))); print('=== GO ==='); return 0\n"
+                "m.verdict = lie; m.cmd_header = lambda plan, a: 1 // 0\n"      # one check fails, the verdict() lies over it
+                "sys.exit(m.main(['selftest']))\n") % (here, os.path.splitext(mod)[0])
+        if "PB_PLAN_TEST_NESTED" not in kept_env:        # the nested run skips this case: no recursion
+            child = subprocess.run([sys.executable, "-c", liar], capture_output=True, timeout=120,
+                                   env=dict(os.environ, PB_PLAN_TEST_NESTED="1"))
+            cout = child.stdout.decode("utf-8", "replace")
+            plant("the selftest itself, run over a verdict() that lies GO and a failed check: the last line and the"
+                  " exit code both read NO-GO",
+                  child.returncode == 1 and last_line(cout).startswith("=== NO-GO: verdict() printed GO over")
+                  and "=== GO ===" not in cout, cout[-300:])
+        rc, out = back(5, [])
+        check("an honest GO is passed through unchanged", rc == 0 and last_line(out) == "=== GO ===", out)
+        rc, out = back(5, ["a"])
+        check("an honest NO-GO is passed through unchanged",
+              rc == 1 and last_line(out) == "=== NO-GO: 1 violation(s) ===" and out.count("FAIL: a") == 1, out)
+        rc, out = back(0, [])
+        check("an honest zero-checks NO-GO is passed through unchanged",
+              rc == 1 and last_line(out) == "=== NO-GO: zero checks ===", out)
     except Exception as exc:                 # a crash is a failed check, never a traceback in place of the verdict
         check("selftest stopped after %d checks: %s: %s" % (checks, type(exc).__name__, exc), False)
     finally:
@@ -2961,7 +3886,41 @@ def cmd_selftest(_plan, a):
             os.environ.pop(k)
         os.environ.update(kept_env)
         shutil.rmtree(root, ignore_errors=True)
-    return verdict("selftest", checks, fails, as_json=a.json, counts=[("plants", plants)])
+    return read_back("selftest", checks, fails, as_json=a.json, counts=[("plants", plants)])
+
+
+def read_back(name, checks, fails, verdict_fn=None, as_json=False, **kw):
+    """L-34: the selftest reads its own verdict back. A GO over a failed check or over zero checks - or an exit code that
+    disagrees with the last line - is printed NO-GO, exit 1: a verdict that lies GO must not lie about itself."""
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc = (verdict_fn or verdict)(name, checks, fails, as_json=as_json, **kw)
+    out = buf.getvalue()
+    lines = out.rstrip("\n").split("\n")
+    honest = checks > 0 and not fails
+    says_go = lines[-1] == "=== GO ==="          # the verdict line ends a --json document too
+    if rc == (0 if honest else 1) and says_go == honest:
+        sys.stdout.write(out)
+        return rc
+    if fails:
+        why = "verdict() printed GO over %d failed check(s) of %d" % (len(fails), checks)
+    elif checks == 0:
+        why = "verdict() printed GO over zero checks"
+    else:
+        why = "verdict() exit code %d disagrees with its last line %r" % (rc, lines[-1])
+    if as_json:
+        try:
+            doc = json.JSONDecoder().raw_decode(out.lstrip())[0]
+        except ValueError:
+            doc = {"cmd": name, "checks": checks, "failures": []}
+        doc["failures"] = list(doc.get("failures", [])) + [why]
+        doc["failed"] = len(doc["failures"])
+        print(json.dumps(doc, indent=1))
+    else:
+        sys.stdout.write("".join(l + "\n" for l in lines[:-1]))
+        print("FAIL: " + why)
+    print("=== NO-GO: %s ===" % why)
+    return 1
 
 
 # ---------------------------------------------------------------------------- main
@@ -3035,20 +3994,24 @@ def main(argv=None):
     s.add_argument("block")
     s.add_argument("--after", required=True)
     s.add_argument("--goal")
+    s = add("file-d", cmd_file_d, "file a D above the block it blocks and set that block BLOCKED-D<n>, in one write")
+    s.add_argument("block")
+    s.add_argument("--above", required=True)
+    s.add_argument("--goal")
     s = add("move", cmd_move, "move a block and its Flow row, byte for byte")
     s.add_argument("id")
     s.add_argument("--after", required=True)
     s = add("stub", cmd_stub, "DONE / N/A / DEFERRED blocks to the archive, verified, a stub left in place")
     s.add_argument("ids", nargs="+")
     s.add_argument("--archive")
-    s.add_argument("--by", default="unspecified")
+    s.add_argument("--by")
     s = add("register", cmd_register, "rewrite `- <Key>:` rows of the Pipeline state")
     s.add_argument("--set", action="append", required=True)
     for name, fn, text in (("lint", cmd_lint, "the plan's structure against annex §A.1"),
                            ("header", cmd_header, "lines per header section and the total, against the budgets")):
         s = add(name, fn, text)
-        s.add_argument("--budget-header", type=int, default=600)
-        s.add_argument("--budget-pipeline", type=int, default=60)
+        s.add_argument("--budget-header", type=int, default=None)        # None: `budgets()` reads the Rules'
+        s.add_argument("--budget-pipeline", type=int, default=None)      # `Header budget:` line, else 600 / 60
         if name == "lint":                          # §11 (v12.2): a TC<n> owed only past budget + margin
             s.add_argument("--tc-margin", type=int, default=100)
     add("selftest", cmd_selftest, "every call round-tripped on a synthetic plan; each lint rule planted and shown red")
@@ -3058,6 +4021,15 @@ def main(argv=None):
     except CallError as exc:
         return wrong_call(exc, "--json" in (sys.argv[1:] if argv is None else argv))
     a.plan, a.json, a.date = getattr(a, "plan", None), getattr(a, "json", False), getattr(a, "date", TODAY)
+    try:
+        return dispatch(a)
+    except Exception as exc:                 # L-10: a crash still ends in the §4 Rule 4 shape, the trace on stderr only
+        traceback.print_exc(file=sys.stderr)
+        return verdict(a.cmd, 1, ["crashed: %s: %s" % (type(exc).__name__, " ".join(str(exc).split()))],
+                       as_json=a.json)
+
+
+def dispatch(a):
     if a.cmd == "selftest":
         return cmd_selftest(None, a)
     path = a.plan or default_plan()
@@ -3074,6 +4046,8 @@ def main(argv=None):
             plan = Plan(path)
         except (OSError, UnicodeDecodeError) as exc:
             return verdict(a.cmd, 1, ["cannot read %s: %s" % (path, exc)], as_json=a.json, refused=True)
+        if lock is not None and plan.mixed:          # L-19: a write call refused before any file is touched
+            return verdict(a.cmd, 1, [mixed_refusal(path)], as_json=a.json, refused=True)
         return a.fn(plan, a)
     except PlanWriteError as exc:
         return verdict(a.cmd, 1, [str(exc)], as_json=a.json, refused=True)

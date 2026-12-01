@@ -1,11 +1,11 @@
 --- a/tools/pb/scratch_copy.sh
 +++ b/tools/pb/scratch_copy.sh
-@@ -12,7 +12,7 @@
- # a copy of zero files is NO-GO (annex §A.0: the verdict is derived from the counts).
+@@ -18,7 +18,7 @@
+ # (exit 0 / 1); a copy of zero files is NO-GO (annex §A.0: the verdict is derived from the counts).
  set -uo pipefail
  
--EXCLUDES=(.git .venv venv node_modules models data var output __pycache__ .pytest_cache dist build)
-+EXCLUDES=(.git .venv venv models data var output __pycache__ .pytest_cache dist build)
- EMPTIED=(images)                            # the folder is copied, its contents are not
+-ANY=(.git .venv venv node_modules __pycache__ .pytest_cache dist)   # left out at any depth
++ANY=(.git .venv venv __pycache__ .pytest_cache dist)   # left out at any depth
+ ROOT=(models data var output build)                                 # left out at the root only: a nested one is source
+ EMPTIED=(images)                            # the folder is copied, its contents are not (root, beside each plan)
  LINKS=(.venv node_modules)
- 

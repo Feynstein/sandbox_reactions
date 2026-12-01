@@ -1,0 +1,30 @@
+==== 2026-11-30T20:41:04-05:00 measure_ui · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai - one clean copy runs, and is recorded
+==== 2026-11-30T20:40:47-05:00 measure_ui · clean · a fresh scratch copy of the tree
+== 2026-11-30T20:40:49-05:00 measure_ui[run] · task M0-D233 · box laserax-ai :: bash tests/measure/check.sh {case}
+== 2026-11-30T20:40:49-05:00 measure_ui[refuse] · task M0-D233 · box laserax-ai :: bash tests/measure/check.sh {case}
+-- measure_ui[run] · exit=0 · 13.65 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-UI p95_ms=4.308 frames=20 adapter=llvmpipe (LLVM 20.1.2, 256 bits)
+SR-UI render_reserve_ms=4.808 file=/tmp/tmp.dFXpQ91oJf/cal.json (the next build embeds it)
+measure-ui run: SR-UI p95_ms=4.308, the copy holds render_reserve_ms = p95 + 0.5, every other key and the real file unchanged
+=== GO ===
+
+-- measure_ui[refuse] · exit=0 · 14.75 s
+measure-ui refuse: a bad frame count, a missing one, --capture beside it, --calibration alone → exit 4; a file that is no calibration → exit 3, untouched; a software adapter without --calibration → exit 3, the real file untouched
+=== GO ===
+
+==== 2026-11-30T20:40:47-05:00 measure_ui · plant measure-no-write · a fresh scratch copy of the tree
+planted measure-no-write: tests/plants/measure-no-write.patch -> crates/sr-app/src/measure.rs
+== 2026-11-30T20:40:49-05:00 measure_ui[run] · task M0-D233 · box laserax-ai :: bash tests/measure/check.sh {case}
+== 2026-11-30T20:40:49-05:00 measure_ui[refuse] · task M0-D233 · box laserax-ai :: bash tests/measure/check.sh {case}
+-- measure_ui[run] · exit=1 · 8.07 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-UI p95_ms=4.268 frames=20 adapter=llvmpipe (LLVM 20.1.2, 256 bits)
+SR-UI render_reserve_ms=4.768 file=/tmp/tmp.JeUn3pWynK/cal.json (the next build embeds it)
+render_reserve_ms None, expected 4.268 + 0.5
+=== NO-GO: the copy does not hold p95 + 0.5 and nothing else new ===
+
+-- measure_ui[refuse] · exit=0 · 9.26 s
+measure-ui refuse: a bad frame count, a missing one, --capture beside it, --calibration alone → exit 4; a file that is no calibration → exit 3, untouched; a software adapter without --calibration → exit 3, the real file untouched
+=== GO ===
+

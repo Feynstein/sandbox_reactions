@@ -1,0 +1,17 @@
+tools_selftest  13/0/0     112.16 s  GO
+tools_selftest · red-arm proven by M0-D234 2026-11-30T20:58:30-05:00 (progress-step, redarm-runs-clean, redarm-stale-record, tools-selftest-arms-at-once, tools-selftest-launch-records, tools-selftest-scratch, tools-selftest-sigint) - not re-run
+FLAG oracle: tests/plants/tools-selftest-arms-at-once.patch changed since M0-D234's start - a test, case or check M0-D234's Deliver: does not name
+FLAG oracle: tests/plants/tools-selftest-box-list.patch changed since M0-D234's start - a test, case or check M0-D234's Deliver: does not name
+FLAG oracle: tests/plants/tools-selftest-guard.patch changed since M0-D234's start - a test, case or check M0-D234's Deliver: does not name
+FLAG oracle: tests/plants/tools-selftest-progress.patch changed since M0-D234's start - a test, case or check M0-D234's Deliver: does not name
+FLAG oracle: tests/plants/tools-selftest-redarm-runs-clean.patch changed since M0-D234's start - a test, case or check M0-D234's Deliver: does not name
+FLAG oracle: tests/plants/tools-selftest-redarm-stale-record.patch changed since M0-D234's start - a test, case or check M0-D234's Deliver: does not name
+FLAG oracle: tests/plants/tools-selftest-scratch.patch changed since M0-D234's start - a test, case or check M0-D234's Deliver: does not name
+FLAG oracle: tests/plants/tools-selftest-sigint.patch changed since M0-D234's start - a test, case or check M0-D234's Deliver: does not name
+logs: milestones/m0/logs/M0-D234.<scope>.log · record: loop_times.jsonl · tree a6309e682bf6+72464ef74ee5
+anchor: 8 path×scope entries moved by this run
+anchor: 482 paths checked · 524 skipped (3 classes) · 3 never checked · 11 stale · 10 unclassified · 0 owed · 496 covered of 1030 visible
+uncommitted: 48 path(s) not committed (30 changed, 18 untracked)
+left to the V: ui_tools (8 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+verify: 13 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 43.88 s + loop 0.49 s · mode claim · jobs 8 · box laserax-ai · python 3.12.3 · load 23.35->33.82 · base: M0-D234's start 2026-11-30T20:55:34-05:00
+=== GO ===

@@ -120,14 +120,20 @@ every time (§13 OPT-C). Grants buy execution, never acceptance.
   **your scope alone** until green (`verify.py <scope> --task <ID>`); (3) red-arm it **only when the task added it or
   changed its check** — its manifest entry, its plants, or a test file its `Deliver:` names (`verify.py --redarm
   <scope> --task <ID>`: the plants only; the clean copy is the scope's own green run on this tree (`--with-clean` for a fresh one) — each plant NO-GO; with no green run of the scope on these bytes it refuses, naming
-  `verify.py <scope> --task <ID>` [M0-D178]); a scope the task only runs is not re-armed, the sweep covers it [M0-TE-V12.3]; (4) make every plan edit through `plan.py`; (5) run `verify.py --changed --task <ID>`
-  **once, last** — the claim about the tree you hand over, read against the task's own start that `plan.py show`
-  records, never a commit, so no commit is needed between tasks; a block whose `show` recorded no start names `--base
-  <a commit's SHA>`, never `HEAD` (R10) [M0-TE-V12.3]; (6) write the handoff from that run; (7) a fix after step 5 is
-  re-verified scoped, one block per scope it could have moved. The complete loop (`--all`), then the sweep
-  (`verify.py --redarm --moved`: every scope with plants that no proof on today's bytes vouches for, red-armed once)
-  [M0-TE-V12.3], run at phase-closing V and TR blocks, never per task; a second green loop on an unchanged tree is
-  waste, named in the handoff. Now PLAYBOOK §4 Rule 4's two tiers (v12.3); the old text in the plan's Superseded section.
+  `verify.py <scope> --task <ID>` [M0-D178]); a scope the task only runs is not re-armed, the sweep covers it [M0-TE-V12.3]; (4) make every plan edit through `plan.py`; (5) your claim is your
+  **last call**, `verify.py <scope>… --claim --task <ID>` — a smoke: your own scopes once, the plants of a scope the block
+  added or changed (a proof already on the same bytes stands) and the flags, every other scope a path you touched
+  reaches named `left to the V`; never `verify.py --changed`; read against the task's own start that `plan.py show`
+  records, never a commit, so no commit is needed between tasks (R10) [M0-TE-V13; `--claim` arrives with M0-TH-adopt-b's
+  swap]; (6) write the handoff from that call; (7) a fix after step 5 is re-verified scoped, one block per scope it could
+  have moved; a test the task is not building that fails gets one fix and one re-run, then a D — unless the fault is the
+  plan's or the contract's own text, corrected and re-run with no D; a failure on bytes that did not change is read, not
+  run again [M0-TE-V13]. The complete loop, forced (`verify.py --all --force --phase <the phase's first task>`: every
+  scope truly runs once a phase), then the sweep (`verify.py --redarm --moved`: a plant re-armed only when a file it
+  reaches moved, a test it runs changed, or it has no proof) [M0-TE-V13], run at phase-closing V and TR blocks, never
+  per task — the V files each red as a D naming the task; no green runs twice in any task, and a second green loop on an
+  unchanged tree is waste, named in the handoff. Now PLAYBOOK §4 Rule 4's two tiers (v13); the old text in the plan's
+  Superseded section.
 - Scope: a scope is a manifest entry, never a second runner. Every task that builds a contract surface adds its
   scope or case; a scope only a plant can turn red is unfinished. A scope without paths is a placeholder.
 - Budget: the complete loop's wall clock on linux-pc is held under 600 s (Rule 4's 10-minute line; measured 3.2 s
@@ -137,6 +143,9 @@ every time (§13 OPT-C). Grants buy execution, never acceptance.
   [M0-TE-V12.3] Read at an idle box (now PLAYBOOK §4 Rule 4, v12.3): the loop's seconds normalised by the load it ran
   under, the median of the box's last three counted complete loops against the 600 s, the raw beside it; a loop run
   over the box's CPUs, or with no load sample, is never counted.
+  [M0-TE-V13] Stated in plain seconds (now PLAYBOOK §4 Rule 4 and §2.3, v13): no block waits for a quiet box; the loop
+  the budget times is the V's forced one — a loop that read a pass or a known red timed part of the tree and is never
+  counted — and each run prints its seconds against the 600 s, raw and normalised.
 - Why: PLAYBOOK §4 Rule 4 — iterating on a moving artifact under a wide loop costs the lead's time, and a check
   nobody has seen red proves nothing.
 
@@ -147,10 +156,11 @@ every time (§13 OPT-C). Grants buy execution, never acceptance.
 
 ### R10 · The claim run
 - **The claim run.** After its scope's GO and, where it added the scope or changed its check, its red-arm, every
-  BUILD block's last step is R9's claim run, `python3 tools/pb/verify.py --changed --task <its ID>` · Pass: GO ·
-  Fail: NO-GO — read against the task's own start that `plan.py show` records, never a commit (now PLAYBOOK §4 Rule 4,
-  §A.2, v12.3); a block whose `show` recorded no start — one that started before M0-TH-adopt-a's swap — names
-  `--base <a commit's SHA>`, never `HEAD` [M0-TE-V12.3; the old text in the plan's Superseded section].
+  BUILD block's last step is R9's claim, `python3 tools/pb/verify.py <its scopes> --claim --task <its ID>` · Pass: GO ·
+  Fail: NO-GO — a smoke, never `--changed`: its own scopes once, the plants of a scope it added or changed, the flags,
+  the rest its changes touch reading `left to the V`; read against the task's own start that `plan.py show` records,
+  never a commit (now PLAYBOOK §4 Rule 4, §A.2, v13); below `(usual)` a NO-GO claim ends the try (PLAYBOOK §0)
+  [M0-TE-V13, from M0-TH-adopt-b's swap; the old text in the plan's Superseded section].
 
 ### R11 · Scopes
 - **Scopes.** GPU scopes are modules of one test binary, crates/sr-engine/tests/gpu/ (M0-T2), each run
@@ -162,7 +172,8 @@ every time (§13 OPT-C). Grants buy execution, never acceptance.
 
 ### R12 · ⏱ scopes
 - **⏱ scopes** (contract §5.0, §6.4): their `paths` name only their own test and scene files, so
-  `--changed` runs them only when those change; physics ⏱ scopes run on the RTX 5090 [M0-TJ3: on
+  `--changed` runs them only when those change [M0-TE-V13: no task's claim runs `--changed` since v13 — a ⏱ scope runs
+  in the block that builds or changes it and in the lot V's forced loop, once a phase (R9)]; physics ⏱ scopes run on the RTX 5090 [M0-TJ3: on
   win-laptop, the RTX 4080 Laptop — R15; the lead's Q2, "Laptop versions (Recommended)"]; a run over 10
   minutes is the lead's, in the lot V's window, one visible terminal [NOT RUN — for you]; the timing
   scopes (fps, top-speed) run on the Quadro RTX 4000 only.
@@ -202,6 +213,10 @@ every time (§13 OPT-C). Grants buy execution, never acceptance.
   picks the box's route from the table above (by `uname -s`), never a second scope. A check only one box can run
   declares `box: <hostname>` in verify.json (`laserax-ai` = linux-pc, `Laser2025-20` = win-laptop) and reads
   `owed on <box>` elsewhere, never NO-GO (PLAYBOOK §8).
+- **Both PCs, not the server (M0-D233, 2026-11-30).** v13's runner takes one name in `box`; a check both PCs run and
+  laserax-ai-server cannot (`toolchain`, `desktop`, `web`, `capture`, `measure_ui`) declares no `box` and reads
+  `owed on laserax-ai-server` by this rule's word, no runner check — no tree runs there since R21 (the lead: «Drop
+  `box` (Recommended)»).
 - **Owed checks.** A block's Verify step that only the other box can run is tagged `[NOT RUN — owed on <box>]` in its
   handoff; a block whose `Deliver:` is a Quadro measurement (M0-T63, M0-T112, M0-T113) runs on linux-pc. A V names its
   box and lists every check owed on the other box — the route it did not run included — and flags them into the next
@@ -320,7 +335,7 @@ every time (§13 OPT-C). Grants buy execution, never acceptance.
 - The lead, 2026-11-15, at M0-D181, after its one-task exception («Use linux-pc's RTX 5090 this time»): «You can write in the plans
   standing rules that we can move back the tests to this PCs 5090 from now on. The tests and calibration, etc etc». It supersedes R18.
 - **What runs here.** A block executed on linux-pc (laserax-ai) runs every GPU run on its own NVIDIA GeForce RTX 5090: the GPU scopes
-  while iterating, `--redarm`, the claim run (`verify.py --changed`), `calibrate`, `headless`, `bench` and every probe — `tests/gpu.sh`'s
+  while iterating, `--redarm`, the claim run (`verify.py --changed`; since v13 `verify.py <scope>… --claim`, R10 [M0-TE-V13]), `calibrate`, `headless`, `bench` and every probe — `tests/gpu.sh`'s
   default adapter (`SR_TEST_ADAPTER` unset, or `"RTX 5090"`), `--adapter "RTX 5090"` on the binary. Every number names the RTX 5090 and
   linux-pc (R13). No tree is rsync'd to laserax-ai-server for a run, and no log comes back from it.
 - **Unchanged.** The Quadro RTX 4000's own checks (G-FPS, G-TOP, per-pass costs, a window, Xvfb, a display capture) stay on the Quadro
@@ -330,14 +345,16 @@ every time (§13 OPT-C). Grants buy execution, never acceptance.
   the RTX 4090's own stays the 4090's and is asked. Evidence kept on laserax-ai-server (Awaiting lead's keep lists) stays there.
 
 ## The Rules paragraph (moved byte for byte from the plan by M0-TC13, 2026-11-02)
-PLAYBOOK.md v12.3 + the instruction file bind every agent (cited once, never per block). Full text
-of every rule below: m0_rules.md. Header budget: 600 / 60. Rating refresh: 5 flags. Full-loop
+PLAYBOOK.md v13 + the instruction file bind every agent (cited once, never per block). Full text
+of every rule below: m0_rules.md. Header budget: 600 / 60. Rating refresh: 5 flags [M0-TE-V13: history since v13 — a
+rating pass fires on the lead's word or at a gate, never on a count of carried flags; now PLAYBOOK §0, §11]. Full-loop
 budget: 600 s on each box in play (the 10-minute line of Rule 4) — linux-pc measured 449.7 s wall at M0-V1
 (2026-10-09): 10 scopes, 537 cases in 6.1 s, then 443 s red-arming the six scopes new since HEAD (desktop's
 287 s); win-laptop 134 s wall at M0-V2 (2026-10-10): 15 scopes, 586 passed, none new since HEAD to red-arm, ≈ 113 s
 normalised by the measured load (15.6 % of the box external; per box since M0-TJ3, PLAYBOOK §8) — every lot's V
 restates its box's; over it — the median of the box's last three counted complete loops, normalised to an idle box,
-the raw beside it (now PLAYBOOK §4 Rule 4, v12.3 [M0-TE-V12.3]) — a TR fires. OPT modules: OPT-B (R6, confirmed at
+the raw beside it (now PLAYBOOK §4 Rule 4, v12.3 [M0-TE-V12.3]; in plain seconds, the V's forced loop alone, v13
+[M0-TE-V13] — R9's Budget) — a TR fires. OPT modules: OPT-B (R6, confirmed at
 M0-TP), OPT-C (R2–R4). Grants (OPT-C lanes: scope · exclusions · ceiling): R2 BUILD lane, R3
 installs, R4 DEBUG lane — each $0. Derogations, dated: none. Sizing bar: §2.1 — ceilings and named
 exceptions by id — none declared; E blocks: 7 of 127 open BUILD blocks (M0-T39, M0-T48, M0-T52b,
@@ -465,7 +482,10 @@ the lead with the new evidence, never applies it. Started by M0-TB, 2026-10-08.
   current against this playbook's switch — v12.3's 12.3.1 once M0-TH-adopt-a swaps `tools/pb/switch.mjs`, the
   project's 12.2.1 until then. Every rung of the 2026-10-08 ladder is in its `RUNGS` table; whether the table holds the
   2026-10-11 ladder's new rungs (Fable 5.1, high · Opus 5.5, xhigh · Haiku 5.5, high) is read from `now` after that
-  swap (M0-TE-V12.3: NOT RUN before the swap).
+  swap (M0-TE-V12.3: NOT RUN before the swap). Re-probed 2026-11-30 by M0-TE-V13: Claude Code 2.1.332
+  (`AI_AGENT=claude-code_2-1-332_agent`, `CLAUDECODE=1`), `rung_record.py now` → `plugin=installed`; whether `RUNGS` holds
+  the 2026-11-30 ladder's two added rungs (Fable 5.2, xhigh · Fable 5.1, high) and whether the install is current
+  against v13's switch are read from `now` after M0-TH-adopt-b's swap (M0-TE-V13: NOT RUN before the swap).
 
 ### Toolchains on win-laptop
 - Toolchains on win-laptop (M0-TE-win, 2026-10-08, logs/M0-TE-win.log): present — Python 3.13.14 as `python3` (Hazards:

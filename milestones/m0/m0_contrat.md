@@ -1543,6 +1543,22 @@ access date; "my arithmetic" and "opinion" keep the research reports' meaning.
     cools and spreads (T_c 30, Σ_c 1.6 at 7,600), the rate falls to 2 × 10³ and sets the visit's median (1.75 × 10⁴), so the
     burst read 22.7 × — burning, not mixing (the composition budget at c closes on H → He and C_alpha) — the lead at M0-D231,
     2026-11-30: «Skip burn-clock ticks (Recommended)» (the grader reads `burn_clock`: M0-D232).
+  - [M0-D236] [M0-D107]'s manifest key `port_range` [47840, 47859] and launch.py's whole-argv-word swap · **the `web` service
+    declares v13's `port_next: 19` (PLAYBOOK v13 annex §A.3's own key: a held 47840 stepped over to the first free port of
+    47841–47859) and its argv carries `{port}` where it read 47840; launch.py prints the same «ready on port <n>», check.sh and
+    smoke.sh read it unchanged; the plants `web-no-port-range` (re-cut: `port_next` dropped) and `web-port-literal` (`{port}`
+    back to 47840) hold it on `ready-held`** — amended in place in §3.4 and §3.6 · measured by M0-D236 on linux-pc, 2026-11-30
+    (logs/M0-D233.web.log, logs/M0-D236.web.log): the v13 swap (M0-TH-adopt-b) dropped M0-D107's `port_range` code, a held
+    47840 refused; the v13 annex already steps a held port with `port_next`, so no annex change and no ledger row — the lead's
+    2026-10-30 word at M0-D107 standing, «I want the launchers to automatically find the next free port».
+  - [M0-T101] §5.1's G-THERMO «returns T_c within 2 % of its prior value inside 3 τ_KH, and T_c never exceeds 1.5 × that value» ·
+    **the prior value is the unkicked life's: the test runs the Sun-like twice (kicked, then a control with the same chunk cuts and
+    no kick, to the kicked window's end) and grades T_c(kicked) / T_c(control) at the same sim time — back within 2 % of its value at
+    the kick and staying there to 3 τ_KH, its peak under 1.5 ×; the tolerances, τ_KH = |W| / 2L and the window are unchanged** ·
+    measured by M0-T101 on linux-pc's RTX 5090, 2026-11-30 (logs/M0-T101.thermostat.log): the kick is erased in 2 t.u. (T_c at 0.9994
+    of its prior at t = 2) but the star's own burning (X_H,c 0.50 → ~0.38 over the window) leaves T_c +9.1 % of its value at the kick
+    by 3 τ_KH = 347 t.u., so the literal reading grades the star's evolution, not the kick — the lead at M0-T101, 2026-11-30:
+    «Against an unkicked control (Recommended)».
 - **0.6 Arithmetic corrections:** none.
 - **0.7 Words.** *cell* — one square of the ~~600 × 400~~ [M0-D203] 800 × 800 world (§2.8); *step* — one pass sequence P0–P9
   (§1.3.2); *rung* — a speed setting (§1.8); *object* — a connected body of gas (§1.9.2); *star* —
@@ -2463,7 +2479,7 @@ Unit-tested without a GPU against §1.8.
   ready_key `status`, ready_values `["ready"]`. Off unless the flag is given; never in the web
   build.
 - **Web:** the static server (`python3 -m http.server 47840 --bind 127.0.0.1 --directory
-  web/dist` — standard library; on the next free port of 47840–47859 when 47840 is held, launch.json's `port_range`, [M0-D107]) is kind `port`; the page signals through
+  web/dist` — standard library; on the next free port of 47841–47859 when 47840 is held, launch.json's ~~`port_range`~~ [M0-D236] `port_next: 19` and `{port}` in its argv, [M0-D107]) is kind `port`; the page signals through
   `document.body.dataset.srState` (§3.5).
 
 ### 3.5 The web entry
@@ -2489,7 +2505,7 @@ Unit-tested without a GPU against §1.8.
 | `game-xvfb` | the same plus `--adapter llvmpipe`, under launch.py's private Xvfb (`xvfb: true`) — Mesa's software Vulkan (lavapipe; `lvp_icd.json` present on linux-pc, probed 2026-10-08) | url, as above | no — a private display, never the lead's desktop (R4) |
 | `game-offscreen` [M0-TJ3] | the same as `game` plus `--offscreen-window` — win-laptop's route for the window checks (§6.6) | url, as above | no — off-screen, never on the lead's screen (R4 as amended) |
 | `headless-boot` | `build/target/release/sandbox-reactions headless --scene preset:sun --steps 200 --out <tmp>` [M0-TG] | exit; ready_forbid SR-ERROR, panicked at | no |
-| `web` | the static server on 47840, else the next free port of 47840–47859 [M0-D107] | port | no |
+| `web` | the static server on 47840, else the next free port of 47841–47859 [M0-D107] (`port_next: 19`, `{port}` in its argv [M0-D236]) | port | no |
 The double-click launchers PLAYBOOK §8 requires (start.sh: `launch.py start game --task <id>`, wait
 for Enter, `launch.py stop`) come with the first build block that runs a window. [M0-TJ3] start.bat sits
 beside start.sh for win-laptop: `py -3.12 tools\pb\launch.py start game --task <id>`, wait for Enter,
@@ -2894,7 +2910,8 @@ over 10 minutes on the Quadro (§6.4). A row's scripted edits come from an edits
   Plant `swap-he-c`: T_He and T_C exchanged.
 - **G-THERMO · the thermostat.** The Sun-like preset at X_H,c = 0.5: a +10 % kick to the central
   5 × 5 cells' ε_th returns T_c within 2 % of its prior value inside 3 τ_KH (τ_KH = |W|/2L, measured),
-  and T_c never exceeds 1.5 × that value (SM-O13; SM-E24; SP-E1). *UNVERIFIED*. Scope `thermostat`
+  and T_c never exceeds 1.5 × that value (SM-O13; SM-E24; SP-E1) — [M0-T101] read against the unkicked life's T_c at the same sim
+  time (§0.5). *UNVERIFIED*. Scope `thermostat`
   ⏱. Plant `burn-heat-to-ledger`: H_burn's q booked but never added to ε_th.
 - **G-SINK · accretion.** A sink in a uniform bound cloud: grid + sink mass and momentum constant
   to 10⁻⁶ relative; no mass flows outward across r_acc (SM-O15, SM-E28). *By construction*. Scope

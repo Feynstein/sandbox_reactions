@@ -375,7 +375,7 @@ def cmd_selftest(a):
             def child(*argv, enc="utf-8"):
                 p = subprocess.run([sys.executable, os.path.join(kit, "content_gate.py"), *argv], cwd=decoy,
                                    capture_output=True, timeout=60, env=dict(os.environ, PYTHONIOENCODING=enc))
-                return p.returncode, p.stdout.decode("utf-8", "replace").replace("\r\n", "\n")   # Windows' text stdout
+                return p.returncode, p.stdout.decode("utf-8", "replace").replace("\r\n", "\n")
             put(doc, planted(PLANTS[0][1], PLANTS[0][2])[0])
             rc, out = child("check", doc)
             check("no --denylist → the list beside the tool, not one in the working folder: the italic plant NO-GO",
@@ -450,7 +450,7 @@ def cmd_selftest(a):
                     LISTER = walk_files
                 good = rc == rcw and (want is None or sorted(out.split()) == want)
                 check(f"PLANT {plant}: {' '.join(specs)!r} misread → red (the listing or the exit moves)", not good)
-            os.chdir(home)                  # out before the cleanup: Windows removes no folder that is the cwd
+            os.chdir(home)                                                 # out of the temp folder before its removal (Windows)
     except Exception as e:                  # a crash is a failed check, never a traceback in place of the verdict
         check(f"selftest stopped after {len(checks)} checks: {type(e).__name__}: {e}", False)
     finally:

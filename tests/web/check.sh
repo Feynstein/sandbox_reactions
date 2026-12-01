@@ -10,7 +10,7 @@
 #   preset     `/?preset=sun&steps=200` reaches "ready" and the dropped star is drawn: the canvas's own image (toDataURL) at the
 #              world's centre (srWorld) off bg.space, its corners bg.space (M0-T94, M0-D144)
 #   ready-held `ready` with a foreign listener on launch.json's `web` port: launch.py starts the server on the next free port of
-#              the service's `port_range`, prints it, and the page reaches "ready" there (M0-D107); the listener binds as
+#              the service's `port_next` (47841-47859, v13), prints it, and the page reaches "ready" there (M0-D107, M0-D236); the listener binds as
 #              launch.py's server does and a bind it cannot make is the case's own NO-GO, never launch.py's (M0-D128)
 #   calibration `/?calibration=stale` (§3.5's test hook) reaches srState "error" with `error.calibration` exactly, never
 #              `error.no_adapter`, and the engine's `SR-ERROR calibration` line in srErrorDetail (§4.8, M0-D207)
