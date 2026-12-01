@@ -1,0 +1,16 @@
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+warning: field `prior` is never read
+  --> crates/sr-engine/tests/gpu/thermostat.rs:80:5
+   |
+78 | struct Reading {
+   |        ------- field in this struct
+79 |     /// The prior T_c (the step the trigger read).
+80 |     prior: f64,
+   |     ^^^^^
+   |
+   = note: `Reading` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-engine` (test "gpu") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 13.50s
+  Executable tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)

@@ -1,0 +1,25 @@
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 7.18s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test thermostat::probe_the_control ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=87776 sim_time=1000.009328 until=met
+
+thread 'thermostat::probe_the_control' (611223) panicked at crates/sr-engine/tests/gpu/thermostat.rs:378:63:
+a frame at the kick step
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    thermostat::probe_the_control
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 555 filtered out; finished in 599.42s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+real	10m6.681s
+user	4m51.749s
+sys	3m16.531s

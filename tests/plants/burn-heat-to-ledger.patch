@@ -1,0 +1,11 @@
+--- a/crates/sr-engine/shaders/react.wgsl
++++ b/crates/sr-engine/shaders/react.wgsl
+@@ -769,7 +769,7 @@
+         let comp = composition(cx);
+         hydro[3u * n + cell] = sigma * (t0 * comp.inv_mu + eps_cold(sigma, comp.y_e, cx[ID_N]) + kinetic);
+     } else {
+-        hydro[3u * n + cell] = energy + sigma * ((de_sum.x + de_sum.y) - (lost_sum.x + lost_sum.y));
++        hydro[3u * n + cell] = energy + sigma * (-(lost_sum.x + lost_sum.y));
+     }
+     for (var g = 0u; g < N_GROUPS; g++) {
+         book[g * n + cell] += sigma * (booked[g].x + booked[g].y);

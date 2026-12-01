@@ -1,0 +1,6 @@
+virial    1/0/0       62.19 s  GO
+logs: milestones/m0/logs/M0-T100.<scope>.log · record: loop_times.jsonl · tree cd6183fb227f+fe1e6ec41dac
+anchor: 1 path×scope entries moved by this run
+anchor: 489 paths checked · 519 skipped (3 classes) · 1 never checked · 2 stale · 0 unclassified · 0 owed · 492 covered of 1011 visible
+verify: 1 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 62.19 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 3.2->5.05
+=== GO ===

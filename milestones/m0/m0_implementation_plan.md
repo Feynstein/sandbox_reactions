@@ -493,9 +493,11 @@ physics forks and the dependency table at M0-TC (m0_contrat.md §0.2, reports/co
 | M0-D230 | BUILD | verify.py shows a ⏱ life's progress and an ETA, from a second terminal too (filed by M0-D229) | AFTER M0-D229 | DONE (2026-11-29 12:03, started 11:52) |
 | M0-D231 | BUILD | Scope `age` still reds on the touched Massive: right after the helium flash, the clock's new main_sequence visit (shown he_core) gains 22.7 × its median at step 7,328 (bound 10 ×) | AFTER M0-D230 | DONE (2026-11-30 15:38) |
 | M0-D232 | BUILD | G-AGE's grader leaves a tick on the burn clock ungraded for jumps (§0.5 [M0-D231]) | AFTER M0-D231 | DONE (2026-11-30 15:53) |
-| M0-T99b | BUILD | Every life fits the world (G-FIT) | AFTER M0-R16 | IN PROGRESS (2026-11-30 15:55) |
+| M0-T99b | BUILD | Every life fits the world (G-FIT) | AFTER M0-R16 | DONE (2026-11-30 17:56, started 15:55) |
 | M0-D202 | BUILD | The Giant preset's life puts bound gas at Σ ≥ 10⁻² on the world's edge for 76 of 167 checkpoints (t 20.5–77.6, up to Σ 0.033 at 0.5 cell, along the centre column): G-FIT's Giant case is red on today's tree | AFTER M0-T99b | N/A — superseded by the lead's ruling at M0-R16, 2026-11-20: «800 × 800 (Recommended)» (reports/world_size.md § 4) — the Giant preset fits the ruled world as it is (nearest bound gas at Σ ≥ 10⁻² 114.5 cells from an edge, linux-pc RTX 5090); the size is M0-D203's, the re-read M0-T99b's; this block's option (1), a lighter or narrower Giant, is the fallback if the recalibrated Giant does not fit |
-| M0-T100 | BUILD | Virial equilibrium (G-VIR) | AFTER M0-T99b | TODO |
+| M0-T100 | BUILD | Virial equilibrium (G-VIR) | AFTER M0-T99b | DONE (2026-11-30 18:24) |
+| M0-TE-V13 | PLAN | PLAYBOOK v13 adoption | AFTER M0-T100 | TODO |
+| M0-TH-adopt-b | BUILD | Adopt the toolkit — the tools v13 changed | AFTER M0-TE-V13 | TODO |
 | M0-T101 | BUILD | The thermostat (G-THERMO) | AFTER M0-T100 | TODO |
 | M0-T108 | BUILD | Docs: readouts.md (the stages over a life); lot 15 rows | AFTER M0-T101 | TODO |
 | M0-T109 | BUILD | The bench (§3.3) | AFTER M0-V15 | TODO |
@@ -514,7 +516,7 @@ physics forks and the dependency table at M0-TC (m0_contrat.md §0.2, reports/co
 | M0-TZ | PLAN | The next plan, M1 | LAST | TODO |
 
 ## Rules
-PLAYBOOK.md v12.3 + the instruction file bind every agent. The Rules paragraph (header budget, full-loop budget, OPT modules, grants, derogations, sizing bar, E blocks, gates to builds, what a capture cannot show) moved byte for byte to m0_rules.md § The Rules paragraph (M0-TC13). Header budget: 600 / 60.
+PLAYBOOK.md v13 + the instruction file bind every agent. The Rules paragraph (header budget, full-loop budget, OPT modules, grants, derogations, sizing bar, E blocks, gates to builds, what a capture cannot show) moved byte for byte to m0_rules.md § The Rules paragraph (M0-TC13). Header budget: 600 / 60.
 
 | # | Rule (one line — the annex carries the text) |
 |---|---|
@@ -587,9 +589,9 @@ Inherited debt (§2.4): none.
 - The six win-laptop Hazards of 2026-10-08 (bash, symlinks and rsync, disk, tools_selftest, python3 alias) · full text: m0_rules.md § Hazards: the six win-laptop entries of 2026-10-08 (M0-TC14)
 
 ## Pipeline state (a register of one-line pointers — never a handoff or a history)
-- Next task: M0-T99b (IN PROGRESS, awaiting the lead's claim on the RTX 5090: python3 tools/pb/verify.py --changed --task M0-T99b-r4, about 50 min; it reads against M0-D232's start and doubles as M0-D232's Verify 1; M0-D232's --redarm age also the lead's), then M0-T100, M0-T101, M0-T108; every open D's Verify is its own NO-GO and its claim the short scopes only (the lead, 2026-11-26, at M0-V15)
+- Next task: M0-T100, then M0-T101, M0-T108; every open D's Verify is its own NO-GO and its claim the short scopes only (the lead, 2026-11-26, at M0-V15)
 - Counters: T=133 · D=232 · V=22 · Q=0 · TI=0 · TJ=5 · TV=3 · TC=15 · TR=1 · TM=21 · TD=1 · TE=1 · R=16 · TG=2 · TB=2
-- Open D/BLOCKED register: open, at Phase 18's head in run order — none of M0-V15's seven left; one open, at E6's five: M0-V15 was the triage (reports/v15.md § Findings) · M0-T99b IN PROGRESS (unblocked 2026-11-27; two runs of fit, --redarm fit and the claim: m0t99b on the RTX 4090, started 12:40, and m0t99b_lpc on the RTX 5090, the lead's on leaving — tasks/M0-T99b.md) · deferred: M0-TJ1 (its wake: §1.6.4's failure measured — no scope reads it, reports/v15.md § The stand-ins) · closed: each block's handoff holds its closure — the last, 2026-11-27: M0-D227 (the burning ladder: no earlier burning stage shown after a later one, he_shell beside the cores, §0.5 [M0-D227]; its ⏱ stages and the moved lives flagged to M0-V16), before it M0-D226 (taken_back printed over both lives with its f32 resolution, §0.5 [M0-D226]; its bound the split, with Verify 1 flagged to M0-V16), before it M0-D225 (preset-wide re-cut: the preset dropped at (300, 200); planted, fit cuts at step 3,601), before it M0-D224 (a case continuing from s_512, where the Sun-like is dark and no rule re-derives `ignited` — the plant red on it on the RTX 5090; Verify 1 GO on the lead's run, 8 of 8 red; the 63-scope loop M0-V16's), before it M0-D223 (four hydro plants re-cut, grav-half widened to g_mid; Verify 2–3 the lead's, flagged to M0-V16), before it M0-D222 (no fix, the lead's ruling: the life ends white_dwarf on the RTX 5090; Verify 1 the lead's, flagged to M0-V16), before it M0-D221 (endings as nine cases; Verify 2–3 the lead's), M0-D220 (verify.py's guard: a capped or killed run's commands stopped with it; win-laptop owed, flagged to M0-V16), before it M0-D217 (q-h-tiny re-cut against 59b7bb46…; its --redarm squeeze the lead's, flagged to M0-V16), before it, 2026-11-26: M0-D215 (stage_order's `remnant-unsettled` dropped, the lead's pick; its win-laptop red-arm owed), before it M0-D211 (stages as three cases, 21,600 s each; its Verify 1 and red-arm the lead's, flagged to M0-V16), M0-V15 (DEFECTS(7), reports/v15.md; M0-T106's Sun-like cases, M0-D212's Verify 2 and the closed blocks' owed claims and red-arms read there on the RTX 4090)
+- Open D/BLOCKED register: open, at Phase 18's head in run order — none of M0-V15's seven left; none open: M0-V15 was the triage (reports/v15.md § Findings) · deferred: M0-TJ1 (its wake: §1.6.4's failure measured — no scope reads it, reports/v15.md § The stand-ins) · closed: each block's handoff holds its closure — the last, 2026-11-30: M0-T99b (G-FIT; claim GO on the RTX 5090, M0-D232's Verify 1–2 inside it), before it, 2026-11-27: M0-D227 (the burning ladder: no earlier burning stage shown after a later one, he_shell beside the cores, §0.5 [M0-D227]; its ⏱ stages and the moved lives flagged to M0-V16), before it M0-D226 (taken_back printed over both lives with its f32 resolution, §0.5 [M0-D226]; its bound the split, with Verify 1 flagged to M0-V16), before it M0-D225 (preset-wide re-cut: the preset dropped at (300, 200); planted, fit cuts at step 3,601), before it M0-D224 (a case continuing from s_512, where the Sun-like is dark and no rule re-derives `ignited` — the plant red on it on the RTX 5090; Verify 1 GO on the lead's run, 8 of 8 red; the 63-scope loop M0-V16's), before it M0-D223 (four hydro plants re-cut, grav-half widened to g_mid; Verify 2–3 the lead's, flagged to M0-V16), before it M0-D222 (no fix, the lead's ruling: the life ends white_dwarf on the RTX 5090; Verify 1 the lead's, flagged to M0-V16), before it M0-D221 (endings as nine cases; Verify 2–3 the lead's), M0-D220 (verify.py's guard: a capped or killed run's commands stopped with it; win-laptop owed, flagged to M0-V16), before it M0-D217 (q-h-tiny re-cut against 59b7bb46…; its --redarm squeeze the lead's, flagged to M0-V16), before it, 2026-11-26: M0-D215 (stage_order's `remnant-unsettled` dropped, the lead's pick; its win-laptop red-arm owed), before it M0-D211 (stages as three cases, 21,600 s each; its Verify 1 and red-arm the lead's, flagged to M0-V16), M0-V15 (DEFECTS(7), reports/v15.md; M0-T106's Sun-like cases, M0-D212's Verify 2 and the closed blocks' owed claims and red-arms read there on the RTX 4090)
 - Outstanding commit gates: Phase 17's is due — the trailer under M0-TC15 («M0 Phase 17: a whole life checked — stages, endings, clocks, fit and equilibrium»), after M0-V15 (DONE 2026-11-26); the lead commits block by block, the last 62b35cd; the tree since holds M0-V15's read-back (assets/calibration.json 59b7bb46…, reports/v15.md, the server's 183 logs, M0-TC15 and M0-D221–D227), uncommitted
 - Carryover: none
 - Awaiting lead: (1) on linux-pc's RTX 5090 (R21), one visible terminal — lot 15's ⏱ lives are read on laserax-ai-server's RTX 4090 only (the lead's word for M0-V15's run; reports/v15.md § Owed): stages, endings, touch, conservation, age, squeeze, fit and their arms, graded at M0-V16 (its Carried flags); M0-D180's Verify 1 run 1 (`build/target/release/sandbox-reactions headless --scene preset:sun --load-dump scenes/sun_13593.bin --edits milestones/m0/tasks/M0-D180.paint_at_13600.json --edge bounce --until ending --max-steps 200000 --out build/m0-d180/run1 --adapter "RTX 5090"`, ending neutron_star or black_hole); `python3 tools/pb/verify.py --redarm desktop --task M0-V15-lpc` (≈ 10 min), `python3 tools/pb/verify.py --redarm web --task M0-V15-lpc` (≈ 16 min — M0-D207's, M0-D216's, M0-D218's and M0-D219's Verify 2 in one run) and `--redarm measure_ui`; the lead's two desk runs (`--measure-ui 600` on the Quadro then render_reserve_ms and a rebuild; start.sh's drop, paint and inspect — reports/v13.md § The human-run tier) · (2) win-laptop (R15): `py -3.12 tools/pb/verify.py --all` and `--redarm --moved` on the recalibrated tree (calibration 59b7bb46…), M0-D162's Verify 1–2, ledger and `--redarm ledger` (M0-D214) · (3) still owed from closed blocks: the RTX 5090 reading of the 4,572 life and the collapse watch (tasks/M0-D81.md § Owed), of the 6,702 life (tasks/M0-D88.md § Owed); a word on M0-D125's toolkit change when it runs (tasks/toolkit_local_diff.md) · (4) struck 2026-11-26 by M0-V15 — read on the RTX 4090 by its `--all` and sweep and on linux-pc (reports/v15.md § Carried flags): held_core's red-arm (10 of 11 red, the 11th M0-D223's), `--redarm fit` (green → M0-D225), `--redarm observe_run` (green → M0-D224), `--redarm calibrate_bisect` (12 of 12 red), touch, age, conservation and their arms, the claims of M0-D213, M0-D216, M0-D218, M0-D219, M0-D214 · (5) deletions done and what is deletable on the lead's word: tasks/M0-V15.md § Deleted and § Session 3
@@ -3284,7 +3286,7 @@ Ordering note (the lead, 2026-11-25, at M0-D210: «perfect lets do that, you hav
 - Handoff: G-AGE's grader now skips the jump test for an increment whose earlier tick has Star::burn_clock > 1 (§0.5 [M0-D231]); age.rs: Sample.burn_clock filled from the Watch, Visit.clocked/starts, StageAge.skipped/skipped_over, the touch case's share line prints «N increments on the burn clock skipped over steps a–b, k of them over 10 ×»; the skipped increment stays in its visit's median and share, «never decreases» reads every tick. Hand-made cases in graders_are_graded (20 × burst on the clock passes; off the clock, or clocked on the later tick only, red; a fall on the clock red; median kept; burn_clock 1+1e-9 is on the clock). Plant burn-clock-skips-all (tests/plants/burn-clock-skips-all.patch, registered in verify.json + testing.md): graders case red by hand in a scratch copy (logs/M0-D232.redarm-hand.log). Ran: Verify 3 ok (7 s, linux-pc RTX 5090, logs/M0-D232.graders.log); build GO. NOT RUN — for the lead (over 10 min, R21): Verify 1 (python3 tools/pb/verify.py age --task M0-D232), Verify 2 (--redarm age; phi-unclamped context unmoved, not re-cut), and the --changed claim (it reruns the ⏱ age lives; I stopped it); win-laptop owed (R15). Model claude-sonnet-5-5, level high (rung_record.py). Next: lead's Verify 1–2, then M0-T99b.
 
 ## M0-T99b · Every life fits the world (G-FIT) · **BUILD** · Opus 5.5, high · switch · (AFTER M0-R16)
-- Status: IN PROGRESS (2026-11-30 15:55)
+- Status: DONE (2026-11-30 17:56, started 15:55)
 - Carried flags: [M0-T99a, 2026-11-06] G-FIT reworded by contract §0.5 [M0-T99a] (the lead, 2026-11-06): no bound gas denser than Σ = 10⁻² within 16 cells of an edge, a fainter bound halo allowed — scope fit grades that floor; the Giant fails it on today's tree until M0-D158 · [M0-D158, 2026-11-06] M0-D158: the Giant's G-FIT is chaotic. Of 6 starts within ~1e-5 of the preset, 3 throw bound gas at Σ ≥ 1e-2 to the edge by t 22 (tasks/M0-D158.md). Scope fit passes on the exact preset on the RTX 4090, but another adapter's rounding may land on a failing life: run it on preset:giant, never a disk, and name the adapter. · [M0-T99a, 2026-11-06] M0-T99a DONE (reports/lives.md § Tuning — the mass ladder › The close): the Giant's G-FIT is fragile — its plain preset runs fit at Σ ≥ 10⁻² (25.5 cells, D158's V1 at 2,500-step dumps; 53.5, T97's at 5,000), but T97's giant_d (preset:giant, a dump every 100) puts bound gas at Σ 0.0102–0.011 at 11.5–15.5 cells from an edge, steps 3,100–3,900 (t 15.9–18.7); with M0-D158's, 4 of 7 neighbours within ~1e-5 fail. Scope fit's dump cadence decides which life it grades — a dense cadence reads red on this Giant; the lead: «If its too hard we go with the simpler answer» (graded on the plain runs). A robust fix is §2.10's Giant mass/radius — the lead's ruling. · [M0-V14, 2026-11-08] [M0-V14] G-FIT on the recalibrated presets (lives.md's edge_halo.py, floor Σ 10⁻², RTX 4090): the Sun-like's whole life (179 dumps, every 1,000) nearest bound gas 151.5 cells; the Massive's whole life (to t 30, its ending t 29.6) 125.5; the Giant's dense life (preset:giant --until ending --dump-every 100, build/v14/giant_d, black_hole at 10,864, t 41.52) fails outright — surely-bound gas up to Σ 0.031 on the edge (0.5 cells) from t 18.2 to t 32.3, 51 dumps (T99a's dense life: 11.5 cells at Σ 0.011). The lead at M0-V14: «Flag; re-read after (Recommended)» — re-read it after M0-D163, whose fix changes the Giant's life; the calibrate Giant (ending 7,602) differs from the dense one (10,864): the dump cadence perturbs it (M0-D158) · [M0-D163, 2026-11-10] [M0-D163] The Giant's dense fit re-read (M0-T99a's flag via M0-V14) on a6c041b1…: the preset now weighs 43,461 sb (was 13,279), its cloud a = 144 cells in a 400-cell-tall world; edge_halo.py over build/m0-d163/v1/giant (157 dumps, every 100 steps, RTX 4090): bound gas at Σ ≥ 10⁻² 0.5 cells from the edge from step 900 (t 3.9) to the ending (t 48.4), 148 of 157 dumps, densest band cell 0.078 (nec = suf) — fails worse than at M0-V14; output in logs/M0-D163.log · [M0-R15, 2026-11-10] [M0-R15] G-FIT and the world: a 600 × 800 world does not stop the Massive's main-sequence loss (1,195 sb by t 114 against 1,357–1,558 in 600 × 400 — a wind, M0-D166), and the Giant's helium eruption reaches R₉₀ 827 in 800 × 800; the world stays 600 × 400 (the lead's ruling, reports/heavy_end.md § The ruling); read G-FIT after M0-D166 and M0-D167 · [M0-R16, 2026-11-20] [M0-R16] The default world is ruled 800 × 800 (the lead, 2026-11-20; reports/world_size.md). Read there by fit.rs's own reading (a scratch probe passing --world; linux-pc RTX 5090, leave, today's calibration): Giant 0 of 189 checkpoints inside the band, nearest 114.5 cells (step 12,514, t 77.1), reach 285.5; Massive 0 of 252, nearest 217.5 (t 131.2), reach 182.5 as at 600 × 400. Both were cut by a 570 s cap before their ending (Giant step 18,914, t 98.3; Massive step 25,202, t 198.2, no sink) — the endings on 800 × 800 are not proven. Re-run `fit` only after M0-D203 and the recalibration (the masses move); one Giant life is not its neighbours (M0-D158) — if the recalibrated Giant is red, M0-D202's option (1) is the fallback. fit.rs's module doc still says «the default world, 600 × 400»: reword it with the re-run. The older flags' «a = 144 cells» is the 43,461 sb Giant's; today's is 94.2. · [M0-D203, 2026-11-20] M0-D203 (2026-11-20): DEFAULT_WORLD (sr_physics::calibration) and WorldConfig::default() are 800 × 800; G-CAL refuses the 2026-11-13 calibration (no measured.world) until the lead's recalibration (tasks/M0-D203.md § The recalibration) — fit's three cases stop at once on OtherWorld before it · [M0-D203, 2026-11-23] M0-D203's weekend recalibration on 800 × 800 stopped at its preset check (exit 6: the Massive at 15 Suns → 13,874.3 sb ended black_hole; m_bh_sb 27,651 against 13,681) — nothing installed; `fit` still waits for the recalibration, now behind M0-D208 (tasks/M0-D203.md § The return) · [M0-D208, 2026-11-23] M0-D208 (2026-11-23): the sinks' Y_e gate is 0.40 (§0.5 [M0-D208]); the calibration restarts from step 5 (m_bh_sb, then the presets) — fit's three lives wait on that install; expect m_bh_sb and the Massive preset's mass lower than 2026-11-20's 27,651 / 13,874 (tasks/M0-D208.md § Verify 3) · [M0-T133, 2026-11-24] M0-T133 (2026-11-24): Verify 1 ran on laserax-ai-server's RTX 4090 inside `--all --task M0-V15` on the 800 × 800 calibration dfb6919b… — fit 3/0/0 GO, 14,712 s (logs/M0-V15.fit.log); not the RTX 5090 R21 names (M0-D208: endings follow each GPU's last digits). Its `--redarm fit` read plant preset-wide «stayed GO — the scope cannot see this bug» on the 4090; M0-T133's Adversarial wants it re-read on linux-pc before a D (the lead's, hours). The recalibration this block waited on is installed on linux-pc (calibration GO) · [M0-D225, 2026-11-27] M0-D225 (2026-11-27): your Verify 2's plant preset-wide is rewritten — the preset dropped at the 600 × 400 world's centre (300, 200), no longer radii × 3 (blind on 800 × 800); the Giant case cut at step 3,601, 14.5 cells on the RTX 5090; contract §0.5 [M0-D225] · [M0-T99b, 2026-11-29] Session 4: both runs read — Verify 1 `fit` GO 3/3 on the RTX 5090 (Giant 109.5 / Massive 219.5 / Sun-like 354.5 cells) and on the 4090 (109.5 / 219.5 / 346.5); Verify 2 `--redarm fit` GO on both, the plant red (Giant cut at step 3,601, 14.5 cells); the claim `--changed` red on both: `age` (19.5–20.1 × the median in he_core at step 7,136 — M0-D228, filed) and, on the 4090 only, `endings[ign_over]` timed out at 21,600 s (the 5090 read it GO); try ended on a rung below (usual) → the heading is Opus 5.5, high. Next try: after M0-D228, `verify.py --changed --task M0-T99b-r3` (tasks/M0-T99b.md § Session 4) · [M0-D228, 2026-11-29] M0-D228 (2026-11-29): age's red is M0-D227's ladder merging a real 1.4 t.u. helium flash with held hydrogen burning into one he_core visit. Fixed in the clock (§0.5 [M0-D228]); the grader is M0-D229. Re-run age after M0-D229 (tasks/M0-D228.md) · [M0-D231, 2026-11-30] age's red (step 7,328, 22.7 ×) is measured real burning on the burn clock after the helium flash (tasks/M0-D231.md); its fix is M0-D232 (the grader skips burn-clock ticks) — re-run the claim once M0-D232's Verify 1 is GO
 - Read: this file (rules + this task) + milestones/m0/m0_contrat.md §5.2 (G-FIT), §5.5, §6.4 +
   milestones/m0/reports/lives.md (§ Tuning — the mass ladder) + docs/agent/testing.md
@@ -3302,7 +3304,7 @@ Ordering note (the lead, 2026-11-25, at M0-D210: «perfect lets do that, you hav
 - Adversarial: unbound ejecta near the edge counted as a fit failure — the check reads bound gas only;
   the recalibration moves the presets' masses (§1.10.1's inverse) and can eat the tuning's margin — the
   case prints each life's closest approach beside M0-T99a's.
-- Handoff: linux-pc, model=claude-opus-5-5 level=high (rung_record now, matches the heading). Session 7, 2026-11-30: M0-D232 DONE (the grader skips burn-clock ticks), but its Verify 1 (age) was stopped at step 6,400, before the post-flash steps, so age is not yet shown GO. Owed by the lead, RTX 5090, one visible terminal, about 50 min: python3 tools/pb/verify.py --changed --task M0-T99b-r4. It reads against M0-D232's start (the latest in logs/.baseline), selects age and doubles as D232's Verify 1, so run it before any other plan.py show. Risk: D231 read step 7,406 at 10.0 x with k near 1, at the bound; a red there is a D. Verify 1-2 (fit, --redarm fit) GO since session 4. Ran: touched (NO-GO, no preview of the claim). win-laptop owed (R15). Detail: tasks/M0-T99b.md Session 7. Next: the lead's claim run, then close M0-T99b.
+- Handoff: linux-pc, model=claude-opus-5-5 level=high (rung_record now, matches the heading). G-FIT holds: tests/gpu/fit.rs and tests/plants/preset-wide.patch exist; Verify 1 fit GO 3/3 and Verify 2 --redarm fit GO (plant red) since session 4, on the RTX 5090 and the 4090. Claim GO, the lead's run on the RTX 5090: python3 tools/pb/verify.py --changed --task M0-T99b-r4, 1640 passed, 65/65 scopes, age GO (the massive's 22.7 x inside D232's burn-clock skip; the session-7 bound risk did not red), base M0-D232's start. Its loop red-armed age 2 of 2 red: that run is M0-D232's Verify 1 and Verify 2, both GO (named here, D232's block not edited). Owed: win-laptop (R15); stages, endings, touch, fit after D228-D232 stay M0-V16's. Detail: tasks/M0-T99b.md Session 8. Next: M0-T100.
 
 ## M0-D202 · The Giant preset's life puts bound gas at Σ ≥ 10⁻² on the world's edge for 76 of 167 checkpoints (t 20.5–77.6, up to Σ 0.033 at 0.5 cell, along the centre column): G-FIT's Giant case is red on today's tree · **BUILD** · Opus 5.5, high · switch · (AFTER M0-T99b; filed by M0-T99b — scope `fit`'s Giant case is red until this lands or the lead rules; the Massive reads 17.5 cells, the margin 1.5)
 - Status: N/A — superseded by the lead's ruling at M0-R16, 2026-11-20: «800 × 800 (Recommended)» (reports/world_size.md § 4) — the Giant preset fits the ruled world as it is (nearest bound gas at Σ ≥ 10⁻² 114.5 cells from an edge, linux-pc RTX 5090); the size is M0-D203's, the re-read M0-T99b's; this block's option (1), a lighter or narrower Giant, is the fallback if the recalibrated Giant does not fit
@@ -3321,7 +3323,7 @@ Ordering note (the lead, 2026-11-25, at M0-D210: «perfect lets do that, you hav
 - Handoff: <placeholder>
 
 ## M0-T100 · Virial equilibrium (G-VIR) · **BUILD** · Sonnet 5.5, high · switch · (AFTER M0-T99b)
-- Status: TODO
+- Status: DONE (2026-11-30 18:24)
 - Read: this file (rules + this task) + milestones/m0/m0_contrat.md §5.1 (G-VIR), §5.5 +
   docs/agent/testing.md
 - Deliver: tests/gpu/virial.rs (new): the Sun-like preset 20 τ_dyn after ignition, |(2K + 2∫Π dA)/W + 1|
@@ -3332,6 +3334,131 @@ Ordering note (the lead, 2026-11-25, at M0-D210: «perfect lets do that, you hav
   Fail: the plant stays GO
 - Adversarial: W summed without the sinks or with the wrong half (½Σmφ) — the case recomputes W from the
   dump against the summary's.
+- Handoff: G-VIR built: tests/gpu/virial.rs (crates/sr-engine/tests/gpu/), scope virial, plant pressure-scale, docs row. Verify 1 GO on the RTX 5090 (laserax-ai): ignition step 673, read at step 4,064 = 20.00 τ_dyn, residual +0.815 % (bound 3 %), W matches the ledger to 1.4e-7. Verify 2 RED, but because the planted star never ignites within MAX_STEPS 20,000, not because the 3 % bound caught it — a milder plant is the lead's call. --changed 65/65 GO. §5.5's UNVERIFIED mark left for the lead. Detail: tasks/M0-T100.md. Ran on model=claude-sonnet-5-5 level=high. Next: M0-T101.
+
+## M0-TE-V13 · PLAYBOOK v13 adoption · **PLAN** · Fable 5.2, high · switch · (AFTER M0-T100)
+- Status: TODO
+- Carried flags: [M1-TE-V13, 2026-11-30] The lead's ladder, answered once in the canonical repository for every project the lead runs on Claude Code: Models: Claude Code — Fable 5.2, xhigh · Fable 5.2, high (gate) · Fable 5.1, high · Opus 5.5, max · Opus 5.5, xhigh · Opus 5.5, high (usual) · Sonnet 5.5, high · Sonnet 5.5, medium · Haiku 5.5, high — strongest first; read 2026-11-30 from the agent's model pages, live (M1-TE-V13), and the lead's answer. Write it as this plan's Models: line, re-read on the day (§0); a project the lead runs on another agent asks (§14.3).
+- Ask (verbatim): "Adopt v13 (Recommended)" — the lead, 2026-11-27, adopting PLAYBOOK v13 (M1-TJ1 in the canonical repository) · "we do only short smoke tests on regular tasks and the v tasks get the more complete testing" · "so that agents only look at the model and effort level once at the beginning of their tasks, not after each prompt during the task" · "file the d task before their own task if its blocked or something, so the plan stays linear" — the lead, 2026-11-25 · "we just can send V13 when its done" · "We move past v12" — the lead, 2026-11-25, at the roll-out's stop gate
+- Read: this file (whole — the one sanctioned end-to-end read) + PLAYBOOK.md §16's entries this
+  block applies (its STRUCTURAL Deliver, first line) and the sections they name + tasks/local_law_extract_v13.md (when the bump moved law) + milestones.md (this
+  milestone's row and the bump's delta line) + annex §A's section texts (the source is the
+  TH-adopt pair's read)
+- Deliver — STRUCTURAL, self-applied, for every §16 entry newer than the version of the plan's
+  last DONE `TE-V<k>`, in the plan or its archives — never the Rules' version line, which the
+  bump renamed before this block runs (§15 (3)); a plan whose other `TE-V` blocks are none DONE
+  applies every entry from the oldest one's version on (that chain never ran); a plan with no
+  other `TE-V` block, the entries newer than the version its Rules named before the bump (a
+  Rules line reading v13 named the version before it) — oldest first (a plan on v11 adopting v12.1
+  applies v12's entry, then v12.1's): local
+  law filed into Repo facts / Hazards / Rules + annex
+  (nothing dropped; a line the playbook now states becomes "now PLAYBOOK §x") · the
+  Changes-by-asking line in the header · no live file claims the old version as its law —
+  history lines keep theirs (§15 (3)): the Rules' version line and every live reference renamed,
+  archives, closed blocks, Superseded and handoffs left as written → Verify 1 · every open block's
+  Status in §3.3's shapes, its first line `- Status:` → Verify 2 · the header's `Models:` line
+  the ladder (§0) — the agent probed (§B.3), its model pages read on the day, the lead's rungs as
+  this block's `Ask` or `Carried flags:` carry them, else one question in the call below, the
+  probe's reading recommended — and every open block rated by §0's rubric, a role word (§3.2)
+  converted, the register's `Model ratings:` line written and the Counters' `TM=0` beside it
+  where the line has no `TM=` (a rating pass's `append` refuses without it); past ~15 open blocks, a rating pass
+  (§0) filed to run next does the rating instead → Verify 2 · where the ladder's agent is Claude
+  Code, the switch wired (§B.3): its hook line in `.claude/settings.json`, every other key kept,
+  an older switch's hook line replaced and its `.claude/skills/pb-*` deleted — the bump's roll-out
+  writes them first where the lead's go covers the folder, this block writes what is missing; the
+  file itself is the TH-adopt pair's (an annex tool); any ladder rung its `RUNGS` lacks and the
+  machine's install, when `rung_record.py now` reads `plugin=missing`, named to the lead in the
+  handoff, both read from `now` once the swap has extracted it, else `NOT RUN (before the swap)`
+  (the roll-out's chain headings already carry ` · switch` where the plan's own ladder is on
+  Claude Code) — and on the adoption that first brings the switch ` · switch` after every open block's
+  rating, a later one keeping each segment as it finds it (§3.2) → none — no check reads them yet
+  · an open block whose id
+  v13's letters type otherwise keeps its kind: a Repo facts line in §0's `Kind kept:` form,
+  that type in its tag beside the old word (closed blocks untouched, E8) · Pipeline state a
+  register of pointers · closed blocks stubbed · `logs/ reports/ tasks/ images/` exist → Verify 2
+  · the `M0-TB-V13` filed when the version changed the sizing rules (§2.1), its re-run that
+  block's · the toolkit left to the TH-adopt pair after this block, when the chain holds one — a
+  PLAN block writes no tool · this block's record, `tasks/M0-TE-V13.md`: each §16 entry
+  applied and what it moved, the counts, written last → Verify 1.
+- Deliver — BEHAVIOUR-CHANGING, put to the lead in blocks of ≤4, never silently applied: each
+  rule of v13 — and of v12.3, v12.2, v12.1 and v12 first, where the STRUCTURAL Deliver above applies their
+  entries too (this plan's last DONE adoption older than `TE-V12.3`), never read from the Rules' version line —
+  that widens or narrows a grant, adds a task type to a live pipeline, or changes a block's type or
+  model, read from §16's entries — one line each, recommendation first; never the items of their
+  "Ratified for every project" lines — the block types (BUILD · CHECK · PLAN · MOVE, the old words
+  read as aliases), the rating and its rubric, the rating pass without a flag count and the 20-block
+  class move, a D's filer rating it, point versions and the tool swap, the cheapest rung that fits, the
+  escalation, the record, no step up on a guess, the compaction's margin, the heading grepped first and
+  the switch, the task's own start, the claim record, the red-arm proof, the smoke tier and the complete
+  loop at the V, the one record of passes and the whole-tree key, the one-line commit gate and the shell
+  rule, a blocking defect filed above its finder, the model check once, the 4,000-line close, one
+  adoption block per plan and the ledger row for a tool fix: the lead ratified them for every project at
+  each bump (v12: 2026-09-26, M0-TJ1; v12.1: 2026-10-01, M0-TJ2; v12.2: 2026-10-05, M0-TJ3; v12.3:
+  2026-10-10, M0-TJ4 and M0-R7; v13: 2026-11-27, M1-TJ1 — in the canonical repository). A change any applied §16 entry
+  records as ratified for every project at the bump is applied, never asked again.
+- Verify:
+  1. the copy's version line and this plan's Rules, both v13, and this block's own record
+     ~~~bash
+     python3 -c "import os,re,sys;V=sys.argv[2];R=sys.argv[3];c=[p for p in ('PLAYBOOK.md','../PLAYBOOK.md','../../PLAYBOOK.md','../../../PLAYBOOK.md') if os.path.isfile(p)][:1];v=re.findall(r'^\*\*Version: (\d+(?:\.\d+)*)',open(c[0],encoding='utf-8').read(),re.M)[:1] if c else [];m=re.search(r'^## Rules(.*?)^##? ',open(sys.argv[1],encoding='utf-8').read(),re.M|re.S);r=re.findall(r'PLAYBOOK(?:\.md)?[^\n]{0,40}?\bv(\d+(?:\.\d+)*)\b',m.group(1) if m else '')[:1];k=os.path.isfile(R) and os.path.getsize(R)>0;ok=v==[V]==r and k;print('copy:',*c or ['none'],'- its version:',*v or '?','- the Rules name:',*r or ['?' if m else 'no ## Rules section'],'- its record:',R,'present' if k else 'missing or empty');print('=== GO ===' if ok else '=== NO-GO: the copy and the Rules must both say v'+V+', and the record '+R+' must exist ===');sys.exit(0 if ok else 1)" milestones/m0/m0_implementation_plan.md 13 milestones/m0/tasks/M0-TE-V13.md
+     ~~~
+     Pass: GO — the copy (here or up to three folders up) and the Rules' first version, both v13,
+     and `tasks/M0-TE-V13.md`, the record the Handoff line names, present and not empty.
+     Fail: NO-GO — either names another version (`12` is not `12.1`), or none (the Rules' line:
+     §14.1's first), or the record is missing or empty. The roll-out writes the copy and renames the
+     Rules' line itself (§15 (3)), so a check of those two alone reads GO before the block has run;
+     the record is what only the block writes, so write it last.
+  2. the project's own plan lint — the statuses and the Flow with it
+     ~~~bash
+     python3 tools/pb/plan.py lint --plan milestones/m0/m0_implementation_plan.md
+     ~~~
+     Pass: GO (a build that takes `--plan` first answers a usage error: `plan.py --plan … lint`);
+     `NOT RUN (no plan.py before TH-adopt)` where no `tools/pb/plan.py` sits here or up to three
+     folders up — the pair brings the annex's.
+     Fail: NO-GO — each finding on an open block fixed, the run repeated.
+  Drift is the canonical repository's check (§15 (4)), never run here.
+- Adversarial: a structural pass that changes a Deliver's meaning or drops a fact — diff every
+  moved block byte-for-byte, report the count.
+- Handoff: ≤8 lines inline · full record → tasks/M0-TE-V13.md · Next: M0-TH-adopt-b
+
+## M0-TH-adopt-b · Adopt the toolkit — the tools v13 changed · **BUILD** · Opus 5.5, high · switch · (AFTER M0-TE-V13)
+- Status: TODO
+- Read: this file (rules + this task) + PLAYBOOK.md §16's v13 entry + annex §A's sections of the
+  tools it names + those tools in the project's tools/pb/ + tasks/toolkit_local_diff.md
+- Deliver: annex §A extracted into a temp folder and each changed tool's selftest run there →
+  Verify 1, 2 · before the swap, `python3 tools/pb/verify.py list` over every manifest the
+  project runs, with its own build — its `tools/pb/verify.json` and each track's `verify.json`
+  under `tools/pb/tracks/`, with the `--manifest` and `--root` its Repo facts use — each counts
+  line kept in tasks/toolkit_local_diff.md → Verify 3 · each changed tool replaced by its annex
+  build — the project's build, where it differs from the annex's, copied to
+  `<root>/.pb-backup/<date>/` and diffed against it into tasks/toolkit_local_diff.md first, a
+  local fix the annex lacks named there and re-added by no hand → Verify 2 · each scope newly
+  `NOT RUN` under the swapped runner: a key its own line names under another spelling renamed in
+  the manifest, any other refused form — a key, a plant form, a `parse` kind, an `expected`
+  shape — a row in tasks/toolkit_local_diff.md and one D (§5) right after this block, its scopes
+  listed in it, re-added by no hand (the rewrite is the project's, never this block's), and the
+  plants gone stale on a replaced tool together one more D → Verify 3 · a tool new to the
+  project given its `tools_selftest` case in the project's `verify.json` → Verify 2 · the
+  manifest re-read, each line the swapped `verify.py list` prints answered in
+  tasks/toolkit_local_diff.md: the function plants with no recorded reach (each arms once,
+  nothing to write), each `rerun: true` scope marked `outside: true` where it reads outside the
+  tree and else left with its reason, each `tree_extra` file some scopes hold and others load
+  named in those scopes' `paths` and else left with its reason → Verify 3 · every other tool, its
+  local fixes and every other manifest line kept, byte for byte → none — nothing else is
+  written · this plan GO under the swapped lint → Verify 4.
+- Verify:
+  1. §B.4's one line, the project's copy of PLAYBOOK.md first, the temp folder second ·
+     Pass: GO, `refused: 0` · Fail: NO-GO.
+  2. each swapped tool's `selftest`, the swapped file in place (`python3 tools/pb/plan.py
+     selftest` for the plan tool) · Pass: GO each · Fail: a NO-GO.
+  3. the same `python3 tools/pb/verify.py list` calls as before the swap, the swapped build ·
+     Pass: each manifest's `runnable` count as before the swap, every scope newly `NOT RUN`
+     renamed or holding its D (the counts before and after in the handoff), and each `rerun`
+     and `tree_extra` line answered in tasks/toolkit_local_diff.md · Fail: a scope newly
+     `NOT RUN`, renamed by no spelling the runner's line names and holding no D, or a line
+     unanswered — the counts compared, never `list`'s verdict (GO while one scope runs); a scope
+     `NOT RUN` before the swap for its own reason (bound to another box) counts as before.
+  4. `python3 tools/pb/plan.py lint --plan milestones/m0/m0_implementation_plan.md` ·
+     Pass: GO · Fail: NO-GO — each finding on an open block fixed, the run repeated.
 - Handoff: <placeholder>
 
 ## M0-T101 · The thermostat (G-THERMO) · **BUILD** · Sonnet 5.5, high · switch · (AFTER M0-T100)

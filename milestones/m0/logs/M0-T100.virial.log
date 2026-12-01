@@ -1,0 +1,60 @@
+== 2026-11-30T18:02:12-05:00 virial · task M0-T100 · box laserax-ai :: bash tests/gpu.sh virial physics
+-- virial · exit=101 · 8.33 s
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 8.25s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test virial::the_sun_like_is_in_virial_equilibrium_20_tau_dyn_after_ignition ... 
+thread 'virial::the_sun_like_is_in_virial_equilibrium_20_tau_dyn_after_ignition' (3752119) panicked at crates/sr-engine/tests/gpu/virial.rs:164:5:
+∫Π dA of the two cells: read 88.24119075786152, wanted 92.9411907578615
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    virial::the_sun_like_is_in_virial_equilibrium_20_tau_dyn_after_ignition
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 552 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+== 2026-11-30T18:02:29-05:00 virial · task M0-T100 · box laserax-ai :: bash tests/gpu.sh virial physics
+-- virial · exit=0 · 59.84 s
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 7.78s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test virial::the_sun_like_is_in_virial_equilibrium_20_tau_dyn_after_ignition ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=673 sim_time=8.844550 until=met
+SR-VIRIAL ignition at step 673, t 8.845, τ_dyn 1.9643; target t = 48.131 (ignition + 20 τ_dyn)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=4064 sim_time=48.139155 until=met
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-VIRIAL step 4064 t 48.139 (20.00 τ_dyn after ignition at step 673): K 155.2354, ∫Π dA 300840.9169, W -606940.2999 (ledger -606940.2157); 2P/|W| 0.9913 (the object's own Some(0.9912877833282151)); (2K + 2∫Π dA)/W + 1 = +0.00815 (bound 0.03)
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 552 filtered out; finished in 51.95s
+
+
+== 2026-11-30T18:14:12-05:00 virial · task M0-T100 · box laserax-ai :: bash tests/gpu.sh virial physics
+-- virial · exit=0 · 62.19 s
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 7.33s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test virial::the_sun_like_is_in_virial_equilibrium_20_tau_dyn_after_ignition ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=673 sim_time=8.844550 until=met
+SR-VIRIAL ignition at step 673, t 8.845, τ_dyn 1.9643; target t = 48.131 (ignition + 20 τ_dyn)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=4064 sim_time=48.139155 until=met
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-VIRIAL step 4064 t 48.139 (20.00 τ_dyn after ignition at step 673): K 155.2354, ∫Π dA 300840.9169, W -606940.2999 (ledger -606940.2157); 2P/|W| 0.9913 (the object's own Some(0.9912877833282151)); (2K + 2∫Π dA)/W + 1 = +0.00815 (bound 0.03)
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 552 filtered out; finished in 54.63s
+
+

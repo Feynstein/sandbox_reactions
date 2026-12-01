@@ -1041,6 +1041,46 @@
         }
       ]
     },
+    "virial": {
+      "desc": "G-VIR, virial equilibrium (contract §5.1, SM-O3, SM-E2 with n = −1; M0-T100; UNVERIFIED §5.5; ⏱, R12): crates/sr-engine/tests/gpu/virial.rs — `bash tests/gpu.sh virial physics`, one case (expected 1): the Sun-like preset at calibration's mass in the default world, run twice on the physics adapter under the same progress hook (frames of 16 steps) — to `--until event:ignition`, the hook reading the first frame whose object has `ignited` (its sim time and τ_dyn, §1.9.2), then from the start to `--until sim_time:<ignition + 20 τ_dyn>` (its ignition frame must be the first run's), the end dump read in f64: K = Σ ½|mom|²/Σ, ∫Π dA = Σ Π (`Eos::pi` at the cell's ε_th), W = ½ΣΣφ (φ the §1.4.2 kernel's solve by the CPU reference over Σ ≥ σ_vac; a state with a sink is refused), W checked against the run's ledger (`ledger.end.energy.potential`) within 1 % so W summed with the wrong half or source is red first. The case grades its graders on hand-made values first (W of two cells against −G(SELF_CELL + 1/d), K, Π, the verdict's bound either side, a NaN, a sink and a short plane refused). Pass: |(2K + 2∫Π dA)/W + 1| ≤ 3 %. Fail: NO-GO — G-VIR is UNVERIFIED (§5.5): a red is a D, or a question when the tolerance is at stake, never a looser number. Plant pressure-scale: the pressure in hydro.wgsl's momentum flux × 1.2. Paths: its own test, `tests/gpu.sh` and the plant — not crates/** (R12).",
+      "cmd": "bash tests/gpu.sh virial physics",
+      "parse": "regex",
+      "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
+      "expected": 1,
+      "timeout_s": 21600,
+      "arms_at_once": 1,
+      "paths": [
+        "crates/sr-engine/tests/gpu/virial.rs",
+        "tests/gpu.sh",
+        "tests/plants/pressure-scale.patch"
+      ],
+      "plants": [
+        {
+          "id": "pressure-scale",
+          "patch": "tests/plants/pressure-scale.patch"
+        }
+      ]
+    },
+    "thermostat": {
+      "desc": "G-THERMO, the thermostat (contract §5.1, SM-O13, SM-E24, SP-E1; M0-T101; UNVERIFIED §5.5; ⏱, R12): crates/sr-engine/tests/gpu/thermostat.rs — `bash tests/gpu.sh thermostat physics`, two cases (expected 2): (1) the graders graded on hand-made series (a relaxation inside and past the 3 τ_KH window, the return band's edges at 1.0199 and 1.0201, a return that leaves the band again, an undershoot, a kick erased one step on, a peak of 1.6 and of 1.5, a late peak, a NaN, a run short of the window, W and τ_KH on closed forms, a sink refused); (2) one life — the Sun-like at calibration's mass in the default world run through `run_scene_captured` on the physics adapter with an edits file (§2.12.5) whose one entry is the heat tool, two frames at the centre, radius 3 (ε_th × 1.05², the central 5 × 5 and four cells), fired at the first step boundary whose heaviest object has X_H,c under 0.5, a progress hook of every step reading T_c, X_H,c and L and a checkpoint every 2,000 steps read for W (the §1.4.2 kernel's solve by the CPU reference), to sim time 1,400; τ_KH = |W| / 2L at the kick, the window 3 τ_KH. Pass: T_c one step after the kick at least 2 % over its prior value (the kick read back) and the ledger's tools energy positive, T_c never above 1.5 × its prior value from the kick to the window's end, and back within 2 % of the prior value and staying there to the window's end (the last in-band stretch begins inside the window). Fail: NO-GO — G-THERMO is UNVERIFIED (§5.5): a red is a D, or a question when the tolerance is at stake, never a looser number. Plant burn-heat-to-ledger: react.wgsl books the burning heat to its group's accumulator but leaves it out of the cell's energy. Paths: its own test, `tests/gpu.sh` and the plant — not crates/** (R12).",
+      "cmd": "bash tests/gpu.sh thermostat physics",
+      "parse": "regex",
+      "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
+      "expected": 2,
+      "timeout_s": 21600,
+      "arms_at_once": 1,
+      "paths": [
+        "crates/sr-engine/tests/gpu/thermostat.rs",
+        "tests/gpu.sh",
+        "tests/plants/burn-heat-to-ledger.patch"
+      ],
+      "plants": [
+        {
+          "id": "burn-heat-to-ledger",
+          "patch": "tests/plants/burn-heat-to-ledger.patch"
+        }
+      ]
+    },
     "ending": {
       "desc": "ending (contract §1.9.5; M0-T72): sr_physics::observe::ending on synthetic anchors (no GPU) — the four bands read from the mass in Suns (below 0.08 failed star, below 8 white dwarf, below 25 supernova then neutron star, else black hole; zero and the end segments extended; NaN refused), each of the three thresholds a close call between its two fates, both edges of every band at exactly ±10 % in sandbox mass a close call and a hair outside not (the band closed), the band taken in sandbox mass and not in Suns on a squeezed ladder (1.08 × M_up is 13 % over 8 Suns yet close), the nearer threshold naming the pair where two bands meet, a remnant stage (white_dwarf, neutron_star, black_hole, failed_star) displayed for max(10 t.u., 20 τ_dyn) — stages::ending_hold, §0.5 [M0-D78] — showing the ending instead of the prediction (9.999 t.u. not, 10 t.u. yes; τ_dyn 1 needs 20), no other stage ending it, and the strings keys. Synthetic anchors only — NOT PROVEN against assets/calibration.json's real thresholds; the readout panel wiring is the drawing lots'. Plant ending-band-swap (M_up where M_BH belongs, in the unit).",
       "cmd": "bash tests/cpu.sh sr-physics observe::ending",

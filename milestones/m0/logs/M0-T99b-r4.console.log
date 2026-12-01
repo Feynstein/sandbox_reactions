@@ -1,0 +1,174 @@
+why plan_lint: stale: milestones/m0/m0_implementation_plan.md
+why burn_cell: stale: crates/sr-engine/tests/gpu/age.rs
+why burn_order: stale: crates/sr-engine/tests/gpu/age.rs
+why neutrino: stale: crates/sr-engine/tests/gpu/age.rs
+why sink: stale: crates/sr-engine/tests/gpu/age.rs
+why nu_heat: stale: crates/sr-engine/tests/gpu/age.rs
+why summary: stale: crates/sr-engine/tests/gpu/age.rs
+why ledger: stale: crates/sr-engine/tests/gpu/age.rs
+why preset_cloud: stale: crates/sr-engine/tests/gpu/age.rs
+why observe_run: stale: crates/sr-engine/tests/gpu/age.rs
+why stage_order: stale: crates/sr-engine/tests/gpu/age.rs
+why age: never: crates/sr-engine/tests/gpu/age.rs (+4)
+why multi: stale: crates/sr-engine/tests/gpu/age.rs
+why edits: stale: crates/sr-engine/tests/gpu/age.rs
+why edits_file: stale: crates/sr-engine/tests/gpu/age.rs
+why sod: stale: crates/sr-engine/tests/gpu/age.rs
+why edges: stale: crates/sr-engine/tests/gpu/age.rs
+why collapse: stale: crates/sr-engine/tests/gpu/age.rs
+why jeans: stale: crates/sr-engine/tests/gpu/age.rs
+why twin: stale: crates/sr-engine/tests/gpu/age.rs
+why cpu_gpu: stale: crates/sr-engine/tests/gpu/age.rs
+why heat_gauss: stale: crates/sr-engine/tests/gpu/age.rs
+why heat_implicit: stale: crates/sr-engine/tests/gpu/age.rs
+why heat_limiter: stale: crates/sr-engine/tests/gpu/age.rs
+why heat_stiff: stale: crates/sr-engine/tests/gpu/age.rs
+why heat_multigrid: stale: crates/sr-engine/tests/gpu/age.rs
+why radiation_force: stale: crates/sr-engine/tests/gpu/age.rs
+why grav_force: stale: crates/sr-engine/tests/gpu/age.rs
+why grav_selfforce: stale: crates/sr-engine/tests/gpu/age.rs
+why fft: stale: crates/sr-engine/tests/gpu/age.rs
+why adapter: stale: crates/sr-engine/tests/gpu/age.rs
+why state: stale: crates/sr-engine/tests/gpu/age.rs
+why booking: stale: crates/sr-engine/tests/gpu/age.rs
+why floors: stale: crates/sr-engine/tests/gpu/age.rs
+why dt: stale: crates/sr-engine/tests/gpu/age.rs
+why box: stale: crates/sr-engine/tests/gpu/age.rs
+why latch: stale: crates/sr-engine/tests/gpu/age.rs
+why timing: stale: crates/sr-engine/tests/gpu/age.rs
+why scene: stale: crates/sr-engine/tests/gpu/age.rs
+why dump: stale: crates/sr-engine/tests/gpu/age.rs
+why boot: stale: crates/sr-engine/tests/gpu/age.rs
+why desktop: stale: crates/sr-engine/tests/gpu/age.rs
+why web: stale: crates/sr-engine/tests/gpu/age.rs
+why capture: stale: crates/sr-engine/tests/gpu/age.rs
+why measure_ui: stale: crates/sr-engine/tests/gpu/age.rs
+why calibration: stale: crates/sr-engine/tests/gpu/age.rs
+why calibrate_cold: stale: crates/sr-engine/tests/gpu/age.rs
+why cold_core: stale: crates/sr-engine/tests/gpu/age.rs
+why held_core: stale: crates/sr-engine/tests/gpu/age.rs
+why calibrate_bisect: stale: crates/sr-engine/tests/gpu/age.rs
+why calibrate_order: stale: crates/sr-engine/tests/gpu/age.rs
+why readouts: stale: crates/sr-engine/tests/gpu/age.rs
+why views: stale: crates/sr-engine/tests/gpu/age.rs
+why extents: stale: crates/sr-engine/tests/gpu/age.rs
+why glow: stale: crates/sr-engine/tests/gpu/age.rs
+why frames: stale: crates/sr-engine/tests/gpu/age.rs
+why ui_banner: stale: crates/sr-engine/tests/gpu/age.rs
+why ui_tools: stale: crates/sr-engine/tests/gpu/age.rs
+why ui_presets: stale: crates/sr-engine/tests/gpu/age.rs
+why ui_display: stale: crates/sr-engine/tests/gpu/age.rs
+why ui_star: stale: crates/sr-engine/tests/gpu/age.rs
+why ui_legend: stale: crates/sr-engine/tests/gpu/age.rs
+why ui_zoom: stale: crates/sr-engine/tests/gpu/age.rs
+why ui_remnant: stale: crates/sr-engine/tests/gpu/age.rs
+why ui_inspect: stale: crates/sr-engine/tests/gpu/age.rs
+plan_lint         986/0/0      0.12 s  GO · step 1/65, 64 left
+burn_cell         20/0/0       7.43 s  GO · step 2/65, 63 left
+burn_order        4/0/0        2.52 s  GO · step 3/65, 62 left
+neutrino          18/0/0       6.58 s  GO · step 4/65, 61 left
+sink              35/0/0      19.11 s  GO · step 5/65, 60 left
+nu_heat           15/0/0       9.59 s  GO · step 6/65, 59 left
+summary           7/0/0        6.73 s  GO · step 7/65, 58 left
+ledger            8/0/0       19.96 s  GO · step 8/65, 57 left
+preset_cloud      5/0/0       41.21 s  GO · step 9/65, 56 left
+observe_run       15/0/0     121.11 s  GO · step 10/65, 55 left
+stage_order       2/0/0       56.72 s  GO · step 11/65, 54 left
+age               3/0/0     2836.65 s  GO · step 12/65, 53 left
+multi             5/0/0       61.51 s  GO · step 13/65, 52 left
+edits             17/0/0      12.54 s  GO · step 14/65, 51 left
+edits_file        6/0/0        6.43 s  GO · step 15/65, 50 left
+sod               17/0/0       8.28 s  GO · step 16/65, 49 left
+edges             7/0/0        9.84 s  GO · step 17/65, 48 left
+collapse          6/0/0        1.82 s  GO · step 18/65, 47 left
+jeans             6/0/0        0.92 s  GO · step 19/65, 46 left
+twin              6/0/0        1.92 s  GO · step 20/65, 45 left
+cpu_gpu           3/0/0        6.33 s  GO · step 21/65, 44 left
+heat_gauss        14/0/0       4.28 s  GO · step 22/65, 43 left
+heat_implicit     8/0/0        3.07 s  GO · step 23/65, 42 left
+heat_limiter      8/0/0        5.33 s  GO · step 24/65, 41 left
+heat_stiff        16/0/0       9.68 s  GO · step 25/65, 40 left
+heat_multigrid    4/0/0        3.12 s  GO · step 26/65, 39 left
+radiation_force   14/0/0       9.38 s  GO · step 27/65, 38 left
+grav_force        13/0/0       4.22 s  GO · step 28/65, 37 left
+grav_selfforce    7/0/0        2.72 s  GO · step 29/65, 36 left
+fft               8/0/0        5.57 s  GO · step 30/65, 35 left
+adapter           10/0/0       3.52 s  GO · step 31/65, 34 left
+state             12/0/0       6.67 s  GO · step 32/65, 33 left
+booking           4/0/0        3.77 s  GO · step 33/65, 32 left
+floors            12/0/0       9.03 s  GO · step 34/65, 31 left
+dt                8/0/0        6.93 s  GO · step 35/65, 30 left
+box               8/0/0       19.90 s  GO · step 36/65, 29 left
+latch             5/0/0        3.27 s  GO · step 37/65, 28 left
+timing            5/0/0       23.67 s  GO · step 38/65, 27 left
+scene             8/0/0        2.62 s  GO · step 39/65, 26 left
+dump              14/0/0      47.41 s  GO · step 40/65, 25 left
+boot              1/0/0       16.14 s  GO · step 41/65, 24 left
+desktop           5/0/0       90.72 s  GO · step 42/65, 23 left
+web               6/0/0      101.85 s  GO · step 43/65, 22 left
+capture           3/0/0       32.06 s  GO · step 44/65, 21 left
+measure_ui        2/0/0        9.50 s  GO · step 45/65, 20 left
+calibration       14/0/0       0.57 s  GO · step 46/65, 19 left
+calibrate_cold    9/0/0        1.77 s  GO · step 47/65, 18 left
+cold_core         8/0/0        9.89 s  GO · step 48/65, 17 left
+held_core         27/0/0     163.29 s  GO · step 49/65, 16 left
+calibrate_bisect  20/0/0      81.83 s  GO · step 50/65, 15 left
+calibrate_order   13/0/0       0.21 s  GO · step 51/65, 14 left
+readouts          9/0/0        0.12 s  GO · step 52/65, 13 left
+views             16/0/0      38.01 s  GO · step 53/65, 12 left
+extents           7/0/0        7.98 s  GO · step 54/65, 11 left
+glow              7/0/0        3.22 s  GO · step 55/65, 10 left
+frames            6/0/0        7.93 s  GO · step 56/65, 9 left
+ui_banner         18/0/0       0.21 s  GO · step 57/65, 8 left
+ui_tools          18/0/0       0.11 s  GO · step 58/65, 7 left
+ui_presets        7/0/0        0.62 s  GO · step 59/65, 6 left
+ui_display        11/0/0       0.11 s  GO · step 60/65, 5 left
+ui_star           13/0/0       0.11 s  GO · step 61/65, 4 left
+ui_legend         25/0/0       0.26 s  GO · step 62/65, 3 left
+ui_zoom           11/0/0       0.11 s  GO · step 63/65, 2 left
+ui_remnant        6/0/0        0.11 s  GO · step 64/65, 1 left
+ui_inspect        9/0/0        0.11 s  GO · step 65/65, 0 left
+tools_selftest    NOT RUN (not impacted: its 19 path(s) checked at the anchor)
+toolchain         NOT RUN (not impacted: its 8 path(s) checked at the anchor)
+build             NOT RUN (not impacted: its 143 path(s) checked at the anchor)
+registry          NOT RUN (not impacted: its 38 path(s) checked at the anchor)
+eos               NOT RUN (not impacted: its 35 path(s) checked at the anchor)
+rates             NOT RUN (not impacted: its 37 path(s) checked at the anchor)
+objects           NOT RUN (not impacted: its 46 path(s) checked at the anchor)
+classify          NOT RUN (not impacted: its 57 path(s) checked at the anchor)
+stages            NOT RUN (not impacted: its 4 path(s) checked at the anchor)
+endings           NOT RUN (not impacted: its 3 path(s) checked at the anchor)
+touch             NOT RUN (not impacted: its 5 path(s) checked at the anchor)
+conservation      NOT RUN (not impacted: its 6 path(s) checked at the anchor)
+squeeze           NOT RUN (not impacted: its 3 path(s) checked at the anchor)
+fit               NOT RUN (not impacted: its 3 path(s) checked at the anchor)
+ending            NOT RUN (not impacted: its 35 path(s) checked at the anchor)
+age_clock         NOT RUN (not impacted: its 35 path(s) checked at the anchor)
+fft_twin          NOT RUN (not impacted: its 21 path(s) checked at the anchor)
+riemann           NOT RUN (not impacted: its 20 path(s) checked at the anchor)
+sheet             NOT RUN (not impacted: its 24 path(s) checked at the anchor)
+sun_burn          NOT RUN (not impacted: its 7 path(s) checked at the anchor)
+time_control      NOT RUN (not impacted: its 12 path(s) checked at the anchor)
+strings           NOT RUN (not impacted: its 11 path(s) checked at the anchor)
+formats           NOT RUN (not impacted: its 10 path(s) checked at the anchor)
+blackbody         NOT RUN (not impacted: its 10 path(s) checked at the anchor)
+licences          NOT RUN (not impacted: its 9 path(s) checked at the anchor)
+watch_only        NOT RUN (not impacted: its 30 path(s) checked at the anchor)
+calibrate_status  NOT RUN (not impacted: its 6 path(s) checked at the anchor)
+ui_topbar         NOT RUN (not impacted: its 50 path(s) checked at the anchor)
+ui_theme          NOT RUN (not impacted: its 23 path(s) checked at the anchor)
+ui_world          NOT RUN (not impacted: its 47 path(s) checked at the anchor)
+age · clean: proven by M0-T99b-r4 2026-11-30T16:55:25-05:00 (a run of the scope; fingerprint fdc9e11ccd6f) - not re-run
+age · plant phi-unclamped · RED (proven: 2 failed) · arm 1/2, 1 left
+age · plant burn-clock-skips-all · RED (proven: 3 failed) · arm 2/2, 0 left
+redarm: 2 plants · 2 red · 0 green · 0 errors · scope age · 2772.34 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-T99b-r4.age.redarm.log
+flags: M0-T99b-r4 is no block of a plan under milestones/ - no Deliver and no type to read them against
+logs: milestones/m0/logs/M0-T99b-r4.<scope>.log · record: loop_times.jsonl · tree a117d71712b4+38175092ba17
+anchor: 69 path×scope entries moved by this run
+anchor: 490 paths checked · 519 skipped (3 classes) · 0 never checked · 0 stale · 0 unclassified · 0 owed · 490 covered of 1009 visible
+skipped   511  reports, tasks, the contract and docs - until a scope reads one (the `strings` scope reads the contract's strings block, M0-T13, and takes that file out of this class by its paths), a V block reads them
+skipped     7  instruction and config files - no scope grades text; the lead reads them
+skipped     1  the harness's own manifest and anchor - a wrong entry shows as a red or an uncovered scope, never graded by one
+verify: 1640 passed, 0 failed, 0 skipped · 65/65 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 30 not impacted · 2843.39 s + loop 2772.56 s · mode changed · jobs 8 · box laserax-ai · python 3.12.3 · load 0.23->0.88 · base: M0-D232's start 2026-11-30T15:41:20-05:00 — no start for M0-T99b-r4
+=== GO ===
+EXIT=0

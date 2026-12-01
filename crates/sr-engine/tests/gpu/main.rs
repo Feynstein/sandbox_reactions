@@ -348,3 +348,9 @@ mod squeeze;
 
 /// M0-T99b — every life fits the world (contract §5.2's G-FIT, §0.5 [M0-T99a]).
 mod fit;
+
+/// M0-T100 — virial equilibrium: the Sun-like preset 20 τ_dyn after ignition (contract §5.1's G-VIR).
+mod virial;
+
+/// M0-T101 — the thermostat: the Sun-like at X_H,c = 0.5 takes a +10 % kick to its centre (contract §5.1's G-THERMO).
+mod thermostat;

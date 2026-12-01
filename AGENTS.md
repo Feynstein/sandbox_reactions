@@ -1,5 +1,5 @@
 # How we work here
-<!-- Mirrored from PLAYBOOK.md v12.3 (§C). Identical in every project — never edited here.
+<!-- Mirrored from PLAYBOOK.md v13 (§C). Identical in every project — never edited here.
      Project facts, hazards and grants live in the current plan's ## Repo facts and ## Rules.
      Precedence: the plan's dated derogations > this block > PLAYBOOK.md. Open PLAYBOOK.md
      only when a line below points there. -->
@@ -27,13 +27,12 @@ fresh. Here's how we work.
   code. MOVE: text moved byte for byte, a pointer where it stood, never reworded.
 * **Test the way the team tests.** One harness, one routine (PLAYBOOK §4 Rule 4): iterate on
   your scope alone until it's green, red-arm it if you added the scope or changed its check
-  (`verify.py --redarm <scope>`), make your plan edits, then run `verify.py --changed` once —
-  the scopes your changes touch, read against your task's start (`plan.py show` records it; no
-  commit between tasks); that run is your claim about the tree (the complete loop and the
-  red-arm sweep run at phase-closing V and TR blocks). Rated below
-  `(usual)`, a red claim ends your try: trail into your `Carried flags:`, rating `(usual)`, back
-  to TODO (PLAYBOOK §0). A late fix is re-verified on the scopes it could have moved, each in its
-  own block. Add a scope, never a second runner. Don't re-run a suite already green on the same tree.
+  (`verify.py --redarm <scope>`), make your plan edits; your claim is your last call, `verify.py
+  <scope>… --claim`, a smoke, never `--changed`: the plants of a scope you added or changed, the
+  flags; the rest your changes touch reads `left to the V` (complete loop, red-arm sweep; TR too).
+  Below `(usual)`, a NO-GO claim ends your try: trail into your `Carried flags:`, rating `(usual)`,
+  back to TODO (PLAYBOOK §0). A late fix is re-verified on the scopes it could have moved, each in
+  its own block. Add a scope, never a second runner. Don't re-run a suite already green on the same tree.
 * **Change the plan through the plan tool.** `tools/pb/plan.py` — extracted from PLAYBOOK annex
   §A by your project's `TH` — sets a status, closes a block (status, handoff and register in one
   call), files, moves or stubs a block and lints the plan, the Flow row kept in sync. Its calls
@@ -56,6 +55,7 @@ fresh. Here's how we work.
   authored is a plan, not a report. A skipped suite is `NOT RUN (<missing dependency>)`, never
   green; failed-then-passed reports both; ran nothing → say so. Every verdict names the
   machine it was measured on.
+  A fence is one command line; the line above says how long it takes, approximately, from the runner's last record (`first run` where none).
 * **Hand back a verdict, not a dump.** Runners print one counts line, failures and skips only
   when non-zero, and end with `=== GO ===` or `=== NO-GO: <reason> ===` (exit 0 / non-zero),
   derived from the counts: zero passes is NO-GO; fewer cases than `Pass:` expects is NO-GO.
@@ -87,7 +87,8 @@ fresh. Here's how we work.
   `unknown`), and in its heading, right after its type tag (`**BUILD**`), its rung of the header's `Models:`
   line by PLAYBOOK §0's rubric — `(usual)` while the cause is not measured, else rule (3)'s (`usual rung` before
   a ladder) — then ` · switch` where the plan's headings carry one — sized like any task and placed where it
-  will run (usually right after your block; elsewhere under an ordering note). You write the spec; you don't
+  will run: right after your block, except a D that blocks your task, filed above it (the plan
+  stays linear). You write the spec; you don't
   build it. Something measured and not filed goes in your handoff with the reason.
 * **Handoff.** ≤8 lines inline: what exists now, deviations, every finding you measured and
   didn't act on (with why), what the next teammate needs, the model and level you ran on,

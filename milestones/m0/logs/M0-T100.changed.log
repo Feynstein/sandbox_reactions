@@ -1,0 +1,173 @@
+why plan_lint: stale: milestones/m0/m0_implementation_plan.md
+why build: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why burn_cell: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why burn_order: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why neutrino: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why sink: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why nu_heat: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why summary: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why ledger: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why preset_cloud: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why observe_run: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why stage_order: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why multi: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why edits: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why edits_file: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why sod: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why edges: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why collapse: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why jeans: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why twin: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why cpu_gpu: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why heat_gauss: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why heat_implicit: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why heat_limiter: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why heat_stiff: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why heat_multigrid: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why radiation_force: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why grav_force: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why grav_selfforce: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why fft: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why adapter: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why state: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why booking: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why floors: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why dt: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why box: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why latch: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why timing: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why scene: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why dump: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why boot: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why desktop: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why web: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why capture: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why measure_ui: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why calibration: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why calibrate_cold: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why cold_core: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why held_core: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why calibrate_bisect: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why calibrate_order: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why readouts: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why views: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why extents: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why glow: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why frames: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why ui_banner: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why ui_tools: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why ui_presets: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why ui_display: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why ui_star: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why ui_legend: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why ui_zoom: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why ui_remnant: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+why ui_inspect: never: crates/sr-engine/tests/gpu/virial.rs · stale: crates/sr-engine/tests/gpu/main.rs
+plan_lint         985/0/0      0.12 s  GO · step 1/65, 64 left
+build             2/0/0        1.09 s  GO · step 2/65, 63 left
+burn_cell         20/0/0       7.73 s  GO · step 3/65, 62 left
+burn_order        4/0/0        2.72 s  GO · step 4/65, 61 left
+neutrino          18/0/0       6.48 s  GO · step 5/65, 60 left
+sink              35/0/0      21.36 s  GO · step 6/65, 59 left
+nu_heat           15/0/0      10.54 s  GO · step 7/65, 58 left
+summary           7/0/0        7.28 s  GO · step 8/65, 57 left
+ledger            8/0/0       19.85 s  GO · step 9/65, 56 left
+preset_cloud      5/0/0       41.56 s  GO · step 10/65, 55 left
+observe_run       15/0/0     115.20 s  GO · step 11/65, 54 left
+stage_order       2/0/0       52.97 s  GO · step 12/65, 53 left
+multi             5/0/0       55.13 s  GO · step 13/65, 52 left
+edits             17/0/0      13.54 s  GO · step 14/65, 51 left
+edits_file        6/0/0        9.28 s  GO · step 15/65, 50 left
+sod               17/0/0       7.68 s  GO · step 16/65, 49 left
+edges             7/0/0        9.28 s  GO · step 17/65, 48 left
+collapse          6/0/0        1.97 s  GO · step 18/65, 47 left
+jeans             6/0/0        1.02 s  GO · step 19/65, 46 left
+twin              6/0/0        1.77 s  GO · step 20/65, 45 left
+cpu_gpu           3/0/0        5.88 s  GO · step 21/65, 44 left
+heat_gauss        14/0/0       3.62 s  GO · step 22/65, 43 left
+heat_implicit     8/0/0        2.57 s  GO · step 23/65, 42 left
+heat_limiter      8/0/0        4.48 s  GO · step 24/65, 41 left
+heat_stiff        16/0/0       8.78 s  GO · step 25/65, 40 left
+heat_multigrid    4/0/0        4.62 s  GO · step 26/65, 39 left
+radiation_force   14/0/0       7.78 s  GO · step 27/65, 38 left
+grav_force        13/0/0       3.52 s  GO · step 28/65, 37 left
+grav_selfforce    7/0/0        2.12 s  GO · step 29/65, 36 left
+fft               8/0/0        8.03 s  GO · step 30/65, 35 left
+adapter           10/0/0       2.72 s  GO · step 31/65, 34 left
+state             12/0/0      14.89 s  GO · step 32/65, 33 left
+booking           4/0/0        8.33 s  GO · step 33/65, 32 left
+floors            12/0/0      17.95 s  GO · step 34/65, 31 left
+dt                8/0/0       14.19 s  GO · step 35/65, 30 left
+box               8/0/0       20.10 s  GO · step 36/65, 29 left
+latch             5/0/0        7.53 s  GO · step 37/65, 28 left
+timing            5/0/0       21.56 s  GO · step 38/65, 27 left
+scene             8/0/0        3.72 s  GO · step 39/65, 26 left
+dump              14/0/0      40.10 s  GO · step 40/65, 25 left
+boot              1/0/0       15.70 s  GO · step 41/65, 24 left
+desktop           5/0/0      114.81 s  GO · step 42/65, 23 left
+web               6/0/0      108.94 s  GO · step 43/65, 22 left
+capture           3/0/0       35.22 s  GO · step 44/65, 21 left
+measure_ui        2/0/0        9.40 s  GO · step 45/65, 20 left
+calibration       14/0/0       0.47 s  GO · step 46/65, 19 left
+calibrate_cold    9/0/0        1.67 s  GO · step 47/65, 18 left
+cold_core         8/0/0       12.29 s  GO · step 48/65, 17 left
+held_core         27/0/0     168.88 s  GO · step 49/65, 16 left
+calibrate_bisect  20/0/0      85.96 s  GO · step 50/65, 15 left
+calibrate_order   13/0/0       0.21 s  GO · step 51/65, 14 left
+readouts          9/0/0        0.11 s  GO · step 52/65, 13 left
+views             16/0/0      46.67 s  GO · step 53/65, 12 left
+extents           7/0/0       16.91 s  GO · step 54/65, 11 left
+glow              7/0/0        4.68 s  GO · step 55/65, 10 left
+frames            6/0/0       10.98 s  GO · step 56/65, 9 left
+ui_banner         18/0/0       0.26 s  GO · step 57/65, 8 left
+ui_tools          18/0/0       0.16 s  GO · step 58/65, 7 left
+ui_presets        7/0/0        0.82 s  GO · step 59/65, 6 left
+ui_display        11/0/0       0.11 s  GO · step 60/65, 5 left
+ui_star           13/0/0       0.26 s  GO · step 61/65, 4 left
+ui_legend         25/0/0       0.31 s  GO · step 62/65, 3 left
+ui_zoom           11/0/0       0.16 s  GO · step 63/65, 2 left
+ui_remnant        6/0/0        0.21 s  GO · step 64/65, 1 left
+ui_inspect        9/0/0        0.16 s  GO · step 65/65, 0 left
+tools_selftest    NOT RUN (not impacted: its 19 path(s) checked at the anchor)
+toolchain         NOT RUN (not impacted: its 8 path(s) checked at the anchor)
+registry          NOT RUN (not impacted: its 38 path(s) checked at the anchor)
+eos               NOT RUN (not impacted: its 35 path(s) checked at the anchor)
+rates             NOT RUN (not impacted: its 37 path(s) checked at the anchor)
+objects           NOT RUN (not impacted: its 46 path(s) checked at the anchor)
+classify          NOT RUN (not impacted: its 57 path(s) checked at the anchor)
+stages            NOT RUN (not impacted: its 4 path(s) checked at the anchor)
+endings           NOT RUN (not impacted: its 3 path(s) checked at the anchor)
+touch             NOT RUN (not impacted: its 5 path(s) checked at the anchor)
+conservation      NOT RUN (not impacted: its 6 path(s) checked at the anchor)
+age               NOT RUN (not impacted: its 5 path(s) checked at the anchor)
+squeeze           NOT RUN (not impacted: its 3 path(s) checked at the anchor)
+fit               NOT RUN (not impacted: its 3 path(s) checked at the anchor)
+virial            NOT RUN (not impacted: its 3 path(s) checked at the anchor)
+ending            NOT RUN (not impacted: its 35 path(s) checked at the anchor)
+age_clock         NOT RUN (not impacted: its 35 path(s) checked at the anchor)
+fft_twin          NOT RUN (not impacted: its 21 path(s) checked at the anchor)
+riemann           NOT RUN (not impacted: its 20 path(s) checked at the anchor)
+sheet             NOT RUN (not impacted: its 24 path(s) checked at the anchor)
+sun_burn          NOT RUN (not impacted: its 7 path(s) checked at the anchor)
+time_control      NOT RUN (not impacted: its 12 path(s) checked at the anchor)
+strings           NOT RUN (not impacted: its 11 path(s) checked at the anchor)
+formats           NOT RUN (not impacted: its 10 path(s) checked at the anchor)
+blackbody         NOT RUN (not impacted: its 10 path(s) checked at the anchor)
+licences          NOT RUN (not impacted: its 9 path(s) checked at the anchor)
+watch_only        NOT RUN (not impacted: its 30 path(s) checked at the anchor)
+calibrate_status  NOT RUN (not impacted: its 6 path(s) checked at the anchor)
+ui_topbar         NOT RUN (not impacted: its 50 path(s) checked at the anchor)
+ui_theme          NOT RUN (not impacted: its 23 path(s) checked at the anchor)
+ui_world          NOT RUN (not impacted: its 47 path(s) checked at the anchor)
+virial · red-arm proven by M0-T100 2026-11-30T18:19:17-05:00 (fingerprint 29d300ed745f) - not re-run
+FLAG oracle: crates/sr-engine/tests/gpu/main.rs changed since M0-T100's start - a test, case or check M0-T100's Deliver: does not name
+FLAG oracle: crates/sr-engine/tests/gpu/virial.rs changed since M0-T100's start - a test, case or check M0-T100's Deliver: does not name
+FLAG oracle: tools/pb/verify.json changed since M0-T100's start - a test, case or check M0-T100's Deliver: does not name
+logs: milestones/m0/logs/M0-T100.<scope>.log · record: loop_times.jsonl · tree cd6183fb227f+fe1e6ec41dac
+anchor: 129 path×scope entries moved by this run
+anchor: 492 paths checked · 519 skipped (3 classes) · 0 never checked · 0 stale · 0 unclassified · 0 owed · 492 covered of 1011 visible
+skipped   511  reports, tasks, the contract and docs - until a scope reads one (the `strings` scope reads the contract's strings block, M0-T13, and takes that file out of this class by its paths), a V block reads them
+skipped     7  instruction and config files - no scope grades text; the lead reads them
+skipped     1  the harness's own manifest and anchor - a wrong entry shows as a red or an uncovered scope, never graded by one
+verify: 1638 passed, 0 failed, 0 skipped · 65/65 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 31 not impacted · 268.61 s + loop 0.24 s · mode changed · jobs 8 · box laserax-ai · python 3.12.3 · load 2.85->5.55 · base: M0-T100's start 2026-11-30T17:58:45-05:00
+=== GO ===

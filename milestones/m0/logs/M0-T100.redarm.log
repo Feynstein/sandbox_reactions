@@ -1,0 +1,4 @@
+virial · clean: proven by M0-T100 2026-11-30T18:15:14-05:00 (a run of the scope; fingerprint 29d300ed745f) - not re-run
+virial · plant pressure-scale · RED (proven: 1 failed)
+redarm: 1 plants · 1 red · 0 green · 0 errors · scope virial · 240.54 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-T100.virial.redarm.log
+=== GO ===
