@@ -65,7 +65,7 @@ fn rec(frame_ms: f64, steps: u32, n_max: u32, f_target: u32) -> FrameRec {
 }
 
 fn made(records: Vec<FrameRec>) -> Run {
-    Run { adapter: "x".into(), rung: "1".into(), records, sim_time: 0.0, condition: "frames:4".into(), met: true, image: None }
+    Run { adapter: "x".into(), rung: "1".into(), records, sim_time: 0.0, condition: "frames:4".into(), met: true, image: None, events: Vec::new(), objects: Vec::new() }
 }
 
 fn keys(v: &serde_json::Value) -> Vec<String> {

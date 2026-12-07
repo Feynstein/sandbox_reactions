@@ -1,0 +1,4 @@
+
+running 1 test
+test fps::the_whole_life_at_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+fps exit=124

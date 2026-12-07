@@ -1,0 +1,10 @@
+
+running 1 test
+test top::the_life_at_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-TOP adapter="NVIDIA GeForce RTX 5090" rung=max from=drop until=stage:white_dwarf frames=23169 frame_ms p50=34.64 p95=48.87 max=150.20 | steps_per_frame p50=3 max=35 | off_cap=0 f_target_switches=0 sim_time=1794.328 life_wall_s=867.095 mean_speed=2.069 met=true
+SR-TOP life objects=[{"age_years":9447284683.021189,"at_x_h":{"luminosity":4403.44114013501,"radius":15.571478877732096,"sim_time":1003.092766944319,"x_h_c":0.35},"ending":null,"id":1,"mass_sb":2550.1717529296875,"mass_suns":0.049369642974326396,"predicted_ending":["failed_star","white_dwarf"],"stage":"white_dwarf","stages":[{"from_step":14,"sim_time":0.3512372523546219,"stage":"cloud"},{"from_step":49,"sim_time":1.181533806025982,"stage":"collapsing"},{"from_step":291,"sim_time":4.420510440133512,"stage":"protostar"},{"from_step":697,"sim_time":9.145097909495234,"stage":"main_sequence"},{"from_step":135739,"sim_time":1515.9691113485023,"stage":"he_core"},{"from_step":147849,"sim_time":1632.867158585228,"stage":"o_burn"},{"from_step":151556,"sim_time":1666.217740021646,"stage":"si_burn"},{"from_step":152827,"sim_time":1677.3714933395386,"stage":"he_shell"},{"from_step":153039,"sim_time":1679.2170465942472,"stage":"si_burn"},{"from_step":153343,"sim_time":1681.8464363189414,"stage":"he_shell"},{"from_step":154295,"sim_time":1690.0356690613553,"stage":"si_burn"},{"from_step":154343,"sim_time":1690.4472734862939,"stage":"he_shell"},{"from_step":156187,"sim_time":1705.9663462312892,"stage":"iron_core"},{"from_step":169413,"sim_time":1794.3278163233772,"stage":"white_dwarf"}]}] events=[{"detail":{"by":"light","mass_sb":3131.0525277024135},"kind":"ignition","object":1,"sim_time":8.793477163650095,"step":669}]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 857.24s
+
+exit=0

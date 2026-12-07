@@ -1566,6 +1566,48 @@ access date; "my arithmetic" and "opinion" keep the research reports' meaning.
     logs/M0-T99b-r4.age.log): scenes/age_touch.json raises X_H,c by 0.093 and erases 34.2 % of the mass, and age.rs asks a rise
     ≥ 0.02 and an erase ≥ 20 % — the lead at M0-V15, 2026-11-26: «Reword the contract (Recommended)» (reports/v15.md § Questions,
     Q2).
+  - [M0-D240] §5.3 G-FPS's «`bench` on linux-pc, adapter "Quadro RTX 4000" (the mid-range card: an RTX 2070 by its chip,
+    ES-E21–E23)», «the clamp on the Quadro's real loop» and «Box: linux-pc», G-TOP's «a whole life at Max on the Quadro» and
+    «Box: linux-pc, Quadro», §6.1's «G-FPS and G-TOP name "Quadro RTX 4000"», §6.4's «can pass 10 minutes on the Quadro» and
+    «Physics-only scopes may run on the RTX 5090 (`--adapter "RTX 5090"`) to stay short; timing scopes never do», §6.6's
+    «Physics … that names the RTX 5090 runs here on the RTX 4080 Laptop» and «Timing, never here: … are the Quadro's (§6.1, §5.3;
+    `box: laserax-ai`) and read `owed on laserax-ai` here (R15)», §5.0's «over 10 minutes on the Quadro (§6.4)» · **any GPU of
+    the project's boxes — linux-pc's RTX 5090 and Quadro RTX 4000, laserax-ai-server's RTX 4090 and RTX 3060, win-laptop's RTX
+    4080 Laptop — runs any scope, the timing ones included: G-FPS and G-TOP bench on the adapter the run opens, named in the
+    report; their graded clauses (bench.json's `off_cap` = 0; plants `no-clamp`, `max-half`) unchanged, the frame figures still
+    reported beside the targets and never red [M0-TJ2]; the Quadro's earlier figures kept as a reported reference
+    (reports/top_speed.md; M0-T112, M0-T113, M0-T124), another card's read beside them, never against them; every number names
+    its adapter, a software rasteriser (llvmpipe, lavapipe, SwiftShader, WARP) never a physics or timing run's card (`game-xvfb`'s
+    window checks as §3.6 gives them), a run over 10 minutes still the
+    lead's; a ⏱ timeout sized to the slowest card that runs it — raised, never a re-run on another card** — amended in place in
+    §5.0, §5.3, §6.1, §6.4, §6.6, with m0_rules.md's R12, R15 and R21; the tests follow in M0-D241 · measured by M0-V16 on
+    laserax-ai-server, 2026-12-07 (tasks/M0-V16.md § The server run; `headless --timing` from the dump
+    m0-t112_sun_mid_ms_s68417, 600 steps): 3.355 ms a step on the RTX 3060, 2.497 on the RTX 4090, against 5.065 on the Quadro
+    (M0-T124) — the lead at M0-V16, 2026-12-07: «what if instead of timing the quadro we time the 3060 on the server», «we run all
+    this in a tmux session on the rtx 3060 on the server … I want it all to run.», «restart it on the 4090, and make sure we dont
+    have so strict policies about which gpu can run what, the game needs to work, well optimize later.», and on the timeouts
+    «no we dont re-run anything, just upgrade the time if its longer on the 4090» (the eleven ⏱ scopes' `timeout_s` 21,600 →
+    54,000 s in tools/pb/verify.json by M0-V16 that day).
+  - [M0-D240] §5.2 G-END's «preset-shaped clouds at each calibrated threshold ÷ 1.25 and × 1.25 in sandbox mass … end on their
+    side as predicted» at m_ign × 1.25 (`endings`' case `ign_over`, predicted white dwarf) · **that cloud is not graded — R22's
+    first instance; the three presets and the five other threshold clouds graded as before, exact** — amended in place in §5.2;
+    tools/pb/verify.json's `endings` 9 → 8 cases (`ign_over` dropped, `expected` 8) by M0-V16 the same day,
+    crates/sr-engine/tests/gpu/endings.rs unchanged · measured: white_dwarf at step 143,040 on linux-pc's RTX 5090 (M0-D222's
+    probe), still `iron_core` at step 192,001 when 21,600 s ran out on laserax-ai-server's RTX 4090 (M0-T99b-r2, 2026-11-27) —
+    the lead at M0-V16, 2026-12-07: «ok well we know that rounding errors can give different outcomes and this is not a bug. Can
+    we just skip this test? I dont like that were chasing something we know can happen» (m0_rules.md § R22).
+  - [M0-D242] §1.9.3's white_dwarf row (as [M0-D81], [M0-D140], [M0-D160], [M0-D168] and [M0-D189] read it) · **it also needs the
+    centre's hydrogen burnt: X_H,c < 10⁻³, or X_H,c ≤ 0.9 × the most X_H,c the object's centre has shown (its history's `x_h_max`,
+    [M0-D78]'s fuel bar)** — amended in place in §1.9.3's table; the other rows, the order, the holds and §1.9.5 unchanged ·
+    measured on linux-pc's RTX 5090, 2026-12-07 (logs/M0-D242.*.log, tasks/M0-D242.md): the Sun-like at Max under load (fps and
+    top_speed's lives beside their other cases) met `stage:white_dwarf` at t 7.6 in 6 s; the physics is the same step for step,
+    the frames differ — the flash crosses [0.5 L, 2 L] inside one step and L, L_H are frame averages, so a 2-step frame ending at
+    step 274 read L_H/L 0.754 and ignited (`by` light) where the life alone, a 5-step frame ending at 277, read 0.332 and ignited at
+    step 669; ignited, the star at rest after its flash (L_nuc 0, d_c 0.603, X_H,c 0.7318 of 0.7346) reads 2P/|W| 0.800–0.804 on
+    this card, past [M0-D140]'s 0.8 (0.787–0.798 on lavapipe and the RTX 4090), and the 3-frame hold showed white_dwarf at step
+    577; m_up_sb's spinning iron core ([M0-D160], X_H,c 1.9 × 10⁻³) stays a white dwarf, hence the relative bar — the lead's
+    answers at M0-D242: «Row needs H burnt (Recommended)», then «Burnt a tenth (Recommended)». The ignition event's frame still
+    follows the frame plan (t 4.26 or 8.79 on this card; the age clock starts there) — not acted on.
 - **0.6 Arithmetic corrections:** none.
 - **0.7 Words.** *cell* — one square of the ~~600 × 400~~ [M0-D203] 800 × 800 world (§2.8); *step* — one pass sequence P0–P9
   (§1.3.2); *rung* — a speed setting (§1.8); *object* — a connected body of gas (§1.9.2); *star* —
@@ -1884,7 +1926,7 @@ follow the stage; "Supergiant" replaces "Red giant" for objects with M ≥ M_up 
 | neutron_star | X_n,c ≥ 0.5, \|v_r\| ≤ 0.05 √(GM/R), no sink | remnant |
 | supernova | the object passed core_collapse within the last 20 t.u. and M_unb ≥ 0.1 M | — |
 | core_collapse | N_Fe is converting matter (L_N < 0) [M0-D190] — or, once (no collapse passed), the object's X̄_n ≥ 0.5 whatever its mass (the [M0-D92] bound reads the first arm only) | — |
-| white_dwarf | ignited, d_c ≥ 0.5, L_nuc < 0.01 L, M_unb < 0.05 M, ~~X_n,c < 0.5~~ [M0-D189] X̄_n < 0.5 (the free neutrons' mass fraction over the object's member blocks' gas, §1.9.2) | remnant |
+| white_dwarf | ignited, d_c ≥ 0.5, L_nuc < 0.01 L, M_unb < 0.05 M, ~~X_n,c < 0.5~~ [M0-D189] X̄_n < 0.5 (the free neutrons' mass fraction over the object's member blocks' gas, §1.9.2), [M0-D242] the centre's hydrogen burnt (X_H,c < 10⁻³, or ≤ 0.9 × the most X_H,c its centre has shown) | remnant |
 | failed_star | never ignited, d_c ≥ 0.5, L_H < 0.01 L | remnant |
 | planetary_nebula | ignited, d_c ≥ 0.5, L_nuc < 0.1 L, M_unb ≥ 0.05 M | — |
 | iron_core | X_Fe,c ≥ 0.5 and ~~L_nuc < 0.1 L~~ [M0-D169] no fuel still burns at c (no group with q̇_c,g > 0 and one of its fuels at c ≥ 10⁻³) | — |
@@ -2814,7 +2856,7 @@ it red, kept as `tests/plants/<plant>.patch` and applied only in a scratch copy 
 `verify.py --redarm` (PLAYBOOK §A.2). A physics row passes only against its oracle within its
 tolerance; a capture that looks right proves looks only (R8). Any adapter unless a row names one;
 elsewhere a box-bound row reads `owed on <box>`. ⏱ marks a row that runs whole lives — it may take
-over 10 minutes on the Quadro (§6.4). A row's scripted edits come from an edits file (§2.12.5).
+over 10 minutes on ~~the Quadro~~ [M0-D240] the card that runs it (§6.4). A row's scripted edits come from an edits file (§2.12.5).
 
 ### 5.1 The laws
 - **G-GRAV1 · the force law.** Maclaurin disk Σc√(1 − r²/a²): in-plane g(r) = −(π²GΣc/2a)·r (SM-E6,
@@ -2943,7 +2985,7 @@ over 10 minutes on the Quadro (§6.4). A row's scripted edits come from an edits
 - **G-END · each ending as predicted** (RT17; B2, B3). The three presets end as their readouts
   predicted at the drop (white dwarf — [M0-D175] its centre's composition not graded; supernova then neutron star; black hole); and preset-shaped
   clouds at each calibrated threshold ÷ 1.25 and × 1.25 in sandbox mass (outside the ±10 % close-call
-  band) end on their side as predicted — failed star / white dwarf, white dwarf / neutron star,
+  band; [M0-D240] m_ign × 1.25 excepted — not graded, R22) end on their side as predicted — failed star / white dwarf, white dwarf / neutron star,
   neutron star / black hole. Exact. summary.json records whether S1 or S2 was enabled. *UNVERIFIED*
   (shell ejection, the explosion — SM). Scope `endings` ⏱. Plant `fate-swap`: the prediction uses
   M_up where M_BH belongs.
@@ -2988,18 +3030,20 @@ over 10 minutes on the Quadro (§6.4). A row's scripted edits come from an edits
   dump at Max [M0-TJ2, was TOP], slow-down on: no step runs after the first step whose N_Fe rate is > 0 within that
   frame; the next frame runs at ×0.1 with `banner.core_collapse`. Exact. *By construction*. Scope
   `latch`. Plant `latch-off`: the controller never zeroes the dispatches.
-- **G-FPS · the frame rate** (RT16; B14, I4) [M0-TJ2]. `bench` on linux-pc, adapter "Quadro RTX 4000" (the
-  mid-range card: an RTX 2070 by its chip, ES-E21–E23), the Sun-like preset: from a mid-main-sequence dump,
+- **G-FPS · the frame rate** (RT16; B14, I4) [M0-TJ2]. `bench` ~~on linux-pc, adapter "Quadro RTX 4000" (the
+  mid-range card: an RTX 2070 by its chip, ES-E21–E23)~~ [M0-D240] on the adapter the run opens, named in the report — any GPU
+  of the project's boxes (§6.4; the Quadro RTX 4000's earlier figures, the mid-range card's — an RTX 2070 by its chip,
+  ES-E21–E23 — kept as a reported reference: reports/top_speed.md, M0-T112, M0-T113, M0-T124), the Sun-like preset: from a mid-main-sequence dump,
   600 frames at each numbered rung, and the whole life at Max: no frame plans more steps than its N_max
   (§1.8.3; bench.json's `off_cap` = 0) — exact; p50, p95 and the slowest frame at each rung measured and
   reported beside the targets — p95 ≤ 16.7 ms at a numbered rung, ≤ 33.3 ms at Max, the slowest ≤ 50 ms —
   never a NO-GO and never a D (§1.8.6: "we do not block anything on performance"). *UNVERIFIED* (the clamp on
-  the Quadro's real loop). Box: linux-pc. Scope `fps` ⏱. Plant `no-clamp`: N_max ignored.
+  ~~the Quadro's~~ [M0-D240] the card's real loop). ~~Box: linux-pc.~~ [M0-D240] Any box. Scope `fps` ⏱. Plant `no-clamp`: N_max ignored.
 - **G-TOP · the top speed, as fast as the card goes** (B9; Q2) [M0-TJ2]. The same bench at Max, the
   slow-down off, from the drop until `stage:white_dwarf`: every frame plans exactly N_max steps at f_target
   30 (bench.json's `off_cap` = 0) — exact; life_wall_s and the mean speed (sim_time ÷ life_wall_s) printed and
-  reported, never bounded (§1.8.6). *UNVERIFIED* (a whole life at Max on the Quadro — the lead's run when over
-  10 minutes, §6.4). Box: linux-pc, Quadro. Scope `top_speed` ⏱. Plant `max-half`: Max plans ⌊N_max / 2⌋
+  reported, never bounded (§1.8.6). *UNVERIFIED* (a whole life at Max on ~~the Quadro~~ [M0-D240] the card that runs it, named in
+  the report — the lead's run when over 10 minutes, §6.4). ~~Box: linux-pc, Quadro.~~ [M0-D240] Any box, any GPU (§6.4). Scope `top_speed` ⏱. Plant `max-half`: Max plans ⌊N_max / 2⌋
   steps.
 
 ### 5.4 The product surface
@@ -3073,7 +3117,8 @@ Vulkan through wgpu (ES-E1). The adapter: `--adapter <substring>` (case-insensit
 adapter's name; no match → exit 3 naming the adapters seen), else wgpu's high-performance preference
 among adapters that can present to the window; printed as `SR-ADAPTER …` and shown in the status
 line. linux-pc has three GPUs and drives its display from the Quadro (Hazards): every performance
-number names its adapter, and G-FPS and G-TOP name "Quadro RTX 4000". Windows through winit on
+number names its adapter~~, and G-FPS and G-TOP name "Quadro RTX 4000"~~ [M0-D240], G-FPS's and G-TOP's the card the
+run opens (§6.4). Windows through winit on
 Wayland or X11 (eframe `wayland` and `x11`); the lead's session is Wayland with XWayland (Hazards).
 
 ### 6.2 The web build
@@ -3109,11 +3154,15 @@ wgpu with no surface (ES-E19): frames go to an offscreen RGBA8 texture and are r
 and no display needed. The CPU twin needs no GPU at all.
 
 ### 6.4 Long runs
-calibrate, the ⏱ scopes and benches at low rungs can pass 10 minutes on the Quadro; a run over 10
+calibrate, the ⏱ scopes and benches at low rungs can pass 10 minutes on ~~the Quadro~~ [M0-D240] any card; a run over 10
 minutes is the lead's, in one visible terminal (PLAYBOOK §4 Rule 4; R2's exclusion). M0-TG places
 them in V windows and splits what splits (`calibrate --only <item>`, one life per scope case).
-Physics-only scopes may run on the RTX 5090 (`--adapter "RTX 5090"`) to stay short; timing scopes
-never do. [M0-TJ3] On win-laptop they run on the RTX 4080 Laptop (`--adapter "RTX 4080"`, §6.6) — the
+~~Physics-only scopes may run on the RTX 5090 (`--adapter "RTX 5090"`) to stay short; timing scopes
+never do.~~ [M0-D240] Any GPU of the project's boxes runs any scope, the timing ones included — linux-pc's RTX 5090
+and Quadro RTX 4000, laserax-ai-server's RTX 4090 and RTX 3060, win-laptop's RTX 4080 Laptop (`--adapter <name>`,
+`SR_TEST_ADAPTER`) — every number naming its adapter, a software rasteriser never a physics or timing run's card (§3.6's
+`game-xvfb` window checks aside); a ⏱ scope's timeout is
+sized to the slowest card that runs it, raised, never a re-run on another card (the plan's R21). [M0-TJ3] On win-laptop they run on the RTX 4080 Laptop (`--adapter "RTX 4080"`, §6.6) — the
 same oracles and tolerances, longer runs; one over 10 minutes is the lead's.
 
 ### 6.5 Builds and caches
@@ -3139,11 +3188,13 @@ Wayland or X11 here.
   high-performance adapter; the service `game-offscreen` (§3.6) is the window, capture and UI-cost checks'
   route here where linux-pc's is `game-xvfb` or `xvfb-run` — the same /status ready signal (§3.4). UNVERIFIED
   until M0-T5 runs it; if it cannot reach "ready", the window tasks run on linux-pc (Q3's consequence).
-- **Physics** (the lead's Q2; §6.4): a scope, a `calibrate` run or a probe that names the RTX 5090 runs here
+- **Physics** (the lead's Q2; §6.4): a scope, a `calibrate` run or a probe ~~that names the RTX 5090~~ [M0-D240] runs here
   on the RTX 4080 Laptop — results agree across adapters within G-REF's tolerances (§6.7), never bit for
   bit; every number names its adapter (R13).
-- **Timing, never here:** G-FPS, G-TOP, the per-pass costs, step_cost.md and `--measure-ui`'s
-  render_reserve_ms are the Quadro's (§6.1, §5.3; `box: laserax-ai`) and read `owed on laserax-ai` here (R15).
+- ~~**Timing, never here:** G-FPS, G-TOP, the per-pass costs, step_cost.md and `--measure-ui`'s
+  render_reserve_ms are the Quadro's (§6.1, §5.3; `box: laserax-ai`) and read `owed on laserax-ai` here (R15).~~
+  [M0-D240] **Timing here too:** G-FPS, G-TOP, the per-pass costs, step_cost.md and `--measure-ui`'s render_reserve_ms run
+  on the RTX 4080 Laptop like any scope (§6.4), every figure naming it; the Quadro's stay a reported reference (§5.3).
 - **The web smoke:** §6.2.3's win-laptop line. **Launchers:** start.bat beside start.sh (§3.6).
 - **Builds and caches:** §6.5 holds; `~/.cargo/bin` is on the PATH here; the disk is 97 % full (the plan's
   Hazards) — read the free space before a lot's first big build. The binary is `sandbox-reactions.exe`; a

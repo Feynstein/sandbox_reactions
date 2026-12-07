@@ -1,0 +1,9 @@
+
+running 1 test
+test top::the_life_at_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-TOP adapter="NVIDIA GeForce RTX 5090" rung=max from=drop until=stage:white_dwarf frames=154 frame_ms p50=32.39 p95=59.09 max=101.47 | steps_per_frame p50=4 max=8 | off_cap=0 f_target_switches=0 sim_time=7.655 life_wall_s=6.027 mean_speed=1.270 met=true
+SR-TOP life objects=[{"age_years":19239866.49318633,"ending":null,"id":1,"mass_sb":3132.344556561671,"mass_suns":0.9799287230554401,"predicted_ending":["white_dwarf"],"stage":"white_dwarf","stages":[{"from_step":11,"sim_time":0.281161492690444,"stage":"cloud"},{"from_step":34,"sim_time":0.8208181038498878,"stage":"collapsing"},{"from_step":278,"sim_time":4.295673177577555,"stage":"main_sequence"},{"from_step":584,"sim_time":7.655356136150658,"stage":"white_dwarf"}]}] events=[{"detail":{"by":"light","mass_sb":3135.6797093367204},"kind":"ignition","object":1,"sim_time":4.257398825138807,"step":274}]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 6.53s
+

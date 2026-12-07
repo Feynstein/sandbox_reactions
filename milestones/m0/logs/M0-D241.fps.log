@@ -1,0 +1,140 @@
+== 2026-12-07T10:42:55-05:00 fps[refuse] · task M0-D241 · box laserax-ai :: bash tests/gpu.sh fps physics refuses
+-- fps[refuse] · exit=0 · 0.17 s
+warning: unused import: `std::path::PathBuf`
+  --> crates/sr-engine/tests/gpu/top.rs:18:5
+   |
+18 | use std::path::PathBuf;
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-engine` (test "gpu") generated 1 warning (run `cargo fix --test "gpu" -p sr-engine` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 0.10s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test fps::refuses_a_software_adapter ... 
+thread 'fps::refuses_a_software_adapter' (3506028) panicked at crates/sr-engine/tests/gpu/fps.rs:107:53:
+G-FPS is read on a hardware card only (§5.3, R21): "llvmpipe" is a software rasteriser, refused
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 0.00s
+
+
+== 2026-12-07T10:43:00-05:00 fps[refuse] · task M0-D241 · box laserax-ai :: bash tests/gpu.sh fps physics refuses
+-- fps[refuse] · exit=0 · 0.16 s
+warning: unused import: `std::path::PathBuf`
+  --> crates/sr-engine/tests/gpu/top.rs:18:5
+   |
+18 | use std::path::PathBuf;
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-engine` (test "gpu") generated 1 warning (run `cargo fix --test "gpu" -p sr-engine` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 0.08s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test fps::refuses_a_software_adapter ... 
+thread 'fps::refuses_a_software_adapter' (3507284) panicked at crates/sr-engine/tests/gpu/fps.rs:107:53:
+G-FPS is read on a hardware card only (§5.3, R21): "llvmpipe" is a software rasteriser, refused
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 0.00s
+
+
+== 2026-12-07T10:43:02-05:00 fps[refuse] · task M0-D241 · box laserax-ai :: bash tests/gpu.sh fps physics refuses
+-- fps[refuse] · exit=0 · 0.11 s
+warning: unused import: `std::path::PathBuf`
+  --> crates/sr-engine/tests/gpu/top.rs:18:5
+   |
+18 | use std::path::PathBuf;
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-engine` (test "gpu") generated 1 warning (run `cargo fix --test "gpu" -p sr-engine` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 0.06s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test fps::refuses_a_software_adapter ... 
+thread 'fps::refuses_a_software_adapter' (3507848) panicked at crates/sr-engine/tests/gpu/fps.rs:107:53:
+G-FPS is read on a hardware card only (§5.3, R21): "llvmpipe" is a software rasteriser, refused
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 0.00s
+
+
+== 2026-12-07T10:43:44-05:00 fps[rungs] · task M0-D241 · box laserax-ai :: bash tests/gpu.sh fps physics rung_
+== 2026-12-07T10:43:44-05:00 fps[life] · task M0-D241 · box laserax-ai :: bash tests/gpu.sh fps physics the_whole_life
+-- fps[rungs] · exit=0 · 85.99 s
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on shared package cache
+    Blocking waiting for file lock on build directory
+warning: unused import: `std::path::PathBuf`
+  --> crates/sr-engine/tests/gpu/top.rs:18:5
+   |
+18 | use std::path::PathBuf;
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-engine` (test "gpu") generated 1 warning (run `cargo fix --test "gpu" -p sr-engine` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 0.28s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 7 tests
+test fps::rung_0_1 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=0.1 from=mid_main_sequence frames=600 frame_ms p50=0.26 p95=7.83 max=25.06 | p95 within 16.7 ms, slowest within 50 ms | steps_per_frame p50=0 max=1 | off_cap=0 f_target_switches=0 sim_time=781.013 life_wall_s=10.008
+ok
+test fps::rung_0_3 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=0.3 from=mid_main_sequence frames=600 frame_ms p50=2.26 p95=13.75 max=30.96 | p95 within 16.7 ms, slowest within 50 ms | steps_per_frame p50=0 max=1 | off_cap=0 f_target_switches=0 sim_time=783.015 life_wall_s=10.015
+ok
+test fps::rung_1 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=1 from=mid_main_sequence frames=600 frame_ms p50=13.22 p95=19.73 max=35.32 | p95 over 16.7 ms, slowest within 50 ms | steps_per_frame p50=1 max=2 | off_cap=0 f_target_switches=0 sim_time=790.012 life_wall_s=10.277
+ok
+test fps::rung_10 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=10 from=mid_main_sequence frames=600 frame_ms p50=25.42 p95=34.60 max=41.18 | p95 over 16.7 ms, slowest within 50 ms | steps_per_frame p50=4 max=5 | off_cap=0 f_target_switches=0 sim_time=808.774 life_wall_s=15.294
+ok
+test fps::rung_100 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=100 from=mid_main_sequence frames=600 frame_ms p50=24.93 p95=31.41 max=39.54 | p95 over 16.7 ms, slowest within 50 ms | steps_per_frame p50=4 max=5 | off_cap=0 f_target_switches=0 sim_time=807.015 life_wall_s=14.617
+ok
+test fps::rung_3 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=3 from=mid_main_sequence frames=600 frame_ms p50=23.43 p95=32.03 max=42.38 | p95 over 16.7 ms, slowest within 50 ms | steps_per_frame p50=4 max=5 | off_cap=0 f_target_switches=0 sim_time=806.912 life_wall_s=14.094
+ok
+test fps::rung_30 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=30 from=mid_main_sequence frames=600 frame_ms p50=25.62 p95=37.24 max=43.21 | p95 over 16.7 ms, slowest within 50 ms | steps_per_frame p50=4 max=6 | off_cap=0 f_target_switches=0 sim_time=809.151 life_wall_s=15.500
+ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 574 filtered out; finished in 85.62s
+
+
+-- fps[life] · exit=stopped by SIGTERM · 89.26 s
+(died of a native fault: signal 2 SIGINT)
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+warning: unused import: `std::path::PathBuf`
+  --> crates/sr-engine/tests/gpu/top.rs:18:5
+   |
+18 | use std::path::PathBuf;
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-engine` (test "gpu") generated 1 warning (run `cargo fix --test "gpu" -p sr-engine` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 0.27s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test fps::the_whole_life_at_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+

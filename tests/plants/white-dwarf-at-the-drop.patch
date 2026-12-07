@@ -1,0 +1,20 @@
+--- a/crates/sr-physics/src/observe/stages.rs
++++ b/crates/sr-physics/src/observe/stages.rs
+@@ -245,16 +245,7 @@
+         (c.o.l_group[G_N] < 0.0 && (c.o.mass > c.m_ch || c.m_ch.is_infinite()))
+             || (c.o.x_n_mean >= NEUTRON_RICH && c.h.last_collapse.is_none())
+     }),
+-    (Stage::WhiteDwarf, |c| {
+-        c.h.ignited
+-            && c.o.d_c >= 0.5
+-            && c.o.l_nuc < 0.01 * c.o.luminosity
+-            && c.o.unbound < 0.05 * c.o.mass
+-            && c.o.x_n_mean < 0.5
+-            && c.o.mass <= c.m_ch
+-            && hydrogen_burnt(c)
+-            && (settled(c) || degenerate_at_rest(c))
+-    }),
++    (Stage::WhiteDwarf, |c| c.o.d_c >= 0.5 && c.o.l_nuc < 0.01 * c.o.luminosity),
+     (Stage::FailedStar, |c| !c.h.ignited && c.o.d_c >= 0.5 && c.o.l_group[G_H] < 0.01 * c.o.luminosity && settled(c)),
+     (Stage::PlanetaryNebula, |c| {
+         c.h.ignited

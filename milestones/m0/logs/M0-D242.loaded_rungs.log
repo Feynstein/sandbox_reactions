@@ -1,0 +1,26 @@
+
+running 7 tests
+test fps::rung_0_1 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=0.1 from=mid_main_sequence frames=600 frame_ms p50=2.40 p95=9.74 max=31.15 | p95 within 16.7 ms, slowest within 50 ms | steps_per_frame p50=0 max=1 | off_cap=0 f_target_switches=0 sim_time=781.013 life_wall_s=10.016
+ok
+test fps::rung_0_3 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=0.3 from=mid_main_sequence frames=600 frame_ms p50=2.36 p95=9.37 max=25.19 | p95 within 16.7 ms, slowest within 50 ms | steps_per_frame p50=0 max=1 | off_cap=0 f_target_switches=0 sim_time=783.015 life_wall_s=10.009
+ok
+test fps::rung_1 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=1 from=mid_main_sequence frames=600 frame_ms p50=5.11 p95=8.08 max=26.45 | p95 within 16.7 ms, slowest within 50 ms | steps_per_frame p50=1 max=2 | off_cap=0 f_target_switches=0 sim_time=790.012 life_wall_s=10.014
+ok
+test fps::rung_10 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=10 from=mid_main_sequence frames=600 frame_ms p50=23.04 p95=30.37 max=34.32 | p95 over 16.7 ms, slowest within 50 ms | steps_per_frame p50=12 max=12 | off_cap=0 f_target_switches=0 sim_time=860.266 life_wall_s=14.143
+ok
+test fps::rung_100 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=100 from=mid_main_sequence frames=600 frame_ms p50=23.09 p95=31.36 max=34.53 | p95 over 16.7 ms, slowest within 50 ms | steps_per_frame p50=12 max=12 | off_cap=0 f_target_switches=0 sim_time=860.255 life_wall_s=14.427
+ok
+test fps::rung_3 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=3 from=mid_main_sequence frames=600 frame_ms p50=8.94 p95=12.73 max=23.76 | p95 within 16.7 ms, slowest within 50 ms | steps_per_frame p50=4 max=6 | off_cap=0 f_target_switches=0 sim_time=810.007 life_wall_s=10.013
+ok
+test fps::rung_30 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=30 from=mid_main_sequence frames=600 frame_ms p50=22.07 p95=25.35 max=33.24 | p95 over 16.7 ms, slowest within 50 ms | steps_per_frame p50=12 max=12 | off_cap=0 f_target_switches=0 sim_time=860.278 life_wall_s=13.434
+ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 574 filtered out; finished in 60.47s
+

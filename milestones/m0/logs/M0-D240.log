@@ -1,0 +1,85 @@
+== Verify 1 2026-12-07T10:37:41-05:00 linux-pc
+milestones/m0/m0_rules.md:279:  otherwise asks for an RTX 5090, which the server lacks) and `--adapter "RTX 4090"` on the binary. Every number names the RTX 4090 and
+milestones/m0/m0_rules.md:281:- **What stays on linux-pc** (my reading, M0-D85 — the lead corrects it if wrong): a check the server cannot run — the Quadro RTX 4000's
+milestones/m0/m0_rules.md:284:- **A block naming the RTX 5090** reads the RTX 4090 there (as R15's table reads the RTX 4080 Laptop on win-laptop): the same check,
+milestones/m0/m0_rules.md:334:## R21 · Any GPU of the project's boxes runs any scope (the lead, 2026-12-07, at M0-V16) [amended by M0-D240 — was «GPU runs on linux-pc's RTX 5090» (the lead, 2026-11-15, at M0-D181); the old text in m0_superseded.md]
+milestones/m0/m0_rules.md:340:- **Any card.** Any GPU of the project's boxes — linux-pc's NVIDIA GeForce RTX 5090 and Quadro RTX 4000, laserax-ai-server's RTX 4090
+milestones/m0/m0_rules.md:362:- **The first instance.** endings[ign_over], a Sun-like cloud at m_ign × 1.25: white_dwarf at step 143,040 on linux-pc's RTX 5090
+milestones/m0/m0_rules.md:478:  bash, 32 CPU threads, 188 GiB RAM; GPUs NVIDIA GeForce RTX 5090 32 GB and Quadro RTX 4000 8 GB
+milestones/m0/m0_rules.md:492:  ran there from R18 (the lead, 2026-10-22; tasks/M0-D80.md § laserax-ai-server) until R21 moved them back to linux-pc's RTX 5090 (2026-11-15); since M0-D240 (2026-12-07) either card there runs any scope
+milestones/m0/m0_rules.md:554:- 2026-10-08 · linux-pc drives its display from the Quadro RTX 4000 (glxinfo: "OpenGL renderer
+milestones/m0/m0_rules.md:555:  string: Quadro RTX 4000/PCIe/SSE2"); the RTX 5090 and an Intel UHD 770 are present too. Root
+milestones/m0/m0_contrat.md:75:    unbooked, §2.7 [M0-T19]) · "FFT sizes differ in round-off only" holds per step, not over 2,000: on the RTX 5090
+milestones/m0/m0_contrat.md:83:    measured on linux-pc, 2026-10-13, RTX 5090, scenes/ref_disk.json, 200 steps — over every cell |ΔX| 2.2 × 10⁻³ (x_He, at
+milestones/m0/m0_contrat.md:97:    fallback stays a PLAN decision · measured on linux-pc, 2026-10-14, RTX 5090 and Quadro RTX 4000, scenes/sun_disk.json:
+milestones/m0/m0_contrat.md:107:    with F = 0 on its first step — measured on linux-pc, 2026-10-14, RTX 5090, M0-T43's claim: `dump`'s headless resume
+milestones/m0/m0_contrat.md:115:    rates past f32's e^88 by a rate scale, never by clipping one record's f · measured on linux-pc, 2026-10-14, RTX 5090,
+milestones/m0/m0_contrat.md:125:    haha") · measured on linux-pc, 2026-10-14, RTX 5090, ref_burn.json: after the runaway, steps 45–54 need 35–549 stages,
+milestones/m0/m0_contrat.md:166:    (7) **the cost** — P5's mean ≤ 0.5 ms per step on the Quadro RTX 4000 (R12) for scenes/sun_disk.json (the Sun-like
+milestones/m0/m0_contrat.md:200:  - [M0-T122] §0.5 [M0-TJ4] (7)'s "P5's mean ≤ 0.5 ms per step on the Quadro RTX 4000" · P5's cost is accepted as measured: 0.6189 ms a step (median of 3 `headless --timing` runs of scenes/sun_disk.json, 200 steps, on the idle Quadro RTX 4000, laserax-ai, load 0.33–0.38, SHA 34e41ca; reports/p5_cost.md), 0.6148 ms at load ~14; no ceiling stands for P5's cost, and no cost block is filed — the lead's answer at M0-T122, 2026-10-14: "I accept the timing as it is … no need to write a D task for that. Just make sure it is known". The whole sun_disk step is 1.1833 ms: 11 steps in a 60-fps frame's 13 ms (M0-R3).
+milestones/m0/m0_contrat.md:209:    composition — measured on linux-pc, 2026-10-15 (M0-V6's Verify 1, the twin and the RTX 5090): first ≥ ε* at T = H 147,
+milestones/m0/m0_contrat.md:216:    linux-pc, 2026-10-15 (M0-V6's Verify 1, `burn_cell`, the RTX 5090; M0-T44b first, 2026-10-14) — the lead's answer at
+milestones/m0/m0_contrat.md:230:    (velocity 0 on the RTX 5090 against the twin's −3.78 × 10⁻⁴), which a sum over the gas cells also reaches — the lead's
+milestones/m0/m0_contrat.md:237:    25–60 × — measured on linux-pc, 2026-10-16, RTX 5090 (M0-T62): the 0.1|W| cloud peaks at Σ_max 62.7 with the cold pressure
+milestones/m0/m0_contrat.md:250:    logs/M0-D53.probe.log; M0-V8 first on the RTX 5090) — the object's own blocks radiate 4.4 % of the box's light over the
+milestones/m0/m0_contrat.md:262:    and a_r 4 × 10⁻⁷ lets the cloud shine 2–4 × 10⁻⁷, so it can neither burn nor cool and contract (M0-V8, RTX 5090; M0-T63,
+milestones/m0/m0_contrat.md:263:    Quadro RTX 4000); K₁ₑ ÷ 4 burns all its hydrogen at once and blows it apart. Measured on win-laptop (Laser2025-20, RTX
+milestones/m0/m0_contrat.md:305:    shipped 4,000 is below — measured on linux-pc, 2026-10-19, CPU f64 twin, stdlib solvers and RTX 5090 (reports/cold_ceiling.md
+milestones/m0/m0_contrat.md:315:    weaker than nature's (the photons' own energy would pay) — measured on linux-pc, 2026-10-19, RTX 5090 and the CPU f64 twin
+milestones/m0/m0_contrat.md:344:    (momentum 4.0 × 10⁻⁸, mass 5.5 × 10⁻⁹) — measured on linux-pc, 2026-10-20, RTX 5090 (tasks/M0-D66.md) — the lead's answers
+milestones/m0/m0_contrat.md:349:    shutdown) threw away every life it had finished — a Sun-like life is ~37 min on the RTX 5090 and m_up_sb and m_bh_sb are
+milestones/m0/m0_contrat.md:388:    started three times, cut 24 min in the third) — measured on linux-pc, 2026-10-20, RTX 5090: the Sun-like preset cut at step
+milestones/m0/m0_contrat.md:422:    `calibrate`'s checkpoint (`SR-WARN checkpoint not used (…)`, step 0) · measured on linux-pc (laserax-ai), 2026-10-20, RTX 5090
+milestones/m0/m0_contrat.md:434:    returns with M0-D71's well-balanced P4 · measured on linux-pc, 2026-10-21, RTX 5090: m_bh_sb's low end (4,572.394) held core_collapse
+milestones/m0/m0_contrat.md:521:    RTX 5090 (D79's tree) collapsed at t 11.28 — the race moved by the physics, never by the rows; with the bound both lives read
+milestones/m0/m0_contrat.md:522:    iron_core from t 4.3 and keep their endings; m_up_sb's light-side lives ended white_dwarf at 2,235.8 and 1,978.8 (RTX 5090,
+milestones/m0/m0_contrat.md:574:    RTX 5090 ran) the same card's flash came at t 1600.26 holding 2,724 and its centre peaked 7 % under the gate (Σ_c 321.4), ending
+milestones/m0/m0_contrat.md:668:    readouts filled stand** — measured on the RTX 5090 at the calibrated Sun-like mass (3,137, a = 38.7): two objects at t = 10, 20, 30
+milestones/m0/m0_contrat.md:1233:    black_hole ending; the erase row unchanged** — the physics unchanged · measured on linux-pc's RTX 5090 (2026-11-15,
+milestones/m0/m0_contrat.md:1247:    on linux-pc's RTX 5090 (2026-11-15, tasks/M0-D183.md): the extra chain costs ≈ P2's 0.134 ms a step (4 % of a 3.3 ms step,
+milestones/m0/m0_contrat.md:1258:    sets a different Δt and the comparison reads the clocks' offset as state: measured on linux-pc's RTX 5090, 2026-11-15, the
+milestones/m0/m0_contrat.md:1269:    linux-pc's RTX 5090, 2026-11-16 (tasks/M0-D184.md), the Massive at steps 19,000–20,000 with M0-D183's kick — gross ±48 a
+milestones/m0/m0_contrat.md:1278:    every route booked is ~5 × 10⁻⁶: measured on linux-pc's RTX 5090, 2026-11-16 (tasks/M0-D186.md), the Massive's supernova
+milestones/m0/m0_contrat.md:1289:    every ending row: measured on linux-pc's RTX 5090, 2026-11-17 (tasks/M0-D189.md), the Sun-like bounce life on HEAD from step
+milestones/m0/m0_contrat.md:1308:    600,000 cap (M0-D185's and M0-D186's touch runs) — measured on linux-pc's RTX 5090, 2026-11-17 (tasks/M0-D190.md). The
+milestones/m0/m0_contrat.md:1315:    ending graded unchanged** — amended in place, tagged [M0-D191]; the paint row unchanged · measured on linux-pc's RTX 5090
+milestones/m0/m0_contrat.md:1326:    δm leaves the edge cell, and nothing booked it: measured on linux-pc's RTX 5090, 2026-11-17 (tasks/M0-D182.md), the
+milestones/m0/m0_contrat.md:1342:    20,002–20,020, −6,199 at step 21,764 and −9,963 at 21,836, single steps at the bounce): measured on linux-pc's RTX 5090,
+milestones/m0/m0_contrat.md:1353:    10⁻³ |W| per τ_dyn on the supernova life (worst 5.72 × 10⁻³) with the work exact: measured on linux-pc's RTX 5090,
+milestones/m0/m0_contrat.md:1364:    `momentum.escaped` carries the walls · measured on linux-pc's RTX 5090, 2026-11-19 (tasks/M0-D194.md), the Sun-like preset
+milestones/m0/m0_contrat.md:1384:    drops nothing and books no momentum term (no twin ledger reads one) · measured on linux-pc's RTX 5090, 2026-11-19
+milestones/m0/m0_contrat.md:1403:    to give back · measured on linux-pc's RTX 5090, 2026-11-19 (tasks/M0-D195.md), the Sun-like preset in bounce from the
+milestones/m0/m0_contrat.md:1418:    by M0-T107 on linux-pc's RTX 5090, 2026-11-19 (tasks/M0-T107.md), the Massive preset under scenes/age_touch.json (hydrogen
+milestones/m0/m0_contrat.md:1427:    until `calibrate` measures it again on the default · measured by M0-R16 on linux-pc's RTX 5090, 2026-11-20
+milestones/m0/m0_contrat.md:1430:    the Massive's margin 1.5 → 201.5 cells; the step costs 2.3 × whenever the gas fills the world (Quadro RTX 4000: 20.8 → 47.2
+milestones/m0/m0_contrat.md:1437:    card found …» on the RTX 5090 box whose desktop app, same tree, printed `SR-ERROR calibration out of date` — the lead
+milestones/m0/m0_contrat.md:1441:    RTX 5090, 2026-11-23 (tasks/M0-D208.md): a collapsing core's r ≤ 3 mean falls 0.578 → 0.448 → 0.372 in 50 steps, then
+milestones/m0/m0_contrat.md:1470:    the twin, in f64, takes back K, which T is in exact arithmetic · measured on linux-pc's RTX 5090, 2026-11-25
+milestones/m0/m0_contrat.md:1493:    measured on linux-pc's RTX 5090, 2026-11-25 (tasks/M0-D214.md) — the lead at M0-D214, 2026-11-25: «Expose take-back
+milestones/m0/m0_contrat.md:1502:    the bar (16 cells, Σ ≥ 10⁻²) and fit.rs untouched · measured on linux-pc's RTX 5090, 2026-11-27 (logs/M0-D225.probe.log) —
+milestones/m0/m0_contrat.md:1509:    RTX 5090, 2026-11-23); re-made on today's physics it would restore the shorter life. Since [M0-D226] both lives' momentum cases
+milestones/m0/m0_contrat.md:1529:    the shown stage** — amended in place in §1.10.4 · measured by M0-D228 on linux-pc's RTX 5090, 2026-11-29 (tasks/M0-D228.md,
+milestones/m0/m0_contrat.md:1539:    place in §5.4 · measured by M0-D231 on linux-pc's RTX 5090, 2026-11-30 (tasks/M0-D231.md, logs/M0-D231.probe.log): after
+milestones/m0/m0_contrat.md:1558:    measured by M0-T101 on linux-pc's RTX 5090, 2026-11-30 (logs/M0-T101.thermostat.log): the kick is erased in 2 t.u. (T_c at 0.9994
+milestones/m0/m0_contrat.md:1565:    by M0-V15 on laserax-ai-server's RTX 4090, 2026-11-26 (logs/M0-V15.age.log; again on linux-pc's RTX 5090, 2026-11-30,
+milestones/m0/m0_contrat.md:1569:  - [M0-D240] §5.3 G-FPS's «`bench` on linux-pc, adapter "Quadro RTX 4000" (the mid-range card: an RTX 2070 by its chip,
+milestones/m0/m0_contrat.md:1571:    «Box: linux-pc, Quadro», §6.1's «G-FPS and G-TOP name "Quadro RTX 4000"», §6.4's «can pass 10 minutes on the Quadro» and
+milestones/m0/m0_contrat.md:1572:    «Physics-only scopes may run on the RTX 5090 (`--adapter "RTX 5090"`) to stay short; timing scopes never do», §6.6's
+milestones/m0/m0_contrat.md:1573:    «Physics … that names the RTX 5090 runs here on the RTX 4080 Laptop» and «Timing, never here: … are the Quadro's (§6.1, §5.3;
+milestones/m0/m0_contrat.md:1575:    the project's boxes — linux-pc's RTX 5090 and Quadro RTX 4000, laserax-ai-server's RTX 4090 and RTX 3060, win-laptop's RTX
+milestones/m0/m0_contrat.md:1595:    crates/sr-engine/tests/gpu/endings.rs unchanged · measured: white_dwarf at step 143,040 on linux-pc's RTX 5090 (M0-D222's
+milestones/m0/m0_contrat.md:2914:  (1.62 % GPU, 1.65 % twin, RTX 5090, 2026-10-19). Scope `cold_core`. Plants `cold-exponent`: the
+milestones/m0/m0_contrat.md:3021:- **G-FPS · the frame rate** (RT16; B14, I4) [M0-TJ2]. `bench` ~~on linux-pc, adapter "Quadro RTX 4000" (the
+milestones/m0/m0_contrat.md:3023:  of the project's boxes (§6.4; the Quadro RTX 4000's earlier figures, the mid-range card's — an RTX 2070 by its chip,
+milestones/m0/m0_contrat.md:3108:number names its adapter~~, and G-FPS and G-TOP name "Quadro RTX 4000"~~ [M0-D240], G-FPS's and G-TOP's the card the
+milestones/m0/m0_contrat.md:3148:~~Physics-only scopes may run on the RTX 5090 (`--adapter "RTX 5090"`) to stay short; timing scopes
+milestones/m0/m0_contrat.md:3149:never do.~~ [M0-D240] Any GPU of the project's boxes runs any scope, the timing ones included — linux-pc's RTX 5090
+milestones/m0/m0_contrat.md:3150:and Quadro RTX 4000, laserax-ai-server's RTX 4090 and RTX 3060, win-laptop's RTX 4080 Laptop (`--adapter <name>`,
+milestones/m0/m0_contrat.md:3179:- **Physics** (the lead's Q2; §6.4): a scope, a `calibrate` run or a probe ~~that names the RTX 5090~~ [M0-D240] runs here
+== Verify 2
+lint: checks=1003 failed=0 warnings=3 · blocks=490 · flow_rows=490 · verify_fences=2 · history=0 · flow=per-task · header=613/600 · pipeline=9/60 · budgets=Rules · plan=3934/4000 · ladder=8 rungs
+WARN: M0-TJ1: `Read:` names milestones/m0/reports/lives.md whole (678 lines > 500) - name a section or a line range
+WARN: M0-TD: `Read:` names milestones/m0/reports/lives.md whole (678 lines > 500) - name a section or a line range
+WARN: M0-TD: `Read:` names docs/agent/running.md whole (505 lines > 500) - name a section or a line range
+=== GO ===
+exit=0

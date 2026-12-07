@@ -1,5 +1,5 @@
-//! M0-T112 — G-FPS, the frame rate (contract §5.3, §1.8.3, §1.8.6; [M0-TJ2]): `bench` on the Quadro RTX 4000 (the mid-range
-//! card, an RTX 2070 by its chip), the Sun-like preset — from a mid-main-sequence dump, 600 frames at each numbered rung, and
+//! M0-T112 — G-FPS, the frame rate (contract §5.3, §1.8.3, §1.8.6; [M0-TJ2]): `bench` on any hardware card of the project's
+//! boxes (R21; M0-D241 — the Quadro RTX 4000, the mid-range card, an RTX 2070 by its chip, was the one card before), the Sun-like preset — from a mid-main-sequence dump, 600 frames at each numbered rung, and
 //! the whole life at Max.
 //!
 //! Exact: no frame plans more steps than its N_max (bench.json's `off_cap` = 0; at Max every frame plans exactly its N_max).
@@ -7,18 +7,21 @@
 //! `SR-FPS …` beside the targets — p95 ≤ 16.7 ms at a numbered rung, ≤ 33.3 ms at Max, the slowest ≤ 50 ms. A frame over its
 //! target is a line in the log, never a failed case and never a D.
 //!
-//! The card is the test's own: `SR_TEST_ADAPTER` unset opens "Quadro RTX 4000"; set to anything else, the run is refused (the
-//! adversarial case: a bench on the 5090 passing for the mid-range card). The numbered rungs run with the slow-down off so the
+//! The card is named in the figures: `SR_TEST_ADAPTER` names any hardware card, unset opens wgpu's own pick; a software
+//! rasteriser (llvmpipe, SwiftShader) is refused (the adversarial case), never graded on its speed. The numbered rungs run with the slow-down off so the
 //! rung holds for its 600 frames (a fresh watch over a burning dump would book an ignition and drop the clock to ×1); the
 //! life runs with it off too, the one rung Max for the whole life (G-TOP's reading of "the whole life at Max").
+//! A life counts once its white dwarf follows a stage past main_sequence (M0-D242): the Sun-like at rest after its flash, ignited by
+//! a frame that straddled the flash, met `stage:white_dwarf` at t 7.6 under load before §0.5 [M0-D242]'s row; the plant
+//! `white-dwarf-at-the-drop` ends the life on the cold cloud at the drop, and only this check reads it red.
 
 use sr_engine::bench::{self, Args, Run};
 use sr_engine::headless::DEFAULT_MAX_STEPS;
 use sr_engine::watch::Until;
 use std::path::PathBuf;
 
-/// The card the frame figures are read on (§5.3).
-const QUADRO: &str = "Quadro RTX 4000";
+/// The software rasterisers no timing run is read on (R21): a frame time there is the CPU's, never a card's.
+const SOFTWARE: [&str; 2] = ["llvmpipe", "swiftshader"];
 /// Frames at each numbered rung.
 const FRAMES: u64 = 600;
 /// The targets the figures are printed beside (§5.3): a numbered rung's p95, Max's p95, the slowest frame.
@@ -30,26 +33,36 @@ const SLOWEST_MS: f64 = 50.0;
 const DUMP: &str = "m0-t112_sun_mid_ms_s68417.bin";
 const DUMP_SIM_TIME: f64 = 780.0;
 
-/// The adapter query a run takes from `SR_TEST_ADAPTER` (`env`): unset or blank is the Quadro; anything that is not the
-/// Quadro is refused.
-fn adapter_query(env: Option<&str>) -> Result<String, String> {
-    match env.map(str::trim).filter(|s| !s.is_empty()) {
-        None => Ok(QUADRO.to_string()),
-        Some(q) => quadro_only(q).map(|()| q.to_string()),
+/// The adapter query a run takes from `SR_TEST_ADAPTER` (`env`): a name substring of any hardware card of the project's boxes
+/// (R21); unset or blank is wgpu's own pick (`pick`, the card its high-performance request names). A software rasteriser —
+/// asked for, or picked — is refused.
+fn adapter_query(env: Option<&str>, pick: impl FnOnce() -> String) -> Result<String, String> {
+    let q = match env.map(str::trim).filter(|s| !s.is_empty()) {
+        Some(q) => q.to_string(),
+        None => pick(),
+    };
+    hardware_only(&q).map(|()| q)
+}
+
+/// `name` is not a software rasteriser (a query or the adapter's reported name), or the run is refused.
+fn hardware_only(name: &str) -> Result<(), String> {
+    let low = name.to_ascii_lowercase();
+    match SOFTWARE.iter().find(|s| low.contains(*s)) {
+        None => Ok(()),
+        Some(_) => Err(format!("G-FPS is read on a hardware card only (§5.3, R21): {name:?} is a software rasteriser, refused")),
     }
 }
 
-/// `name` is the Quadro RTX 4000 (a query or the adapter's reported name), or the run is refused.
-fn quadro_only(name: &str) -> Result<(), String> {
-    if name.to_ascii_lowercase().contains(&QUADRO.to_ascii_lowercase()) {
-        Ok(())
-    } else {
-        Err(format!("G-FPS is read on the {QUADRO} only (§5.3, R12, R21): {name:?} refused"))
-    }
+/// The name of the adapter wgpu's own high-performance request picks (no device opened).
+fn wgpu_pick() -> String {
+    let instance = sr_engine::gpu::headless_instance();
+    let options = wgpu::RequestAdapterOptions { power_preference: wgpu::PowerPreference::HighPerformance, ..Default::default() };
+    let adapter = pollster::block_on(instance.request_adapter(&options)).unwrap_or_else(|e| panic!("no adapter to open: {e}"));
+    adapter.get_info().name
 }
 
 fn query() -> String {
-    adapter_query(std::env::var("SR_TEST_ADAPTER").ok().as_deref()).unwrap_or_else(|e| panic!("{e}"))
+    adapter_query(std::env::var("SR_TEST_ADAPTER").ok().as_deref(), wgpu_pick).unwrap_or_else(|e| panic!("{e}"))
 }
 
 /// The dump, with its observers' file beside it; refused when it is not of the physics the build holds (a star of an older
@@ -92,11 +105,32 @@ fn args(rung: &str, name: &str) -> Args {
     }
 }
 
-/// The run, on the Quadro: the adapter it reports is graded after the run too (a query that matched another card is refused).
+/// The stages past main_sequence (§1.9.3's burning ladder, then iron_core): the Sun-like's white dwarf follows one of them.
+const PAST_MAIN_SEQUENCE: [&str; 8] = ["h_shell", "he_core", "he_shell", "c_burn", "ne_burn", "o_burn", "si_burn", "iron_core"];
+
+/// The shown-stage trail of the object the run met `stage:white_dwarf` on, `(stage, from_step, sim_time)` (bench's `Run::objects`).
+fn white_dwarf_trail(run: &Run) -> Vec<(String, u64, f64)> {
+    let dwarf = run.objects.iter().find(|o| o["stage"] == "white_dwarf");
+    let trail = dwarf.and_then(|o| o["stages"].as_array()).cloned().unwrap_or_default();
+    trail.iter().map(|s| (s["stage"].as_str().unwrap_or("").to_string(), s["from_step"].as_u64().unwrap_or(0), s["sim_time"].as_f64().unwrap_or(f64::NAN))).collect()
+}
+
+/// A life, not a transient (M0-D242): the white dwarf the run met follows a stage past main_sequence — the Sun-like ending at
+/// t 7.6 on the post-flash rest, its hydrogen unburnt, met `stage:white_dwarf` under load and read GO before.
+fn assert_a_life(run: &Run) {
+    let trail = white_dwarf_trail(run);
+    let short: Vec<String> = trail.iter().map(|(s, step, t)| format!("{s}@{step}/t{t:.3}")).collect();
+    println!("SR-FPS life trail={}", short.join(","));
+    let dwarf_at = trail.iter().position(|(s, _, _)| s == "white_dwarf");
+    let past = dwarf_at.is_some_and(|i| trail[..i].iter().any(|(s, _, _)| PAST_MAIN_SEQUENCE.contains(&s.as_str())));
+    assert!(past, "the white dwarf at sim_time {:.3} follows no stage past main_sequence — no life (M0-D242): {}", run.sim_time, short.join(","));
+}
+
+/// The run, on the card the query opens: the adapter it reports is graded after the run too (a query that matched a software adapter is refused).
 fn run(args: &Args) -> Run {
-    quadro_only(&args.adapter).unwrap_or_else(|e| panic!("{e}"));
+    hardware_only(&args.adapter).unwrap_or_else(|e| panic!("{e}"));
     let run = bench::execute(args).unwrap_or_else(|f| panic!("bench rung {}: exit {} {}", args.rung, f.code, f.line));
-    quadro_only(&run.adapter).unwrap_or_else(|e| panic!("{e}"));
+    hardware_only(&run.adapter).unwrap_or_else(|e| panic!("{e}"));
     run
 }
 
@@ -133,27 +167,32 @@ fn numbered(label: &str) {
     assert_eq!(run.off_cap(), 0, "×{label}: a frame planned more steps than its N_max");
 }
 
-/// The adversarial case: a bench on the 5090 (or any card but the Quadro) is refused, not read as the mid-range card's figures.
+/// The adversarial case: a software rasteriser is refused — asked for by name, picked by wgpu, or reported by a run — and every
+/// hardware card of the project's boxes is accepted, its name kept as the query; the opened card is never graded on its speed.
 #[test]
-fn refuses_every_adapter_but_the_quadro() {
-    assert_eq!(adapter_query(None).as_deref(), Ok(QUADRO));
-    assert_eq!(adapter_query(Some("  ")).as_deref(), Ok(QUADRO));
-    assert_eq!(adapter_query(Some("Quadro RTX 4000")).as_deref(), Ok("Quadro RTX 4000"));
-    assert!(adapter_query(Some("quadro")).is_err(), "a part of the name is not the card");
-    for other in ["RTX 5090", "NVIDIA GeForce RTX 5090", "RTX 4090", "RTX 4080", "llvmpipe", "Intel Arc", "x"] {
-        let e = adapter_query(Some(other)).expect_err(other);
-        assert!(e.contains("Quadro RTX 4000 only") && e.contains(other), "{e}");
-        assert!(quadro_only(other).is_err(), "{other}");
+fn refuses_a_software_adapter() {
+    let none = || -> String { panic!("a query that names a card never asks wgpu's pick") };
+    for card in ["Quadro RTX 4000", "NVIDIA GeForce RTX 5090", "RTX 4090", "RTX 3060", "RTX 4080 Laptop", "Intel Arc", "quadro", "x"] {
+        assert_eq!(adapter_query(Some(card), none).as_deref(), Ok(card), "{card}");
+        assert!(hardware_only(card).is_ok(), "{card}");
     }
-    assert!(quadro_only("Quadro RTX 4000").is_ok());
-    // The run itself grades both the query and the adapter it reports: a bench asked for the 5090 never opens a card.
+    for soft in ["llvmpipe", "llvmpipe (LLVM 19.1.1, 256 bits)", "LLVMPIPE", "SwiftShader Device (Subzero)", "swiftshader"] {
+        let e = adapter_query(Some(soft), none).expect_err(soft);
+        assert!(e.contains("software rasteriser") && e.contains(soft), "{e}");
+        assert!(hardware_only(soft).is_err(), "{soft}");
+    }
+    // Unset or blank opens wgpu's own pick, hardware or refused like any other name.
+    for blank in [None, Some(""), Some("  ")] {
+        assert_eq!(adapter_query(blank, || "RTX 4090".into()).as_deref(), Ok("RTX 4090"));
+        assert!(adapter_query(blank, || "llvmpipe (LLVM 19.1.1, 256 bits)".into()).is_err(), "a picked software adapter is refused");
+    }
+    // The run itself grades the query before any card opens: a bench asked for llvmpipe is refused, with the reason.
     let mut a = args("1", "refused");
     a.frames = Some(2);
-    a.adapter = "RTX 5090".into();
-    let refused = std::panic::catch_unwind(|| run(&a));
-    assert!(refused.is_err(), "a run on the RTX 5090 was not refused");
-    // And this test's own card is the Quadro: the one the other cases open.
-    assert_eq!(query(), QUADRO);
+    a.adapter = "llvmpipe".into();
+    let refused = std::panic::catch_unwind(|| run(&a)).expect_err("a run on llvmpipe was not refused");
+    let said = refused.downcast_ref::<String>().cloned().unwrap_or_default();
+    assert!(said.contains("software rasteriser"), "refused for another reason: {said}");
 }
 
 macro_rules! rungs {
@@ -199,5 +238,6 @@ fn the_whole_life_at_max() {
     );
     assert!(run.records.iter().all(|r| r.at_max && r.f_target == 30), "Max aims at 30 a second");
     assert!(run.met, "the life did not reach stage:white_dwarf inside {DEFAULT_MAX_STEPS} steps: {v}");
+    assert_a_life(&run);
     assert_eq!(run.off_cap(), 0, "at Max a frame planned other than its N_max");
 }

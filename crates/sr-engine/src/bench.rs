@@ -146,6 +146,11 @@ pub struct Run {
     /// The last frame's image as the drawing left it — RGBA8, row after row, the world's width and height — read back after the
     /// loop; the proof that the frames were drawn.
     pub image: Option<(u32, u32, Vec<u8>)>,
+    /// The observers' events of the run, as DIR/events.jsonl's lines (`RunEvent::json`), and the last frame's objects, each
+    /// with the stages it displayed (summary.json's `objects`, `Watch::objects_json`): which object met a `stage:` condition,
+    /// and after what life (M0-D242). In memory only; bench.json is §3.3's.
+    pub events: Vec<serde_json::Value>,
+    pub objects: Vec<serde_json::Value>,
 }
 
 /// The ⌈p · n⌉-th of a sorted list (nearest rank); none when empty.
@@ -471,7 +476,8 @@ pub fn execute_traced(args: &Args, steps: Option<u64>) -> Result<(Run, Option<Du
     let met = if args.until.is_some() { met } else { records.len() as u64 == args.frames.unwrap_or(0) };
     let image = read_image(&gpu, &image, world.width, world.height);
     let dump = steps.map(|_| dump_state(device, queue, &state, &step));
-    let run = Run { adapter: gpu.info.name.clone(), rung: if args.rung.eq_ignore_ascii_case("max") { "max".to_string() } else { args.rung.clone() }, records, sim_time, condition, met, image };
+    let run = Run { adapter: gpu.info.name.clone(), rung: if args.rung.eq_ignore_ascii_case("max") { "max".to_string() } else { args.rung.clone() }, records, sim_time, condition, met, image,
+        events: watch.events().iter().map(|e| e.json()).collect(), objects: watch.objects_json() };
     Ok((run, dump, traces))
 }
 

@@ -173,10 +173,10 @@ every time (§13 OPT-C). Grants buy execution, never acceptance.
 ### R12 · ⏱ scopes
 - **⏱ scopes** (contract §5.0, §6.4): their `paths` name only their own test and scene files, so
   `--changed` runs them only when those change [M0-TE-V13: no task's claim runs `--changed` since v13 — a ⏱ scope runs
-  in the block that builds or changes it and in the lot V's forced loop, once a phase (R9)]; physics ⏱ scopes run on the RTX 5090 [M0-TJ3: on
-  win-laptop, the RTX 4080 Laptop — R15; the lead's Q2, "Laptop versions (Recommended)"]; a run over 10
-  minutes is the lead's, in the lot V's window, one visible terminal [NOT RUN — for you]; the timing
-  scopes (fps, top-speed) run on the Quadro RTX 4000 only.
+  in the block that builds or changes it and in the lot V's forced loop, once a phase (R9)]; [M0-D240] a ⏱ scope runs on any GPU of the
+  project's boxes, the timing scopes (fps, top_speed) included, its `timeout_s` sized to the slowest card that runs it —
+  raised, never a re-run on another card (R21); a run over 10 minutes is the lead's, in the lot V's window, one visible
+  terminal [NOT RUN — for you].
 
 ### R13 · Physics
 - **Physics.** Every GPU number names its adapter (Hazards). A physics row passes only against its
@@ -199,8 +199,7 @@ every time (§13 OPT-C). Grants buy execution, never acceptance.
 
 | A block names (linux-pc) | On win-laptop it reads |
 |---|---|
-| the RTX 5090 — physics scopes, `calibrate`, probes (R12, contract §6.4) | the RTX 4080 Laptop (`--adapter "RTX 4080"`); every number names its adapter (R13), cross-adapter agreement within G-REF's tolerances (contract §6.7) |
-| the Quadro RTX 4000 — timing: G-FPS, G-TOP, per-pass costs, step_cost.md, `--measure-ui`'s render_reserve_ms | nothing: linux-pc only, `box: laserax-ai`, read `owed on laserax-ai` here |
+| a linux-pc card [M0-D240: any card, R21] — physics scopes, `calibrate`, probes, and the timing ones: G-FPS, G-TOP, per-pass costs, step_cost.md, `--measure-ui`'s render_reserve_ms (R12, contract §6.4) | the RTX 4080 Laptop (`--adapter "RTX 4080"`); every number names its adapter (R13), cross-adapter agreement within G-REF's tolerances (contract §6.7); a timing figure read beside the Quadro's reference, never against it |
 | Xvfb, `xvfb-run`, `game-xvfb`, llvmpipe or lavapipe — the window, capture and UI-cost checks | the off-screen window: `--offscreen-window`, the `game-offscreen` service, the box's own adapter (contract §3.3, §3.6, §6.6; R4) |
 | start.sh — the lead's double-click, the `launcher` case | start.bat (contract §3.6) |
 | /usr/bin/google-chrome and contract §6.2.3's Linux flags | contract §6.2.3's win-laptop line (Chrome under `C:\Program Files\Google\Chrome\Application\`) |
@@ -215,10 +214,11 @@ every time (§13 OPT-C). Grants buy execution, never acceptance.
   `owed on <box>` elsewhere, never NO-GO (PLAYBOOK §8).
 - **Both PCs, not the server (M0-D233, 2026-11-30).** v13's runner takes one name in `box`; a check both PCs run and
   laserax-ai-server cannot (`toolchain`, `desktop`, `web`, `capture`, `measure_ui`) declares no `box` and reads
-  `owed on laserax-ai-server` by this rule's word, no runner check — no tree runs there since R21 (the lead: «Drop
-  `box` (Recommended)»).
+  `owed on laserax-ai-server` by this rule's word, no runner check — no tree ran there from R21's text of 2026-11-15 to
+  M0-D240 (the lead: «Drop `box` (Recommended)»); a GPU scope runs there since (R21).
 - **Owed checks.** A block's Verify step that only the other box can run is tagged `[NOT RUN — owed on <box>]` in its
-  handoff; a block whose `Deliver:` is a Quadro measurement (M0-T63, M0-T112, M0-T113) runs on linux-pc. A V names its
+  handoff; a block whose `Deliver:` is a Quadro measurement (M0-T63, M0-T112, M0-T113) ran on linux-pc [M0-D240: those figures
+  are the reference; a new timing run takes any card, R21]. A V names its
   box and lists every check owed on the other box — the route it did not run included — and flags them into the next
   V (`plan.py flag`); the next V run on that box runs them first; M0-V17 runs on linux-pc and runs every check still
   owed there (Q1: "the final one (M0-V17) runs them all"), and names any owed on win-laptop with its last GO.
@@ -331,18 +331,49 @@ every time (§13 OPT-C). Grants buy execution, never acceptance.
   reach — `games-box`, a CDN, a game portal; serving a build on this machine for a test (the web smoke, `review_page.py
   serve`) is not one, and Steam's desktop release is outside R20 (the negative scope keeps Steam).
 
-## R21 · GPU runs on linux-pc's RTX 5090 (the lead, 2026-11-15, at M0-D181)
-- The lead, 2026-11-15, at M0-D181, after its one-task exception («Use linux-pc's RTX 5090 this time»): «You can write in the plans
-  standing rules that we can move back the tests to this PCs 5090 from now on. The tests and calibration, etc etc». It supersedes R18.
-- **What runs here.** A block executed on linux-pc (laserax-ai) runs every GPU run on its own NVIDIA GeForce RTX 5090: the GPU scopes
-  while iterating, `--redarm`, the claim run (`verify.py --changed`; since v13 `verify.py <scope>… --claim`, R10 [M0-TE-V13]), `calibrate`, `headless`, `bench` and every probe — `tests/gpu.sh`'s
-  default adapter (`SR_TEST_ADAPTER` unset, or `"RTX 5090"`), `--adapter "RTX 5090"` on the binary. Every number names the RTX 5090 and
-  linux-pc (R13). No tree is rsync'd to laserax-ai-server for a run, and no log comes back from it.
-- **Unchanged.** The Quadro RTX 4000's own checks (G-FPS, G-TOP, per-pass costs, a window, Xvfb, a display capture) stay on the Quadro
-  as their blocks name it; win-laptop's runs stay R15's; a run over ten minutes stays the lead's, in one visible terminal (R9, R12).
-- **My reading (M0-D181 — the lead corrects it if wrong):** a run the register still owes on laserax-ai-server's RTX 4090 (Awaiting
-  lead) runs here on the RTX 5090 instead, its bound unchanged and its number named by the adapter; a measurement whose `Deliver:` is
-  the RTX 4090's own stays the 4090's and is asked. Evidence kept on laserax-ai-server (Awaiting lead's keep lists) stays there.
+## R21 · Any GPU of the project's boxes runs any scope (the lead, 2026-12-07, at M0-V16) [amended by M0-D240 — was «GPU runs on linux-pc's RTX 5090» (the lead, 2026-11-15, at M0-D181); the old text in m0_superseded.md]
+- The lead, 2026-12-07, at M0-V16: «what if instead of timing the quadro we time the 3060 on the server», «we run all this in a tmux
+  session on the rtx 3060 on the server … I want it all to run.», then «restart it on the 4090, and make sure we dont have so strict
+  policies about which gpu can run what, the game needs to work, well optimize later.», and on the ⏱ timeouts «no we dont re-run
+  anything, just upgrade the time if its longer on the 4090». It replaces R21's text of 2026-11-15 (the lead at M0-D181: «… we can
+  move back the tests to this PCs 5090 from now on. The tests and calibration, etc etc») and R12's card clauses; R18 stays N/A.
+- **Any card.** Any GPU of the project's boxes — linux-pc's NVIDIA GeForce RTX 5090 and Quadro RTX 4000, laserax-ai-server's RTX 4090
+  and RTX 3060, win-laptop's RTX 4080 Laptop — runs any GPU scope: the scopes while iterating, `--redarm`, the claim (R10), `calibrate`,
+  `headless`, `bench`, every probe and the timing scopes (`fps`, `top_speed`, the per-pass costs, `--measure-ui`'s render_reserve_ms).
+  The card is picked by `SR_TEST_ADAPTER` (tests/gpu.sh; unset, its default) and `--adapter "<name>"` on the binary. The tests' own
+  card guards follow in M0-D241 (fps and top_speed open any hardware card).
+- **Still.** Every number names its adapter and its box (R13); a software rasteriser (llvmpipe, lavapipe, SwiftShader, WARP) is never a
+  physics or timing run's card (`game-xvfb`'s window checks as contract §3.6 gives them); a run over 10 minutes is the lead's, in one
+  visible terminal (R9, R12); a block reads its box's hardware by R15.
+- **Timeouts.** A ⏱ scope's `timeout_s` (tools/pb/verify.json) is sized to the slowest card that runs it — raised when a card runs it
+  longer, never a re-run on another card (the eleven ⏱ scopes 21,600 → 54,000 s by M0-V16, 2026-12-07, for the RTX 4090). An outcome
+  that differs between cards is R22's, never chased.
+- **Timing figures.** `fps`'s and `top_speed`'s frame figures are reported beside the targets and never red (contract §5.3, §0.5
+  [M0-TJ2]); the Quadro's earlier figures stay a reported reference (reports/top_speed.md; M0-T112, M0-T113, M0-T124) — another
+  card's are read beside them, never against them.
+- **laserax-ai-server.** A tree reaches it as the Boxes fact gives (`git push …`, then `rsync …`), never into a tree a running run
+  reads (a tmux session there, the Pipeline state names it); its logs come back named by card and box; evidence kept there stays
+  there.
+
+## R22 · An outcome rounding can move is not a defect — no chase, the case skipped (the lead, 2026-12-07, at M0-V16)
+- The lead, 2026-12-07, at M0-V16, on `endings`' `ign_over` case: «ok well we know that rounding errors can give different outcomes
+  and this is not a bug. Can we just skip this test? I dont like that were chasing something we know can happen», then «rule it that
+  if we ever get that same behaviour again we dont go on a goose chase trying to fix it with never ending tests».
+- **The first instance.** endings[ign_over], a Sun-like cloud at m_ign × 1.25: white_dwarf at step 143,040 on linux-pc's RTX 5090
+  (M0-D222's probe), still `iron_core` at step 192,001 when 21,600 s ran out on laserax-ai-server's RTX 4090 (M0-T99b-r2,
+  2026-11-27). Dropped from `endings` by M0-V16 on 2026-12-07 (tools/pb/verify.json: the case removed, `expected` 9 → 8,
+  endings.rs unchanged); the contract's G-END clause follows in M0-D240.
+- **What it means (M0-V16's reading of the lead's words — the lead corrects it if wrong):**
+  - *The same behaviour*: one case — the same scene, mass, edits and calibration — ends differently, or never ends, on another card,
+    box or run, while one reading meets the case. That is the rounding the lead names, not a defect.
+  - *No chase*: no D, no fix, no probe, no re-run on another card, no longer timeout and no new test to find out why. The block that
+    meets it drops the case — its scope's `cases` entry and `expected` in tools/pb/verify.json, nothing else, the test code kept (a
+    write this rule grants any block type) — writes the two readings (outcome, card, step) in its handoff, and moves on; the
+    contract clause the case graded is marked by the next block that writes the contract (a §0.5 line). A V grades the case N/A —
+    R22, never red.
+  - *Not this rule*: a case wrong on every card or run, a law the checks bound broken (conservation, a stage stepping back), a
+    crash, or a result that moved because the code changed — those stay defects, filed as before. A case this reading leaves open
+    is asked, once, never chased.
 
 ## The Rules paragraph (moved byte for byte from the plan by M0-TC13, 2026-11-02)
 PLAYBOOK.md v13 + the instruction file bind every agent (cited once, never per block). Full text
@@ -458,7 +489,8 @@ the lead with the new evidence, never applies it. Started by M0-TB, 2026-10-08.
   run your tests there», «Push from here», «Iterate there, claim here»: an agent iterates GPU tests there (`SR_TEST_ADAPTER="RTX 4090"`,
   the tree by `git push ybelanger@192.168.1.134:workspace/sandbox_reactions main` and `rsync -a --exclude .git --exclude build --exclude
   .venv ./ ybelanger@192.168.1.134:workspace/sandbox_reactions/`); every GPU run of a block executed on laserax-ai, the claim included,
-  ran there from R18 (the lead, 2026-10-22; tasks/M0-D80.md § laserax-ai-server) until R21 moved them back to linux-pc's RTX 5090 (2026-11-15).
+  ran there from R18 (the lead, 2026-10-22; tasks/M0-D80.md § laserax-ai-server) until R21 moved them back to linux-pc's RTX 5090 (2026-11-15); since M0-D240 (2026-12-07) either card there runs any scope
+  (R21: `SR_TEST_ADAPTER="RTX 4090"` or `"RTX 3060"`).
 
 ### Toolchains on linux-pc
 - Toolchains on linux-pc (probed 2026-10-08, re-probed by M0-TP): present — g++/gcc 13.3.0, GNU

@@ -1,7 +1,7 @@
 --- a/crates/sr-physics/src/observe/stages.rs
 +++ b/crates/sr-physics/src/observe/stages.rs
-@@ -213,7 +213,7 @@
-             && c.o.mass <= c.m_ch
+@@ -255,7 +255,7 @@
+             && hydrogen_burnt(c)
              && (settled(c) || degenerate_at_rest(c))
      }),
 -    (Stage::FailedStar, |c| !c.h.ignited && c.o.d_c >= 0.5 && c.o.l_group[G_H] < 0.01 * c.o.luminosity && settled(c)),

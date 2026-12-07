@@ -1,0 +1,169 @@
+==== 2026-12-07T14:02:22-05:00 fps · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai - one clean copy runs, and is recorded
+==== 2026-12-07T13:52:06-05:00 fps · clean · a fresh scratch copy of the tree
+== 2026-12-07T13:52:08-05:00 fps[rungs] · task M0-D242 · box laserax-ai :: bash tests/gpu.sh fps physics rung_
+== 2026-12-07T13:52:08-05:00 fps[life] · task M0-D242 · box laserax-ai :: bash tests/gpu.sh fps physics the_whole_life
+== 2026-12-07T13:52:08-05:00 fps[refuse] · task M0-D242 · box laserax-ai :: bash tests/gpu.sh fps physics refuses
+-- fps[rungs] · exit=0 · 62.32 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-ulqa3i4p/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-ulqa3i4p/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.09s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 7 tests
+test fps::rung_0_1 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=0.1 from=mid_main_sequence frames=600 frame_ms p50=0.09 p95=3.05 max=16.85 | p95 within 16.7 ms, slowest within 50 ms | steps_per_frame p50=0 max=1 | off_cap=0 f_target_switches=0 sim_time=781.013 life_wall_s=10.000
+ok
+test fps::rung_0_3 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=0.3 from=mid_main_sequence frames=600 frame_ms p50=0.33 p95=3.62 max=16.23 | p95 within 16.7 ms, slowest within 50 ms | steps_per_frame p50=0 max=1 | off_cap=0 f_target_switches=0 sim_time=783.015 life_wall_s=10.000
+ok
+test fps::rung_1 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=1 from=mid_main_sequence frames=600 frame_ms p50=3.71 p95=5.32 max=17.01 | p95 within 16.7 ms, slowest within 50 ms | steps_per_frame p50=1 max=2 | off_cap=0 f_target_switches=0 sim_time=790.012 life_wall_s=10.000
+ok
+test fps::rung_10 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=10 from=mid_main_sequence frames=600 frame_ms p50=20.32 p95=21.99 max=24.99 | p95 over 16.7 ms, slowest within 50 ms | steps_per_frame p50=11 max=12 | off_cap=0 f_target_switches=0 sim_time=856.678 life_wall_s=12.383
+ok
+test fps::rung_100 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=100 from=mid_main_sequence frames=600 frame_ms p50=20.46 p95=22.21 max=28.86 | p95 over 16.7 ms, slowest within 50 ms | steps_per_frame p50=11 max=12 | off_cap=0 f_target_switches=0 sim_time=857.259 life_wall_s=12.495
+ok
+test fps::rung_3 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=3 from=mid_main_sequence frames=600 frame_ms p50=8.57 p95=10.41 max=22.77 | p95 within 16.7 ms, slowest within 50 ms | steps_per_frame p50=4 max=6 | off_cap=0 f_target_switches=0 sim_time=810.007 life_wall_s=10.009
+ok
+test fps::rung_30 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=30 from=mid_main_sequence frames=600 frame_ms p50=20.46 p95=22.25 max=29.22 | p95 over 16.7 ms, slowest within 50 ms | steps_per_frame p50=11 max=12 | off_cap=0 f_target_switches=0 sim_time=856.951 life_wall_s=12.456
+ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 574 filtered out; finished in 51.14s
+
+
+-- fps[life] · exit=stopped by SIGTERM · 613.87 s
+(died of a native fault: signal 15 SIGTERM)
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-ulqa3i4p/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-ulqa3i4p/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 10.96s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test fps::the_whole_life_at_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+
+-- fps[refuse] · exit=stopped by SIGTERM · 613.87 s
+(died of a native fault: signal 15 SIGTERM)
+
+==== 2026-12-07T14:18:37-05:00 fps · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai - one clean copy runs, and is recorded
+==== 2026-12-07T14:03:13-05:00 fps · clean · a fresh scratch copy of the tree
+== 2026-12-07T14:03:14-05:00 fps[rungs] · task M0-D242 · box laserax-ai :: bash tests/gpu.sh fps physics rung_
+== 2026-12-07T14:03:14-05:00 fps[life] · task M0-D242 · box laserax-ai :: bash tests/gpu.sh fps physics the_whole_life
+== 2026-12-07T14:03:14-05:00 fps[refuse] · task M0-D242 · box laserax-ai :: bash tests/gpu.sh fps physics refuses
+-- fps[life] · exit=0 · 834.25 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-f5rdim8h/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-f5rdim8h/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.20s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test fps::the_whole_life_at_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=max from=drop until=stage:white_dwarf frames=23177 frame_ms p50=33.80 p95=48.79 max=84.48 | p95 over 33.3 ms, slowest over 50 ms | steps_per_frame p50=3 max=35 | off_cap=0 f_target_switches=0 sim_time=1794.328 life_wall_s=856.695
+SR-FPS adapter="NVIDIA GeForce RTX 5090" life frames=23177 life_wall_s=856.7 sim_time=1794.3 mean_speed=2.09 met=true
+SR-FPS life trail=cloud@14/t0.351,collapsing@49/t1.182,protostar@291/t4.421,main_sequence@697/t9.145,he_core@135742/t1515.999,o_burn@147849/t1632.867,si_burn@151556/t1666.218,he_shell@152827/t1677.371,si_burn@153039/t1679.217,he_shell@153343/t1681.846,si_burn@154295/t1690.036,he_shell@154343/t1690.447,iron_core@156187/t1705.966,white_dwarf@169413/t1794.328
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 822.94s
+
+
+-- fps[refuse] · exit=0 · 845.48 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-f5rdim8h/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-f5rdim8h/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.21s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test fps::refuses_a_software_adapter ... 
+thread 'fps::refuses_a_software_adapter' (1587009) panicked at crates/sr-engine/tests/gpu/fps.rs:131:53:
+G-FPS is read on a hardware card only (§5.3, R21): "llvmpipe" is a software rasteriser, refused
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 0.00s
+
+
+-- fps[rungs] · exit=0 · 909.61 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-f5rdim8h/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-f5rdim8h/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.37s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 7 tests
+test fps::rung_0_1 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=0.1 from=mid_main_sequence frames=600 frame_ms p50=0.09 p95=3.15 max=17.94 | p95 within 16.7 ms, slowest within 50 ms | steps_per_frame p50=0 max=1 | off_cap=0 f_target_switches=0 sim_time=781.013 life_wall_s=10.001
+ok
+test fps::rung_0_3 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=0.3 from=mid_main_sequence frames=600 frame_ms p50=0.22 p95=3.76 max=18.30 | p95 within 16.7 ms, slowest within 50 ms | steps_per_frame p50=0 max=1 | off_cap=0 f_target_switches=0 sim_time=783.015 life_wall_s=10.002
+ok
+test fps::rung_1 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=1 from=mid_main_sequence frames=600 frame_ms p50=4.45 p95=6.71 max=17.69 | p95 within 16.7 ms, slowest within 50 ms | steps_per_frame p50=1 max=2 | off_cap=0 f_target_switches=0 sim_time=790.012 life_wall_s=10.001
+ok
+test fps::rung_10 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=10 from=mid_main_sequence frames=600 frame_ms p50=21.99 p95=24.80 max=31.62 | p95 over 16.7 ms, slowest within 50 ms | steps_per_frame p50=12 max=12 | off_cap=0 f_target_switches=0 sim_time=858.979 life_wall_s=13.195
+ok
+test fps::rung_100 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=100 from=mid_main_sequence frames=600 frame_ms p50=21.68 p95=23.80 max=30.55 | p95 over 16.7 ms, slowest within 50 ms | steps_per_frame p50=12 max=12 | off_cap=0 f_target_switches=0 sim_time=858.546 life_wall_s=12.910
+ok
+test fps::rung_3 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=3 from=mid_main_sequence frames=600 frame_ms p50=8.60 p95=10.36 max=28.17 | p95 within 16.7 ms, slowest within 50 ms | steps_per_frame p50=4 max=6 | off_cap=0 f_target_switches=0 sim_time=810.007 life_wall_s=10.022
+ok
+test fps::rung_30 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=30 from=mid_main_sequence frames=600 frame_ms p50=20.83 p95=22.51 max=27.33 | p95 over 16.7 ms, slowest within 50 ms | steps_per_frame p50=11 max=12 | off_cap=0 f_target_switches=0 sim_time=857.509 life_wall_s=12.605
+ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 574 filtered out; finished in 52.65s
+
+
+==== 2026-12-07T14:18:24-05:00 fps · plant white-dwarf-at-the-drop · a fresh scratch copy of the tree
+planted white-dwarf-at-the-drop: tests/plants/white-dwarf-at-the-drop.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-07T14:18:25-05:00 fps[life] · task M0-D242 · box laserax-ai :: bash tests/gpu.sh fps physics the_whole_life
+-- fps[life] · exit=101 · 12.01 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-f5rdim8h/arm2/crates/sr-physics)
+warning: function `hydrogen_burnt` is never used
+   --> crates/sr-physics/src/observe/stages.rs:172:4
+    |
+172 | fn hydrogen_burnt(c: &Ctx) -> bool {
+    |    ^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `DEGENERATE_AT_REST` is never used
+   --> crates/sr-physics/src/observe/stages.rs:177:7
+    |
+177 | const DEGENERATE_AT_REST: f64 = 0.9;
+    |       ^^^^^^^^^^^^^^^^^^
+
+warning: function `degenerate_at_rest` is never used
+   --> crates/sr-physics/src/observe/stages.rs:183:4
+    |
+183 | fn degenerate_at_rest(c: &Ctx) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^
+
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-f5rdim8h/arm2/crates/sr-engine)
+warning: `sr-physics` (lib) generated 3 warnings
+    Finished `release` profile [optimized] target(s) in 11.07s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test fps::the_whole_life_at_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=max from=drop until=stage:white_dwarf frames=3 frame_ms p50=38.51 p95=41.36 max=41.36 | p95 over 33.3 ms, slowest within 50 ms | steps_per_frame p50=6 max=7 | off_cap=0 f_target_switches=0 sim_time=0.351 life_wall_s=0.113
+SR-FPS adapter="NVIDIA GeForce RTX 5090" life frames=3 life_wall_s=0.1 sim_time=0.4 mean_speed=3.10 met=true
+SR-FPS life trail=white_dwarf@14/t0.351
+
+thread 'fps::the_whole_life_at_max' (1590238) panicked at crates/sr-engine/tests/gpu/fps.rs:126:5:
+the white dwarf at sim_time 0.351 follows no stage past main_sequence — no life (M0-D242): white_dwarf@14/t0.351
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    fps::the_whole_life_at_max
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 580 filtered out; finished in 0.84s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

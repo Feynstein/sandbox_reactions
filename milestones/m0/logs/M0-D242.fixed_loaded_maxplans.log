@@ -1,0 +1,8 @@
+
+running 1 test
+test top::max_plans_exactly_n_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-TOP adapter="NVIDIA GeForce RTX 5090" rung=max from=drop frames_only frames=60 frame_ms p50=35.17 p95=54.31 max=56.15 | steps_per_frame p50=6 max=7 | off_cap=0 f_target_switches=0 sim_time=4.353 life_wall_s=2.308 mean_speed=1.886 met=true
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 3.29s
+

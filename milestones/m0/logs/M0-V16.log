@@ -97,3 +97,596 @@ read-only probes, each exit 0, linux-pc:
     (playwright, 122 + 212 MiB) under other projects' verify.py: --redarm e2e --task M1-D16 (tykun_singularity), site_build --task M2-T112 (tykun_games), ui --task M0-D29
 no verify.py run by this session; nothing to read back
 2026-12-01T14:10-05:00 session 2 ends on the lead's word: the five runs written as owed (reports/v16.md § Owed), tasks/M0-V16.md § Pick-up written, status IN PROGRESS; then git add -A, commit, push (the lead's instruction)
+=== M0-V16 session 3, 2026-12-07T09:45:29-05:00, linux-pc ===
+2026-12-01T11:58:45-05:00 scope GO 82.387 3 0.44 0.82
+2026-12-01T13:17:26-05:00 M0-D238 scope GO 24.768 1
+2026-12-01T13:18:04-05:00 M0-D238 redarm GO 37.71 1
+2026-12-01T13:18:22-05:00 M0-D238 claim GO 0.081 0
+2026-12-01T13:29:28-05:00 M0-D239 scope GO 74.354 1
+2026-12-01T13:31:00-05:00 M0-D239 claim GO 80.572 1
+-rw-rw-r-- 1 ybelanger ybelanger    3399 2026-12-01_11:57:39 M0-V16.bench.log
+-rw-rw-r-- 1 ybelanger ybelanger    6081 2026-12-01_11:57:50 M0-V16.latch.log
+-rw-rw-r-- 1 ybelanger ybelanger    7151 2026-12-07_09:45:32 M0-V16.log
+-rw-rw-r-- 1 ybelanger ybelanger    2600 2026-12-01_11:58:45 M0-V16.warp.log
+M0-V16.log
+loop_times.jsonl
+M0-D239.warp.log
+M0-D238.claim.log
+M0-D238.latch.redarm.log
+2026-12-07T09:45:36-05:00
+0, NVIDIA GeForce RTX 5090, 0 %, 145 MiB
+1, Quadro RTX 4000, 99 %, 2060 MiB
+GPU-c305a483-5c18-2182-03ae-92554ffc530f, 1502862, /opt/google/chrome/chrome --type=gpu-process --gpu-recent-crash-count=0 --headless=new --ozone-platform=headless --use-angle=vulkan --crashpad-handler-pid=1502673 --enable-crash-reporter=? --noerrdialogs --user-data-dir=/tmp/ts_page_38n22a/profile --disable-breakpad --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAAAACgAACTAAAAAAAAAAAAAGAASAAAAAAAAAACAAAAAgAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAQAAAAAgAAAAEAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3?i?17756073966236925265?168657191412810828?262144 --enable-features=Vulkan --disable-features=PaintHolding --variations-seed-version --pseudonymization-salt-handle=7?i?12963957258834084332?3815325184732010241?4 --trace-process-track-uuid=3190708988185955192, 288 MiB
+GPU-c305a483-5c18-2182-03ae-92554ffc530f, 3103135, /opt/google/chrome/chrome --type=gpu-process --gpu-recent-crash-count=0 --disable-dev-shm-usage --disable-breakpad --headless=new --ozone-platform=headless --use-angle=vulkan --enable-unsafe-swiftshader --crashpad-handler-pid=3103095 --enable-crash-reporter=? --noerrdialogs --user-data-dir=/tmp/playwright_chromiumdev_profile-kt9Fc9 --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAAAAAgAACTAAAAAAAAAAAAAGAASAAAAAAAAAACAAAAAgAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAQAAAAAgAAAAEAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3?i?6934169378209877790?2683761247040194202?262144 --enable-features=NetworkService?NetworkServiceInProcess?Vulkan --disable-features=AimEnabled?AvoidCorsURLLoaderRestartOnRedirect?AvoidUnnecessaryBeforeUnloadCheckSync?DestroyProfileOnBrowserClose?HttpsFirstBalancedModeAutoEnable?HttpsUpgrades?LensOverlay?MediaRouter?NetworkTimeServiceQuerying?OptimizationHints?PaintHolding?PreconnectToSearch?TcpPortRandomizationWin?ThirdPartyStoragePartitioning?msEdgeUpdateLaunchServicesPreferredVersion?msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=7?i?17194253954006318979?4550991840033739450?4 --trace-process-track-uuid=3190708988185955192, 363 MiB
+GPU-c305a483-5c18-2182-03ae-92554ffc530f, 3103343, /opt/google/chrome/chrome --type=gpu-process --gpu-recent-crash-count=0 --disable-dev-shm-usage --disable-breakpad --headless=new --ozone-platform=headless --use-angle=vulkan --enable-unsafe-swiftshader --crashpad-handler-pid=3103279 --enable-crash-reporter=? --noerrdialogs --user-data-dir=/tmp/playwright_chromiumdev_profile-YRqHk4 --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAAAAAgAACTAAAAAAAAAAAAAGAASAAAAAAAAAACAAAAAgAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAQAAAAAgAAAAEAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3?i?11308158724891856669?9736428051888480991?262144 --enable-features=NetworkService?NetworkServiceInProcess?Vulkan --disable-features=AimEnabled?AvoidCorsURLLoaderRestartOnRedirect?AvoidUnnecessaryBeforeUnloadCheckSync?DestroyProfileOnBrowserClose?HttpsFirstBalancedModeAutoEnable?HttpsUpgrades?LensOverlay?MediaRouter?NetworkTimeServiceQuerying?OptimizationHints?PaintHolding?PreconnectToSearch?TcpPortRandomizationWin?ThirdPartyStoragePartitioning?msEdgeUpdateLaunchServicesPreferredVersion?msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=7?i?4364987596358595022?10992114340205762140?4 --trace-process-track-uuid=3190708988185955192, 202 MiB
+GPU-c305a483-5c18-2182-03ae-92554ffc530f, 3103404, /opt/google/chrome/chrome --type=gpu-process --gpu-recent-crash-count=0 --disable-dev-shm-usage --disable-breakpad --headless=new --ozone-platform=headless --use-angle=vulkan --enable-unsafe-swiftshader --crashpad-handler-pid=3103345 --enable-crash-reporter=? --noerrdialogs --user-data-dir=/tmp/playwright_chromiumdev_profile-cFAL5Q --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAAAAAgAACTAAAAAAAAAAAAAGAASAAAAAAAAAACAAAAAgAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAQAAAAAgAAAAEAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3?i?11179879645920864358?10618359803975923750?262144 --enable-features=NetworkService?NetworkServiceInProcess?Vulkan --disable-features=AimEnabled?AvoidCorsURLLoaderRestartOnRedirect?AvoidUnnecessaryBeforeUnloadCheckSync?DestroyProfileOnBrowserClose?HttpsFirstBalancedModeAutoEnable?HttpsUpgrades?LensOverlay?MediaRouter?NetworkTimeServiceQuerying?OptimizationHints?PaintHolding?PreconnectToSearch?TcpPortRandomizationWin?ThirdPartyStoragePartitioning?msEdgeUpdateLaunchServicesPreferredVersion?msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=7?i?15542017830611221331?9047536260695733722?4 --trace-process-track-uuid=3190708988185955192, 165 MiB
+GPU-c305a483-5c18-2182-03ae-92554ffc530f, 3103621, /opt/google/chrome/chrome --type=gpu-process --gpu-recent-crash-count=0 --disable-dev-shm-usage --disable-breakpad --headless=new --ozone-platform=headless --use-angle=vulkan --enable-unsafe-swiftshader --crashpad-handler-pid=3103578 --enable-crash-reporter=? --noerrdialogs --user-data-dir=/tmp/playwright_chromiumdev_profile-iyRzm7 --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAAAAAgAACTAAAAAAAAAAAAAGAASAAAAAAAAAACAAAAAgAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAQAAAAAgAAAAEAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3?i?7179353004549094993?1757993467268836300?262144 --enable-features=NetworkService?NetworkServiceInProcess?Vulkan --disable-features=AimEnabled?AvoidCorsURLLoaderRestartOnRedirect?AvoidUnnecessaryBeforeUnloadCheckSync?DestroyProfileOnBrowserClose?HttpsFirstBalancedModeAutoEnable?HttpsUpgrades?LensOverlay?MediaRouter?NetworkTimeServiceQuerying?OptimizationHints?PaintHolding?PreconnectToSearch?TcpPortRandomizationWin?ThirdPartyStoragePartitioning?msEdgeUpdateLaunchServicesPreferredVersion?msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=7?i?11563875108120506312?11278278225151144676?4 --trace-process-track-uuid=3190708988185955192, 202 MiB
+GPU-c305a483-5c18-2182-03ae-92554ffc530f, 3103804, /opt/google/chrome/chrome --type=gpu-process --gpu-recent-crash-count=0 --disable-dev-shm-usage --disable-breakpad --headless=new --ozone-platform=headless --use-angle=vulkan --enable-unsafe-swiftshader --crashpad-handler-pid=3103755 --enable-crash-reporter=? --noerrdialogs --user-data-dir=/tmp/playwright_chromiumdev_profile-9eeUM9 --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAAAAAgAACTAAAAAAAAAAAAAGAASAAAAAAAAAACAAAAAgAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAQAAAAAgAAAAEAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3?i?848192196074401772?3179578172103550850?262144 --enable-features=NetworkService?NetworkServiceInProcess?Vulkan --disable-features=AimEnabled?AvoidCorsURLLoaderRestartOnRedirect?AvoidUnnecessaryBeforeUnloadCheckSync?DestroyProfileOnBrowserClose?HttpsFirstBalancedModeAutoEnable?HttpsUpgrades?LensOverlay?MediaRouter?NetworkTimeServiceQuerying?OptimizationHints?PaintHolding?PreconnectToSearch?TcpPortRandomizationWin?ThirdPartyStoragePartitioning?msEdgeUpdateLaunchServicesPreferredVersion?msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=7?i?2103887725899172903?12355949952235943916?4 --trace-process-track-uuid=3190708988185955192, 173 MiB
+GPU-c305a483-5c18-2182-03ae-92554ffc530f, 3103886, /opt/google/chrome/chrome --type=gpu-process --gpu-recent-crash-count=0 --disable-dev-shm-usage --disable-breakpad --headless=new --ozone-platform=headless --use-angle=vulkan --enable-unsafe-swiftshader --crashpad-handler-pid=3103808 --enable-crash-reporter=? --noerrdialogs --user-data-dir=/tmp/playwright_chromiumdev_profile-FI6fUl --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAAAAAgAACTAAAAAAAAAAAAAGAASAAAAAAAAAACAAAAAgAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAQAAAAAgAAAAEAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3?i?17975145075166059766?18113803332762242024?262144 --enable-features=NetworkService?NetworkServiceInProcess?Vulkan --disable-features=AimEnabled?AvoidCorsURLLoaderRestartOnRedirect?AvoidUnnecessaryBeforeUnloadCheckSync?DestroyProfileOnBrowserClose?HttpsFirstBalancedModeAutoEnable?HttpsUpgrades?LensOverlay?MediaRouter?NetworkTimeServiceQuerying?OptimizationHints?PaintHolding?PreconnectToSearch?TcpPortRandomizationWin?ThirdPartyStoragePartitioning?msEdgeUpdateLaunchServicesPreferredVersion?msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=7?i?17252425779183597751?12844813557125183217?4 --trace-process-track-uuid=3190708988185955192, 202 MiB
+GPU-c305a483-5c18-2182-03ae-92554ffc530f, 3104078, /opt/google/chrome/chrome --type=gpu-process --gpu-recent-crash-count=0 --disable-dev-shm-usage --disable-breakpad --headless=new --ozone-platform=headless --use-angle=vulkan --enable-unsafe-swiftshader --crashpad-handler-pid=3104027 --enable-crash-reporter=? --noerrdialogs --user-data-dir=/tmp/playwright_chromiumdev_profile-7Nvney --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAAAAAgAACTAAAAAAAAAAAAAGAASAAAAAAAAAACAAAAAgAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAQAAAAAgAAAAEAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3?i?10328967135225393076?1207837394125179996?262144 --enable-features=NetworkService?NetworkServiceInProcess?Vulkan --disable-features=AimEnabled?AvoidCorsURLLoaderRestartOnRedirect?AvoidUnnecessaryBeforeUnloadCheckSync?DestroyProfileOnBrowserClose?HttpsFirstBalancedModeAutoEnable?HttpsUpgrades?LensOverlay?MediaRouter?NetworkTimeServiceQuerying?OptimizationHints?PaintHolding?PreconnectToSearch?TcpPortRandomizationWin?ThirdPartyStoragePartitioning?msEdgeUpdateLaunchServicesPreferredVersion?msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=7?i?3413225328942447528?9995484381117022022?4 --trace-process-track-uuid=3190708988185955192, 202 MiB
+GPU-c305a483-5c18-2182-03ae-92554ffc530f, 3104164, /opt/google/chrome/chrome --type=gpu-process --gpu-recent-crash-count=0 --disable-dev-shm-usage --disable-breakpad --headless=new --ozone-platform=headless --use-angle=vulkan --enable-unsafe-swiftshader --crashpad-handler-pid=3104092 --enable-crash-reporter=? --noerrdialogs --user-data-dir=/tmp/playwright_chromiumdev_profile-puFZui --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAAAAAgAACTAAAAAAAAAAAAAGAASAAAAAAAAAACAAAAAgAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAQAAAAAgAAAAEAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3?i?14583455913415451865?9597502650144868082?262144 --enable-features=NetworkService?NetworkServiceInProcess?Vulkan --disable-features=AimEnabled?AvoidCorsURLLoaderRestartOnRedirect?AvoidUnnecessaryBeforeUnloadCheckSync?DestroyProfileOnBrowserClose?HttpsFirstBalancedModeAutoEnable?HttpsUpgrades?LensOverlay?MediaRouter?NetworkTimeServiceQuerying?OptimizationHints?PaintHolding?PreconnectToSearch?TcpPortRandomizationWin?ThirdPartyStoragePartitioning?msEdgeUpdateLaunchServicesPreferredVersion?msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=7?i?7568193107836155024?6400963189015959304?4 --trace-process-track-uuid=3190708988185955192, 148 MiB
+3102954 python3 tools/pb/verify.py --redarm e2e --task M1-T96
+3105283 /bin/bash -c source /home/ybelanger/.claude/shell-snapshots/snapshot-bash-1796654715034-rwpo5u.sh 2>/dev/null || true && \builtin shopt -u extglob 2>/dev/null || true && { \builtin unalias -- 'which'; \builtin unset -f -- 'which'; } >/dev/null 2>&1 || true && { \builtin unalias -- 'unsetenv'; \builtin unset -f -- 'unsetenv'; } >/dev/null 2>&1 || true && { 'eval' 'case ":${LD_LIBRARY_PATH:-/}:" in *[:\;][!/]*) __cc_lib_rest="${LD_LIBRARY_PATH}:"; __cc_lib_kept=; __cc_lib_drop=; while :; do case "$__cc_lib_rest" in '"'"''"'"') break;; esac; __cc_lib_size=${#__cc_lib_rest}; __cc_lib_entry="${__cc_lib_rest%%[:;]*}"; __cc_lib_rest="${__cc_lib_rest#"$__cc_lib_entry"?}"; case $((${#__cc_lib_rest} < __cc_lib_size)) in 0*) __cc_lib_drop=1; break;; esac; case "$__cc_lib_entry" in /*|'"'"'$ORIGIN'"'"'|'"'"'$ORIGIN/'"'"'*|'"'"'${ORIGIN}'"'"'|'"'"'${ORIGIN}/'"'"'*) __cc_lib_kept="${__cc_lib_kept:+${__cc_lib_kept}:}$__cc_lib_entry";; *) __cc_lib_drop=1;; esac; done; case "$__cc_lib_drop" in '"'"''"'"') ;; *) ( LD_LIBRARY_PATH= ) 2>/dev/null && LD_LIBRARY_PATH="${__cc_lib_kept:-/dev/null/none}";; esac; unset -v __cc_lib_rest __cc_lib_kept __cc_lib_entry __cc_lib_size __cc_lib_drop;; esac' 2>/dev/null || :; } && eval '{ date -Iseconds; nvidia-smi --query-gpu=index,name,utilization.gpu,memory.used --format=csv,noheader; nvidia-smi --query-compute-apps=gpu_uuid,pid,process_name,used_memory --format=csv,noheader; pgrep -af verify.py; pgrep -af sandbox-reactions; cat /proc/loadavg; df -h --output=avail,target . | tail -1; ls ~/.cache/sandbox-reactions/dumps/ 2>/dev/null | head; } 2>&1 | tee -a milestones/m0/logs/M0-V16.log' < /dev/null && pwd -P >| /tmp/claude-bd4e-cwd
+3105284 /bin/bash -c source /home/ybelanger/.claude/shell-snapshots/snapshot-bash-1796654715034-rwpo5u.sh 2>/dev/null || true && \builtin shopt -u extglob 2>/dev/null || true && { \builtin unalias -- 'which'; \builtin unset -f -- 'which'; } >/dev/null 2>&1 || true && { \builtin unalias -- 'unsetenv'; \builtin unset -f -- 'unsetenv'; } >/dev/null 2>&1 || true && { 'eval' 'case ":${LD_LIBRARY_PATH:-/}:" in *[:\;][!/]*) __cc_lib_rest="${LD_LIBRARY_PATH}:"; __cc_lib_kept=; __cc_lib_drop=; while :; do case "$__cc_lib_rest" in '"'"''"'"') break;; esac; __cc_lib_size=${#__cc_lib_rest}; __cc_lib_entry="${__cc_lib_rest%%[:;]*}"; __cc_lib_rest="${__cc_lib_rest#"$__cc_lib_entry"?}"; case $((${#__cc_lib_rest} < __cc_lib_size)) in 0*) __cc_lib_drop=1; break;; esac; case "$__cc_lib_entry" in /*|'"'"'$ORIGIN'"'"'|'"'"'$ORIGIN/'"'"'*|'"'"'${ORIGIN}'"'"'|'"'"'${ORIGIN}/'"'"'*) __cc_lib_kept="${__cc_lib_kept:+${__cc_lib_kept}:}$__cc_lib_entry";; *) __cc_lib_drop=1;; esac; done; case "$__cc_lib_drop" in '"'"''"'"') ;; *) ( LD_LIBRARY_PATH= ) 2>/dev/null && LD_LIBRARY_PATH="${__cc_lib_kept:-/dev/null/none}";; esac; unset -v __cc_lib_rest __cc_lib_kept __cc_lib_entry __cc_lib_size __cc_lib_drop;; esac' 2>/dev/null || :; } && eval '{ date -Iseconds; nvidia-smi --query-gpu=index,name,utilization.gpu,memory.used --format=csv,noheader; nvidia-smi --query-compute-apps=gpu_uuid,pid,process_name,used_memory --format=csv,noheader; pgrep -af verify.py; pgrep -af sandbox-reactions; cat /proc/loadavg; df -h --output=avail,target . | tail -1; ls ~/.cache/sandbox-reactions/dumps/ 2>/dev/null | head; } 2>&1 | tee -a milestones/m0/logs/M0-V16.log' < /dev/null && pwd -P >| /tmp/claude-bd4e-cwd
+3105283 /bin/bash -c source /home/ybelanger/.claude/shell-snapshots/snapshot-bash-1796654715034-rwpo5u.sh 2>/dev/null || true && \builtin shopt -u extglob 2>/dev/null || true && { \builtin unalias -- 'which'; \builtin unset -f -- 'which'; } >/dev/null 2>&1 || true && { \builtin unalias -- 'unsetenv'; \builtin unset -f -- 'unsetenv'; } >/dev/null 2>&1 || true && { 'eval' 'case ":${LD_LIBRARY_PATH:-/}:" in *[:\;][!/]*) __cc_lib_rest="${LD_LIBRARY_PATH}:"; __cc_lib_kept=; __cc_lib_drop=; while :; do case "$__cc_lib_rest" in '"'"''"'"') break;; esac; __cc_lib_size=${#__cc_lib_rest}; __cc_lib_entry="${__cc_lib_rest%%[:;]*}"; __cc_lib_rest="${__cc_lib_rest#"$__cc_lib_entry"?}"; case $((${#__cc_lib_rest} < __cc_lib_size)) in 0*) __cc_lib_drop=1; break;; esac; case "$__cc_lib_entry" in /*|'"'"'$ORIGIN'"'"'|'"'"'$ORIGIN/'"'"'*|'"'"'${ORIGIN}'"'"'|'"'"'${ORIGIN}/'"'"'*) __cc_lib_kept="${__cc_lib_kept:+${__cc_lib_kept}:}$__cc_lib_entry";; *) __cc_lib_drop=1;; esac; done; case "$__cc_lib_drop" in '"'"''"'"') ;; *) ( LD_LIBRARY_PATH= ) 2>/dev/null && LD_LIBRARY_PATH="${__cc_lib_kept:-/dev/null/none}";; esac; unset -v __cc_lib_rest __cc_lib_kept __cc_lib_entry __cc_lib_size __cc_lib_drop;; esac' 2>/dev/null || :; } && eval '{ date -Iseconds; nvidia-smi --query-gpu=index,name,utilization.gpu,memory.used --format=csv,noheader; nvidia-smi --query-compute-apps=gpu_uuid,pid,process_name,used_memory --format=csv,noheader; pgrep -af verify.py; pgrep -af sandbox-reactions; cat /proc/loadavg; df -h --output=avail,target . | tail -1; ls ~/.cache/sandbox-reactions/dumps/ 2>/dev/null | head; } 2>&1 | tee -a milestones/m0/logs/M0-V16.log' < /dev/null && pwd -P >| /tmp/claude-bd4e-cwd
+3105284 /bin/bash -c source /home/ybelanger/.claude/shell-snapshots/snapshot-bash-1796654715034-rwpo5u.sh 2>/dev/null || true && \builtin shopt -u extglob 2>/dev/null || true && { \builtin unalias -- 'which'; \builtin unset -f -- 'which'; } >/dev/null 2>&1 || true && { \builtin unalias -- 'unsetenv'; \builtin unset -f -- 'unsetenv'; } >/dev/null 2>&1 || true && { 'eval' 'case ":${LD_LIBRARY_PATH:-/}:" in *[:\;][!/]*) __cc_lib_rest="${LD_LIBRARY_PATH}:"; __cc_lib_kept=; __cc_lib_drop=; while :; do case "$__cc_lib_rest" in '"'"''"'"') break;; esac; __cc_lib_size=${#__cc_lib_rest}; __cc_lib_entry="${__cc_lib_rest%%[:;]*}"; __cc_lib_rest="${__cc_lib_rest#"$__cc_lib_entry"?}"; case $((${#__cc_lib_rest} < __cc_lib_size)) in 0*) __cc_lib_drop=1; break;; esac; case "$__cc_lib_entry" in /*|'"'"'$ORIGIN'"'"'|'"'"'$ORIGIN/'"'"'*|'"'"'${ORIGIN}'"'"'|'"'"'${ORIGIN}/'"'"'*) __cc_lib_kept="${__cc_lib_kept:+${__cc_lib_kept}:}$__cc_lib_entry";; *) __cc_lib_drop=1;; esac; done; case "$__cc_lib_drop" in '"'"''"'"') ;; *) ( LD_LIBRARY_PATH= ) 2>/dev/null && LD_LIBRARY_PATH="${__cc_lib_kept:-/dev/null/none}";; esac; unset -v __cc_lib_rest __cc_lib_kept __cc_lib_entry __cc_lib_size __cc_lib_drop;; esac' 2>/dev/null || :; } && eval '{ date -Iseconds; nvidia-smi --query-gpu=index,name,utilization.gpu,memory.used --format=csv,noheader; nvidia-smi --query-compute-apps=gpu_uuid,pid,process_name,used_memory --format=csv,noheader; pgrep -af verify.py; pgrep -af sandbox-reactions; cat /proc/loadavg; df -h --output=avail,target . | tail -1; ls ~/.cache/sandbox-reactions/dumps/ 2>/dev/null | head; } 2>&1 | tee -a milestones/m0/logs/M0-V16.log' < /dev/null && pwd -P >| /tmp/claude-bd4e-cwd
+2.83 1.29 0.53 3/3589 3105297
+ 261G /
+m0-d237_massive_iron_core_s21400.bin
+m0-d237_massive_iron_core_s21400.observers.json
+m0-t112_sun_mid_ms_s68417.bin
+m0-t112_sun_mid_ms_s68417.observers.json
+m0-v14_massive_iron_core_s800.bin
+m0-v14_massive_iron_core_s800.observers.json
+m0-v14_sun_mid_ms_s70200.bin
+m0-v14_sun_mid_ms_s70200.observers.json
+## main...origin/main
+ M milestones/m0/logs/M0-V16.log
+ M milestones/m0/m0_implementation_plan.md
+29fec0e 2026-12-01 14:10:53 -0500 M0-V16 in progress: lot 16 read, M0-D237–D239 done, the five runs owed
+lint: checks=997 failed=0 warnings=3 · blocks=488 · flow_rows=488 · verify_fences=2 · history=0 · flow=per-task · header=610/600 · pipeline=9/60 · budgets=Rules · plan=3899/4000 · ladder=8 rungs
+WARN: M0-TJ1: `Read:` names milestones/m0/reports/lives.md whole (678 lines > 500) - name a section or a line range
+WARN: M0-TD: `Read:` names milestones/m0/reports/lives.md whole (678 lines > 500) - name a section or a line range
+WARN: M0-TD: `Read:` names docs/agent/running.md whole (505 lines > 500) - name a section or a line range
+=== GO ===
+3899 milestones/m0/m0_implementation_plan.md
+status: checks=2 failed=0 warnings=0 · flow=per-task
+=== GO ===
+handoff: checks=1 failed=0 warnings=0
+=== GO ===
+register: checks=2 failed=0 warnings=0 · set=2 · replaced=2 · appended=0
+=== GO ===
+WARN: M0-TD: `Read:` names docs/agent/running.md whole (505 lines > 500) - name a section or a line range
+=== GO ===
+--- session 3, prompt 2: laserax-ai-server probe 2026-12-07T09:48:24-05:00
+laserax-ai-server
+255ec37 2026-10-23 16:15:35 -0400 M0-D90 done: a black hole from mass; G-WATCH's m_tov_sb exemption
+--- V16 records:
+--- last 6 records:
+{"ts": "2026-11-27T11:48:34-05:00", "task": "M0-D227", "mode": "redarm", "seconds": 81.16, "tree": "ce363f02c7fa+959f49be5663", "verdict": "GO", "box": "laserax-ai", "python": "3.12.3", "arms_at_once"
+{"ts": "2026-11-27T12:19:05-05:00", "task": "M0-D227", "mode": "scope", "seconds": 360.347, "verdict": "GO", "tree": "ce363f02c7fa+e797416efaa9", "box": "laserax-ai", "python": "3.12.3", "os": "Linux"
+{"ts": "2026-11-27T12:28:16-05:00", "task": "M0-T99b-r2", "mode": "scope", "seconds": 0.117, "verdict": "GO", "tree": "ce363f02c7fa+167e45c6bec4", "box": "laserax-ai", "python": "3.12.3", "os": "Linux
+{"ts": "2026-11-27T13:45:20-05:00", "task": "M0-T99b-r2", "mode": "scope", "seconds": 3881.343, "verdict": "GO", "tree": "255ec370c6a7+167e45c6bec4", "box": "laserax-ai-server", "python": "3.12.3", "o
+{"ts": "2026-11-27T14:31:01-05:00", "task": "M0-T99b-r2", "mode": "redarm", "seconds": 2740.59, "tree": "255ec370c6a7+167e45c6bec4", "verdict": "GO", "box": "laserax-ai-server", "python": "3.12.3", "a
+{"ts": "2026-11-27T21:01:31-05:00", "task": "M0-T99b-r2", "mode": "changed", "seconds": 23428.656, "verdict": "NO-GO", "tree": "255ec370c6a7+167e45c6bec4", "box": "laserax-ai-server", "python": "3.12.
+--- V16 logs:
+--- running:
+--- gpus:
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+0.01 0.01 0.00 1/984 922875
+ 09:48:24 up 10 days, 18:50,  3 users,  load average: 0.01, 0.01, 0.00
+--- linux-pc: files newer than the 12-01 14:10 commit (logs, build, dumps, cache):
+--- server: files newer than 2026-11-28:
+--- server logins since 12-01:
+ybelange pts/1        tmux(74599).%12  Fri Dec  4 13:12 - 23:23  (10:10)
+ybelange pts/1        tmux(716372).%0  Fri Dec  4 11:46 - 11:46  (00:00)
+ybelange pts/3        tmux(716272).%0  Fri Dec  4 11:46 - 11:46  (00:00)
+ybelange pts/1        tmux(716267).%0  Fri Dec  4 11:46 - 11:46  (00:00)
+ybelange pts/5        tmux(716218).%0  Fri Dec  4 11:46 - 11:46  (00:00)
+ybelange pts/3        tmux(716179).%0  Fri Dec  4 11:46 - 11:46  (00:00)
+ybelange pts/1        tmux(716178).%0  Fri Dec  4 11:46 - 11:46  (00:00)
+ybelange pts/14       tmux(715437).%2  Fri Dec  4 11:46 - 11:46  (00:00)
+--- server tmux/screen:
+m0t99b: 1 windows (created Fri Nov 27 12:40:38 2026)
+bash: line 1: screen: command not found
+--- loop_times.jsonl anywhere under ~ newer than 11-28:
+/home/ybelanger/weld_ai_training/milestones/m1/logs/loop_times.jsonl
+/home/ybelanger/weld_ai_training/milestones/m2/logs/loop_times.jsonl
+/home/ybelanger/weld_ai_training/milestones/m0/logs/loop_times.jsonl
+--- tmux windows:
+m0t99b:0 /home/ybelanger/workspace/sandbox_reactions bash act=Fri Nov 27 21:01:32 2026
+--- pane tail:
+NEVER CHECKED  tests/plants/fate-swap.patch  (no entry for endings)
+NEVER CHECKED  tests/plants/phi-unclamped.patch  (no entry for age)
+skipped   504  reports, tasks, the contract and docs - until a scope reads one (
+the `strings` scope reads the contract's strings block, M0-T13, and takes that f
+ile out of this class by its paths), a V block reads them
+skipped     7  instruction and config files - no scope grades text; the lead rea
+ds them
+skipped     1  the harness's own manifest and anchor - a wrong entry shows as a
+red or an uncovered scope, never graded by one
+FAILED:
+  endings: endings[ign_over]: timed out after 21600 s; 8 case(s) < expected 9 ·
+log milestones/m0/logs/M0-T99b-r2.endings.log
+  age: 1 failed · log milestones/m0/logs/M0-T99b-r2.age.log
+  anchor: 6 never checked, 0 stale, 0 unclassified - every one named above
+verify: 672 passed, 1 failed, 0 skipped · 65/67 scopes GO · 0 skipped · 5 owed ·
+ 0 NOT RUN · 23 not impacted · 23428.66 s + loop 0.33 s · mode changed · jobs 8
+· box laserax-ai-server · python 3.12.3 · load 0.89->0.81 · base: M0-T99b-r2's s
+tart 2026-11-27T12:27:45-05:00
+=== NO-GO: endings: endings[ign_over]: timed out after 21600 s; 8 case(s) < expe
+cted 9 · log milestones/m0/logs/M0-T99b-r2.endings.log; age: 1 failed · log mile
+stones/m0/logs/M0-T99b-r2.age.log; anchor: 6 never checked, 0 stale, 0 unclassif
+ied - every one named above ===
+=== step 3 claim end exit=1 · 2026-11-27T21:01:32-0500
+=== M0-T99b server run end · 2026-11-27T21:01:32-0500
+ybelanger@laserax-ai-server:~/workspace/sandbox_reactions$
+2026-12-07T09:49:08-05:00
+0, NVIDIA GeForce RTX 5090, 0 %, 145 MiB
+1, Quadro RTX 4000, 99 %, 2634 MiB
+3102954 python3 tools/pb/verify.py --redarm e2e --task M1-T96
+4.28 2.52 1.16 2/3896 3129069
+handoff: checks=1 failed=0 warnings=0
+=== GO ===
+--- server probe 2026-12-07T09:53:22-05:00
+ 09:53:22 up 10 days, 18:55,  4 users,  load average: 0.00, 0.00, 0.00
+--- top CPU processes:
+    PID USER         ELAPSED %CPU %MEM COMMAND
+ 923307 ybelang+       00:00  100  0.0 ps
+ 923261 root           00:00  6.4  0.0 sshd
+   2000 root     10-18:53:45  0.4  0.0 jupyterhub
+ 923227 ybelang+       00:20  0.2  0.0 sshd
+ 923228 ybelang+       00:20  0.1  0.0 bash
+   2015 root     10-18:53:45  0.1  0.0 containerd
+   2219 gdm      10-18:53:45  0.1  0.1 gnome-shell
+ 923184 root           00:21  0.1  0.0 sshd
+   2786 root     10-18:53:37  0.0  0.0 dockerd
+ 921454 root           23:22  0.0  0.0 kworker/8:2-i915-unordered
+ 921865 root           13:22  0.0  0.0 kworker/10:2-events
+--- verify/cargo/python/node/chrome:
+2000 /opt/jupyterhub/venv/bin/python3 /opt/jupyterhub/venv/bin/jupyterhub -f /opt/jupyterhub/jupyterhub_config.py
+2008 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+2134 fusermount3 -o rw,nosuid,nodev,fsname=portal,auto_unmount,subtype=portal -- /run/user/1000/doc
+2234 fusermount3 -o rw,nosuid,nodev,fsname=portal,auto_unmount,subtype=portal -- /run/user/120/doc
+2631 node /usr/local/bin/configurable-http-proxy --ip 127.0.0.1 --port 8000 --api-ip 127.0.0.1 --api-port 8001 --error-target http://127.0.0.1:8081/hub/error --
+3354 node dist/server/main.js
+3358 node dist/server/main.js
+5198 /home/ybelanger/moitie/node/bin/node /home/ybelanger/moitie/app/server/main.ts
+622859 /opt/jupyterhub/venv/bin/python3 /opt/jupyterhub/venv/bin/jupyterhub-singleuser --allow-root
+623113 /opt/jupyterhub/venv/bin/python3 -m ipykernel_launcher -f /tmp/3/.local/share/jupyter/runtime/kernel-82a676ae-e591-41cc-a392-5190c76012c7.json
+623742 /opt/jupyterhub/venv/bin/python3 -m ipykernel_launcher -f /tmp/3/.local/share/jupyter/runtime/kernel-61c6132e-c9d7-4abe-9025-95b0a81b4466.json
+--- GPU device users:
+--- tmux:
+m0t99b: 1 windows (created Fri Nov 27 12:40:38 2026)
+--- logged in:
+ybelanger pts/0        2026-11-27 12:40 (tmux(74599).%0)
+ybelanger pts/1        2026-12-07 09:53 (192.168.1.129)
+--- server after reboot 2026-12-07T09:59:03-05:00
+ 09:59:03 up 4 min,  3 users,  load average: 8.72, 3.73, 1.40
+0, NVIDIA GeForce RTX 3060, 0 %, 18 MiB, 12288 MiB, 595.112.07
+1, NVIDIA GeForce RTX 4090, 0 %, 18 MiB, 24564 MiB, 595.112.07
+ 512G /
+255ec37 M0-D90 done: a black hole from mass; G-WATCH's m_tov_sb exemption
+563M	.
+12G	build
+m0-v14_massive_iron_core_s800.bin
+m0-v14_massive_iron_core_s800.observers.json
+m0-v14_sun_mid_ms_s70200.bin
+m0-v14_sun_mid_ms_s70200.observers.json
+/home/ybelanger/.cargo/bin/cargo
+/home/ybelanger/.cargo/bin/rustc
+error connecting to /tmp/tmux-1000/default (No such file or directory)
+207M	.git
+. .. AGENTS.md assets build .cargo Cargo.lock Cargo.toml .claude CLAUDE.md crates docs GEMINI.md .git .gitattributes .gitignore milestones milestones.md .pb-backup PLAYBOOK.md rust-toolchain.toml scenes start.bat start.ps1 start.sh tests tools web 
+total 16
+drwxrwxr-x  4 ybelanger ybelanger 4096 Nov  5 10:27 .
+drwx------ 52 ybelanger ybelanger 4096 Nov 30 08:18 ..
+drwxrwxr-x  2 ybelanger ybelanger 4096 Dec  1 13:09 dumps
+drwxrwxr-x  8 ybelanger ybelanger 4096 Oct  9 10:52 redarm-target
+-rw-rw-r--  1 ybelanger ybelanger    0 Dec  1 13:17 redarm-target.lock
+42M	/home/ybelanger/.cache/sandbox-reactions/dumps/m0-t112_sun_mid_ms_s68417.bin
+16K	/home/ybelanger/.cache/sandbox-reactions/dumps/m0-t112_sun_mid_ms_s68417.observers.json
+42M	/home/ybelanger/.cache/sandbox-reactions/dumps/m0-d237_massive_iron_core_s21400.bin
+1.2M	/home/ybelanger/.cache/sandbox-reactions/dumps/m0-d237_massive_iron_core_s21400.observers.json
+--- r2 records on linux-pc:
+1
+104
+M0-V16.json
+r2 records on server: 4
+2026-11-23T23:22:42-05:00 all NO-GO 21488.926 scopes 95 jobs None
+   top: endings 21463, touch 18365, fit 14712, age 13611, conservation 11212, squeeze 8283, stages 5400, sun_burn 414, held_core 381, observe_run 322, calibrate_bisect 308, multi 224, stage_order 122, dump 108
+2026-11-24T12:09:58-05:00 redarm GO 0.85 scopes 1 jobs None
+   top: plan_lint 0
+2026-11-24T12:10:41-05:00 redarm GO 42.39 scopes 1 jobs None
+   top: tools_selftest 0
+2026-11-24T12:10:51-05:00 redarm GO 10.04 scopes 1 jobs None
+   top: build 0
+2026-11-24T12:10:58-05:00 redarm GO 7.01 scopes 1 jobs None
+   top: registry 0
+2026-11-24T12:11:02-05:00 redarm GO 3.65 scopes 1 jobs None
+   top: eos 0
+2026-11-24T12:11:06-05:00 redarm GO 3.59 scopes 1 jobs None
+   top: rates 0
+2026-11-24T12:12:35-05:00 redarm GO 88.86 scopes 1 jobs None
+   top: burn_cell 0
+2026-11-24T12:12:49-05:00 redarm GO 13.59 scopes 1 jobs None
+   top: burn_order 0
+2026-11-24T12:13:33-05:00 redarm GO 44.49 scopes 1 jobs None
+   top: neutrino 0
+2026-11-24T12:15:35-05:00 redarm GO 121.42 scopes 1 jobs None
+   top: sink 0
+2026-11-24T12:16:20-05:00 redarm GO 45.32 scopes 1 jobs None
+   top: nu_heat 0
+2026-11-24T12:16:36-05:00 redarm GO 15.12 scopes 1 jobs None
+   top: summary 0
+2026-11-24T12:17:46-05:00 redarm NO-GO 70.31 scopes 1 jobs None
+   top: ledger 0
+2026-11-24T12:18:45-05:00 redarm GO 58.31 scopes 1 jobs None
+   top: preset_cloud 0
+2026-11-24T12:40:28-05:00 redarm NO-GO 1303.25 scopes 1 jobs None
+   top: observe_run 0
+2026-11-24T12:41:08-05:00 redarm GO 40.11 scopes 1 jobs None
+   top: objects 0
+2026-11-24T12:42:19-05:00 redarm GO 70.84 scopes 1 jobs None
+   top: classify 0
+2026-11-24T12:45:08-05:00 redarm NO-GO 167.93 scopes 1 jobs None
+   top: stage_order 0
+2026-11-24T15:08:10-05:00 redarm GO 8582.23 scopes 1 jobs None
+   top: stages 0
+2026-11-24T17:39:40-05:00 redarm GO 9090.05 scopes 1 jobs None
+   top: endings 0
+2026-11-26T02:25:41-05:00 all NO-GO 21625.855 scopes 95 jobs None
+   top: endings 21600, touch 19840, fit 14525, age 13792, conservation 11096, squeeze 7944, stages 5400, sun_burn 381, held_core 364, observe_run 306, calibrate_bisect 297, multi 207, stage_order 119, dump 102
+2026-11-26T02:25:46-05:00 redarm GO 0.89 scopes 1 jobs None
+   top: plan_lint 0
+2026-11-26T02:25:56-05:00 redarm GO 9.37 scopes 1 jobs None
+   top: build 0
+2026-11-26T02:27:25-05:00 redarm GO 88.89 scopes 1 jobs None
+   top: burn_cell 0
+2026-11-26T02:27:39-05:00 redarm GO 13.81 scopes 1 jobs None
+   top: burn_order 0
+2026-11-26T02:28:23-05:00 redarm GO 43.86 scopes 1 jobs None
+   top: neutrino 0
+2026-11-26T02:30:25-05:00 redarm GO 122.04 scopes 1 jobs None
+   top: sink 0
+2026-11-26T02:31:11-05:00 redarm GO 45.79 scopes 1 jobs None
+   top: nu_heat 0
+2026-11-26T02:31:26-05:00 redarm GO 15.07 scopes 1 jobs None
+   top: summary 0
+2026-11-26T02:33:46-05:00 redarm GO 140.29 scopes 1 jobs None
+   top: ledger 0
+2026-11-26T02:34:45-05:00 redarm GO 58.84 scopes 1 jobs None
+   top: preset_cloud 0
+2026-11-26T02:56:25-05:00 redarm NO-GO 1299.75 scopes 1 jobs None
+   top: observe_run 0
+2026-11-26T02:59:14-05:00 redarm NO-GO 168.79 scopes 1 jobs None
+   top: stage_order 0
+2026-11-26T05:02:02-05:00 redarm GO 7367.31 scopes 1 jobs None
+   top: touch 0
+2026-11-26T07:01:19-05:00 redarm NO-GO 7156.64 scopes 1 jobs None
+   top: conservation 0
+2026-11-26T08:08:15-05:00 redarm GO 4015.74 scopes 1 jobs None
+   top: age 0
+2026-11-26T08:08:15-05:00 redarm NO-GO 0.7 scopes 1 jobs None
+   top: squeeze 0
+2026-11-26T09:18:54-05:00 redarm NO-GO 4238.24 scopes 1 jobs None
+   top: fit 0
+2026-11-26T09:18:57-05:00 redarm GO 3.5 scopes 1 jobs None
+   top: ending 0
+2026-11-26T09:19:01-05:00 redarm GO 3.45 scopes 1 jobs None
+   top: age_clock 0
+2026-11-26T09:19:48-05:00 redarm GO 46.48 scopes 1 jobs None
+   top: multi 0
+2026-11-26T09:21:21-05:00 redarm GO 92.73 scopes 1 jobs None
+   top: edits 0
+2026-11-26T09:21:37-05:00 redarm GO 16.02 scopes 1 jobs None
+   top: edits_file 0
+2026-11-26T09:21:41-05:00 redarm GO 3.59 scopes 1 jobs None
+   top: fft_twin 0
+2026-11-26T09:21:44-05:00 redarm GO 3.49 scopes 1 jobs None
+   top: riemann 0
+2026-11-26T09:21:48-05:00 redarm GO 3.5 scopes 1 jobs None
+   top: sheet 0
+2026-11-26T09:22:50-05:00 redarm GO 61.77 scopes 1 jobs None
+   top: sod 0
+2026-11-26T09:23:12-05:00 redarm GO 21.68 scopes 1 jobs None
+   top: edges 0
+2026-11-26T09:23:13-05:00 redarm NO-GO 0.71 scopes 1 jobs None
+   top: collapse 0
+2026-11-26T09:23:44-05:00 redarm GO 30.89 scopes 1 jobs None
+   top: jeans 0
+2026-11-26T09:24:10-05:00 redarm GO 26.18 scopes 1 jobs None
+   top: sun_burn 0
+2026-11-26T09:24:24-05:00 redarm GO 14.31 scopes 1 jobs None
+   top: twin 0
+2026-11-26T09:24:46-05:00 redarm GO 20.92 scopes 1 jobs None
+   top: cpu_gpu 0
+2026-11-26T09:25:01-05:00 redarm GO 15.13 scopes 1 jobs None
+   top: heat_gauss 0
+2026-11-26T09:25:32-05:00 redarm GO 30.59 scopes 1 jobs None
+   top: heat_implicit 0
+2026-11-26T09:25:46-05:00 redarm GO 14.47 scopes 1 jobs None
+   top: heat_limiter 0
+2026-11-26T09:28:03-05:00 redarm GO 136.22 scopes 1 jobs None
+   top: heat_stiff 0
+2026-11-26T09:28:17-05:00 redarm GO 14.19 scopes 1 jobs None
+   top: heat_multigrid 0
+2026-11-26T09:29:09-05:00 redarm GO 51.51 scopes 1 jobs None
+   top: radiation_force 0
+2026-11-26T09:30:09-05:00 redarm GO 60.48 scopes 1 jobs None
+   top: grav_force 0
+2026-11-26T09:31:06-05:00 redarm GO 56.63 scopes 1 jobs None
+   top: grav_selfforce 0
+2026-11-26T09:31:21-05:00 redarm GO 14.72 scopes 1 jobs None
+   top: fft 0
+2026-11-26T09:31:31-05:00 redarm GO 10.29 scopes 1 jobs None
+   top: time_control 0
+2026-11-26T09:31:38-05:00 redarm GO 6.8 scopes 1 jobs None
+   top: strings 0
+2026-11-26T09:31:45-05:00 redarm GO 6.75 scopes 1 jobs None
+   top: formats 0
+2026-11-26T09:31:49-05:00 redarm GO 3.84 scopes 1 jobs None
+   top: blackbody 0
+2026-11-26T09:32:03-05:00 redarm GO 13.57 scopes 1 jobs None
+   top: adapter 0
+2026-11-26T09:32:33-05:00 redarm GO 29.8 scopes 1 jobs None
+   top: state 0
+2026-11-26T09:32:47-05:00 redarm GO 14.3 scopes 1 jobs None
+   top: booking 0
+2026-11-26T09:33:18-05:00 redarm GO 30.54 scopes 1 jobs None
+   top: floors 0
+2026-11-26T09:34:04-05:00 redarm GO 45.52 scopes 1 jobs None
+   top: dt 0
+2026-11-26T09:34:19-05:00 redarm GO 15.12 scopes 1 jobs None
+   top: box 0
+2026-11-26T09:34:33-05:00 redarm GO 13.81 scopes 1 jobs None
+   top: latch 0
+2026-11-26T09:34:57-05:00 redarm GO 24.08 scopes 1 jobs None
+   top: timing 0
+2026-11-26T09:35:12-05:00 redarm GO 14.71 scopes 1 jobs None
+   top: scene 0
+2026-11-26T09:41:32-05:00 redarm GO 379.21 scopes 1 jobs None
+   top: dump 0
+2026-11-26T09:41:53-05:00 redarm GO 21.27 scopes 1 jobs None
+   top: boot 0
+2026-11-26T09:41:54-05:00 redarm GO 1.14 scopes 1 jobs None
+   top: licences 0
+2026-11-26T09:41:56-05:00 redarm GO 1.52 scopes 1 jobs None
+   top: watch_only 0
+2026-11-26T09:42:50-05:00 redarm GO 53.79 scopes 1 jobs None
+   top: calibration 0
+2026-11-26T09:43:19-05:00 redarm GO 28.38 scopes 1 jobs None
+   top: calibrate_cold 0
+2026-11-26T09:44:12-05:00 redarm GO 52.91 scopes 1 jobs None
+   top: cold_core 0
+2026-11-26T10:15:49-05:00 redarm NO-GO 1896.88 scopes 1 jobs None
+   top: held_core 0
+2026-11-26T10:16:05-05:00 redarm GO 16.09 scopes 1 jobs None
+   top: calibrate_status 0
+2026-11-26T10:39:39-05:00 redarm GO 1413.16 scopes 1 jobs None
+   top: calibrate_bisect 0
+2026-11-26T10:40:19-05:00 redarm GO 39.79 scopes 1 jobs None
+   top: calibrate_order 0
+2026-11-26T10:40:32-05:00 redarm GO 13.2 scopes 1 jobs None
+   top: readouts 0
+2026-11-26T10:43:54-05:00 redarm GO 201.85 scopes 1 jobs None
+   top: views 0
+2026-11-26T10:44:10-05:00 redarm GO 15.62 scopes 1 jobs None
+   top: extents 0
+2026-11-26T10:44:39-05:00 redarm GO 28.5 scopes 1 jobs None
+   top: glow 0
+2026-11-26T10:44:55-05:00 redarm GO 15.97 scopes 1 jobs None
+   top: frames 0
+2026-11-26T10:45:15-05:00 redarm GO 20.03 scopes 1 jobs None
+   top: ui_topbar 0
+2026-11-26T10:45:42-05:00 redarm GO 26.79 scopes 1 jobs None
+   top: ui_banner 0
+2026-11-26T10:46:09-05:00 redarm GO 26.63 scopes 1 jobs None
+   top: ui_theme 0
+2026-11-26T10:46:16-05:00 redarm GO 6.7 scopes 1 jobs None
+   top: ui_world 0
+2026-11-26T10:46:23-05:00 redarm GO 6.91 scopes 1 jobs None
+   top: ui_tools 0
+2026-11-26T10:46:30-05:00 redarm GO 7.06 scopes 1 jobs None
+   top: ui_presets 0
+2026-11-26T10:46:37-05:00 redarm GO 6.65 scopes 1 jobs None
+   top: ui_display 0
+2026-11-26T10:46:44-05:00 redarm GO 6.71 scopes 1 jobs None
+   top: ui_star 0
+2026-11-26T10:47:11-05:00 redarm GO 26.88 scopes 1 jobs None
+   top: ui_legend 0
+2026-11-26T10:47:18-05:00 redarm GO 6.77 scopes 1 jobs None
+   top: ui_zoom 0
+2026-11-26T10:47:24-05:00 redarm GO 6.6 scopes 1 jobs None
+   top: ui_remnant 0
+2026-11-26T10:47:31-05:00 redarm GO 6.67 scopes 1 jobs None
+   top: ui_inspect 0
+--- prep 2026-12-07T10:02:20-05:00
+build/m0-v16:
+loop_times.server-before-2026-12-07.jsonl
+stale
+
+build/m0-v16/stale:
+tools-selftest-box-list.patch
+tools-selftest-guard.patch
+rsync tree exit=0
+rsync dumps exit=0
+--- check (local vs server sha256):
+59b7bb4608640634
+24976f0237be3866
+10718924106a1ff3
+59b7bb4608640634
+24976f0237be3866
+10718924106a1ff3
+0a46b7674f71ea13
+273
+273
+0a46b7674f71ea13
+baseline: M0-V16-srv, 1051 files, 2026-12-07T10:02:26-05:00
+start: M0-V16-srv · 1051 files · written · box laserax-ai-server
+=== GO ===
+m0v16: 1 windows (created Mon Dec  7 10:02:30 2026)
+24976f0237be38669a591d33a971ded4f7e87439607b6cc89b34b24f1798d5ec  crates/sr-engine/shaders/hydro.wgsl
+0a46b7674f71ea13715ec63e5a6f5eb804e92c8ee0396344ffe5d66bd418dc24  /home/ybelanger/.cache/sandbox-reactions/dumps/m0-t112_sun_mid_ms_s68417.bin
+=== step 1 build start · 2026-12-07T10:02:30-0500
+   Compiling sr-physics v0.0.0 (/home/ybelanger/workspace/sandbox_reactions/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/home/ybelanger/workspace/sandbox_reactions/crates/sr-engine)
+append: checks=3 failed=0 warnings=0 · flow=per-task · flow_row=written
+=== GO ===
+register: checks=3 failed=0 warnings=0 · set=3 · replaced=3 · appended=0
+=== GO ===
+status: checks=2 failed=0 warnings=0 · flow=per-task
+=== GO ===
+handoff: checks=1 failed=0 warnings=0
+=== GO ===
+t+5s procs=1
+t+10s procs=1
+t+15s procs=1
+t+20s procs=1
+C-c again
+t+25s procs=1
+t+30s procs=1
+t+35s procs=1
+t+40s procs=1
+C-c again
+t+45s procs=1
+t+50s procs=1
+t+55s procs=1
+t+60s procs=1
+15551 bash -c cd ~/workspace/sandbox_reactions && tmux send-keys -t m0v16 C-c; for i in 1 2 3 4 5 6 7 8 9 10 11 12; do s
+1 build exit=0 7s 2026-12-07T10:02:37-0500
+2 probe_3060 exit=0 9s 2026-12-07T10:02:46-0500
+3 probe_4090 exit=0 8s 2026-12-07T10:02:54-0500
+   Compiling sr-app v0.0.0 (/home/ybelanger/workspace/sandbox_reactions/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 7.17s
+=== step 1 build end exit=0 (7 s) · 2026-12-07T10:02:37-0500
+=== step 2 probe_3060 start · 2026-12-07T10:02:37-0500
+SR-ADAPTER name=NVIDIA GeForce RTX 3060 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=600 sim_time=786.867885 until=none
+=== step 2 probe_3060 end exit=0 (9 s) · 2026-12-07T10:02:46-0500
+=== step 3 probe_4090 start · 2026-12-07T10:02:46-0500
+SR-ADAPTER name=NVIDIA GeForce RTX 4090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=600 sim_time=786.867885 until=none
+=== step 3 probe_4090 end exit=0 (8 s) · 2026-12-07T10:02:54-0500
+=== step 4 verify_all start · 2026-12-07T10:02:54-0500
+0, NVIDIA GeForce RTX 3060, 0 %, 17 MiB
+1, NVIDIA GeForce RTX 4090, 0 %, 15 MiB
+3060 attempt last write: 2026-12-07 10:02:54
+0
+start: M0-V16-4090 · 1051 files · written · box laserax-ai-server
+=== GO ===
+m0v16: 1 windows (created Mon Dec  7 10:09:45 2026)
+1, NVIDIA GeForce RTX 4090, 0 %, 15 MiB
+59b7bb4608640634746dce5118e8e694dada5dfa317a8d127f2295167c25fbbf  assets/calibration.json
+24976f0237be38669a591d33a971ded4f7e87439607b6cc89b34b24f1798d5ec  crates/sr-engine/shaders/hydro.wgsl
+0a46b7674f71ea13715ec63e5a6f5eb804e92c8ee0396344ffe5d66bd418dc24  /home/ybelanger/.cache/sandbox-reactions/dumps/m0-t112_sun_mid_ms_s68417.bin
+=== step 1 build skipped (START=4) · 2026-12-07T10:09:45-0500
+=== step 2 probe_3060 skipped (START=4) · 2026-12-07T10:09:45-0500
+=== step 3 probe_4090 skipped (START=4) · 2026-12-07T10:09:45-0500
+=== step 4 verify_all start · 2026-12-07T10:09:45-0500
+15854 python3 tools/pb/verify.py --all --force --phase M0-D211 --task M0-V16-4090
+0, NVIDIA GeForce RTX 3060, 0 %, 104 MiB
+1, NVIDIA GeForce RTX 4090, 93 %, 6675 MiB
+append: checks=3 failed=0 warnings=0 · flow=per-task · flow_row=written
+=== GO ===
+WARN: M0-TD: `Read:` names docs/agent/running.md whole (505 lines > 500) - name a section or a line range
+WARN: `Deliver:` items no Verify step names (write `→ Verify <n>`, a step the block has, or `→ none — <why>`): M0-D240 5 · M0-D241 5
+=== GO ===
+WARN: M0-TD: `Read:` names milestones/m0/reports/lives.md whole (678 lines > 500) - name a section or a line range
+WARN: M0-TD: `Read:` names docs/agent/running.md whole (505 lines > 500) - name a section or a line range
+=== GO ===
+register: checks=3 failed=0 warnings=0 · set=3 · replaced=3 · appended=0
+=== GO ===
+status: checks=2 failed=0 warnings=0 · flow=per-task
+=== GO ===
+handoff: checks=1 failed=0 warnings=0
+=== GO ===
+=== GO ===
+Mon Dec  7 10:14:01 AM EST 2026
+15854 python3 tools/pb/verify.py --all --force --phase M0-D211 --task M0-V16-4090
+0, NVIDIA GeForce RTX 3060, 0 %, 104 MiB
+1, NVIDIA GeForce RTX 4090, 98 %, 6754 MiB
+t+5s procs=0
+0
+=== step 3 probe_4090 skipped (START=4) · 2026-12-07T10:09:45-0500
+=== step 4 verify_all start · 2026-12-07T10:09:45-0500
+^Cybelanger@laserax-ai-server:~/workspace/sandbox_reactions$
+0, NVIDIA GeForce RTX 3060, 0 %
+1, NVIDIA GeForce RTX 4090, 0 %
+b0c52a17cd9be4bc
+11
+start: M0-V16-4090 · 1051 files · kept · box laserax-ai-server
+=== GO ===
+m0v16: 1 windows (created Mon Dec  7 10:19:05 2026)
+=== step 3 probe_4090 skipped (START=4) · 2026-12-07T10:19:05-0500
+=== step 4 verify_all start · 2026-12-07T10:19:05-0500
+  17338 python3 tools/pb/verify.py --all --force --phase M0-D211 --task M0-V16-4090
+0, NVIDIA GeForce RTX 3060, 0 %, 93 MiB
+1, NVIDIA GeForce RTX 4090, 94 %, 5983 MiB
+b0c52a17cd9be4bc
+register: checks=2 failed=0 warnings=0 · set=2 · replaced=2 · appended=0
+=== GO ===
+status: checks=2 failed=0 warnings=0 · flow=per-task
+=== GO ===
+handoff: checks=1 failed=0 warnings=0
+=== GO ===
+=== GO ===
+ M milestones/m0/logs/M0-V16.log
+ M milestones/m0/m0_implementation_plan.md
+ M milestones/m0/reports/v16.md
+ M milestones/m0/tasks/M0-V16.md
+ M tools/pb/verify.json
+?? milestones/m0/tasks/M0-V16.server_run.sh
+Mon Dec  7 10:20:22 AM EST 2026
+  17338       01:16 python3 tools/pb/verify.py --all --force --phase M0-D211 --task M0-V16-4090
+0, NVIDIA GeForce RTX 3060, 0 %, 104 MiB
+1, NVIDIA GeForce RTX 4090, 96 %, 6753 MiB
+t+5s procs=0
+0
+93eb71445f15c939
+rsync exit=0
+93eb71445f15c939
+m0v16: 1 windows (created Mon Dec  7 10:23:31 2026)
+=== step 4 verify_all start · 2026-12-07T10:23:31-0500
+  18529 python3 tools/pb/verify.py --all --force --phase M0-D211 --task M0-V16-4090
+0, NVIDIA GeForce RTX 3060, 0 %, 93 MiB
+1, NVIDIA GeForce RTX 4090, 94 %, 5912 MiB
+register: checks=2 failed=0 warnings=0 · set=2 · replaced=2 · appended=0
+=== GO ===
+status: checks=2 failed=0 warnings=0 · flow=per-task
+=== GO ===
+handoff: checks=1 failed=0 warnings=0
+=== GO ===
+=== GO ===
+Mon Dec  7 10:24:32 AM EST 2026
+  18529       01:01 python3 tools/pb/verify.py --all --force --phase M0-D211 --task M0-V16-4090
+0, NVIDIA GeForce RTX 3060, 0 %
+1, NVIDIA GeForce RTX 4090, 96 %
+lint: checks=1003 failed=0 warnings=4 · blocks=490 · flow_rows=490 · verify_fences=2 · history=0 · flow=per-task · header=613/600 · pipeline=9/60 · budgets=Rules · plan=3933/4000 · ladder=8 rungs
+=== GO ===
+lint: checks=1003 failed=0 warnings=3 · blocks=490 · flow_rows=490 · verify_fences=2 · history=0 · flow=per-task · header=613/600 · pipeline=9/60 · budgets=Rules · plan=3933/4000 · ladder=8 
+=== GO ===
+handoff: checks=1 failed=0 warnings=0
+=== GO ===
+ M milestones/m0/logs/M0-V16.log
+ M milestones/m0/m0_implementation_plan.md
+ M milestones/m0/m0_rules.md
+ M milestones/m0/reports/v16.md
+ M milestones/m0/tasks/M0-V16.md
+ M tools/pb/verify.json
+?? milestones/m0/tasks/M0-V16.server_run.sh
+Mon Dec  7 10:29:53 AM EST 2026
+0, NVIDIA GeForce RTX 5090, 6 %
+1, Quadro RTX 4000, 99 %
+3232156 flock -n .remote_run.lock .venv/bin/python tools/pb/verify.py measure_glide_field --task M1-
+3232209 .venv/bin/python tools/pb/verify.py measure_glide_field --task M1-D76
+3247911 /bin/bash -c source /home/ybelanger/.claude/shell-snapshots/snapshot-bash-1796654461101-91t8
+3248158 python3 tools/pb/verify.py static e2e --task M1-T97 --claim
+      06:22 python3 tools/pb/verify.py --all --force --phase M0-D211 --task M0-V16-4090
+0, NVIDIA GeForce RTX 3060, 0 %
+1, NVIDIA GeForce RTX 4090, 98 %
+16
+linux-pc-only scopes: ['toolchain', 'desktop', 'web', 'capture', 'measure_ui']
+lint: checks=1003 failed=0 warnings=3 · blocks=490 · flow_rows=490 · verify_fences=2 · history=0 · flow=per-task · header=613/600 · pipeline=9/60 · budgets=Rules · plan=3934/4000 · ladder=8 
+=== GO ===

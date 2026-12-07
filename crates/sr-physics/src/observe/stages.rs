@@ -164,6 +164,15 @@ fn settled(c: &Ctx) -> bool {
     c.o.v_r.abs() <= 0.05 * c.v_dyn && c.o.potential != 0.0 && 2.0 * (c.o.pressure + c.o.kinetic_t) / c.o.potential.abs() >= 0.8
 }
 
+/// The centre has burnt its hydrogen: X_H,c spent (under 10⁻³), or at or under 0.9 × the most it has shown — ignition's fuel bar,
+/// [`BURNT_SHARE`] — the white dwarf's test since §0.5 [M0-D242] (the lead, «Row needs H burnt (Recommended)», then «Burnt a tenth
+/// (Recommended)»): the Sun-like at rest after its flash, ignited by a frame that straddled the flash's one step inside the light
+/// window, burns nothing at d_c 0.60 with X_H,c 0.7318 of 0.7346 and reads 2P/|W| 0.800–0.804 on the RTX 5090 — a white dwarf at
+/// t 7.6 that only the frames' boundaries decided. m_up_sb's spinning iron core (X_H,c 1.9 × 10⁻³) passes.
+fn hydrogen_burnt(c: &Ctx) -> bool {
+    c.o.x_c[X_H] < SPENT || c.o.x_c[X_H] <= BURNT_SHARE * c.h.x_h_max
+}
+
 /// A white dwarf's centre at or above this degeneracy is held by the cold pressure alone (§0.5 [M0-D168]).
 const DEGENERATE_AT_REST: f64 = 0.9;
 
@@ -243,6 +252,7 @@ const ROWS: [Row; 19] = [
             && c.o.unbound < 0.05 * c.o.mass
             && c.o.x_n_mean < 0.5
             && c.o.mass <= c.m_ch
+            && hydrogen_burnt(c)
             && (settled(c) || degenerate_at_rest(c))
     }),
     (Stage::FailedStar, |c| !c.h.ignited && c.o.d_c >= 0.5 && c.o.l_group[G_H] < 0.01 * c.o.luminosity && settled(c)),
@@ -626,6 +636,12 @@ mod tests {
         History { ignited: true, ..History::default() }
     }
 
+    /// Ignited, its centre once at the presets' X_H 0.7346 (the cloud's): the history of a measured remnant whose snapshot the
+    /// tests do not carry — its hydrogen burnt by §0.5 [M0-D242]'s bar whenever X_H,c ≤ 0.661.
+    fn lit() -> History {
+        History { ignited: true, x_h_max: 0.7346, ..History::default() }
+    }
+
     fn fresh() -> History {
         History::default()
     }
@@ -828,6 +844,9 @@ mod tests {
     /// Cold-pressure supported and settled: 2P/|W| = 0.8 at rest.
     fn degenerate() -> Object {
         let mut o = cloud();
+        // A burnt-out centre, carbon and oxygen (§0.5 [M0-D242]: a white dwarf has burnt its hydrogen).
+        o.x_c = [0.0; 10];
+        (o.x_c[2], o.x_c[3]) = (0.5, 0.5);
         o.d_c = 0.5;
         o.pressure = 4.0;
         o.l_nuc = 0.0;
@@ -872,6 +891,7 @@ mod tests {
         let mut o = degenerate();
         o.mass = 3_197.2;
         o.d_c = 0.970;
+        o.x_c = [0.0; 10];
         (o.x_c[X_H], o.x_c[X_FE], o.x_c[X_N]) = (0.0, 0.488, 0.511);
         o.x_n_mean = 0.5018;
         o
@@ -1174,11 +1194,18 @@ mod tests {
         o
     }
 
+    /// A frame of [`re_expanding`] with its centre's hydrogen counted burnt, so that only the settled test is read (since §0.5
+    /// [M0-D242] the measured X_H,c 0.7318 refuses the white dwarf on its own).
+    fn burnt(mut o: Object) -> Object {
+        o.x_c[X_H] = 0.0;
+        o
+    }
+
     #[test]
     fn a_white_dwarf_is_settled() {
         // §0.5 [M0-D140]: step 433, re-expanding — shown «White dwarf» before; step 545, near rest but short of virial.
-        assert_ne!(stage_of(&re_expanding(0.5947, 0.1801, 0.877, 7161.0), &ignited()), Stage::WhiteDwarf, "step 433, +0.18 √(GM/R)");
-        assert_ne!(stage_of(&re_expanding(0.6052, 0.0149, 0.787, 758.4), &ignited()), Stage::WhiteDwarf, "step 545, 2P/|W| 0.787");
+        assert_ne!(stage_of(&burnt(re_expanding(0.5947, 0.1801, 0.877, 7161.0)), &ignited()), Stage::WhiteDwarf, "step 433, +0.18 √(GM/R)");
+        assert_ne!(stage_of(&burnt(re_expanding(0.6052, 0.0149, 0.787, 758.4)), &ignited()), Stage::WhiteDwarf, "step 545, 2P/|W| 0.787");
         let mut o = degenerate();
         o.v_r = 0.05;
         assert_eq!(stage_of(&o, &ignited()), Stage::WhiteDwarf, "|v_r| = 0.05 √(GM/R) and 2P/|W| = 0.8 are within");
@@ -1205,34 +1232,57 @@ mod tests {
     fn a_spinning_remnant_is_settled() {
         // §0.5 [M0-D160]: held by its rotation, a white dwarf — before, iron_core for 467,455 steps and calibrate's exit 6.
         let mut o = spinning_remnant();
-        assert_eq!(stage_of(&o, &ignited()), Stage::WhiteDwarf, "2(P + K_t)/|W| 0.934");
+        assert_eq!(stage_of(&o, &lit()), Stage::WhiteDwarf, "2(P + K_t)/|W| 0.934");
         // Its centre under §0.5 [M0-D168]'s d_c 0.9, so only the support can make it a remnant.
         o.d_c = 0.89;
-        assert_eq!(stage_of(&o, &ignited()), Stage::WhiteDwarf, "2(P + K_t)/|W| 0.934 at d_c 0.89");
+        assert_eq!(stage_of(&o, &lit()), Stage::WhiteDwarf, "2(P + K_t)/|W| 0.934 at d_c 0.89");
         o.kinetic_t = 0.0;
-        assert_eq!(stage_of(&o, &ignited()), Stage::IronCore, "its rotation left out: 2P/|W| 0.356");
+        assert_eq!(stage_of(&o, &lit()), Stage::IronCore, "its rotation left out: 2P/|W| 0.356");
         // Each edge: 2(P + K_t)/|W| = 0.8 is within, a hair under is not, and motion that is no rotation counts for nothing.
         let mut o = degenerate();
         (o.pressure, o.kinetic_t) = (1.0, 3.0);
-        assert_eq!(stage_of(&o, &ignited()), Stage::WhiteDwarf, "2(P + K_t)/|W| = 0.8");
+        assert_eq!(stage_of(&o, &lit()), Stage::WhiteDwarf, "2(P + K_t)/|W| = 0.8");
         o.unbound = 5.0;
-        assert_eq!(stage_of(&o, &ignited()), Stage::PlanetaryNebula, "the nebula's row reads the same test");
+        assert_eq!(stage_of(&o, &lit()), Stage::PlanetaryNebula, "the nebula's row reads the same test");
         o.unbound = 0.0;
         assert_eq!(stage_of(&o, &fresh()), Stage::FailedStar, "the failed star's too");
         o.d_c = 0.0;
         assert_eq!(stage_of(&o, &fresh()), Stage::Protostar, "and the protostar's");
         o.d_c = 0.5;
         (o.kinetic_t, o.kinetic) = (2.99, 100.0);
-        assert_ne!(stage_of(&o, &ignited()), Stage::WhiteDwarf, "2(P + K_t)/|W| 0.798, whatever K");
+        assert_ne!(stage_of(&o, &lit()), Stage::WhiteDwarf, "2(P + K_t)/|W| 0.798, whatever K");
     }
 
     #[test]
     fn the_sun_like_s_false_white_dwarf_has_no_rotation() {
         // §0.5 [M0-D160] on M0-D140's frames (RTX 4090, logs/M0-D160.probe_lives.log): near rest at step 577, 2P/|W| 0.7979,
         // K 0.00452 |W| — all motion counted it read 0.807, a white dwarf with its hydrogen unburnt — and K_t 10⁻⁵ |W|.
-        let mut o = re_expanding(0.6061, -0.0376, 0.7979, 410.7);
+        let mut o = burnt(re_expanding(0.6061, -0.0376, 0.7979, 410.7));
         (o.kinetic, o.kinetic_t) = (0.0452, 1.0e-4);
         assert_ne!(stage_of(&o, &ignited()), Stage::WhiteDwarf, "step 577: 2(P + K_t)/|W| 0.7979");
+    }
+
+    #[test]
+    fn a_white_dwarf_has_burnt_its_hydrogen() {
+        // §0.5 [M0-D242] (the lead, «Row needs H burnt», «Burnt a tenth»): the Sun-like at step 577 on the RTX 5090, ignited at its
+        // flash by a 2-step frame under load (logs/M0-D242.trace_loaded.log) — at rest after it, d_c 0.603, v_r −0.030 √(GM/R),
+        // 2P/|W| 0.804, burning nothing, its centre X_H,c 0.7318 of the 0.7346 it showed: settled, so only its hydrogen refuses it.
+        let lit = History { ignited: true, x_h_max: 0.7346, ..History::default() };
+        let o = re_expanding(0.603, -0.030, 0.804, 369.15);
+        assert_ne!(stage_of(&o, &lit), Stage::WhiteDwarf, "X_H,c 0.7318 of 0.7346: its hydrogen unburnt");
+        assert_eq!(stage_of(&burnt(o.clone()), &lit), Stage::WhiteDwarf, "the same frame, its hydrogen burnt: settled, a white dwarf");
+        // The bar: 0.9 × the most shown is within, a hair over is not; under 10⁻³ is spent whatever the history.
+        let mut o = degenerate();
+        o.x_c[X_H] = 0.9 * 0.7346;
+        assert_eq!(stage_of(&o, &lit), Stage::WhiteDwarf, "burnt a tenth");
+        o.x_c[X_H] = 0.9 * 0.7346 + 1e-4;
+        assert_ne!(stage_of(&o, &lit), Stage::WhiteDwarf, "not yet a tenth burnt");
+        o.x_c[X_H] = 0.9999e-3;
+        assert_eq!(stage_of(&o, &ignited()), Stage::WhiteDwarf, "spent, no history read");
+        o.x_c[X_H] = 1.0e-3;
+        assert_ne!(stage_of(&o, &ignited()), Stage::WhiteDwarf, "10⁻³ with no hydrogen ever shown: not burnt");
+        // m_up_sb's spinning iron core (M0-D160): X_H,c 1.9 × 10⁻³ of a centre that showed the cloud's.
+        assert_eq!(stage_of(&spinning_remnant(), &lit), Stage::WhiteDwarf, "the spinning remnant, its trace of hydrogen");
     }
 
     /// m_up_sb's 3,351.032 life on the burn clock at step 450,001 (t 3,464.13; M0-D165's stopped calibration, RTX 4090,
@@ -1253,23 +1303,23 @@ mod tests {
     fn a_compact_remnant_at_rest_is_a_white_dwarf() {
         // §0.5 [M0-D168]: short of virial but at rest on a wholly degenerate centre — before, main_sequence on its hydrogen trace.
         let mut o = compact_remnant();
-        assert_eq!(stage_of(&o, &ignited()), Stage::WhiteDwarf, "d_c 0.99994, |v_r| 0.043 √(GM/R), 2(P + K_t)/|W| 0.779");
+        assert_eq!(stage_of(&o, &lit()), Stage::WhiteDwarf, "d_c 0.99994, |v_r| 0.043 √(GM/R), 2(P + K_t)/|W| 0.779");
         o.d_c = 0.9;
-        assert_eq!(stage_of(&o, &ignited()), Stage::WhiteDwarf, "d_c 0.9 is within");
+        assert_eq!(stage_of(&o, &lit()), Stage::WhiteDwarf, "d_c 0.9 is within");
         o.d_c = 0.8999;
-        assert_eq!(stage_of(&o, &ignited()), Stage::MainSequence, "d_c 0.8999: settled() alone, which it fails");
+        assert_eq!(stage_of(&o, &lit()), Stage::MainSequence, "d_c 0.8999: settled() alone, which it fails");
         o.d_c = 0.99994;
         o.v_r = -0.0501 * o.radius / o.tau_dyn;
-        assert_eq!(stage_of(&o, &ignited()), Stage::MainSequence, "falling at 0.0501 √(GM/R)");
+        assert_eq!(stage_of(&o, &lit()), Stage::MainSequence, "falling at 0.0501 √(GM/R)");
         o.v_r = 0.05 * o.radius / o.tau_dyn;
-        assert_eq!(stage_of(&o, &ignited()), Stage::WhiteDwarf, "|v_r| = 0.05 √(GM/R) is within");
+        assert_eq!(stage_of(&o, &lit()), Stage::WhiteDwarf, "|v_r| = 0.05 √(GM/R) is within");
         o.v_r = 0.0;
         o.l_nuc = 0.01 * o.luminosity;
-        assert_ne!(stage_of(&o, &ignited()), Stage::WhiteDwarf, "burning 0.01 L");
+        assert_ne!(stage_of(&o, &lit()), Stage::WhiteDwarf, "burning 0.01 L");
         // The other remnant rows keep settled() alone: the same object shedding 5 % of its mass is no planetary nebula.
         let mut o = compact_remnant();
         o.unbound = 0.05 * o.mass;
-        assert_ne!(stage_of(&o, &ignited()), Stage::PlanetaryNebula, "planetary_nebula reads settled() alone");
+        assert_ne!(stage_of(&o, &lit()), Stage::PlanetaryNebula, "planetary_nebula reads settled() alone");
     }
 
     #[test]

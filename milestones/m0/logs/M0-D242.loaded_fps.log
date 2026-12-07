@@ -1,0 +1,9 @@
+
+running 1 test
+test fps::the_whole_life_at_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=max from=drop until=stage:white_dwarf frames=162 frame_ms p50=30.76 p95=48.76 max=58.28 | p95 over 33.3 ms, slowest over 50 ms | steps_per_frame p50=4 max=8 | off_cap=0 f_target_switches=0 sim_time=7.576 life_wall_s=6.014
+SR-FPS adapter="NVIDIA GeForce RTX 5090" life frames=162 life_wall_s=6.0 sim_time=7.6 mean_speed=1.26 met=true
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 6.44s
+

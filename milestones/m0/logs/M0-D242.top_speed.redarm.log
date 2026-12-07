@@ -1,0 +1,99 @@
+==== 2026-12-07T14:36:08-05:00 top_speed · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai - one clean copy runs, and is recorded
+==== 2026-12-07T14:21:35-05:00 top_speed · clean · a fresh scratch copy of the tree
+== 2026-12-07T14:21:36-05:00 top_speed[life] · task M0-D242 · box laserax-ai :: bash tests/gpu.sh top physics the_life
+== 2026-12-07T14:21:36-05:00 top_speed[frames] · task M0-D242 · box laserax-ai :: bash tests/gpu.sh top physics max_plans
+== 2026-12-07T14:21:36-05:00 top_speed[refuse] · task M0-D242 · box laserax-ai :: bash tests/gpu.sh top physics refuses
+-- top_speed[life] · exit=0 · 832.16 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-8q2ipsox/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-8q2ipsox/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.21s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test top::the_life_at_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-TOP adapter="NVIDIA GeForce RTX 5090" rung=max from=drop until=stage:white_dwarf frames=23174 frame_ms p50=33.76 p95=48.97 max=74.92 | steps_per_frame p50=3 max=35 | off_cap=0 f_target_switches=0 sim_time=1794.328 life_wall_s=853.072 mean_speed=2.103 met=true
+SR-TOP life trail=cloud@14/t0.351,collapsing@48/t1.158,protostar@291/t4.421,main_sequence@697/t9.145,he_core@135739/t1515.969,o_burn@147849/t1632.867,si_burn@151556/t1666.218,he_shell@152827/t1677.371,si_burn@153039/t1679.217,he_shell@153343/t1681.846,si_burn@154295/t1690.036,he_shell@154343/t1690.447,iron_core@156187/t1705.966,white_dwarf@169413/t1794.328
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 820.83s
+
+
+-- top_speed[frames] · exit=0 · 846.32 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-8q2ipsox/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-8q2ipsox/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.36s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test top::max_plans_exactly_n_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-TOP adapter="NVIDIA GeForce RTX 5090" rung=max from=drop frames_only frames=60 frame_ms p50=35.33 p95=52.25 max=67.87 | steps_per_frame p50=8 max=22 | off_cap=0 f_target_switches=0 sim_time=6.018 life_wall_s=2.344 mean_speed=2.568 met=true
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 2.74s
+
+
+-- top_speed[refuse] · exit=0 · 858.05 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-8q2ipsox/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-8q2ipsox/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.70s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test top::refuses_a_software_adapter ... 
+thread 'top::refuses_a_software_adapter' (1628024) panicked at crates/sr-engine/tests/gpu/top.rs:100:53:
+G-TOP is read on a hardware card only (§5.3, R21): "llvmpipe" is a software rasteriser, refused
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 0.00s
+
+
+==== 2026-12-07T14:35:54-05:00 top_speed · plant white-dwarf-at-the-drop · a fresh scratch copy of the tree
+planted white-dwarf-at-the-drop: tests/plants/white-dwarf-at-the-drop.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-07T14:35:55-05:00 top_speed[life] · task M0-D242 · box laserax-ai :: bash tests/gpu.sh top physics the_life
+-- top_speed[life] · exit=101 · 12.61 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-8q2ipsox/arm2/crates/sr-physics)
+warning: function `hydrogen_burnt` is never used
+   --> crates/sr-physics/src/observe/stages.rs:172:4
+    |
+172 | fn hydrogen_burnt(c: &Ctx) -> bool {
+    |    ^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `DEGENERATE_AT_REST` is never used
+   --> crates/sr-physics/src/observe/stages.rs:177:7
+    |
+177 | const DEGENERATE_AT_REST: f64 = 0.9;
+    |       ^^^^^^^^^^^^^^^^^^
+
+warning: function `degenerate_at_rest` is never used
+   --> crates/sr-physics/src/observe/stages.rs:183:4
+    |
+183 | fn degenerate_at_rest(c: &Ctx) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^
+
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-8q2ipsox/arm2/crates/sr-engine)
+warning: `sr-physics` (lib) generated 3 warnings
+    Finished `release` profile [optimized] target(s) in 11.66s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test top::the_life_at_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-TOP adapter="NVIDIA GeForce RTX 5090" rung=max from=drop until=stage:white_dwarf frames=3 frame_ms p50=39.86 p95=43.49 max=43.49 | steps_per_frame p50=6 max=7 | off_cap=0 f_target_switches=0 sim_time=0.351 life_wall_s=0.117 mean_speed=3.010 met=true
+SR-TOP life trail=white_dwarf@14/t0.351
+
+thread 'top::the_life_at_max' (1628602) panicked at crates/sr-engine/tests/gpu/top.rs:95:5:
+the white dwarf at sim_time 0.351 follows no stage past main_sequence — no life (M0-D242): white_dwarf@14/t0.351
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    top::the_life_at_max
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 580 filtered out; finished in 0.85s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

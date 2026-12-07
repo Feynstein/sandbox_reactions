@@ -1,0 +1,114 @@
+==== 2026-12-07T12:17:57-05:00 top_speed · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai - one clean copy runs, and is recorded
+==== 2026-12-07T12:02:32-05:00 top_speed · clean · a fresh scratch copy of the tree
+== 2026-12-07T12:02:33-05:00 top_speed[frames] · task M0-V16-lpc · box laserax-ai :: bash tests/gpu.sh top physics max_plans
+== 2026-12-07T12:02:33-05:00 top_speed[life] · task M0-V16-lpc · box laserax-ai :: bash tests/gpu.sh top physics the_life
+== 2026-12-07T12:02:33-05:00 top_speed[refuse] · task M0-V16-lpc · box laserax-ai :: bash tests/gpu.sh top physics refuses
+-- top_speed[refuse] · exit=0 · 13.59 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-ahnwcwc6/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-ahnwcwc6/arm0/crates/sr-engine)
+warning: unused import: `std::path::PathBuf`
+  --> crates/sr-engine/tests/gpu/top.rs:18:5
+   |
+18 | use std::path::PathBuf;
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-engine` (test "gpu") generated 1 warning (run `cargo fix --test "gpu" -p sr-engine` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 13.49s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test top::refuses_a_software_adapter ... 
+thread 'top::refuses_a_software_adapter' (236741) panicked at crates/sr-engine/tests/gpu/top.rs:77:53:
+G-TOP is read on a hardware card only (§5.3, R21): "llvmpipe" is a software rasteriser, refused
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 0.00s
+
+
+-- top_speed[frames] · exit=0 · 30.98 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-ahnwcwc6/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-ahnwcwc6/arm0/crates/sr-engine)
+warning: unused import: `std::path::PathBuf`
+  --> crates/sr-engine/tests/gpu/top.rs:18:5
+   |
+18 | use std::path::PathBuf;
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-engine` (test "gpu") generated 1 warning (run `cargo fix --test "gpu" -p sr-engine` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 14.45s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test top::max_plans_exactly_n_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-TOP adapter="NVIDIA GeForce RTX 5090" rung=max from=drop frames_only frames=60 frame_ms p50=36.89 p95=52.54 max=60.59 | steps_per_frame p50=8 max=23 | off_cap=0 f_target_switches=0 sim_time=6.018 life_wall_s=2.349 mean_speed=2.562 met=true
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 2.88s
+
+
+-- top_speed[life] · exit=0 · 910.13 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-ahnwcwc6/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-ahnwcwc6/arm0/crates/sr-engine)
+warning: unused import: `std::path::PathBuf`
+  --> crates/sr-engine/tests/gpu/top.rs:18:5
+   |
+18 | use std::path::PathBuf;
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-engine` (test "gpu") generated 1 warning (run `cargo fix --test "gpu" -p sr-engine` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 13.91s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test top::the_life_at_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-TOP adapter="NVIDIA GeForce RTX 5090" rung=max from=drop until=stage:white_dwarf frames=23158 frame_ms p50=34.97 p95=49.08 max=81.93 | steps_per_frame p50=3 max=35 | off_cap=0 f_target_switches=0 sim_time=1794.328 life_wall_s=869.749 mean_speed=2.063 met=true
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 865.19s
+
+
+==== 2026-12-07T12:17:44-05:00 top_speed · plant max-half · a fresh scratch copy of the tree
+planted max-half: tests/plants/max-half.patch -> crates/sr-physics/src/time.rs
+== 2026-12-07T12:17:45-05:00 top_speed[frames] · task M0-V16-lpc · box laserax-ai :: bash tests/gpu.sh top physics max_plans
+-- top_speed[frames] · exit=101 · 11.70 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-ahnwcwc6/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-ahnwcwc6/arm1/crates/sr-engine)
+warning: unused import: `std::path::PathBuf`
+  --> crates/sr-engine/tests/gpu/top.rs:18:5
+   |
+18 | use std::path::PathBuf;
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-engine` (test "gpu") generated 1 warning (run `cargo fix --test "gpu" -p sr-engine` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 10.86s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test top::max_plans_exactly_n_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-TOP adapter="NVIDIA GeForce RTX 5090" rung=max from=drop frames_only frames=60 frame_ms p50=0.09 p95=0.14 max=2.31 | steps_per_frame p50=0 max=0 | off_cap=60 f_target_switches=0 sim_time=0.000 life_wall_s=2.000 mean_speed=0.000 met=true
+
+thread 'top::max_plans_exactly_n_max' (466458) panicked at crates/sr-engine/tests/gpu/top.rs:107:5:
+assertion `left == right` failed: at Max a frame planned other than its N_max
+  left: 60
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    top::max_plans_exactly_n_max
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 580 filtered out; finished in 0.73s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
