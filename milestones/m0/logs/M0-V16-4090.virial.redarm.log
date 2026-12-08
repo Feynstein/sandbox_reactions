@@ -1,0 +1,69 @@
+==== 2026-12-08T11:38:23-05:00 virial · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai-server - one clean copy runs, and is recorded
+==== 2026-12-08T11:31:52-05:00 virial · clean · a fresh scratch copy of the tree
+== 2026-12-08T11:31:53-05:00 virial · task M0-V16-4090 · box laserax-ai-server :: bash tests/gpu.sh virial physics
+-- virial · exit=0 · 75.20 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-6564drys/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-6564drys/arm0/crates/sr-engine)
+warning: unused import: `std::path::PathBuf`
+  --> crates/sr-engine/tests/gpu/top.rs:17:5
+   |
+17 | use std::path::PathBuf;
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-engine` (test "gpu") generated 1 warning (run `cargo fix --test "gpu" -p sr-engine` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 12.99s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test virial::the_sun_like_is_in_virial_equilibrium_20_tau_dyn_after_ignition ... SR-ADAPTER name=NVIDIA GeForce RTX 4090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=673 sim_time=8.844886 until=met
+SR-VIRIAL ignition at step 673, t 8.845, τ_dyn 1.9644; target t = 48.133 (ignition + 20 τ_dyn)
+SR-ADAPTER name=NVIDIA GeForce RTX 4090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=4064 sim_time=48.139253 until=met
+SR-ADAPTER name=NVIDIA GeForce RTX 4090 backend=Vulkan driver=NVIDIA
+SR-VIRIAL step 4064 t 48.139 (20.00 τ_dyn after ignition at step 673): K 155.5343, ∫Π dA 300835.8911, W -606932.1969 (ledger -606932.1317); 2P/|W| 0.9913 (the object's own Some(0.9912853312227996)); (2K + 2∫Π dA)/W + 1 = +0.00815 (bound 0.03)
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 62.11s
+
+
+==== 2026-12-08T11:33:08-05:00 virial · plant pressure-scale · a fresh scratch copy of the tree
+planted pressure-scale: tests/plants/pressure-scale.patch -> crates/sr-engine/shaders/hydro.wgsl
+== 2026-12-08T11:33:09-05:00 virial · task M0-V16-4090 · box laserax-ai-server :: bash tests/gpu.sh virial physics
+-- virial · exit=101 · 313.58 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-6564drys/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-6564drys/arm1/crates/sr-engine)
+warning: unused import: `std::path::PathBuf`
+  --> crates/sr-engine/tests/gpu/top.rs:17:5
+   |
+17 | use std::path::PathBuf;
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-engine` (test "gpu") generated 1 warning (run `cargo fix --test "gpu" -p sr-engine` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 13.07s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test virial::the_sun_like_is_in_virial_equilibrium_20_tau_dyn_after_ignition ... SR-ADAPTER name=NVIDIA GeForce RTX 4090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=20000 sim_time=261.651298 until=unmet
+
+thread 'virial::the_sun_like_is_in_virial_equilibrium_20_tau_dyn_after_ignition' (121858) panicked at crates/sr-engine/tests/gpu/virial.rs:233:5:
+assertion `left == right` failed: the Sun-like run to event:ignition met no end within 20000 steps (exit 2): Some("SR-HEADLESS DONE steps=20000 sim_time=261.651298 until=unmet")
+  left: 2
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    virial::the_sun_like_is_in_virial_equilibrium_20_tau_dyn_after_ignition
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 580 filtered out; finished in 300.38s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

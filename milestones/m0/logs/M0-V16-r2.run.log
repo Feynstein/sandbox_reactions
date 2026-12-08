@@ -1,0 +1,6 @@
+2026-12-08T15:33:18-05:00
+all: refused - nothing run
+=== NO-GO: --phase M0-D211: no start of M0-D211 on this box (`plan.py show M0-D211` writes it; the oldest start kept is M0-D221 (2026-11-27T08:51:35-05:00) - a start is kept while a phase may still read it, never fewer than the newest 20) - the tasks before it cannot be read from their starts: name a later first task, and say so in the report ===
+2026-12-08T15:33:19-05:00
+--- relaunch, --phase M0-D221 (M0-D211 has no start on linux-pc) ---
+2026-12-08T15:35:35-05:00

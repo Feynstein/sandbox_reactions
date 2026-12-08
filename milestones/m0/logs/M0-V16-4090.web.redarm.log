@@ -1,0 +1,288 @@
+==== 2026-12-08T13:41:25-05:00 web · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai-server - one clean copy runs, and is recorded
+==== 2026-12-08T13:41:07-05:00 web · clean · a fresh scratch copy of the tree
+== 2026-12-08T13:41:21-05:00 web[build] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[build] · exit=1 · 0.06 s
+web build: trunk not found on PATH
+=== NO-GO: trunk not found on PATH ===
+
+== 2026-12-08T13:41:21-05:00 web[ready] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[ready] · exit=1 · 0.07 s
+web ready: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:21-05:00 web[no-webgpu] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[no-webgpu] · exit=1 · 0.06 s
+web no-webgpu: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:21-05:00 web[preset] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[preset] · exit=1 · 0.10 s
+web preset: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[ready-held] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[ready-held] · exit=1 · 0.05 s
+web ready-held: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[calibration] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[calibration] · exit=1 · 0.08 s
+web calibration: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+==== 2026-12-08T13:41:07-05:00 web · plant web-no-gpu-check · a fresh scratch copy of the tree
+planted web-no-gpu-check: tests/plants/web-no-gpu-check.patch -> web/index.html
+== 2026-12-08T13:41:22-05:00 web[build] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[build] · exit=1 · 0.06 s
+web build: trunk not found on PATH
+=== NO-GO: trunk not found on PATH ===
+
+== 2026-12-08T13:41:22-05:00 web[ready] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[ready] · exit=1 · 0.03 s
+web ready: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[no-webgpu] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[no-webgpu] · exit=1 · 0.03 s
+web no-webgpu: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[preset] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[preset] · exit=1 · 0.03 s
+web preset: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[ready-held] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[ready-held] · exit=1 · 0.03 s
+web ready-held: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[calibration] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[calibration] · exit=1 · 0.03 s
+web calibration: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+==== 2026-12-08T13:41:07-05:00 web · plant web-autoload · a fresh scratch copy of the tree
+planted web-autoload: tests/plants/web-autoload.patch -> web/Trunk.toml
+== 2026-12-08T13:41:21-05:00 web[build] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[build] · exit=1 · 0.08 s
+web build: trunk not found on PATH
+=== NO-GO: trunk not found on PATH ===
+
+== 2026-12-08T13:41:22-05:00 web[ready] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[ready] · exit=1 · 0.05 s
+web ready: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[no-webgpu] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[no-webgpu] · exit=1 · 0.03 s
+web no-webgpu: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[preset] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[preset] · exit=1 · 0.07 s
+web preset: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[ready-held] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[ready-held] · exit=1 · 0.06 s
+web ready-held: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[calibration] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[calibration] · exit=1 · 0.03 s
+web calibration: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+==== 2026-12-08T13:41:07-05:00 web · plant never-ready · a fresh scratch copy of the tree
+planted never-ready: tests/plants/never-ready.patch -> crates/sr-app/src/web.rs
+== 2026-12-08T13:41:22-05:00 web[build] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[build] · exit=1 · 0.05 s
+web build: trunk not found on PATH
+=== NO-GO: trunk not found on PATH ===
+
+== 2026-12-08T13:41:22-05:00 web[ready] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[ready] · exit=1 · 0.06 s
+web ready: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[no-webgpu] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[no-webgpu] · exit=1 · 0.07 s
+web no-webgpu: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[preset] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[preset] · exit=1 · 0.03 s
+web preset: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[ready-held] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[ready-held] · exit=1 · 0.03 s
+web ready-held: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[calibration] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[calibration] · exit=1 · 0.07 s
+web calibration: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+==== 2026-12-08T13:41:07-05:00 web · plant smoke-no-sandbox · a fresh scratch copy of the tree
+planted smoke-no-sandbox: tests/plants/smoke-no-sandbox.patch -> web/smoke.mjs
+== 2026-12-08T13:41:21-05:00 web[build] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[build] · exit=1 · 0.05 s
+web build: trunk not found on PATH
+=== NO-GO: trunk not found on PATH ===
+
+== 2026-12-08T13:41:21-05:00 web[ready] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[ready] · exit=1 · 0.06 s
+web ready: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:21-05:00 web[no-webgpu] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[no-webgpu] · exit=1 · 0.05 s
+web no-webgpu: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[preset] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[preset] · exit=1 · 0.09 s
+web preset: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[ready-held] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[ready-held] · exit=1 · 0.06 s
+web ready-held: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[calibration] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[calibration] · exit=1 · 0.07 s
+web calibration: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+==== 2026-12-08T13:41:07-05:00 web · plant web-no-port-range · a fresh scratch copy of the tree
+planted web-no-port-range: tests/plants/web-no-port-range.patch -> tools/pb/launch.json
+== 2026-12-08T13:41:22-05:00 web[build] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[build] · exit=1 · 0.07 s
+web build: trunk not found on PATH
+=== NO-GO: trunk not found on PATH ===
+
+== 2026-12-08T13:41:22-05:00 web[ready] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[ready] · exit=1 · 0.06 s
+web ready: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[no-webgpu] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[no-webgpu] · exit=1 · 0.06 s
+web no-webgpu: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[preset] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[preset] · exit=1 · 0.03 s
+web preset: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[ready-held] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[ready-held] · exit=1 · 0.03 s
+web ready-held: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[calibration] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[calibration] · exit=1 · 0.06 s
+web calibration: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+==== 2026-12-08T13:41:07-05:00 web · plant web-port-ignored · a fresh scratch copy of the tree
+planted web-port-ignored: tests/plants/web-port-ignored.patch -> tests/web/check.sh
+== 2026-12-08T13:41:22-05:00 web[build] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[build] · exit=1 · 0.09 s
+web build: trunk not found on PATH
+=== NO-GO: trunk not found on PATH ===
+
+== 2026-12-08T13:41:22-05:00 web[ready] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[ready] · exit=1 · 0.08 s
+web ready: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[no-webgpu] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[no-webgpu] · exit=1 · 0.07 s
+web no-webgpu: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[preset] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[preset] · exit=1 · 0.07 s
+web preset: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[ready-held] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[ready-held] · exit=1 · 0.03 s
+web ready-held: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[calibration] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[calibration] · exit=1 · 0.03 s
+web calibration: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+==== 2026-12-08T13:41:07-05:00 web · plant web-port-literal · a fresh scratch copy of the tree
+planted web-port-literal: tests/plants/web-port-literal.patch -> tools/pb/launch.json
+== 2026-12-08T13:41:22-05:00 web[build] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[build] · exit=1 · 0.03 s
+web build: trunk not found on PATH
+=== NO-GO: trunk not found on PATH ===
+
+== 2026-12-08T13:41:22-05:00 web[ready] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[ready] · exit=1 · 0.03 s
+web ready: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[no-webgpu] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[no-webgpu] · exit=1 · 0.03 s
+web no-webgpu: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[preset] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[preset] · exit=1 · 0.03 s
+web preset: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[ready-held] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[ready-held] · exit=1 · 0.03 s
+web ready-held: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:22-05:00 web[calibration] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[calibration] · exit=1 · 0.03 s
+web calibration: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+==== 2026-12-08T13:41:22-05:00 web · plant web-stop-lost · a fresh scratch copy of the tree
+planted web-stop-lost: tests/plants/web-stop-lost.patch -> tests/web/check.sh
+== 2026-12-08T13:41:24-05:00 web[build] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[build] · exit=1 · 0.06 s
+web build: trunk not found on PATH
+=== NO-GO: trunk not found on PATH ===
+
+== 2026-12-08T13:41:24-05:00 web[ready] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[ready] · exit=1 · 0.12 s
+web ready: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:24-05:00 web[no-webgpu] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[no-webgpu] · exit=1 · 0.12 s
+web no-webgpu: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:24-05:00 web[preset] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[preset] · exit=1 · 0.12 s
+web preset: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:24-05:00 web[ready-held] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[ready-held] · exit=1 · 0.07 s
+web ready-held: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+
+== 2026-12-08T13:41:24-05:00 web[calibration] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[calibration] · exit=1 · 0.06 s
+web calibration: trunk not found on PATH (this arm's build, reused)
+=== NO-GO: trunk not found on PATH (this arm's build, reused) ===
+

@@ -272,8 +272,14 @@ fn iron_core() -> (std::path::PathBuf, sr_engine::dump::Dump) {
     (bin, dump)
 }
 
-/// The Massive preset from the iron-core dump at Max, the slow-down on, frame by frame (`bench::execute_traced`: the clock, the
-/// frames, the latch's controller, the report read back), until the first frame the latch cuts and one frame after it.
+/// The cost per step the clock is given in the contract case (M0-D244): N_max = ⌊(1000 / 30 − R_reserve) / c_step⌋ is then ≥ 100
+/// at any reserve the calibration holds, on any card and under any load — on a card whose own c_step was over ≈ 15 ms the
+/// frame's N_max was 1 and the latch, firing on its only step, had nothing to cut. The steps and the cut are the card's own.
+const PINNED_STEP_MS: f64 = 0.25;
+
+/// The Massive preset from the iron-core dump at Max, the slow-down on, frame by frame (`bench::execute_traced_pinned`: the clock
+/// with c_step pinned, the frames, the latch's controller, the report read back), until the first frame the latch cuts and one
+/// frame after it.
 #[test]
 fn the_latch_cuts_the_frame_at_the_first_n_fe_step_and_the_next_runs_at_a_tenth_with_the_banner() {
     use sr_engine::bench;
@@ -282,13 +288,14 @@ fn the_latch_cuts_the_frame_at_the_first_n_fe_step_and_the_next_runs_at_a_tenth_
     let out = std::env::temp_dir().join(format!("sr-latch-{}", std::process::id()));
     let argv: Vec<String> = [
         "--scene", "preset:massive", "--rung", "max", "--slowdown", "on", "--load-dump", dump_path.to_str().unwrap(),
-        "--frames", "400", "--adapter", &device().info.name, "--out", out.to_str().unwrap(),
+        "--frames", "40", "--adapter", &device().info.name, "--out", out.to_str().unwrap(),
     ]
     .map(String::from)
     .to_vec();
     let args = bench::parse_args(&argv).unwrap();
-    // 60 steps on: the collapse event is 32 steps past the dump, the frame after the cut is one more at ×0.1.
-    let (run, _, traces) = bench::execute_traced(&args, Some(dump.step + 60)).unwrap_or_else(|f| panic!("bench: exit {} {}", f.code, f.line));
+    // The frame after the first (planned at N_max 1, before any cost is read back) plans N_max steps: the collapse event is 32
+    // steps past the dump, so the latch fires inside it; the frame after the cut is one more at ×0.1.
+    let (run, _, traces) = bench::execute_traced_pinned(&args, Some(dump.step + 60), Some(PINNED_STEP_MS)).unwrap_or_else(|f| panic!("bench: exit {} {}", f.code, f.line));
     let cut = traces.iter().position(|t| t.latch_fired.is_some()).expect("the latch never fired in 60 steps from the iron core");
     let (t, steps_before) = (traces[cut], traces[..cut].iter().map(|t| u64::from(t.steps_run)).sum::<u64>());
     println!("frames {}, cut at frame {cut}: {t:?}, steps run before it {steps_before}; planned {:?}", run.records.len(), traces.iter().map(|t| t.planned).collect::<Vec<_>>());
@@ -298,6 +305,7 @@ fn the_latch_cuts_the_frame_at_the_first_n_fe_step_and_the_next_runs_at_a_tenth_
     assert!(dump.step + steps_before + u64::from(t.latch_fired.unwrap()) > dump.step, "N_Fe on at the dump's step");
     assert!(steps_before > 0 || t.latch_fired.unwrap() > 1, "N_Fe was already converting at the dump's step");
     assert_eq!(t.latch_fired, Some(t.steps_run), "no step runs after the first N_Fe step within the frame");
+    assert!(t.planned >= 2, "the cut frame was planned {} step(s): a cut needs a frame planned past its first step", t.planned);
     assert!(t.steps_run < t.planned, "the cut frame was planned whole ({} steps) and ran {}", t.planned, t.steps_run);
     assert_eq!(t.steps_begun, dump.step + steps_before + u64::from(t.steps_run), "the step count after the cut");
     // The next frame: ×0.1, the core collapse banner, no longer at Max.

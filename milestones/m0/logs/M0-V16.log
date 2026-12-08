@@ -690,3 +690,274 @@ Mon Dec  7 10:29:53 AM EST 2026
 linux-pc-only scopes: ['toolchain', 'desktop', 'web', 'capture', 'measure_ui']
 lint: checks=1003 failed=0 warnings=3 · blocks=490 · flow_rows=490 · verify_fences=2 · history=0 · flow=per-task · header=613/600 · pipeline=9/60 · budgets=Rules · plan=3934/4000 · ladder=8 
 === GO ===
+
+## session 4 — Tue Dec  8 08:08:53 AM EST 2026 — linux-pc, model=claude-opus-5-5 level=xhigh (rung_record.py now)
+probe: loop_times.jsonl M0-V16-lpc records; ssh read-back of laserax-ai-server (read-only)
+08:09:07 ssh read-back: steps.txt, run.done, tmux ls, tail of M0-V16-4090.server.log
+08:09:16 ssh read-back 2: run.done, tmux capture-pane, pgrep verify.py, nvidia-smi, M0-V16-4090 records, its logs
+08:09:31 ssh read-back 3: .progress, M0-V16-4090 records, touch.redarm part
+08:09:49 ssh read-back 4: last === line of each M0-V16-4090.*.log
+08:09:55 ssh read-back 5: tails of stages/endings/touch/age/conservation/squeeze/fit/virial/thermostat logs + test result lines of all
+08:10:02 ssh read-back 6: latch, thermostat failure text; warp and desktop tails
+08:12:34 rsync (pull, read-only on the server) M0-V16-4090* logs -> scratchpad/srv4090
+08:35:55 R22 write (the lead 2026-12-08): verify.json thermostat cmd += ' the_graders', expected 2 -> 1; run: python3 tools/pb/verify.py thermostat --task M0-V16
+exit=0
+08:35:59 run: python3 tools/pb/verify.py toolchain --task M0-V16-lpc (the linux-pc half's missing scope)
+exit=0
+08:42:14 ssh read-back 7: the M0-V16-4090 redarm records' scope detail; .progress
+08:42:45 quiet rung run on the RTX 5090 (the lead's 15:23 run under its own 6-case load): python3 tools/pb/verify.py fps --case rungs --task M0-V16-lpc
+before:
+0, NVIDIA GeForce RTX 5090, 0 %, 145 MiB
+1, Quadro RTX 4000, 71 %, 3234 MiB
+3.51 1.79 1.35 9/3929 3397904
+exit=0; after:
+0, NVIDIA GeForce RTX 5090, 0 %, 145 MiB
+1, Quadro RTX 4000, 64 %, 3186 MiB
+3.51 1.79 1.35 2/3939 3397920
+08:42:51 the same with --force
+0, NVIDIA GeForce RTX 5090, 0 %
+1, Quadro RTX 4000, 53 %
+3.46 1.81 1.36 2/3574 3397974
+exit=1; after:
+0, NVIDIA GeForce RTX 5090, 0 %
+1, Quadro RTX 4000, 35 %
+3.46 1.81 1.36 2/3524 3397983
+08:43:06 python3 tools/pb/verify.py fps --case rungs --force --task M0-V16-lpc-r2 (fresh id, the harness's own)
+0, NVIDIA GeForce RTX 5090, 0 %
+1, Quadro RTX 4000, 69 %
+4.59 2.14 1.48 8/3295 3399381
+exit=0; after:
+0, NVIDIA GeForce RTX 5090, 2 %
+1, Quadro RTX 4000, 72 %
+4.73 2.67 1.71 7/3321 3407150
+08:51:41 session 4 end: 4 D's filed (M0-D243–D246), verify.json thermostat R22 write, register and handoff written, flag to M0-V17 (O7); server run still in step 4 (touch arm)
+15:12:40 session 5 start (2026-12-08, linux-pc): rung_record now → model=claude-opus-5-5 level=xhigh plugin=installed (the heading's rung); M0-D243–D246 DONE; loop_times.jsonl: 0 records under M0-V16-r2, no M0-V16-r2.* log; local pgrep: only weld_ai_training's verify.py --all --force --task M2-TR1 (load 23.14/18.73/12.54, 32 cpus); RTX 5090 0 % 54 MiB, Quadro 0 % 581 MiB
+15:12:40 probe: ssh laserax-ai-server read-only — steps.txt, run.done, tmux ls, server.log tail
+4 verify_all exit=1 90892s 2026-12-08T11:38:23-0500
+5 redarm_moved exit=1 12219s 2026-12-08T15:02:02-0500
+-rw-rw-r-- 1 ybelanger ybelanger 25 2026-12-08_15:02:02 build/m0-v16-4090/run.done
+m0v16: 1 windows (created Mon Dec  7 10:23:31 2026)
+  redarm web: clean: web[build]: 1 failed; web[build]: its own verdict NO-GO: trunk not found on PATH; web[ready]: 1 failed; web[ready]: its own verdict NO-GO: trunk not found on PATH (this arm's build, reused); web[no-webgpu]: 1 failed; web[no-webgpu]: its own verdict NO-GO: trunk not found on PATH
+moved: 91 of 99 armed scopes, plants RED 256, GREEN 0, ERROR 0 · 12214.14 s · box laserax-ai-server
+=== NO-GO: redarm toolchain: clean: toolchain[trunk]: 1 failed; toolchain[trunk]: its own verdict NO-GO: trunk not found on PATH - red with no plant, so a red plant would prove nothing; the plants are not counted; redarm thermostat: clean: 1 failed - red with no plant, so a red plant would prove not
+=== step 5 redarm_moved end exit=1 (12219 s) · 2026-12-08T15:02:02-0500
+=== M0-V16 server run end · 2026-12-08T15:02:02-0500
+Tue Dec  8 03:12:40 PM EST 2026
+NVIDIA GeForce RTX 3060, 0 %, 17 MiB
+NVIDIA GeForce RTX 4090, 0 %, 17 MiB
+15:12:53 probe: server.log verdict lines of steps 4–5 (read-only)
+202:tools_selftest · plant redarm-stale-record (case verify) · RED (proven: tools_selftest[verify]: 1 failed; tools_selftest[verify]: its own verdict NO-GO: 5 check(s) failed) · re-armed: (b) its red at M0-V15 2026-11-24T12:10:41-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+203:tools_selftest · plant progress-step (case verify) · RED (proven: tools_selftest[verify]: 1 failed; tools_selftest[verify]: its own verdict NO-GO: 3 check(s) failed) · re-armed: (a) no red proof yet
+205:toolchain · clean · NO-GO
+208:build · plant build-wasm-only · RED (proven: build[wasm]: 1 failed; build[wasm]: its own verdict NO-GO: cargo check --target wasm32-unknown-unknown failed) · re-armed: (b) its red at M0-V15 2026-11-26T02:25:56-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+323:fps · owed on laserax-ai (this box: laserax-ai-server) - swept there, never NO-GO here
+324:top_speed · owed on laserax-ai (this box: laserax-ai-server) - swept there, never NO-GO here
+326:thermostat · clean · NO-GO
+460:latch · clean · NO-GO
+485:boot · plant scene-refuse · RED (proven: 1 failed; its own verdict NO-GO: launch.py smoke headless-boot did not end GO) · re-armed: (b) its red at M0-V15 2026-11-26T09:41:53-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+486:boot · plant git-dirty-mark-dropped · RED (proven: 1 failed; its own verdict NO-GO: summary.json git is "2714c34" with a source changed, expected "2714c34-dirty") · re-armed: (b) its red at M0-V15 2026-11-26T09:41:53-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+489:desktop · plant port-handover-early · RED (proven: desktop[race]: 1 failed; desktop[race]: its own verdict NO-GO: game-xvfb, started straight behind the hand-over, did not) · re-armed: (a) no red proof yet
+490:desktop · plant status-never-ready · RED (proven: desktop[window]: 1 failed; desktop[window]: its own verdict NO-GO: launch.py smoke game-xvfb did not end GO; desktop[lau) · re-armed: (a) no red proof yet
+491:desktop · plant launcher-no-stop · RED (proven: desktop[launcher]: 1 failed; desktop[launcher]: its own verdict NO-GO: the launcher did not stop game-xvfb) · re-armed: (a) no red proof yet
+492:desktop · plant launcher-stop-all · RED (proven: desktop[launcher]: 1 failed; desktop[launcher]: its own verdict NO-GO: the launcher stopped a service it did not start () · re-armed: (a) no red proof yet
+493:desktop · plant launcher-decoy-left · RED (proven: desktop[launcher]: 1 failed; desktop[launcher]: its own verdict NO-GO: the decoy web server on 47840 (pid 228552) still ) · re-armed: (a) no red proof yet
+494:desktop · plant launcher-start-ignored · RED (proven: desktop[launcher]: 1 failed; desktop[launcher]: its own verdict NO-GO: the launcher never said the game did not start) · re-armed: (a) no red proof yet
+495:desktop · plant port-no-fallback · RED (proven: desktop[port-taken]: 1 failed; desktop[port-taken]: its own verdict NO-GO: port-taken: the game failed: SR-ERROR --statu) · re-armed: (a) no red proof yet
+496:desktop · plant world-not-drawn · RED (proven: desktop[world]: 1 failed; desktop[world]: its own verdict NO-GO: the world is not in the window) · re-armed: (a) no red proof yet
+498:web · clean · NO-GO
+501:capture · plant capture-no-captions · RED (proven: capture[smoke]: 1 failed; capture[smoke]: its own verdict NO-GO: the captures do not match §3.3; capture[actions]: 1 fai) · re-armed: (a) no red proof yet
+502:capture · plant capture-edge-ignored · RED (proven: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the top bar of edge-leave is the same as edge's: th) · re-armed: (a) no red proof yet
+503:capture · plant capture-paint-ignored · RED (proven: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the world's upper-left corner of paint differs from) · re-armed: (a) no red proof yet
+504:capture · plant capture-star-panel-blank · RED (proven: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the right panel of select holds 3835 lit pixels, st) · re-armed: (a) no red proof yet
+505:capture · plant capture-hover-ignored · RED (proven: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the right panel of hover is the same as select's: t) · re-armed: (a) no red proof yet
+506:capture · plant capture-hover-off-world · RED (proven: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the right panel of hover-outside holds 10157 lit pi) · re-armed: (a) no red proof yet
+507:capture · plant capture-glow-white-ignored · RED (proven: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the world of star-glow-white is the same as star-gl) · re-armed: (a) no red proof yet
+508:capture · plant capture-zoom-ignored · RED (proven: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the world of star-zoom is the same as star-heat-fit) · re-armed: (a) no red proof yet
+509:capture · plant capture-preset-at-ignored · RED (proven: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the dropped star spans x 532..548, y 136..152 px (c) · re-armed: (a) no red proof yet
+512:measure_ui · plant measure-no-write · RED (proven: measure_ui[run]: 1 failed; measure_ui[run]: its own verdict NO-GO: the copy does not hold p95 + 0.5 and nothing else new) · re-armed: (a) no red proof yet
+515:licences · plant gpl-dep · RED (proven: licences[cargo-native]: 1 failed; licences[cargo-native]: its own verdict NO-GO: 1 package(s) outside the G-LIC list: _g) · re-armed: (b) its red at M0-V15 2026-11-26T09:41:54-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+550:calibrate_status · plant calibrate-status-one-short · RED (proven: 6 failed; its own verdict NO-GO: 6 case(s) failed) · re-armed: (b) a function plant with no `targets` whose red at M0-V15 2026-11-26T10:16:05-05:00 recorded no files it changed - no proof · reach recorded, not declared: tools/calibrate_status.py
+551:calibrate_status · plant calibrate-status-wrong-stage · RED (proven: 1 failed; its own verdict NO-GO: 1 case(s) failed) · re-armed: (b) its red at M0-V15 2026-11-26T10:16:05-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+552:calibrate_status · plant calibrate-status-continued-total-steps · RED (proven: 1 failed; its own verdict NO-GO: 1 case(s) failed) · re-armed: (b) its red at M0-V15 2026-11-26T10:16:05-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+553:calibrate_status · plant calibrate-status-flat-stale · RED (proven: 2 failed; its own verdict NO-GO: 2 case(s) failed) · re-armed: (b) a function plant with no `targets` whose red at M0-V15 2026-11-26T10:16:05-05:00 recorded no files it changed - no proof · reach recorded, not declared: tools/calibrate_status.py
+642:  redarm toolchain: clean: toolchain[trunk]: 1 failed; toolchain[trunk]: its own verdict NO-GO: trunk not found on PATH - red with no plant, so a red plant would prove nothing; the plants are not counted
+645:  redarm web: clean: web[build]: 1 failed; web[build]: its own verdict NO-GO: trunk not found on PATH; web[ready]: 1 failed; web[ready]: its own verdict NO-GO: trunk not found on PATH (this arm's build, reused); web[no-webgpu]: 1 failed; web[no-webgpu]: its own verdict NO-GO: trunk not found on PATH (this arm's build, reused); web[preset]: 1 failed; web[preset]: its own verdict NO-GO: trunk not found on PATH (this arm's build, reused); web[ready-held]: 1 failed; web[ready-held]: its own verdict NO-GO: trunk not found on PATH (this arm's build, reused); web[calibration]: 1 failed; web[calibration]: its own verdict NO-GO: trunk not found on PATH (this arm's build, reused) - red with no plant, so a red plant would prove nothing; the plants are not counted
+646:moved: 91 of 99 armed scopes, plants RED 256, GREEN 0, ERROR 0 · 12214.14 s · box laserax-ai-server
+647:=== NO-GO: redarm toolchain: clean: toolchain[trunk]: 1 failed; toolchain[trunk]: its own verdict NO-GO: trunk not found on PATH - red with no plant, so a red plant would prove nothing; the plants are not counted; redarm thermostat: clean: 1 failed - red with no plant, so a red plant would prove nothing; the plants are not counted; redarm latch: clean: 1 failed - red with no plant, so a red plant w... ===
+648:=== step 5 redarm_moved end exit=1 (12219 s) · 2026-12-08T15:02:02-0500
+649:=== M0-V16 server run end · 2026-12-08T15:02:02-0500
+649 milestones/m0/logs/M0-V16-4090.server.log
+203
+100
+7:=== step 1 build skipped (START=4) · 2026-12-07T10:09:45-0500
+8:=== step 2 probe_3060 skipped (START=4) · 2026-12-07T10:09:45-0500
+9:=== step 3 probe_4090 skipped (START=4) · 2026-12-07T10:09:45-0500
+10:=== step 4 verify_all start · 2026-12-07T10:09:45-0500
+17:=== step 1 build skipped (START=4) · 2026-12-07T10:19:05-0500
+18:=== step 2 probe_3060 skipped (START=4) · 2026-12-07T10:19:05-0500
+19:=== step 3 probe_4090 skipped (START=4) · 2026-12-07T10:19:05-0500
+20:=== step 4 verify_all start · 2026-12-07T10:19:05-0500
+27:=== step 1 build skipped (START=4) · 2026-12-07T10:23:31-0500
+28:=== step 2 probe_3060 skipped (START=4) · 2026-12-07T10:23:31-0500
+29:=== step 3 probe_4090 skipped (START=4) · 2026-12-07T10:23:31-0500
+30:=== step 4 verify_all start · 2026-12-07T10:23:31-0500
+191:=== step 4 verify_all end exit=1 (90892 s) · 2026-12-08T11:38:23-0500
+192:=== step 5 redarm_moved start · 2026-12-08T11:38:23-0500
+648:=== step 5 redarm_moved end exit=1 (12219 s) · 2026-12-08T15:02:02-0500
+ui_legend · plant legend-pick-linear · RED (proven: 2 failed) · re-armed: (b) its red at M0-V15 2026-11-26T10:47:11-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 4 plants · 4 red · 0 vouched · 0 green · 0 errors · scope ui_legend · 37.59 s · 1 arm(s) at a time · box laserax-ai-server · log milestones/m0/logs/M0-V16-4090.ui_legend.redarm.log
+ui_zoom · clean · GO
+ui_zoom · plant zoom-cell-drifts · RED (proven: 1 failed) · re-armed: (b) its red at M0-V15 2026-11-26T10:47:18-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope ui_zoom · 14.71 s · 1 arm(s) at a time · box laserax-ai-server · log milestones/m0/logs/M0-V16-4090.ui_zoom.redarm.log
+ui_remnant · clean · GO
+ui_remnant · plant remnant-ring-unzoomed · RED (proven: 2 failed) · re-armed: (b) its red at M0-V15 2026-11-26T10:47:24-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope ui_remnant · 14.98 s · 1 arm(s) at a time · box laserax-ai-server · log milestones/m0/logs/M0-V16-4090.ui_remnant.redarm.log
+ui_inspect · clean · GO
+ui_inspect · plant inspect-mix-four · RED (proven: 1 failed) · re-armed: (b) its red at M0-V15 2026-11-26T10:47:31-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope ui_inspect · 14.76 s · 1 arm(s) at a time · box laserax-ai-server · log milestones/m0/logs/M0-V16-4090.ui_inspect.redarm.log
+FAILED:
+  redarm toolchain: clean: toolchain[trunk]: 1 failed; toolchain[trunk]: its own verdict NO-GO: trunk not found on PATH - red with no plant, so a red plant would prove nothing; the plants are not counted
+  redarm thermostat: clean: 1 failed - red with no plant, so a red plant would prove nothing; the plants are not counted
+  redarm latch: clean: 1 failed - red with no plant, so a red plant would prove nothing; the plants are not counted
+  redarm web: clean: web[build]: 1 failed; web[build]: its own verdict NO-GO: trunk not found on PATH; web[ready]: 1 failed; web[ready]: its own verdict NO-GO: trunk not found on PATH (this arm's build, reused); web[no-webgpu]: 1 failed; web[no-webgpu]: its own verdict NO-GO: trunk not found on PATH (this arm's build, reused); web[preset]: 1 failed; web[preset]: its own verdict NO-GO: trunk not fo
+ALL: {'seconds': 21600.894, 'verdict': 'NO-GO', 'loop_seconds': 69288.332}
+Counter({'redarm': 99, 'all': 1})
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope squeeze · 1841.30 s · 1 arm(s) at a time · box laserax-ai-server · log milestones/m0/logs/M0-V16-4090.squeeze.redarm.log
+stages · clean · GO
+stages · plant stage-hold-one · RED (proven: stages[massive]: 1 failed; stages[sun]: 1 failed; stages[giant]: 1 failed) · re-armed: (b) its red at M0-V15 2026-11-24T15:08:10-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+stages · plant stage-hold-long · RED (proven: stages[massive]: 1 failed; stages[giant]: 1 failed) · re-armed: (b) its red at M0-V15 2026-11-24T15:08:10-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 2 plants · 2 red · 0 vouched · 0 green · 0 errors · scope stages · 8311.59 s · 1 arm(s) at a time · box laserax-ai-server · log milestones/m0/logs/M0-V16-4090.stages.redarm.log
+thermostat · plants not armed: the claim's own run of it is NO-GO on these bytes
+touch · clean · GO
+touch · plant edit-ignored · RED (proven: 2 failed) · re-armed: (b) its red at M0-V15 2026-11-26T05:02:02-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope touch · 15841.23 s · 1 arm(s) at a time · box laserax-ai-server · log milestones/m0/logs/M0-V16-4090.touch.redarm.log
+virial · clean · GO
+virial · plant pressure-scale · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope virial · 391.41 s · 1 arm(s) at a time · box laserax-ai-server · log milestones/m0/logs/M0-V16-4090.virial.redarm.log
+flags: M0-V16-4090 is no block of a plan under milestones/ - no Deliver and no type to read them against
+phase: 41 task(s) from M0-D211's start 2026-11-26T13:58:19-05:00 to M0-V16-4090's start 2026-12-07T10:09:45-05:00 · 133 path(s) moved, read from the tasks' starts - M0-D211 5, M0-D215 4, M0-D217 3, M0-D220 6, M0-D221 4, M0-D222 2, M0-D223 6, M0-D224 4, M0-D225 7, M0-D226 7, M0-D227 9, M0-T99b 3, M0-T99b-r2 3, M0-T99b-lpc 3, M0-D228 13, M0-TM21 2, M0-D229 3, M0-D230 8, M0-D231 6, M0-D232 7, M0-T100 7, M0-T101 9, M0-TE-V13 5, M0-TH-adopt-b 27, M0-D233 6, M0-D236 11, M0-D235 2, M0-D234 15, M0-T108 6, M0-T109 12, M0-T124 4, M0-T110 8, M0-T111 7, M0-T112 7, M0-T113 7, M0-T115 4, M0-V16 3, M0-D237 6, M0-D238 6, M0-D239 7, M0-V16-srv 1
+phase red: latch · reaches M0-D211 (tests/gpu.sh) · reaches M0-D224 (crates/sr-engine/tests/gpu/observe.rs) · reaches M0-D226 (crates/sr-engine/tests/gpu/conservation.rs) · reaches M0-D227 (crates/sr-physics/src/observe/stages.rs) · reaches M0-T99b-lpc (crates/sr-engine/tests/gpu/fit.rs) · reaches M0-D228 (crates/sr-engine/src/watch.rs, crates/sr-physics/src/observe/age.rs, crates/sr-physics/src/observe/stages.rs) · reaches M0-D229 (crates/sr-engine/tests/gpu/age.rs) · reaches M0-D230 (crates/sr-engine/tests/gpu/age.rs) · reaches M0-D231 (crates/sr-engine/src/watch.rs, crates/sr-physics/src/observe/tracker.rs) · reaches M0-D232 (crates/sr-engine/tests/gpu/age.rs) · reaches M0-T100
+phase red: thermostat · reaches M0-D211 (tests/gpu.sh) · reaches M0-T101 (crates/sr-engine/tests/gpu/thermostat.rs, tests/plants/burn-heat-to-ledger.patch, `thermostat`'s manifest entry) · reaches M0-D234 (crates/sr-engine/tests/gpu/thermostat.rs) - one D per red above the V, naming the task
+phase red: toolchain · reaches M0-D233 (`toolchain`'s manifest entry) - one D per red above the V, naming the task
+phase red: warp · reaches M0-D211 (tests/gpu.sh) · reaches M0-D224 (crates/sr-engine/tests/gpu/observe.rs) · reaches M0-D226 (crates/sr-engine/tests/gpu/conservation.rs) · reaches M0-D227 (crates/sr-physics/src/observe/stages.rs) · reaches M0-T99b-lpc (crates/sr-engine/tests/gpu/fit.rs) · reaches M0-D228 (crates/sr-engine/src/watch.rs, crates/sr-physics/src/observe/age.rs, crates/sr-physics/src/observe/stages.rs) · reaches M0-D229 (crates/sr-engine/tests/gpu/age.rs) · reaches M0-D230 (crates/sr-engine/tests/gpu/age.rs) · reaches M0-D231 (crates/sr-engine/src/watch.rs, crates/sr-physics/src/observe/tracker.rs) · reaches M0-D232 (crates/sr-engine/tests/gpu/age.rs) · reaches M0-T100 
+phase red: web · reaches M0-D224 (crates/sr-engine/tests/gpu/observe.rs) · reaches M0-D226 (crates/sr-engine/tests/gpu/conservation.rs) · reaches M0-D227 (crates/sr-physics/src/observe/stages.rs) · reaches M0-T99b-lpc (crates/sr-engine/tests/gpu/fit.rs) · reaches M0-D228 (crates/sr-app/src/ui/right.rs, crates/sr-engine/src/watch.rs, crates/sr-physics/src/observe/age.rs ...) · reaches M0-D229 (crates/sr-engine/tests/gpu/age.rs) · reaches M0-D230 (crates/sr-engine/tests/gpu/age.rs) · reaches M0-D231 (crates/sr-engine/src/watch.rs, crates/sr-physics/src/observe/tracker.rs) · reaches M0-D232 (crates/sr-engine/tests/gpu/age.rs) · reaches M0-T100 (crates/sr-engine/tests/gpu/main.rs, crat
+logs: milestones/m0/logs/M0-V16-4090.<scope>.log · record: loop_times.jsonl · tree 255ec370c6a7+d31f3bb9cbe5
+anchor: 1169 path×scope entries moved by this run
+anchor: 319 paths checked · 536 skipped (3 classes) · 184 never checked · 0 stale · 10 unclassified · 2 owed · 505 covered of 1051 visible
+uncommitted: 645 path(s) not committed (481 changed, 164 untracked)
+FAILED:
+  toolchain: toolchain[trunk]: 1 failed; toolchain[trunk]: its own verdict NO-GO: trunk not found on PATH · log milestones/m0/logs/M0-V16-4090.toolchain.log
+  thermostat: 1 failed · log milestones/m0/logs/M0-V16-4090.thermostat.log
+  latch: 1 failed · log milestones/m0/logs/M0-V16-4090.latch.log
+  warp: timed out after 900 s; 0 case(s) < expected 5 · log milestones/m0/logs/M0-V16-4090.warp.log
+  web: web[build]: 1 failed; web[build]: its own verdict NO-GO: trunk not found on PATH; web[ready]: 1 failed; web[ready]: its own verdict NO-GO: trunk not found on PATH; web[no-webgpu]: 1 failed; web[no-webgpu]: its own verdict NO-GO: trunk not found on PATH; web[preset]: 1 failed; web[preset]: its own verdict NO-GO: trunk not found on PATH; web[ready-held]: 1 failed; web[ready-held]: its own verdict NO-GO: trunk not found on PATH; web[calibration]: 1 failed; web[calibration]: its own verdict NO-GO: trunk not found on PATH · log milestones/m0/logs/M0-V16-4090.web.log
+  phase: .pb-backup/2026-11-30/tools/pb/capture_web.mjs moved by M0-TH-adopt-b - no scope's `paths` match it and no skip class names it: a path the phase left unchecked
+  phase: .pb-backup/2026-11-30/tools/pb/content_gate.py moved by M0-TH-adopt-b - no scope's `paths` match it and no skip class names it: a path the phase left unchecked
+  phase: .pb-backup/2026-11-30/tools/pb/launch.py moved by M0-TH-adopt-b - no scope's `paths` match it and no skip class names it: a path the phase left unchecked
+  phase: .pb-backup/2026-11-30/tools/pb/plan.py moved by M0-TH-adopt-b - no scope's `paths` match it and no skip class names it: a path the phase left unchecked
+  phase: .pb-backup/2026-11-30/tools/pb/review_page.py moved by M0-TH-adopt-b - no scope's `paths` match it and no skip class names it: a path the phase left unchecked
+  phase: .pb-backup/2026-11-30/tools/pb/rung_record.py moved by M0-TH-adopt-b - no scope's `paths` match it and no skip class names it: a path the phase left unchecked
+  phase: .pb-backup/2026-11-30/tools/pb/scratch_copy.sh moved by M0-TH-adopt-b - no scope's `paths` match it and no skip class names it: a path the phase left unchecked
+  phase: .pb-backup/2026-11-30/tools/pb/status_page.py moved by M0-TH-adopt-b - no scope's `paths` match it and no skip class names it: a path the phase left unchecked
+  phase: .pb-backup/2026-11-30/tools/pb/switch.mjs moved by M0-TH-adopt-b - no scope's `paths` match it and no skip class names it: a path the phase left unchecked
+  phase: .pb-backup/2026-11-30/tools/pb/verify.py moved by M0-TH-adopt-b - no scope's `paths` match it and no skip class names it: a path the phase left unchecked
+verify: 2009 passed, 9 failed, 0 skipped · 94/99 scopes GO · 0 skipped · 2 owed · 0 NOT RUN · 0 not impacted · 21600.89 s + loop 69288.33 s · mode all · jobs 8 · box laserax-ai-server · python 3.12.3 · load 3.07->0.93 · base: M0-V16-4090's start 2026-12-07T10:09:45-05:00 · phase 41 task(s) from M0-D211's start 2026-11-26T13:58:19-05:00
+=== NO-GO: toolchain: toolchain[trunk]: 1 failed; toolchain[trunk]: its own verdict NO-GO: trunk not found on PATH · log milestones/m0/logs/M0-V16-4090.toolchain.log; thermostat: 1 failed · log milestones/m0/logs/M0-V16-4090.thermostat.log; latch: 1 failed · log milestones/m0/logs/M0-V16-4090.latch.log; warp: timed out after 900 s; 0 case(s) < expected 5 · log milestones/m0/logs/M0-V16-4090.warp.lo... ===
+=== step 4 verify_all end exit=1 (90892 s) · 2026-12-08T11:38:23-0500
+15:13:16 server step 4 read: verify 2009 passed 9 failed, 94/99 GO, reds toolchain web (trunk) thermostat latch warp + phase: 10 .pb-backup/2026-11-30/tools/pb/* paths unchecked; step 5: 91/99 armed, 256 RED 0 GREEN, clean-arm NO-GO toolchain thermostat latch web. Probing .pb-backup locally
+15:14:08 pull: rsync server milestones/m0/logs/M0-V16-4090* → milestones/m0/logs/ (run ended 15:02:02, run.done written); server's 100 M0-V16-4090 records → logs/M0-V16-4090.loop_times.jsonl (not the harness's own file)
+9.8M	total
+15:14:33 probe: verify.py touched --task M0-V16 (is there a cheap reading of unclassified paths?)
+touched: 0 task(s) · 0 path(s) · 396 claim record(s) naming their files · 71 without (before the field) · 0 foreign
+=== NO-GO: no claim record of M0-V16 names its files ===
+the calls:
+  python3 tools/pb/verify.py <scope>... --task <ID>
+  python3 tools/pb/verify.py <scope>... --claim --task <ID>
+  python3 tools/pb/verify.py --all --task <ID>
+  python3 tools/pb/verify.py --all --phase <ID> --task <ID>
+  python3 tools/pb/verify.py <scope> --case <id> --task <ID>
+  python3 tools/pb/verify.py --changed [--base <commit>] --task <ID>
+  python3 tools/pb/verify.py --force <scope>... --task <ID>
+  python3 tools/pb/verify.py --all --force --task <ID>
+  python3 tools/pb/verify.py --all --measure --task <ID>
+  python3 tools/pb/verify.py <scope>... [--case <id>] --measure --task <ID>
+  python3 tools/pb/verify.py --redarm <scope> [--with-clean] --task <ID>
+  python3 tools/pb/verify.py --redarm --moved --task <ID>
+  python3 tools/pb/verify.py <any run call> --eta
+  python3 tools/pb/verify.py list
+  python3 tools/pb/verify.py report [--since YYYY-MM-DD] [--budget <s>]
+  python3 tools/pb/verify.py start [--fresh] --task <ID>
+  python3 tools/pb/verify.py touched [--task <ID>] [--path <glob>]
+  python3 tools/pb/verify.py anchor
+  python3 tools/pb/verify.py selftest
+verify: wrong call - nothing run
+=== NO-GO: --phase goes with --all and names the phase's first task: --all --phase <ID> - the calls are listed above ===
+15:14:43 probe: verify.py anchor
+NEVER CHECKED  crates/sr-engine/src/bench.rs  (no entry for burn_cell, burn_order, neutrino, sink, nu_heat, summary, ledger, preset_cloud, observe_run, stage_order, multi, edits, edits_file, sod, edges, collapse, jeans, radiation_force, grav_force, grav_selfforce, fft, adapter, state, booking, dt, box, scene, boot, calibration, calibrate_cold, cold_core, held_core, calibrate_bisect, calibrate_order, readouts, views, extents, glow, frames, ui_banner, ui_tools, ui_presets, ui_display, ui_star, ui_legend, ui_zoom, ui_remnant, ui_inspect; stale for twin, cpu_gpu, heat_gauss, heat_implicit, heat_limiter, heat_stiff, heat_multigrid, floors, bench, warp, timing, dump, desktop, web, capture, measure_ui)
+NEVER CHECKED  crates/sr-engine/tests/gpu/bench.rs  (no entry for burn_cell, burn_order, neutrino, sink, nu_heat, summary, ledger, preset_cloud, observe_run, stage_order, multi, edits, edits_file, sod, edges, collapse, jeans, radiation_force, grav_force, grav_selfforce, fft, adapter, state, booking, dt, box, scene, boot, calibration, calibrate_cold, cold_core, held_core, calibrate_bisect, calibrate_order, readouts, views, extents, glow, frames, ui_banner, ui_tools, ui_presets, ui_display, ui_star, ui_legend, ui_zoom, ui_remnant, ui_inspect; stale for twin, cpu_gpu, heat_gauss, heat_implicit, heat_limiter, heat_stiff, heat_multigrid, floors, bench, timing, dump, desktop, web, capture, measure_ui)
+NEVER CHECKED  crates/sr-engine/tests/gpu/fps.rs  (no entry for burn_cell, burn_order, neutrino, sink, nu_heat, summary, ledger, preset_cloud, observe_run, stage_order, multi, edits, edits_file, sod, edges, collapse, jeans, twin, cpu_gpu, heat_gauss, heat_implicit, heat_limiter, heat_stiff, heat_multigrid, radiation_force, grav_force, grav_selfforce, fft, adapter, state, booking, dt, box, timing, scene, dump, boot, calibration, calibrate_cold, cold_core, held_core, calibrate_bisect, calibrate_order, readouts, views, extents, glow, frames, ui_banner, ui_tools, ui_presets, ui_display, ui_star, ui_legend, ui_zoom, ui_remnant, ui_inspect; stale for floors, bench, desktop, web, capture, measure_ui)
+NEVER CHECKED  crates/sr-engine/tests/gpu/thermostat.rs  (no entry for burn_cell, burn_order, neutrino, sink, nu_heat, summary, ledger, preset_cloud, observe_run, stage_order, multi, edits, edits_file, sod, edges, collapse, jeans, radiation_force, grav_force, grav_selfforce, fft, adapter, state, booking, dt, box, scene, boot, calibration, calibrate_cold, cold_core, held_core, calibrate_bisect, calibrate_order, readouts, views, extents, glow, frames, ui_banner, ui_tools, ui_presets, ui_display, ui_star, ui_legend, ui_zoom, ui_remnant, ui_inspect)
+NEVER CHECKED  crates/sr-engine/tests/gpu/top.rs  (no entry for burn_cell, burn_order, neutrino, sink, nu_heat, summary, ledger, preset_cloud, observe_run, stage_order, multi, edits, edits_file, sod, edges, collapse, jeans, twin, cpu_gpu, heat_gauss, heat_implicit, heat_limiter, heat_stiff, heat_multigrid, radiation_force, grav_force, grav_selfforce, fft, adapter, state, booking, dt, box, timing, scene, dump, boot, calibration, calibrate_cold, cold_core, held_core, calibrate_bisect, calibrate_order, readouts, views, extents, glow, frames, ui_banner, ui_tools, ui_presets, ui_display, ui_star, ui_legend, ui_zoom, ui_remnant, ui_inspect; stale for floors, bench, desktop, web, capture, measure_ui)
+NEVER CHECKED  crates/sr-engine/tests/gpu/warp.rs  (no entry for burn_cell, burn_order, neutrino, sink, nu_heat, summary, ledger, preset_cloud, observe_run, stage_order, multi, edits, edits_file, sod, edges, collapse, jeans, twin, cpu_gpu, heat_gauss, heat_implicit, heat_limiter, heat_stiff, heat_multigrid, radiation_force, grav_force, grav_selfforce, fft, adapter, state, booking, dt, box, timing, scene, dump, boot, calibration, calibrate_cold, cold_core, held_core, calibrate_bisect, calibrate_order, readouts, views, extents, glow, frames, ui_banner, ui_tools, ui_presets, ui_display, ui_star, ui_legend, ui_zoom, ui_remnant, ui_inspect; stale for floors, bench)
+NEVER CHECKED  tests/plants/dt-from-frame.patch  (no entry for dt)
+NEVER CHECKED  tests/plants/grav-net-self-force.patch  (no entry for conservation, grav_force, grav_selfforce)
+STALE          crates/sr-app/src/main.rs  (graded at 003873b2b70bac10, on disk 42fdfcb2aafd72d8, or its scope's definition moved: formats, boot, ui_topbar, ui_banner, ui_theme, ui_world, ui_tools, ui_presets, ui_display, ui_star, ui_legend, ui_zoom, ui_remnant, ui_inspect)
+STALE          crates/sr-engine/shaders/heat.wgsl  (graded at 79ff2060390332b7, on disk 02868c58950c09ca, or its scope's definition moved: burn_cell, burn_order, neutrino, sink, nu_heat, summary, ledger, preset_cloud, observe_run, stage_order, multi, edits, edits_file, sod, edges, collapse, jeans, radiation_force, grav_force, grav_selfforce, fft, adapter, state, booking, dt, box, scene, boot, watch_only, calibration, calibrate_cold, cold_core, held_core, calibrate_bisect, calibrate_order, readouts, views, extents, glow, frames, ui_banner, ui_tools, ui_presets, ui_display, ui_star, ui_legend, ui_zoom, ui_remnant, ui_inspect)
+STALE          crates/sr-engine/src/headless.rs  (graded at c9edc6ff1b12f65f, on disk 64401e815ad60357, or its scope's definition moved: burn_cell, burn_order, neutrino, sink, nu_heat, summary, ledger, preset_cloud, observe_run, stage_order, multi, edits, edits_file, sod, edges, collapse, jeans, radiation_force, grav_force, grav_selfforce, fft, adapter, state, booking, dt, box, scene, boot, calibration, calibrate_cold, cold_core, held_core, calibrate_bisect, calibrate_order, readouts, views, extents, glow, frames, ui_banner, ui_tools, ui_presets, ui_display, ui_star, ui_legend, ui_zoom, ui_remnant, ui_inspect)
+STALE          crates/sr-engine/src/lib.rs  (graded at d9b236da2fc11bba, on disk a279ebe0d4c041d7, or its scope's definition moved: burn_cell, burn_order, neutrino, sink, nu_heat, summary, ledger, preset_cloud, observe_run, stage_order, multi, edits, edits_file, sod, edges, collapse, jeans, radiation_force, grav_force, grav_selfforce, fft, blackbody, adapter, state, booking, dt, box, scene, boot, calibration, calibrate_cold, cold_core, held_core, calibrate_bisect, calibrate_order, readouts, views, extents, glow, frames, ui_banner, ui_tools, ui_presets, ui_display, ui_star, ui_legend, ui_zoom, ui_remnant, ui_inspect)
+STALE          crates/sr-engine/tests/gpu/conservation.rs  (graded at 7bacb8312f4376a1, on disk 8f0394b03892634e, or its scope's definition moved: burn_cell, burn_order, neutrino, sink, nu_heat, summary, ledger, preset_cloud, observe_run, stage_order, conservation, multi, edits, edits_file, sod, edges, collapse, jeans, twin, cpu_gpu, heat_gauss, heat_implicit, heat_limiter, heat_stiff, heat_multigrid, radiation_force, grav_force, grav_selfforce, fft, adapter, state, booking, floors, dt, box, latch, bench, warp, timing, scene, dump, boot, desktop, web, capture, measure_ui, calibration, calibrate_cold, cold_core, held_core, calibrate_bisect, calibrate_order, readouts, views, extents, glow, frames, ui_banner, ui_tools, ui_presets, ui_display, ui_star, ui_legend, ui_zoom, ui_remnant, ui_inspect)
+STALE          crates/sr-engine/tests/gpu/endings.rs  (graded at 7eb92ae1b2ede516, on disk 7eb92ae1b2ede516, or its scope's definition moved: endings)
+STALE          crates/sr-engine/tests/gpu/latch.rs  (graded at a8f89b35dc15d57f, on disk a3af6fd0248148a4, or its scope's definition moved: burn_cell, burn_order, neutrino, sink, nu_heat, summary, ledger, preset_cloud, observe_run, stage_order, multi, edits, edits_file, sod, edges, collapse, jeans, twin, cpu_gpu, heat_gauss, heat_implicit, heat_limiter, heat_stiff, heat_multigrid, radiation_force, grav_force, grav_selfforce, fft, adapter, state, booking, floors, dt, box, bench, warp, timing, scene, dump, boot, desktop, web, capture, measure_ui, calibration, calibrate_cold, cold_core, held_core, calibrate_bisect, calibrate_order, readouts, views, extents, glow, frames, ui_banner, ui_tools, ui_presets, ui_display, ui_star, ui_legend, ui_zoom, ui_remnant, ui_inspect)
+STALE          crates/sr-engine/tests/gpu/main.rs  (graded at aff74c860b923c26, on disk e5430085410d55d3, or its scope's definition moved: burn_cell, burn_order, neutrino, sink, nu_heat, summary, ledger, preset_cloud, observe_run, stage_order, multi, edits, edits_file, sod, edges, collapse, jeans, twin, cpu_gpu, heat_gauss, heat_implicit, heat_limiter, heat_stiff, heat_multigrid, radiation_force, grav_force, grav_selfforce, fft, adapter, state, booking, dt, box, timing, scene, dump, boot, calibration, calibrate_cold, cold_core, held_core, calibrate_bisect, calibrate_order, readouts, views, extents, glow, frames, ui_banner, ui_tools, ui_presets, ui_display, ui_star, ui_legend, ui_zoom, ui_remnant, ui_inspect)
+STALE          crates/sr-physics/src/observe/stages.rs  (graded at 6b9f29e04605fad1, on disk 289caf666efa5066, or its scope's definition moved: registry, eos, rates, burn_cell, burn_order, neutrino, sink, nu_heat, summary, ledger, preset_cloud, observe_run, objects, stage_order, ending, age_clock, multi, edits, edits_file, sod, edges, collapse, jeans, twin, cpu_gpu, heat_gauss, heat_implicit, heat_limiter, heat_stiff, heat_multigrid, radiation_force, grav_force, grav_selfforce, fft, state, floors, dt, box, bench, timing, scene, dump, boot, desktop, web, capture, measure_ui, calibration, calibrate_cold, cold_core, held_core, calibrate_bisect, calibrate_order, readouts, views, extents, glow, frames, ui_topbar, ui_banner, ui_world, ui_tools, ui_presets, ui_display, ui_star, ui_legend, ui_zoom, ui_remnant, ui_inspect)
+STALE          crates/sr-physics/src/time.rs  (graded at 3782bddb840dc8c5, on disk 37148bf0e09e4c10, or its scope's definition moved: registry, eos, rates, burn_cell, burn_order, neutrino, sink, nu_heat, summary, ledger, preset_cloud, observe_run, objects, stage_order, ending, age_clock, multi, edits, edits_file, sod, edges, collapse, jeans, radiation_force, grav_force, grav_selfforce, fft, time_control, state, dt, box, scene, boot, calibration, calibrate_cold, cold_core, held_core, calibrate_bisect, calibrate_order, readouts, views, extents, glow, frames, ui_topbar, ui_banner, ui_world, ui_tools, ui_presets, ui_display, ui_star, ui_legend, ui_zoom, ui_remnant, ui_inspect)
+STALE          milestones/m0/m0_contrat.md  (graded at ac65bf2c4614046d, on disk eead35219a374c86, or its scope's definition moved: watch_only)
+STALE          milestones/m0/m0_implementation_plan.md  (graded at af8fb5e43a473c5a, on disk b4940d781b222a1b, or its scope's definition moved: plan_lint)
+STALE          tests/gpu.sh  (graded at fb6b6b3288706bc1, on disk fb6b6b3288706bc1, or its scope's definition moved: endings)
+STALE          tests/plants/failed-star-unsettled.patch  (graded at 415d6a93e1571072, on disk 7b7f0c0ee8463269, or its scope's definition moved: stage_order)
+STALE          tests/plants/fate-swap.patch  (graded at 84f5d505e931e184, on disk 84f5d505e931e184, or its scope's definition moved: endings)
+STALE          tests/plants/remnant-unsettled.patch  (graded at 3c8a4570db72d57b, on disk 434849e9c84d1c1f, or its scope's definition moved: ui_remnant)
+STALE          tests/plants/tools-selftest-arms-at-once.patch  (graded at 8d3faf8fce5d2541, on disk 4cfef29b52db6f1d, or its scope's definition moved: ui_tools)
+STALE          tests/plants/tools-selftest-progress.patch  (graded at 6dde113846e86b32, on disk b4a36e0fdebde829, or its scope's definition moved: ui_tools)
+STALE          tests/plants/tools-selftest-redarm-runs-clean.patch  (graded at c07e354e08fc7d48, on disk 267dca36896c0ce2, or its scope's definition moved: ui_tools)
+STALE          tests/plants/tools-selftest-redarm-stale-record.patch  (graded at d38b6220eef6d89d, on disk c0ca2c49d4fbd8d9, or its scope's definition moved: ui_tools)
+STALE          tests/plants/tools-selftest-scratch.patch  (graded at 71abaefec64d6bbc, on disk 1b1f6b8088b60284, or its scope's definition moved: ui_tools)
+STALE          tests/plants/tools-selftest-sigint.patch  (graded at 97384dbd7d99db9d, on disk 32d86c535167f9a4, or its scope's definition moved: ui_tools)
+STALE          tools/pb/launch.json  (graded at d75b608dfaed95d2, on disk 164066c14ef253df, or its scope's definition moved: boot)
+UNCLASSIFIED   .pb-backup/2026-11-30/tools/pb/capture_web.mjs  (no scope's `paths` match it and no skip class names it - declare one)
+UNCLASSIFIED   .pb-backup/2026-11-30/tools/pb/content_gate.py  (no scope's `paths` match it and no skip class names it - declare one)
+UNCLASSIFIED   .pb-backup/2026-11-30/tools/pb/launch.py  (no scope's `paths` match it and no skip class names it - declare one)
+UNCLASSIFIED   .pb-backup/2026-11-30/tools/pb/plan.py  (no scope's `paths` match it and no skip class names it - declare one)
+UNCLASSIFIED   .pb-backup/2026-11-30/tools/pb/review_page.py  (no scope's `paths` match it and no skip class names it - declare one)
+UNCLASSIFIED   .pb-backup/2026-11-30/tools/pb/rung_record.py  (no scope's `paths` match it and no skip class names it - declare one)
+UNCLASSIFIED   .pb-backup/2026-11-30/tools/pb/scratch_copy.sh  (no scope's `paths` match it and no skip class names it - declare one)
+UNCLASSIFIED   .pb-backup/2026-11-30/tools/pb/status_page.py  (no scope's `paths` match it and no skip class names it - declare one)
+UNCLASSIFIED   .pb-backup/2026-11-30/tools/pb/switch.mjs  (no scope's `paths` match it and no skip class names it - declare one)
+UNCLASSIFIED   .pb-backup/2026-11-30/tools/pb/verify.py  (no scope's `paths` match it and no skip class names it - declare one)
+UNCLASSIFIED   tests/plants/burn-heat-to-ledger.patch  (no scope's `paths` match it and no skip class names it - declare one)
+skipped   535  reports, tasks, the contract and docs - until a scope reads one (the `strings` scope reads the contract's strings block, M0-T13, and takes that file out of this class by its paths), a V block reads them
+skipped     7  instruction and config files - no scope grades text; the lead reads them
+skipped     1  the harness's own manifest and anchor - a wrong entry shows as a red or an uncovered scope, never graded by one
+anchor: 477 paths checked · 543 skipped (3 classes) · 8 never checked · 23 stale · 11 unclassified · 0 owed · 508 covered of 1062 visible
+=== NO-GO: 8 never checked, 23 stale, 11 unclassified - every one named above ===
+15:16:11 filing M0-D247 (11 UNCLASSIFIED: .pb-backup ×10 + burn-heat-to-ledger.patch) via plan.py append --after M0-D246
+append: checks=3 failed=0 warnings=0 · flow=per-task · flow_row=written
+=== GO ===
+15:17:11 the lead (question tool): «Finish Phase 19 here (Recommended)» — §2.4's 4,000-line mark not applied at M0-V16; V17 → TD → push → TW → T116 → TZ stay in this plan
+15:18:50 plan.py register: Next task, Open D register (M0-D247 open), Outstanding commit gates, Awaiting lead (0)
+register: checks=2 failed=0 warnings=0 · set=2 · replaced=2 · appended=0
+=== GO ===
+register: checks=2 failed=0 warnings=0 · set=2 · replaced=2 · appended=0
+=== GO ===
+flag: checks=1 failed=0 warnings=0
+=== GO ===
+15:19:22 rung_record now (close of session 5) → model=claude-opus-5-5 level=xhigh; plan.py status + handoff M0-V16
+WARN: M0-TD: `Read:` names docs/agent/running.md whole (505 lines > 500) - name a section or a line range
+WARN: `Deliver:` items no Verify step names (write `→ Verify <n>`, a step the block has, or `→ none — <why>`): M0-D247 1
+WARN: plan 4042 lines > 4000 (§2.4): a plan past the mark closes at its next gate - its open blocks move to the next milestone's first phase
+=== GO ===
+WARN: M0-TD: `Read:` names milestones/m0/reports/lives.md whole (678 lines > 500) - name a section or a line range
+WARN: M0-TD: `Read:` names docs/agent/running.md whole (505 lines > 500) - name a section or a line range
+WARN: plan 4042 lines > 4000 (§2.4): a plan past the mark closes at its next gate - its open blocks move to the next milestone's first phase
+=== GO ===
+15:19:32 session 5 end: M0-D247 filed, the 4090 run read and pulled, the lead's §2.4 word recorded (register, report, flag to M0-V17); no scope run; status IN PROGRESS (awaiting M0-D247 then M0-V16-r2)

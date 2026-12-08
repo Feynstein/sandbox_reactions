@@ -1,0 +1,40 @@
+==== 2026-12-08T09:31:21-05:00 thermostat · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai - one clean copy runs, and is recorded
+==== 2026-12-08T09:30:55-05:00 thermostat · clean · a fresh scratch copy of the tree
+== 2026-12-08T09:30:56-05:00 thermostat · task M0-D245 · box laserax-ai :: bash tests/gpu.sh thermostat physics the_graders
+-- thermostat · exit=0 · 11.85 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-43331kz5/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-43331kz5/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.75s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test thermostat::the_graders_are_graded_on_hand_made_series ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 0.00s
+
+
+==== 2026-12-08T09:31:08-05:00 thermostat · plant thermo-tol-wide · a fresh scratch copy of the tree
+planted thermo-tol-wide: tests/plants/thermo-tol-wide.patch -> crates/sr-engine/tests/gpu/thermostat.rs
+== 2026-12-08T09:31:09-05:00 thermostat · task M0-D245 · box laserax-ai :: bash tests/gpu.sh thermostat physics the_graders
+-- thermostat · exit=101 · 12.39 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-43331kz5/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-43331kz5/arm1/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 12.33s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test thermostat::the_graders_are_graded_on_hand_made_series ... 
+thread 'thermostat::the_graders_are_graded_on_hand_made_series' (3794791) panicked at crates/sr-engine/tests/gpu/thermostat.rs:276:5:
+a relaxation past the window passed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    thermostat::the_graders_are_graded_on_hand_made_series
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 580 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

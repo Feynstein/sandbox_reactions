@@ -1,0 +1,15 @@
+M0-D245 claim 2026-12-08T09:32:17-05:00 linux-pc
+thermostat  1/0/0        0.11 s  GO
+plan_lint   1012/0/0     0.11 s  GO
+thermostat · red-arm proven by M0-D245 2026-12-08T09:31:21-05:00 (thermo-tol-wide) - not re-run
+FLAG oracle: tests/plants/thermo-tol-wide.patch changed since M0-D245's start - a test, case or check M0-D245's Deliver: does not name
+FLAG oracle: tools/pb/verify.json changed since M0-D245's start - a test, case or check M0-D245's Deliver: does not name
+logs: milestones/m0/logs/M0-D245.<scope>.log · record: loop_times.jsonl · tree 9344c642829f+5983779508d2
+anchor: 3 path×scope entries moved by this run
+anchor: 479 paths checked · 542 skipped (3 classes) · 7 never checked · 21 stale · 11 unclassified · 0 owed · 507 covered of 1060 visible
+uncommitted: 13 path(s) not committed (9 changed, 4 untracked)
+left to the V: strings (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: watch_only (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+verify: 1013 passed, 0 failed, 0 skipped · 2/2 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 0.20 s + loop 0.26 s · mode claim · jobs 8 · box laserax-ai · python 3.12.3 · load 1.65->1.65 · base: M0-D245's start 2026-12-08T09:27:48-05:00
+=== GO ===
+exit 0

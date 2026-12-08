@@ -1,0 +1,83 @@
+==== 2026-12-08T13:01:03-05:00 cpu_gpu · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai-server - one clean copy runs, and is recorded
+==== 2026-12-08T13:00:21-05:00 cpu_gpu · clean · a fresh scratch copy of the tree
+== 2026-12-08T13:00:22-05:00 cpu_gpu · task M0-V16-4090 · box laserax-ai-server :: bash tests/gpu.sh cpu_gpu physics
+-- cpu_gpu · exit=0 · 17.91 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-o_b8_iq2/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-o_b8_iq2/arm0/crates/sr-engine)
+warning: unused import: `std::path::PathBuf`
+  --> crates/sr-engine/tests/gpu/top.rs:17:5
+   |
+17 | use std::path::PathBuf;
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-engine` (test "gpu") generated 1 warning (run `cargo fix --test "gpu" -p sr-engine` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 13.28s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 3 tests
+test cpu_gpu::the_burning_field_gpu_against_the_twin ... SR-ADAPTER name=NVIDIA GeForce RTX 4090 backend=Vulkan driver=NVIDIA
+SR-REF ref_burn.json: 200 steps on SR-ADAPTER name=NVIDIA GeForce RTX 4090 backend=Vulkan driver=NVIDIA: sim time GPU 0.96647 / twin 0.96647 (-0.0002 %, band ±0.05 %); at the GPU's t, the twin in 200 steps: relative L1 Σ 0.000e0 (band 1e-3), E 1.125e-5 (band 1e-3); largest |ΔX| 3.002e-5 in x_Fe (band 1e-4)
+SR-REF ref_burn.json: H mass in the twin fell 15.677 % (at least 1 % required)
+ok
+test cpu_gpu::the_collapsing_disk_gpu_against_the_twin ... SR-ADAPTER name=NVIDIA GeForce RTX 4090 backend=Vulkan driver=NVIDIA
+SR-REF ref_disk.json: 200 steps on SR-ADAPTER name=NVIDIA GeForce RTX 4090 backend=Vulkan driver=NVIDIA: sim time GPU 2.71114 / twin 2.71139 (-0.0091 %, band ±0.05 %); at the GPU's t, the twin in 200 steps: relative L1 Σ 6.882e-5 (band 1e-3), E 1.547e-4 (band 1e-3); largest |ΔX| 1.207e-6 in x_He (band 1e-4)
+ok
+test cpu_gpu::the_sod_strip_gpu_against_the_twin ... SR-ADAPTER name=NVIDIA GeForce RTX 4090 backend=Vulkan driver=NVIDIA
+SR-REF ref_sod.json: 200 steps on SR-ADAPTER name=NVIDIA GeForce RTX 4090 backend=Vulkan driver=NVIDIA: sim time GPU 19.52918 / twin 19.52918 (-0.0000 %, band ±0.05 %); at the GPU's t, the twin in 200 steps: relative L1 Σ 1.378e-7 (band 1e-3), E 1.801e-7 (band 1e-3); largest |ΔX| 4.919e-7 in x_He (band 1e-4)
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 578 filtered out; finished in 4.51s
+
+
+==== 2026-12-08T13:00:40-05:00 cpu_gpu · plant cfl-gpu · a fresh scratch copy of the tree
+planted cfl-gpu: tests/plants/cfl-gpu.patch -> crates/sr-engine/src/step/dt.rs
+== 2026-12-08T13:00:41-05:00 cpu_gpu · task M0-V16-4090 · box laserax-ai-server :: bash tests/gpu.sh cpu_gpu physics
+-- cpu_gpu · exit=101 · 21.06 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-o_b8_iq2/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-o_b8_iq2/arm1/crates/sr-engine)
+warning: unused import: `std::path::PathBuf`
+  --> crates/sr-engine/tests/gpu/top.rs:17:5
+   |
+17 | use std::path::PathBuf;
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-engine` (test "gpu") generated 1 warning (run `cargo fix --test "gpu" -p sr-engine` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 13.23s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 3 tests
+test cpu_gpu::the_burning_field_gpu_against_the_twin ... SR-ADAPTER name=NVIDIA GeForce RTX 4090 backend=Vulkan driver=NVIDIA
+SR-REF ref_burn.json: 200 steps on SR-ADAPTER name=NVIDIA GeForce RTX 4090 backend=Vulkan driver=NVIDIA: sim time GPU 0.94874 / twin 0.96647 (-1.8350 %, band ±0.05 %); at the GPU's t, the twin in 195 steps: relative L1 Σ 0.000e0 (band 1e-3), E 4.137e-4 (band 1e-3); largest |ΔX| 5.488e-3 in x_Fe (band 1e-4)
+
+thread 'cpu_gpu::the_burning_field_gpu_against_the_twin' (202743) panicked at crates/sr-engine/tests/gpu/cpu_gpu.rs:169:5:
+ref_burn.json: sim time at 200 steps GPU 0.9487380280625075 / twin 0.9664731148444414: the clocks part by 1.8350315709287468e-2 > 5e-4
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test cpu_gpu::the_collapsing_disk_gpu_against_the_twin ... SR-ADAPTER name=NVIDIA GeForce RTX 4090 backend=Vulkan driver=NVIDIA
+SR-REF ref_disk.json: 200 steps on SR-ADAPTER name=NVIDIA GeForce RTX 4090 backend=Vulkan driver=NVIDIA: sim time GPU 2.71023 / twin 2.71139 (-0.0428 %, band ±0.05 %); at the GPU's t, the twin in 199 steps: relative L1 Σ 1.642e-3 (band 1e-3), E 7.131e-3 (band 1e-3); largest |ΔX| 1.879e-6 in x_H (band 1e-4)
+
+thread 'cpu_gpu::the_collapsing_disk_gpu_against_the_twin' (202768) panicked at crates/sr-engine/tests/gpu/cpu_gpu.rs:173:5:
+ref_disk.json: relative L1 in Σ 1.6421824598095317e-3 > 1e-3
+FAILED
+test cpu_gpu::the_sod_strip_gpu_against_the_twin ... SR-ADAPTER name=NVIDIA GeForce RTX 4090 backend=Vulkan driver=NVIDIA
+SR-REF ref_sod.json: 200 steps on SR-ADAPTER name=NVIDIA GeForce RTX 4090 backend=Vulkan driver=NVIDIA: sim time GPU 19.05001 / twin 19.52918 (-2.4536 %, band ±0.05 %); at the GPU's t, the twin in 195 steps: relative L1 Σ 4.854e-5 (band 1e-3), E 8.308e-5 (band 1e-3); largest |ΔX| 1.924e-4 in x_He (band 1e-4)
+
+thread 'cpu_gpu::the_sod_strip_gpu_against_the_twin' (202773) panicked at crates/sr-engine/tests/gpu/cpu_gpu.rs:169:5:
+ref_sod.json: sim time at 200 steps GPU 19.05001174658537 / twin 19.529181192375518: the clocks part by 2.453607455786333e-2 > 5e-4
+FAILED
+
+failures:
+
+failures:
+    cpu_gpu::the_burning_field_gpu_against_the_twin
+    cpu_gpu::the_collapsing_disk_gpu_against_the_twin
+    cpu_gpu::the_sod_strip_gpu_against_the_twin
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 578 filtered out; finished in 7.70s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

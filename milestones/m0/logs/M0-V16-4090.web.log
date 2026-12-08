@@ -1,0 +1,30 @@
+== 2026-12-07T14:04:39-05:00 web[build] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[build] · exit=1 · 0.03 s
+web build: trunk not found on PATH
+=== NO-GO: trunk not found on PATH ===
+
+== 2026-12-07T14:04:39-05:00 web[ready] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[ready] · exit=1 · 0.03 s
+web ready: trunk not found on PATH
+=== NO-GO: trunk not found on PATH ===
+
+== 2026-12-07T14:04:39-05:00 web[no-webgpu] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[no-webgpu] · exit=1 · 0.03 s
+web no-webgpu: trunk not found on PATH
+=== NO-GO: trunk not found on PATH ===
+
+== 2026-12-07T14:04:39-05:00 web[preset] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[preset] · exit=1 · 0.03 s
+web preset: trunk not found on PATH
+=== NO-GO: trunk not found on PATH ===
+
+== 2026-12-07T14:04:39-05:00 web[ready-held] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[ready-held] · exit=1 · 0.03 s
+web ready-held: trunk not found on PATH
+=== NO-GO: trunk not found on PATH ===
+
+== 2026-12-07T14:04:39-05:00 web[calibration] · task M0-V16-4090 · box laserax-ai-server :: bash tests/web/check.sh {case}
+-- web[calibration] · exit=1 · 0.03 s
+web calibration: trunk not found on PATH
+=== NO-GO: trunk not found on PATH ===
+

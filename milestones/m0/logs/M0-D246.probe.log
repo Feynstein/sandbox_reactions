@@ -1,0 +1,43 @@
+plant applied
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 12.32s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test ledger::bounce_500_steps_the_mass_and_the_momentum_hold ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=3.703933 until=none
+bounce: steps 1..500, mass drift 9.434e-9, momentum drift 3.216e-9 of Σm|u| = 3.071e3, energy drift 3.854e-6 (reported), escaped 0, taken back 4.467e0 (reported)
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 0.50s
+
+
+real	0m12.899s
+user	0m57.945s
+sys	0m1.658s
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test ledger::leave_500_steps_collapsing_with_mass_leaving_the_mass_holds_and_the_escaped_term_is_in_it ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=3.702122 until=none
+leave: escaped mass 1.404187e1 of 1.017499e3 (1.380e-2), momentum escaped Array [Number(194.08223875762857), Number(-0.12805823977519748)], mass drift 1.068e-8, momentum drift 3.674e-9 of Σm|u| = 3.418e3, energy drift 2.802e-6 (reported), escaped energy -1.076578e2, taken back 3.764637e0 = 1.102e-3 of Σm|u| (band 1e-4)
+
+thread 'ledger::leave_500_steps_collapsing_with_mass_leaving_the_mass_holds_and_the_escaped_term_is_in_it' (3873834) panicked at crates/sr-engine/tests/gpu/ledger.rs:304:5:
+the commit took back 1.102e-3 of Σm|u| (band 1e-4): a force that is not P4's own
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    ledger::leave_500_steps_collapsing_with_mass_leaving_the_mass_holds_and_the_escaped_term_is_in_it
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 580 filtered out; finished in 0.37s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+real	0m0.493s
+user	0m0.138s
+sys	0m0.261s
+plant removed

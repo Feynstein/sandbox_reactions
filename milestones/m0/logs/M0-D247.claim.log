@@ -1,0 +1,8 @@
+plan_lint  1014/0/0     0.11 s  GO
+FLAG oracle: tools/pb/verify.json changed since M0-D247's start - a test, case or check M0-D247's Deliver: does not name
+logs: milestones/m0/logs/M0-D247.<scope>.log · record: loop_times.jsonl · tree 9344c642829f+48324e5670a2
+anchor: 1 path×scope entries moved by this run
+anchor: 478 paths checked · 554 skipped (5 classes) · 8 never checked · 22 stale · 0 unclassified · 0 owed · 508 covered of 1062 visible
+uncommitted: 16 path(s) not committed (10 changed, 6 untracked)
+verify: 1014 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 0.19 s + loop 0.17 s · mode claim · jobs 8 · box laserax-ai · python 3.12.3 · load 0.12->0.12 · base: M0-D247's start 2026-12-08T15:23:43-05:00
+=== GO ===

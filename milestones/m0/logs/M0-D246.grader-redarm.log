@@ -1,0 +1,19 @@
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 8.18s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test conservation::the_grader_is_graded_on_hand_made_records ... 
+thread 'conservation::the_grader_is_graded_on_hand_made_records' (3872696) panicked at crates/sr-engine/tests/gpu/conservation.rs:706:5:
+5.1e-3 at a checkpoint accepted or not named: ((0.0050999999999999995, 3), 0.0049)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    conservation::the_grader_is_graded_on_hand_made_records
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 580 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`

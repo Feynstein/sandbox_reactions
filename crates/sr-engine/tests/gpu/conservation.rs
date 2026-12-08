@@ -7,8 +7,10 @@
 //!   — *by construction* since §0.5 [M0-D212]: the densest free cell takes back P4's whole net each step, so no force error moves it.
 //!   What the commit gave back, `taken_back` (§0.5 [M0-D214]: |·| summed in f32 over the run's steps), is where one shows: each momentum
 //!   case prints it at the life's end (summary.json) and at the checkpoints of its |Δp| trail (the observers' snapshots), over the
-//!   running peak Σm|u|, with what an f32 sum of that many steps resolves; a missing number is red. Its bound is the lead's, set from
-//!   these two lives' numbers (M0-D226, the lead at M0-V15: «Keep, and bound it (Recommended)») — printed, not graded, until then;
+//!   running peak Σm|u|, with what an f32 sum of that many steps resolves; a missing number is red. Since M0-D246 it is graded: at most
+//!   5 × 10⁻³ of the running peak Σm|u| at every checkpoint and at the life's end, the worst share and its step printed (the lead at
+//!   M0-V16, 2026-12-08: «5e-3 at every checkpoint (Recommended)»; measured worst 2.5 × 10⁻³ on the Sun-like life, 1.2 × 10⁻⁴ on the
+//!   supernova, RTX 5090 and RTX 4090 — §0.5 [M0-D214]);
 //! - energy: the invariant of §2.9 drifting at most 10⁻³ |W| per τ_dyn (`UNVERIFIED`: source-term gravity conserves it only
 //!   approximately; a red here is a D for a conservative gravity formulation, never a looser bound, §0.4).
 //!
@@ -49,6 +51,9 @@ const MASS_BAND: f64 = 1e-6;
 const MOMENTUM_BAND: f64 = 1e-5;
 /// §5.1's energy bound: |W| per τ_dyn.
 const CONS_PER_TAU: f64 = 1e-3;
+/// [M0-D246] §5.1's take-back bound (§0.5 [M0-D214]): `taken_back` over the running peak Σm|u|, at every checkpoint and at the end
+/// (the lead at M0-V16, 2026-12-08: «5e-3 at every checkpoint (Recommended)»).
+const TAKEN_BACK_BAND: f64 = 5e-3;
 
 /// The momentum invariant's terms (§2.9).
 const MOMENTUM_TERMS: [&str; 4] = ["grid", "sinks", "escaped", "held"];
@@ -240,15 +245,29 @@ fn f32_sum_resolution(sum: f64, steps: u64) -> (f64, f64) {
     (ulp, steps as f64 * ulp / 2.0)
 }
 
-/// [M0-D226] The take-back's lines for a life: at the end (summary.json) and at the checkpoints the |Δp| trail reads (the snapshots),
-/// each over the running peak Σm|u| there, and what the f32 sum resolves. Err when a number is missing: the case is red.
-fn taken_back_lines(l: &Life, trail_at: &[usize]) -> Result<(String, String), String> {
-    let mut peaks = Vec::with_capacity(l.points.len());
+/// The running peak Σm|u| at each checkpoint: the largest scale the life has had up to it.
+fn running_peaks(l: &Life) -> Vec<f64> {
     let mut peak = 0.0f64;
-    for p in &l.points {
+    l.points.iter().map(|p| {
         peak = peak.max(p.scale);
-        peaks.push(peak);
-    }
+        peak
+    }).collect()
+}
+
+/// [M0-D246] The take-back graded: its share of the running peak Σm|u| at every checkpoint and at the end (summary.json's, over the
+/// peak at the last checkpoint) — (the worst share, its step) and the end's share. A missing number is NaN, the worst ([`worst`]).
+fn grade_taken_back(l: &Life) -> ((f64, u64), f64) {
+    let peaks = running_peaks(l);
+    let end = l.taken_back_end / peaks.last().copied().unwrap_or(f64::NAN);
+    let along = l.points.iter().zip(&peaks).map(|(p, peak)| (p.taken_back / peak, p.rec.step));
+    (worst(along.chain([(end, l.steps)])), end)
+}
+
+/// [M0-D226] The take-back's lines for a life: at the end (summary.json) and at the checkpoints the |Δp| trail reads (the snapshots),
+/// each over the running peak Σm|u| there, the worst checkpoint's share (M0-D246), and what the f32 sum resolves. Err when a number is
+/// missing: the case is red.
+fn taken_back_lines(l: &Life, trail_at: &[usize]) -> Result<(String, String), String> {
+    let peaks = running_peaks(l);
     if let Some(p) = l.points.iter().find(|p| !p.taken_back.is_finite()) {
         return Err(format!("no taken_back in the observers' snapshot at step {}", p.rec.step));
     }
@@ -260,11 +279,12 @@ fn taken_back_lines(l: &Life, trail_at: &[usize]) -> Result<(String, String), St
         .map(|&i| format!("{}: {:.3e} = {:.2e} of the peak", l.points[i].rec.step, l.points[i].taken_back, l.points[i].taken_back / peaks[i]))
         .collect();
     let peak = peaks.last().copied().unwrap_or(f64::NAN);
+    let ((w, w_at), _) = grade_taken_back(l);
     let (ulp, rounding) = f32_sum_resolution(l.taken_back_end, l.steps);
     let mean = l.taken_back_end / l.steps.max(1) as f64;
     let end = format!(
-        "taken back over the life {:.6e} = {:.3e} of the running peak Σm|u| {peak:.4e} ({} steps; not graded — its bound is the lead's, M0-D226); \
-         an f32 sum of {} steps: ulp {ulp:.3e}, so a step's take-back under {:.3e} ({:.2e} of the mean step's {mean:.3e}) adds nothing at the end, \
+        "taken back over the life {:.6e} = {:.3e} of the running peak Σm|u| {peak:.4e} ({} steps); at worst {w:.3e} of the running peak \
+         (step {w_at}), bound {TAKEN_BACK_BAND:.0e} at every checkpoint and at the end (M0-D246); an f32 sum of {} steps: ulp {ulp:.3e}, so a step's take-back under {:.3e} ({:.2e} of the mean step's {mean:.3e}) adds nothing at the end, \
          and the sum's rounding is at most {rounding:.3e} = {:.2e} of it ({:.2e} of the peak)",
         l.taken_back_end,
         l.taken_back_end / peak,
@@ -504,6 +524,13 @@ fn momentum_case(l: &Life) {
     if let Err(e) = taken {
         panic!("{}: {e}", l.id);
     }
+    // [M0-D246] The bound: a force that is not P4's own is taken back, never seen by the invariant above (§0.5 [M0-D214]).
+    let ((tb, tb_at), _) = grade_taken_back(l);
+    assert!(
+        tb <= TAKEN_BACK_BAND,
+        "{}: taken back {tb:.3e} of the running peak Σm|u| at step {tb_at}, over {TAKEN_BACK_BAND:.0e} (§5.1 G-CONS, §0.5 [M0-D214]: a force that is not P4's own)",
+        l.id
+    );
 }
 
 fn energy_case(l: &Life) {
@@ -662,12 +689,31 @@ fn grader_is_graded() {
     tb.points[1].taken_back = 0.03;
     (tb.taken_back_end, tb.steps) = (0.05, 100);
     let (end, along) = taken_back_lines(&tb, &[0, 1]).expect("the take-back read");
-    assert!(end.contains("5.000e-3 of the running peak") && along.contains("2: 1.000e-2 = 1.00e-3 of the peak") && along.contains("3: 3.000e-2 = 3.00e-3 of the peak"), "{end} | {along}");
+    assert!(end.contains("5.000e-3 of the running peak") && end.contains("at worst 5.000e-3 of the running peak (step 100)") && along.contains("2: 1.000e-2 = 1.00e-3 of the peak") && along.contains("3: 3.000e-2 = 3.00e-3 of the peak"), "{end} | {along}");
     tb.points[1].taken_back = f64::NAN;
     assert!(taken_back_lines(&tb, &[0]).is_err(), "a checkpoint without the take-back accepted");
     tb.points[1].taken_back = 0.03;
     tb.taken_back_end = f64::NAN;
     assert!(taken_back_lines(&tb, &[0]).is_err(), "a summary without the take-back accepted");
+    // [M0-D246] The bound, 5e-3 of the running peak at every checkpoint and at the end: just under passes, just over is refused, at a
+    // checkpoint (its step named) and at the end (the life's last step); the running peak, not the instant scale (4 at step 3, where
+    // 0.03 would read 7.5e-3); a missing number at a checkpoint or at the end is the worst.
+    let under = |tb: &Life| grade_taken_back(tb).0 .0 <= TAKEN_BACK_BAND;
+    (tb.points[1].taken_back, tb.taken_back_end) = (0.049, 0.049);
+    assert!(under(&tb), "4.9e-3 of the running peak refused");
+    assert_eq!(grade_taken_back(&tb).1, 0.049 / 10.0, "the end's share is over the running peak at the last checkpoint");
+    tb.points[1].taken_back = 0.051;
+    assert!(!under(&tb) && grade_taken_back(&tb).0 .1 == 3, "5.1e-3 at a checkpoint accepted or not named: {:?}", grade_taken_back(&tb));
+    (tb.points[1].taken_back, tb.taken_back_end) = (0.049, 0.051);
+    assert!(!under(&tb) && grade_taken_back(&tb).0 .1 == 100, "5.1e-3 at the end accepted or not named: {:?}", grade_taken_back(&tb));
+    (tb.points[0].taken_back, tb.points[1].taken_back, tb.taken_back_end) = (0.051, 0.03, 0.03);
+    assert!(!under(&tb) && grade_taken_back(&tb).0 .1 == 2, "the first checkpoint not graded");
+    tb.points[0].taken_back = 0.01;
+    assert!(under(&tb), "the instant scale read, not the running peak");
+    tb.points[1].taken_back = f64::NAN;
+    assert!(!under(&tb), "a checkpoint without the take-back passed the bound");
+    (tb.points[1].taken_back, tb.taken_back_end) = (0.03, f64::NAN);
+    assert!(!under(&tb), "a summary without the take-back passed the bound");
     // The ending: unmet, unheld and the wrong one are each refused.
     let met = |ending: Value, met: bool| serde_json::json!({"until": {"met": met, "object": 3}, "objects": [{"id": 3, "ending": ending}]});
     assert_eq!(ending_of(&met("white_dwarf".into(), true), 0).as_deref(), Ok("white_dwarf"));

@@ -293,6 +293,14 @@ pub struct Trace {
 
 /// [`execute_steps`] with one [`Trace`] per frame, in the order of `Run::records`.
 pub fn execute_traced(args: &Args, steps: Option<u64>) -> Result<(Run, Option<Dump>, Vec<Trace>), Fail> {
+    execute_traced_pinned(args, steps, None)
+}
+
+/// [`execute_traced`] with c_step pinned (M0-D244, G-LATCH; library-only): with `step_ms` given every frame read back feeds the
+/// clock that cost per step instead of the card's own (§1.8.3), so N_max — and the frames' plans — are the same on any card
+/// and under any load; the steps themselves, and the latch's cut, are the card's own. The first frame is planned before any
+/// cost is read back (N_max 1), as in the game.
+pub fn execute_traced_pinned(args: &Args, steps: Option<u64>, step_ms: Option<f64>) -> Result<(Run, Option<Dump>, Vec<Trace>), Fail> {
     // The dump, the scene and the constants, all before any GPU is touched (exit 4); a dump gives the world and the cells.
     let dump = args.load_dump.as_deref().map(Dump::read).transpose().map_err(|e| Fail { code: EXIT_ARGS, line: format!("SR-ERROR bad dump: {e}") })?;
     let bad_scene = |e: String| Fail { code: EXIT_ARGS, line: format!("SR-ERROR bad scene: {e}") };
@@ -438,7 +446,7 @@ pub fn execute_traced(args: &Args, steps: Option<u64>) -> Result<(Run, Option<Du
                 steps_run: r.steps_run,
                 advanced: f64::from(r.advanced),
                 dt_next: f64::from(r.dt_next),
-                step_ms: r.cost.map(|c| c.step_ms),
+                step_ms: step_ms.or(r.cost.map(|c| c.step_ms)),
                 latch_fired: r.latch_fired.is_some(),
             });
             (sim_time, last_steps_begun) = (r.sim_time, r.steps);

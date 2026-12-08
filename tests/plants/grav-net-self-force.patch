@@ -1,0 +1,12 @@
+--- a/crates/sr-engine/shaders/grav.wgsl
++++ b/crates/sr-engine/shaders/grav.wgsl
+@@ -263,7 +263,8 @@
+     } else {
+         yh = phi[(y + 1u) * s + x];
+     }
+-    return vec2<f32>(-(xh - xl) * 0.5, -(yh - yl) * 0.5);
++    // plant: a net self-force — every box cell pulled by 1e-3 along +x, which no gas exerts
++    return vec2<f32>(-(xh - xl) * 0.5 + 1e-3, -(yh - yl) * 0.5);
+ }
+ 
+ // g = −∇φ over the box's 8 × 8 tiles, and φ beside it.

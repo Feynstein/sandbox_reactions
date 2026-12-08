@@ -1,0 +1,26 @@
+M0-D245 2026-12-08T09:29:21-05:00 linux-pc
+$ grep -n "G-THERMO" milestones/m0/m0_contrat.md
+1554:  - [M0-T101] §5.1's G-THERMO «returns T_c within 2 % of its prior value inside 3 τ_KH, and T_c never exceeds 1.5 × that value» ·
+1611:  - [M0-D245] §5.1's G-THERMO «The Sun-like preset at X_H,c = 0.5: a +10 % kick to the central 5 × 5 cells' ε_th returns T_c
+1615:    graders alone, on hand-made series (`the_graders_are_graded_on_hand_made_series`), its tolerances unchanged, G-THERMO still
+1849:| reactions | P6 | per-cell linearised implicit sub-cycles (SM M5) | ≤ 10 % ΔX and ≤ 5 % ΔT per sub-cycle | G-BURN, G-ORDER, G-THERMO |
+2974:- **G-THERMO · the thermostat.** The Sun-like preset at X_H,c = 0.5: a +10 % kick to the central
+3119:G-VIR, G-JEANS, G-CONS (energy), G-THERMO, G-REF, G-SQUEEZE, G-END, G-STAGES, G-TOUCH,
+$ grep -n "G-THERMO" milestones/m0/m0_contrat.md  (after the [M0-T101] pointer)
+1554:  - [M0-T101] §5.1's G-THERMO «returns T_c within 2 % of its prior value inside 3 τ_KH, and T_c never exceeds 1.5 × that value» ·
+1561:    «Against an unkicked control (Recommended)». [M0-D245] The case this reading grades is not graded since 2026-12-08 (R22).
+1611:  - [M0-D245] §5.1's G-THERMO «The Sun-like preset at X_H,c = 0.5: a +10 % kick to the central 5 × 5 cells' ε_th returns T_c
+1615:    graders alone, on hand-made series (`the_graders_are_graded_on_hand_made_series`), its tolerances unchanged, G-THERMO still
+1849:| reactions | P6 | per-cell linearised implicit sub-cycles (SM M5) | ≤ 10 % ΔX and ≤ 5 % ΔT per sub-cycle | G-BURN, G-ORDER, G-THERMO |
+2974:- **G-THERMO · the thermostat.** The Sun-like preset at X_H,c = 0.5: a +10 % kick to the central
+3119:G-VIR, G-JEANS, G-CONS (energy), G-THERMO, G-REF, G-SQUEEZE, G-END, G-STAGES, G-TOUCH,
+thermostat  1/0/0        0.11 s  GO
+logs: milestones/m0/logs/M0-D245.<scope>.log · record: loop_times.jsonl · tree 9344c642829f+5a2f41584ffa
+anchor: 1 path×scope entries moved by this run
+anchor: 476 paths checked · 541 skipped (3 classes) · 7 never checked · 23 stale · 11 unclassified · 0 owed · 506 covered of 1058 visible
+verify: 1 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 0.20 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 2.85->2.85
+=== GO ===
+
+real	0m0.734s
+user	0m0.585s
+sys	0m0.111s

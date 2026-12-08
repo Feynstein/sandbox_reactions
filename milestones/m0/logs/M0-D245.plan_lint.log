@@ -1,0 +1,9 @@
+== 2026-12-08T09:32:18-05:00 plan_lint · task M0-D245 · box laserax-ai :: {python} tools/pb/plan.py lint --plan milestones/m0/m0_implementation_plan.md
+-- plan_lint · exit=0 · 0.11 s
+lint: checks=1012 failed=0 warnings=4 · blocks=495 · flow_rows=495 · verify_fences=2 · history=0 · flow=per-task · header=618/600 · pipeline=9/60 · budgets=Rules · plan=4025/4000 · ladder=8 rungs
+WARN: M0-TJ1: `Read:` names milestones/m0/reports/lives.md whole (678 lines > 500) - name a section or a line range
+WARN: M0-TD: `Read:` names milestones/m0/reports/lives.md whole (678 lines > 500) - name a section or a line range
+WARN: M0-TD: `Read:` names docs/agent/running.md whole (505 lines > 500) - name a section or a line range
+WARN: plan 4025 lines > 4000 (§2.4): a plan past the mark closes at its next gate - its open blocks move to the next milestone's first phase
+=== GO ===
+

@@ -1492,7 +1492,17 @@ access date; "my arithmetic" and "opinion" keep the research reports' meaning.
     7 × 10⁻³, [M0-D69]'s, kept) while the take-back reads 16.0 = 4.7 × 10⁻³ of Σm|u| against 6.05 × 10⁻³ = 1.8 × 10⁻⁶ clean ·
     measured on linux-pc's RTX 5090, 2026-11-25 (tasks/M0-D214.md) — the lead at M0-D214, 2026-11-25: «Expose take-back
     (Recommended)», then, the continued life's summary read apart, «Carry it in the dump (Rec.)» — carried in the dump's
-    observers' snapshot, beside it, which the dump's own `Resume` would have changed in another scope's test.
+    observers' snapshot, beside it, which the dump's own `Resume` would have changed in another scope's test. [M0-D246] **G-CONS's
+    two lives (§5.1) grade it too: ≤ 5 × 10⁻³ of the running peak Σm|u| at every checkpoint (each 1,000 steps on the Sun-like
+    life, each 500 on the supernova; the observers' snapshot's `taken_back`) and at the life's end (summary.json's), the worst
+    share and its step printed, a missing number red; plant `grav-net-self-force` (every box cell's g pulled 10⁻³ along +x, a
+    net self-force the take-back gives back and the invariant never sees)** — measured worst 2.51 × 10⁻³ | 2.55 × 10⁻³ of the
+    running peak on the Sun-like life (step 141,009), 1.24 × 10⁻⁴ | 1.15 × 10⁻⁴ on the supernova (step 26,514), on the |Δp|
+    trail's checkpoints (linux-pc's RTX 5090, 2026-11-27, logs/M0-T99b-lpc.conservation.log | laserax-ai-server's RTX 4090,
+    2026-12-07, logs/M0-V16-4090.conservation.log): margin × 2.0 and × 36; the plant on `ledger`'s leave disk takes back 3.76
+    = 1.1 × 10⁻³ of Σm|u| against 6.05 × 10⁻³ clean, the invariant 3.7 × 10⁻⁹ (linux-pc's RTX 5090, 2026-12-08,
+    logs/M0-D246.probe.log) — the lead at M0-V16, 2026-12-08: «5e-3 at every checkpoint (Recommended)» over «1e-3 at the life's
+    end only» · declared by M0-D246 (§9).
   - [M0-D225] §5.2 G-FIT's «Plant `preset-wide`: preset radii × 3» · **Plant `preset-wide`: the preset dropped at the 600 × 400
     world's centre (300, 200) — `Scene::preset_mass` (scene.rs) — 200 cells from the 800 × 800 world's top edge** — the same class
     of bug (a preset that does not fit the world: where it is dropped, not its size); radii × 3 keeps the mass, so Σc falls 9× and the
@@ -1508,7 +1518,8 @@ access date; "my arithmetic" and "opinion" keep the research reports' meaning.
     in leave it collapses at step 817 and ends neutron_star at step 2,951 with no `supernova` event (tasks/M0-T106.md, linux-pc's
     RTX 5090, 2026-11-23); re-made on today's physics it would restore the shorter life. Since [M0-D226] both lives' momentum cases
     also print `taken_back` ([M0-D214]) at the life's end and along the |Δp| trail, over the running peak Σm|u|, with what its
-    f32 sum resolves — a missing number red; not graded until the lead's bound (M0-D226's split) · declared by M0-D226 (§9).
+    f32 sum resolves — a missing number red; ~~not graded until the lead's bound (M0-D226's split)~~ [M0-D246] graded at 5 × 10⁻³ of the
+    running peak at every checkpoint and at the end (§0.5 [M0-D214]) · declared by M0-D226 (§9).
   - [M0-D227] §1.9.3's display hold as [M0-D134] and [M0-D201] read it (the burning stages free to show in any order before
     iron_core) · **below iron_core the burning stages are a ladder in nature's order — main_sequence, h_shell, he_core,
     he_shell, c_burn, ne_burn, o_burn, si_burn — and one is not shown once a later one is shown; he_shell, a centre that burns
@@ -1558,7 +1569,7 @@ access date; "my arithmetic" and "opinion" keep the research reports' meaning.
     measured by M0-T101 on linux-pc's RTX 5090, 2026-11-30 (logs/M0-T101.thermostat.log): the kick is erased in 2 t.u. (T_c at 0.9994
     of its prior at t = 2) but the star's own burning (X_H,c 0.50 → ~0.38 over the window) leaves T_c +9.1 % of its value at the kick
     by 3 τ_KH = 347 t.u., so the literal reading grades the star's evolution, not the kick — the lead at M0-T101, 2026-11-30:
-    «Against an unkicked control (Recommended)».
+    «Against an unkicked control (Recommended)». [M0-D245] The case this reading grades is not graded since 2026-12-08 (R22).
   - [M0-T108] §5.4's G-AGE «paint +50 % hydrogen onto the core at X_H,c = 0.5; erase 30 % of the envelope later» · **the edits
     the test asks: hydrogen painted onto the core at X_H,c = 0.5, raising X_H,c by ≥ 0.02; later, ≥ 20 % of the mass erased from
     the envelope; the edits file, the test and every tolerance unchanged, nothing re-run** — amended in place in §5.4 · measured
@@ -1608,6 +1619,21 @@ access date; "my arithmetic" and "opinion" keep the research reports' meaning.
     577; m_up_sb's spinning iron core ([M0-D160], X_H,c 1.9 × 10⁻³) stays a white dwarf, hence the relative bar — the lead's
     answers at M0-D242: «Row needs H burnt (Recommended)», then «Burnt a tenth (Recommended)». The ignition event's frame still
     follows the frame plan (t 4.26 or 8.79 on this card; the age clock starts there) — not acted on.
+  - [M0-D245] §5.1's G-THERMO «The Sun-like preset at X_H,c = 0.5: a +10 % kick to the central 5 × 5 cells' ε_th returns T_c
+    within 2 % of its prior value inside 3 τ_KH … and T_c never exceeds 1.5 × that value» ([M0-T101]'s unkicked control standing)
+    and its «Plant `burn-heat-to-ledger`» · **the real-star case (`thermostat`'s
+    `the_sun_like_at_half_its_hydrogen_takes_a_kick_and_comes_back`) is not graded — R22's second instance; the row grades its
+    graders alone, on hand-made series (`the_graders_are_graded_on_hand_made_series`), its tolerances unchanged, G-THERMO still
+    *UNVERIFIED* (§5.5); `burn-heat-to-ledger` no longer armed — red only on the dropped case (M0-T101-r2: the X_H,c guard, the
+    graders green under it), its patch kept on disk; the row's plant (§5.0) `thermo-tol-wide`, the graders' return band 0.02 →
+    0.03 (the lead at M0-D245, 2026-12-08: «New grader plant (Recommended)» — §8's harness refuses an unarmed scope)** — amended
+    in place in §5.1; tools/pb/verify.json's `thermostat` 2 → 1 case (cmd `bash tests/gpu.sh thermostat physics the_graders`,
+    `expected` 1) by M0-V16 on 2026-12-08, its plant swapped by M0-D245, crates/sr-engine/tests/gpu/thermostat.rs unchanged · measured: on
+    linux-pc's RTX 5090 (M0-T101-r2, 2026-11-30, logs/M0-T101-r2.thermostat.log) kicked +0.10096, back in the band at 240.96 of a
+    347.36 t.u. window, +0.00544 at its end — GO; on laserax-ai-server's RTX 4090 (M0-V16-4090's forced loop, 2026-12-07,
+    logs/M0-V16-4090.thermostat.log) kicked +0.10086, +0.03226 at the window's end against 0.02, T_c steady ≈ 1.033 × the
+    unkicked life's (step 50,600, X_H,c 0.4998) — NO-GO; test code unchanged between the two (baa2682) — the lead at M0-V16,
+    2026-12-08, asked «… Is this R22 (card rounding) or a defect?»: «R22: drop the case (Recommended)» (m0_rules.md § R22).
 - **0.6 Arithmetic corrections:** none.
 - **0.7 Words.** *cell* — one square of the ~~600 × 400~~ [M0-D203] 800 × 800 world (§2.8); *step* — one pass sequence P0–P9
   (§1.3.2); *rung* — a speed setting (§1.8); *object* — a connected body of gas (§1.9.2); *star* —
@@ -2943,11 +2969,14 @@ over 10 minutes on ~~the Quadro~~ [M0-D240] the card that runs it (§6.4). A row
   to KE 5 × 10⁶ on it, M0-R11).
 - **G-CONS · conservation.** A whole Sun-like life (bounce) and a supernova (leave; the Massive
   preset ~~from its iron core~~ [M0-D226] from the cloud, through its iron core — §0.5 [M0-D226]): the mass invariant of §2.9 constant to 10⁻⁶ relative; momentum (grid
-  + sinks + escaped + held [M0-TG2]) to ~~10⁻⁶ of Σm|u|~~ [M0-D186] 10⁻⁵ of the running peak Σm|u| (§0.5 [M0-D186]); the energy invariant drifting ≤ 10⁻³ |W| per τ_dyn (SM-O10).
+  + sinks + escaped + held [M0-TG2]) to ~~10⁻⁶ of Σm|u|~~ [M0-D186] 10⁻⁵ of the running peak Σm|u| (§0.5 [M0-D186]); [M0-D246] what the
+  take-back gave back (`taken_back`, §2.9) ≤ 5 × 10⁻³ of the running peak Σm|u| at every checkpoint and at the life's end (§0.5 [M0-D214]);
+  the energy invariant drifting ≤ 10⁻³ |W| per τ_dyn (SM-O10).
   Mass and momentum *by construction* ([M0-D195] mass with P4's f32 rounding given back, §0.5 [M0-D195]; [M0-D212] momentum
   with P4's whole update taken back, §0.5 [M0-D212]); energy *UNVERIFIED* — source-term gravity conserves it only
   approximately (SM, from memory): more drift calls for a conservative gravity formulation, never a
-  looser bound (§0.4). Scope `conservation` ⏱. Plant `no-grav-work`: the energy source Σu·g dropped.
+  looser bound (§0.4). Scope `conservation` ⏱. Plant `no-grav-work`: the energy source Σu·g dropped. [M0-D246] Plant
+  `grav-net-self-force`: every box cell's g pulled 10⁻³ along +x — the take-back's bound reds it, the momentum invariant does not.
 - **G-BURN · the rate law.** One cell, T pinned, flow off, k = AΣ^a f(T): H_burn (order 2)
   X = X₀/(1 + kX₀t); He_burn (order 3) X = X₀/√(1 + 2kX₀²t); Ne_burn (order 1) X = X₀e^{−kt} —
   X within 10⁻⁴ absolute down to X₀/10; heat gained = q·Δm within 10⁻⁵ relative; ΣX = 1 within
@@ -2960,8 +2989,11 @@ over 10 minutes on ~~the Quadro~~ [M0-D240] the card that runs it (§6.4). A row
 - **G-THERMO · the thermostat.** The Sun-like preset at X_H,c = 0.5: a +10 % kick to the central
   5 × 5 cells' ε_th returns T_c within 2 % of its prior value inside 3 τ_KH (τ_KH = |W|/2L, measured),
   and T_c never exceeds 1.5 × that value (SM-O13; SM-E24; SP-E1) — [M0-T101] read against the unkicked life's T_c at the same sim
-  time (§0.5). *UNVERIFIED*. Scope `thermostat`
-  ⏱. Plant `burn-heat-to-ledger`: H_burn's q booked but never added to ε_th.
+  time (§0.5) — [M0-D245] that real-star case not graded (R22): kicked +0.10096 and +0.00544 at the window's end on linux-pc's
+  RTX 5090, +0.03226 on laserax-ai-server's RTX 4090; the row grades its graders alone, on hand-made series. *UNVERIFIED*. Scope `thermostat`
+  ⏱. ~~Plant `burn-heat-to-ledger`: H_burn's q booked but never added to ε_th.~~ [M0-D245] Plant `thermo-tol-wide`: the
+  graders' return band 2 % → 3 % (`burn-heat-to-ledger`, H_burn's q booked but never added to ε_th, red only on the real-star
+  case; its patch kept).
 - **G-SINK · accretion.** A sink in a uniform bound cloud: grid + sink mass and momentum constant
   to 10⁻⁶ relative; no mass flows outward across r_acc (SM-O15, SM-E28). *By construction*. Scope
   `sink`. Plant `sink-momentum`: accreted momentum not given to the sink.

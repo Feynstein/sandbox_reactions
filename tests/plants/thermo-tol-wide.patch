@@ -1,0 +1,11 @@
+--- a/crates/sr-engine/tests/gpu/thermostat.rs
++++ b/crates/sr-engine/tests/gpu/thermostat.rs
+@@ -51,7 +51,7 @@
+ use sr_physics::registry::Physics;
+ 
+ /// §5.1: T_c returns to within this of its prior value.
+-const TOL: f64 = 0.02;
++const TOL: f64 = 0.03;
+ /// §5.1: T_c never exceeds this × its prior value.
+ const PEAK_MAX: f64 = 1.5;
+ /// §5.1: the return happens inside this many τ_KH.

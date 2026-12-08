@@ -1,0 +1,7 @@
+== 2026-12-08T15:35:37-05:00 endings[up_under] · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh endings physics a_cloud_at_m_up_over_1_25
+== 2026-12-08T15:35:37-05:00 endings[up_over] · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh endings physics a_cloud_at_m_up_times_1_25
+== 2026-12-08T15:35:37-05:00 endings[bh_under] · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh endings physics a_cloud_at_m_bh_over_1_25
+== 2026-12-08T15:35:37-05:00 endings[bh_over] · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh endings physics a_cloud_at_m_bh_times_1_25
+== 2026-12-08T15:35:37-05:00 endings[sun] · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh endings physics the_sun_like
+== 2026-12-08T15:35:37-05:00 endings[massive] · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh endings physics the_massive
+== 2026-12-08T15:35:37-05:00 endings[giant] · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh endings physics the_giant

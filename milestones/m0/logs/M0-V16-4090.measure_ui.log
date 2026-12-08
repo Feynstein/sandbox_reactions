@@ -1,0 +1,39 @@
+== 2026-12-07T10:09:48-05:00 measure_ui[run] · task M0-V16-4090 · box laserax-ai-server :: bash tests/measure/check.sh {case}
+== 2026-12-07T10:09:48-05:00 measure_ui[refuse] · task M0-V16-4090 · box laserax-ai-server :: bash tests/measure/check.sh {case}
+-- measure_ui[run] · exit=0 · 4.58 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-UI p95_ms=9.145 frames=20 adapter=llvmpipe (LLVM 20.1.2, 256 bits)
+SR-UI render_reserve_ms=9.645 file=/tmp/tmp.ZHAkcLt7Yt/cal.json (the next build embeds it)
+measure-ui run: SR-UI p95_ms=9.145, the copy holds render_reserve_ms = p95 + 0.5, every other key and the real file unchanged
+=== GO ===
+
+-- measure_ui[refuse] · exit=0 · 6.03 s
+measure-ui refuse: a bad frame count, a missing one, --capture beside it, --calibration alone → exit 4; a file that is no calibration → exit 3, untouched; a software adapter without --calibration → exit 3, the real file untouched
+=== GO ===
+
+== 2026-12-07T10:19:08-05:00 measure_ui[run] · task M0-V16-4090 · box laserax-ai-server :: bash tests/measure/check.sh {case}
+== 2026-12-07T10:19:08-05:00 measure_ui[refuse] · task M0-V16-4090 · box laserax-ai-server :: bash tests/measure/check.sh {case}
+-- measure_ui[run] · exit=0 · 4.47 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-UI p95_ms=5.609 frames=20 adapter=llvmpipe (LLVM 20.1.2, 256 bits)
+SR-UI render_reserve_ms=6.109 file=/tmp/tmp.dzONlAgkia/cal.json (the next build embeds it)
+measure-ui run: SR-UI p95_ms=5.609, the copy holds render_reserve_ms = p95 + 0.5, every other key and the real file unchanged
+=== GO ===
+
+-- measure_ui[refuse] · exit=0 · 6.03 s
+measure-ui refuse: a bad frame count, a missing one, --capture beside it, --calibration alone → exit 4; a file that is no calibration → exit 3, untouched; a software adapter without --calibration → exit 3, the real file untouched
+=== GO ===
+
+== 2026-12-07T10:23:33-05:00 measure_ui[run] · task M0-V16-4090 · box laserax-ai-server :: bash tests/measure/check.sh {case}
+== 2026-12-07T10:23:33-05:00 measure_ui[refuse] · task M0-V16-4090 · box laserax-ai-server :: bash tests/measure/check.sh {case}
+-- measure_ui[run] · exit=0 · 4.33 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-UI p95_ms=5.789 frames=20 adapter=llvmpipe (LLVM 20.1.2, 256 bits)
+SR-UI render_reserve_ms=6.289 file=/tmp/tmp.cTAR9wB1Wr/cal.json (the next build embeds it)
+measure-ui run: SR-UI p95_ms=5.789, the copy holds render_reserve_ms = p95 + 0.5, every other key and the real file unchanged
+=== GO ===
+
+-- measure_ui[refuse] · exit=0 · 5.73 s
+measure-ui refuse: a bad frame count, a missing one, --capture beside it, --calibration alone → exit 4; a file that is no calibration → exit 3, untouched; a software adapter without --calibration → exit 3, the real file untouched
+=== GO ===
+

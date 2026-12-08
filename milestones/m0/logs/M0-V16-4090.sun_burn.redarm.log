@@ -1,0 +1,151 @@
+==== 2026-12-08T12:59:48-05:00 sun_burn · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai-server - one clean copy runs, and is recorded
+==== 2026-12-08T12:58:05-05:00 sun_burn · clean · a fresh scratch copy of the tree
+== 2026-12-08T12:58:06-05:00 sun_burn · task M0-V16-4090 · box laserax-ai-server :: bash tests/gpu.sh sunburn physics
+-- sun_burn · exit=0 · 73.18 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-uf2752o8/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-uf2752o8/arm0/crates/sr-engine)
+warning: unused import: `std::path::PathBuf`
+  --> crates/sr-engine/tests/gpu/top.rs:17:5
+   |
+17 | use std::path::PathBuf;
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-engine` (test "gpu") generated 1 warning (run `cargo fix --test "gpu" -p sr-engine` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 13.06s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 4 tests
+test sunburn::hydrogen_burns_steadily_at_the_centre ... SR-ADAPTER name=NVIDIA GeForce RTX 4090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=3000 sim_time=36.118338 until=none
+SR-ADAPTER name=NVIDIA GeForce RTX 4090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=2000 sim_time=58.612261 until=none
+SR-ADAPTER name=NVIDIA GeForce RTX 4090 backend=Vulkan driver=NVIDIA
+SR-SUNBURN step 3000 t 36.118: centre (399, 400) Σ 8.905 T 33.647 X_H 0.72586; T_max 33.648; bound 3129.75 of 3135.27 (0.9978 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 4000 t 47.420: centre (399, 399) Σ 9.315 T 34.005 X_H 0.72298; T_max 34.011; bound 3129.54 of 3134.23 (0.9977 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 5000 t 58.612: centre (400, 399) Σ 9.572 T 34.310 X_H 0.71989; T_max 34.311; bound 3129.43 of 3132.49 (0.9977 of the preset's 3136.72); sinks 0
+SR-SUNBURN X_H,c: [0.72586, 0.72298, 0.71989]; falls [0.00288, 0.00308] (each ≥ 0.001), 0.00596 over the window (≥ 0.002); least ≥ 0.5
+ok
+test sunburn::it_shines_what_it_burns_and_only_hydrogen_burns ... SR-SUNBURN window: Δt 22.483, L 1773.7, L_nuc 1275.6, L_nuc/L 0.7192 (band (0.5, 2.0)); T_max [33.648, 34.011, 34.311] against 0.5 T_He = 50
+ok
+test sunburn::the_readings_see_what_the_planes_hold ... SR-SUNBURN reading on hand-made planes: Reading { cell: (30, 31), sigma_c: 2.0, x_h_c: 0.6000000238418579, t_c: 6.999998954475347, t_max: 6.999998954475347, mass: 317.0099999997765, bound: 317.0 } (NOT PROVEN on the star)
+ok
+test sunburn::the_star_stays_bound ... SR-SUNBURN bound at step 3000: 3129.75 of the preset's 3136.72 (0.9978), grid 3135.27, sinks 0
+SR-SUNBURN bound at step 4000: 3129.54 of the preset's 3136.72 (0.9977), grid 3134.23, sinks 0
+SR-SUNBURN bound at step 5000: 3129.43 of the preset's 3136.72 (0.9977), grid 3132.49, sinks 0
+ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 577 filtered out; finished in 59.90s
+
+
+==== 2026-12-08T12:59:19-05:00 sun_burn · plant stall-constants · a fresh scratch copy of the tree
+planted stall-constants: tests/plants/stall-constants.patch -> assets/physics.json
+== 2026-12-08T12:59:20-05:00 sun_burn · task M0-V16-4090 · box laserax-ai-server :: bash tests/gpu.sh sunburn physics
+-- sun_burn · exit=101 · 13.34 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-uf2752o8/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-uf2752o8/arm1/crates/sr-engine)
+warning: unused import: `std::path::PathBuf`
+  --> crates/sr-engine/tests/gpu/top.rs:17:5
+   |
+17 | use std::path::PathBuf;
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-engine` (test "gpu") generated 1 warning (run `cargo fix --test "gpu" -p sr-engine` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 13.20s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 4 tests
+test sunburn::hydrogen_burns_steadily_at_the_centre ... SR-ERROR calibration out of date: its physics_hash is 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402, the assets' is 8f869ec6b783846ba25cdb82452a4dcf8f190075762f7d3a8c25279c5979e3f9 (change a constant, calibrate again: sandbox-reactions calibrate)
+
+thread 'sunburn::hydrogen_burns_steadily_at_the_centre' (201655) panicked at crates/sr-engine/tests/gpu/sunburn.rs:133:5:
+assertion `left == right` failed: headless ["--scene", "preset:sun", "--out", "/tmp/sr-sunburn-201654-run/settle", "--steps", "3000", "--adapter", "RTX 4090"]: Some("SR-ERROR calibration out of date: its physics_hash is 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402, the assets' is 8f869ec6b783846ba25cdb82452a4dcf8f190075762f7d3a8c25279c5979e3f9 (change a constant, calibrate again: sandbox-reactions calibrate)")
+  left: 6
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test sunburn::it_shines_what_it_burns_and_only_hydrogen_burns ... SR-ERROR calibration out of date: its physics_hash is 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402, the assets' is 8f869ec6b783846ba25cdb82452a4dcf8f190075762f7d3a8c25279c5979e3f9 (change a constant, calibrate again: sandbox-reactions calibrate)
+
+thread 'sunburn::it_shines_what_it_burns_and_only_hydrogen_burns' (201656) panicked at crates/sr-engine/tests/gpu/sunburn.rs:133:5:
+assertion `left == right` failed: headless ["--scene", "preset:sun", "--out", "/tmp/sr-sunburn-201654-run/settle", "--steps", "3000", "--adapter", "RTX 4090"]: Some("SR-ERROR calibration out of date: its physics_hash is 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402, the assets' is 8f869ec6b783846ba25cdb82452a4dcf8f190075762f7d3a8c25279c5979e3f9 (change a constant, calibrate again: sandbox-reactions calibrate)")
+  left: 6
+ right: 0
+FAILED
+test sunburn::the_readings_see_what_the_planes_hold ... SR-SUNBURN reading on hand-made planes: Reading { cell: (30, 31), sigma_c: 2.0, x_h_c: 0.6000000238418579, t_c: 6.999998954475347, t_max: 6.999998954475347, mass: 317.0099999997765, bound: 317.0 } (NOT PROVEN on the star)
+ok
+test sunburn::the_star_stays_bound ... SR-ERROR calibration out of date: its physics_hash is 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402, the assets' is 8f869ec6b783846ba25cdb82452a4dcf8f190075762f7d3a8c25279c5979e3f9 (change a constant, calibrate again: sandbox-reactions calibrate)
+
+thread 'sunburn::the_star_stays_bound' (201658) panicked at crates/sr-engine/tests/gpu/sunburn.rs:133:5:
+assertion `left == right` failed: headless ["--scene", "preset:sun", "--out", "/tmp/sr-sunburn-201654-run/settle", "--steps", "3000", "--adapter", "RTX 4090"]: Some("SR-ERROR calibration out of date: its physics_hash is 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402, the assets' is 8f869ec6b783846ba25cdb82452a4dcf8f190075762f7d3a8c25279c5979e3f9 (change a constant, calibrate again: sandbox-reactions calibrate)")
+  left: 6
+ right: 0
+FAILED
+
+failures:
+
+failures:
+    sunburn::hydrogen_burns_steadily_at_the_centre
+    sunburn::it_shines_what_it_burns_and_only_hydrogen_burns
+    sunburn::the_star_stays_bound
+
+test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 577 filtered out; finished in 0.06s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-08T12:59:34-05:00 sun_burn · plant burn-runaway · a fresh scratch copy of the tree
+planted burn-runaway: tests/plants/burn-runaway.patch -> assets/physics.json
+== 2026-12-08T12:59:35-05:00 sun_burn · task M0-V16-4090 · box laserax-ai-server :: bash tests/gpu.sh sunburn physics
+-- sun_burn · exit=101 · 13.14 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-uf2752o8/arm2/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-uf2752o8/arm2/crates/sr-engine)
+warning: unused import: `std::path::PathBuf`
+  --> crates/sr-engine/tests/gpu/top.rs:17:5
+   |
+17 | use std::path::PathBuf;
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-engine` (test "gpu") generated 1 warning (run `cargo fix --test "gpu" -p sr-engine` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 12.99s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 4 tests
+test sunburn::hydrogen_burns_steadily_at_the_centre ... SR-ERROR calibration out of date: its physics_hash is 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402, the assets' is b5fcd3b9370b8cc94cfe3e2c5c4a648b66c27b7fc55768509d2f382d7744bb72 (change a constant, calibrate again: sandbox-reactions calibrate)
+
+thread 'sunburn::hydrogen_burns_steadily_at_the_centre' (201857) panicked at crates/sr-engine/tests/gpu/sunburn.rs:133:5:
+assertion `left == right` failed: headless ["--scene", "preset:sun", "--out", "/tmp/sr-sunburn-201856-run/settle", "--steps", "3000", "--adapter", "RTX 4090"]: Some("SR-ERROR calibration out of date: its physics_hash is 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402, the assets' is b5fcd3b9370b8cc94cfe3e2c5c4a648b66c27b7fc55768509d2f382d7744bb72 (change a constant, calibrate again: sandbox-reactions calibrate)")
+  left: 6
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test sunburn::it_shines_what_it_burns_and_only_hydrogen_burns ... SR-ERROR calibration out of date: its physics_hash is 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402, the assets' is b5fcd3b9370b8cc94cfe3e2c5c4a648b66c27b7fc55768509d2f382d7744bb72 (change a constant, calibrate again: sandbox-reactions calibrate)
+
+thread 'sunburn::it_shines_what_it_burns_and_only_hydrogen_burns' (201858) panicked at crates/sr-engine/tests/gpu/sunburn.rs:133:5:
+assertion `left == right` failed: headless ["--scene", "preset:sun", "--out", "/tmp/sr-sunburn-201856-run/settle", "--steps", "3000", "--adapter", "RTX 4090"]: Some("SR-ERROR calibration out of date: its physics_hash is 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402, the assets' is b5fcd3b9370b8cc94cfe3e2c5c4a648b66c27b7fc55768509d2f382d7744bb72 (change a constant, calibrate again: sandbox-reactions calibrate)")
+  left: 6
+ right: 0
+FAILED
+test sunburn::the_readings_see_what_the_planes_hold ... SR-SUNBURN reading on hand-made planes: Reading { cell: (30, 31), sigma_c: 2.0, x_h_c: 0.6000000238418579, t_c: 6.999998954475347, t_max: 6.999998954475347, mass: 317.0099999997765, bound: 317.0 } (NOT PROVEN on the star)
+ok
+test sunburn::the_star_stays_bound ... SR-ERROR calibration out of date: its physics_hash is 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402, the assets' is b5fcd3b9370b8cc94cfe3e2c5c4a648b66c27b7fc55768509d2f382d7744bb72 (change a constant, calibrate again: sandbox-reactions calibrate)
+
+thread 'sunburn::the_star_stays_bound' (201860) panicked at crates/sr-engine/tests/gpu/sunburn.rs:133:5:
+assertion `left == right` failed: headless ["--scene", "preset:sun", "--out", "/tmp/sr-sunburn-201856-run/settle", "--steps", "3000", "--adapter", "RTX 4090"]: Some("SR-ERROR calibration out of date: its physics_hash is 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402, the assets' is b5fcd3b9370b8cc94cfe3e2c5c4a648b66c27b7fc55768509d2f382d7744bb72 (change a constant, calibrate again: sandbox-reactions calibrate)")
+  left: 6
+ right: 0
+FAILED
+
+failures:
+
+failures:
+    sunburn::hydrogen_burns_steadily_at_the_centre
+    sunburn::it_shines_what_it_burns_and_only_hydrogen_burns
+    sunburn::the_star_stays_bound
+
+test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 577 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

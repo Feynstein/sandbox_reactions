@@ -1,0 +1,4 @@
+# M0-V16-4090 | launch headless-boot | 2026-12-07T14:02:26-0500
+$ build/target/release/sandbox-reactions headless --scene preset:sun --steps 200 --out /tmp/pb-launch-headless-boot-8hcwkndx
+SR-ADAPTER name=NVIDIA GeForce RTX 3060 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=200 sim_time=3.529910 until=none

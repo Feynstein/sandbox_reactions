@@ -1,0 +1,119 @@
+# M0-D243 — warp's timeout measured (linux-pc, 2026-12-08T08:55:12-05:00)
+## Verify 1a — warp alone, RTX 5090
+NVIDIA GeForce RTX 5090, 0 %, 22 MiB
+Quadro RTX 4000, 0 %, 526 MiB
+warp      5/0/0       92.95 s  GO
+logs: milestones/m0/logs/M0-D243.<scope>.log · record: loop_times.jsonl · tree 9344c642829f+4318796b366a
+anchor: 5 path×scope entries moved by this run
+anchor: 477 paths checked · 539 skipped (3 classes) · 7 never checked · 23 stale · 10 unclassified · 0 owed · 507 covered of 1056 visible
+verify: 5 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 93.11 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 24.38->23.71
+=== GO ===
+
+real	1m34.118s
+user	0m53.100s
+sys	0m2.443s
+
+## Verify 1b — warp beside 4 lives (stages giant, massive; endings giant, massive), RTX 5090, 2026-12-08T08:57:08-05:00
+3558028, 826 MiB
+3558023, 812 MiB
+3558032, 826 MiB
+3558035, 812 MiB
+1502862, 288 MiB
+warp      GO (already GO on these bytes at 2026-12-08T08:56:46-05:00 by M0-D243, fingerprint 6c04013822ad — not re-run)
+logs: milestones/m0/logs/M0-D243.<scope>.log · record: loop_times.jsonl · tree 9344c642829f+4318796b366a
+anchor: 0 path×scope entries moved by this run
+anchor: 477 paths checked · 539 skipped (3 classes) · 7 never checked · 23 stale · 10 unclassified · 0 owed · 507 covered of 1056 visible
+verify: 5 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 1 not re-run · 0 NOT RUN · 0 not impacted · 0.30 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 38.06->38.06
+=== GO ===
+
+real	0m1.451s
+user	0m1.243s
+sys	0m0.187s
+load still alive at warp's end (1 = was running):
+load_endings_the_giant.log: 0 results, giant the drop: step=17 M=18963.850 sb
+load_endings_the_massive.log: 0 results, massive the drop: step=17 M=9643.918 sb
+load_stages_the_giant.log: 0 results, giant step=769 t=3.97 shown=main_sequence raw=main_sequence M=18947.4 (m_up_sb 6252.3)
+load_stages_the_massive.log: 0 results, massive step=721 t=4.27 shown=main_sequence raw=main_sequence M=9631.2 (m_up_sb 6252.3)
+util samples: 80 % 
+test warp::the_clocks_really_differ ... SR-WARP x0.1 slow-down off: 15213 frames, steps a frame up to 1, sim_time 24.628881
+SR-WARP x0.1 slow-down on: 15213 frames, steps a frame up to 1, sim_time 24.628881
+SR-WARP x1 slow-down off: 1324 frames, steps a frame up to 4, sim_time 24.628881
+SR-WARP x1 slow-down on: 1324 frames, steps a frame up to 4, sim_time 24.628881
+SR-WARP xmax slow-down off: 216 frames, steps a frame up to 23, sim_time 24.628881
+SR-WARP xmax slow-down on: 882 frames, steps a frame up to 23, sim_time 24.628881
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 576 filtered out; finished in 92.74s
+(1b's first try: verify.py reused the green record in 1.4 s — nothing ran; re-run with --force)
+## Verify 1b — warp --force beside 4 lives, RTX 5090, 2026-12-08T08:57:46-05:00
+3558028, 858 MiB
+3558023, 848 MiB
+3558032, 858 MiB
+3558035, 848 MiB
+3568009, 798 MiB
+3568012, 800 MiB
+3568015, 798 MiB
+3568007, 800 MiB
+1502862, 288 MiB
+verify: stopped by SIGTERM
+=== NO-GO: stopped by SIGTERM ===
+
+real	9m40.054s
+user	0m1.134s
+sys	0m0.274s
+load at warp's end:
+load_endings_the_giant.log: 0 results, giant the drop: step=17 M=18963.850 sb
+load_endings_the_massive.log: 0 results, massive the drop: step=17 M=9643.918 sb
+load_stages_the_giant.log: 0 results, giant step=7409 t=56.45 shown=si_burn raw=si_burn M=17228.0 (m_up_sb 6252.3)
+load_stages_the_massive.log: 0 results, massive step=721 t=4.27 shown=main_sequence raw=main_sequence M=9631.2 (m_up_sb 6252.3)
+util samples (RTX 5090): 97 % 97 % 98 % 98 % 98 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 99 % 
+test warp::the_clocks_really_differ ... SR-WARP x0.1 slow-down off: 15213 frames, steps a frame up to 1, sim_time 24.628881
+SR-WARP x0.1 slow-down on: 15213 frames, steps a frame up to 1, sim_time 24.628881
+SR-WARP x1 slow-down off: 1324 frames, steps a frame up to 4, sim_time 24.628881
+SR-WARP x1 slow-down on: 1324 frames, steps a frame up to 4, sim_time 24.628881
+SR-WARP xmax slow-down off: 216 frames, steps a frame up to 23, sim_time 24.628881
+SR-WARP xmax slow-down on: 882 frames, steps a frame up to 23, sim_time 24.628881
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 576 filtered out; finished in 92.74s
+(1b with --force, 08:58:07: the first try's 4 lives were never stopped (setsid forked; kill missed) — so 7-8 lives (stages giant ended mid-run): exit=stopped by SIGTERM at 579.36 s (timeout 580), 8 adapter opens = runs x0.1 off, x0.1 on, x1 off done, x1 on started; util 97-99 %. Lives stopped by pgid at 09:10.)
+## Verify 1c — warp --force beside exactly 4 lives, RTX 5090, 2026-12-08T09:08:54-05:00
+3666896, 846 MiB
+3666890, 826 MiB
+3666893, 848 MiB
+3666899, 848 MiB
+1502862, 288 MiB
+3658590, 387 MiB
+warp      5/0/0      377.17 s  GO
+logs: milestones/m0/logs/M0-D243.<scope>.log · record: loop_times.jsonl · tree 9344c642829f+4318796b366a
+anchor: 0 path×scope entries moved by this run
+anchor: 477 paths checked · 539 skipped (3 classes) · 7 never checked · 23 stale · 10 unclassified · 0 owed · 507 covered of 1056 visible
+verify: 5 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 377.25 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 12.13->2.89
+=== GO ===
+
+real	6m17.866s
+user	0m48.257s
+sys	0m3.531s
+lives still running after cleanup: 0
+opens (s from warp's start): 
+load_endings_the_giant.log: giant the drop: step=17 M=18963.850 sb
+load_endings_the_massive.log: massive the drop: step=17 M=9643.918 sb
+load_stages_the_giant.log: giant step=8562 t=62.55 shown=black_hole raw=black_hole M=16836.2 (m_up_sb 6252.3)
+load_stages_the_massive.log: massive step=10913 t=98.68 shown=he_core raw=he_core M=8985.5 (m_up_sb 6252.3)
+SR-WARP x0.1 slow-down on: 15213 frames, steps a frame up to 1, sim_time 24.628881
+SR-WARP x1 slow-down off: 2056 frames, steps a frame up to 2, sim_time 24.628881
+SR-WARP x1 slow-down on: 2066 frames, steps a frame up to 2, sim_time 24.628881
+SR-WARP xmax slow-down off: 879 frames, steps a frame up to 6, sim_time 24.628881
+SR-WARP xmax slow-down on: 1764 frames, steps a frame up to 6, sim_time 24.628881
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 576 filtered out; finished in 376.89s
+
+## Verify 2 — the claim, RTX 5090, 2026-12-08T09:16:24-05:00
+NVIDIA GeForce RTX 5090, 0 %, 134 MiB
+Quadro RTX 4000, 95 %, 2625 MiB
+warp      5/0/0       83.72 s  GO
+warp · clean · GO
+warp · plant dt-from-frame · RED (proven: 2 failed) · re-armed: (c) the scope's check changed since its red - its entry or the runner
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope warp · 167.81 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-D243.warp.redarm.log
+FLAG oracle: tools/pb/verify.json changed since M0-D243's start - a test, case or check M0-D243's Deliver: does not name
+logs: milestones/m0/logs/M0-D243.<scope>.log · record: loop_times.jsonl · tree 9344c642829f+2cbab6df93f7
+anchor: 0 path×scope entries moved by this run
+anchor: 477 paths checked · 539 skipped (3 classes) · 7 never checked · 23 stale · 10 unclassified · 0 owed · 507 covered of 1056 visible
+uncommitted: 5 path(s) not committed (5 changed, 0 untracked)
+verify: 5 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 83.81 s + loop 168.47 s · mode claim · jobs 8 · box laserax-ai · python 3.12.3 · load 7.29->10.84 · base: M0-D243's start 2026-12-08T08:54:32-05:00
+=== GO ===

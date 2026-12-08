@@ -938,7 +938,7 @@
       ]
     },
     "conservation": {
-      "desc": "Conservation over whole lives (contract §5.1's G-CONS; M0-T106; ⏱, R12): crates/sr-engine/tests/gpu/conservation.rs — `bash tests/gpu.sh conservation physics`, seven cases over two whole lives each run once (a checkpoint every 1,000 / 500 steps, read through `Progress::checkpoint_every`: each carries the ledger's latest record and the dump's Σm|u|): the Sun-like preset at calibration's `preset_mass_sb` in a `bounce` world to its white dwarf, and the Massive preset at `preset_mass_sb` from the cloud (§0.5 [M0-D226]: a superset of §5.1's «from its iron core» — M0-V14's iron-core dump gives no supernova on the tree) in a `leave` world to its neutron star after a supernova; for each life a case per invariant. Pass: mass invariant (§2.9) constant to 1e-6 relative to its start at every checkpoint; momentum (grid + sinks + escaped + held) to 1e-5 of Σm|u| — the running peak of the life's Σm|u| (grid + sinks), the instant one printed beside it (§0.5 [M0-D186]) — by construction since §0.5 [M0-D212]'s take-back, so each momentum case also prints `ledger.taken_back` (§0.5 [M0-D214], [M0-D226]) at the life's end and along its |Δp| trail over the running peak, with what its f32 sum resolves: a missing number is red, the value not graded until the lead's bound (M0-D226's split); energy invariant drifting ≤ 1e-3 |W| per τ_dyn in every window between two records, |W| the smaller of the two and τ_dyn the largest the readout showed in the window (the strictest); each life is a life (its ending, its stages, its checkpoints, both stand-ins off); the table of every energy term's change over the worst window and the life is printed beside the drift. The seventh case's grader is graded on hand-made records (a drift just under each bound (mass 1e-6, momentum 1e-5) passes and just over is refused; half a τ_dyn is held to its share; NaN is the worst; the §2.9 terms and signs). Fail: NO-GO — energy is UNVERIFIED (§5.5): more drift is a D for a conservative gravity formulation, never a looser bound (§0.4). A life is long — the Sun-like's about 179,000 steps, over 10 minutes — so the lead's run, `timeout_s` 54,000. Plant no-grav-work (§5.1: the energy source of gravity's face work dropped from P4's update); mid-predictor-sigma (§0.5 [M0-D192]: `hydro_mid` back on the Hancock predictor's half-step centre), escaped-potential-unbooked (§0.5 [M0-D182]: the leave edge's δm·φ_mid left out of `escaped`), ledger-w-start-phi (§0.5 [M0-D193]: the summary's Σm·φ back on P2's φⁿ) — each over the supernova life's energy case (5.2 × 10⁻³ to 7.2 × 10⁻² |W| per τ_dyn, M0-D193). Paths: its own test, `tests/gpu.sh` and the plant — not crates/** (R12).",
+      "desc": "Conservation over whole lives (contract §5.1's G-CONS; M0-T106; ⏱, R12): crates/sr-engine/tests/gpu/conservation.rs — `bash tests/gpu.sh conservation physics`, seven cases over two whole lives each run once (a checkpoint every 1,000 / 500 steps, read through `Progress::checkpoint_every`: each carries the ledger's latest record and the dump's Σm|u|): the Sun-like preset at calibration's `preset_mass_sb` in a `bounce` world to its white dwarf, and the Massive preset at `preset_mass_sb` from the cloud (§0.5 [M0-D226]: a superset of §5.1's «from its iron core» — M0-V14's iron-core dump gives no supernova on the tree) in a `leave` world to its neutron star after a supernova; for each life a case per invariant. Pass: mass invariant (§2.9) constant to 1e-6 relative to its start at every checkpoint; momentum (grid + sinks + escaped + held) to 1e-5 of Σm|u| — the running peak of the life's Σm|u| (grid + sinks), the instant one printed beside it (§0.5 [M0-D186]) — by construction since §0.5 [M0-D212]'s take-back, so each momentum case also prints `ledger.taken_back` (§0.5 [M0-D214], [M0-D226]) at the life's end and along its |Δp| trail over the running peak, with what its f32 sum resolves: a missing number is red; since M0-D246 graded ≤ 5e-3 of the running peak at every checkpoint and at the life's end, the worst share and its step printed (§0.5 [M0-D214]; the lead at M0-V16, 2026-12-08: «5e-3 at every checkpoint (Recommended)»; measured worst 2.5e-3 Sun-like, 1.2e-4 supernova, RTX 5090 and RTX 4090); energy invariant drifting ≤ 1e-3 |W| per τ_dyn in every window between two records, |W| the smaller of the two and τ_dyn the largest the readout showed in the window (the strictest); each life is a life (its ending, its stages, its checkpoints, both stand-ins off); the table of every energy term's change over the worst window and the life is printed beside the drift. The seventh case's grader is graded on hand-made records (a drift just under each bound (mass 1e-6, momentum 1e-5) passes and just over is refused; half a τ_dyn is held to its share; NaN is the worst; the §2.9 terms and signs; the take-back's 5e-3 — 4.9e-3 passes, 5.1e-3 at a checkpoint or at the end refused, over the running peak, a missing number refused). Fail: NO-GO — energy is UNVERIFIED (§5.5): more drift is a D for a conservative gravity formulation, never a looser bound (§0.4). A life is long — the Sun-like's about 179,000 steps, over 10 minutes — so the lead's run, `timeout_s` 54,000. Plant no-grav-work (§5.1: the energy source of gravity's face work dropped from P4's update); mid-predictor-sigma (§0.5 [M0-D192]: `hydro_mid` back on the Hancock predictor's half-step centre), escaped-potential-unbooked (§0.5 [M0-D182]: the leave edge's δm·φ_mid left out of `escaped`), ledger-w-start-phi (§0.5 [M0-D193]: the summary's Σm·φ back on P2's φⁿ) — each over the supernova life's energy case (5.2 × 10⁻³ to 7.2 × 10⁻² |W| per τ_dyn, M0-D193); grav-net-self-force (M0-D246: every box cell's g pulled 1e-3 along +x in grav.wgsl — a net self-force the take-back gives back, the momentum invariant blind to it; `ledger`'s leave disk takes back 1.1e-3 of Σm|u| against 1.8e-6 clean; predicted M·ε·t over the peak, ≈ 3e-2 at the Sun-like's first checkpoint, ≈ 6e-2 at the supernova's end — NOT PROVEN until its red-arm). Paths: its own test, `tests/gpu.sh` and the plant — not crates/** (R12).",
       "cmd": "bash tests/gpu.sh conservation physics",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
@@ -951,7 +951,8 @@
         "tests/plants/no-grav-work.patch",
         "tests/plants/mid-predictor-sigma.patch",
         "tests/plants/escaped-potential-unbooked.patch",
-        "tests/plants/ledger-w-start-phi.patch"
+        "tests/plants/ledger-w-start-phi.patch",
+        "tests/plants/grav-net-self-force.patch"
       ],
       "plants": [
         {
@@ -969,6 +970,10 @@
         {
           "id": "ledger-w-start-phi",
           "patch": "tests/plants/ledger-w-start-phi.patch"
+        },
+        {
+          "id": "grav-net-self-force",
+          "patch": "tests/plants/grav-net-self-force.patch"
         }
       ]
     },
@@ -1120,22 +1125,22 @@
       ]
     },
     "thermostat": {
-      "desc": "G-THERMO, the thermostat (contract §5.1, SM-O13, SM-E24, SP-E1; M0-T101; UNVERIFIED §5.5; ⏱, R12): crates/sr-engine/tests/gpu/thermostat.rs — `bash tests/gpu.sh thermostat physics`, two cases (expected 2): (1) the graders graded on hand-made series (a relaxation inside and past the 3 τ_KH window, the return band's edges at 1.0199 and 1.0201, a return that leaves the band again, an undershoot, a kick erased one step on, a peak of 1.6 and of 1.5, a late peak, a NaN, a run short of the window, the comparator against a drifting control — the drift graded out, a kick that stays, an undershoot, a control short of the window, off at the kick, NaN, sparse — W and τ_KH on closed forms, a sink refused); (2) two lives, one after the other — the Sun-like at calibration's mass in the default world run through `run_scene_captured` on the physics adapter with an edits file (§2.12.5): the kicked life, whose first entry is the heat tool at step 50,600 (X_H,c 0.5 ± 0.005, read), two frames at the centre, radius 3 (ε_th × 1.05², the central 5 × 5 and four cells) and whose second, at the next step, is a heat on a vacuum corner cell that only cuts the chunk, a progress hook of every step reading T_c, X_H,c and L and a checkpoint every 2,000 steps read for W (the §1.4.2 kernel's solve by the CPU reference), to sim time 1,000; then the control, the same two cuts with no kick, to the kicked window's end + 5 (contract §0.5 [M0-T101], the lead: «Against an unkicked control»); the readings are T_c(kicked) / T_c(control) at the same sim time (the control interpolated), the two agreeing at the kick's step within 10⁻³; τ_KH = |W| / 2L at the kick, the window 3 τ_KH. Pass: that ratio one step after the kick at least 2 % over its value at the kick (the kick read back) and the ledger's tools energy positive, never above 1.5 × its value at the kick from the kick to the window's end, and back within 2 % of it and staying there to the window's end (the last in-band stretch begins inside the window). Fail: NO-GO — G-THERMO is UNVERIFIED (§5.5): a red is a D, or a question when the tolerance is at stake, never a looser number. Plant burn-heat-to-ledger: react.wgsl books the burning heat to its group's accumulator but leaves it out of the cell's energy. Paths: its own test, `tests/gpu.sh` and the plant — not crates/** (R12).",
-      "cmd": "bash tests/gpu.sh thermostat physics",
+      "desc": "G-THERMO, the thermostat (contract §5.1 as §0.5 [M0-T101] and [M0-D245] read it, SM-O13, SM-E24, SP-E1; M0-T101; UNVERIFIED §5.5; ⏱ by its row, R12 — the graders alone run in seconds): crates/sr-engine/tests/gpu/thermostat.rs — `bash tests/gpu.sh thermostat physics the_graders`, one case (expected 1): the graders graded on hand-made series (a relaxation inside and past the 3 τ_KH window, the return band's edges at 1.0199 and 1.0201, a return that leaves the band again, an undershoot, a kick erased one step on, a peak of 1.6 and of 1.5, a late peak, a NaN, a run short of the window, the comparator against a drifting control — the drift graded out, a kick that stays, an undershoot, a control short of the window, off at the kick, NaN, sparse — W and τ_KH on closed forms, a sink refused). Not run — R22 (contract §0.5 [M0-D245]; the lead at M0-V16, 2026-12-08: «R22: drop the case (Recommended)»): the real-star case `the_sun_like_at_half_its_hydrogen_takes_a_kick_and_comes_back` (two Sun-like lives, kicked at step 50,600 and an unkicked control, T_c(kicked) / T_c(control) graded to 3 τ_KH), kept in thermostat.rs unchanged — GO on linux-pc's RTX 5090 (M0-T101-r2, 2026-11-30: +0.00544 at the window's end), NO-GO on laserax-ai-server's RTX 4090 (M0-V16-4090, 2026-12-07: +0.03226 against 0.02). Pass: every grader case as thermostat.rs declares it. Fail: NO-GO — a red is a D, or a question when the tolerance is at stake, never a looser number. Plant thermo-tol-wide (M0-D245; the lead, 2026-12-08: «New grader plant (Recommended)»): thermostat.rs's return band TOL 0.02 → 0.03, the graders red (M0-D245's arm: «a relaxation past the window passed»); `burn-heat-to-ledger` (react.wgsl books the burning heat to its group's accumulator but leaves it out of the cell's energy) no longer armed — red only on the real-star case (M0-T101-r2's arm: the X_H,c guard, the graders green under it), its patch kept on disk. Paths: its own test, `tests/gpu.sh` and the plant — not crates/** (R12).",
+      "cmd": "bash tests/gpu.sh thermostat physics the_graders",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
-      "expected": 2,
+      "expected": 1,
       "timeout_s": 54000,
       "arms_at_once": 1,
       "paths": [
         "crates/sr-engine/tests/gpu/thermostat.rs",
         "tests/gpu.sh",
-        "tests/plants/burn-heat-to-ledger.patch"
+        "tests/plants/thermo-tol-wide.patch"
       ],
       "plants": [
         {
-          "id": "burn-heat-to-ledger",
-          "patch": "tests/plants/burn-heat-to-ledger.patch"
+          "id": "thermo-tol-wide",
+          "patch": "tests/plants/thermo-tol-wide.patch"
         }
       ]
     },
@@ -2237,7 +2242,7 @@
       ]
     },
     "latch": {
-      "desc": "a frame of steps and the collapse latch (contract §1.8.3, §1.8.5, §1.8.7, §3.1; G-LATCH, its mechanism on a synthetic start and its contract scenario, M0-T111: the Massive preset from M0-D237's iron-core dump (step 21,400, today's physics hash and the 800 × 800 world — a dump of another physics or world is refused with the remake named) at Max, the slow-down on — the frame is cut at its first N_Fe step (planned 2, ran 1, step 21,430) and the next frame is planned at ×0.1 with banner.core_collapse; the slow-down off, no cut, Max throughout; the mechanism cases: a test hook sets the flag in P6 at step k of a 40-step frame (k = 1, 15, 40; 15 puts the re-fit after step index 16 inside the stopped stretch) → exactly k steps run, the state, the Δt record and the box bit-identical to a k-step run, no box-sized dispatch after step k, the next frame whole; slow-down off → all 40; re-armed only after 1.0 t.u. without a set (Δt ≈ 0.447 checked first); P0's gate zeroed when an edit is flagged on the firing step; poll() reports each frame once, in order, without waiting (M0-T22); on the physics adapter (R12, R15)",
+      "desc": "a frame of steps and the collapse latch (contract §1.8.3, §1.8.5, §1.8.7, §3.1; G-LATCH, its mechanism on a synthetic start and its contract scenario, M0-T111: the Massive preset from M0-D237's iron-core dump (step 21,400, today's physics hash and the 800 × 800 world — a dump of another physics or world is refused with the remake named) at Max, the slow-down on — c_step pinned at 0.25 ms so N_max is the same on any card and under any load (M0-D244), the frame is cut at its first N_Fe step (planned N_max \u2265 2, ran fewer, step ~21,430) and the next frame is planned at ×0.1 with banner.core_collapse; the slow-down off, no cut, Max throughout; the mechanism cases: a test hook sets the flag in P6 at step k of a 40-step frame (k = 1, 15, 40; 15 puts the re-fit after step index 16 inside the stopped stretch) → exactly k steps run, the state, the Δt record and the box bit-identical to a k-step run, no box-sized dispatch after step k, the next frame whole; slow-down off → all 40; re-armed only after 1.0 t.u. without a set (Δt ≈ 0.447 checked first); P0's gate zeroed when an edit is flagged on the firing step; poll() reports each frame once, in order, without waiting (M0-T22); on the physics adapter (R12, R15)",
       "cmd": "bash tests/gpu.sh latch physics",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
@@ -2294,12 +2299,12 @@
       ]
     },
     "warp": {
-      "desc": "G-WARP, warps never touch the physics (contract §5.3, §1.3.4, §1.8.7; M0-T110): crates/sr-engine/tests/gpu/warp.rs on the Sun-like preset (`preset:sun`, the calibrated mass), 2,000 steps at x0.1, x1 and Max, the slow-down on and off — six runs through the bench's frame loop (`bench::execute_steps`: TimeControl's plan, the frame's steps, the offscreen drawing, the report read back; the last frame's plan cut to the steps left, the count the reports'), each dumped after its last step (`dump_state`): (1) every run stops at exactly step 2,000 (the dump's step; the frames planned at least that many — a step P5 carries over a frame's end is planned again), the adversarial case; (2) the clocks really differ — frame counts x0.1 > x1 > Max, x0.1 with frames planning no step, Max planning the most per frame, the slow-down on at Max taking more frames than off (an observers' ignition drops it to x1, §1.8.5); (3-5) the dump of each speed, the slow-down on and off, is the reference's (x1, slow-down off) bit for bit — step, sim_time, every plane's f32 bits, the resume records, sinks, flux, rate, hold. One adapter (the physics adapter, R12): across adapters the contract promises agreement within a tolerance only. NOT PROVEN: a latch's cut frame inside 2,000 steps (none fires; G-LATCH's `latch` grades the cut). A mechanism scope, not ⏱: no speed is graded.",
+      "desc": "G-WARP, warps never touch the physics (contract §5.3, §1.3.4, §1.8.7; M0-T110): crates/sr-engine/tests/gpu/warp.rs on the Sun-like preset (`preset:sun`, the calibrated mass), 2,000 steps at x0.1, x1 and Max, the slow-down on and off — six runs through the bench's frame loop (`bench::execute_steps`: TimeControl's plan, the frame's steps, the offscreen drawing, the report read back; the last frame's plan cut to the steps left, the count the reports'), each dumped after its last step (`dump_state`): (1) every run stops at exactly step 2,000 (the dump's step; the frames planned at least that many — a step P5 carries over a frame's end is planned again), the adversarial case; (2) the clocks really differ — frame counts x0.1 > x1 > Max, x0.1 with frames planning no step, Max planning the most per frame, the slow-down on at Max taking more frames than off (an observers' ignition drops it to x1, §1.8.5); (3-5) the dump of each speed, the slow-down on and off, is the reference's (x1, slow-down off) bit for bit — step, sim_time, every plane's f32 bits, the resume records, sinks, flux, rate, hold. One adapter (the physics adapter, R12): across adapters the contract promises agreement within a tolerance only. NOT PROVEN: a latch's cut frame inside 2,000 steps (none fires; G-LATCH's `latch` grades the cut). A mechanism scope, not ⏱: no speed is graded. [M0-D243] timeout_s 3,600 (900 until M0-D243, 2026-12-08; R21: sized to the slowest card that runs it, never a re-run): the six runs' ≈ 34,000–37,000 frames each wait on a card other processes share, so the scope's time grows with the GPU lives beside it — linux-pc's RTX 5090 alone 93 s; beside four lives (stages and endings, giant and massive) 377 s, GO 5/5; beside seven to eight cut at 579 s, three of six runs done (≥ 87 % of the frames), the card at 97–99 %; laserax-ai-server's RTX 4090 in M0-V16-4090's forced loop cut at 900 s, two runs done (≥ 82 %), ≈ 1,000–1,100 s by its frames. 3,600 s is ≥ 3.3 × that projection, 9.5 × the four lives' 377 s. arms_at_once 1 (the plant's arm alone on its card).",
       "cmd": "bash tests/gpu.sh warp physics",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 5,
-      "timeout_s": 900,
+      "timeout_s": 3600,
       "arms_at_once": 1,
       "paths": [
         "crates/sr-engine/**",
@@ -3715,6 +3720,18 @@
         "docs/**"
       ],
       "reason": "reports, tasks, the contract and docs - until a scope reads one (the `strings` scope reads the contract's strings block, M0-T13, and takes that file out of this class by its paths), a V block reads them"
+    },
+    {
+      "match": [
+        ".pb-backup/**"
+      ],
+      "reason": "PLAYBOOK annex A's byte-for-byte backups of the toolkit an adoption replaced (B - never deleted by the tool); never built, run or graded; their diffs in tasks/toolkit_local_diff.md"
+    },
+    {
+      "match": [
+        "tests/plants/burn-heat-to-ledger.patch"
+      ],
+      "reason": "thermostat's plant for the real-star case R22 dropped (contract 0.5 [M0-D245]); kept unarmed, re-armed with the case if it returns"
     }
   ]
 }
