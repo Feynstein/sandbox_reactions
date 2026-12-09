@@ -1,0 +1,294 @@
+==== 2026-12-09T10:39:50-05:00 stages · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai - one clean copy runs, and is recorded
+==== 2026-12-09T08:55:45-05:00 stages · clean · a fresh scratch copy of the tree
+== 2026-12-09T08:55:46-05:00 stages[sun] · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh stages physics the_sun_like
+== 2026-12-09T08:55:46-05:00 stages[massive] · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh stages physics the_massive
+== 2026-12-09T08:55:46-05:00 stages[giant] · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh stages physics the_giant
+-- stages[sun] · exit=0 · 1491.22 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-grwqwzc_/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-grwqwzc_/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.82s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test stages::the_sun_like_preset_shows_its_stages_down_to_white_dwarf ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+sun step=65 t=1.54 shown=collapsing raw=collapsing M=3136.7 (m_up_sb 6252.3)
+sun step=705 t=9.24 shown=main_sequence raw=main_sequence M=3130.3 (m_up_sb 6252.3)
+sun step=32001 t=361.56 shown=main_sequence raw=main_sequence
+sun step=64001 t=729.38 shown=main_sequence raw=main_sequence
+sun step=96001 t=1091.93 shown=main_sequence raw=main_sequence
+sun step=128001 t=1438.02 shown=main_sequence raw=main_sequence
+sun step=135761 t=1516.19 shown=he_core raw=he_core M=3056.2 (m_up_sb 6252.3)
+sun step=147873 t=1633.09 shown=o_burn raw=o_burn M=2914.8 (m_up_sb 6252.3)
+sun step=151585 t=1666.47 shown=si_burn raw=si_burn M=2817.6 (m_up_sb 6252.3)
+sun step=152865 t=1677.70 shown=he_shell raw=he_shell M=2782.1 (m_up_sb 6252.3)
+sun step=153073 t=1679.51 shown=si_burn raw=si_burn M=2769.8 (m_up_sb 6252.3)
+sun step=153377 t=1682.14 shown=he_shell raw=he_shell M=2758.7 (m_up_sb 6252.3)
+sun step=154321 t=1690.26 shown=si_burn raw=si_burn M=2734.7 (m_up_sb 6252.3)
+sun step=154369 t=1690.67 shown=he_shell raw=he_shell M=2733.5 (m_up_sb 6252.3)
+sun step=156225 t=1706.28 shown=iron_core raw=iron_core M=2687.1 (m_up_sb 6252.3)
+sun step=160001 t=1735.49 shown=iron_core raw=iron_core
+sun step=169457 t=1794.59 shown=white_dwarf raw=white_dwarf M=2550.2 (m_up_sb 6252.3)
+SR-HEADLESS DONE steps=169457 sim_time=1794.593772 until=met
+sun shown (169457 steps, exit 0): [("collapsing", 65), ("main_sequence", 705), ("he_core", 135761), ("o_burn", 147873), ("si_burn", 151585), ("he_shell", 152865), ("si_burn", 153073), ("he_shell", 153377), ("si_burn", 154321), ("he_shell", 154369), ("iron_core", 156225), ("white_dwarf", 169457)]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 581 filtered out; finished in 1479.30s
+
+
+-- stages[giant] · exit=0 · 1615.55 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-grwqwzc_/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-grwqwzc_/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.17s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test stages::the_giant_preset_shows_its_stages_down_to_black_hole ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+giant step=33 t=0.26 shown=protostar raw=protostar M=18963.9 (m_up_sb 6252.3)
+giant step=769 t=3.97 shown=main_sequence raw=main_sequence M=18947.4 (m_up_sb 6252.3)
+giant step=1169 t=6.08 shown=he_core raw=he_core M=18933.0 (m_up_sb 6252.3)
+giant step=6961 t=53.36 shown=o_burn raw=o_burn M=17383.3 (m_up_sb 6252.3)
+giant step=7409 t=56.45 shown=si_burn raw=si_burn M=17228.0 (m_up_sb 6252.3)
+giant step=8481 t=62.21 shown=core_collapse raw=core_collapse M=16868.8 (m_up_sb 6252.3)
+giant step=8482 t=62.22 shown=supernova raw=supernova M=16868.4 (m_up_sb 6252.3)
+giant step=8562 t=62.55 shown=black_hole raw=black_hole M=16836.2 (m_up_sb 6252.3)
+SR-HEADLESS DONE steps=8562 sim_time=62.548524 until=met
+giant shown (8562 steps, exit 0): [("protostar", 33), ("main_sequence", 769), ("he_core", 1169), ("o_burn", 6961), ("si_burn", 7409), ("core_collapse", 8481), ("supernova", 8482), ("black_hole", 8562)]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 581 filtered out; finished in 113.05s
+
+
+-- stages[massive] · exit=0 · 2018.57 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-grwqwzc_/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-grwqwzc_/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.59s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test stages::the_massive_preset_shows_its_stages_down_to_neutron_star ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+massive step=33 t=0.30 shown=protostar raw=protostar M=9643.9 (m_up_sb 6252.3)
+massive step=721 t=4.27 shown=main_sequence raw=main_sequence M=9631.2 (m_up_sb 6252.3)
+massive step=10913 t=98.68 shown=he_core raw=he_core M=8985.5 (m_up_sb 6252.3)
+massive step=14673 t=134.99 shown=o_burn raw=o_burn M=8705.4 (m_up_sb 6252.3)
+massive step=16161 t=147.25 shown=si_burn raw=si_burn M=8332.5 (m_up_sb 6252.3)
+massive step=17537 t=157.52 shown=iron_core raw=iron_core M=7773.9 (m_up_sb 6252.3)
+massive step=21441 t=181.42 shown=core_collapse raw=core_collapse M=5804.8 (m_up_sb 6252.3)
+massive step=21442 t=181.42 shown=supernova raw=supernova M=5804.4 (m_up_sb 6252.3)
+massive step=25458 t=201.62 shown=neutron_star raw=neutron_star M=4599.7 (m_up_sb 6252.3)
+SR-HEADLESS DONE steps=25458 sim_time=201.622349 until=met
+massive shown (25458 steps, exit 0): [("protostar", 33), ("main_sequence", 721), ("he_core", 10913), ("o_burn", 14673), ("si_burn", 16161), ("iron_core", 17537), ("core_collapse", 21441), ("supernova", 21442), ("neutron_star", 25458)]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 581 filtered out; finished in 391.29s
+
+
+==== 2026-12-09T09:29:25-05:00 stages · plant stage-hold-one · a fresh scratch copy of the tree
+planted stage-hold-one: tests/plants/stage-hold-one.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-09T09:29:26-05:00 stages[sun] · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh stages physics the_sun_like
+== 2026-12-09T09:29:26-05:00 stages[massive] · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh stages physics the_massive
+== 2026-12-09T09:29:26-05:00 stages[giant] · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh stages physics the_giant
+-- stages[sun] · exit=101 · 1547.10 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-grwqwzc_/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-grwqwzc_/arm1/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.67s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test stages::the_sun_like_preset_shows_its_stages_down_to_white_dwarf ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+sun step=17 t=0.42 shown=cloud raw=cloud M=3136.7 (m_up_sb 6252.3)
+sun step=33 t=0.80 shown=collapsing raw=collapsing M=3136.7 (m_up_sb 6252.3)
+sun step=289 t=4.40 shown=protostar raw=protostar M=3135.6 (m_up_sb 6252.3)
+sun step=577 t=7.56 shown=failed_star raw=failed_star M=3132.4 (m_up_sb 6252.3)
+sun step=673 t=8.84 shown=main_sequence raw=main_sequence M=3130.8 (m_up_sb 6252.3)
+sun step=32001 t=361.56 shown=main_sequence raw=main_sequence
+sun step=64001 t=729.38 shown=main_sequence raw=main_sequence
+sun step=96001 t=1091.93 shown=main_sequence raw=main_sequence
+sun step=128001 t=1438.02 shown=main_sequence raw=main_sequence
+sun step=135729 t=1515.87 shown=he_core raw=he_core M=3056.3 (m_up_sb 6252.3)
+sun step=147841 t=1632.79 shown=o_burn raw=o_burn M=2915.2 (m_up_sb 6252.3)
+sun step=151553 t=1666.19 shown=si_burn raw=si_burn M=2818.4 (m_up_sb 6252.3)
+sun step=152833 t=1677.42 shown=he_shell raw=he_shell M=2783.6 (m_up_sb 6252.3)
+sun step=153041 t=1679.23 shown=si_burn raw=si_burn M=2771.4 (m_up_sb 6252.3)
+sun step=153345 t=1681.86 shown=he_shell raw=he_shell M=2758.9 (m_up_sb 6252.3)
+sun step=154289 t=1689.98 shown=si_burn raw=si_burn M=2735.7 (m_up_sb 6252.3)
+sun step=154337 t=1690.40 shown=he_shell raw=he_shell M=2734.4 (m_up_sb 6252.3)
+sun step=156193 t=1706.02 shown=iron_core raw=iron_core M=2687.6 (m_up_sb 6252.3)
+sun step=160001 t=1735.49 shown=iron_core raw=iron_core
+sun step=169425 t=1794.40 shown=white_dwarf raw=white_dwarf M=2550.2 (m_up_sb 6252.3)
+SR-HEADLESS DONE steps=169425 sim_time=1794.400950 until=met
+sun shown (169425 steps, exit 0): [("cloud", 17), ("collapsing", 33), ("protostar", 289), ("failed_star", 577), ("main_sequence", 673), ("he_core", 135729), ("o_burn", 147841), ("si_burn", 151553), ("he_shell", 152833), ("si_burn", 153041), ("he_shell", 153345), ("si_burn", 154289), ("he_shell", 154337), ("iron_core", 156193), ("white_dwarf", 169425)]
+
+thread 'stages::the_sun_like_preset_shows_its_stages_down_to_white_dwarf' (4726) panicked at crates/sr-engine/tests/gpu/stages.rs:195:5:
+sun: displayed (step, stage) without 3 identical raw results behind it: [(289, "protostar"), (577, "failed_star"), (673, "main_sequence"), (135729, "he_core"), (147841, "o_burn"), (151553, "si_burn"), (152833, "he_shell"), (153041, "si_burn"), (153345, "he_shell"), (154289, "si_burn"), (154337, "he_shell"), (156193, "iron_core"), (169425, "white_dwarf")]; shown [("cloud", 17), ("collapsing", 33), ("protostar", 289), ("failed_star", 577), ("main_sequence", 673), ("he_core", 135729), ("o_burn", 147841), ("si_burn", 151553), ("he_shell", 152833), ("si_burn", 153041), ("he_shell", 153345), ("si_burn", 154289), ("he_shell", 154337), ("iron_core", 156193), ("white_dwarf", 169425)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    stages::the_sun_like_preset_shows_its_stages_down_to_white_dwarf
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 581 filtered out; finished in 1535.33s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+-- stages[massive] · exit=101 · 1976.44 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-grwqwzc_/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-grwqwzc_/arm1/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 12.23s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test stages::the_massive_preset_shows_its_stages_down_to_neutron_star ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+massive step=17 t=0.17 shown=protostar raw=protostar M=9643.9 (m_up_sb 6252.3)
+massive step=689 t=4.08 shown=main_sequence raw=main_sequence M=9631.8 (m_up_sb 6252.3)
+massive step=10881 t=98.35 shown=he_core raw=he_core M=8986.9 (m_up_sb 6252.3)
+massive step=14641 t=134.71 shown=o_burn raw=o_burn M=8712.2 (m_up_sb 6252.3)
+massive step=16129 t=147.00 shown=si_burn raw=si_burn M=8341.8 (m_up_sb 6252.3)
+massive step=17425 t=156.72 shown=iron_core raw=iron_core M=7827.3 (m_up_sb 6252.3)
+massive step=21441 t=181.42 shown=core_collapse raw=core_collapse M=5804.8 (m_up_sb 6252.3)
+massive step=21442 t=181.42 shown=supernova raw=supernova M=5804.4 (m_up_sb 6252.3)
+massive step=25426 t=201.46 shown=neutron_star raw=neutron_star M=4617.7 (m_up_sb 6252.3)
+SR-HEADLESS DONE steps=25426 sim_time=201.455611 until=met
+massive shown (25426 steps, exit 0): [("protostar", 17), ("main_sequence", 689), ("he_core", 10881), ("o_burn", 14641), ("si_burn", 16129), ("iron_core", 17425), ("core_collapse", 21441), ("supernova", 21442), ("neutron_star", 25426)]
+
+thread 'stages::the_massive_preset_shows_its_stages_down_to_neutron_star' (102610) panicked at crates/sr-engine/tests/gpu/stages.rs:195:5:
+massive: displayed (step, stage) without 3 identical raw results behind it: [(689, "main_sequence"), (10881, "he_core"), (14641, "o_burn"), (16129, "si_burn"), (17425, "iron_core"), (25426, "neutron_star")]; shown [("protostar", 17), ("main_sequence", 689), ("he_core", 10881), ("o_burn", 14641), ("si_burn", 16129), ("iron_core", 17425), ("core_collapse", 21441), ("supernova", 21442), ("neutron_star", 25426)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    stages::the_massive_preset_shows_its_stages_down_to_neutron_star
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 581 filtered out; finished in 417.02s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+-- stages[giant] · exit=101 · 2113.50 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-grwqwzc_/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-grwqwzc_/arm1/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 12.26s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test stages::the_giant_preset_shows_its_stages_down_to_black_hole ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+giant step=17 t=0.15 shown=protostar raw=protostar M=18963.8 (m_up_sb 6252.3)
+giant step=737 t=3.81 shown=main_sequence raw=main_sequence M=18948.3 (m_up_sb 6252.3)
+giant step=1137 t=5.91 shown=he_core raw=he_core M=18933.9 (m_up_sb 6252.3)
+giant step=6929 t=53.12 shown=o_burn raw=o_burn M=17396.3 (m_up_sb 6252.3)
+giant step=7377 t=56.25 shown=si_burn raw=si_burn M=17237.6 (m_up_sb 6252.3)
+giant step=8481 t=62.21 shown=core_collapse raw=core_collapse M=16868.8 (m_up_sb 6252.3)
+giant step=8482 t=62.22 shown=supernova raw=supernova M=16868.4 (m_up_sb 6252.3)
+giant step=8530 t=62.42 shown=black_hole raw=black_hole M=16848.7 (m_up_sb 6252.3)
+SR-HEADLESS DONE steps=8530 sim_time=62.420018 until=met
+giant shown (8530 steps, exit 0): [("protostar", 17), ("main_sequence", 737), ("he_core", 1137), ("o_burn", 6929), ("si_burn", 7377), ("core_collapse", 8481), ("supernova", 8482), ("black_hole", 8530)]
+
+thread 'stages::the_giant_preset_shows_its_stages_down_to_black_hole' (110419) panicked at crates/sr-engine/tests/gpu/stages.rs:195:5:
+giant: displayed (step, stage) without 3 identical raw results behind it: [(737, "main_sequence"), (1137, "he_core"), (6929, "o_burn"), (7377, "si_burn"), (8530, "black_hole")]; shown [("protostar", 17), ("main_sequence", 737), ("he_core", 1137), ("o_burn", 6929), ("si_burn", 7377), ("core_collapse", 8481), ("supernova", 8482), ("black_hole", 8530)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    stages::the_giant_preset_shows_its_stages_down_to_black_hole
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 581 filtered out; finished in 124.69s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-09T10:04:40-05:00 stages · plant stage-hold-long · a fresh scratch copy of the tree
+planted stage-hold-long: tests/plants/stage-hold-long.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-09T10:04:41-05:00 stages[sun] · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh stages physics the_sun_like
+== 2026-12-09T10:04:41-05:00 stages[massive] · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh stages physics the_massive
+== 2026-12-09T10:04:41-05:00 stages[giant] · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh stages physics the_giant
+-- stages[sun] · exit=0 · 1497.87 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-grwqwzc_/arm2/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-grwqwzc_/arm2/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 13.37s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test stages::the_sun_like_preset_shows_its_stages_down_to_white_dwarf ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+sun step=1297 t=16.36 shown=main_sequence raw=main_sequence M=3123.4 (m_up_sb 6252.3)
+sun step=32001 t=361.56 shown=main_sequence raw=main_sequence
+sun step=64001 t=729.38 shown=main_sequence raw=main_sequence
+sun step=96001 t=1091.93 shown=main_sequence raw=main_sequence
+sun step=128001 t=1438.02 shown=main_sequence raw=main_sequence
+sun step=136353 t=1522.05 shown=he_core raw=he_core M=3053.9 (m_up_sb 6252.3)
+sun step=148465 t=1638.52 shown=o_burn raw=o_burn M=2903.9 (m_up_sb 6252.3)
+sun step=152177 t=1671.68 shown=si_burn raw=si_burn M=2800.9 (m_up_sb 6252.3)
+sun step=155665 t=1701.64 shown=he_shell raw=he_shell M=2708.2 (m_up_sb 6252.3)
+sun step=157153 t=1713.79 shown=iron_core raw=iron_core M=2629.7 (m_up_sb 6252.3)
+sun step=160001 t=1735.49 shown=iron_core raw=iron_core
+sun step=170049 t=1798.65 shown=white_dwarf raw=white_dwarf M=2550.8 (m_up_sb 6252.3)
+SR-HEADLESS DONE steps=170049 sim_time=1798.647056 until=met
+sun shown (170049 steps, exit 0): [("main_sequence", 1297), ("he_core", 136353), ("o_burn", 148465), ("si_burn", 152177), ("he_shell", 155665), ("iron_core", 157153), ("white_dwarf", 170049)]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 581 filtered out; finished in 1484.34s
+
+
+-- stages[giant] · exit=101 · 1641.75 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-grwqwzc_/arm2/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-grwqwzc_/arm2/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.02s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test stages::the_giant_preset_shows_its_stages_down_to_black_hole ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+giant step=2097 t=10.87 shown=main_sequence raw=main_sequence M=18886.8 (m_up_sb 6252.3)
+giant step=8481 t=62.21 shown=core_collapse raw=core_collapse M=16868.8 (m_up_sb 6252.3)
+giant step=8482 t=62.22 shown=supernova raw=supernova M=16868.4 (m_up_sb 6252.3)
+giant step=9154 t=64.65 shown=black_hole raw=black_hole M=16631.2 (m_up_sb 6252.3)
+SR-HEADLESS DONE steps=9154 sim_time=64.654760 until=met
+giant shown (9154 steps, exit 0): [("main_sequence", 2097), ("core_collapse", 8481), ("supernova", 8482), ("black_hole", 9154)]
+
+thread 'stages::the_giant_preset_shows_its_stages_down_to_black_hole' (201096) panicked at crates/sr-engine/tests/gpu/stages.rs:198:9:
+giant: protostar is missing, or comes before the stages ahead of it (searched from displayed #0); the run ended at step 9154 (exit 0); displayed stages with the step each first showed at: [("main_sequence", 2097), ("core_collapse", 8481), ("supernova", 8482), ("black_hole", 9154)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    stages::the_giant_preset_shows_its_stages_down_to_black_hole
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 581 filtered out; finished in 132.80s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+-- stages[massive] · exit=101 · 2108.41 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-grwqwzc_/arm2/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-grwqwzc_/arm2/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 13.50s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test stages::the_massive_preset_shows_its_stages_down_to_neutron_star ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+massive step=1313 t=7.83 shown=main_sequence raw=main_sequence M=9611.1 (m_up_sb 6252.3)
+massive step=12833 t=117.93 shown=he_core raw=he_core M=8871.7 (m_up_sb 6252.3)
+massive step=15265 t=140.03 shown=o_burn raw=o_burn M=8582.5 (m_up_sb 6252.3)
+massive step=18593 t=164.89 shown=iron_core raw=iron_core M=7221.4 (m_up_sb 6252.3)
+massive step=21441 t=181.42 shown=core_collapse raw=core_collapse M=5804.8 (m_up_sb 6252.3)
+massive step=21442 t=181.42 shown=supernova raw=supernova M=5804.4 (m_up_sb 6252.3)
+massive step=26050 t=204.66 shown=neutron_star raw=neutron_star M=3947.5 (m_up_sb 6252.3)
+SR-HEADLESS DONE steps=26050 sim_time=204.657478 until=met
+massive shown (26050 steps, exit 0): [("main_sequence", 1313), ("he_core", 12833), ("o_burn", 15265), ("iron_core", 18593), ("core_collapse", 21441), ("supernova", 21442), ("neutron_star", 26050)]
+
+thread 'stages::the_massive_preset_shows_its_stages_down_to_neutron_star' (216954) panicked at crates/sr-engine/tests/gpu/stages.rs:198:9:
+massive: protostar is missing, or comes before the stages ahead of it (searched from displayed #0); the run ended at step 26050 (exit 0); displayed stages with the step each first showed at: [("main_sequence", 1313), ("he_core", 12833), ("o_burn", 15265), ("iron_core", 18593), ("core_collapse", 21441), ("supernova", 21442), ("neutron_star", 26050)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    stages::the_massive_preset_shows_its_stages_down_to_neutron_star
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 581 filtered out; finished in 453.04s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

@@ -1,0 +1,3 @@
+==== 2026-12-09T15:06:42-05:00 touch · plant edit-ignored · a fresh scratch copy of the tree
+planted edit-ignored: tests/plants/edit-ignored.patch -> crates/sr-engine/shaders/edit.wgsl
+== 2026-12-09T15:06:43-05:00 touch · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh touch physics

@@ -994,3 +994,18 @@ probe4 frames-every 7 object 1 main_sequence [('cloud', 14), ('collapsing', 42),
 claim: stopped by SIGTERM
 === NO-GO: stopped by SIGTERM ===
 == 20:26:39 claim stopped by TERM at 2:00 into --redarm age (⏱, the sweep's); plan_lint scope GO; claim NOT RUN
+
+## session 7 (2026-12-09, linux-pc; model=claude-opus-5-5 level=xhigh — rung_record.py now)
+08:18:00 rung: `sleep 2; python3 tools/pb/rung_record.py now` → model=claude-opus-5-5 level=xhigh plugin=installed (the heading's rung, no MISMATCH)
+08:18:21 probe: `grep -n -A1 "^## M0-D248 "` → Status: DONE (2026-12-08 20:52); committed by the lead as e13ba4b1 («M0-D248 done», 20:56:27)
+08:18:21 probe: `grep '"task": "M0-V16-r2"' logs/loop_times.jsonl` → 1 record (mode all, GO, 19:12:34, 13,015.521 s) · 0 redarm records — R2 NOT RUN
+08:18:21 probe: `pgrep -af verify.py` → none of this project (other projects: space_tykun `runtests_linux --task M5-D58`, waits on M1-T109/M1-T110); tmux m0-v16-r2-forced-loop (R1's, created 12-08 15:35:35) at a bash prompt, the lead's
+08:18:21 box: load 11.46 4.43 1.67 · RTX 5090 0 % · Quadro RTX 4000 0 %
+08:19 probe: logs/M0-V16-4090.loop_times.jsonl → 99 redarm + 1 all; redarm 81,461.1 s summed, arms_at_once 1, ts 12-07 18:32:00 → 12-08 15:02:02 (ts = end); longest touch 15,841 · conservation 14,863 · endings 14,010 · stages 8,312 · age 7,705 · fit 6,322 · held_core 2,268 · squeeze 1,841 s
+08:20 probe: linux-pc redarm records since 12-07 → conservation (M0-D246) 19,557 s at_once 1 on the RTX 5090; stage_order (M0-D248) 676 s; classify (M0-D248) 104 s
+08:21 probe: `git show --stat` dc27418, e13ba4b1; `git status -sb` → main level with origin/main, only this log modified
+08:22 read: m0_rules.md § R2's exclusions — «a run expected to take over 10 minutes (§4 Rule 4: the lead's, in one visible terminal)» → R2 handed to the lead; session ends IN PROGRESS. Ran no scope.
+08:24 probe: the 4090 arms split at 12-08 11:38 → 7 arms before (68,894 s, the forced loop's pulled ⏱ arms, last touch 11:31:51) · 92 after (12,567 s, the sweep, claim True) — the report's 4090 dates hold; R1 on linux-pc pulled no arm, so R2 owes the ⏱ arms and the rest
+08:31 plan: register --set ×3 GO (Next task, Awaiting lead (0), Outstanding commit gates) · status IN PROGRESS GO · rung read at close model=claude-opus-5-5 level=xhigh · handoff GO
+15:21 read-back mid-run (R2 running, not a verdict): progress [17/88] touch · 6:50:45 elapsed · runner ETA ~7:29:45; 17 redarm records, 16 GO; RTX 5090 18 %, Quadro 97 % (another project), load 3.7
+15:25 observe_run NO-GO (record 08:54:58, 512 s): clean GO; plant until-never-met RED; plant continue-ignited-left-out GREEN (snapshot writes "ignited": false; 15/15 passed, a_life_continued_where_its_flag_cannot_be_re_derived_… among them); the other 6 plants NOT RUN (the arm stops at a green). Suspected cause (source read, git show e13ba4b1 stages.rs): M0-D248's restored `early` keeps the continued life's shown list unbroken without `ignited`, so the case no longer sees the lost flag; M0-D248's claim and red-arms did not include observe_run. To file as a D above M0-V16 at the read-back, Caused by: M0-D248; nothing built while the sweep runs (each arm copies the live tree).

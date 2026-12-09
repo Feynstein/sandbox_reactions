@@ -1,0 +1,32 @@
+==== 2026-12-09T08:31:23-05:00 build · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai - one clean copy runs, and is recorded
+==== 2026-12-09T08:30:52-05:00 build · clean · a fresh scratch copy of the tree
+== 2026-12-09T08:30:53-05:00 build[native] · task M0-V16-r2 · box laserax-ai :: bash tests/cargo.sh build {case}
+== 2026-12-09T08:30:53-05:00 build[wasm] · task M0-V16-r2 · box laserax-ai :: bash tests/cargo.sh build {case}
+-- build[wasm] · exit=0 · 8.74 s
+build wasm: 1.99.0 in 9 s, target /home/ybelanger/.cache/sandbox-reactions/redarm-target (2.3G)
+=== GO ===
+
+-- build[native] · exit=0 · 11.79 s
+build native: 1.99.0 in 12 s, target /home/ybelanger/.cache/sandbox-reactions/redarm-target (2.3G)
+=== GO ===
+
+==== 2026-12-09T08:31:05-05:00 build · plant build-wasm-only · a fresh scratch copy of the tree
+planted build-wasm-only: tests/plants/build-wasm-only.patch -> crates/sr-physics/src/lib.rs
+== 2026-12-09T08:31:07-05:00 build[native] · task M0-V16-r2 · box laserax-ai :: bash tests/cargo.sh build {case}
+== 2026-12-09T08:31:07-05:00 build[wasm] · task M0-V16-r2 · box laserax-ai :: bash tests/cargo.sh build {case}
+-- build[wasm] · exit=1 · 11.31 s
+--- cargo check --workspace --target wasm32-unknown-unknown --locked (check) ---
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-goihfhkc/arm1/crates/sr-physics)
+error: planted: the wasm build breaks while the native build stays green
+ --> crates/sr-physics/src/lib.rs:4:1
+  |
+4 | compile_error!("planted: the wasm build breaks while the native build stays green");
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: could not compile `sr-physics` (lib) due to 1 previous error
+=== NO-GO: cargo check --target wasm32-unknown-unknown failed ===
+
+-- build[native] · exit=0 · 15.08 s
+build native: 1.99.0 in 15 s, target /home/ybelanger/.cache/sandbox-reactions/redarm-target (2.3G)
+=== GO ===
+
