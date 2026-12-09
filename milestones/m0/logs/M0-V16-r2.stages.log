@@ -1,0 +1,76 @@
+== 2026-12-08T16:08:04-05:00 stages[sun] · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh stages physics the_sun_like
+== 2026-12-08T17:36:43-05:00 stages[massive] · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh stages physics the_massive
+-- stages[sun] · exit=0 · 5414.62 s
+    Finished `release` profile [optimized] target(s) in 0.14s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test stages::the_sun_like_preset_shows_its_stages_down_to_white_dwarf ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+sun step=65 t=1.54 shown=collapsing raw=collapsing M=3136.7 (m_up_sb 6252.3)
+sun step=705 t=9.24 shown=main_sequence raw=main_sequence M=3130.3 (m_up_sb 6252.3)
+sun step=32001 t=361.56 shown=main_sequence raw=main_sequence
+sun step=64001 t=729.38 shown=main_sequence raw=main_sequence
+sun step=96001 t=1091.93 shown=main_sequence raw=main_sequence
+sun step=128001 t=1438.02 shown=main_sequence raw=main_sequence
+sun step=135761 t=1516.19 shown=he_core raw=he_core M=3056.2 (m_up_sb 6252.3)
+sun step=147873 t=1633.09 shown=o_burn raw=o_burn M=2914.8 (m_up_sb 6252.3)
+sun step=151585 t=1666.47 shown=si_burn raw=si_burn M=2817.6 (m_up_sb 6252.3)
+sun step=152865 t=1677.70 shown=he_shell raw=he_shell M=2782.1 (m_up_sb 6252.3)
+sun step=153073 t=1679.51 shown=si_burn raw=si_burn M=2769.8 (m_up_sb 6252.3)
+sun step=153377 t=1682.14 shown=he_shell raw=he_shell M=2758.7 (m_up_sb 6252.3)
+sun step=154321 t=1690.26 shown=si_burn raw=si_burn M=2734.7 (m_up_sb 6252.3)
+sun step=154369 t=1690.67 shown=he_shell raw=he_shell M=2733.5 (m_up_sb 6252.3)
+sun step=156225 t=1706.28 shown=iron_core raw=iron_core M=2687.1 (m_up_sb 6252.3)
+sun step=160001 t=1735.49 shown=iron_core raw=iron_core
+sun step=169457 t=1794.59 shown=white_dwarf raw=white_dwarf M=2550.2 (m_up_sb 6252.3)
+SR-HEADLESS DONE steps=169457 sim_time=1794.593772 until=met
+sun shown (169457 steps, exit 0): [("collapsing", 65), ("main_sequence", 705), ("he_core", 135761), ("o_burn", 147873), ("si_burn", 151585), ("he_shell", 152865), ("si_burn", 153073), ("he_shell", 153377), ("si_burn", 154321), ("he_shell", 154369), ("iron_core", 156225), ("white_dwarf", 169457)]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 5414.35s
+
+
+== 2026-12-08T17:43:00-05:00 stages[giant] · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh stages physics the_giant
+-- stages[giant] · exit=0 · 541.30 s
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test stages::the_giant_preset_shows_its_stages_down_to_black_hole ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+giant step=33 t=0.26 shown=protostar raw=protostar M=18963.9 (m_up_sb 6252.3)
+giant step=769 t=3.97 shown=main_sequence raw=main_sequence M=18947.4 (m_up_sb 6252.3)
+giant step=1169 t=6.08 shown=he_core raw=he_core M=18933.0 (m_up_sb 6252.3)
+giant step=6961 t=53.36 shown=o_burn raw=o_burn M=17383.3 (m_up_sb 6252.3)
+giant step=7409 t=56.45 shown=si_burn raw=si_burn M=17228.0 (m_up_sb 6252.3)
+giant step=8481 t=62.21 shown=core_collapse raw=core_collapse M=16868.8 (m_up_sb 6252.3)
+giant step=8482 t=62.22 shown=supernova raw=supernova M=16868.4 (m_up_sb 6252.3)
+giant step=8562 t=62.55 shown=black_hole raw=black_hole M=16836.2 (m_up_sb 6252.3)
+SR-HEADLESS DONE steps=8562 sim_time=62.548524 until=met
+giant shown (8562 steps, exit 0): [("protostar", 33), ("main_sequence", 769), ("he_core", 1169), ("o_burn", 6961), ("si_burn", 7409), ("core_collapse", 8481), ("supernova", 8482), ("black_hole", 8562)]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 541.15s
+
+
+-- stages[massive] · exit=0 · 1881.63 s
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test stages::the_massive_preset_shows_its_stages_down_to_neutron_star ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+massive step=33 t=0.30 shown=protostar raw=protostar M=9643.9 (m_up_sb 6252.3)
+massive step=721 t=4.27 shown=main_sequence raw=main_sequence M=9631.2 (m_up_sb 6252.3)
+massive step=10913 t=98.68 shown=he_core raw=he_core M=8985.5 (m_up_sb 6252.3)
+massive step=14673 t=134.99 shown=o_burn raw=o_burn M=8705.4 (m_up_sb 6252.3)
+massive step=16161 t=147.25 shown=si_burn raw=si_burn M=8332.5 (m_up_sb 6252.3)
+massive step=17537 t=157.52 shown=iron_core raw=iron_core M=7773.9 (m_up_sb 6252.3)
+massive step=21441 t=181.42 shown=core_collapse raw=core_collapse M=5804.8 (m_up_sb 6252.3)
+massive step=21442 t=181.42 shown=supernova raw=supernova M=5804.4 (m_up_sb 6252.3)
+massive step=25458 t=201.62 shown=neutron_star raw=neutron_star M=4599.7 (m_up_sb 6252.3)
+SR-HEADLESS DONE steps=25458 sim_time=201.622349 until=met
+massive shown (25458 steps, exit 0): [("protostar", 33), ("main_sequence", 721), ("he_core", 10913), ("o_burn", 14673), ("si_burn", 16161), ("iron_core", 17537), ("core_collapse", 21441), ("supernova", 21442), ("neutron_star", 25458)]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 1881.42s
+
+

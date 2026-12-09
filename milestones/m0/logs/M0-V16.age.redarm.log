@@ -1,0 +1,14 @@
+==== 2026-12-08T20:26:02-05:00 age · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai - one clean copy runs, and is recorded
+==== 2026-12-08T20:23:51-05:00 age · clean · a fresh scratch copy of the tree
+== 2026-12-08T20:23:54-05:00 age · task M0-V16 · box laserax-ai :: bash tests/gpu.sh age physics
+-- age · exit=stopped by SIGTERM · 127.45 s
+(died of a native fault: signal 2 SIGINT)
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-nhs6ux3_/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-nhs6ux3_/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 14.28s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 3 tests
+test age::the_age_of_the_massive_star_never_falls_and_never_jumps_under_a_paint_and_an_erase ... graders graded on hand-made values
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+

@@ -1,0 +1,42 @@
+== 2026-12-08T16:29:59-05:00 top_speed[life] · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh top physics the_life
+-- top_speed[life] · exit=0 · 4763.79 s
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test top::the_life_at_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-TOP adapter="NVIDIA GeForce RTX 5090" rung=max from=drop until=stage:white_dwarf frames=88969 frame_ms p50=45.81 p95=114.79 max=326.38 | steps_per_frame p50=1 max=10 | off_cap=0 f_target_switches=0 sim_time=1794.328 life_wall_s=4787.839 mean_speed=0.375 met=true
+SR-TOP life trail=cloud@3/t0.089,collapsing@28/t0.678,protostar@280/t4.315,failed_star@578/t7.576,collapsing@638/t8.388,main_sequence@676/t8.883,he_core@135721/t1515.791,o_burn@147843/t1632.812,si_burn@151549/t1666.156,he_shell@152820/t1677.310,si_burn@153033/t1679.165,he_shell@153335/t1681.778,si_burn@154289/t1689.984,he_shell@154335/t1690.379,iron_core@156182/t1705.925,white_dwarf@169413/t1794.328
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 4763.64s
+
+
+== 2026-12-08T18:09:22-05:00 top_speed[frames] · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh top physics max_plans
+-- top_speed[frames] · exit=0 · 3.27 s
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test top::max_plans_exactly_n_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-TOP adapter="NVIDIA GeForce RTX 5090" rung=max from=drop frames_only frames=60 frame_ms p50=34.23 p95=56.08 max=58.76 | steps_per_frame p50=2 max=4 | off_cap=0 f_target_switches=0 sim_time=2.774 life_wall_s=2.346 mean_speed=1.182 met=true
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 3.13s
+
+
+== 2026-12-08T18:11:22-05:00 top_speed[refuse] · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh top physics refuses
+-- top_speed[refuse] · exit=0 · 0.11 s
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test top::refuses_a_software_adapter ... 
+thread 'top::refuses_a_software_adapter' (1963329) panicked at crates/sr-engine/tests/gpu/top.rs:100:53:
+G-TOP is read on a hardware card only (§5.3, R21): "llvmpipe" is a software rasteriser, refused
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 0.00s
+
+

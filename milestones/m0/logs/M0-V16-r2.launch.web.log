@@ -1,0 +1,8 @@
+# M0-V16-r2 | launch web | 2026-12-08T18:11:22-0500
+# port 47840 held by a process we did not start - not reusing it, took 47841
+$ python3 -m http.server 47841 --bind 127.0.0.1 --directory web/dist
+127.0.0.1 - - [08/Dec/2026 18:11:22] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 18:11:22] code 404, message File not found
+127.0.0.1 - - [08/Dec/2026 18:11:22] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [08/Dec/2026 18:11:23] "GET /sandbox-reactions.js HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 18:11:23] "GET /sandbox-reactions_bg.wasm HTTP/1.1" 200 -

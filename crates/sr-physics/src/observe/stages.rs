@@ -324,15 +324,17 @@ pub fn ignites(o: &Object, h: &History) -> Option<Ignition> {
 
 /// Whether showing `stage` would take the display back before the life it has shown (§0.5 [M0-D134]; the lead, «Display holds
 /// (Recommended)»): an ignited object never shows cloud, collapsing or protostar again, and before ignition those go only
-/// forward — cloud, collapsing, protostar — a cloud never following a failed star either. The rows are unchanged: the raw stage
-/// still reads them, only the shown one stays. Once iron_core or a stage after it (core_collapse, supernova, neutron_star,
+/// forward — cloud, collapsing, protostar — a cloud never following a failed star either. `early` is the furthest of those three
+/// shown so far: a failed star shown between them leaves it standing, so protostar → failed_star → collapsing steps back (§0.5
+/// [M0-D248]; the lead, «Fix the step-back (Recommended)»). The rows are unchanged: the raw stage still reads them, only the
+/// shown one stays. Once iron_core or a stage after it (core_collapse, supernova, neutron_star,
 /// black_hole) is shown, no burning stage — main_sequence, h_shell, he_core, he_shell, c/ne/o/si_burn — shows again (§0.5
 /// [M0-D201]; the lead, «Tracker, narrow (Recommended)»): a touched core's mixed-in hydrogen reads main_sequence's row while it
 /// collapses, and the age clock, which follows the shown stage, re-earned main_sequence's years there. Below iron_core the
 /// burning stages climb a ladder ([`ladder_rank`]): one never shows once a later one is shown (§0.5 [M0-D227]; the lead, «Whole
 /// ladder (Recommended)», «Beside the cores (Recommended)») — he_shell, a centre that burns nothing, may show after any of
 /// them and itself holds the stages below it; white_dwarf and planetary_nebula leave the ladder free, as before.
-pub fn steps_back(stage: Stage, shown: Option<Stage>, ignited: bool) -> bool {
+pub fn steps_back(stage: Stage, shown: Option<Stage>, early: Option<Stage>, ignited: bool) -> bool {
     let burning = matches!(
         stage,
         Stage::MainSequence
@@ -354,18 +356,24 @@ pub fn steps_back(stage: Stage, shown: Option<Stage>, ignited: bool) -> bool {
     if shown.is_some_and(|q| ladder_holds(stage, q)) {
         return true;
     }
-    let rank = |s: Stage| match s {
+    let Some(r) = early_rank(stage) else { return false };
+    if ignited {
+        return true;
+    }
+    if shown == Some(Stage::FailedStar) && r == 0 {
+        return true;
+    }
+    early.and_then(early_rank).is_some_and(|q| r < q)
+}
+
+/// Where cloud, collapsing and protostar sit before ignition — 0, 1, 2 (§0.5 [M0-D134]); none for any other stage.
+/// [`steps_back`] reads it, and so does the tracker's `early`, the furthest of them shown.
+pub fn early_rank(stage: Stage) -> Option<u8> {
+    match stage {
         Stage::Cloud => Some(0),
         Stage::Collapsing => Some(1),
         Stage::Protostar => Some(2),
         _ => None,
-    };
-    let Some(r) = rank(stage) else { return false };
-    match shown {
-        _ if ignited => true,
-        Some(Stage::FailedStar) => r == 0,
-        Some(s) => rank(s).is_some_and(|q| r < q),
-        None => false,
     }
 }
 
@@ -473,6 +481,8 @@ struct State {
     raw: Stage,
     streak: u32,
     shown: Option<Stage>,
+    /// The furthest of cloud, collapsing, protostar shown so far (§0.5 [M0-D248]), which [`steps_back`] reads.
+    early: Option<Stage>,
     fired: [bool; 4],
 }
 
@@ -501,6 +511,7 @@ impl StageTracker {
                 raw: Stage::Cloud,
                 streak: 0,
                 shown: None,
+                early: None,
                 fired: [false; 4],
             });
             let mut fire = |state: &mut State, kind: EventKind, by: Option<Ignition>| {
@@ -527,8 +538,11 @@ impl StageTracker {
             }
             state.streak = if stage == state.raw { state.streak + 1 } else { 1 };
             state.raw = stage;
-            if (stage.is_immediate() || state.streak >= HOLD) && !steps_back(stage, state.shown, state.history.ignited) {
+            if (stage.is_immediate() || state.streak >= HOLD) && !steps_back(stage, state.shown, state.early, state.history.ignited) {
                 state.shown = Some(stage);
+                if early_rank(stage) > state.early.and_then(early_rank) {
+                    state.early = Some(stage);
+                }
             }
         }
         events
@@ -540,7 +554,8 @@ impl StageTracker {
     }
 
     /// What the next frame reads, for the observers' snapshot (§0.5 [M0-D76]): per object its history (`ignited`, the last
-    /// core collapse, [M0-D78]'s `x_h_max`), the last result and its streak, the shown stage and the events fired.
+    /// core collapse, [M0-D78]'s `x_h_max`), the last result and its streak, the shown stage, the furthest of cloud, collapsing
+    /// and protostar shown (`early`, §0.5 [M0-D248]) and the events fired.
     pub fn snapshot(&self) -> Value {
         let states: Vec<Value> = self
             .states
@@ -554,6 +569,7 @@ impl StageTracker {
                     "raw": s.raw.id(),
                     "streak": s.streak,
                     "shown": s.shown.map(Stage::id),
+                    "early": s.early.map(Stage::id),
                     "fired": s.fired,
                 })
             })
@@ -562,7 +578,9 @@ impl StageTracker {
     }
 
     /// The stages [`StageTracker::snapshot`] wrote, the rows reading `m_ch` as [`StageTracker::new`]; one without `x_h_max`
-    /// (written before §0.5 [M0-D78]) is refused, never read as a centre that showed no hydrogen.
+    /// (written before §0.5 [M0-D78]) is refused, never read as a centre that showed no hydrogen. One without `early` (written
+    /// before §0.5 [M0-D248]) reads it from its shown stage — cloud, collapsing or protostar that stage, else none, the rule as it
+    /// read before.
     pub fn restore(v: &Value, m_ch: f64) -> Result<StageTracker, String> {
         let mut states = BTreeMap::new();
         for s in v.as_array().ok_or_else(|| format!("stages: not a list: {v}"))? {
@@ -571,10 +589,15 @@ impl StageTracker {
             let last_collapse = if s["last_collapse"].is_null() { None } else { Some(read_exact(&s["last_collapse"], "stages.last_collapse")?) };
             let x_h_max = read_exact(&s["x_h_max"], "stages.x_h_max")?;
             let shown = if s["shown"].is_null() { None } else { Some(Stage::from_id(&s["shown"])?) };
+            let early = match s.get("early") {
+                None => shown.filter(|q| early_rank(*q).is_some()),
+                Some(Value::Null) => None,
+                Some(e) => Some(Stage::from_id(e)?).filter(|q| early_rank(*q).is_some()).map(Some).ok_or_else(|| format!("stages.early: not cloud, collapsing or protostar: {e}"))?,
+            };
             let fired: Vec<bool> = s["fired"].as_array().into_iter().flatten().filter_map(Value::as_bool).collect();
             let fired: [bool; 4] = fired.try_into().map_err(|_| format!("stages.fired: not 4 flags: {}", s["fired"]))?;
             let streak = u32::try_from(read_whole(s, "streak")?).map_err(|_| "stages.streak: past u32".to_string())?;
-            states.insert(id, State { history: History { ignited, last_collapse, x_h_max }, raw: Stage::from_id(&s["raw"])?, streak, shown, fired });
+            states.insert(id, State { history: History { ignited, last_collapse, x_h_max }, raw: Stage::from_id(&s["raw"])?, streak, shown, early, fired });
         }
         Ok(StageTracker { states, m_ch })
     }
@@ -993,6 +1016,14 @@ mod tests {
         assert_eq!(shown_after(&mut t, &degenerate(), 0.0, 3), Some(Stage::FailedStar));
         assert_eq!(shown_after(&mut t, &cloud(), 3.0, 5), Some(Stage::FailedStar), "a cloud after the failed star");
         assert_eq!(shown_after(&mut t, &falling, 8.0, 3), Some(Stage::Collapsing));
+        // §0.5 [M0-D248]: a protostar, then a failed star — the collapse after it shows no more, the failed star stays.
+        let mut t = StageTracker::new(M_CH);
+        assert_eq!(shown_after(&mut t, &falling, 0.0, 3), Some(Stage::Collapsing));
+        assert_eq!(shown_after(&mut t, &supported, 3.0, 3), Some(Stage::Protostar));
+        assert_eq!(shown_after(&mut t, &degenerate(), 6.0, 3), Some(Stage::FailedStar));
+        assert_eq!(shown_after(&mut t, &falling, 9.0, 5), Some(Stage::FailedStar), "a collapse after protostar, failed star");
+        assert_eq!(t.stage(1).unwrap().raw, Stage::Collapsing);
+        assert_eq!(shown_after(&mut t, &supported, 14.0, 3), Some(Stage::Protostar), "the protostar again");
         // Ignited: none of the three again, whatever the rows fall through to.
         let mut lit = cloud();
         lit.l_group = [10.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
@@ -1028,12 +1059,12 @@ mod tests {
         for shown in late {
             for s in stage_order() {
                 let early = matches!(s, Stage::Cloud | Stage::Collapsing | Stage::Protostar);
-                assert_eq!(steps_back(s, Some(shown), true), early || burning.contains(&s), "{s:?} after {shown:?}");
+                assert_eq!(steps_back(s, Some(shown), None, true), early || burning.contains(&s), "{s:?} after {shown:?}");
             }
         }
         for shown in [Stage::WhiteDwarf, Stage::PlanetaryNebula] {
             for s in burning {
-                assert!(!steps_back(s, Some(shown), true), "{s:?} after {shown:?}");
+                assert!(!steps_back(s, Some(shown), None, true), "{s:?} after {shown:?}");
             }
         }
         // Through the tracker: lit (main_sequence), then an iron core, then main_sequence's row for longer than the hold —
@@ -1071,7 +1102,7 @@ mod tests {
         for (q, shown) in ladder.into_iter().enumerate() {
             for (r, s) in ladder.into_iter().enumerate() {
                 let down = r < q && s != Stage::HeShell;
-                assert_eq!(steps_back(s, Some(shown), true), down, "{s:?} after {shown:?}");
+                assert_eq!(steps_back(s, Some(shown), None, true), down, "{s:?} after {shown:?}");
             }
         }
         assert!(ladder.into_iter().enumerate().all(|(i, s)| ladder_rank(s) == Some(i as u8)), "the ladder in nature's order");
@@ -1175,13 +1206,22 @@ mod tests {
     fn steps_back_reads_only_the_three_early_labels() {
         for s in stage_order() {
             let early = matches!(s, Stage::Cloud | Stage::Collapsing | Stage::Protostar);
-            assert_eq!(steps_back(s, Some(Stage::MainSequence), true), early, "{s:?} once ignited");
-            assert!(!steps_back(s, None, false), "{s:?}: nothing shown yet");
+            assert_eq!(steps_back(s, Some(Stage::MainSequence), None, true), early, "{s:?} once ignited");
+            assert!(!steps_back(s, None, None, false), "{s:?}: nothing shown yet");
         }
-        assert!(!steps_back(Stage::Collapsing, Some(Stage::Cloud), false));
-        assert!(!steps_back(Stage::Protostar, Some(Stage::Collapsing), false));
-        assert!(steps_back(Stage::Cloud, Some(Stage::Protostar), false));
-        assert!(!steps_back(Stage::Protostar, Some(Stage::FailedStar), false));
+        assert!(!steps_back(Stage::Collapsing, Some(Stage::Cloud), Some(Stage::Cloud), false));
+        assert!(!steps_back(Stage::Protostar, Some(Stage::Collapsing), Some(Stage::Collapsing), false));
+        assert!(steps_back(Stage::Cloud, Some(Stage::Protostar), Some(Stage::Protostar), false));
+        assert!(!steps_back(Stage::Protostar, Some(Stage::FailedStar), None, false));
+        // §0.5 [M0-D248]: a failed star between them leaves the furthest early label shown standing — the Sun-like's
+        // protostar → failed_star → collapsing at 1-step frames (logs/M0-V16-r2.touch.log) — and no cloud follows it.
+        assert!(steps_back(Stage::Collapsing, Some(Stage::FailedStar), Some(Stage::Protostar), false));
+        assert!(steps_back(Stage::Cloud, Some(Stage::FailedStar), Some(Stage::Collapsing), false));
+        assert!(steps_back(Stage::Cloud, Some(Stage::FailedStar), None, false));
+        assert!(!steps_back(Stage::Protostar, Some(Stage::FailedStar), Some(Stage::Protostar), false));
+        assert!(!steps_back(Stage::Protostar, Some(Stage::FailedStar), Some(Stage::Collapsing), false));
+        assert!(!steps_back(Stage::Collapsing, Some(Stage::FailedStar), Some(Stage::Collapsing), false));
+        assert!(!steps_back(Stage::FailedStar, Some(Stage::Protostar), Some(Stage::Protostar), false));
     }
 
     /// The Sun-like preset's post-flash frames on the RTX 4090 (logs/M0-D140.measure.log; lavapipe the same): ignited, its
@@ -1945,5 +1985,35 @@ mod tests {
         }
         let refused = StageTracker::restore(&old, M_CH).err().expect("a snapshot without x_h_max is refused");
         assert!(refused.contains("x_h_max"), "{refused}");
+    }
+
+    #[test]
+    fn the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it() {
+        // §0.5 [M0-D248]: `early` round-trips, and a snapshot written before it reads it from its shown stage.
+        let mut falling = cloud();
+        falling.v_r = -1.0;
+        let mut supported = cloud();
+        supported.pressure = 4.0;
+        let mut t = StageTracker::new(M_CH);
+        shown_after(&mut t, &supported, 0.0, 3);
+        shown_after(&mut t, &degenerate(), 3.0, 3);
+        let snapshot = t.snapshot();
+        assert_eq!(snapshot[0]["early"], "protostar");
+        let mut back = StageTracker::restore(&snapshot, M_CH).expect("its own snapshot");
+        assert_eq!(back.snapshot(), snapshot, "every field round-trips");
+        assert_eq!(shown_after(&mut back, &falling, 6.0, 5), Some(Stage::FailedStar), "restored, no collapse after the protostar");
+        let mut old = snapshot.clone();
+        old[0].as_object_mut().unwrap().remove("early");
+        let mut back = StageTracker::restore(&old, M_CH).expect("a snapshot from before [M0-D248]");
+        assert_eq!(back.snapshot()[0]["early"], Value::Null, "a failed star shown: nothing to read, the rule as before");
+        assert_eq!(shown_after(&mut back, &falling, 6.0, 5), Some(Stage::Collapsing));
+        let mut t = StageTracker::new(M_CH);
+        shown_after(&mut t, &supported, 0.0, 3);
+        let mut old = t.snapshot();
+        old[0].as_object_mut().unwrap().remove("early");
+        assert_eq!(StageTracker::restore(&old, M_CH).unwrap().snapshot()[0]["early"], "protostar", "read from the shown stage");
+        let mut bad = snapshot;
+        bad[0]["early"] = json!("main_sequence");
+        assert!(StageTracker::restore(&bad, M_CH).is_err(), "an early stage that is none of the three is refused");
     }
 }

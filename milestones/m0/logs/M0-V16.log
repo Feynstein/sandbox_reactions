@@ -961,3 +961,36 @@ WARN: M0-TD: `Read:` names docs/agent/running.md whole (505 lines > 500) - name 
 WARN: plan 4042 lines > 4000 (§2.4): a plan past the mark closes at its next gate - its open blocks move to the next milestone's first phase
 === GO ===
 15:19:32 session 5 end: M0-D247 filed, the 4090 run read and pulled, the lead's §2.4 word recorded (register, report, flag to M0-V17); no scope run; status IN PROGRESS (awaiting M0-D247 then M0-V16-r2)
+
+== 20:15:37 session 6 (2026-12-08, linux-pc; model=claude-opus-5-5 level=xhigh, rung_record.py now at launch): R1 (M0-V16-r2 --all) read back; O4 probe — headless preset:sun 800 steps, RTX 5090, out /tmp/claude-1000/s/809805627316/scratchpad/o4-headless
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=800 sim_time=10.356312 until=none
+exit 0
+1 None []
+== 20:16:02 O4 probe 2 — headless preset:sun --until stage:main_sequence --max-steps 1500, RTX 5090, out /tmp/claude-1000/s/809805627316/scratchpad/o4-until
+SR-ERROR bad arguments: give --steps N or --until <condition>, one of the two
+exit 4
+== 20:16:07 O4 probe 2 retry (exit 4: --steps and --until are one of two) — --until stage:main_sequence --max-steps 1500
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=705 sim_time=9.243260 until=met
+exit 0
+probe2 object 1 main_sequence [('collapsing', 65), ('main_sequence', 705)]
+== 20:16:23 O4 probe 3 — bench preset:sun --rung max --until stage:main_sequence --slowdown off, RTX 5090, out /tmp/claude-1000/s/809805627316/scratchpad/o4-bench
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-BENCH DONE frames=102 sim_time=9.194280 life_wall_s=4.230 until=met
+exit 0
+== 20:16:42 O4 probe 4 — headless preset:sun --until stage:main_sequence --frames-every 1, RTX 5090, out /tmp/claude-1000/s/809805627316/scratchpad/o4-fe1
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=665 sim_time=8.742175 until=met
+exit 0
+probe4 frames-every 1 object 1 main_sequence [('cloud', 3), ('collapsing', 26), ('protostar', 280), ('failed_star', 571), ('collapsing', 630), ('main_sequence', 665)]
+== 20:17:44 O4 probe 4 — headless preset:sun --until stage:main_sequence --frames-every 7, RTX 5090, out /tmp/claude-1000/s/809805627316/scratchpad/o4-fe7
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=686 sim_time=9.008722 until=met
+exit 0
+probe4 frames-every 7 object 1 main_sequence [('cloud', 14), ('collapsing', 42), ('protostar', 294), ('failed_star', 588), ('collapsing', 644), ('main_sequence', 686)]
+== 20:22:11 session 6: R1 read back GO; M0-D248 filed after the lead's two answers; report § Session 6, § Owed, the R1 tag; tasks § Session 6, § Pick-up — session 7
+== 20:23:50 session 6 claim: verify.py plan_lint --claim --task M0-V16
+claim: stopped by SIGTERM
+=== NO-GO: stopped by SIGTERM ===
+== 20:26:39 claim stopped by TERM at 2:00 into --redarm age (⏱, the sweep's); plan_lint scope GO; claim NOT RUN

@@ -4,3 +4,113 @@ all: refused - nothing run
 2026-12-08T15:33:19-05:00
 --- relaunch, --phase M0-D221 (M0-D211 has no start on linux-pc) ---
 2026-12-08T15:35:35-05:00
+plan_lint         1013/0/0     0.11 s  GO
+tools_selftest    13/0/0      92.85 s  GO
+toolchain         3/0/0        0.39 s  GO
+build             2/0/0        0.68 s  GO
+registry          29/0/0       0.11 s  GO
+eos               13/0/0       0.11 s  GO
+rates             8/0/0        0.11 s  GO
+burn_cell         20/0/0       6.13 s  GO
+burn_order        4/0/0        1.87 s  GO
+neutrino          18/0/0       3.67 s  GO
+sink              35/0/0      13.09 s  GO
+nu_heat           15/0/0       5.13 s  GO
+summary           7/0/0        3.27 s  GO
+ledger            8/0/0       30.58 s  GO
+preset_cloud      5/0/0       40.38 s  GO
+observe_run       15/0/0     253.48 s  GO
+objects           32/0/0       0.11 s  GO
+classify          64/0/0       0.11 s  GO
+stage_order       2/0/0       89.90 s  GO
+stages            3/0/0     7837.56 s  GO
+endings           8/0/0     21554.30 s  GO
+touch             2/0/0     13015.44 s  GO
+conservation      7/0/0     7665.27 s  GO
+age               3/0/0     7832.10 s  GO
+squeeze           5/0/0     4873.79 s  GO
+fit               3/0/0     8259.97 s  GO
+fps               9/0/0     4953.06 s  GO
+top_speed         3/0/0     4767.17 s  GO
+virial            1/0/0      195.86 s  GO
+thermostat        1/0/0        0.11 s  GO
+ending            11/0/0       0.11 s  GO
+age_clock         17/0/0       0.11 s  GO
+multi             5/0/0      128.17 s  GO
+edits             17/0/0      10.23 s  GO
+edits_file        6/0/0        7.18 s  GO
+fft_twin          10/0/0       0.16 s  GO
+riemann           8/0/0        0.06 s  GO
+sheet             7/0/0        0.16 s  GO
+sod               17/0/0       8.68 s  GO
+edges             7/0/0       12.94 s  GO
+collapse          6/0/0        1.87 s  GO
+jeans             6/0/0        2.27 s  GO
+sun_burn          4/0/0      245.57 s  GO
+twin              6/0/0        1.87 s  GO
+cpu_gpu           3/0/0        6.74 s  GO
+heat_gauss        14/0/0       5.73 s  GO
+heat_implicit     8/0/0        3.12 s  GO
+heat_limiter      8/0/0        5.27 s  GO
+heat_stiff        16/0/0       9.09 s  GO
+heat_multigrid    4/0/0        2.92 s  GO
+radiation_force   14/0/0       7.08 s  GO
+grav_force        13/0/0       3.37 s  GO
+grav_selfforce    7/0/0        1.87 s  GO
+fft               8/0/0        2.47 s  GO
+time_control      24/0/0       0.11 s  GO
+strings           3/0/0        0.17 s  GO
+formats           17/0/0       0.11 s  GO
+blackbody         11/0/0       1.37 s  GO
+adapter           10/0/0       2.47 s  GO
+state             12/0/0       3.22 s  GO
+booking           4/0/0        1.82 s  GO
+floors            12/0/0       5.83 s  GO
+dt                8/0/0        4.27 s  GO
+box               8/0/0       33.28 s  GO
+latch             7/0/0       68.14 s  GO
+bench             7/0/0        9.88 s  GO
+warp              5/0/0      640.02 s  GO
+timing            5/0/0       30.07 s  GO
+scene             8/0/0        2.07 s  GO
+dump              14/0/0      96.43 s  GO
+boot              1/0/0       18.84 s  GO
+desktop           5/0/0       39.17 s  GO
+web               6/0/0       41.03 s  GO
+capture           3/0/0       30.77 s  GO
+measure_ui        2/0/0        8.20 s  GO
+licences          3/0/0        0.49 s  GO
+watch_only        1/0/0        0.11 s  GO
+calibration       14/0/0       0.41 s  GO
+calibrate_cold    9/0/0        1.32 s  GO
+cold_core         8/0/0       11.39 s  GO
+held_core         27/0/0     281.27 s  GO
+calibrate_status  18/0/0       0.11 s  GO
+calibrate_bisect  20/0/0     210.09 s  GO
+calibrate_order   13/0/0       0.26 s  GO
+readouts          9/0/0        0.11 s  GO
+views             16/0/0      37.96 s  GO
+extents           7/0/0        5.97 s  GO
+glow              7/0/0        1.97 s  GO
+frames            6/0/0       13.29 s  GO
+ui_topbar         15/0/0       1.72 s  GO
+ui_banner         18/0/0       0.16 s  GO
+ui_theme          8/0/0        0.11 s  GO
+ui_world          7/0/0        0.11 s  GO
+ui_tools          18/0/0       0.11 s  GO
+ui_presets        7/0/0        0.57 s  GO
+ui_display        11/0/0       0.11 s  GO
+ui_star           13/0/0       0.11 s  GO
+ui_legend         25/0/0       0.27 s  GO
+ui_zoom           11/0/0       0.16 s  GO
+ui_remnant        6/0/0        0.16 s  GO
+ui_inspect        9/0/0        0.16 s  GO
+flags: M0-V16-r2 is no block of a plan under milestones/ - no Deliver and no type to read them against
+phase: 45 task(s) from M0-D221's start 2026-11-27T08:51:35-05:00 to the tree now · 144 path(s) moved, read from the tasks' starts - M0-D221 4, M0-D222 2, M0-D223 6, M0-D224 4, M0-D225 7, M0-D226 7, M0-D227 9, M0-T99b 3, M0-T99b-r2 3, M0-T99b-lpc 3, M0-D228 13, M0-TM21 2, M0-D229 3, M0-D230 8, M0-D231 6, M0-D232 7, M0-T100 7, M0-T101 9, M0-TE-V13 5, M0-TH-adopt-b 27, M0-D233 6, M0-D236 11, M0-D235 2, M0-D234 15, M0-T108 6, M0-T109 12, M0-T124 4, M0-T110 8, M0-T111 7, M0-T112 7, M0-T113 7, M0-T115 4, M0-V16 3, M0-D237 6, M0-D238 6, M0-D239 8, M0-D240 5, M0-D241 6, M0-V16-lpc 2, M0-D242 21, M0-D243 4, M0-D244 6, M0-D245 7, M0-D246 10, M0-D247 3
+logs: milestones/m0/logs/M0-V16-r2.<scope>.log · record: loop_times.jsonl · tree 9344c642829f+6ed8d90df08b
+anchor: 852 path×scope entries moved by this run
+anchor: 507 paths checked · 554 skipped (5 classes) · 0 never checked · 1 stale · 0 unclassified · 0 owed · 508 covered of 1062 visible
+uncommitted: 0 paths - the tree is committed
+verify: 2051 passed, 0 failed, 0 skipped · 101/101 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 13015.52 s + loop 0.14 s · mode all · jobs 8 · box laserax-ai · python 3.12.3 · load 0.5->8.9 · base: M0-D247's start 2026-12-08T15:23:43-05:00 — no start for M0-V16-r2 · phase 45 task(s) from M0-D221's start 2026-11-27T08:51:35-05:00
+=== GO ===
+2026-12-08T19:12:34-05:00

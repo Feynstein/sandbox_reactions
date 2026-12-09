@@ -1,0 +1,33 @@
+== 2026-12-08T17:56:07-05:00 warp · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh warp physics
+-- warp · exit=0 · 640.02 s
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 5 tests
+test warp::every_run_stops_at_exactly_step_2000 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test warp::max_dump_is_the_references ... ok
+test warp::the_clocks_really_differ ... SR-WARP x0.1 slow-down off: 15213 frames, steps a frame up to 1, sim_time 24.628881
+SR-WARP x0.1 slow-down on: 15213 frames, steps a frame up to 1, sim_time 24.628881
+SR-WARP x1 slow-down off: 2098 frames, steps a frame up to 1, sim_time 24.628881
+SR-WARP x1 slow-down on: 2094 frames, steps a frame up to 1, sim_time 24.628881
+SR-WARP xmax slow-down off: 1819 frames, steps a frame up to 3, sim_time 24.628881
+SR-WARP xmax slow-down on: 1864 frames, steps a frame up to 3, sim_time 24.628881
+ok
+test warp::x0_1_dump_is_the_references ... ok
+test warp::x1_dump_is_the_references ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 576 filtered out; finished in 639.84s
+
+

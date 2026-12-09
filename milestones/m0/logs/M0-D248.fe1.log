@@ -1,0 +1,2 @@
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=665 sim_time=8.742175 until=met

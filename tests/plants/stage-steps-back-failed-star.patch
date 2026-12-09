@@ -1,0 +1,11 @@
+--- a/crates/sr-physics/src/observe/stages.rs
++++ b/crates/sr-physics/src/observe/stages.rs
+@@ -363,7 +363,7 @@
+     if shown == Some(Stage::FailedStar) && r == 0 {
+         return true;
+     }
+-    early.and_then(early_rank).is_some_and(|q| r < q)
++    shown.and_then(early_rank).is_some_and(|q| r < q)
+ }
+ 
+ /// Where cloud, collapsing and protostar sit before ignition — 0, 1, 2 (§0.5 [M0-D134]); none for any other stage.

@@ -374,8 +374,8 @@ access date; "my arithmetic" and "opinion" keep the research reports' meaning.
     writes, the observers' snapshot `dumps/s_<step>.observers.json`: `{"version": 1, "step", "sim_time", "scene", "world": [w, h],
     "done", "wall_s", "dt_next", "heat_unconverged", "watch", "ledger"[, "taken_back" — M0-D214, §0.5 [M0-D214]]}` — the steps run since the run's own start, its wall time,
     the next Δt its chunks were sized by, the steps that reached P5's ceiling ([M0-D74]), the observers (the tracker's next id, the
-    last frame's block weights and objects; each object's `ignited`, last core collapse, last result, streak, shown stage and
-    events fired; the last frame's sim time, the events, the stage trails, the remnant holds, the objects ended, the at_x_h marks,
+    last frame's block weights and objects; each object's `ignited`, last core collapse, last result, streak, shown stage[, the
+    furthest early stage shown `early` — M0-D248, §0.5 [M0-D248]] and events fired; the last frame's sim time, the events, the stage trails, the remnant holds, the objects ended, the at_x_h marks,
     max_gas_speed) and the ledger (the booked terms' and accumulators' cumulative, its start and last records); every f64 a JSON
     string of its shortest round-trip form (serde_json reads a number best-effort, §1.2's features unchanged), the file written
     after its dump and renamed into place; the dump's own bytes unchanged; `--cpu-reference` writes none. §3.3's headless gains
@@ -1634,6 +1634,18 @@ access date; "my arithmetic" and "opinion" keep the research reports' meaning.
     logs/M0-V16-4090.thermostat.log) kicked +0.10086, +0.03226 at the window's end against 0.02, T_c steady ≈ 1.033 × the
     unkicked life's (step 50,600, X_H,c 0.4998) — NO-GO; test code unchanged between the two (baa2682) — the lead at M0-V16,
     2026-12-08, asked «… Is this R22 (card rounding) or a defect?»: «R22: drop the case (Recommended)» (m0_rules.md § R22).
+  - [M0-D248] §1.9.3's display hold as [M0-D134] reads it («before ignition those three show forward only, cloud → collapsing →
+    protostar, and no cloud after a failed star»), [M0-D134]'s text unchanged · **«forward» is read against the furthest of
+    cloud, collapsing, protostar already shown, a failed star shown between them or not — the tracker keeps it per object
+    (`early`, stages.rs `steps_back`), and [M0-D76]'s snapshot carries it: each stage entry gains the optional key `"early"`
+    (that stage's id, or null), `version` still 1; a snapshot without it (written before M0-D248) reads it from its shown stage —
+    cloud, collapsing or protostar that stage, else null, the rule as before; one naming any other stage is refused** · measured
+    on linux-pc's RTX 5090 and laserax-ai-server's RTX 4090 alike, 2026-12-08 (logs/M0-V16-r2.touch.log, logs/M0-V16-4090.touch.log):
+    the Sun-like at 1-step frames showed `protostar@280, failed_star@571, collapsing@630, main_sequence@665` — `steps_back` read
+    the stage shown now alone, after a failed star any early label but cloud — and at Max the player read «collapsing» after
+    «protostar»; after the fix `protostar@280, failed_star@571, main_sequence@665` (logs/M0-D248.stage_order.log) — the lead's
+    answers at M0-D248: «Fix the step-back (Recommended)» (the brief failed_star stays, §1.9.3's row), «Optional key
+    (Recommended)».
 - **0.6 Arithmetic corrections:** none.
 - **0.7 Words.** *cell* — one square of the ~~600 × 400~~ [M0-D203] 800 × 800 world (§2.8); *step* — one pass sequence P0–P9
   (§1.3.2); *rung* — a speed setting (§1.8); *object* — a connected body of gas (§1.9.2); *star* —
