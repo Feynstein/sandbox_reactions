@@ -483,12 +483,15 @@ fn a_life_cut_at_a_dump_and_continued_writes_the_unbroken_lifes_summary() {
 }
 
 /// M0-D224 — the unbroken life's dump [`CONTINUE_DARK`], continued, writes the unbroken life's summary.json (wall_s aside),
-/// events.jsonl and final dump: the restored `ignited` flag is the only thing that keeps main_sequence shown there. At
-/// [`CONTINUE_CUT`] the flag is re-derived two frames on (L_H 0.54 L at step 816 on the RTX 5090, the light window), inside
-/// the display hold, so a snapshot that lost it reads the same; between 464 and 640 the Sun-like after its flash is dark
-/// (L_H 0, X_H,c 0.993 of its most: neither §0.5 [M0-D53]'s light nor [M0-D78]'s burnt fuel) and lights again at 672 — nine
-/// frames on from 512, past the hold, so a lost flag would show the rows' unignited stage (tasks/M0-D224.md). Asserted
-/// first, so the case cannot go blind quietly: the ignition fired before the cut and the cut's object reads neither rule.
+/// events.jsonl and final dump. At [`CONTINUE_CUT`] the flag is re-derived two frames on (L_H 0.54 L at step 816 on the
+/// RTX 5090, the light window), inside the display hold, so a snapshot that lost it reads the same; between 464 and 640 the
+/// Sun-like after its flash is dark (L_H 0, X_H,c 0.993 of its most: neither §0.5 [M0-D53]'s light nor [M0-D78]'s burnt
+/// fuel) and lights again at 672 (tasks/M0-D224.md), so at 512 the snapshot's `ignited` is the only thing that carries the
+/// flag. M0-D249: since §0.5 [M0-D248] the restored `early` (collapsing on the RTX 5090) also holds the dark cut's raw stage
+/// (cloud, shown main_sequence) back whatever `ignited` reads, so the continued life's display no longer tells a lost flag; the flag is
+/// read where it is carried — the cut's snapshot writes `ignited` true and the tracker restored from it reads it true.
+/// Asserted first, so the case cannot go blind quietly: the ignition fired before the cut, the cut's object reads neither
+/// rule, and its flag survives the snapshot and the restore.
 const CONTINUE_DARK: u64 = 2 * CONTINUE_EVERY;
 
 #[test]
@@ -506,6 +509,14 @@ fn a_life_continued_where_its_flag_cannot_be_re_derived_writes_the_unbroken_life
         let light = l > 0.0 && (0.5 * l..=2.0 * l).contains(&l_h);
         let fuel = x_h_max >= 1e-3 && x_h <= 0.9 * x_h_max && l_h > 0.0;
         assert!(!light && !fuel, "the cut {CONTINUE_DARK} no longer holds the flag alone (L_H {l_h}, L {l}, X_H,c {x_h} of {x_h_max}): move it");
+        assert_eq!(s["ignited"], true, "the cut {CONTINUE_DARK}'s snapshot lost the ignition it fired: {s}");
+    }
+    // The tracker restored from the snapshot (m_ch reads only in the rows, not the flag) reads each object's flag as written.
+    let restored = sr_physics::observe::StageTracker::restore(&watch["stages"], 1.0).expect("the snapshot's stages restore");
+    for s in watch["stages"].as_array().expect("stages") {
+        let id = u32::try_from(s["id"].as_u64().expect("id")).unwrap();
+        let read = restored.stage(id).expect("the restored object").history.ignited;
+        assert_eq!(Value::Bool(read), s["ignited"], "the restored tracker reads object {id}'s ignition otherwise");
     }
 
     let on = dir.join("dark");
