@@ -1,0 +1,96 @@
+plan_lint         1014/0/0     0.11 s  GO
+tools_selftest    GO (already GO on these bytes at 2026-12-08T19:12:34-05:00 by M0-V16-r2, fingerprint 3b592e183288 — not re-run)
+toolchain         GO (already GO on these bytes at 2026-12-08T19:12:34-05:00 by M0-V16-r2, fingerprint 76f9152cff57 — not re-run)
+build             2/0/0        2.83 s  GO
+registry          29/0/0       2.57 s  GO
+eos               13/0/0       2.52 s  GO
+rates             8/0/0        2.47 s  GO
+burn_cell         20/0/0       4.67 s  GO
+burn_order        4/0/0        1.42 s  GO
+neutrino          18/0/0       5.78 s  GO
+sink              35/0/0      12.27 s  GO
+nu_heat           15/0/0       4.89 s  GO
+summary           7/0/0        6.68 s  GO
+ledger            8/0/0       14.36 s  GO
+preset_cloud      5/0/0       41.48 s  GO
+observe_run       GO (already GO on these bytes at 2026-12-10T08:59:01-05:00 by M0-D249, fingerprint 4eab27bfa047 — not re-run)
+objects           32/0/0       2.47 s  GO
+classify          GO (already GO on these bytes at 2026-12-08T20:37:49-05:00 by M0-D248, fingerprint 156eba5cf6b2 — not re-run)
+stage_order       3/0/0      117.02 s  GO
+ending            11/0/0       2.57 s  GO
+age_clock         GO (already GO on these bytes at 2026-12-08T20:52:28-05:00 by M0-D248, fingerprint 83ac1b5bcfb9 — not re-run)
+multi             5/0/0       57.96 s  GO
+edits             17/0/0      12.34 s  GO
+edits_file        6/0/0        5.53 s  GO
+fft_twin          GO (already GO on these bytes at 2026-12-08T19:12:34-05:00 by M0-V16-r2, fingerprint f0685299926c — not re-run)
+riemann           GO (already GO on these bytes at 2026-12-08T19:12:34-05:00 by M0-V16-r2, fingerprint d27cf3b972bf — not re-run)
+sheet             GO (already GO on these bytes at 2026-12-08T19:12:34-05:00 by M0-V16-r2, fingerprint f42dd3f1f66d — not re-run)
+sod               17/0/0       9.94 s  GO
+edges             7/0/0        8.63 s  GO
+collapse          6/0/0        2.32 s  GO
+jeans             6/0/0        1.22 s  GO
+sun_burn          GO (already GO on these bytes at 2026-12-08T19:12:34-05:00 by M0-V16-r2, fingerprint 85aef699fbce — not re-run)
+twin              6/0/0        2.22 s  GO
+cpu_gpu           3/0/0        7.18 s  GO
+heat_gauss        14/0/0       5.37 s  GO
+heat_implicit     8/0/0        4.07 s  GO
+heat_limiter      8/0/0        4.32 s  GO
+heat_stiff        16/0/0       9.49 s  GO
+heat_multigrid    4/0/0        3.62 s  GO
+radiation_force   14/0/0       5.12 s  GO
+grav_force        13/0/0       5.78 s  GO
+grav_selfforce    7/0/0        1.87 s  GO
+fft               8/0/0        4.67 s  GO
+time_control      GO (already GO on these bytes at 2026-12-08T19:12:34-05:00 by M0-V16-r2, fingerprint f8755f652543 — not re-run)
+strings           3/0/0        1.17 s  GO
+formats           GO (already GO on these bytes at 2026-12-08T19:12:34-05:00 by M0-V16-r2, fingerprint 8b4007bc7ecf — not re-run)
+blackbody         GO (already GO on these bytes at 2026-12-08T19:12:34-05:00 by M0-V16-r2, fingerprint bb7346fd6093 — not re-run)
+adapter           10/0/0       2.92 s  GO
+state             12/0/0       6.52 s  GO
+booking           4/0/0        1.87 s  GO
+floors            12/0/0       6.98 s  GO
+dt                8/0/0        3.94 s  GO
+box               8/0/0       16.96 s  GO
+latch             7/0/0       38.72 s  GO
+bench             7/0/0       11.34 s  GO
+warp              5/0/0      159.66 s  GO
+timing            5/0/0       19.12 s  GO
+scene             8/0/0        2.77 s  GO
+dump              14/0/0      56.24 s  GO
+boot              1/0/0       18.31 s  GO
+desktop           5/0/0       49.23 s  GO
+web               6/0/0       79.80 s  GO
+capture           3/0/0       41.41 s  GO
+measure_ui        2/0/0       10.11 s  GO
+licences          GO (already GO on these bytes at 2026-12-08T19:12:34-05:00 by M0-V16-r2, fingerprint 56838e94ad81 — not re-run)
+watch_only        1/0/0        0.11 s  GO
+calibration       14/0/0       1.07 s  GO
+calibrate_cold    9/0/0        2.57 s  GO
+cold_core         8/0/0       10.14 s  GO
+held_core         27/0/0     178.92 s  GO
+calibrate_status  GO (already GO on these bytes at 2026-12-08T19:12:34-05:00 by M0-V16-r2, fingerprint a98f5ac9febc — not re-run)
+calibrate_bisect  20/0/0     120.35 s  GO
+calibrate_order   13/0/0       1.57 s  GO
+readouts          9/0/0        0.26 s  GO
+views             16/0/0      39.61 s  GO
+extents           7/0/0        8.53 s  GO
+glow              7/0/0        2.97 s  GO
+frames            6/0/0        8.60 s  GO
+ui_topbar         15/0/0       1.77 s  GO
+ui_banner         18/0/0       0.31 s  GO
+ui_theme          GO (already GO on these bytes at 2026-12-08T19:12:34-05:00 by M0-V16-r2, fingerprint ab2dbe356def — not re-run)
+ui_world          7/0/0        0.31 s  GO
+ui_tools          18/0/0       0.26 s  GO
+ui_presets        7/0/0        1.42 s  GO
+ui_display        11/0/0       0.31 s  GO
+ui_star           13/0/0       0.26 s  GO
+ui_legend         25/0/0       1.72 s  GO
+ui_zoom           11/0/0       0.21 s  GO
+ui_remnant        6/0/0        0.21 s  GO
+ui_inspect        9/0/0        1.07 s  GO
+logs: milestones/m0/logs/M0-V17.<scope>.log · record: loop_times.jsonl · tree 60494d54625a+782334322859
+anchor: 201 path×scope entries moved by this run
+anchor: 509 paths checked · 557 skipped (5 classes) · 0 never checked · 0 stale · 0 unclassified · 0 owed · 509 covered of 1066 visible
+verify: 2009 passed, 0 failed, 0 skipped · 90/90 scopes GO · 0 skipped · 0 owed · 15 not re-run · 0 NOT RUN · 0 not impacted · 179.04 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 20.29->10.4
+=== GO ===
+exit=0 end 2026-12-10T10:13:33-05:00

@@ -1,0 +1,15 @@
+== 2026-12-10T10:03:01-05:00 fps[life] · task M0-V17 · box laserax-ai :: bash tests/gpu.sh fps physics the_whole_life
+-- fps[life] · exit=stopped by SIGINT · 375.18 s
+(died of a native fault: signal 2 SIGINT)
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on shared package cache
+    Blocking waiting for file lock on build directory
+    Finished `release` profile [optimized] target(s) in 0.31s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test fps::the_whole_life_at_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+

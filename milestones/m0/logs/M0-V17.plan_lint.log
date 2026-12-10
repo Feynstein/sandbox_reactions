@@ -1,0 +1,9 @@
+== 2026-12-10T10:13:08-05:00 plan_lint · task M0-V17 · box laserax-ai :: {python} tools/pb/plan.py lint --plan milestones/m0/m0_implementation_plan.md
+-- plan_lint · exit=0 · 0.11 s
+lint: checks=1014 failed=0 warnings=4 · blocks=499 · flow_rows=499 · verify_fences=0 · history=0 · flow=per-task · header=622/600 · pipeline=9/60 · budgets=Rules · plan=3390/4000 · ladder=8 rungs
+WARN: M0-TC16: DONE outside the current phase and 9 lines long - stub it (§2.6)
+WARN: M0-TJ1: `Read:` names milestones/m0/reports/lives.md whole (678 lines > 500) - name a section or a line range
+WARN: M0-TD: `Read:` names milestones/m0/reports/lives.md whole (678 lines > 500) - name a section or a line range
+WARN: M0-TD: `Read:` names docs/agent/running.md whole (505 lines > 500) - name a section or a line range
+=== GO ===
+

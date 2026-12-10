@@ -1,0 +1,21 @@
+report: 488 DONE blocks · 19 class/rung rows · 2 session folder(s) (-home-ybelanger-private-sandbox-reactions, -home-ybelanger) · 437 block(s) with no session file readable (rung from the handoff, cost null) · 0 block(s) priced from tokens (a session file with no cost line) · 0 priced from list prices · 89 D block(s) naming no cause in the record · $211.27 read from the sessions' own cost
+BUILD on Fable 5.2, high: 1 block(s) · first-try 1/1 · n/a per DONE block · above (usual)
+BUILD on Opus 5.5, high: 190 block(s) · first-try 94/181 · $4.32 per DONE block · usual
+BUILD on Opus 5.5, xhigh: 5 block(s) · first-try 1/5 · n/a per DONE block · above (usual)
+BUILD on Sonnet 5.5, high: 131 block(s) · first-try 89/123 · $2.01 per DONE block · cheaper on Sonnet 5.5, high · vs same class on (usual)
+BUILD on Sonnet 5.5, medium: 1 block(s) · first-try 0/1 · n/a per DONE block · n<10
+BUILD on unknown: 61 block(s) · first-try 39/54 · n/a per DONE block · off the ladder
+BUILD·E on Haiku 5.5, high: 8 block(s) · first-try 8/8 · n/a per DONE block · off the ladder
+BUILD·E on Opus 5.5, high: 3 block(s) · first-try 1/3 · n/a per DONE block · usual
+BUILD·E on Sonnet 5.5, medium: 8 block(s) · first-try 7/7 · $1.45 per DONE block · n<10
+BUILD·E on unknown: 9 block(s) · first-try 7/7 · n/a per DONE block · off the ladder
+CHECK on Fable 5.2, high: 2 block(s) · first-try 1/2 · $33.56 per DONE block · above (usual)
+CHECK on Opus 5.5, max: 18 block(s) · first-try 11/17 · n/a per DONE block · above (usual)
+CHECK on unknown: 1 block(s) · first-try 0/1 · n/a per DONE block · off the ladder
+MOVE on Haiku 5.5, high: 4 block(s) · first-try 3/4 · n/a per DONE block · off the ladder
+MOVE on Sonnet 5.5, medium: 8 block(s) · first-try 7/7 · $0.89 per DONE block · n<10
+MOVE on unknown: 4 block(s) · first-try 3/4 · n/a per DONE block · off the ladder
+PLAN on Fable 5.2, high: 1 block(s) · first-try 1/1 · $8.27 per DONE block · above (usual)
+PLAN on Opus 5.5, max: 30 block(s) · first-try 20/30 · $7.21 per DONE block · above (usual)
+PLAN on unknown: 3 block(s) · first-try n/a · n/a per DONE block · off the ladder
+=== GO ===

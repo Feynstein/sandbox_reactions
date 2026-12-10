@@ -1,0 +1,8 @@
+M0-TD start 2026-12-10T10:24:02-05:00 linux-pc
+giant headless frames: exit 0, 25416 steps, 9m37s, RTX 5090, build/td/giant
+massive headless frames started 2026-12-10T10:34:41-05:00 bg
+massive headless rerun 2026-12-10T10:35:17-05:00: first try killed with its shell (my wrapper), rerun direct
+UI captures sun/massive/giant on lavapipe done 2026-12-10T10:39:29-05:00
+killed duplicate massive run (my first, orphaned) pid 2410048; rerun 2410300 continues
+massive headless: exit 124 at 590 s (timeout; shared GPU with a duplicate of mine for ~4 min); frames kept
+owed runs done by the lead 2026-12-10T12:34:27-05:00: massive 27448 steps until=met, sun 170836 steps until=met (RTX 5090); frames copied
