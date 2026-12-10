@@ -1,0 +1,96 @@
+==== 2026-12-09T20:41:34-05:00 multi · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai - one clean copy runs, and is recorded
+==== 2026-12-09T20:40:20-05:00 multi · clean · a fresh scratch copy of the tree
+== 2026-12-09T20:40:21-05:00 multi · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh multi physics
+-- multi · exit=0 · 36.04 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-2t2lgf8k/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-2t2lgf8k/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 12.82s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 5 tests
+test multi::clouds_one_empty_block_apart_are_two_objects ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1 sim_time=0.032126 until=none
+[{"age_years":null,"ending":null,"id":1,"mass_sb":576.0000035315752,"mass_suns":2.0112597532035063e-11,"predicted_ending":["failed_star"],"stage":null,"stages":[]},{"age_years":null,"ending":null,"id":2,"mass_sb":576.0000009536743,"mass_suns":2.0112596223920517e-11,"predicted_ending":["failed_star"],"stage":null,"stages":[]}]
+ok
+test multi::headless_presets_start_at_calibrations_masses ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1 sim_time=0.030443 until=none
+preset:sun: ledger start mass 3136.724 against calibration's 3136.718
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1 sim_time=0.015727 until=none
+preset:massive: ledger start mass 9643.941 against calibration's 9643.935
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1 sim_time=0.013621 until=none
+preset:giant: ledger start mass 18963.876 against calibration's 18963.870
+ok
+test multi::the_three_presets_hold_calibrations_masses ... preset:sun: calibrated mass 3136.718, the cells hold 3136.720, a = 38.70
+preset:massive: calibrated mass 9643.935, the cells hold 9643.937, a = 67.86
+preset:giant: calibrated mass 18963.870, the cells hold 18963.872, a = 95.16
+ok
+test multi::the_two_suns_are_far_enough_apart_not_to_be_one_cloud ... two_suns: 240 cells apart, a = 38.70 and 38.70: 162.60 cells of vacuum between the edges
+ok
+test multi::two_suns_stay_two_objects_with_stable_ids ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=32 sim_time=0.770698 until=none
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=3472 sim_time=40.006621 until=met
+two_suns to t = 40.007 in 3472 steps
+object 1: 3124.5 sb = 0.945 Suns, Some(Sure(WhiteDwarf)), age Some(1000000.0) years, stage "main_sequence"
+object 2: 3124.5 sb = 0.945 Suns, Some(Sure(WhiteDwarf)), age Some(1000000.0) years, stage "main_sequence"
+ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 577 filtered out; finished in 23.10s
+
+
+==== 2026-12-09T20:40:57-05:00 multi · plant one-object · a fresh scratch copy of the tree
+planted one-object: tests/plants/one-object.patch -> crates/sr-physics/src/observe/tracker.rs
+== 2026-12-09T20:40:59-05:00 multi · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh multi physics
+-- multi · exit=101 · 35.04 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-2t2lgf8k/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-2t2lgf8k/arm1/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 12.45s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 5 tests
+test multi::clouds_one_empty_block_apart_are_two_objects ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1 sim_time=0.032126 until=none
+[{"age_years":null,"ending":null,"id":1,"mass_sb":1152.0000044852495,"mass_suns":4.7656480367237156e-7,"predicted_ending":["failed_star"],"stage":null,"stages":[]}]
+
+thread 'multi::clouds_one_empty_block_apart_are_two_objects' (3990726) panicked at crates/sr-engine/tests/gpu/multi.rs:229:5:
+assertion `left == right` failed: two clouds with one empty block between: Array [Object {"age_years": Null, "ending": Null, "id": Number(1), "mass_sb": Number(1152.0000044852495), "mass_suns": Number(4.7656480367237156e-7), "predicted_ending": Array [String("failed_star")], "stage": Null, "stages": Array []}]
+  left: 1
+ right: 2
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test multi::headless_presets_start_at_calibrations_masses ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1 sim_time=0.030443 until=none
+preset:sun: ledger start mass 3136.724 against calibration's 3136.718
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1 sim_time=0.015727 until=none
+preset:massive: ledger start mass 9643.941 against calibration's 9643.935
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1 sim_time=0.013621 until=none
+preset:giant: ledger start mass 18963.876 against calibration's 18963.870
+ok
+test multi::the_three_presets_hold_calibrations_masses ... preset:sun: calibrated mass 3136.718, the cells hold 3136.720, a = 38.70
+preset:massive: calibrated mass 9643.935, the cells hold 9643.937, a = 67.86
+preset:giant: calibrated mass 18963.870, the cells hold 18963.872, a = 95.16
+ok
+test multi::the_two_suns_are_far_enough_apart_not_to_be_one_cloud ... two_suns: 240 cells apart, a = 38.70 and 38.70: 162.60 cells of vacuum between the edges
+ok
+test multi::two_suns_stay_two_objects_with_stable_ids ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=32 sim_time=0.770698 until=none
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=3472 sim_time=40.006621 until=met
+two_suns to t = 40.007 in 3472 steps
+object 1: 3124.5 sb = 0.945 Suns, Some(Sure(WhiteDwarf)), age Some(1000000.0) years, stage "main_sequence"
+object 2: 3124.5 sb = 0.945 Suns, Some(Sure(WhiteDwarf)), age Some(1000000.0) years, stage "main_sequence"
+ok
+
+failures:
+
+failures:
+    multi::clouds_one_empty_block_apart_are_two_objects
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 577 filtered out; finished in 22.42s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

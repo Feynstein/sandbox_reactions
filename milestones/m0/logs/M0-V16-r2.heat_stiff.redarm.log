@@ -1,0 +1,982 @@
+==== 2026-12-09T20:54:38-05:00 heat_stiff · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai - one clean copy runs, and is recorded
+==== 2026-12-09T20:51:58-05:00 heat_stiff · clean · a fresh scratch copy of the tree
+== 2026-12-09T20:51:59-05:00 heat_stiff · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh heat::stiff physics
+-- heat_stiff · exit=0 · 14.21 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-qca9pokh/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-qca9pokh/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 10.84s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 16 tests
+test heat::stiff::gpu_a_step_at_the_ceiling_moves_no_more_heat_than_its_cells_hold::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin: HeatReport { dt: 0.012600164, passes: 11, rounds: 4096, converged: false, delta: 0.0 }, radiated booked 1.156222969505121e3, P8's floor_added 7.152557373046875e-7
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 1.156232e3, radiated 1.156223e3; the worst cell (32, 32) lost 5.385551e0 of 5.385551e0 held
+ok
+test heat::stiff::gpu_a_step_at_the_ceiling_moves_no_more_heat_than_its_cells_hold::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin: HeatReport { dt: 0.012600164, passes: 1, rounds: 0, converged: false, delta: 0.0 }, radiated booked 1.6759492853283891e3, P8's floor_added 1.6452372074127197e-4
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 1.675960e3, radiated 1.675949e3; the worst cell (39, 29) lost 6.864098e0 of 6.864089e0 held
+ok
+test heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::jacobi ... SR-PRECOND Jacobi
+SR-STIFF heat_overflow.bin: hottest T⁰ 3.744049198963488e7, u 7.860065755477906e25 (√f32::MAX 1.844674352395373e19)
+SR-STIFF heat_overflow.bin: the first pass's Σ c u² 4.493025484208855e29 (f32::MAX 3.4028235e38)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_overflow.bin: HeatReport { dt: 0.0021468466, passes: 1, rounds: 0, converged: false, delta: 0.0 }, radiated booked 2.93549313643312e2, P8's floor_added 8.603930473327637e-5
+SR-STIFF ceiling: heat above the floor 2.467715e4, the grid lost 2.935493e2, radiated 2.935493e2; the worst cell (34, 59) lost 4.605331e0 of 4.605329e0 held
+ok
+test heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::multigrid ... SR-PRECOND Multigrid
+SR-STIFF heat_overflow.bin: hottest T⁰ 3.744049198963488e7, u 7.860065755477906e25 (√f32::MAX 1.844674352395373e19)
+SR-STIFF heat_overflow.bin: the first pass's Σ c u² 4.493025484208855e29 (f32::MAX 3.4028235e38)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_overflow.bin: HeatReport { dt: 0.0021468466, passes: 1, rounds: 0, converged: false, delta: 0.0 }, radiated booked 2.93549313643312e2, P8's floor_added 8.603930473327637e-5
+SR-STIFF ceiling: heat above the floor 2.467715e4, the grid lost 2.935493e2, radiated 2.935493e2; the worst cell (34, 59) lost 4.605331e0 of 4.605329e0 held
+ok
+test heat::stiff::gpu_jacobi_converges_the_ceiling_cut_whose_first_sums_pass_2_to_the_126 ... SR-PRECOND Jacobi
+SR-STIFF heat_ceiling.bin: the first round's largest r²/D ≈ 1.0207124825940896e38 (2^126 = 8.507059173023462e37)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin at its Δt: HeatReport { dt: 0.00078751025, passes: 15, rounds: 3623, converged: true, delta: -4.792186e-6 }, radiated booked 1.4067325868109133e3
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 1.406712e3, radiated 1.406733e3; the worst cell (33, 32) lost 0.000000e0 of 0.000000e0 held
+ok
+test heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_hot.json gap by Σ: < 1e-4 -0.00e0, [1e-4, 0.1) -0.00e0, ≥ 0.1 2.26e-5; signed heat over the twin's 2.26e-5
+SR-STIFF GPU heat_hot.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 -0.00e0 -0.00e0, [1e-4, 0.1) -0.00e0 -0.00e0, ≥ 0.1 3.71e-6 -3.09e-6
+SR-STIFF GPU heat_hot.json: HeatReport { dt: 0.02, passes: 7, rounds: 456, converged: true, delta: 2.3864366e-5 }, the twin 8 passes, 899 rounds; T in [652.3984, 2805.4024]; lost 1.528784770e9 of radiated 1.528784649e9 (twin 1.528789367e9); C-weighted L1 against the twin 2.26e-5, worst cell with Σ ≥ 1e-4 2.40e-5
+SR-STIFF GPU heat_hot.json carried: 60 submissions of 8 rounds for the step's 479 slots, HeatReport { dt: 0.02, passes: 7, rounds: 456, converged: true, delta: 2.3864366e-5 }
+ok
+test heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_hot.json gap by Σ: < 1e-4 -0.00e0, [1e-4, 0.1) -0.00e0, ≥ 0.1 1.38e-5; signed heat over the twin's 1.38e-5
+SR-STIFF GPU heat_hot.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 -0.00e0 -0.00e0, [1e-4, 0.1) -0.00e0 -0.00e0, ≥ 0.1 2.85e-6 -1.89e-6
+SR-STIFF GPU heat_hot.json: HeatReport { dt: 0.02, passes: 7, rounds: 53, converged: true, delta: 1.507223e-5 }, the twin 8 passes, 899 rounds; T in [652.4043, 2805.3750]; lost 1.528786547e9 of radiated 1.528786483e9 (twin 1.528789367e9); C-weighted L1 against the twin 1.38e-5, worst cell with Σ ≥ 1e-4 3.00e-5
+SR-STIFF GPU heat_hot.json carried: 10 submissions of 8 rounds for the step's 76 slots, HeatReport { dt: 0.02, passes: 7, rounds: 53, converged: true, delta: 1.507223e-5 }
+ok
+test heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_rim.json gap by Σ: < 1e-4 9.33e-12, [1e-4, 0.1) 7.96e-9, ≥ 0.1 1.01e-5; signed heat over the twin's 1.01e-5
+SR-STIFF GPU heat_rim.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 4.90e-5 -4.90e-5, [1e-4, 0.1) 0.00e0 0.00e0, ≥ 0.1 0.00e0 0.00e0
+SR-STIFF GPU heat_rim.json: HeatReport { dt: 0.01, passes: 9, rounds: 470, converged: true, delta: 1.50810365e-5 }, the twin 6 passes, 859 rounds; T in [40.9208, 95.7226]; lost 2.871357243e4 of radiated 2.871357278e4 (twin 2.871497902e4); C-weighted L1 against the twin 1.01e-5, worst cell with Σ ≥ 1e-4 1.18e-5
+SR-STIFF GPU heat_rim.json carried: 63 submissions of 8 rounds for the step's 499 slots, HeatReport { dt: 0.01, passes: 9, rounds: 470, converged: true, delta: 1.50810365e-5 }
+ok
+test heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_rim.json gap by Σ: < 1e-4 4.03e-13, [1e-4, 0.1) 1.47e-10, ≥ 0.1 1.46e-7; signed heat over the twin's -1.06e-7
+SR-STIFF GPU heat_rim.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 4.49e-7 4.23e-7, [1e-4, 0.1) 0.00e0 0.00e0, ≥ 0.1 0.00e0 0.00e0
+SR-STIFF GPU heat_rim.json: HeatReport { dt: 0.01, passes: 5, rounds: 55, converged: true, delta: -1.6865941e-7 }, the twin 6 passes, 859 rounds; T in [40.9207, 95.7215]; lost 2.871499375e4 of radiated 2.871499118e4 (twin 2.871497902e4); C-weighted L1 against the twin 1.46e-7, worst cell with Σ ≥ 1e-4 4.09e-7
+SR-STIFF GPU heat_rim.json carried: 9 submissions of 8 rounds for the step's 72 slots, HeatReport { dt: 0.01, passes: 5, rounds: 55, converged: true, delta: -1.6865941e-7 }
+ok
+test heat::stiff::gpu_the_massive_disks_steps_930_to_933_end_their_newton_passes_below_the_ceiling ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=4 sim_time=7.838282 until=none
+SR-STIFF GPU massive_930.bin, steps 930–933: 0 heat-unconverged warnings
+ok
+test heat::stiff::gpu_the_sun_like_lifes_steps_13900_to_13903_end_their_newton_passes_below_the_ceiling ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=4 sim_time=157.364358 until=none
+SR-STIFF GPU sun_13900.bin, steps 13,900–13,903: 0 heat-unconverged warnings
+ok
+test heat::stiff::the_burnt_field_keeps_no_less_heat_than_its_refinement_and_under_a_factor_of_two_point_two_more ... SR-STIFF heat_hot heat left: one pass 0.3422, 64 passes of Δt/64 0.2030 (up to 6 Newton passes, 530 rounds a pass), ratio 1.686
+ok
+test heat::stiff::the_scenes_are_stiff_for_rkl2_and_carry_what_the_oracles_assume ... SR-STIFF RKL2 would need 5797 stages on heat_hot (Δt 0.02) and 115470 on heat_rim (Δt 0.01)
+ok
+test heat::stiff::the_twin_at_the_ceiling_moves_no_more_heat_than_its_cells_hold ... SR-STIFF twin heat_ceiling.bin: 11 passes, 4096 rounds, converged false, delta 0e0, radiated 7.297954946853175e2
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 7.297955e2, radiated 7.297955e2; the worst cell (32, 32) lost 5.385551e0 of 5.385551e0 held
+ok
+test heat::stiff::the_twin_solves_the_burnt_field_with_the_maximum_principle_and_a_closed_balance ... SR-STIFF twin heat_hot.json: 8 Newton passes, 899 rounds, converged true, delta 4.5e-12; T in [652.3847, 2805.3371]; lost 1.528789369e9 of radiated 1.528789369e9; worst balance 1.17e-12
+ok
+test heat::stiff::the_twin_solves_the_hot_disk_in_a_thin_ring_with_the_maximum_principle_and_a_closed_balance ... SR-STIFF twin heat_rim.json: 6 Newton passes, 888 rounds, converged true, delta -2.1e-11; T in [40.9207, 95.7215]; lost 2.871497932e4 of radiated 2.871497932e4; worst balance 8.50e-10
+ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 566 filtered out; finished in 3.26s
+
+
+==== 2026-12-09T20:52:13-05:00 heat_stiff · plant newton-one-pass · a fresh scratch copy of the tree
+planted newton-one-pass: tests/plants/newton-one-pass.patch -> crates/sr-physics/src/reference/heat.rs, crates/sr-engine/shaders/heat.wgsl
+== 2026-12-09T20:52:14-05:00 heat_stiff · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh heat::stiff physics
+-- heat_stiff · exit=101 · 13.81 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-qca9pokh/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-qca9pokh/arm1/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.00s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 16 tests
+test heat::stiff::gpu_a_step_at_the_ceiling_moves_no_more_heat_than_its_cells_hold::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin: HeatReport { dt: 0.012600164, passes: 1, rounds: 662, converged: true, delta: -261970660000.0 }, radiated booked 4.1931198775370584e16, P8's floor_added 4.193119630295859e16
+
+thread 'heat::stiff::gpu_a_step_at_the_ceiling_moves_no_more_heat_than_its_cells_hold::jacobi' (4081061) panicked at crates/sr-engine/tests/gpu/heat.rs:1518:9:
+the cut's step must reach the ceiling: HeatReport { dt: 0.012600164, passes: 1, rounds: 662, converged: true, delta: -261970660000.0 }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test heat::stiff::gpu_a_step_at_the_ceiling_moves_no_more_heat_than_its_cells_hold::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin: HeatReport { dt: 0.012600164, passes: 1, rounds: 0, converged: false, delta: 0.0 }, radiated booked 1.6759492853283891e3, P8's floor_added 1.6452372074127197e-4
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 1.675960e3, radiated 1.675949e3; the worst cell (39, 29) lost 6.864098e0 of 6.864089e0 held
+ok
+test heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::jacobi ... SR-PRECOND Jacobi
+SR-STIFF heat_overflow.bin: hottest T⁰ 3.744049198963488e7, u 7.860065755477906e25 (√f32::MAX 1.844674352395373e19)
+SR-STIFF heat_overflow.bin: the first pass's Σ c u² 4.493025484208855e29 (f32::MAX 3.4028235e38)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_overflow.bin: HeatReport { dt: 0.0021468466, passes: 1, rounds: 0, converged: false, delta: 0.0 }, radiated booked 2.93549313643312e2, P8's floor_added 8.603930473327637e-5
+SR-STIFF ceiling: heat above the floor 2.467715e4, the grid lost 2.935493e2, radiated 2.935493e2; the worst cell (34, 59) lost 4.605331e0 of 4.605329e0 held
+ok
+test heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::multigrid ... SR-PRECOND Multigrid
+SR-STIFF heat_overflow.bin: hottest T⁰ 3.744049198963488e7, u 7.860065755477906e25 (√f32::MAX 1.844674352395373e19)
+SR-STIFF heat_overflow.bin: the first pass's Σ c u² 4.493025484208855e29 (f32::MAX 3.4028235e38)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_overflow.bin: HeatReport { dt: 0.0021468466, passes: 1, rounds: 0, converged: false, delta: 0.0 }, radiated booked 2.93549313643312e2, P8's floor_added 8.603930473327637e-5
+SR-STIFF ceiling: heat above the floor 2.467715e4, the grid lost 2.935493e2, radiated 2.935493e2; the worst cell (34, 59) lost 4.605331e0 of 4.605329e0 held
+ok
+test heat::stiff::gpu_jacobi_converges_the_ceiling_cut_whose_first_sums_pass_2_to_the_126 ... SR-PRECOND Jacobi
+SR-STIFF heat_ceiling.bin: the first round's largest r²/D ≈ 1.0207124825940896e38 (2^126 = 8.507059173023462e37)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin at its Δt: HeatReport { dt: 0.00078751025, passes: 1, rounds: 502, converged: true, delta: -14933588000.0 }, radiated booked 2.6206999234923935e15
+
+thread 'heat::stiff::gpu_jacobi_converges_the_ceiling_cut_whose_first_sums_pass_2_to_the_126' (4081095) panicked at crates/sr-engine/tests/gpu/heat.rs:1563:13:
+the closure is of (4)'s tolerance: HeatReport { dt: 0.00078751025, passes: 1, rounds: 502, converged: true, delta: -14933588000.0 }
+FAILED
+test heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_hot.json gap by Σ: < 1e-4 0.00e0, [1e-4, 0.1) 0.00e0, ≥ 0.1 -1.00e0; signed heat over the twin's -1.00e0
+SR-STIFF GPU heat_hot.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 -0.00e0 -0.00e0, [1e-4, 0.1) -0.00e0 -0.00e0, ≥ 0.1 4.01e-7 4.01e-7
+SR-STIFF GPU heat_hot.json: HeatReport { dt: 0.02, passes: 1, rounds: 55, converged: true, delta: -8179.578 }, the twin 1 passes, 157 rounds; T in [0.0500, 0.0500]; lost 1.732603392e9 of radiated 7.086867481e12 (twin 7.086864637e12); C-weighted L1 against the twin -1.00e0, worst cell with Σ ≥ 1e-4 0.00e0
+
+thread 'heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::jacobi' (4081100) panicked at crates/sr-engine/tests/gpu/heat.rs:1231:13:
+(a) T 0.049999999999999996 below the floor 0.05
+FAILED
+test heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_hot.json gap by Σ: < 1e-4 0.00e0, [1e-4, 0.1) 0.00e0, ≥ 0.1 -1.00e0; signed heat over the twin's -1.00e0
+SR-STIFF GPU heat_hot.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 -0.00e0 -0.00e0, [1e-4, 0.1) -0.00e0 -0.00e0, ≥ 0.1 4.01e-7 4.01e-7
+SR-STIFF GPU heat_hot.json: HeatReport { dt: 0.02, passes: 1, rounds: 6, converged: true, delta: -8179.578 }, the twin 1 passes, 157 rounds; T in [0.0500, 0.0500]; lost 1.732603392e9 of radiated 7.086867481e12 (twin 7.086864637e12); C-weighted L1 against the twin -1.00e0, worst cell with Σ ≥ 1e-4 0.00e0
+
+thread 'heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::multigrid' (4081105) panicked at crates/sr-engine/tests/gpu/heat.rs:1231:13:
+(a) T 0.049999999999999996 below the floor 0.05
+FAILED
+test heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_rim.json gap by Σ: < 1e-4 8.80e-11, [1e-4, 0.1) 1.54e-7, ≥ 0.1 9.39e-5; signed heat over the twin's -6.37e-10
+SR-STIFF GPU heat_rim.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 2.20e-7 2.20e-7, [1e-4, 0.1) 0.00e0 0.00e0, ≥ 0.1 0.00e0 0.00e0
+SR-STIFF GPU heat_rim.json: HeatReport { dt: 0.01, passes: 1, rounds: 131, converged: true, delta: 0.24237877 }, the twin 1 passes, 176 rounds; T in [12.4238, 117.6238]; lost 1.023999942e2 of radiated 1.023999100e2 (twin 1.023998875e2); C-weighted L1 against the twin 9.40e-5, worst cell with Σ ≥ 1e-4 8.19e-4
+
+thread 'heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::jacobi' (4081110) panicked at crates/sr-engine/tests/gpu/heat.rs:1232:13:
+(a) T 117.62379818022097 above (1 + 1e-5) max T0 = 100.00081443399864
+FAILED
+test heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_rim.json gap by Σ: < 1e-4 2.07e-12, [1e-4, 0.1) 3.49e-9, ≥ 0.1 2.70e-6; signed heat over the twin's 8.19e-9
+SR-STIFF GPU heat_rim.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 2.20e-7 2.20e-7, [1e-4, 0.1) 0.00e0 0.00e0, ≥ 0.1 0.00e0 0.00e0
+SR-STIFF GPU heat_rim.json: HeatReport { dt: 0.01, passes: 1, rounds: 15, converged: true, delta: 0.24251197 }, the twin 1 passes, 176 rounds; T in [12.4251, 117.6350]; lost 1.023985142e2 of radiated 1.023999100e2 (twin 1.023998875e2); C-weighted L1 against the twin 2.71e-6, worst cell with Σ ≥ 1e-4 2.44e-5
+
+thread 'heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::multigrid' (4081115) panicked at crates/sr-engine/tests/gpu/heat.rs:1232:13:
+(a) T 117.63496694442057 above (1 + 1e-5) max T0 = 100.00081443399864
+FAILED
+test heat::stiff::gpu_the_massive_disks_steps_930_to_933_end_their_newton_passes_below_the_ceiling ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=4 sim_time=7.838038 until=none
+SR-STIFF GPU massive_930.bin, steps 930–933: 0 heat-unconverged warnings
+ok
+test heat::stiff::gpu_the_sun_like_lifes_steps_13900_to_13903_end_their_newton_passes_below_the_ceiling ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=4 sim_time=157.364358 until=none
+SR-STIFF GPU sun_13900.bin, steps 13,900–13,903: 0 heat-unconverged warnings
+ok
+test heat::stiff::the_burnt_field_keeps_no_less_heat_than_its_refinement_and_under_a_factor_of_two_point_two_more ... SR-STIFF heat_hot heat left: one pass -39.9029, 64 passes of Δt/64 0.1918 (up to 1 Newton passes, 144 rounds a pass), ratio -208.055
+
+thread 'heat::stiff::the_burnt_field_keeps_no_less_heat_than_its_refinement_and_under_a_factor_of_two_point_two_more' (4081147) panicked at crates/sr-engine/tests/gpu/heat.rs:1341:9:
+(e) one pass keeps -208.0553581914139 × the refinement's heat
+FAILED
+test heat::stiff::the_scenes_are_stiff_for_rkl2_and_carry_what_the_oracles_assume ... SR-STIFF RKL2 would need 5797 stages on heat_hot (Δt 0.02) and 115470 on heat_rim (Δt 0.01)
+ok
+test heat::stiff::the_twin_at_the_ceiling_moves_no_more_heat_than_its_cells_hold ... SR-STIFF twin heat_ceiling.bin: 1 passes, 504 rounds, converged true, delta -1.855601019048694e10, radiated 2.6206991279870755e15
+
+thread 'heat::stiff::the_twin_at_the_ceiling_moves_no_more_heat_than_its_cells_hold' (4081152) panicked at crates/sr-engine/tests/gpu/heat.rs:1495:9:
+the cut's step must reach the ceiling: 1 passes, 504 rounds
+FAILED
+test heat::stiff::the_twin_solves_the_burnt_field_with_the_maximum_principle_and_a_closed_balance ... SR-STIFF twin heat_hot.json: 1 Newton passes, 157 rounds, converged true, delta -8.2e3; T in [-76878604.4682, -76878604.4682]; lost 7.086864796e12 of radiated 7.086864796e12; worst balance 4.09e3
+
+thread 'heat::stiff::the_twin_solves_the_burnt_field_with_the_maximum_principle_and_a_closed_balance' (4081153) panicked at crates/sr-engine/tests/gpu/heat.rs:1293:9:
+(c) the balance of a cell: 4090.2874717125424
+FAILED
+test heat::stiff::the_twin_solves_the_hot_disk_in_a_thin_ring_with_the_maximum_principle_and_a_closed_balance ... SR-STIFF twin heat_rim.json: 1 Newton passes, 176 rounds, converged true, delta 2.4e-1; T in [12.4251, 117.6347]; lost 1.023998898e2 of radiated 1.023998898e2; worst balance 1.49e0
+
+thread 'heat::stiff::the_twin_solves_the_hot_disk_in_a_thin_ring_with_the_maximum_principle_and_a_closed_balance' (4081155) panicked at crates/sr-engine/tests/gpu/heat.rs:1293:9:
+(c) the balance of a cell: 1.485017964485659
+FAILED
+
+failures:
+
+failures:
+    heat::stiff::gpu_a_step_at_the_ceiling_moves_no_more_heat_than_its_cells_hold::jacobi
+    heat::stiff::gpu_jacobi_converges_the_ceiling_cut_whose_first_sums_pass_2_to_the_126
+    heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::jacobi
+    heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::multigrid
+    heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::jacobi
+    heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::multigrid
+    heat::stiff::the_burnt_field_keeps_no_less_heat_than_its_refinement_and_under_a_factor_of_two_point_two_more
+    heat::stiff::the_twin_at_the_ceiling_moves_no_more_heat_than_its_cells_hold
+    heat::stiff::the_twin_solves_the_burnt_field_with_the_maximum_principle_and_a_closed_balance
+    heat::stiff::the_twin_solves_the_hot_disk_in_a_thin_ring_with_the_maximum_principle_and_a_closed_balance
+
+test result: FAILED. 6 passed; 10 failed; 0 ignored; 0 measured; 566 filtered out; finished in 2.71s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-09T20:52:28-05:00 heat_stiff · plant carry-commit-early · a fresh scratch copy of the tree
+planted carry-commit-early: tests/plants/carry-commit-early.patch -> crates/sr-engine/shaders/latch.wgsl
+== 2026-12-09T20:52:29-05:00 heat_stiff · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh heat::stiff physics
+-- heat_stiff · exit=101 · 14.11 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-qca9pokh/arm2/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-qca9pokh/arm2/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 10.93s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 16 tests
+test heat::stiff::gpu_a_step_at_the_ceiling_moves_no_more_heat_than_its_cells_hold::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin: HeatReport { dt: 0.012600164, passes: 0, rounds: 0, converged: false, delta: 0.0 }, radiated booked 1.6759492853283891e3, P8's floor_added 1.6452372074127197e-4
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 1.675960e3, radiated 1.675949e3; the worst cell (39, 29) lost 6.864098e0 of 6.864089e0 held
+ok
+test heat::stiff::gpu_a_step_at_the_ceiling_moves_no_more_heat_than_its_cells_hold::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin: HeatReport { dt: 0.012600164, passes: 1, rounds: 0, converged: false, delta: 0.0 }, radiated booked 1.6759492853283891e3, P8's floor_added 1.6452372074127197e-4
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 1.675960e3, radiated 1.675949e3; the worst cell (39, 29) lost 6.864098e0 of 6.864089e0 held
+ok
+test heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::jacobi ... SR-PRECOND Jacobi
+SR-STIFF heat_overflow.bin: hottest T⁰ 3.744049198963488e7, u 7.860065755477906e25 (√f32::MAX 1.844674352395373e19)
+SR-STIFF heat_overflow.bin: the first pass's Σ c u² 4.493025484208855e29 (f32::MAX 3.4028235e38)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_overflow.bin: HeatReport { dt: 0.0021468466, passes: 1, rounds: 0, converged: false, delta: 0.0 }, radiated booked 2.93549313643312e2, P8's floor_added 8.603930473327637e-5
+SR-STIFF ceiling: heat above the floor 2.467715e4, the grid lost 2.935493e2, radiated 2.935493e2; the worst cell (34, 59) lost 4.605331e0 of 4.605329e0 held
+ok
+test heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::multigrid ... SR-PRECOND Multigrid
+SR-STIFF heat_overflow.bin: hottest T⁰ 3.744049198963488e7, u 7.860065755477906e25 (√f32::MAX 1.844674352395373e19)
+SR-STIFF heat_overflow.bin: the first pass's Σ c u² 4.493025484208855e29 (f32::MAX 3.4028235e38)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_overflow.bin: HeatReport { dt: 0.0021468466, passes: 1, rounds: 0, converged: false, delta: 0.0 }, radiated booked 2.93549313643312e2, P8's floor_added 8.603930473327637e-5
+SR-STIFF ceiling: heat above the floor 2.467715e4, the grid lost 2.935493e2, radiated 2.935493e2; the worst cell (34, 59) lost 4.605331e0 of 4.605329e0 held
+ok
+test heat::stiff::gpu_jacobi_converges_the_ceiling_cut_whose_first_sums_pass_2_to_the_126 ... SR-PRECOND Jacobi
+SR-STIFF heat_ceiling.bin: the first round's largest r²/D ≈ 1.0207124825940896e38 (2^126 = 8.507059173023462e37)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin at its Δt: HeatReport { dt: 0.00078751025, passes: 0, rounds: 0, converged: false, delta: 0.0 }, radiated booked 9.369653204083443e2
+
+thread 'heat::stiff::gpu_jacobi_converges_the_ceiling_cut_whose_first_sums_pass_2_to_the_126' (4081779) panicked at crates/sr-engine/tests/gpu/heat.rs:1562:13:
+the cut's step converges: HeatReport { dt: 0.00078751025, passes: 0, rounds: 0, converged: false, delta: 0.0 }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_hot.json gap by Σ: < 1e-4 -0.00e0, [1e-4, 0.1) -0.00e0, ≥ 0.1 2.26e-5; signed heat over the twin's 2.26e-5
+SR-STIFF GPU heat_hot.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 -0.00e0 -0.00e0, [1e-4, 0.1) -0.00e0 -0.00e0, ≥ 0.1 3.71e-6 -3.09e-6
+SR-STIFF GPU heat_hot.json: HeatReport { dt: 0.02, passes: 7, rounds: 456, converged: true, delta: 2.3864366e-5 }, the twin 8 passes, 899 rounds; T in [652.3984, 2805.4024]; lost 1.528784770e9 of radiated 1.528784649e9 (twin 1.528789367e9); C-weighted L1 against the twin 2.26e-5, worst cell with Σ ≥ 1e-4 2.40e-5
+SR-STIFF GPU heat_hot.json carried: 1 submissions of 8 rounds for the step's 479 slots, HeatReport { dt: 0.02, passes: 0, rounds: 0, converged: false, delta: 0.0 }
+
+thread 'heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::jacobi' (4081790) panicked at crates/sr-engine/tests/gpu/heat.rs:1397:9:
+assertion `left == right` failed: (d) carried: the record
+  left: HeatReport { dt: 0.02, passes: 0, rounds: 0, converged: false, delta: 0.0 }
+ right: HeatReport { dt: 0.02, passes: 7, rounds: 456, converged: true, delta: 2.3864366e-5 }
+FAILED
+test heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_hot.json gap by Σ: < 1e-4 -0.00e0, [1e-4, 0.1) -0.00e0, ≥ 0.1 1.38e-5; signed heat over the twin's 1.38e-5
+SR-STIFF GPU heat_hot.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 -0.00e0 -0.00e0, [1e-4, 0.1) -0.00e0 -0.00e0, ≥ 0.1 2.85e-6 -1.89e-6
+SR-STIFF GPU heat_hot.json: HeatReport { dt: 0.02, passes: 7, rounds: 53, converged: true, delta: 1.507223e-5 }, the twin 8 passes, 899 rounds; T in [652.4043, 2805.3750]; lost 1.528786547e9 of radiated 1.528786483e9 (twin 1.528789367e9); C-weighted L1 against the twin 1.38e-5, worst cell with Σ ≥ 1e-4 3.00e-5
+SR-STIFF GPU heat_hot.json carried: 1 submissions of 8 rounds for the step's 76 slots, HeatReport { dt: 0.02, passes: 0, rounds: 0, converged: false, delta: 0.0 }
+
+thread 'heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::multigrid' (4081795) panicked at crates/sr-engine/tests/gpu/heat.rs:1397:9:
+assertion `left == right` failed: (d) carried: the record
+  left: HeatReport { dt: 0.02, passes: 0, rounds: 0, converged: false, delta: 0.0 }
+ right: HeatReport { dt: 0.02, passes: 7, rounds: 53, converged: true, delta: 1.507223e-5 }
+FAILED
+test heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_rim.json gap by Σ: < 1e-4 9.33e-12, [1e-4, 0.1) 7.96e-9, ≥ 0.1 1.01e-5; signed heat over the twin's 1.01e-5
+SR-STIFF GPU heat_rim.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 4.90e-5 -4.90e-5, [1e-4, 0.1) 0.00e0 0.00e0, ≥ 0.1 0.00e0 0.00e0
+SR-STIFF GPU heat_rim.json: HeatReport { dt: 0.01, passes: 9, rounds: 470, converged: true, delta: 1.50810365e-5 }, the twin 6 passes, 859 rounds; T in [40.9208, 95.7226]; lost 2.871357243e4 of radiated 2.871357278e4 (twin 2.871497902e4); C-weighted L1 against the twin 1.01e-5, worst cell with Σ ≥ 1e-4 1.18e-5
+SR-STIFF GPU heat_rim.json carried: 1 submissions of 8 rounds for the step's 499 slots, HeatReport { dt: 0.01, passes: 0, rounds: 0, converged: false, delta: 0.0 }
+
+thread 'heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::jacobi' (4081800) panicked at crates/sr-engine/tests/gpu/heat.rs:1397:9:
+assertion `left == right` failed: (d) carried: the record
+  left: HeatReport { dt: 0.01, passes: 0, rounds: 0, converged: false, delta: 0.0 }
+ right: HeatReport { dt: 0.01, passes: 9, rounds: 470, converged: true, delta: 1.50810365e-5 }
+FAILED
+test heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_rim.json gap by Σ: < 1e-4 4.03e-13, [1e-4, 0.1) 1.47e-10, ≥ 0.1 1.46e-7; signed heat over the twin's -1.06e-7
+SR-STIFF GPU heat_rim.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 4.49e-7 4.23e-7, [1e-4, 0.1) 0.00e0 0.00e0, ≥ 0.1 0.00e0 0.00e0
+SR-STIFF GPU heat_rim.json: HeatReport { dt: 0.01, passes: 5, rounds: 55, converged: true, delta: -1.6865941e-7 }, the twin 6 passes, 859 rounds; T in [40.9207, 95.7215]; lost 2.871499375e4 of radiated 2.871499118e4 (twin 2.871497902e4); C-weighted L1 against the twin 1.46e-7, worst cell with Σ ≥ 1e-4 4.09e-7
+SR-STIFF GPU heat_rim.json carried: 1 submissions of 8 rounds for the step's 72 slots, HeatReport { dt: 0.01, passes: 0, rounds: 0, converged: false, delta: 0.0 }
+
+thread 'heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::multigrid' (4081805) panicked at crates/sr-engine/tests/gpu/heat.rs:1397:9:
+assertion `left == right` failed: (d) carried: the record
+  left: HeatReport { dt: 0.01, passes: 0, rounds: 0, converged: false, delta: 0.0 }
+ right: HeatReport { dt: 0.01, passes: 5, rounds: 55, converged: true, delta: -1.6865941e-7 }
+FAILED
+test heat::stiff::gpu_the_massive_disks_steps_930_to_933_end_their_newton_passes_below_the_ceiling ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=4 sim_time=7.838282 until=none
+SR-STIFF GPU massive_930.bin, steps 930–933: 0 heat-unconverged warnings
+ok
+test heat::stiff::gpu_the_sun_like_lifes_steps_13900_to_13903_end_their_newton_passes_below_the_ceiling ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=4 sim_time=157.364358 until=none
+SR-STIFF GPU sun_13900.bin, steps 13,900–13,903: 0 heat-unconverged warnings
+ok
+test heat::stiff::the_burnt_field_keeps_no_less_heat_than_its_refinement_and_under_a_factor_of_two_point_two_more ... SR-STIFF heat_hot heat left: one pass 0.3422, 64 passes of Δt/64 0.2030 (up to 6 Newton passes, 530 rounds a pass), ratio 1.686
+ok
+test heat::stiff::the_scenes_are_stiff_for_rkl2_and_carry_what_the_oracles_assume ... SR-STIFF RKL2 would need 5797 stages on heat_hot (Δt 0.02) and 115470 on heat_rim (Δt 0.01)
+ok
+test heat::stiff::the_twin_at_the_ceiling_moves_no_more_heat_than_its_cells_hold ... SR-STIFF twin heat_ceiling.bin: 11 passes, 4096 rounds, converged false, delta 0e0, radiated 7.297954946853175e2
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 7.297955e2, radiated 7.297955e2; the worst cell (32, 32) lost 5.385551e0 of 5.385551e0 held
+ok
+test heat::stiff::the_twin_solves_the_burnt_field_with_the_maximum_principle_and_a_closed_balance ... SR-STIFF twin heat_hot.json: 8 Newton passes, 899 rounds, converged true, delta 4.5e-12; T in [652.3847, 2805.3371]; lost 1.528789369e9 of radiated 1.528789369e9; worst balance 1.17e-12
+ok
+test heat::stiff::the_twin_solves_the_hot_disk_in_a_thin_ring_with_the_maximum_principle_and_a_closed_balance ... SR-STIFF twin heat_rim.json: 6 Newton passes, 888 rounds, converged true, delta -2.1e-11; T in [40.9207, 95.7215]; lost 2.871497932e4 of radiated 2.871497932e4; worst balance 8.50e-10
+ok
+
+failures:
+
+failures:
+    heat::stiff::gpu_jacobi_converges_the_ceiling_cut_whose_first_sums_pass_2_to_the_126
+    heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::jacobi
+    heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::multigrid
+    heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::jacobi
+    heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::multigrid
+
+test result: FAILED. 11 passed; 5 failed; 0 ignored; 0 measured; 566 filtered out; finished in 3.09s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-09T20:52:43-05:00 heat_stiff · plant vcycle-carry-restart · a fresh scratch copy of the tree
+planted vcycle-carry-restart: tests/plants/vcycle-carry-restart.patch -> crates/sr-engine/shaders/heat.wgsl
+== 2026-12-09T20:52:44-05:00 heat_stiff · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh heat::stiff physics
+-- heat_stiff · exit=101 · 14.00 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-qca9pokh/arm3/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-qca9pokh/arm3/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 10.53s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 16 tests
+test heat::stiff::gpu_a_step_at_the_ceiling_moves_no_more_heat_than_its_cells_hold::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin: HeatReport { dt: 0.012600164, passes: 11, rounds: 4096, converged: false, delta: 0.0 }, radiated booked 1.156222969505121e3, P8's floor_added 7.152557373046875e-7
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 1.156232e3, radiated 1.156223e3; the worst cell (32, 32) lost 5.385551e0 of 5.385551e0 held
+ok
+test heat::stiff::gpu_a_step_at_the_ceiling_moves_no_more_heat_than_its_cells_hold::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin: HeatReport { dt: 0.012600164, passes: 1, rounds: 0, converged: false, delta: 0.0 }, radiated booked 1.6759492853283891e3, P8's floor_added 1.6452372074127197e-4
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 1.675960e3, radiated 1.675949e3; the worst cell (39, 29) lost 6.864098e0 of 6.864089e0 held
+ok
+test heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::jacobi ... SR-PRECOND Jacobi
+SR-STIFF heat_overflow.bin: hottest T⁰ 3.744049198963488e7, u 7.860065755477906e25 (√f32::MAX 1.844674352395373e19)
+SR-STIFF heat_overflow.bin: the first pass's Σ c u² 4.493025484208855e29 (f32::MAX 3.4028235e38)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_overflow.bin: HeatReport { dt: 0.0021468466, passes: 1, rounds: 0, converged: false, delta: 0.0 }, radiated booked 2.93549313643312e2, P8's floor_added 8.603930473327637e-5
+SR-STIFF ceiling: heat above the floor 2.467715e4, the grid lost 2.935493e2, radiated 2.935493e2; the worst cell (34, 59) lost 4.605331e0 of 4.605329e0 held
+ok
+test heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::multigrid ... SR-PRECOND Multigrid
+SR-STIFF heat_overflow.bin: hottest T⁰ 3.744049198963488e7, u 7.860065755477906e25 (√f32::MAX 1.844674352395373e19)
+SR-STIFF heat_overflow.bin: the first pass's Σ c u² 4.493025484208855e29 (f32::MAX 3.4028235e38)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_overflow.bin: HeatReport { dt: 0.0021468466, passes: 1, rounds: 0, converged: false, delta: 0.0 }, radiated booked 2.93549313643312e2, P8's floor_added 8.603930473327637e-5
+SR-STIFF ceiling: heat above the floor 2.467715e4, the grid lost 2.935493e2, radiated 2.935493e2; the worst cell (34, 59) lost 4.605331e0 of 4.605329e0 held
+ok
+test heat::stiff::gpu_jacobi_converges_the_ceiling_cut_whose_first_sums_pass_2_to_the_126 ... SR-PRECOND Jacobi
+SR-STIFF heat_ceiling.bin: the first round's largest r²/D ≈ 1.0207124825940896e38 (2^126 = 8.507059173023462e37)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin at its Δt: HeatReport { dt: 0.00078751025, passes: 15, rounds: 3623, converged: true, delta: -4.792186e-6 }, radiated booked 1.4067325868109133e3
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 1.406712e3, radiated 1.406733e3; the worst cell (33, 32) lost 0.000000e0 of 0.000000e0 held
+ok
+test heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_hot.json gap by Σ: < 1e-4 -0.00e0, [1e-4, 0.1) -0.00e0, ≥ 0.1 2.26e-5; signed heat over the twin's 2.26e-5
+SR-STIFF GPU heat_hot.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 -0.00e0 -0.00e0, [1e-4, 0.1) -0.00e0 -0.00e0, ≥ 0.1 3.71e-6 -3.09e-6
+SR-STIFF GPU heat_hot.json: HeatReport { dt: 0.02, passes: 7, rounds: 456, converged: true, delta: 2.3864366e-5 }, the twin 8 passes, 899 rounds; T in [652.3984, 2805.4024]; lost 1.528784770e9 of radiated 1.528784649e9 (twin 1.528789367e9); C-weighted L1 against the twin 2.26e-5, worst cell with Σ ≥ 1e-4 2.40e-5
+SR-STIFF GPU heat_hot.json carried: 60 submissions of 8 rounds for the step's 479 slots, HeatReport { dt: 0.02, passes: 7, rounds: 456, converged: true, delta: 2.3864366e-5 }
+ok
+test heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_hot.json gap by Σ: < 1e-4 -0.00e0, [1e-4, 0.1) -0.00e0, ≥ 0.1 1.38e-5; signed heat over the twin's 1.38e-5
+SR-STIFF GPU heat_hot.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 -0.00e0 -0.00e0, [1e-4, 0.1) -0.00e0 -0.00e0, ≥ 0.1 2.85e-6 -1.89e-6
+SR-STIFF GPU heat_hot.json: HeatReport { dt: 0.02, passes: 7, rounds: 53, converged: true, delta: 1.507223e-5 }, the twin 8 passes, 899 rounds; T in [652.4043, 2805.3750]; lost 1.528786547e9 of radiated 1.528786483e9 (twin 1.528789367e9); C-weighted L1 against the twin 1.38e-5, worst cell with Σ ≥ 1e-4 3.00e-5
+SR-STIFF GPU heat_hot.json carried: 14 submissions of 8 rounds for the step's 76 slots, HeatReport { dt: 0.02, passes: 11, rounds: 76, converged: true, delta: -7.536112e-6 }
+
+thread 'heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::multigrid' (4082196) panicked at crates/sr-engine/tests/gpu/heat.rs:1397:9:
+assertion `left == right` failed: (d) carried: the record
+  left: HeatReport { dt: 0.02, passes: 11, rounds: 76, converged: true, delta: -7.536112e-6 }
+ right: HeatReport { dt: 0.02, passes: 7, rounds: 53, converged: true, delta: 1.507223e-5 }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_rim.json gap by Σ: < 1e-4 9.33e-12, [1e-4, 0.1) 7.96e-9, ≥ 0.1 1.01e-5; signed heat over the twin's 1.01e-5
+SR-STIFF GPU heat_rim.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 4.90e-5 -4.90e-5, [1e-4, 0.1) 0.00e0 0.00e0, ≥ 0.1 0.00e0 0.00e0
+SR-STIFF GPU heat_rim.json: HeatReport { dt: 0.01, passes: 9, rounds: 470, converged: true, delta: 1.50810365e-5 }, the twin 6 passes, 859 rounds; T in [40.9208, 95.7226]; lost 2.871357243e4 of radiated 2.871357278e4 (twin 2.871497902e4); C-weighted L1 against the twin 1.01e-5, worst cell with Σ ≥ 1e-4 1.18e-5
+SR-STIFF GPU heat_rim.json carried: 63 submissions of 8 rounds for the step's 499 slots, HeatReport { dt: 0.01, passes: 9, rounds: 470, converged: true, delta: 1.50810365e-5 }
+ok
+test heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_rim.json gap by Σ: < 1e-4 4.03e-13, [1e-4, 0.1) 1.47e-10, ≥ 0.1 1.46e-7; signed heat over the twin's -1.06e-7
+SR-STIFF GPU heat_rim.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 4.49e-7 4.23e-7, [1e-4, 0.1) 0.00e0 0.00e0, ≥ 0.1 0.00e0 0.00e0
+SR-STIFF GPU heat_rim.json: HeatReport { dt: 0.01, passes: 5, rounds: 55, converged: true, delta: -1.6865941e-7 }, the twin 6 passes, 859 rounds; T in [40.9207, 95.7215]; lost 2.871499375e4 of radiated 2.871499118e4 (twin 2.871497902e4); C-weighted L1 against the twin 1.46e-7, worst cell with Σ ≥ 1e-4 4.09e-7
+SR-STIFF GPU heat_rim.json carried: 16 submissions of 8 rounds for the step's 72 slots, HeatReport { dt: 0.01, passes: 9, rounds: 94, converged: true, delta: 0.00017588513 }
+
+thread 'heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::multigrid' (4082206) panicked at crates/sr-engine/tests/gpu/heat.rs:1397:9:
+assertion `left == right` failed: (d) carried: the record
+  left: HeatReport { dt: 0.01, passes: 9, rounds: 94, converged: true, delta: 0.00017588513 }
+ right: HeatReport { dt: 0.01, passes: 5, rounds: 55, converged: true, delta: -1.6865941e-7 }
+FAILED
+test heat::stiff::gpu_the_massive_disks_steps_930_to_933_end_their_newton_passes_below_the_ceiling ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=4 sim_time=7.838282 until=none
+SR-STIFF GPU massive_930.bin, steps 930–933: 0 heat-unconverged warnings
+ok
+test heat::stiff::gpu_the_sun_like_lifes_steps_13900_to_13903_end_their_newton_passes_below_the_ceiling ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=4 sim_time=157.364358 until=none
+SR-STIFF GPU sun_13900.bin, steps 13,900–13,903: 0 heat-unconverged warnings
+ok
+test heat::stiff::the_burnt_field_keeps_no_less_heat_than_its_refinement_and_under_a_factor_of_two_point_two_more ... SR-STIFF heat_hot heat left: one pass 0.3422, 64 passes of Δt/64 0.2030 (up to 6 Newton passes, 530 rounds a pass), ratio 1.686
+ok
+test heat::stiff::the_scenes_are_stiff_for_rkl2_and_carry_what_the_oracles_assume ... SR-STIFF RKL2 would need 5797 stages on heat_hot (Δt 0.02) and 115470 on heat_rim (Δt 0.01)
+ok
+test heat::stiff::the_twin_at_the_ceiling_moves_no_more_heat_than_its_cells_hold ... SR-STIFF twin heat_ceiling.bin: 11 passes, 4096 rounds, converged false, delta 0e0, radiated 7.297954946853175e2
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 7.297955e2, radiated 7.297955e2; the worst cell (32, 32) lost 5.385551e0 of 5.385551e0 held
+ok
+test heat::stiff::the_twin_solves_the_burnt_field_with_the_maximum_principle_and_a_closed_balance ... SR-STIFF twin heat_hot.json: 8 Newton passes, 899 rounds, converged true, delta 4.5e-12; T in [652.3847, 2805.3371]; lost 1.528789369e9 of radiated 1.528789369e9; worst balance 1.17e-12
+ok
+test heat::stiff::the_twin_solves_the_hot_disk_in_a_thin_ring_with_the_maximum_principle_and_a_closed_balance ... SR-STIFF twin heat_rim.json: 6 Newton passes, 888 rounds, converged true, delta -2.1e-11; T in [40.9207, 95.7215]; lost 2.871497932e4 of radiated 2.871497932e4; worst balance 8.50e-10
+ok
+
+failures:
+
+failures:
+    heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::multigrid
+    heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::multigrid
+
+test result: FAILED. 14 passed; 2 failed; 0 ignored; 0 measured; 566 filtered out; finished in 3.37s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-09T20:52:58-05:00 heat_stiff · plant ceiling-unlimited · a fresh scratch copy of the tree
+planted ceiling-unlimited: tests/plants/ceiling-unlimited.patch -> crates/sr-physics/src/reference/heat.rs, crates/sr-engine/shaders/heat.wgsl
+== 2026-12-09T20:52:59-05:00 heat_stiff · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh heat::stiff physics
+-- heat_stiff · exit=101 · 18.21 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-qca9pokh/arm4/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-qca9pokh/arm4/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 13.22s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 16 tests
+test heat::stiff::gpu_a_step_at_the_ceiling_moves_no_more_heat_than_its_cells_hold::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin: HeatReport { dt: 0.012600164, passes: 11, rounds: 4096, converged: false, delta: 0.0 }, radiated booked 4.578512509748712e4, P8's floor_added 1.3721045306234062e5
+
+thread 'heat::stiff::gpu_a_step_at_the_ceiling_moves_no_more_heat_than_its_cells_hold::jacobi' (4084964) panicked at crates/sr-engine/tests/gpu/heat.rs:1521:9:
+(a) P8 floored 137210.45306234062 after P5: a cell gave more than it held
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test heat::stiff::gpu_a_step_at_the_ceiling_moves_no_more_heat_than_its_cells_hold::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin: HeatReport { dt: 0.012600164, passes: 1, rounds: 0, converged: false, delta: 0.0 }, radiated booked 6.708991804026906e17, P8's floor_added 2.4154417785147786e18
+
+thread 'heat::stiff::gpu_a_step_at_the_ceiling_moves_no_more_heat_than_its_cells_hold::multigrid' (4085224) panicked at crates/sr-engine/tests/gpu/heat.rs:1521:9:
+(a) P8 floored 2415441778514778600 after P5: a cell gave more than it held
+FAILED
+test heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::jacobi ... SR-PRECOND Jacobi
+SR-STIFF heat_overflow.bin: hottest T⁰ 3.744049198963488e7, u 7.860065755477906e25 (√f32::MAX 1.844674352395373e19)
+SR-STIFF heat_overflow.bin: the first pass's Σ c u² 4.493025484208855e29 (f32::MAX 3.4028235e38)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_overflow.bin: HeatReport { dt: 0.0021468466, passes: 1, rounds: 0, converged: false, delta: 0.0 }, radiated booked 3.377859827343328e25, P8's floor_added 6.700588896084214e25
+
+thread 'heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::jacobi' (4085247) panicked at crates/sr-engine/tests/gpu/heat.rs:1676:9:
+(a) P8 floored 67005888960842140000000000 after P5: a cell gave more than it held
+FAILED
+test heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::multigrid ... SR-PRECOND Multigrid
+SR-STIFF heat_overflow.bin: hottest T⁰ 3.744049198963488e7, u 7.860065755477906e25 (√f32::MAX 1.844674352395373e19)
+SR-STIFF heat_overflow.bin: the first pass's Σ c u² 4.493025484208855e29 (f32::MAX 3.4028235e38)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_overflow.bin: HeatReport { dt: 0.0021468466, passes: 1, rounds: 0, converged: false, delta: 0.0 }, radiated booked 3.377859827343328e25, P8's floor_added 6.700588896084214e25
+
+thread 'heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::multigrid' (4085280) panicked at crates/sr-engine/tests/gpu/heat.rs:1676:9:
+(a) P8 floored 67005888960842140000000000 after P5: a cell gave more than it held
+FAILED
+test heat::stiff::gpu_jacobi_converges_the_ceiling_cut_whose_first_sums_pass_2_to_the_126 ... SR-PRECOND Jacobi
+SR-STIFF heat_ceiling.bin: the first round's largest r²/D ≈ 1.0207124825940896e38 (2^126 = 8.507059173023462e37)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin at its Δt: HeatReport { dt: 0.00078751025, passes: 15, rounds: 3623, converged: true, delta: -4.792186e-6 }, radiated booked 1.4067325868109133e3
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 1.406712e3, radiated 1.406733e3; the worst cell (33, 32) lost 0.000000e0 of 0.000000e0 held
+ok
+test heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_hot.json gap by Σ: < 1e-4 -0.00e0, [1e-4, 0.1) -0.00e0, ≥ 0.1 2.26e-5; signed heat over the twin's 2.26e-5
+SR-STIFF GPU heat_hot.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 -0.00e0 -0.00e0, [1e-4, 0.1) -0.00e0 -0.00e0, ≥ 0.1 3.71e-6 -3.09e-6
+SR-STIFF GPU heat_hot.json: HeatReport { dt: 0.02, passes: 7, rounds: 456, converged: true, delta: 2.3864366e-5 }, the twin 8 passes, 899 rounds; T in [652.3984, 2805.4024]; lost 1.528784770e9 of radiated 1.528784649e9 (twin 1.528789367e9); C-weighted L1 against the twin 2.26e-5, worst cell with Σ ≥ 1e-4 2.40e-5
+SR-STIFF GPU heat_hot.json carried: 60 submissions of 8 rounds for the step's 479 slots, HeatReport { dt: 0.02, passes: 7, rounds: 456, converged: true, delta: 2.3864366e-5 }
+ok
+test heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_hot.json gap by Σ: < 1e-4 -0.00e0, [1e-4, 0.1) -0.00e0, ≥ 0.1 1.38e-5; signed heat over the twin's 1.38e-5
+SR-STIFF GPU heat_hot.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 -0.00e0 -0.00e0, [1e-4, 0.1) -0.00e0 -0.00e0, ≥ 0.1 2.85e-6 -1.89e-6
+SR-STIFF GPU heat_hot.json: HeatReport { dt: 0.02, passes: 7, rounds: 53, converged: true, delta: 1.507223e-5 }, the twin 8 passes, 899 rounds; T in [652.4043, 2805.3750]; lost 1.528786547e9 of radiated 1.528786483e9 (twin 1.528789367e9); C-weighted L1 against the twin 1.38e-5, worst cell with Σ ≥ 1e-4 3.00e-5
+SR-STIFF GPU heat_hot.json carried: 10 submissions of 8 rounds for the step's 76 slots, HeatReport { dt: 0.02, passes: 7, rounds: 53, converged: true, delta: 1.507223e-5 }
+ok
+test heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_rim.json gap by Σ: < 1e-4 9.33e-12, [1e-4, 0.1) 7.96e-9, ≥ 0.1 1.01e-5; signed heat over the twin's 1.01e-5
+SR-STIFF GPU heat_rim.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 4.90e-5 -4.90e-5, [1e-4, 0.1) 0.00e0 0.00e0, ≥ 0.1 0.00e0 0.00e0
+SR-STIFF GPU heat_rim.json: HeatReport { dt: 0.01, passes: 9, rounds: 470, converged: true, delta: 1.50810365e-5 }, the twin 6 passes, 859 rounds; T in [40.9208, 95.7226]; lost 2.871357243e4 of radiated 2.871357278e4 (twin 2.871497902e4); C-weighted L1 against the twin 1.01e-5, worst cell with Σ ≥ 1e-4 1.18e-5
+SR-STIFF GPU heat_rim.json carried: 63 submissions of 8 rounds for the step's 499 slots, HeatReport { dt: 0.01, passes: 9, rounds: 470, converged: true, delta: 1.50810365e-5 }
+ok
+test heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_rim.json gap by Σ: < 1e-4 4.03e-13, [1e-4, 0.1) 1.47e-10, ≥ 0.1 1.46e-7; signed heat over the twin's -1.06e-7
+SR-STIFF GPU heat_rim.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 4.49e-7 4.23e-7, [1e-4, 0.1) 0.00e0 0.00e0, ≥ 0.1 0.00e0 0.00e0
+SR-STIFF GPU heat_rim.json: HeatReport { dt: 0.01, passes: 5, rounds: 55, converged: true, delta: -1.6865941e-7 }, the twin 6 passes, 859 rounds; T in [40.9207, 95.7215]; lost 2.871499375e4 of radiated 2.871499118e4 (twin 2.871497902e4); C-weighted L1 against the twin 1.46e-7, worst cell with Σ ≥ 1e-4 4.09e-7
+SR-STIFF GPU heat_rim.json carried: 9 submissions of 8 rounds for the step's 72 slots, HeatReport { dt: 0.01, passes: 5, rounds: 55, converged: true, delta: -1.6865941e-7 }
+ok
+test heat::stiff::gpu_the_massive_disks_steps_930_to_933_end_their_newton_passes_below_the_ceiling ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=4 sim_time=7.838282 until=none
+SR-STIFF GPU massive_930.bin, steps 930–933: 0 heat-unconverged warnings
+ok
+test heat::stiff::gpu_the_sun_like_lifes_steps_13900_to_13903_end_their_newton_passes_below_the_ceiling ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=4 sim_time=157.364358 until=none
+SR-STIFF GPU sun_13900.bin, steps 13,900–13,903: 0 heat-unconverged warnings
+ok
+test heat::stiff::the_burnt_field_keeps_no_less_heat_than_its_refinement_and_under_a_factor_of_two_point_two_more ... SR-STIFF heat_hot heat left: one pass 0.3422, 64 passes of Δt/64 0.2030 (up to 6 Newton passes, 530 rounds a pass), ratio 1.686
+ok
+test heat::stiff::the_scenes_are_stiff_for_rkl2_and_carry_what_the_oracles_assume ... SR-STIFF RKL2 would need 5797 stages on heat_hot (Δt 0.02) and 115470 on heat_rim (Δt 0.01)
+ok
+test heat::stiff::the_twin_at_the_ceiling_moves_no_more_heat_than_its_cells_hold ... SR-STIFF twin heat_ceiling.bin: 11 passes, 4096 rounds, converged false, delta 0e0, radiated 3.7826621256645367e3
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 3.782662e3, radiated 3.782662e3; the worst cell (32, 32) lost 8.560672e3 of 5.385551e0 held
+
+thread 'heat::stiff::the_twin_at_the_ceiling_moves_no_more_heat_than_its_cells_hold' (4085372) panicked at crates/sr-engine/tests/gpu/heat.rs:1478:13:
+(a) cell (32, 32) lost 8560.671887890958 of 5.385550713690011 held
+FAILED
+test heat::stiff::the_twin_solves_the_burnt_field_with_the_maximum_principle_and_a_closed_balance ... SR-STIFF twin heat_hot.json: 8 Newton passes, 899 rounds, converged true, delta 4.5e-12; T in [652.3847, 2805.3371]; lost 1.528789369e9 of radiated 1.528789369e9; worst balance 1.17e-12
+ok
+test heat::stiff::the_twin_solves_the_hot_disk_in_a_thin_ring_with_the_maximum_principle_and_a_closed_balance ... SR-STIFF twin heat_rim.json: 6 Newton passes, 888 rounds, converged true, delta -2.1e-11; T in [40.9207, 95.7215]; lost 2.871497932e4 of radiated 2.871497932e4; worst balance 8.50e-10
+ok
+
+failures:
+
+failures:
+    heat::stiff::gpu_a_step_at_the_ceiling_moves_no_more_heat_than_its_cells_hold::jacobi
+    heat::stiff::gpu_a_step_at_the_ceiling_moves_no_more_heat_than_its_cells_hold::multigrid
+    heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::jacobi
+    heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::multigrid
+    heat::stiff::the_twin_at_the_ceiling_moves_no_more_heat_than_its_cells_hold
+
+test result: FAILED. 11 passed; 5 failed; 0 ignored; 0 measured; 566 filtered out; finished in 4.88s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-09T20:53:18-05:00 heat_stiff · plant overflow-converged · a fresh scratch copy of the tree
+planted overflow-converged: tests/plants/overflow-converged.patch -> crates/sr-engine/shaders/heat.wgsl
+== 2026-12-09T20:53:19-05:00 heat_stiff · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh heat::stiff physics
+-- heat_stiff · exit=101 · 18.25 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-qca9pokh/arm5/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-qca9pokh/arm5/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 14.30s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 16 tests
+test heat::stiff::gpu_a_step_at_the_ceiling_moves_no_more_heat_than_its_cells_hold::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin: HeatReport { dt: 0.012600164, passes: 11, rounds: 4096, converged: false, delta: 0.0 }, radiated booked 1.156222969505121e3, P8's floor_added 7.152557373046875e-7
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 1.156232e3, radiated 1.156223e3; the worst cell (32, 32) lost 5.385551e0 of 5.385551e0 held
+ok
+test heat::stiff::gpu_a_step_at_the_ceiling_moves_no_more_heat_than_its_cells_hold::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin: HeatReport { dt: 0.012600164, passes: 15, rounds: 312, converged: true, delta: -8.598344e-6 }, radiated booked 7.569355388879776e3, P8's floor_added 0e0
+
+thread 'heat::stiff::gpu_a_step_at_the_ceiling_moves_no_more_heat_than_its_cells_hold::multigrid' (4086784) panicked at crates/sr-engine/tests/gpu/heat.rs:1518:9:
+the cut's step must reach the ceiling: HeatReport { dt: 0.012600164, passes: 15, rounds: 312, converged: true, delta: -8.598344e-6 }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::jacobi ... SR-PRECOND Jacobi
+SR-STIFF heat_overflow.bin: hottest T⁰ 3.744049198963488e7, u 7.860065755477906e25 (√f32::MAX 1.844674352395373e19)
+SR-STIFF heat_overflow.bin: the first pass's Σ c u² 4.493025484208855e29 (f32::MAX 3.4028235e38)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_overflow.bin: HeatReport { dt: 0.0021468466, passes: 28, rounds: 1521, converged: true, delta: 3.564011e-6 }, radiated booked 7.590677147135139e2, P8's floor_added 0e0
+SR-STIFF ceiling: heat above the floor 2.467715e4, the grid lost 7.590679e2, radiated 7.590677e2; the worst cell (33, 34) lost 0.000000e0 of 0.000000e0 held
+
+thread 'heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::jacobi' (4086789) panicked at crates/sr-engine/tests/gpu/heat.rs:1678:9:
+a step whose sums leave f32's range ends unconverged: HeatReport { dt: 0.0021468466, passes: 28, rounds: 1521, converged: true, delta: 3.564011e-6 }
+FAILED
+test heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::multigrid ... SR-PRECOND Multigrid
+SR-STIFF heat_overflow.bin: hottest T⁰ 3.744049198963488e7, u 7.860065755477906e25 (√f32::MAX 1.844674352395373e19)
+SR-STIFF heat_overflow.bin: the first pass's Σ c u² 4.493025484208855e29 (f32::MAX 3.4028235e38)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_overflow.bin: HeatReport { dt: 0.0021468466, passes: 3, rounds: 1, converged: true, delta: -1.7399298e20 }, radiated booked 2.1051506559108617e24, P8's floor_added 2.105150535508333e24
+
+thread 'heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::multigrid' (4086794) panicked at crates/sr-engine/tests/gpu/heat.rs:1676:9:
+(a) P8 floored 2105150535508333000000000 after P5: a cell gave more than it held
+FAILED
+test heat::stiff::gpu_jacobi_converges_the_ceiling_cut_whose_first_sums_pass_2_to_the_126 ... SR-PRECOND Jacobi
+SR-STIFF heat_ceiling.bin: the first round's largest r²/D ≈ 1.0207124825940896e38 (2^126 = 8.507059173023462e37)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin at its Δt: HeatReport { dt: 0.00078751025, passes: 15, rounds: 3623, converged: true, delta: -4.792186e-6 }, radiated booked 1.4067325868109133e3
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 1.406712e3, radiated 1.406733e3; the worst cell (33, 32) lost 0.000000e0 of 0.000000e0 held
+ok
+test heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_hot.json gap by Σ: < 1e-4 -0.00e0, [1e-4, 0.1) -0.00e0, ≥ 0.1 2.26e-5; signed heat over the twin's 2.26e-5
+SR-STIFF GPU heat_hot.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 -0.00e0 -0.00e0, [1e-4, 0.1) -0.00e0 -0.00e0, ≥ 0.1 3.71e-6 -3.09e-6
+SR-STIFF GPU heat_hot.json: HeatReport { dt: 0.02, passes: 7, rounds: 456, converged: true, delta: 2.3864366e-5 }, the twin 8 passes, 899 rounds; T in [652.3984, 2805.4024]; lost 1.528784770e9 of radiated 1.528784649e9 (twin 1.528789367e9); C-weighted L1 against the twin 2.26e-5, worst cell with Σ ≥ 1e-4 2.40e-5
+SR-STIFF GPU heat_hot.json carried: 60 submissions of 8 rounds for the step's 479 slots, HeatReport { dt: 0.02, passes: 7, rounds: 456, converged: true, delta: 2.3864366e-5 }
+ok
+test heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_hot.json gap by Σ: < 1e-4 -0.00e0, [1e-4, 0.1) -0.00e0, ≥ 0.1 1.38e-5; signed heat over the twin's 1.38e-5
+SR-STIFF GPU heat_hot.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 -0.00e0 -0.00e0, [1e-4, 0.1) -0.00e0 -0.00e0, ≥ 0.1 2.85e-6 -1.89e-6
+SR-STIFF GPU heat_hot.json: HeatReport { dt: 0.02, passes: 7, rounds: 53, converged: true, delta: 1.507223e-5 }, the twin 8 passes, 899 rounds; T in [652.4043, 2805.3750]; lost 1.528786547e9 of radiated 1.528786483e9 (twin 1.528789367e9); C-weighted L1 against the twin 1.38e-5, worst cell with Σ ≥ 1e-4 3.00e-5
+SR-STIFF GPU heat_hot.json carried: 10 submissions of 8 rounds for the step's 76 slots, HeatReport { dt: 0.02, passes: 7, rounds: 53, converged: true, delta: 1.507223e-5 }
+ok
+test heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_rim.json gap by Σ: < 1e-4 9.33e-12, [1e-4, 0.1) 7.96e-9, ≥ 0.1 1.01e-5; signed heat over the twin's 1.01e-5
+SR-STIFF GPU heat_rim.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 4.90e-5 -4.90e-5, [1e-4, 0.1) 0.00e0 0.00e0, ≥ 0.1 0.00e0 0.00e0
+SR-STIFF GPU heat_rim.json: HeatReport { dt: 0.01, passes: 9, rounds: 470, converged: true, delta: 1.50810365e-5 }, the twin 6 passes, 859 rounds; T in [40.9208, 95.7226]; lost 2.871357243e4 of radiated 2.871357278e4 (twin 2.871497902e4); C-weighted L1 against the twin 1.01e-5, worst cell with Σ ≥ 1e-4 1.18e-5
+SR-STIFF GPU heat_rim.json carried: 63 submissions of 8 rounds for the step's 499 slots, HeatReport { dt: 0.01, passes: 9, rounds: 470, converged: true, delta: 1.50810365e-5 }
+ok
+test heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_rim.json gap by Σ: < 1e-4 4.03e-13, [1e-4, 0.1) 1.47e-10, ≥ 0.1 1.46e-7; signed heat over the twin's -1.06e-7
+SR-STIFF GPU heat_rim.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 4.49e-7 4.23e-7, [1e-4, 0.1) 0.00e0 0.00e0, ≥ 0.1 0.00e0 0.00e0
+SR-STIFF GPU heat_rim.json: HeatReport { dt: 0.01, passes: 5, rounds: 55, converged: true, delta: -1.6865941e-7 }, the twin 6 passes, 859 rounds; T in [40.9207, 95.7215]; lost 2.871499375e4 of radiated 2.871499118e4 (twin 2.871497902e4); C-weighted L1 against the twin 1.46e-7, worst cell with Σ ≥ 1e-4 4.09e-7
+SR-STIFF GPU heat_rim.json carried: 9 submissions of 8 rounds for the step's 72 slots, HeatReport { dt: 0.01, passes: 5, rounds: 55, converged: true, delta: -1.6865941e-7 }
+ok
+test heat::stiff::gpu_the_massive_disks_steps_930_to_933_end_their_newton_passes_below_the_ceiling ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=4 sim_time=7.838282 until=none
+SR-STIFF GPU massive_930.bin, steps 930–933: 0 heat-unconverged warnings
+ok
+test heat::stiff::gpu_the_sun_like_lifes_steps_13900_to_13903_end_their_newton_passes_below_the_ceiling ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=4 sim_time=157.364358 until=none
+SR-STIFF GPU sun_13900.bin, steps 13,900–13,903: 0 heat-unconverged warnings
+ok
+test heat::stiff::the_burnt_field_keeps_no_less_heat_than_its_refinement_and_under_a_factor_of_two_point_two_more ... SR-STIFF heat_hot heat left: one pass 0.3422, 64 passes of Δt/64 0.2030 (up to 6 Newton passes, 530 rounds a pass), ratio 1.686
+ok
+test heat::stiff::the_scenes_are_stiff_for_rkl2_and_carry_what_the_oracles_assume ... SR-STIFF RKL2 would need 5797 stages on heat_hot (Δt 0.02) and 115470 on heat_rim (Δt 0.01)
+ok
+test heat::stiff::the_twin_at_the_ceiling_moves_no_more_heat_than_its_cells_hold ... SR-STIFF twin heat_ceiling.bin: 11 passes, 4096 rounds, converged false, delta 0e0, radiated 7.297954946853175e2
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 7.297955e2, radiated 7.297955e2; the worst cell (32, 32) lost 5.385551e0 of 5.385551e0 held
+ok
+test heat::stiff::the_twin_solves_the_burnt_field_with_the_maximum_principle_and_a_closed_balance ... SR-STIFF twin heat_hot.json: 8 Newton passes, 899 rounds, converged true, delta 4.5e-12; T in [652.3847, 2805.3371]; lost 1.528789369e9 of radiated 1.528789369e9; worst balance 1.17e-12
+ok
+test heat::stiff::the_twin_solves_the_hot_disk_in_a_thin_ring_with_the_maximum_principle_and_a_closed_balance ... SR-STIFF twin heat_rim.json: 6 Newton passes, 888 rounds, converged true, delta -2.1e-11; T in [40.9207, 95.7215]; lost 2.871497932e4 of radiated 2.871497932e4; worst balance 8.50e-10
+ok
+
+failures:
+
+failures:
+    heat::stiff::gpu_a_step_at_the_ceiling_moves_no_more_heat_than_its_cells_hold::multigrid
+    heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::jacobi
+    heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::multigrid
+
+test result: FAILED. 13 passed; 3 failed; 0 ignored; 0 measured; 566 filtered out; finished in 3.80s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-09T20:53:38-05:00 heat_stiff · plant bound-u-squared · a fresh scratch copy of the tree
+planted bound-u-squared: tests/plants/bound-u-squared.patch -> crates/sr-engine/shaders/heat.wgsl
+== 2026-12-09T20:53:39-05:00 heat_stiff · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh heat::stiff physics
+-- heat_stiff · exit=101 · 17.90 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-qca9pokh/arm6/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-qca9pokh/arm6/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 14.06s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 16 tests
+test heat::stiff::gpu_a_step_at_the_ceiling_moves_no_more_heat_than_its_cells_hold::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin: HeatReport { dt: 0.012600164, passes: 11, rounds: 4096, converged: false, delta: 0.0 }, radiated booked 1.156222969505121e3, P8's floor_added 7.152557373046875e-7
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 1.156232e3, radiated 1.156223e3; the worst cell (32, 32) lost 5.385551e0 of 5.385551e0 held
+ok
+test heat::stiff::gpu_a_step_at_the_ceiling_moves_no_more_heat_than_its_cells_hold::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin: HeatReport { dt: 0.012600164, passes: 1, rounds: 0, converged: false, delta: 0.0 }, radiated booked 1.6759492853283891e3, P8's floor_added 1.6452372074127197e-4
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 1.675960e3, radiated 1.675949e3; the worst cell (39, 29) lost 6.864098e0 of 6.864089e0 held
+ok
+test heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::jacobi ... SR-PRECOND Jacobi
+SR-STIFF heat_overflow.bin: hottest T⁰ 3.744049198963488e7, u 7.860065755477906e25 (√f32::MAX 1.844674352395373e19)
+SR-STIFF heat_overflow.bin: the first pass's Σ c u² 4.493025484208855e29 (f32::MAX 3.4028235e38)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_overflow.bin: HeatReport { dt: 0.0021468466, passes: 0, rounds: 0, converged: false, delta: 0.0 }, radiated booked 2.93549313643312e2, P8's floor_added 8.603930473327637e-5
+SR-STIFF ceiling: heat above the floor 2.467715e4, the grid lost 2.935493e2, radiated 2.935493e2; the worst cell (34, 59) lost 4.605331e0 of 4.605329e0 held
+
+thread 'heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::jacobi' (4088770) panicked at crates/sr-engine/tests/gpu/heat.rs:1680:9:
+Σ c u² 4.493025484208855e29 is in f32's range: the step ends in a pass's round, not before it: HeatReport { dt: 0.0021468466, passes: 0, rounds: 0, converged: false, delta: 0.0 }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::multigrid ... SR-PRECOND Multigrid
+SR-STIFF heat_overflow.bin: hottest T⁰ 3.744049198963488e7, u 7.860065755477906e25 (√f32::MAX 1.844674352395373e19)
+SR-STIFF heat_overflow.bin: the first pass's Σ c u² 4.493025484208855e29 (f32::MAX 3.4028235e38)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_overflow.bin: HeatReport { dt: 0.0021468466, passes: 0, rounds: 0, converged: false, delta: 0.0 }, radiated booked 2.93549313643312e2, P8's floor_added 8.603930473327637e-5
+SR-STIFF ceiling: heat above the floor 2.467715e4, the grid lost 2.935493e2, radiated 2.935493e2; the worst cell (34, 59) lost 4.605331e0 of 4.605329e0 held
+
+thread 'heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::multigrid' (4088781) panicked at crates/sr-engine/tests/gpu/heat.rs:1680:9:
+Σ c u² 4.493025484208855e29 is in f32's range: the step ends in a pass's round, not before it: HeatReport { dt: 0.0021468466, passes: 0, rounds: 0, converged: false, delta: 0.0 }
+FAILED
+test heat::stiff::gpu_jacobi_converges_the_ceiling_cut_whose_first_sums_pass_2_to_the_126 ... SR-PRECOND Jacobi
+SR-STIFF heat_ceiling.bin: the first round's largest r²/D ≈ 1.0207124825940896e38 (2^126 = 8.507059173023462e37)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin at its Δt: HeatReport { dt: 0.00078751025, passes: 15, rounds: 3623, converged: true, delta: -4.792186e-6 }, radiated booked 1.4067325868109133e3
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 1.406712e3, radiated 1.406733e3; the worst cell (33, 32) lost 0.000000e0 of 0.000000e0 held
+ok
+test heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_hot.json gap by Σ: < 1e-4 -0.00e0, [1e-4, 0.1) -0.00e0, ≥ 0.1 2.26e-5; signed heat over the twin's 2.26e-5
+SR-STIFF GPU heat_hot.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 -0.00e0 -0.00e0, [1e-4, 0.1) -0.00e0 -0.00e0, ≥ 0.1 3.71e-6 -3.09e-6
+SR-STIFF GPU heat_hot.json: HeatReport { dt: 0.02, passes: 7, rounds: 456, converged: true, delta: 2.3864366e-5 }, the twin 8 passes, 899 rounds; T in [652.3984, 2805.4024]; lost 1.528784770e9 of radiated 1.528784649e9 (twin 1.528789367e9); C-weighted L1 against the twin 2.26e-5, worst cell with Σ ≥ 1e-4 2.40e-5
+SR-STIFF GPU heat_hot.json carried: 60 submissions of 8 rounds for the step's 479 slots, HeatReport { dt: 0.02, passes: 7, rounds: 456, converged: true, delta: 2.3864366e-5 }
+ok
+test heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_hot.json gap by Σ: < 1e-4 -0.00e0, [1e-4, 0.1) -0.00e0, ≥ 0.1 1.38e-5; signed heat over the twin's 1.38e-5
+SR-STIFF GPU heat_hot.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 -0.00e0 -0.00e0, [1e-4, 0.1) -0.00e0 -0.00e0, ≥ 0.1 2.85e-6 -1.89e-6
+SR-STIFF GPU heat_hot.json: HeatReport { dt: 0.02, passes: 7, rounds: 53, converged: true, delta: 1.507223e-5 }, the twin 8 passes, 899 rounds; T in [652.4043, 2805.3750]; lost 1.528786547e9 of radiated 1.528786483e9 (twin 1.528789367e9); C-weighted L1 against the twin 1.38e-5, worst cell with Σ ≥ 1e-4 3.00e-5
+SR-STIFF GPU heat_hot.json carried: 10 submissions of 8 rounds for the step's 76 slots, HeatReport { dt: 0.02, passes: 7, rounds: 53, converged: true, delta: 1.507223e-5 }
+ok
+test heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_rim.json gap by Σ: < 1e-4 9.33e-12, [1e-4, 0.1) 7.96e-9, ≥ 0.1 1.01e-5; signed heat over the twin's 1.01e-5
+SR-STIFF GPU heat_rim.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 4.90e-5 -4.90e-5, [1e-4, 0.1) 0.00e0 0.00e0, ≥ 0.1 0.00e0 0.00e0
+SR-STIFF GPU heat_rim.json: HeatReport { dt: 0.01, passes: 9, rounds: 470, converged: true, delta: 1.50810365e-5 }, the twin 6 passes, 859 rounds; T in [40.9208, 95.7226]; lost 2.871357243e4 of radiated 2.871357278e4 (twin 2.871497902e4); C-weighted L1 against the twin 1.01e-5, worst cell with Σ ≥ 1e-4 1.18e-5
+SR-STIFF GPU heat_rim.json carried: 63 submissions of 8 rounds for the step's 499 slots, HeatReport { dt: 0.01, passes: 9, rounds: 470, converged: true, delta: 1.50810365e-5 }
+ok
+test heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_rim.json gap by Σ: < 1e-4 4.03e-13, [1e-4, 0.1) 1.47e-10, ≥ 0.1 1.46e-7; signed heat over the twin's -1.06e-7
+SR-STIFF GPU heat_rim.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 4.49e-7 4.23e-7, [1e-4, 0.1) 0.00e0 0.00e0, ≥ 0.1 0.00e0 0.00e0
+SR-STIFF GPU heat_rim.json: HeatReport { dt: 0.01, passes: 5, rounds: 55, converged: true, delta: -1.6865941e-7 }, the twin 6 passes, 859 rounds; T in [40.9207, 95.7215]; lost 2.871499375e4 of radiated 2.871499118e4 (twin 2.871497902e4); C-weighted L1 against the twin 1.46e-7, worst cell with Σ ≥ 1e-4 4.09e-7
+SR-STIFF GPU heat_rim.json carried: 9 submissions of 8 rounds for the step's 72 slots, HeatReport { dt: 0.01, passes: 5, rounds: 55, converged: true, delta: -1.6865941e-7 }
+ok
+test heat::stiff::gpu_the_massive_disks_steps_930_to_933_end_their_newton_passes_below_the_ceiling ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=4 sim_time=7.838282 until=none
+SR-STIFF GPU massive_930.bin, steps 930–933: 0 heat-unconverged warnings
+ok
+test heat::stiff::gpu_the_sun_like_lifes_steps_13900_to_13903_end_their_newton_passes_below_the_ceiling ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=4 sim_time=157.364358 until=none
+SR-STIFF GPU sun_13900.bin, steps 13,900–13,903: 0 heat-unconverged warnings
+ok
+test heat::stiff::the_burnt_field_keeps_no_less_heat_than_its_refinement_and_under_a_factor_of_two_point_two_more ... SR-STIFF heat_hot heat left: one pass 0.3422, 64 passes of Δt/64 0.2030 (up to 6 Newton passes, 530 rounds a pass), ratio 1.686
+ok
+test heat::stiff::the_scenes_are_stiff_for_rkl2_and_carry_what_the_oracles_assume ... SR-STIFF RKL2 would need 5797 stages on heat_hot (Δt 0.02) and 115470 on heat_rim (Δt 0.01)
+ok
+test heat::stiff::the_twin_at_the_ceiling_moves_no_more_heat_than_its_cells_hold ... SR-STIFF twin heat_ceiling.bin: 11 passes, 4096 rounds, converged false, delta 0e0, radiated 7.297954946853175e2
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 7.297955e2, radiated 7.297955e2; the worst cell (32, 32) lost 5.385551e0 of 5.385551e0 held
+ok
+test heat::stiff::the_twin_solves_the_burnt_field_with_the_maximum_principle_and_a_closed_balance ... SR-STIFF twin heat_hot.json: 8 Newton passes, 899 rounds, converged true, delta 4.5e-12; T in [652.3847, 2805.3371]; lost 1.528789369e9 of radiated 1.528789369e9; worst balance 1.17e-12
+ok
+test heat::stiff::the_twin_solves_the_hot_disk_in_a_thin_ring_with_the_maximum_principle_and_a_closed_balance ... SR-STIFF twin heat_rim.json: 6 Newton passes, 888 rounds, converged true, delta -2.1e-11; T in [40.9207, 95.7215]; lost 2.871497932e4 of radiated 2.871497932e4; worst balance 8.50e-10
+ok
+
+failures:
+
+failures:
+    heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::jacobi
+    heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::multigrid
+
+test result: FAILED. 14 passed; 2 failed; 0 ignored; 0 measured; 566 filtered out; finished in 3.70s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-09T20:53:57-05:00 heat_stiff · plant ratio-unscaled · a fresh scratch copy of the tree
+planted ratio-unscaled: tests/plants/ratio-unscaled.patch -> crates/sr-engine/shaders/heat.wgsl
+== 2026-12-09T20:53:58-05:00 heat_stiff · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh heat::stiff physics
+-- heat_stiff · exit=101 · 18.25 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-qca9pokh/arm7/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-qca9pokh/arm7/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 13.70s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 16 tests
+test heat::stiff::gpu_a_step_at_the_ceiling_moves_no_more_heat_than_its_cells_hold::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin: HeatReport { dt: 0.012600164, passes: 1, rounds: 4096, converged: false, delta: 0.0 }, radiated booked 1.5593309560120115e3, P8's floor_added 1.0593235492706299e-4
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 1.559344e3, radiated 1.559331e3; the worst cell (10, 44) lost 6.640250e1 of 6.640247e1 held
+ok
+test heat::stiff::gpu_a_step_at_the_ceiling_moves_no_more_heat_than_its_cells_hold::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin: HeatReport { dt: 0.012600164, passes: 1, rounds: 0, converged: false, delta: 0.0 }, radiated booked 1.6759492853283891e3, P8's floor_added 1.6452372074127197e-4
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 1.675960e3, radiated 1.675949e3; the worst cell (39, 29) lost 6.864098e0 of 6.864089e0 held
+ok
+test heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::jacobi ... SR-PRECOND Jacobi
+SR-STIFF heat_overflow.bin: hottest T⁰ 3.744049198963488e7, u 7.860065755477906e25 (√f32::MAX 1.844674352395373e19)
+SR-STIFF heat_overflow.bin: the first pass's Σ c u² 4.493025484208855e29 (f32::MAX 3.4028235e38)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_overflow.bin: HeatReport { dt: 0.0021468466, passes: 1, rounds: 0, converged: false, delta: 0.0 }, radiated booked 2.93549313643312e2, P8's floor_added 8.603930473327637e-5
+SR-STIFF ceiling: heat above the floor 2.467715e4, the grid lost 2.935493e2, radiated 2.935493e2; the worst cell (34, 59) lost 4.605331e0 of 4.605329e0 held
+ok
+test heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::multigrid ... SR-PRECOND Multigrid
+SR-STIFF heat_overflow.bin: hottest T⁰ 3.744049198963488e7, u 7.860065755477906e25 (√f32::MAX 1.844674352395373e19)
+SR-STIFF heat_overflow.bin: the first pass's Σ c u² 4.493025484208855e29 (f32::MAX 3.4028235e38)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_overflow.bin: HeatReport { dt: 0.0021468466, passes: 1, rounds: 0, converged: false, delta: 0.0 }, radiated booked 2.93549313643312e2, P8's floor_added 8.603930473327637e-5
+SR-STIFF ceiling: heat above the floor 2.467715e4, the grid lost 2.935493e2, radiated 2.935493e2; the worst cell (34, 59) lost 4.605331e0 of 4.605329e0 held
+ok
+test heat::stiff::gpu_jacobi_converges_the_ceiling_cut_whose_first_sums_pass_2_to_the_126 ... SR-PRECOND Jacobi
+SR-STIFF heat_ceiling.bin: the first round's largest r²/D ≈ 1.0207124825940896e38 (2^126 = 8.507059173023462e37)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin at its Δt: HeatReport { dt: 0.00078751025, passes: 1, rounds: 4096, converged: false, delta: 0.0 }, radiated booked 8.904417320862412e2
+
+thread 'heat::stiff::gpu_jacobi_converges_the_ceiling_cut_whose_first_sums_pass_2_to_the_126' (4090929) panicked at crates/sr-engine/tests/gpu/heat.rs:1562:13:
+the cut's step converges: HeatReport { dt: 0.00078751025, passes: 1, rounds: 4096, converged: false, delta: 0.0 }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_hot.json gap by Σ: < 1e-4 -0.00e0, [1e-4, 0.1) -0.00e0, ≥ 0.1 2.26e-5; signed heat over the twin's 2.26e-5
+SR-STIFF GPU heat_hot.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 -0.00e0 -0.00e0, [1e-4, 0.1) -0.00e0 -0.00e0, ≥ 0.1 3.71e-6 -3.09e-6
+SR-STIFF GPU heat_hot.json: HeatReport { dt: 0.02, passes: 7, rounds: 456, converged: true, delta: 2.3864366e-5 }, the twin 8 passes, 899 rounds; T in [652.3984, 2805.4024]; lost 1.528784770e9 of radiated 1.528784649e9 (twin 1.528789367e9); C-weighted L1 against the twin 2.26e-5, worst cell with Σ ≥ 1e-4 2.40e-5
+SR-STIFF GPU heat_hot.json carried: 60 submissions of 8 rounds for the step's 479 slots, HeatReport { dt: 0.02, passes: 7, rounds: 456, converged: true, delta: 2.3864366e-5 }
+ok
+test heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_hot.json gap by Σ: < 1e-4 -0.00e0, [1e-4, 0.1) -0.00e0, ≥ 0.1 1.38e-5; signed heat over the twin's 1.38e-5
+SR-STIFF GPU heat_hot.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 -0.00e0 -0.00e0, [1e-4, 0.1) -0.00e0 -0.00e0, ≥ 0.1 2.85e-6 -1.89e-6
+SR-STIFF GPU heat_hot.json: HeatReport { dt: 0.02, passes: 7, rounds: 53, converged: true, delta: 1.507223e-5 }, the twin 8 passes, 899 rounds; T in [652.4043, 2805.3750]; lost 1.528786547e9 of radiated 1.528786483e9 (twin 1.528789367e9); C-weighted L1 against the twin 1.38e-5, worst cell with Σ ≥ 1e-4 3.00e-5
+SR-STIFF GPU heat_hot.json carried: 10 submissions of 8 rounds for the step's 76 slots, HeatReport { dt: 0.02, passes: 7, rounds: 53, converged: true, delta: 1.507223e-5 }
+ok
+test heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_rim.json gap by Σ: < 1e-4 9.33e-12, [1e-4, 0.1) 7.96e-9, ≥ 0.1 1.01e-5; signed heat over the twin's 1.01e-5
+SR-STIFF GPU heat_rim.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 4.90e-5 -4.90e-5, [1e-4, 0.1) 0.00e0 0.00e0, ≥ 0.1 0.00e0 0.00e0
+SR-STIFF GPU heat_rim.json: HeatReport { dt: 0.01, passes: 9, rounds: 470, converged: true, delta: 1.50810365e-5 }, the twin 6 passes, 859 rounds; T in [40.9208, 95.7226]; lost 2.871357243e4 of radiated 2.871357278e4 (twin 2.871497902e4); C-weighted L1 against the twin 1.01e-5, worst cell with Σ ≥ 1e-4 1.18e-5
+SR-STIFF GPU heat_rim.json carried: 63 submissions of 8 rounds for the step's 499 slots, HeatReport { dt: 0.01, passes: 9, rounds: 470, converged: true, delta: 1.50810365e-5 }
+ok
+test heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_rim.json gap by Σ: < 1e-4 4.03e-13, [1e-4, 0.1) 1.47e-10, ≥ 0.1 1.46e-7; signed heat over the twin's -1.06e-7
+SR-STIFF GPU heat_rim.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 4.49e-7 4.23e-7, [1e-4, 0.1) 0.00e0 0.00e0, ≥ 0.1 0.00e0 0.00e0
+SR-STIFF GPU heat_rim.json: HeatReport { dt: 0.01, passes: 5, rounds: 55, converged: true, delta: -1.6865941e-7 }, the twin 6 passes, 859 rounds; T in [40.9207, 95.7215]; lost 2.871499375e4 of radiated 2.871499118e4 (twin 2.871497902e4); C-weighted L1 against the twin 1.46e-7, worst cell with Σ ≥ 1e-4 4.09e-7
+SR-STIFF GPU heat_rim.json carried: 9 submissions of 8 rounds for the step's 72 slots, HeatReport { dt: 0.01, passes: 5, rounds: 55, converged: true, delta: -1.6865941e-7 }
+ok
+test heat::stiff::gpu_the_massive_disks_steps_930_to_933_end_their_newton_passes_below_the_ceiling ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=4 sim_time=7.838282 until=none
+SR-STIFF GPU massive_930.bin, steps 930–933: 0 heat-unconverged warnings
+ok
+test heat::stiff::gpu_the_sun_like_lifes_steps_13900_to_13903_end_their_newton_passes_below_the_ceiling ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=4 sim_time=157.364358 until=none
+SR-STIFF GPU sun_13900.bin, steps 13,900–13,903: 0 heat-unconverged warnings
+ok
+test heat::stiff::the_burnt_field_keeps_no_less_heat_than_its_refinement_and_under_a_factor_of_two_point_two_more ... SR-STIFF heat_hot heat left: one pass 0.3422, 64 passes of Δt/64 0.2030 (up to 6 Newton passes, 530 rounds a pass), ratio 1.686
+ok
+test heat::stiff::the_scenes_are_stiff_for_rkl2_and_carry_what_the_oracles_assume ... SR-STIFF RKL2 would need 5797 stages on heat_hot (Δt 0.02) and 115470 on heat_rim (Δt 0.01)
+ok
+test heat::stiff::the_twin_at_the_ceiling_moves_no_more_heat_than_its_cells_hold ... SR-STIFF twin heat_ceiling.bin: 11 passes, 4096 rounds, converged false, delta 0e0, radiated 7.297954946853175e2
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 7.297955e2, radiated 7.297955e2; the worst cell (32, 32) lost 5.385551e0 of 5.385551e0 held
+ok
+test heat::stiff::the_twin_solves_the_burnt_field_with_the_maximum_principle_and_a_closed_balance ... SR-STIFF twin heat_hot.json: 8 Newton passes, 899 rounds, converged true, delta 4.5e-12; T in [652.3847, 2805.3371]; lost 1.528789369e9 of radiated 1.528789369e9; worst balance 1.17e-12
+ok
+test heat::stiff::the_twin_solves_the_hot_disk_in_a_thin_ring_with_the_maximum_principle_and_a_closed_balance ... SR-STIFF twin heat_rim.json: 6 Newton passes, 888 rounds, converged true, delta -2.1e-11; T in [40.9207, 95.7215]; lost 2.871497932e4 of radiated 2.871497932e4; worst balance 8.50e-10
+ok
+
+failures:
+
+failures:
+    heat::stiff::gpu_jacobi_converges_the_ceiling_cut_whose_first_sums_pass_2_to_the_126
+
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 566 filtered out; finished in 4.47s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-09T20:54:16-05:00 heat_stiff · plant shift-every-heat-free · a fresh scratch copy of the tree
+planted shift-every-heat-free: tests/plants/shift-every-heat-free.patch -> crates/sr-engine/shaders/heat.wgsl
+== 2026-12-09T20:54:18-05:00 heat_stiff · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh heat::stiff physics
+-- heat_stiff · exit=101 · 20.17 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-qca9pokh/arm8/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-qca9pokh/arm8/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 15.43s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 16 tests
+test heat::stiff::gpu_a_step_at_the_ceiling_moves_no_more_heat_than_its_cells_hold::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin: HeatReport { dt: 0.012600164, passes: 15, rounds: 4096, converged: false, delta: 0.0 }, radiated booked 1.160000271382727e3, P8's floor_added 0e0
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 1.160010e3, radiated 1.160000e3; the worst cell (33, 32) lost 0.000000e0 of 0.000000e0 held
+ok
+test heat::stiff::gpu_a_step_at_the_ceiling_moves_no_more_heat_than_its_cells_hold::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin: HeatReport { dt: 0.012600164, passes: 1, rounds: 0, converged: false, delta: 0.0 }, radiated booked 1.6759492853283891e3, P8's floor_added 1.6452372074127197e-4
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 1.675960e3, radiated 1.675949e3; the worst cell (39, 29) lost 6.864098e0 of 6.864089e0 held
+ok
+test heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::jacobi ... SR-PRECOND Jacobi
+SR-STIFF heat_overflow.bin: hottest T⁰ 3.744049198963488e7, u 7.860065755477906e25 (√f32::MAX 1.844674352395373e19)
+SR-STIFF heat_overflow.bin: the first pass's Σ c u² 4.493025484208855e29 (f32::MAX 3.4028235e38)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_overflow.bin: HeatReport { dt: 0.0021468466, passes: 1, rounds: 0, converged: false, delta: 0.0 }, radiated booked 2.93549313643312e2, P8's floor_added 8.603930473327637e-5
+SR-STIFF ceiling: heat above the floor 2.467715e4, the grid lost 2.935493e2, radiated 2.935493e2; the worst cell (34, 59) lost 4.605331e0 of 4.605329e0 held
+ok
+test heat::stiff::gpu_a_step_whose_sums_overflow_f32_moves_no_more_heat_than_its_cells_hold::multigrid ... SR-PRECOND Multigrid
+SR-STIFF heat_overflow.bin: hottest T⁰ 3.744049198963488e7, u 7.860065755477906e25 (√f32::MAX 1.844674352395373e19)
+SR-STIFF heat_overflow.bin: the first pass's Σ c u² 4.493025484208855e29 (f32::MAX 3.4028235e38)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_overflow.bin: HeatReport { dt: 0.0021468466, passes: 1, rounds: 0, converged: false, delta: 0.0 }, radiated booked 2.93549313643312e2, P8's floor_added 8.603930473327637e-5
+SR-STIFF ceiling: heat above the floor 2.467715e4, the grid lost 2.935493e2, radiated 2.935493e2; the worst cell (34, 59) lost 4.605331e0 of 4.605329e0 held
+ok
+test heat::stiff::gpu_jacobi_converges_the_ceiling_cut_whose_first_sums_pass_2_to_the_126 ... SR-PRECOND Jacobi
+SR-STIFF heat_ceiling.bin: the first round's largest r²/D ≈ 1.0207124825940896e38 (2^126 = 8.507059173023462e37)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_ceiling.bin at its Δt: HeatReport { dt: 0.00078751025, passes: 16, rounds: 3989, converged: true, delta: 3.0626936e-6 }, radiated booked 1.4061975843484324e3
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 1.406181e3, radiated 1.406198e3; the worst cell (33, 32) lost 0.000000e0 of 0.000000e0 held
+ok
+test heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_hot.json gap by Σ: < 1e-4 -0.00e0, [1e-4, 0.1) -0.00e0, ≥ 0.1 7.86e-7; signed heat over the twin's -7.78e-7
+SR-STIFF GPU heat_hot.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 -0.00e0 -0.00e0, [1e-4, 0.1) -0.00e0 -0.00e0, ≥ 0.1 3.46e-6 5.46e-8
+SR-STIFF GPU heat_hot.json: HeatReport { dt: 0.02, passes: 7, rounds: 395, converged: true, delta: -0.0 }, the twin 8 passes, 899 rounds; T in [652.3828, 2805.3349]; lost 1.528789526e9 of radiated 1.528789451e9 (twin 1.528789367e9); C-weighted L1 against the twin 7.86e-7, worst cell with Σ ≥ 1e-4 6.01e-6
+SR-STIFF GPU heat_hot.json carried: 53 submissions of 8 rounds for the step's 418 slots, HeatReport { dt: 0.02, passes: 7, rounds: 395, converged: true, delta: -0.0 }
+ok
+test heat::stiff::gpu_the_burnt_field_is_the_twins_and_books_the_heat_it_lost::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_hot.json gap by Σ: < 1e-4 -0.00e0, [1e-4, 0.1) -0.00e0, ≥ 0.1 3.34e-6; signed heat over the twin's -3.34e-6
+SR-STIFF GPU heat_hot.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 -0.00e0 -0.00e0, [1e-4, 0.1) -0.00e0 -0.00e0, ≥ 0.1 2.90e-6 4.32e-7
+SR-STIFF GPU heat_hot.json: HeatReport { dt: 0.02, passes: 7, rounds: 44, converged: true, delta: -2.512037e-6 }, the twin 8 passes, 899 rounds; T in [652.3887, 2805.3281]; lost 1.528790048e9 of radiated 1.528790027e9 (twin 1.528789367e9); C-weighted L1 against the twin 3.34e-6, worst cell with Σ ≥ 1e-4 1.00e-5
+SR-STIFF GPU heat_hot.json carried: 9 submissions of 8 rounds for the step's 67 slots, HeatReport { dt: 0.02, passes: 7, rounds: 44, converged: true, delta: -2.512037e-6 }
+ok
+test heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_rim.json gap by Σ: < 1e-4 9.33e-12, [1e-4, 0.1) 7.96e-9, ≥ 0.1 1.01e-5; signed heat over the twin's 1.01e-5
+SR-STIFF GPU heat_rim.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 4.90e-5 -4.90e-5, [1e-4, 0.1) 0.00e0 0.00e0, ≥ 0.1 0.00e0 0.00e0
+SR-STIFF GPU heat_rim.json: HeatReport { dt: 0.01, passes: 9, rounds: 470, converged: true, delta: 1.50810365e-5 }, the twin 6 passes, 859 rounds; T in [40.9208, 95.7226]; lost 2.871357243e4 of radiated 2.871357278e4 (twin 2.871497902e4); C-weighted L1 against the twin 1.01e-5, worst cell with Σ ≥ 1e-4 1.18e-5
+SR-STIFF GPU heat_rim.json carried: 63 submissions of 8 rounds for the step's 499 slots, HeatReport { dt: 0.01, passes: 9, rounds: 470, converged: true, delta: 1.50810365e-5 }
+ok
+test heat::stiff::gpu_the_hot_disk_in_a_thin_ring_is_the_twins_and_books_the_heat_it_lost::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-STIFF GPU heat_rim.json gap by Σ: < 1e-4 4.03e-13, [1e-4, 0.1) 1.47e-10, ≥ 0.1 1.46e-7; signed heat over the twin's -1.06e-7
+SR-STIFF GPU heat_rim.json radiated gap by Σ (|·| and signed, of the twin's radiated): < 1e-4 4.49e-7 4.23e-7, [1e-4, 0.1) 0.00e0 0.00e0, ≥ 0.1 0.00e0 0.00e0
+SR-STIFF GPU heat_rim.json: HeatReport { dt: 0.01, passes: 5, rounds: 55, converged: true, delta: -1.6865941e-7 }, the twin 6 passes, 859 rounds; T in [40.9207, 95.7215]; lost 2.871499375e4 of radiated 2.871499118e4 (twin 2.871497902e4); C-weighted L1 against the twin 1.46e-7, worst cell with Σ ≥ 1e-4 4.09e-7
+SR-STIFF GPU heat_rim.json carried: 9 submissions of 8 rounds for the step's 72 slots, HeatReport { dt: 0.01, passes: 5, rounds: 55, converged: true, delta: -1.6865941e-7 }
+ok
+test heat::stiff::gpu_the_massive_disks_steps_930_to_933_end_their_newton_passes_below_the_ceiling ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=4 sim_time=7.838282 until=none
+SR-STIFF GPU massive_930.bin, steps 930–933: 0 heat-unconverged warnings
+ok
+test heat::stiff::gpu_the_sun_like_lifes_steps_13900_to_13903_end_their_newton_passes_below_the_ceiling ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-WARN heat unconverged step 13900 passes 128 rounds 5
+SR-WARN heat unconverged step 13902 passes 128 rounds 26
+SR-HEADLESS DONE steps=4 sim_time=157.362989 until=none
+SR-STIFF GPU sun_13900.bin, steps 13,900–13,903: 2 heat-unconverged warnings
+
+thread 'heat::stiff::gpu_the_sun_like_lifes_steps_13900_to_13903_end_their_newton_passes_below_the_ceiling' (4099837) panicked at crates/sr-engine/tests/gpu/heat.rs:1600:9:
+P5 reached its ceiling: ["SR-WARN heat unconverged step 13900 passes 128 rounds 5", "SR-WARN heat unconverged step 13902 passes 128 rounds 26"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test heat::stiff::the_burnt_field_keeps_no_less_heat_than_its_refinement_and_under_a_factor_of_two_point_two_more ... SR-STIFF heat_hot heat left: one pass 0.3422, 64 passes of Δt/64 0.2030 (up to 6 Newton passes, 530 rounds a pass), ratio 1.686
+ok
+test heat::stiff::the_scenes_are_stiff_for_rkl2_and_carry_what_the_oracles_assume ... SR-STIFF RKL2 would need 5797 stages on heat_hot (Δt 0.02) and 115470 on heat_rim (Δt 0.01)
+ok
+test heat::stiff::the_twin_at_the_ceiling_moves_no_more_heat_than_its_cells_hold ... SR-STIFF twin heat_ceiling.bin: 11 passes, 4096 rounds, converged false, delta 0e0, radiated 7.297954946853175e2
+SR-STIFF ceiling: heat above the floor 1.425399e5, the grid lost 7.297955e2, radiated 7.297955e2; the worst cell (32, 32) lost 5.385551e0 of 5.385551e0 held
+ok
+test heat::stiff::the_twin_solves_the_burnt_field_with_the_maximum_principle_and_a_closed_balance ... SR-STIFF twin heat_hot.json: 8 Newton passes, 899 rounds, converged true, delta 4.5e-12; T in [652.3847, 2805.3371]; lost 1.528789369e9 of radiated 1.528789369e9; worst balance 1.17e-12
+ok
+test heat::stiff::the_twin_solves_the_hot_disk_in_a_thin_ring_with_the_maximum_principle_and_a_closed_balance ... SR-STIFF twin heat_rim.json: 6 Newton passes, 888 rounds, converged true, delta -2.1e-11; T in [40.9207, 95.7215]; lost 2.871497932e4 of radiated 2.871497932e4; worst balance 8.50e-10
+ok
+
+failures:
+
+failures:
+    heat::stiff::gpu_the_sun_like_lifes_steps_13900_to_13903_end_their_newton_passes_below_the_ceiling
+
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 566 filtered out; finished in 4.56s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

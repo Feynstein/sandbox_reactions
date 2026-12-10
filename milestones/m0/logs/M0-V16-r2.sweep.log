@@ -1,0 +1,408 @@
+plan_lint · clean · GO
+plan_lint · plant plan-bad-status · RED (proven: 2 failed; its own verdict NO-GO: 2 violation(s)) · re-armed: (b) a function plant with no `targets` whose red at M0-V8 2026-10-16T11:57:23-04:00 recorded no files it changed - no proof · reach recorded, not declared: milestones/m0/m0_implementation_plan.md
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope plan_lint · 4.70 s · 2 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.plan_lint.redarm.log
+tools_selftest · proven by M0-D234 2026-11-30T20:58:30-05:00 (progress-step, redarm-runs-clean, redarm-stale-record, tools-selftest-arms-at-once, tools-selftest-launch-records, tools-selftest-scratch, tools-selftest-sigint) - not moved
+toolchain · proven by M0-D233 2026-11-30T20:41:15-05:00 (toolchain-compiler, toolchain-trunk, toolchain-web-target) - not moved
+build · clean · GO
+build · plant build-wasm-only · RED (proven: build[wasm]: 1 failed; build[wasm]: its own verdict NO-GO: cargo check --target wasm32-unknown-unknown failed) · re-armed: (b) its red at M0-D99 2026-10-28T07:52:26-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope build · 30.59 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.build.redarm.log
+registry · clean · GO
+registry · plant registry-order-unchecked · RED (proven: 1 failed) · re-armed: (b) its red at M0-D166 2026-11-10T15:34:05-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+registry · plant registry-shares-unchecked · RED (proven: 2 failed) · re-armed: (b) its red at M0-D166 2026-11-10T15:34:05-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 2 plants · 2 red · 0 vouched · 0 green · 0 errors · scope registry · 19.17 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.registry.redarm.log
+eos · clean · GO
+eos · plant eos-exponent · RED (proven: 7 failed) · re-armed: (b) its red at M0-V8 2026-10-16T11:58:46-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope eos · 8.90 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.eos.redarm.log
+rates · clean · GO
+rates · plant rates-table-shift · RED (proven: 3 failed) · re-armed: (b) its red at M0-D163 2026-11-09T10:35:46-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope rates · 8.80 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.rates.redarm.log
+burn_cell · clean · GO
+burn_cell · plant q-double · RED (proven: 4 failed) · re-armed: (b) its red at M0-V8 2026-10-16T11:59:44-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+burn_cell · plant burn-clip-ln-f · RED (proven: 2 failed) · re-armed: (b) its red at M0-V8 2026-10-16T11:59:44-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+burn_cell · plant nfe-sub-cycled · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+burn_cell · plant nfe-gpu-sub-cycled · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+burn_cell · plant burn-clock-off · RED (proven: 2 failed) · re-armed: (a) no red proof yet
+redarm: 5 plants · 5 red · 0 vouched · 0 green · 0 errors · scope burn_cell · 184.60 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.burn_cell.redarm.log
+burn_order · clean · GO
+burn_order · plant swap-he-c · RED (proven: 2 failed) · re-armed: (b) its red at M0-V8 2026-10-16T12:00:19-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope burn_order · 49.90 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.burn_order.redarm.log
+neutrino · clean · GO
+neutrino · plant nfe-gate-off · RED (proven: 6 failed) · re-armed: (b) its red at M0-D79 2026-10-21T14:33:57-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+neutrino · plant nfe-gate-sigma · RED (proven: 6 failed) · re-armed: (b) its red at M0-D79 2026-10-21T14:33:57-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+neutrino · plant nfe-latch-last · RED (proven: 3 failed) · re-armed: (b) its red at M0-D79 2026-10-21T14:33:57-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 3 plants · 3 red · 0 vouched · 0 green · 0 errors · scope neutrino · 112.47 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.neutrino.redarm.log
+sink · clean · GO
+sink · plant sink-momentum · RED (proven: 3 failed) · re-armed: (b) its red at M0-D208 2026-11-23T13:35:15-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+sink · plant sink-phi-skip · RED (proven: 2 failed) · re-armed: (b) its red at M0-D208 2026-11-23T13:35:15-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+sink · plant sink-latch-off · RED (proven: 1 failed) · re-armed: (b) its red at M0-D208 2026-11-23T13:35:15-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+sink · plant sink-pull-grid · RED (proven: 10 failed) · re-armed: (b) its red at M0-D208 2026-11-23T13:35:15-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+sink · plant sink-ye-filter-off · RED (proven: 4 failed) · re-armed: (b) its red at M0-D208 2026-11-23T13:35:15-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+sink · plant sink-ye-gate-035 · RED (proven: 2 failed) · re-armed: (b) its red at M0-D208 2026-11-23T13:35:15-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 6 plants · 6 red · 0 vouched · 0 green · 0 errors · scope sink · 159.76 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.sink.redarm.log
+nu_heat · clean · GO
+nu_heat · plant nuheat-no-cap · RED (proven: 5 failed) · re-armed: (b) its red at M0-V8 2026-10-16T12:04:08-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+nu_heat · plant nuheat-gpu-no-cap · RED (proven: 4 failed) · re-armed: (b) its red at M0-V8 2026-10-16T12:04:08-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+nu_heat · plant nuheat-gpu-always-dispatch · RED (proven: 1 failed) · re-armed: (b) its red at M0-V8 2026-10-16T12:04:08-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 3 plants · 3 red · 0 vouched · 0 green · 0 errors · scope nu_heat · 62.11 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.nu_heat.redarm.log
+summary · clean · GO
+summary · plant summary-skip-row · RED (proven: 2 failed) · re-armed: (b) its red at M0-V8 2026-10-16T11:35:30-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope summary · 28.98 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.summary.redarm.log
+ledger · clean · GO
+ledger · plant ledger-no-escaped · RED (proven: 4 failed) · re-armed: (b) its red at M0-D213 2026-11-25T13:23:38-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+ledger · plant ledger-cell-grav-work · RED (proven: 1 failed) · re-armed: (b) its red at M0-D213 2026-11-25T13:23:38-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+ledger · plant grav-ring-one-sided · RED (proven: 1 failed) · re-armed: (b) its red at M0-D213 2026-11-25T13:23:38-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+ledger · plant ledger-no-held · RED (proven: 3 failed) · re-armed: (b) its red at M0-D213 2026-11-25T13:23:38-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+ledger · plant held-core-gpu-whole-g · RED (proven: 1 failed) · re-armed: (b) its red at M0-D213 2026-11-25T13:23:38-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+ledger · plant held-wall-gpu-unbooked · RED (proven: 1 failed) · re-armed: (b) its red at M0-D213 2026-11-25T13:23:38-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 6 plants · 6 red · 0 vouched · 0 green · 0 errors · scope ledger · 154.06 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.ledger.redarm.log
+preset_cloud · clean · GO
+preset_cloud · plant preset-uth-half · RED (proven: 1 failed) · re-armed: (b) its red at M0-V8 2026-10-16T11:49:37-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope preset_cloud · 109.62 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.preset_cloud.redarm.log
+observe_run · clean · GO
+observe_run · plant until-never-met · RED (proven: 6 failed) · re-armed: (b) its red at M0-D224 2026-11-27T10:45:50-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+observe_run · plant continue-ignited-left-out · GREEN (unfailable) · re-armed: (b) its red at M0-D224 2026-11-27T10:45:50-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+observe_run · plant continue-ledger-start-lost · not armed: the campaign ended at plant continue-ignited-left-out · re-armed: (b) its red at M0-D224 2026-11-27T10:45:50-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+observe_run · plant lone-sink-left-out · not armed: the campaign ended at plant continue-ignited-left-out · re-armed: (b) its red at M0-D224 2026-11-27T10:45:50-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+observe_run · plant dt-empty-box-unbounded · not armed: the campaign ended at plant continue-ignited-left-out · re-armed: (b) its red at M0-D224 2026-11-27T10:45:50-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+observe_run · plant ending-any-object · not armed: the campaign ended at plant continue-ignited-left-out · re-armed: (b) its red at M0-D224 2026-11-27T10:45:50-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+observe_run · plant age-not-carried · not armed: the campaign ended at plant continue-ignited-left-out · re-armed: (b) its red at M0-D224 2026-11-27T10:45:50-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+observe_run · plant wisp-cut-nominal · not armed: the campaign ended at plant continue-ignited-left-out · re-armed: (b) its red at M0-D224 2026-11-27T10:45:50-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 8 plants · 1 red · 0 vouched · 1 green · 0 errors · 6 not armed (ended at plant continue-ignited-left-out) · scope observe_run · 512.47 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.observe_run.redarm.log
+objects · clean · GO
+objects · plant one-object · RED (proven: 4 failed) · re-armed: (b) its red at M0-D189 2026-11-17T09:52:23-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+objects · plant light-to-heaviest · RED (proven: 1 failed) · re-armed: (b) its red at M0-D189 2026-11-17T09:52:23-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+objects · plant lone-sink-left-out · RED (proven: 3 failed) · re-armed: (b) its red at M0-D189 2026-11-17T09:52:23-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+objects · plant identity-by-block · RED (proven: 2 failed) · re-armed: (b) its red at M0-D189 2026-11-17T09:52:23-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+objects · plant sink-not-carried · RED (proven: 1 failed) · re-armed: (b) its red at M0-D189 2026-11-17T09:52:23-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+objects · plant split-by-share · RED (proven: 2 failed) · re-armed: (b) its red at M0-D189 2026-11-17T09:52:23-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+objects · plant kinetic-t-radial · RED (proven: 2 failed) · re-armed: (b) its red at M0-D189 2026-11-17T09:52:23-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+objects · plant kinetic-t-required · RED (proven: 1 failed) · re-armed: (b) its red at M0-D189 2026-11-17T09:52:23-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+objects · plant tau-deg-every-block · RED (proven: 1 failed) · re-armed: (b) its red at M0-D189 2026-11-17T09:52:23-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+objects · plant centre-burning-from-block · RED (proven: 1 failed) · re-armed: (b) its red at M0-D189 2026-11-17T09:52:23-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+objects · plant centre-burning-unlit · RED (proven: 1 failed) · re-armed: (b) its red at M0-D189 2026-11-17T09:52:23-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+objects · plant x-n-mean-centre-cell · RED (proven: 1 failed) · re-armed: (b) its red at M0-D189 2026-11-17T09:52:23-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 12 plants · 12 red · 0 vouched · 0 green · 0 errors · scope objects · 46.73 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.objects.redarm.log
+classify · proven by M0-D248 2026-12-08T20:52:00-05:00 (burn-rows-whole-object, burning-ladder-steps-down, classify-order, clock-follows-shown, core-collapse-any-mass, core-collapse-mass-only, core-collapse-x-n-rearmed, ending-hold-ten-tu, failed-star-unsettled, hold-tau-dyn, ignite-light-only, ignite-on-a-flash, iron-core-steps-back, main-sequence-light-window, neutron-star-old-row, neutron-star-without-collapse, remnant-unsettled, settled-no-rotation, snapshot-x-h-max-left-out, stage-steps-back, white-dwarf-any-mass, white-dwarf-centre-x-n, white-dwarf-hydrogen-unread, white-dwarf-virial-only) - not moved
+stage_order · proven by M0-D248 2026-12-08T20:49:13-05:00 (failed-star-unsettled, main-sequence-light-window, stage-steps-back, stage-steps-back-failed-star) - not moved
+stages · clean · GO
+stages · plant stage-hold-one · RED (proven: stages[sun]: 1 failed; stages[massive]: 1 failed; stages[giant]: 1 failed) · re-armed: (a) no red proof yet
+stages · plant stage-hold-long · RED (proven: stages[giant]: 1 failed; stages[massive]: 1 failed) · re-armed: (a) no red proof yet
+redarm: 2 plants · 2 red · 0 vouched · 0 green · 0 errors · scope stages · 6244.29 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.stages.redarm.log
+endings · clean · GO
+endings · plant fate-swap · RED (proven: endings[up_over]: 1 failed; endings[bh_under]: 1 failed; endings[massive]: 1 failed) · re-armed: (a) no red proof yet
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope endings · 9226.81 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.endings.redarm.log
+touch · clean · GO
+touch · plant edit-ignored · RED (proven: 2 failed) · re-armed: (a) no red proof yet
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope touch · 12788.19 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.touch.redarm.log
+conservation · proven by M0-D246 2026-12-08T15:07:50-05:00 (escaped-potential-unbooked, grav-net-self-force, ledger-w-start-phi, mid-predictor-sigma, no-grav-work) - not moved
+age · clean · GO
+age · plant phi-unclamped · RED (proven: 2 failed) · re-armed: (b) its red at M0-T107 2026-11-19T16:13:39-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+age · plant burn-clock-skips-all · RED (proven: 3 failed) · re-armed: (a) no red proof yet
+redarm: 2 plants · 2 red · 0 vouched · 0 green · 0 errors · scope age · 5509.15 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.age.redarm.log
+squeeze · clean · GO
+squeeze · plant q-h-tiny · RED (proven: 4 failed) · re-armed: (a) no red proof yet
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope squeeze · 1544.20 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.squeeze.redarm.log
+fit · clean · GO
+fit · plant preset-wide · RED (proven: 1 failed) · re-armed: (b) its red at M0-T99b-lpc 2026-11-27T20:49:45-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope fit · 4826.39 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.fit.redarm.log
+fps · clean · GO
+fps · plant no-clamp · vouched (red at M0-V16-lpc 2026-12-07T12:01:41-05:00)
+fps · plant white-dwarf-at-the-drop (case life) · RED (proven: fps[life]: 1 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+redarm: 2 plants · 1 red · 1 vouched · 0 green · 0 errors · scope fps · 928.88 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.fps.redarm.log
+top_speed · clean · GO
+top_speed · plant max-half (case frames) · vouched (red at M0-V16-lpc 2026-12-07T12:17:57-05:00)
+top_speed · plant white-dwarf-at-the-drop (case life) · RED (proven: top_speed[life]: 1 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+redarm: 2 plants · 1 red · 1 vouched · 0 green · 0 errors · scope top_speed · 891.31 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.top_speed.redarm.log
+virial · clean · GO
+virial · plant pressure-scale · RED (proven: 1 failed) · re-armed: (b) its red at M0-T100 2026-11-30T18:19:17-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope virial · 296.71 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.virial.redarm.log
+thermostat · proven by M0-D245 2026-12-08T09:31:21-05:00 (thermo-tol-wide) - not moved
+ending · clean · GO
+ending · plant ending-band-swap · RED (proven: 3 failed) · re-armed: (b) its red at M0-D179 2026-11-15T12:06:51-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope ending · 7.51 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.ending.redarm.log
+age_clock · clean · GO
+age_clock · plant age-unclamped-unit · RED (proven: 2 failed) · re-armed: (b) its red at M0-T73 2026-10-28T13:40:40-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope age_clock · 8.14 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.age_clock.redarm.log
+multi · clean · GO
+multi · plant one-object · RED (proven: 1 failed) · re-armed: (b) its red at M0-T74 2026-10-28T14:00:08-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope multi · 73.64 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.multi.redarm.log
+edits · clean · GO
+edits · plant edit-ignored · RED (proven: 7 failed) · re-armed: (b) its red at M0-T76 2026-10-28T14:58:17-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+edits · plant edit-zero-vacuum · RED (proven: 5 failed) · re-armed: (a) no red proof yet
+edits · plant edit-no-refresh · RED (proven: 4 failed) · re-armed: (a) no red proof yet
+edits · plant edit-potential-unbooked · RED (proven: 5 failed) · re-armed: (a) no red proof yet
+edits · plant edit-potential-no-self · RED (proven: 5 failed) · re-armed: (a) no red proof yet
+redarm: 5 plants · 5 red · 0 vouched · 0 green · 0 errors · scope edits · 132.42 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.edits.redarm.log
+edits_file · clean · GO
+edits_file · plant edits-trigger-late · RED (proven: 3 failed) · re-armed: (b) its red at M0-D210 2026-11-25T08:38:48-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope edits_file · 39.21 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.edits_file.redarm.log
+fft_twin · clean · GO
+fft_twin · plant fft-twiddle-sign · RED (proven: 3 failed) · re-armed: (b) its red at M0-V8 2026-10-16T12:04:19-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope fft_twin · 7.99 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.fft_twin.redarm.log
+riemann · clean · GO
+riemann · plant riemann-gamma · RED (proven: 5 failed) · re-armed: (b) its red at M0-V8 2026-10-16T12:04:32-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope riemann · 7.38 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.riemann.redarm.log
+sheet · clean · GO
+sheet · plant sheet-ring-kernel · RED (proven: 4 failed) · re-armed: (b) its red at M0-T66 2026-10-19T10:38:40-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope sheet · 7.58 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.sheet.redarm.log
+sod · clean · GO
+sod · plant hll-swap · RED (proven: 14 failed) · re-armed: (b) its red at M0-V8 2026-10-16T12:05:14-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+sod · plant hll-hot-face-twin · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+sod · plant hll-hot-face-gpu · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+redarm: 3 plants · 3 red · 0 vouched · 0 green · 0 errors · scope sod · 80.74 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.sod.redarm.log
+edges · clean · GO
+edges · plant wall-copy · RED (proven: 1 failed) · re-armed: (b) its red at M0-D196 2026-11-19T09:50:07-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope edges · 36.63 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.edges.redarm.log
+collapse · clean · GO
+collapse · plant grav-half · RED (proven: 4 failed) · re-armed: (b) its red at M0-D223 2026-11-27T09:55:46-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope collapse · 28.12 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.collapse.redarm.log
+jeans · clean · GO
+jeans · plant no-pressure-flux · RED (proven: 3 failed) · re-armed: (b) its red at M0-D66 2026-10-20T10:51:46-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+jeans · plant face-work-heat-pays · RED (proven: 2 failed) · re-armed: (a) no red proof yet
+redarm: 2 plants · 2 red · 0 vouched · 0 green · 0 errors · scope jeans · 39.72 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.jeans.redarm.log
+sun_burn · clean · GO
+sun_burn · plant stall-constants · RED (proven: 3 failed) · re-armed: (b) its red at M0-V9 2026-10-19T12:56:15-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+sun_burn · plant burn-runaway · RED (proven: 3 failed) · re-armed: (b) its red at M0-V9 2026-10-19T12:56:15-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 2 plants · 2 red · 0 vouched · 0 green · 0 errors · scope sun_burn · 83.48 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.sun_burn.redarm.log
+twin · clean · GO
+twin · plant twin-skip-floors · RED (proven: 3 failed) · re-armed: (b) its red at M0-V8 2026-10-16T12:06:49-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope twin · 26.54 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.twin.redarm.log
+cpu_gpu · clean · GO
+cpu_gpu · plant cfl-gpu · RED (proven: 3 failed) · re-armed: (b) its red at M0-D185 2026-11-15T19:18:51-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope cpu_gpu · 34.26 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.cpu_gpu.redarm.log
+heat_gauss · clean · GO
+heat_gauss · plant chi-scale · RED (proven: 5 failed) · re-armed: (b) its red at M0-V8 2026-10-16T12:08:03-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope heat_gauss · 27.64 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.heat_gauss.redarm.log
+heat_implicit · clean · GO
+heat_implicit · plant solve-two-rounds · RED (proven: 4 failed) · re-armed: (b) its red at M0-V8 2026-10-16T12:08:34-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+heat_implicit · plant warm-no-reset · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+redarm: 2 plants · 2 red · 0 vouched · 0 green · 0 errors · scope heat_implicit · 41.12 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.heat_implicit.redarm.log
+heat_limiter · clean · GO
+heat_limiter · plant limiter-off · RED (proven: 4 failed) · re-armed: (b) its red at M0-V8 2026-10-16T12:09:05-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope heat_limiter · 26.93 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.heat_limiter.redarm.log
+heat_stiff · clean · GO
+heat_stiff · plant newton-one-pass · RED (proven: 10 failed) · re-armed: (b) its red at M0-V8 2026-10-16T12:09:57-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+heat_stiff · plant carry-commit-early · RED (proven: 5 failed) · re-armed: (b) its red at M0-V8 2026-10-16T12:09:57-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+heat_stiff · plant vcycle-carry-restart · RED (proven: 2 failed) · re-armed: (a) no red proof yet
+heat_stiff · plant ceiling-unlimited · RED (proven: 5 failed) · re-armed: (a) no red proof yet
+heat_stiff · plant overflow-converged · RED (proven: 3 failed) · re-armed: (a) no red proof yet
+heat_stiff · plant bound-u-squared · RED (proven: 2 failed) · re-armed: (a) no red proof yet
+heat_stiff · plant ratio-unscaled · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+heat_stiff · plant shift-every-heat-free · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+redarm: 8 plants · 8 red · 0 vouched · 0 green · 0 errors · scope heat_stiff · 160.20 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.heat_stiff.redarm.log
+heat_multigrid · clean · GO
+heat_multigrid · plant vcycle-no-coarse · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope heat_multigrid · 30.11 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.heat_multigrid.redarm.log
+radiation_force · clean · GO
+radiation_force · plant radforce-zero · RED (proven: 11 failed) · re-armed: (b) its red at M0-D184 2026-11-16T09:56:41-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+radiation_force · plant push-uncapped · RED (proven: 3 failed) · re-armed: (b) its red at M0-D184 2026-11-16T09:56:41-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+radiation_force · plant push-net-kept · RED (proven: 3 failed) · re-armed: (b) its red at M0-D184 2026-11-16T09:56:41-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 3 plants · 3 red · 0 vouched · 0 green · 0 errors · scope radiation_force · 65.70 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.radiation_force.redarm.log
+grav_force · clean · GO
+grav_force · plant grav-kernel-exponent · RED (proven: 7 failed) · re-armed: (b) its red at M0-V8 2026-10-16T12:12:57-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+grav_force · plant grav-vacuum-mask-off · RED (proven: 1 failed) · re-armed: (b) its red at M0-V8 2026-10-16T12:12:57-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+grav_force · plant grav-kernel-transposed · RED (proven: 3 failed) · re-armed: (b) its red at M0-V8 2026-10-16T12:12:57-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+grav_force · plant grav-kernel-diagonal · RED (proven: 1 failed) · re-armed: (b) its red at M0-V8 2026-10-16T12:12:57-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 4 plants · 4 red · 0 vouched · 0 green · 0 errors · scope grav_force · 73.35 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.grav_force.redarm.log
+grav_selfforce · clean · GO
+grav_selfforce · plant grav-kernel-shift · RED (proven: 7 failed) · re-armed: (b) its red at M0-V8 2026-10-16T12:13:36-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+grav_selfforce · plant grav-gradient-backward · RED (proven: 4 failed) · re-armed: (b) its red at M0-V8 2026-10-16T12:13:36-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+grav_selfforce · plant grav-ring-one-sided · RED (proven: 2 failed) · re-armed: (a) no red proof yet
+grav_selfforce · plant grav-twin-ring-one-sided · RED (proven: 3 failed) · re-armed: (a) no red proof yet
+redarm: 4 plants · 4 red · 0 vouched · 0 green · 0 errors · scope grav_selfforce · 64.21 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.grav_selfforce.redarm.log
+fft · clean · GO
+fft · plant fft-gpu-bitreverse · RED (proven: 7 failed) · re-armed: (b) its red at M0-V8 2026-10-16T12:14:12-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope fft · 26.84 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.fft.redarm.log
+time_control · clean · GO
+time_control · plant slowdown-auto-return · RED (proven: 1 failed) · re-armed: (b) its red at M0-D127 2026-10-31T12:04:59-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+time_control · plant slowdown-supernova-no-takeover · RED (proven: 1 failed) · re-armed: (b) its red at M0-D127 2026-10-31T12:04:59-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+time_control · plant time-max-paced · RED (proven: 2 failed) · re-armed: (b) its red at M0-D127 2026-10-31T12:04:59-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 3 plants · 3 red · 0 vouched · 0 green · 0 errors · scope time_control · 13.91 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.time_control.redarm.log
+strings · clean · GO
+strings · plant string-typo · RED (proven: 1 failed) · re-armed: (b) its red at M0-V8 2026-10-16T12:14:33-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope strings · 12.12 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.strings.redarm.log
+formats · clean · GO
+formats · plant format-grouping · RED (proven: 7 failed) · re-armed: (b) its red at M0-T75 2026-10-28T14:40:36-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope formats · 12.25 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.formats.redarm.log
+blackbody · clean · GO
+blackbody · plant blackbody-matrix-transpose · RED (proven: 3 failed) · re-armed: (b) its red at M0-T79 2026-10-29T09:43:42-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope blackbody · 7.46 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.blackbody.redarm.log
+adapter · clean · GO
+adapter · plant adapter-case · RED (proven: 5 failed) · re-armed: (b) its red at M0-V10-lpc 2026-10-28T17:30:28-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope adapter · 25.81 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.adapter.redarm.log
+state · clean · GO
+state · plant state-renorm-skip · RED (proven: 1 failed) · re-armed: (b) its red at M0-D206 2026-11-23T10:49:23-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+state · plant state-inspect-row · RED (proven: 2 failed) · re-armed: (b) its red at M0-D206 2026-11-23T10:49:23-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 2 plants · 2 red · 0 vouched · 0 green · 0 errors · scope state · 40.45 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.state.redarm.log
+booking · clean · GO
+booking · plant booking-row-skip · RED (proven: 1 failed) · re-armed: (b) its red at M0-D206 2026-11-23T10:49:37-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope booking · 26.45 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.booking.redarm.log
+floors · proven by M0-D238 2026-12-01T13:16:50-05:00 (floors-no-cold-energy, hold-momentum-kept) - not moved
+dt · clean · GO
+dt · plant dt-cfl-one · RED (proven: 3 failed) · re-armed: (b) its red at M0-D115 2026-10-29T14:05:10-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+dt · plant dt-last-scan-off · RED (proven: 1 failed) · re-armed: (b) its red at M0-D115 2026-10-29T14:05:10-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+dt · plant dt-empty-box-unbounded · RED (proven: 1 failed) · re-armed: (b) its red at M0-D115 2026-10-29T14:05:10-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 3 plants · 3 red · 0 vouched · 0 green · 0 errors · scope dt · 55.24 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.dt.redarm.log
+box · clean · GO
+box · plant margin-zero · RED (proven: 7 failed) · re-armed: (b) its red at M0-D206 2026-11-23T10:49:50-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope box · 31.17 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.box.redarm.log
+latch · proven by M0-D244 2026-12-08T09:26:54-05:00 (latch-off) - not moved
+bench · clean · GO
+bench · plant bench-no-render · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/src/bench.rs moved since its red
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope bench · 32.75 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.bench.redarm.log
+warp · proven by M0-D243 2026-12-08T09:20:36-05:00 (dt-from-frame) - not moved
+timing · clean · GO
+timing · plant timing-skip-pass · RED (proven: 1 failed) · re-armed: (b) its red at M0-V8 2026-10-16T12:19:55-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope timing · 48.29 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.timing.redarm.log
+scene · clean · GO
+scene · plant scene-unknown-key · RED (proven: 1 failed) · re-armed: (b) its red at M0-D188 2026-11-17T08:46:22-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope scene · 26.68 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.scene.redarm.log
+dump · clean · GO
+dump · plant dump-channel-order · RED (proven: 9 failed) · re-armed: (b) its red at M0-D115 2026-10-29T14:10:25-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+dump · plant dump-sim-time-skip · RED (proven: 4 failed) · re-armed: (b) its red at M0-D115 2026-10-29T14:10:25-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+dump · plant dump-flux-zero · RED (proven: 2 failed) · re-armed: (b) its red at M0-D115 2026-10-29T14:10:25-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+dump · plant dump-sinks-drop · RED (proven: 2 failed) · re-armed: (b) its red at M0-D115 2026-10-29T14:10:25-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+dump · plant headless-no-sinks · RED (proven: 1 failed) · re-armed: (b) its red at M0-D115 2026-10-29T14:10:25-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+dump · plant warm-rate-not-dumped · RED (proven: 2 failed) · re-armed: (b) its red at M0-D115 2026-10-29T14:10:25-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+dump · plant dump-held-dropped · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+dump · plant dt-empty-box-unbounded · RED (proven: 1 failed) · re-armed: (b) its red at M0-D115 2026-10-29T14:10:25-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 8 plants · 8 red · 0 vouched · 0 green · 0 errors · scope dump · 344.64 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.dump.redarm.log
+boot · clean · GO
+boot · plant scene-refuse · RED (proven: 1 failed; its own verdict NO-GO: launch.py smoke headless-boot did not end GO) · re-armed: (b) its red at M0-D63 2026-10-28T08:32:43-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+boot · plant git-dirty-mark-dropped · RED (proven: 1 failed; its own verdict NO-GO: summary.json git is "24ada79" with a source changed, expected "24ada79-dirty") · re-armed: (b) its red at M0-D63 2026-10-28T08:32:43-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 2 plants · 2 red · 0 vouched · 0 green · 0 errors · scope boot · 32.68 s · 3 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.boot.redarm.log
+desktop · proven by M0-V16-lpc 2026-12-07T11:04:50-05:00 (launcher-decoy-left, launcher-no-stop, launcher-start-ignored, launcher-stop-all, port-handover-early, port-no-fallback, status-never-ready, world-not-drawn) - not moved
+web · proven by M0-V16-lpc 2026-12-07T11:17:24-05:00 (never-ready, smoke-no-sandbox, web-autoload, web-calibration-as-adapter, web-no-gpu-check, web-no-port-range, web-port-ignored, web-port-literal, web-preset-not-dropped, web-stop-lost) - not moved
+capture · proven by M0-D233 2026-11-30T20:20:32-05:00 (capture-edge-ignored, capture-glow-white-ignored, capture-hover-ignored, capture-hover-off-world, capture-no-captions, capture-paint-ignored, capture-preset-at-ignored, capture-star-panel-blank, capture-zoom-ignored) - not moved
+measure_ui · proven by M0-D233 2026-11-30T20:41:04-05:00 (measure-no-write) - not moved
+licences · clean · GO
+licences · plant gpl-dep · RED (proven: licences[cargo-native]: 1 failed; licences[cargo-native]: its own verdict NO-GO: 1 package(s) outside the G-LIC list: _g) · re-armed: (b) its red at M0-V5 2026-10-13T14:26:10-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope licences · 2.77 s · 2 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.licences.redarm.log
+watch_only · clean · GO
+watch_only · plant stage-in-step · RED (proven: `count` matched nothing; 0 case(s) < expected 1) · re-armed: (b) a function plant with no `targets` whose red at M0-D90 2026-10-23T15:50:47-04:00 recorded no files it changed - no proof · reach recorded, not declared: crates/sr-engine/src/step/mod.rs
+watch_only · plant calibration-in-step · RED (proven: `count` matched nothing; 0 case(s) < expected 1) · re-armed: (b) a function plant with no `targets` whose red at M0-D90 2026-10-23T15:50:47-04:00 recorded no files it changed - no proof · reach recorded, not declared: crates/sr-engine/src/step/sinks.rs
+redarm: 2 plants · 2 red · 0 vouched · 0 green · 0 errors · scope watch_only · 5.03 s · 3 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.watch_only.redarm.log
+calibration · clean · GO
+calibration · plant const-drift · RED (proven: 1 failed) · re-armed: (b) its red at M0-T133 2026-11-24T20:12:26-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+calibration · plant render-reserve-required · RED (proven: 3 failed) · re-armed: (b) its red at M0-T133 2026-11-24T20:12:26-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+calibration · plant calibration-lossy-parse · RED (proven: 1 failed) · re-armed: (b) its red at M0-T133 2026-11-24T20:12:26-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+calibration · plant calibration-world-ignored · RED (proven: 1 failed) · re-armed: (b) its red at M0-T133 2026-11-24T20:12:26-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 4 plants · 4 red · 0 vouched · 0 green · 0 errors · scope calibration · 62.10 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.calibration.redarm.log
+calibrate_cold · clean · GO
+calibrate_cold · plant calibrate-cold-matter · RED (proven: 7 failed) · re-armed: (b) its red at M0-D205 2026-11-23T08:29:07-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+calibrate_cold · plant calibrate-base-world-kept · RED (proven: 1 failed) · re-armed: (b) its red at M0-D205 2026-11-23T08:29:07-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 2 plants · 2 red · 0 vouched · 0 green · 0 errors · scope calibrate_cold · 39.25 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.calibrate_cold.redarm.log
+cold_core · clean · GO
+cold_core · plant cold-exponent · RED (proven: 6 failed) · re-armed: (b) its red at M0-T67 2026-10-19T11:11:44-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+cold_core · plant cold-gpu-pressure · RED (proven: 1 failed) · re-armed: (b) its red at M0-T67 2026-10-19T11:11:44-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+cold_core · plant cold-scene-moved · RED (proven: 2 failed) · re-armed: (a) no red proof yet
+redarm: 3 plants · 3 red · 0 vouched · 0 green · 0 errors · scope cold_core · 65.92 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.cold_core.redarm.log
+held_core · clean · GO
+held_core · plant held-wall-pressure-only · RED (proven: 2 failed) · re-armed: (a) no red proof yet
+held_core · plant held-wall-gpu-pressure-only · RED (proven: 2 failed) · re-armed: (a) no red proof yet
+held_core · plant held-core-own-pull · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+held_core · plant held-core-gpu-whole-g · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+held_core · plant hold-iron-gate · RED (proven: 2 failed) · re-armed: (a) no red proof yet
+held_core · plant hold-iron-exact · RED (proven: 2 failed) · re-armed: (a) no red proof yet
+held_core · plant hold-iron-half · RED (proven: 2 failed) · re-armed: (a) no red proof yet
+held_core · plant neutron-hold-ungated · RED (proven: 2 failed) · re-armed: (a) no red proof yet
+held_core · plant hold-constants-ignored · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+held_core · plant held-wall-elastic · RED (proven: 6 failed) · re-armed: (a) no red proof yet
+held_core · plant held-wall-gpu-elastic · RED (proven: 5 failed) · re-armed: (a) no red proof yet
+redarm: 11 plants · 11 red · 0 vouched · 0 green · 0 errors · scope held_core · 1871.60 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.held_core.redarm.log
+calibrate_status · clean · GO
+calibrate_status · plant calibrate-status-one-short · RED (proven: 6 failed; its own verdict NO-GO: 6 case(s) failed) · re-armed: (b) a function plant with no `targets` whose red at M0-D77 2026-10-20T20:16:54-04:00 recorded no files it changed - no proof · reach recorded, not declared: tools/calibrate_status.py
+calibrate_status · plant calibrate-status-wrong-stage · RED (proven: 1 failed; its own verdict NO-GO: 1 case(s) failed) · re-armed: (b) its red at M0-D77 2026-10-20T20:16:54-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+calibrate_status · plant calibrate-status-continued-total-steps · RED (proven: 1 failed; its own verdict NO-GO: 1 case(s) failed) · re-armed: (b) its red at M0-D77 2026-10-20T20:16:54-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+calibrate_status · plant calibrate-status-flat-stale · RED (proven: 2 failed; its own verdict NO-GO: 2 case(s) failed) · re-armed: (b) a function plant with no `targets` whose red at M0-D77 2026-10-20T20:16:54-04:00 recorded no files it changed - no proof · reach recorded, not declared: tools/calibrate_status.py
+redarm: 4 plants · 4 red · 0 vouched · 0 green · 0 errors · scope calibrate_status · 8.84 s · 5 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.calibrate_status.redarm.log
+calibrate_bisect · clean · GO
+calibrate_bisect · plant bisect-tolerance · RED (proven: 3 failed) · re-armed: (b) its red at M0-D78 2026-10-21T11:07:25-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+calibrate_bisect · plant calibrate-record-removed · RED (proven: 4 failed) · re-armed: (b) its red at M0-D78 2026-10-21T11:07:25-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+calibrate_bisect · plant calibrate-resume-any-mass · RED (proven: 1 failed) · re-armed: (b) its red at M0-D78 2026-10-21T11:07:25-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+calibrate_bisect · plant calibrate-progress-wrong-stage · RED (proven: 1 failed) · re-armed: (b) its red at M0-D78 2026-10-21T11:07:25-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+calibrate_bisect · plant calibrate-heat-warnings-printed · RED (proven: 1 failed) · re-armed: (b) its red at M0-D78 2026-10-21T11:07:25-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+calibrate_bisect · plant calibrate-up-until-ending · RED (proven: 1 failed) · re-armed: (b) its red at M0-D78 2026-10-21T11:07:25-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+calibrate_bisect · plant calibrate-progress-every-ignored · RED (proven: 2 failed) · re-armed: (b) its red at M0-D78 2026-10-21T11:07:25-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+calibrate_bisect · plant calibrate-checkpoint-without-observers · RED (proven: 1 failed) · re-armed: (b) its red at M0-D78 2026-10-21T11:07:25-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+calibrate_bisect · plant calibrate-checkpoint-on-the-tick · RED (proven: 1 failed) · re-armed: (b) its red at M0-D78 2026-10-21T11:07:25-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+calibrate_bisect · plant calibrate-checkpoint-step-unchecked · RED (proven: 1 failed) · re-armed: (b) its red at M0-D78 2026-10-21T11:07:25-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+calibrate_bisect · plant continue-until-unchecked · RED (proven: 1 failed) · re-armed: (b) its red at M0-D78 2026-10-21T11:07:25-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+calibrate_bisect · plant calibrate-one-step-never · RED (proven: 2 failed) · re-armed: (a) no red proof yet
+redarm: 12 plants · 12 red · 0 vouched · 0 green · 0 errors · scope calibrate_bisect · 1188.43 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.calibrate_bisect.redarm.log
+calibrate_order · clean · GO
+calibrate_order · plant calibrate-order-skip · RED (proven: 1 failed) · re-armed: (b) its red at M0-D205 2026-11-23T08:30:41-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+calibrate_order · plant calibrate-first-white-dwarf · RED (proven: 1 failed) · re-armed: (b) its red at M0-D205 2026-11-23T08:30:41-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+calibrate_order · plant light-speed-200 · RED (proven: 2 failed) · re-armed: (b) its red at M0-D205 2026-11-23T08:30:41-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 3 plants · 3 red · 0 vouched · 0 green · 0 errors · scope calibrate_order · 48.47 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.calibrate_order.redarm.log
+readouts · clean · GO
+readouts · plant anchor-reverse · RED (proven: 8 failed) · re-armed: (b) its red at M0-T69 2026-10-19T11:56:14-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope readouts · 24.28 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.readouts.redarm.log
+views · clean · GO
+views · plant views-heat-linear · RED (proven: 8 failed) · re-armed: (b) its red at M0-T126 2026-11-01T17:22:33-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+views · plant views-vacuum-black · RED (proven: 7 failed) · re-armed: (b) its red at M0-T126 2026-11-01T17:22:33-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+views · plant views-glow-setting-ignored · RED (proven: 2 failed) · re-armed: (b) its red at M0-T126 2026-11-01T17:22:33-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+views · plant views-colour-shift · RED (proven: 2 failed) · re-armed: (b) its red at M0-T126 2026-11-01T17:22:33-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+views · plant views-emissivity-ignored · RED (proven: 5 failed) · re-armed: (a) no red proof yet
+redarm: 5 plants · 5 red · 0 vouched · 0 green · 0 errors · scope views · 217.17 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.views.redarm.log
+extents · clean · GO
+extents · plant extents-vacuum-counted · RED (proven: 4 failed) · re-armed: (b) its red at M0-T127a 2026-11-01T17:39:32-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope extents · 30.01 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.extents.redarm.log
+glow · clean · GO
+glow · plant glow-threshold · RED (proven: 6 failed) · re-armed: (b) its red at M0-T81 2026-10-29T10:23:49-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+glow · plant glow-luminance · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+redarm: 2 plants · 2 red · 0 vouched · 0 green · 0 errors · scope glow · 38.92 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.glow.redarm.log
+frames · clean · GO
+frames · plant frames-off-by-one · RED (proven: 4 failed) · re-armed: (b) its red at M0-T82 2026-10-29T10:33:54-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope frames · 29.78 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.frames.redarm.log
+ui_topbar · clean · GO
+ui_topbar · plant topbar-above-top · RED (proven: 2 failed) · re-armed: (b) its red at M0-V12-fix 2026-10-30T12:13:49-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+ui_topbar · plant topbar-pause-width · RED (proven: 1 failed) · re-armed: (b) its red at M0-V12-fix 2026-10-30T12:13:49-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+ui_topbar · plant topbar-paused-unmarked · RED (proven: 1 failed) · re-armed: (b) its red at M0-V12-fix 2026-10-30T12:13:49-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 3 plants · 3 red · 0 vouched · 0 green · 0 errors · scope ui_topbar · 25.60 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.ui_topbar.redarm.log
+ui_banner · clean · GO
+ui_banner · plant banner-wrong-event · RED (proven: 4 failed) · re-armed: (b) its red at M0-D143 2026-11-02T15:23:32-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+ui_banner · plant banner-bar-before-poll · RED (proven: 2 failed) · re-armed: (b) its red at M0-D143 2026-11-02T15:23:32-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+ui_banner · plant banner-clear-in-flight · RED (proven: 1 failed) · re-armed: (b) its red at M0-D143 2026-11-02T15:23:32-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+ui_banner · plant banner-notice-tied-to-setting · RED (proven: 2 failed) · re-armed: (b) its red at M0-D143 2026-11-02T15:23:32-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 4 plants · 4 red · 0 vouched · 0 green · 0 errors · scope ui_banner · 32.28 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.ui_banner.redarm.log
+ui_theme · clean · GO
+ui_theme · plant theme-default-selection · RED (proven: 3 failed) · re-armed: (b) its red at M0-D142 2026-11-02T15:08:00-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+ui_theme · plant theme-follows-system · RED (proven: 1 failed) · re-armed: (b) its red at M0-D142 2026-11-02T15:08:00-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+ui_theme · plant theme-web-not-installed · RED (proven: 1 failed) · re-armed: (b) its red at M0-D142 2026-11-02T15:08:00-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+ui_theme · plant theme-status-body-size · RED (proven: 1 failed) · re-armed: (b) its red at M0-D142 2026-11-02T15:08:00-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 4 plants · 4 red · 0 vouched · 0 green · 0 errors · scope ui_theme · 32.66 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.ui_theme.redarm.log
+ui_world · clean · GO
+ui_world · plant clear-without-confirm · RED (proven: 3 failed) · re-armed: (b) its red at M0-T87 2026-10-29T15:22:33-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope ui_world · 12.94 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.ui_world.redarm.log
+ui_tools · clean · GO
+ui_tools · plant tools-lists-neutron · RED (proven: 2 failed) · re-armed: (b) its red at M0-T91 2026-10-31T16:44:33-04:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope ui_tools · 12.80 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.ui_tools.redarm.log
+ui_presets · clean · GO
+ui_presets · plant preset-no-disarm · RED (proven: 1 failed) · re-armed: (b) its red at M0-T133 2026-11-24T20:12:45-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope ui_presets · 13.09 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.ui_presets.redarm.log
+ui_display · clean · GO
+ui_display · plant display-reset-wrong · RED (proven: 2 failed) · re-armed: (b) its red at M0-T127b 2026-11-01T17:51:46-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope ui_display · 12.23 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.ui_display.redarm.log
+ui_star · clean · GO
+ui_star · plant star-rate-while-paused · RED (proven: 1 failed) · re-armed: (b) its red at M0-D163 2026-11-10T09:51:33-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope ui_star · 12.29 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.ui_star.redarm.log
+ui_legend · clean · GO
+ui_legend · plant legend-ticks-linear · RED (proven: 6 failed) · re-armed: (b) its red at M0-T132 2026-11-13T11:01:46-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+ui_legend · plant legend-label-over-title · RED (proven: 2 failed) · re-armed: (b) its red at M0-T132 2026-11-13T11:01:46-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+ui_legend · plant legend-notices-stack · RED (proven: 1 failed) · re-armed: (b) its red at M0-T132 2026-11-13T11:01:46-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+ui_legend · plant legend-pick-linear · RED (proven: 2 failed) · re-armed: (b) its red at M0-T132 2026-11-13T11:01:46-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 4 plants · 4 red · 0 vouched · 0 green · 0 errors · scope ui_legend · 31.19 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.ui_legend.redarm.log
+ui_zoom · clean · GO
+ui_zoom · plant zoom-cell-drifts · RED (proven: 1 failed) · re-armed: (b) its red at M0-T129 2026-11-01T18:47:16-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope ui_zoom · 12.33 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.ui_zoom.redarm.log
+ui_remnant · clean · GO
+ui_remnant · plant remnant-ring-unzoomed · RED (proven: 2 failed) · re-armed: (b) its red at M0-D138 2026-11-02T14:58:27-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope ui_remnant · 12.40 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.ui_remnant.redarm.log
+ui_inspect · clean · GO
+ui_inspect · plant inspect-mix-four · RED (proven: 1 failed) · re-armed: (b) its red at M0-T93b 2026-11-01T16:40:01-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope ui_inspect · 13.05 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-V16-r2.ui_inspect.redarm.log
+FAILED:
+  redarm observe_run: plant continue-ignited-left-out: stayed GO - the scope cannot see this bug - the campaign ended here, 6 plant(s) not armed
+moved: 88 of 101 armed scopes, plants RED 206, GREEN 1, ERROR 0 · 49493.40 s · box laserax-ai
+=== NO-GO: redarm observe_run: plant continue-ignited-left-out: stayed GO - the scope cannot see this bug - the campaign ended here, 6 plant(s) not armed ===

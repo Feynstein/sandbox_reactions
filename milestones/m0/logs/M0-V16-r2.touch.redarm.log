@@ -1,0 +1,77 @@
+==== 2026-12-09T16:46:45-05:00 touch · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai - one clean copy runs, and is recorded
+==== 2026-12-09T13:13:37-05:00 touch · clean · a fresh scratch copy of the tree
+== 2026-12-09T13:13:38-05:00 touch · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh touch physics
+-- touch · exit=0 · 6783.80 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-2sfj0idk/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-2sfj0idk/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.09s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 2 tests
+test touch::hydrogen_painted_onto_the_sun_like_star_ends_it_a_neutron_star_or_a_black_hole_as_its_new_prediction_says ... paint sun preset of 3136.718 sb under touch_paint.json — the edit aims at 7815.4 sb (m_up 6252.3), the fate leaving WhiteDwarf for one of [Supernova, BlackHole]
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint the drop: step=16 M=3136.697 sb
+paint an edit landed: step=50616 M 3121.269 -> 7443.308 sb, x_h_c 0.538
+paint after the edit: step=50680 M=7443.395 sb, stage main_sequence
+paint step=64008 t=712.63 stage=he_core M=7442.7
+SR-HEADLESS DONE steps=109929 sim_time=1101.526413 until=met
+paint the readout at the drop (M 3136.697): Some(Sure(WhiteDwarf)); after the edit Some((50616, 7443.395217739744)): Some(Sure(Supernova)); 109929 steps, exit 0, summary ending [{"age_years":4426219320.759644,"at_x_h":{"luminosity":27184.25431381558,"radius":141.09397436235014,"sim_time":769.3928038198501,"x_h_c":0.35},"ending":"neutron_star","id":1,"mass_sb":7442.696169935167,"mass_suns":10.300933003969872,"predicted_ending":["supernova"],"stage":"neutron_star","stages":[{"from_step":3,"sim_time":0.08901811391115189,"stage":"cloud"},{"from_step":26,"sim_time":0.6312307044863701,"stage":"collapsing"},{"from_step":280,"sim_time":4.314823458902538,"stage":"protostar"},{"from_step":571,"sim_time":7.483887171372771,"stage":"failed_star"},{"from_step":665,"sim_time":8.742175326682627,"stage":"main_sequence"},{"from_step":50792,"sim_time":576.8731780136004,"stage":"he_core"},{"from_step":84760,"sim_time":926.9742600545288,"stage":"o_burn"},{"from_step":89000,"sim_time":966.0068747913464,"stage":"si_burn"},{"from_step":90872,"sim_time":982.5202250229196,"stage":"he_shell"},{"from_step":93240,"sim_time":1002.1660347124562,"stage":"iron_core"},{"from_step":103944,"sim_time":1071.308293515351,"stage":"core_collapse"},{"from_step":103945,"sim_time":1071.313710113056,"stage":"supernova"},{"from_step":107897,"sim_time":1091.488106194418,"stage":"neutron_star"}]}]
+ok
+test touch::the_massive_star_erased_from_outside_in_ends_a_white_dwarf_as_its_new_prediction_says ... erase massive preset of 9643.935 sb under touch_erase.json — the edit aims at 3126.2 sb (m_up 6252.3), the fate leaving Supernova for one of [WhiteDwarf]
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+erase the drop: step=16 M=9643.923 sb
+erase an edit landed: step=7053 M 9120.063 -> 2977.115 sb, x_h_c 0.499
+erase after the edit: step=7117 M=2977.100 sb, stage main_sequence
+erase step=64013 t=695.58 stage=main_sequence M=2587.2
+erase step=128013 t=1285.60 stage=iron_core M=2531.9
+SR-HEADLESS DONE steps=134973 sim_time=1329.037601 until=met
+erase the readout at the drop (M 9643.923): Some(Sure(Supernova)); after the edit Some((7053, 2977.100457340246)): Some(Sure(WhiteDwarf)); 134973 steps, exit 0, summary ending [{"age_years":7101841104.601059,"at_x_h":{"luminosity":3018.531263209248,"radius":12.309974097532884,"sim_time":427.09505490073934,"x_h_c":0.35},"ending":"white_dwarf","id":1,"mass_sb":2528.5904088197276,"mass_suns":0.04363370841536529,"predicted_ending":["failed_star","white_dwarf"],"stage":"white_dwarf","stages":[{"from_step":3,"sim_time":0.04054468497633934,"stage":"protostar"},{"from_step":663,"sim_time":3.9294583494775,"stage":"main_sequence"},{"from_step":95101,"sim_time":1020.3925944506192,"stage":"he_core"},{"from_step":105501,"sim_time":1120.9767545643265,"stage":"o_burn"},{"from_step":109517,"sim_time":1157.8607108029537,"stage":"si_burn"},{"from_step":110445,"sim_time":1165.9409225010313,"stage":"he_shell"},{"from_step":112461,"sim_time":1183.1636189497076,"stage":"iron_core"},{"from_step":133597,"sim_time":1319.0131726209074,"stage":"white_dwarf"}]}]
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 6772.49s
+
+
+==== 2026-12-09T15:06:42-05:00 touch · plant edit-ignored · a fresh scratch copy of the tree
+planted edit-ignored: tests/plants/edit-ignored.patch -> crates/sr-engine/shaders/edit.wgsl
+== 2026-12-09T15:06:43-05:00 touch · task M0-V16-r2 · box laserax-ai :: bash tests/gpu.sh touch physics
+-- touch · exit=101 · 6001.71 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-2sfj0idk/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-2sfj0idk/arm1/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 14.01s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 2 tests
+test touch::hydrogen_painted_onto_the_sun_like_star_ends_it_a_neutron_star_or_a_black_hole_as_its_new_prediction_says ... paint sun preset of 3136.718 sb under touch_paint.json — the edit aims at 7815.4 sb (m_up 6252.3), the fate leaving WhiteDwarf for one of [Supernova, BlackHole]
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint the drop: step=16 M=3136.697 sb
+paint step=64008 t=729.46 stage=main_sequence M=3117.4
+paint step=128008 t=1438.09 stage=main_sequence M=3073.9
+SR-HEADLESS DONE steps=173736 sim_time=1822.720621 until=met
+paint the readout at the drop (M 3136.697): Some(Sure(WhiteDwarf)); after the edit None: None; 173736 steps, exit 0, summary ending [{"age_years":10642342327.05482,"at_x_h":{"luminosity":4403.145457715217,"radius":15.571367486836206,"sim_time":1002.9802536098288,"x_h_c":0.35},"ending":"white_dwarf","id":1,"mass_sb":2680.558953002095,"mass_suns":0.1018990586993998,"predicted_ending":["failed_star","white_dwarf"],"stage":"white_dwarf","stages":[{"from_step":3,"sim_time":0.08901811391115189,"stage":"cloud"},{"from_step":26,"sim_time":0.6312307044863701,"stage":"collapsing"},{"from_step":280,"sim_time":4.314823458902538,"stage":"protostar"},{"from_step":571,"sim_time":7.483887171372771,"stage":"failed_star"},{"from_step":665,"sim_time":8.742175326682627,"stage":"main_sequence"},{"from_step":135768,"sim_time":1516.2563030570743,"stage":"he_core"},{"from_step":147848,"sim_time":1632.857557551935,"stage":"o_burn"},{"from_step":151544,"sim_time":1666.1116465600207,"stage":"si_burn"},{"from_step":152760,"sim_time":1676.7855002349245,"stage":"he_shell"},{"from_step":153032,"sim_time":1679.155231033452,"stage":"si_burn"},{"from_step":153320,"sim_time":1681.6473177131263,"stage":"he_shell"},{"from_step":154808,"sim_time":1694.3551517417654,"stage":"iron_core"},{"from_step":172376,"sim_time":1812.6571855898949,"stage":"white_dwarf"}]}]
+
+thread 'touch::hydrogen_painted_onto_the_sun_like_star_ends_it_a_neutron_star_or_a_black_hole_as_its_new_prediction_says' (1600751) panicked at crates/sr-engine/tests/gpu/touch.rs:415:9:
+paint: no edit ever landed: the mass never jumped (X_H,c never under 0.5, or P0 dropped the edits)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test touch::the_massive_star_erased_from_outside_in_ends_a_white_dwarf_as_its_new_prediction_says ... erase massive preset of 9643.935 sb under touch_erase.json — the edit aims at 3126.2 sb (m_up 6252.3), the fate leaving Supernova for one of [WhiteDwarf]
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+erase the drop: step=16 M=9643.923 sb
+erase an edit landed: step=25566 M 4547.842 -> 3955.012 sb, x_h_c 0.080
+erase after the edit: step=25630 M=3951.690 sb, stage neutron_star
+SR-HEADLESS DONE steps=27454 sim_time=211.623230 until=met
+erase the readout at the drop (M 9643.923): Some(Sure(Supernova)); after the edit Some((25566, 3951.6903545446694)): Some(Sure(WhiteDwarf)); 27454 steps, exit 0, summary ending [{"age_years":1014985556.9529412,"at_x_h":{"luminosity":107888.25825101782,"radius":74.14221126223664,"sim_time":84.37714213971049,"x_h_c":0.35},"ending":"neutron_star","id":1,"mass_sb":3957.885872827843,"mass_suns":2.4591482458206144,"predicted_ending":["white_dwarf"],"stage":"neutron_star","stages":[{"from_step":3,"sim_time":0.04054468497633934,"stage":"protostar"},{"from_step":663,"sim_time":3.9294583494775,"stage":"main_sequence"},{"from_step":10909,"sim_time":98.63607610110192,"stage":"he_core"},{"from_step":14669,"sim_time":134.9502285895869,"stage":"o_burn"},{"from_step":16157,"sim_time":147.22084451653063,"stage":"si_burn"},{"from_step":17533,"sim_time":157.49566106451675,"stage":"iron_core"},{"from_step":21437,"sim_time":181.39697203598917,"stage":"core_collapse"},{"from_step":21438,"sim_time":181.40215992042795,"stage":"supernova"},{"from_step":25454,"sim_time":201.60168911656365,"stage":"neutron_star"}]}]
+
+thread 'touch::the_massive_star_erased_from_outside_in_ends_a_white_dwarf_as_its_new_prediction_says' (2137996) panicked at crates/sr-engine/tests/gpu/touch.rs:415:9:
+erase: the mass after the edit is 3951.7 sb, 26.4 % from the file's target 3126.2 (band 6 %): regenerate touch_erase.json
+FAILED
+
+failures:
+
+failures:
+    touch::hydrogen_painted_onto_the_sun_like_star_ends_it_a_neutron_star_or_a_black_hole_as_its_new_prediction_says
+    touch::the_massive_star_erased_from_outside_in_ends_a_white_dwarf_as_its_new_prediction_says
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 580 filtered out; finished in 5987.59s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
