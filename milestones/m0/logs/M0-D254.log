@@ -1,0 +1,23 @@
+   Compiling sr-app v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 1.34s
+
+real	0m1.373s
+user	0m5.624s
+sys	0m0.346s
+=== repro 2026-12-11T12:04:42-05:00 ===
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=215000 sim_time=2377.118997 until=none
+exit=0
+=== kick 2026-12-11T12:15:11-05:00 ===
+SR-ERROR bad edits: [0].edit.frames: 30 is outside 1–8
+exit=4
+=== kick2 2026-12-11T12:15:16-05:00 ===
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=221000 sim_time=2465.817166 until=none
+exit=0
+=== kick after the fix 2026-12-11T12:20:30-05:00 ===
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=221000 sim_time=2465.817166 until=none
+exit=0
+1 white_dwarf white_dwarf [(154368, 'he_shell'), (156224, 'iron_core'), (169448, 'white_dwarf')]
+before the fix (build/m0-d254/kick): 1 white_dwarf white_dwarf [(156224, 'iron_core'), (169448, 'white_dwarf'), (216000, 'iron_core'), (216768, 'white_dwarf')]

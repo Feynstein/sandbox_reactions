@@ -1,0 +1,13 @@
+--- a/crates/sr-app/src/ui/legend.rs
++++ b/crates/sr-app/src/ui/legend.rs
+@@ -208,7 +208,9 @@
+     let triangles = triangle_spans(marks);
+     let mut candidates: Vec<f32> = triangles.iter().map(|&(_, b)| b + TRIANGLE_CLEAR).collect();
+     candidates.sort_by(f32::total_cmp);
+-    std::iter::once(0.0).chain(candidates).find(|&l| box_clear(l, title_width, strip_width, &triangles, TRIANGLE_CLEAR)).unwrap_or(0.0)
++    // Planted: the title keeps its place whatever triangle hangs in its row (M0-D250's plant).
++    let _ = candidates;
++    0.0
+ }
+ 
+ /// The left edge of each mark's label on the strip's top row, px from the strip's left, in the marks' order. `marks` are each one's

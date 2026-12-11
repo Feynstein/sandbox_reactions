@@ -21,13 +21,21 @@
 //! joins the first ([`Step::queue_edit`]). At most [`MAX_EDITS`] records, and preset clouds of at most [`PATCH_CELLS`] cells
 //! between them, wait for one step; one more is [`EditError::QueueFull`].
 //!
+//! Edits with no step (§0.5 [M0-D255], the paused clock's): [`Step::apply_edits`] records the queued records' P0 alone —
+//! the dispatches a step's P0 records, its box re-fit and Δt's re-reduction, then P2 with its edit chain, which books
+//! `energy.edit_potential` on the state the edits left — and empties the queue; the step count, the Δt record's count and
+//! sim time, and every other pass are untouched. Refused while a frame is unread or a step's P5 is carried over, so the
+//! edits never land inside a step; [`Step::end_carried_step`] ends a carried step first — one begun before the pause, its
+//! Δt already in sim time (P1) — with no new step.
+//!
 //! Not built by [`Step::new`] and its siblings: [`Step::with_edits`] adds P0's dispatches to a built step, so the steps of
 //! the other scopes keep their pass lists.
 
 use sr_physics::registry::{Elements, Physics, N_SPECIES};
 
 use super::boxfit::BoxFit;
-use super::{compute_pipeline, init_buffer, with_eos, Dispatch, EosGpu, Pass, Size, Step};
+use super::latch::FramePlan;
+use super::{compute_pipeline, init_buffer, record_dispatches, with_eos, Dispatch, EosGpu, Pass, Size, Step};
 use crate::scene::{self, CloudError};
 use crate::state::{Booking, State, WorldConfig, BOOK_GROUPS, TERMS};
 
@@ -62,7 +70,7 @@ pub enum EditError {
     NoRoom,
     /// A cell outside the world, a radius outside 1–40, a species outside the registry, an unknown preset or a bad mass.
     Invalid(String),
-    /// [`MAX_EDITS`] edits (or the patch arena) already wait for the next step.
+    /// [`MAX_EDITS`] edits (or the patch arena) already wait for the next step or [`Step::apply_edits`].
     QueueFull,
     /// The step was built without [`Step::with_edits`].
     NotBuilt,
@@ -331,5 +339,63 @@ impl Step {
         let bytes: Vec<u8> = words.iter().flat_map(|w| w.to_le_bytes()).collect();
         queue.write_buffer(&edits.queue, 0, &bytes);
         Ok(())
+    }
+
+    /// The queued edits applied now, with no step (§0.5 [M0-D255]: the paused clock's — what is painted shows at once and
+    /// time stays frozen): recorded into `encoder` as one compute pass, the caller submitting it. P0's dispatches as a step
+    /// records them, the box's re-fit after them, Δt_{n+1} re-made over a paint or a drop (§0.5 [M0-D110]) and P2's list
+    /// with its edit chain (§2.9 [M0-D109]) — so the ledger books the edits as on their step, `edit_potential` on φ of the
+    /// edited state — then the queue empties: the next edit starts a new queue of [`MAX_EDITS`]. The step count, the Δt
+    /// record's count and sim time, the latch and every other pass are untouched; the next step recomputes φ itself.
+    /// Before step 0 P0 and the re-fit alone: step 0 makes Δt and φ from the state it starts on.
+    ///
+    /// False, nothing recorded and the edits still queued: nothing queued, the step built without edits, a frame not yet
+    /// read back ([`Step::poll`]) or the last one read leaving a step's P5 carried over — the state is then not at a step's
+    /// end, and the edits wait for the step that ends it, as before.
+    pub fn apply_edits(&self, encoder: &mut wgpu::CommandEncoder) -> bool {
+        let Some(edits) = self.edits.as_ref() else { return false };
+        let n = self.next.get();
+        let deposits = {
+            let pending = edits.pending.borrow();
+            if pending.at_step != n || pending.records.is_empty() || !self.at_step_end() {
+                return false;
+            }
+            edits.deposits_at(n)
+        };
+        let mut lists: Vec<&[Dispatch]> = vec![&self.passes[Pass::Edits as usize], &self.boxfit.on_edit];
+        if n > 0 {
+            if deposits {
+                lists.push(&self.dt.refresh);
+            }
+            lists.push(&self.passes[Pass::Gravity as usize]);
+        }
+        {
+            let mut cpass = encoder.begin_compute_pass(&wgpu::ComputePassDescriptor { label: Some("edits"), timestamp_writes: None });
+            for list in lists {
+                record_dispatches(&mut cpass, list);
+            }
+        }
+        *edits.pending.borrow_mut() = Pending { at_step: n, ..Pending::default() };
+        true
+    }
+
+    /// With edits queued and the last frame read back leaving a step's P5 carried over (§0.5 [M0-TJ4] (6)) — a step begun
+    /// before the pause, its Δt and count already taken by P1 — records the frame that ends it into `encoder`: one step under
+    /// the latch, which holds that step's continuation alone, its P0 closed, so no new step begins and the edits stay queued
+    /// on the GPU, the CPU's records stamped for the next step; [`Step::apply_edits`] lands them once its report is read.
+    /// The caller submits it as a frame (its report comes back through [`Step::poll`]). False, nothing recorded: no edit
+    /// queued, a frame unread, or no step carried over.
+    pub fn end_carried_step(&self, slow_down: bool, encoder: &mut wgpu::CommandEncoder) -> bool {
+        let Some(edits) = self.edits.as_ref() else { return false };
+        let n = self.next.get();
+        if edits.pending.borrow().records.is_empty() || !self.carried_over() {
+            return false;
+        }
+        self.encode_frame(&FramePlan { steps: 1, slow_down }, encoder);
+        let mut pending = edits.pending.borrow_mut();
+        if pending.at_step == n {
+            pending.at_step = self.next.get();
+        }
+        true
     }
 }

@@ -1,0 +1,12 @@
+--- a/crates/sr-app/src/ui/banner.rs
++++ b/crates/sr-app/src/ui/banner.rs
+@@ -96,7 +96,8 @@
+ 
+     /// A frame the latch cut (`Report::latch_fired`): iron breakup, ×0.1. The clock ignores it with the setting off.
+     pub fn latch(&mut self, time: &mut TimeControl) {
+-        time.on_event(Event::IronBreakup);
++        // Planted: the latch's cut worded as a core collapse again (M0-D252's fault).
++        time.on_event(Event::CoreCollapse);
+     }
+ 
+     /// An event of the Tracker, as the observers' `kind` writes it, for `object`, read back at egui time `wall`. An ignition

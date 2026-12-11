@@ -1,0 +1,6 @@
+ui_legend  27/0/0      52.90 s  GO
+logs: milestones/m0/logs/M0-D250.<scope>.log · record: loop_times.jsonl · tree bd1416a0b8c8+9684c7dfe595
+anchor: 150 path×scope entries moved by this run
+anchor: 507 paths checked · 564 skipped (5 classes) · 0 never checked · 3 stale · 0 unclassified · 0 owed · 510 covered of 1074 visible
+verify: 27 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 53.00 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 9.36->20.41
+=== GO ===

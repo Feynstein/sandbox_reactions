@@ -1,0 +1,10 @@
+edits · clean · GO
+edits · plant edit-ignored · vouched (red at M0-V16-r2 2026-12-09T20:43:47-05:00)
+edits · plant edit-zero-vacuum · vouched (red at M0-V16-r2 2026-12-09T20:43:47-05:00)
+edits · plant edit-no-refresh · vouched (red at M0-V16-r2 2026-12-09T20:43:47-05:00)
+edits · plant edit-potential-unbooked · RED (proven: 6 failed) · re-armed: (b) crates/sr-engine/src/step/edit.rs moved since its red
+edits · plant edit-potential-no-self · vouched (red at M0-V16-r2 2026-12-09T20:43:47-05:00)
+edits · plant edit-paused-queue-kept · RED (proven: 2 failed) · re-armed: (b) crates/sr-engine/src/step/edit.rs moved since its red
+edits · plant edit-carried-records-stale · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+redarm: 7 plants · 3 red · 4 vouched · 0 green · 0 errors · scope edits · 73.31 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-D255.edits.redarm.log
+=== GO ===

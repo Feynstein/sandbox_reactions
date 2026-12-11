@@ -107,6 +107,8 @@ pub struct Latch {
     /// For the readback buffers: one per frame in flight, made when none is free.
     device: wgpu::Device,
     readbacks: RefCell<Readbacks>,
+    /// The last frame read back left a step's P5 carried over (its report's `carried`, M0-D255).
+    carried: Cell<bool>,
 }
 
 /// A frame in flight: its number and, with timing on, its batch and whether its timestamps were resolved.
@@ -196,6 +198,7 @@ impl Latch {
             dt_record: dt.record().clone(),
             device: device.clone(),
             readbacks: RefCell::new(Readbacks { slots: Vec::new(), sent, ready, frames: 0 }),
+            carried: Cell::new(false),
             hooked: Cell::new(false),
             record,
             args,
@@ -361,6 +364,9 @@ impl Step {
         }
         got.sort_by_key(|(frame, ..)| *frame);
         drop(rb);
+        if let Some((_, w, ..)) = got.last() {
+            self.latch.carried.set(w[HELD_WORD] != 0);
+        }
         got.into_iter()
             .map(|(_, w, timed, summary)| {
                 let d = &w[RECORD_WORDS..];
@@ -381,6 +387,22 @@ impl Step {
                 (report, summary)
             })
             .collect()
+    }
+
+    /// Whether the state stands at a step's end as far as the CPU knows (M0-D255, [`Step::apply_edits`]): every frame
+    /// recorded has been read back ([`Step::poll`]) and the last did not leave a step's P5 carried over.
+    pub(super) fn at_step_end(&self) -> bool {
+        self.all_read() && !self.latch.carried.get()
+    }
+
+    /// Every frame recorded has been read back and the last left a step's P5 carried over (M0-D255,
+    /// [`Step::end_carried_step`]).
+    pub(super) fn carried_over(&self) -> bool {
+        self.all_read() && self.latch.carried.get()
+    }
+
+    fn all_read(&self) -> bool {
+        self.latch.readbacks.borrow().slots.iter().all(|(_, busy)| busy.is_none())
     }
 
     /// The latch record: its first word is the flag a pass sets with atomicOr (P6, P3 — §1.8.5).

@@ -1,0 +1,5 @@
+ui_zoom · clean · GO
+ui_zoom · plant zoom-cell-drifts · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/zoom.rs moved since its red
+ui_zoom · plant zoom-border-over-cells · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+redarm: 2 plants · 2 red · 0 vouched · 0 green · 0 errors · scope ui_zoom · 18.85 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-D251.ui_zoom.redarm.log
+=== GO ===

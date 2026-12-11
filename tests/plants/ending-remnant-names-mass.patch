@@ -1,0 +1,11 @@
+--- a/crates/sr-physics/src/observe/ending.rs
++++ b/crates/sr-physics/src/observe/ending.rs
+@@ -207,7 +207,7 @@
+             let held = Remnant { stage, held_t: shown.held_t, tau_dyn: shown.tau_dyn };
+             return match self.readout(mass_sb, Some(held)) {
+                 Some(Readout::Ended(e)) => Some(Readout::Ended(e)),
+-                _ => Some(Readout::Predicted(Prediction::Sure(Fate::of_ending(ending)))),
++                _ => self.predict(mass_sb).map(Readout::Predicted),
+             };
+         }
+         if stage == Stage::Supernova {

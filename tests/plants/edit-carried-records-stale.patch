@@ -1,0 +1,14 @@
+--- a/crates/sr-engine/src/step/edit.rs
++++ b/crates/sr-engine/src/step/edit.rs
+@@ -392,10 +392,7 @@
+             return false;
+         }
+         self.encode_frame(&FramePlan { steps: 1, slow_down }, encoder);
+-        let mut pending = edits.pending.borrow_mut();
+-        if pending.at_step == n {
+-            pending.at_step = self.next.get();
+-        }
++        let _ = n;
+         true
+     }
+ }

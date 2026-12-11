@@ -333,7 +333,10 @@ pub fn ignites(o: &Object, h: &History) -> Option<Ignition> {
 /// collapses, and the age clock, which follows the shown stage, re-earned main_sequence's years there. Below iron_core the
 /// burning stages climb a ladder ([`ladder_rank`]): one never shows once a later one is shown (§0.5 [M0-D227]; the lead, «Whole
 /// ladder (Recommended)», «Beside the cores (Recommended)») — he_shell, a centre that burns nothing, may show after any of
-/// them and itself holds the stages below it; white_dwarf and planetary_nebula leave the ladder free, as before.
+/// them and itself holds the stages below it; white_dwarf and planetary_nebula leave the ladder free, as before. Once a stage
+/// after iron_core is shown ([`after_iron`]), iron_core never shows again (§0.5 [M0-D254]): the Sun-like's white dwarf has an
+/// iron-rich centre (X_Fe,c 0.69), and a remnant stirred off the white dwarf's settled test fell through to iron_core's row —
+/// the readout stepped back to «Supergiant: iron core» and withdrew its ending.
 pub fn steps_back(stage: Stage, shown: Option<Stage>, early: Option<Stage>, ignited: bool) -> bool {
     let burning = matches!(
         stage,
@@ -356,6 +359,9 @@ pub fn steps_back(stage: Stage, shown: Option<Stage>, early: Option<Stage>, igni
     if shown.is_some_and(|q| ladder_holds(stage, q)) {
         return true;
     }
+    if stage == Stage::IronCore && shown.is_some_and(after_iron) {
+        return true;
+    }
     let Some(r) = early_rank(stage) else { return false };
     if ignited {
         return true;
@@ -375,6 +381,22 @@ pub fn early_rank(stage: Stage) -> Option<u8> {
         Stage::Protostar => Some(2),
         _ => None,
     }
+}
+
+/// A stage a life reaches only after its iron core, or instead of one: the rows above iron_core's in §1.9.3's table —
+/// black_hole, neutron_star, supernova, core_collapse, white_dwarf, failed_star, planetary_nebula (§0.5 [M0-D254]).
+/// [`steps_back`] reads it.
+pub fn after_iron(stage: Stage) -> bool {
+    matches!(
+        stage,
+        Stage::BlackHole
+            | Stage::NeutronStar
+            | Stage::Supernova
+            | Stage::CoreCollapse
+            | Stage::WhiteDwarf
+            | Stage::FailedStar
+            | Stage::PlanetaryNebula
+    )
 }
 
 /// Whether the ladder alone keeps `stage` from showing while `shown` is shown (§0.5 [M0-D227]): both burning stages below
@@ -630,6 +652,7 @@ mod tests {
             l_group: [0.0; 7],
             l_nuc: 0.0,
             q_c: [0.0; 7],
+            spend_c: [0.0; 10],
             l_nu: 0.0,
             l_nu_deposited: 0.0,
             sigma_c: 1.0,
@@ -1059,7 +1082,13 @@ mod tests {
         for shown in late {
             for s in stage_order() {
                 let early = matches!(s, Stage::Cloud | Stage::Collapsing | Stage::Protostar);
-                assert_eq!(steps_back(s, Some(shown), None, true), early || burning.contains(&s), "{s:?} after {shown:?}");
+                // §0.5 [M0-D254]: iron_core itself never shows again once a stage after it is shown.
+                let iron_again = s == Stage::IronCore && shown != Stage::IronCore;
+                assert_eq!(
+                    steps_back(s, Some(shown), None, true),
+                    early || burning.contains(&s) || iron_again,
+                    "{s:?} after {shown:?}"
+                );
             }
         }
         for shown in [Stage::WhiteDwarf, Stage::PlanetaryNebula] {
@@ -1082,6 +1111,38 @@ mod tests {
         assert_eq!(shown_after(&mut t, &iron, 3.0, 3), Some(Stage::IronCore));
         assert_eq!(shown_after(&mut t, &mixed, 6.0, 10), Some(Stage::IronCore), "main_sequence's row past iron_core");
         assert_eq!(t.stage(1).unwrap().raw, Stage::MainSequence);
+    }
+
+    #[test]
+    fn a_stirred_white_dwarf_never_steps_back_to_its_iron_core() {
+        // §0.5 [M0-D254]: the clean Sun-like's white dwarf (RTX 5090, build/m0-d254/sun's s_215000: id 1, X_Fe,c 0.688,
+        // X_O,c 0.164, X_H,c 0.025, d_c 0.9995, |v_r| 0.10 of 0.05 √(GM/R) = 0.26) heated at its centre showed iron_core at
+        // step 216,000, white_dwarf again at 216,768, the same id (M0-TW's walk 1, TW-W33: a two-clump spiral stayed on
+        // «Supergiant: iron core», its ending withdrawn). Off the settled test, its centre reads iron_core's row.
+        let mut shining = cloud();
+        shining.l_group = [10.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+        shining.l_nuc = 10.0;
+        let mut iron = cloud();
+        with_x(&mut iron, X_FE, 0.6);
+        let mut dwarf = degenerate();
+        dwarf.x_c = [0.0; 10];
+        (dwarf.x_c[X_H], dwarf.x_c[3], dwarf.x_c[X_FE]) = (0.025, 0.164, 0.688);
+        dwarf.d_c = 0.9995;
+        dwarf.v_r = 0.02;
+        let mut stirred = dwarf.clone();
+        stirred.v_r = 0.3;
+        assert_eq!(stage_of(&stirred, &lit()), Stage::IronCore, "the stirred remnant's raw row");
+        let mut t = StageTracker::new(M_CH);
+        assert_eq!(shown_after(&mut t, &shining, 0.0, 3), Some(Stage::MainSequence));
+        assert_eq!(shown_after(&mut t, &iron, 3.0, 3), Some(Stage::IronCore));
+        assert_eq!(shown_after(&mut t, &dwarf, 6.0, 3), Some(Stage::WhiteDwarf));
+        assert_eq!(shown_after(&mut t, &stirred, 9.0, 10), Some(Stage::WhiteDwarf), "iron_core's row after the white dwarf");
+        assert_eq!(t.stage(1).unwrap().raw, Stage::IronCore);
+        // Every stage after iron_core holds it back; before them it shows.
+        for shown in stage_order() {
+            assert_eq!(steps_back(Stage::IronCore, Some(shown), None, true), after_iron(shown), "iron_core after {shown:?}");
+        }
+        assert_eq!(stage_order().into_iter().take_while(|s| *s != Stage::IronCore).filter(|s| after_iron(*s)).count(), 7);
     }
 
     #[test]

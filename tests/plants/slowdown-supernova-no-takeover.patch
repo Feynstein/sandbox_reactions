@@ -1,10 +1,10 @@
 --- a/crates/sr-physics/src/time.rs
 +++ b/crates/sr-physics/src/time.rs
-@@ -329,10 +329,6 @@
-     /// The slow-down (§1.8.5): only ever slower, the banner until the player changes the rung; off, nothing. A supernova
-     /// that comes while the core-collapse banner shows takes the banner over, the rung where the collapse put it (§0.5).
+@@ -339,10 +339,6 @@
+     /// that comes while the latch's iron-breakup banner shows, and a supernova while either shows, takes the banner over,
+     /// the rung where the earlier event put it (§0.5).
      pub fn on_event(&mut self, event: Event) {
--        if self.slow_down && event == Event::Supernova && self.banner == Some(Event::CoreCollapse) {
+-        if self.slow_down && self.banner.is_some_and(|shown| event.takes_over(shown)) {
 -            self.banner = Some(event);
 -            return;
 -        }

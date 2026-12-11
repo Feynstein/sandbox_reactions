@@ -1,0 +1,99 @@
+# M0-TW — the walk, run by the agent on the lead's word (2026-12-11): «do the walk for me, look at the pictures and stuff and make sure its right»
+# box: linux-pc (laserax-ai); rung_record: model=claude-opus-5-5 level=xhigh plugin=installed
+# route: a private Xvfb display started and stopped by this task (R4), xdotool input, xwd/import screenshots → milestones/m0/images/tw/
+2026-12-11T07:52:30-05:00 start: DISPLAY=:97 build/target/release/sandbox-reactions --status-port 47821 --adapter 'RTX 5090'
+2026-12-11T08:36:41-05:00 the lead: «All three to the end (Recommended)» — Giant, Massive and Sun-like lives at Max to their ends in the private display (over 10 min each: asked and granted this once)
+2026-12-11T08:37:10-05:00 the lead: «we can cut short the 80 minute run to 30 minutes and assume itll end properly» — the Sun-like walked 30 min, its white dwarf assumed (M0-TD's headless frames)
+2026-12-11T08:37:30-05:00 shot w01_armed_hover {"adapter":"NVIDIA GeForce RTX 5090","fps":97.0,"frame":894899,"sim_time":14915.00553587079,"status":"ready","step":33351}
+2026-12-11T08:37:30-05:00 shot w02_armed_hover_moved {"adapter":"NVIDIA GeForce RTX 5090","fps":91.0,"frame":894955,"sim_time":14916.347175300121,"status":"ready","step":33354}
+2026-12-11T08:37:43-05:00 crop w03_noroom_0s 1240x120+220+840 {"adapter":"NVIDIA GeForce RTX 5090","fps":84.0,"frame":896039,"sim_time":14934.235701024532,"status":"ready","step":33394}
+2026-12-11T08:37:46-05:00 crop w04_noroom_3s 1240x120+220+840 {"adapter":"NVIDIA GeForce RTX 5090","fps":96.0,"frame":896370,"sim_time":14939.602258741856,"status":"ready","step":33406}
+2026-12-11T08:37:47-05:00 crop w05_still_armed 1240x880+220+40 {"adapter":"NVIDIA GeForce RTX 5090","fps":91.0,"frame":896409,"sim_time":14940.496685028076,"status":"ready","step":33408}
+2026-12-11T08:37:56-05:00 shot w06_esc
+2026-12-11T08:37:56-05:00 crop w07_inspect_noroom_click 300x200+1462+50 {"adapter":"NVIDIA GeForce RTX 5090","fps":85.0,"frame":897353,"sim_time":14956.149145036936,"status":"ready","step":33443}
+2026-12-11T08:38:06-05:00 crop w08_esc_focused 1240x120+220+840 {"adapter":"NVIDIA GeForce RTX 5090","fps":128.0,"frame":898338,"sim_time":14972.696031332016,"status":"ready","step":33480}
+2026-12-11T08:38:18-05:00 shot w09_drop_paused {"adapter":"NVIDIA GeForce RTX 5090","fps":106.0,"frame":899934,"sim_time":14995.5343477875,"status":"ready","step":33532}
+2026-12-11T08:38:48-05:00 Sun-like dropped at cell (400,400), paused, step 33532; Play, Max
+2026-12-11T08:40:16-05:00 shot w10_sun_after_ignition {"adapter":"NVIDIA GeForce RTX 5090","fps":23.0,"frame":906126,"sim_time":15045.980052581988,"status":"ready","step":37946}
+2026-12-11T08:40:36-05:00 crop w11_plus_topbar 1300x100+0+0 {"adapter":"NVIDIA GeForce RTX 5090","fps":25.0,"frame":906645,"sim_time":15051.734119486064,"status":"ready","step":38465}
+2026-12-11T08:40:40-05:00 crop w12_max_topbar 1300x100+0+0 {"adapter":"NVIDIA GeForce RTX 5090","fps":17.0,"frame":906696,"sim_time":15053.419480836019,"status":"ready","step":38618}
+2026-12-11T08:40:40-05:00 crop w12_max_status 700x24+0+916 {"adapter":"NVIDIA GeForce RTX 5090","fps":17.0,"frame":906697,"sim_time":15053.452945133671,"status":"ready","step":38621}
+2026-12-11T08:41:00-05:00 shot w13_view_heat {"adapter":"NVIDIA GeForce RTX 5090","fps":14.0,"frame":907000,"sim_time":15063.567212144844,"status":"ready","step":39530}
+2026-12-11T08:41:02-05:00 shot w13_view_element {"adapter":"NVIDIA GeForce RTX 5090","fps":13.0,"frame":907019,"sim_time":15064.199805163778,"status":"ready","step":39587}
+2026-12-11T08:41:03-05:00 shot w13_view_density {"adapter":"NVIDIA GeForce RTX 5090","fps":14.0,"frame":907039,"sim_time":15064.865438095294,"status":"ready","step":39647}
+2026-12-11T08:41:05-05:00 shot w13_view_glow {"adapter":"NVIDIA GeForce RTX 5090","fps":14.0,"frame":907058,"sim_time":15065.497862889431,"status":"ready","step":39704}
+2026-12-11T08:41:28-05:00 shot w14_zoom_wheel3 {"adapter":"NVIDIA GeForce RTX 5090","fps":18.0,"frame":907418,"sim_time":15077.383711246774,"status":"ready","step":40784}
+2026-12-11T08:41:30-05:00 shot w15_zoom_wheel13 {"adapter":"NVIDIA GeForce RTX 5090","fps":19.0,"frame":907462,"sim_time":15078.843460764736,"status":"ready","step":40916}
+2026-12-11T08:41:44-05:00 shot w16_pan {"adapter":"NVIDIA GeForce RTX 5090","fps":22.0,"frame":907739,"sim_time":15087.94145962689,"status":"ready","step":41747}
+2026-12-11T08:41:45-05:00 shot w17_home {"adapter":"NVIDIA GeForce RTX 5090","fps":23.0,"frame":907762,"sim_time":15088.703851987608,"status":"ready","step":41816}
+2026-12-11T08:41:55-05:00 shot w18_brush_h {"adapter":"NVIDIA GeForce RTX 5090","fps":114.0,"frame":908189,"sim_time":15094.31665406283,"status":"ready","step":42328}
+2026-12-11T08:41:57-05:00 shot w19_brush_fe {"adapter":"NVIDIA GeForce RTX 5090","fps":109.0,"frame":908384,"sim_time":15094.637186120264,"status":"ready","step":42358}
+2026-12-11T08:42:12-05:00 my slip: key 1 selected rung ×0.1 (meant none)
+2026-12-11T08:42:12-05:00 crop w20_rate_x01 300x200+1462+50 {"adapter":"NVIDIA GeForce RTX 5090","fps":126.0,"frame":910119,"sim_time":15097.354430573061,"status":"ready","step":42619}
+2026-12-11T08:42:16-05:00 crop w21_rate_max 300x200+1462+50 {"adapter":"NVIDIA GeForce RTX 5090","fps":22.0,"frame":910211,"sim_time":15100.215653017163,"status":"ready","step":42892}
+2026-12-11T08:42:17-05:00 crop w21_max_top 700x44+0+0 {"adapter":"NVIDIA GeForce RTX 5090","fps":22.0,"frame":910211,"sim_time":15100.215653017163,"status":"ready","step":42892}
+2026-12-11T08:42:21-05:00 crop w22_rate_x1 300x200+1462+50 {"adapter":"NVIDIA GeForce RTX 5090","fps":43.0,"frame":910379,"sim_time":15102.037001387216,"status":"ready","step":43062}
+2026-12-11T08:42:21-05:00 crop w22_x1_top 700x44+0+0 {"adapter":"NVIDIA GeForce RTX 5090","fps":41.0,"frame":910381,"sim_time":15102.059077847749,"status":"ready","step":43064}
+2026-12-11T08:42:49-05:00 crop w23_top_x0.1 700x44+0+0 {"adapter":"NVIDIA GeForce RTX 5090","fps":47.0,"frame":911534,"sim_time":15113.806015601382,"status":"ready","step":44155}
+2026-12-11T08:43:03-05:00 crop w23_top_x1 700x44+0+0 {"adapter":"NVIDIA GeForce RTX 5090","fps":36.0,"frame":911897,"sim_time":15117.357415278442,"status":"ready","step":44517}
+2026-12-11T08:43:16-05:00 crop w23_top_max 700x44+0+0 {"adapter":"NVIDIA GeForce RTX 5090","fps":26.0,"frame":912203,"sim_time":15123.719798397273,"status":"ready","step":45121}
+2026-12-11T08:43:16-05:00 rung clock rates measured (see chat/journal)
+2026-12-11T08:43:51-05:00 crop w24_heat_inspect 300x200+1462+240 {"adapter":"NVIDIA GeForce RTX 5090","fps":21.0,"frame":913013,"sim_time":15140.858770999126,"status":"ready","step":46741}
+2026-12-11T08:43:52-05:00 crop w25_cool_inspect 300x200+1462+240 {"adapter":"NVIDIA GeForce RTX 5090","fps":21.0,"frame":913038,"sim_time":15141.406410730444,"status":"ready","step":46791}
+2026-12-11T08:43:52-05:00 shot w26_after_tools {"adapter":"NVIDIA GeForce RTX 5090","fps":21.0,"frame":913049,"sim_time":15141.614386030473,"status":"ready","step":46813}
+2026-12-11T08:43:53-05:00 crop w27_rightclick 300x260+1462+50 {"adapter":"NVIDIA GeForce RTX 5090","fps":21.0,"frame":913061,"sim_time":15141.887968903407,"status":"ready","step":46838}
+2026-12-11T08:44:07-05:00 crop w28a_before 300x120+1462+240 {"adapter":"NVIDIA GeForce RTX 5090","fps":160.0,"frame":913485,"sim_time":15148.050392914563,"status":"ready","step":47408}
+2026-12-11T08:44:08-05:00 crop w28b_heat_paused 300x120+1462+240 {"adapter":"NVIDIA GeForce RTX 5090","fps":166.0,"frame":913712,"sim_time":15148.050392914563,"status":"ready","step":47408}
+2026-12-11T08:44:09-05:00 crop w28c_heat_step 300x120+1462+240 {"adapter":"NVIDIA GeForce RTX 5090","fps":168.0,"frame":913822,"sim_time":15148.061294099316,"status":"ready","step":47409}
+2026-12-11T08:44:10-05:00 crop w28d_cool_step 300x120+1462+240 {"adapter":"NVIDIA GeForce RTX 5090","fps":126.0,"frame":914058,"sim_time":15148.061294099316,"status":"ready","step":47410}
+2026-12-11T08:44:25-05:00 crop w29a_brush_paused 300x120+1462+240 {"adapter":"NVIDIA GeForce RTX 5090","fps":129.0,"frame":915968,"sim_time":15148.061294099316,"status":"ready","step":47410}
+2026-12-11T08:44:25-05:00 crop w29b_brush_step 300x120+1462+240 {"adapter":"NVIDIA GeForce RTX 5090","fps":123.0,"frame":916054,"sim_time":15148.072195098735,"status":"ready","step":47411}
+2026-12-11T08:44:39-05:00 crop w30a_readout_before 300x200+1462+50 {"adapter":"NVIDIA GeForce RTX 5090","fps":129.0,"frame":917885,"sim_time":15148.072195098735,"status":"ready","step":47411}
+2026-12-11T08:44:45-05:00 crop w30b_readout_50steps 300x200+1462+50 {"adapter":"NVIDIA GeForce RTX 5090","fps":117.0,"frame":918407,"sim_time":15148.584307799116,"status":"ready","step":47461}
+2026-12-11T08:45:19-05:00 shot w31_glow_500 {"adapter":"NVIDIA GeForce RTX 5090","fps":65.0,"frame":922243,"sim_time":15148.584307799116,"status":"ready","step":47461}
+2026-12-11T08:45:35-05:00 crop w32_glow_reset 220x80+0+760 {"adapter":"NVIDIA GeForce RTX 5090","fps":82.0,"frame":923691,"sim_time":15148.584307799116,"status":"ready","step":47461}
+2026-12-11T08:45:36-05:00 crop w33_heat_panel 220x200+0+690 {"adapter":"NVIDIA GeForce RTX 5090","fps":72.0,"frame":923741,"sim_time":15148.584307799116,"status":"ready","step":47461}
+2026-12-11T08:45:42-05:00 shot w34_heat_fit {"adapter":"NVIDIA GeForce RTX 5090","fps":92.0,"frame":924282,"sim_time":15148.584307799116,"status":"ready","step":47461}
+2026-12-11T08:45:53-05:00 crop w35a_legend_hover 820x60+430+845 {"adapter":"NVIDIA GeForce RTX 5090","fps":63.0,"frame":925128,"sim_time":15148.584307799116,"status":"ready","step":47461}
+2026-12-11T08:45:54-05:00 crop w35b_legend_click_ctl 220x80+0+760 {"adapter":"NVIDIA GeForce RTX 5090","fps":62.0,"frame":925171,"sim_time":15148.584307799116,"status":"ready","step":47461}
+2026-12-11T08:45:55-05:00 crop w36_bounce 600x44+860+0 {"adapter":"NVIDIA GeForce RTX 5090","fps":67.0,"frame":925231,"sim_time":15148.584307799116,"status":"ready","step":47461}
+2026-12-11T08:45:56-05:00 shot w37_clear_dialog {"adapter":"NVIDIA GeForce RTX 5090","fps":74.0,"frame":925340,"sim_time":15148.584307799116,"status":"ready","step":47461}
+2026-12-11T08:46:11-05:00 crop w38_after_cancel 700x60+1462+50 {"adapter":"NVIDIA GeForce RTX 5090","fps":67.0,"frame":926522,"sim_time":15148.584307799116,"status":"ready","step":47461}
+2026-12-11T08:46:11-05:00 crop w38_top 600x44+860+0 {"adapter":"NVIDIA GeForce RTX 5090","fps":65.0,"frame":926524,"sim_time":15148.584307799116,"status":"ready","step":47461}
+2026-12-11T08:46:12-05:00 crop w39a_legend_drag_ctl 220x80+0+760 {"adapter":"NVIDIA GeForce RTX 5090","fps":70.0,"frame":926618,"sim_time":15148.584307799116,"status":"ready","step":47461}
+2026-12-11T08:46:13-05:00 crop w39b_legend_markrow_ctl 220x80+0+760 {"adapter":"NVIDIA GeForce RTX 5090","fps":72.0,"frame":926689,"sim_time":15148.584307799116,"status":"ready","step":47461}
+2026-12-11T08:46:20-05:00 crop w40a_click_bar_800 220x80+0+760 {"adapter":"NVIDIA GeForce RTX 5090","fps":71.0,"frame":927221,"sim_time":15148.584307799116,"status":"ready","step":47461}
+2026-12-11T08:46:22-05:00 crop w40b_click_bar_600_slow 220x80+0+760 {"adapter":"NVIDIA GeForce RTX 5090","fps":69.0,"frame":927306,"sim_time":15148.584307799116,"status":"ready","step":47461}
+2026-12-11T08:48:57-05:00 shot w41_sun_ironcore {"adapter":"NVIDIA GeForce RTX 5090","fps":67.0,"frame":931240,"sim_time":15206.157406273298,"status":"ready","step":52676}
+2026-12-11T08:49:00-05:00 crop w41_core_cell 298x140+1462+250 {"adapter":"NVIDIA GeForce RTX 5090","fps":77.0,"frame":931493,"sim_time":15206.157406273298,"status":"ready","step":52676}
+2026-12-11T08:49:28-05:00 shot w42_dialog_check {"adapter":"NVIDIA GeForce RTX 5090","fps":122.0,"frame":933980,"sim_time":15206.157406273298,"status":"ready","step":52676}
+2026-12-11T08:49:31-05:00 crop w42b_readout 298x120+1462+50 {"adapter":"NVIDIA GeForce RTX 5090","fps":106.0,"frame":934437,"sim_time":15206.157406273298,"status":"ready","step":52676}
+2026-12-11T08:49:38-05:00 crop w43a_dialog 600x120+540+420 {"adapter":"NVIDIA GeForce RTX 5090","fps":127.0,"frame":935127,"sim_time":15206.157406273298,"status":"ready","step":52676}
+2026-12-11T08:49:39-05:00 shot w43b_cleared {"adapter":"NVIDIA GeForce RTX 5090","fps":101.0,"frame":935261,"sim_time":15206.157406273298,"status":"ready","step":52676}
+2026-12-11T08:49:39-05:00 crop w43b_readout 298x120+1462+50 {"adapter":"NVIDIA GeForce RTX 5090","fps":97.0,"frame":935265,"sim_time":15206.157406273298,"status":"ready","step":52676}
+2026-12-11T08:49:46-05:00 shot w44_cleared_after_step {"adapter":"NVIDIA GeForce RTX 5090","fps":70.0,"frame":935937,"sim_time":15206.168677223846,"status":"ready","step":52677}
+2026-12-11T08:49:47-05:00 crop w44_readout 298x200+1462+50 {"adapter":"NVIDIA GeForce RTX 5090","fps":72.0,"frame":935941,"sim_time":15206.168677223846,"status":"ready","step":52677}
+2026-12-11T08:49:57-05:00 Sun-like #2 dropped (400,400) for the M0-D122 repro: Max, slow-down on
+2026-12-11T08:51:07-05:00 crop w46_sun2_readout 298x200+1462+50 {"adapter":"NVIDIA GeForce RTX 5090","fps":22.0,"frame":938488,"sim_time":15257.398403802887,"status":"ready","step":57182}
+2026-12-11T08:51:07-05:00 crop w46_sun2_top 700x44+0+0 {"adapter":"NVIDIA GeForce RTX 5090","fps":21.0,"frame":938489,"sim_time":15257.43203341309,"status":"ready","step":57185}
+2026-12-11T08:51:28-05:00 M0-D122 repro: Clear confirmed at Max over Sun-like #2 (main sequence)
+2026-12-11T08:51:49-05:00 crop w47_d122_readout 298x120+1462+50 {"adapter":"NVIDIA GeForce RTX 5090","fps":10.0,"frame":939053,"sim_time":22859.067216110416,"status":"ready","step":75271}
+2026-12-11T08:52:12-05:00 crop w48_empty_max_status 600x24+0+916 {"adapter":"NVIDIA GeForce RTX 5090","fps":9.0,"frame":939256,"sim_time":30445.143762690015,"status":"ready","step":92234}
+2026-12-11T08:52:38-05:00 game 1 stopped (kill 987444); game 2 for the Giant
+2026-12-11T08:52:48-05:00 shot giant/g00_armed {"adapter":"NVIDIA GeForce RTX 5090","fps":80.0,"frame":671,"sim_time":11.180328577756882,"status":"ready","step":26}
+2026-12-11T08:52:49-05:00 Giant dropped (400,400) at Max, slow-down on: {"adapter":"NVIDIA GeForce RTX 5090","fps":76.0,"frame":701,"sim_time":11.671459368430078,"status":"ready","step":32}
+2026-12-11T09:02:23-05:00 shot giant/g10_bh_paused_glow {"adapter":"NVIDIA GeForce RTX 5090","fps":106.0,"frame":5226,"sim_time":80.09197538183071,"status":"ready","step":10270}
+2026-12-11T09:12:24-05:00 shot giant/g20_end_paused {"adapter":"NVIDIA GeForce RTX 5090","fps":53.0,"frame":23396,"sim_time":121.22146696830168,"status":"ready","step":22877}
+2026-12-11T09:12:25-05:00 crop giant/g20_readout 298x260+1462+50 {"adapter":"NVIDIA GeForce RTX 5090","fps":57.0,"frame":23401,"sim_time":121.22146696830168,"status":"ready","step":22877}
+2026-12-11T09:13:22-05:00 game 2 (Giant) stopped; game 3 for the Massive
+2026-12-11T09:13:33-05:00 crop massive/m00_slowdown_off 700x44+440+0 {"adapter":"NVIDIA GeForce RTX 5090","fps":93.0,"frame":700,"sim_time":12.074754863977432,"status":"ready","step":27}
+2026-12-11T09:13:34-05:00 Massive #1 dropped (400,400), slow-down OFF, Max — M0-D139 notice watch: {"adapter":"NVIDIA GeForce RTX 5090","fps":87.0,"frame":780,"sim_time":12.984908072277904,"status":"ready","step":32}
+2026-12-11T09:27:33-05:00 shot massive/m20_ns_paused_glow {"adapter":"NVIDIA GeForce RTX 5090","fps":275.0,"frame":16532,"sim_time":245.83707903092727,"status":"ready","step":32296}
+2026-12-11T09:27:33-05:00 crop massive/m20_readout 298x260+1462+50 {"adapter":"NVIDIA GeForce RTX 5090","fps":283.0,"frame":16541,"sim_time":245.83707903092727,"status":"ready","step":32296}
+2026-12-11T09:27:53-05:00 game 3 (Massive) stopped; game 4 for the clean Sun-like (≈ 18 min, the rest of the lead's 30)
+2026-12-11T09:27:55-05:00 Sun-like #3 (clean) dropped (400,400) at Max, slow-down on: {"adapter":"NVIDIA GeForce RTX 5090","fps":308.0,"frame":313,"sim_time":5.219356065616012,"status":"ready","step":42}
+2026-12-11T09:53:58-05:00 shot sun/s20_wd_paused_glow {"adapter":"NVIDIA GeForce RTX 5090","fps":228.0,"frame":41647,"sim_time":2322.6518058311194,"status":"ready","step":213281}
+2026-12-11T09:53:58-05:00 crop sun/s20_readout 298x260+1462+50 {"adapter":"NVIDIA GeForce RTX 5090","fps":234.0,"frame":41654,"sim_time":2322.6518058311194,"status":"ready","step":213281}
+2026-12-11T09:54:25-05:00 crop sun/s22_select_upper 298x200+1462+50 {"adapter":"NVIDIA GeForce RTX 5090","fps":87.0,"frame":49792,"sim_time":2322.6518058311194,"status":"ready","step":213281}
+2026-12-11T09:54:26-05:00 crop sun/s23_select_lower 298x200+1462+50 {"adapter":"NVIDIA GeForce RTX 5090","fps":84.0,"frame":49876,"sim_time":2322.6518058311194,"status":"ready","step":213281}
+2026-12-11T09:54:52-05:00 game 4 (Sun-like #3) and Xvfb :97 stopped — the walk's sessions are over

@@ -44,25 +44,34 @@ pub struct Rung {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Event {
     Ignition,
+    /// The latch's cut (§1.8.5): some cell's N_Fe converts matter, which a star can do without ever collapsing (M0-D252).
+    IronBreakup,
     CoreCollapse,
     Supernova,
 }
 
 impl Event {
-    /// The rung the slow-down sets: ×1 for ignition, ×0.1 for core collapse and supernova.
+    /// The rung the slow-down sets: ×1 for ignition, ×0.1 for the latch's iron breakup, core collapse and supernova.
     pub fn rung_value(self) -> f64 {
         match self {
             Event::Ignition => 1.0,
-            Event::CoreCollapse | Event::Supernova => 0.1,
+            Event::IronBreakup | Event::CoreCollapse | Event::Supernova => 0.1,
         }
     }
 
     pub fn banner_key(self) -> &'static str {
         match self {
             Event::Ignition => "banner.ignition",
+            Event::IronBreakup => "banner.iron_breakup",
             Event::CoreCollapse => "banner.core_collapse",
             Event::Supernova => "banner.supernova",
         }
+    }
+
+    /// Whether this event's banner takes the slot over from `shown`, the rung where the earlier event put it: the
+    /// collapse's from the latch's iron breakup, the supernova's from either (§0.5 [M0-D252]).
+    fn takes_over(self, shown: Event) -> bool {
+        matches!((shown, self), (Event::IronBreakup, Event::CoreCollapse | Event::Supernova) | (Event::CoreCollapse, Event::Supernova))
     }
 }
 
@@ -326,10 +335,11 @@ impl TimeControl {
         self.bound_owed();
     }
 
-    /// The slow-down (§1.8.5): only ever slower, the banner until the player changes the rung; off, nothing. A supernova
-    /// that comes while the core-collapse banner shows takes the banner over, the rung where the collapse put it (§0.5).
+    /// The slow-down (§1.8.5): only ever slower, the banner until the player changes the rung; off, nothing. A core collapse
+    /// that comes while the latch's iron-breakup banner shows, and a supernova while either shows, takes the banner over,
+    /// the rung where the earlier event put it (§0.5).
     pub fn on_event(&mut self, event: Event) {
-        if self.slow_down && event == Event::Supernova && self.banner == Some(Event::CoreCollapse) {
+        if self.slow_down && self.banner.is_some_and(|shown| event.takes_over(shown)) {
             self.banner = Some(event);
             return;
         }

@@ -1,0 +1,32 @@
+== 2026-12-11T13:13:28-05:00 plant age-burn-unbounded armed by hand · iron case · laserax-ai
+   Compiling sr-physics v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 10.95s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test age::the_age_of_a_sun_like_star_with_iron_painted_into_its_centre_never_jumps ... graders graded on hand-made values
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+PB-PROGRESS age-iron step=3200 of=6997
+iron step=3200 t=38.39 stage=main_sequence banked=main_sequence id=1 M=3123.2 X_H,c=0.725 Σ_c=9.005 R=14.6 age=2.2724e8 yr
+PB-PROGRESS age-iron step=6405 of=6997
+iron step=6405 t=73.23 stage=main_sequence banked=main_sequence id=1 M=3478.3 X_H,c=0.511 Σ_c=12.076 R=18.0 age=1.4170e9 yr
+SR-HEADLESS DONE steps=7000 sim_time=79.772364 until=unmet
+iron: 6997 steps, exit 2, 437 ticks with an age
+iron: X_H,c fell 0.204 with the iron; the age 3.0045e8 → 1.4029e9 years over the 64 ticks after it
+
+thread 'age::the_age_of_a_sun_like_star_with_iron_painted_into_its_centre_never_jumps' (323626) panicked at crates/sr-engine/tests/gpu/age.rs:778:58:
+iron: the age jumped in main_sequence at step 4976: 4.8075e9 years per t.u., 1340.1 × the median 3.5875e6 of this visit of the stage (bound 10 ×)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    age::the_age_of_a_sun_like_star_with_iron_painted_into_its_centre_never_jumps
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 587 filtered out; finished in 363.76s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+exit 101
+restored: identical

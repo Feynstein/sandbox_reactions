@@ -186,25 +186,60 @@ pub fn label_left(position: f64, label_width: f32, width: f32) -> f32 {
 
 /// The least space between the title and a mark's label, or between two marks' labels, logical px.
 pub const MARK_LABEL_GAP: f32 = 4.0;
+/// A mark's triangle is this wide, half each side of its x (§4.11: 10 px), and nothing on the top row comes nearer to it than
+/// `TRIANGLE_CLEAR` (M0-D250: the triangles hang in the title's row, so the text steps aside of them).
+pub const MARK_HALF_WIDTH: f32 = MARK_TRIANGLE / 2.0;
+pub const TRIANGLE_CLEAR: f32 = 0.5;
+
+/// The triangles' spans on the strip's top row, from the marks' x on the strip.
+fn triangle_spans(marks: &[(f32, f32)]) -> Vec<(f32, f32)> {
+    marks.iter().map(|&(x, _)| (x - MARK_HALF_WIDTH, x + MARK_HALF_WIDTH)).collect()
+}
+
+/// Whether a box `l … l + w` sits inside `strip_width` and clear by `gap` of every span in `spans`.
+fn box_clear(l: f32, w: f32, strip_width: f32, spans: &[(f32, f32)], gap: f32) -> bool {
+    l >= 0.0 && l + w <= strip_width && spans.iter().all(|&(a, b)| l >= b + gap || l + w + gap <= a)
+}
+
+/// The title's left edge on the strip's top row, px from the strip's left (M0-D250): 0, or the nearest place right of a mark's
+/// triangle where it meets none — the title yields to the triangles, which hang in its row; `marks` are each one's x on the strip
+/// and its label's width.
+pub fn title_left(title_width: f32, marks: &[(f32, f32)], strip_width: f32) -> f32 {
+    let triangles = triangle_spans(marks);
+    let mut candidates: Vec<f32> = triangles.iter().map(|&(_, b)| b + TRIANGLE_CLEAR).collect();
+    candidates.sort_by(f32::total_cmp);
+    std::iter::once(0.0).chain(candidates).find(|&l| box_clear(l, title_width, strip_width, &triangles, TRIANGLE_CLEAR)).unwrap_or(0.0)
+}
 
 /// The left edge of each mark's label on the strip's top row, px from the strip's left, in the marks' order. `marks` are each one's
-/// x on the strip and its label's width; the title fills the row from 0 to `title_width`. A label sits to the right of its
-/// triangle, else to its left, else at the nearest free place right of the title or of a label before it: it stays inside `strip_width`
-/// and clear of the title and the labels placed before it by `MARK_LABEL_GAP` wherever one of the three allows.
-pub fn mark_label_lefts(title_width: f32, marks: &[(f32, f32)], strip_width: f32) -> Vec<f32> {
-    let mut spans: Vec<(f32, f32)> = vec![(0.0, title_width)];
+/// x on the strip and its label's width; the title fills the row from `title_left` for `title_width`. A label sits to the right of
+/// its triangle, else to its left, else at the nearest free place right of the title, of a label before it or of a triangle: it
+/// stays inside `strip_width`, clear of the title and the labels placed before it by `MARK_LABEL_GAP` and of every triangle by
+/// `TRIANGLE_CLEAR` wherever one of the places allows.
+pub fn mark_label_lefts(title_left: f32, title_width: f32, marks: &[(f32, f32)], strip_width: f32) -> Vec<f32> {
+    let triangles = triangle_spans(marks);
+    let mut spans: Vec<(f32, f32)> = vec![(title_left, title_left + title_width)];
     marks
         .iter()
         .map(|&(x, w)| {
-            let clear = |l: f32| l >= 0.0 && l + w <= strip_width && spans.iter().all(|&(a, b)| l >= b + MARK_LABEL_GAP || l + w + MARK_LABEL_GAP <= a);
-            let mut after: Vec<f32> = spans.iter().map(|&(_, b)| b + MARK_LABEL_GAP).collect();
+            let clear = |l: f32| box_clear(l, w, strip_width, &spans, MARK_LABEL_GAP) && box_clear(l, w, strip_width, &triangles, TRIANGLE_CLEAR);
+            let mut after: Vec<f32> = spans.iter().map(|&(_, b)| b + MARK_LABEL_GAP).chain(triangles.iter().map(|&(_, b)| b + TRIANGLE_CLEAR)).collect();
             after.sort_by(f32::total_cmp);
             let last = after.last().copied().unwrap_or(0.0);
-            let left = [x + 6.0, x - 6.0 - w].into_iter().chain(after).find(|&l| clear(l)).unwrap_or(last);
+            let left = [x + MARK_HALF_WIDTH + 1.0, x - MARK_HALF_WIDTH - 1.0 - w].into_iter().chain(after).find(|&l| clear(l)).unwrap_or(last);
             spans.push((left, left + w));
             left
         })
         .collect()
+}
+
+/// The strip's top row for `legend` on a bar `width` px wide: the title's left edge, then the labels' of the marks in the order
+/// the Glow setting, the cursor (what desktop.rs draws), px from the strip's left.
+pub fn top_row(legend: &Legend, width: f32, text_width: &dyn Fn(&str) -> f32) -> (f32, Vec<f32>) {
+    let xs: Vec<(f32, f32)> = legend.white.iter().chain(legend.cursor.iter()).map(|m| (width * m.position as f32, text_width(&m.label))).collect();
+    let title = text_width(&legend.title);
+    let left = title_left(title, &xs, width);
+    (left, mark_label_lefts(left, title, &xs, width))
 }
 
 /// Keeps each label whose box (`label_left`) clears the last kept one by `LABEL_GAP`.
@@ -661,26 +696,32 @@ mod legend_tests {
         assert!(notice_slots(l.hint, &[]).is_empty());
     }
 
-    /// A mark's label rectangle on the strip's top row, from `mark_label_lefts`.
-    fn label_spans(l: &Legend, strip: f32) -> Vec<(f32, f32)> {
+    /// The strip's top row from `top_row`: the title's box, the labels' boxes and the triangles' spans, px from the strip's left.
+    type Row = ((f32, f32), Vec<(f32, f32)>, Vec<(f32, f32)>);
+    fn row(l: &Legend, strip: f32) -> Row {
         let marks: Vec<&Mark> = l.white.iter().chain(l.cursor.iter()).collect();
-        let xs: Vec<(f32, f32)> = marks.iter().map(|m| (m.position as f32 * strip, width(&m.label))).collect();
-        let lefts = mark_label_lefts(width(&l.title), &xs, strip);
-        lefts.iter().zip(&xs).map(|(&left, &(_, w))| (left, left + w)).collect()
+        let (title_left, lefts) = top_row(l, strip, &width);
+        let title = (title_left, title_left + width(&l.title));
+        let labels = lefts.iter().zip(&marks).map(|(&left, m)| (left, left + width(&m.label))).collect();
+        let triangles = marks.iter().map(|m| (m.position as f32 * strip - MARK_HALF_WIDTH, m.position as f32 * strip + MARK_HALF_WIDTH)).collect();
+        (title, labels, triangles)
+    }
+
+    fn meet(a: (f32, f32), b: (f32, f32)) -> bool {
+        a.0 < b.1 && b.0 < a.1
     }
 
     #[test]
     fn a_marks_label_never_meets_the_title_or_the_other_label_wherever_the_cursor_stands() {
-        let title = width(strings::get("legend.glow"));
         for kelvin in [10.0, 12.0, 20.0, 50.0, 193.0, 893.0, 1_690.0, 3_000.0, 5_000.0, 1e5, 1e8, 1e10] {
             for s in [100.0, 3_000.0, 1e6, 1e10] {
                 let cell = gas(kelvin, 1.0);
                 let display = Display { glow_s: s, ..Display::default() };
                 let l = legend(View::Glow, &display, &elements(), Some(&cell), glow_bar(s), 1200.0, &width);
-                let spans = label_spans(&l, 1200.0);
+                let (title, spans, _) = row(&l, 1200.0);
                 assert_eq!(spans.len(), 2);
                 for (i, &(a, b)) in spans.iter().enumerate() {
-                    assert!(a >= title + MARK_LABEL_GAP && b <= 1200.0, "T = {kelvin}, S = {s}: label {i} meets the title ({a} … {b} against 0 … {title})");
+                    assert!((a >= title.1 + MARK_LABEL_GAP || b + MARK_LABEL_GAP <= title.0) && a >= 0.0 && b <= 1200.0, "T = {kelvin}, S = {s}: label {i} meets the title ({a} … {b} against {title:?})");
                 }
                 let (first, second) = (spans[0], spans[1]);
                 assert!(second.0 >= first.1 + MARK_LABEL_GAP || second.1 + MARK_LABEL_GAP <= first.0, "T = {kelvin}, S = {s}: the labels meet ({first:?}, {second:?})");
@@ -689,12 +730,47 @@ mod legend_tests {
     }
 
     #[test]
+    fn no_triangle_covers_the_title_or_a_label_wherever_the_cursor_and_s_stand() {
+        // M0-D250: the cursor at 1,900 K covered the «s» of the title, S at 500 K its «b», the cursor at 3,790 K the «F» of S's label.
+        // Sweeps the cursor and S over the whole bar, at the strip's widths of the default window and of a narrow one.
+        let kelvins: Vec<f64> = (0..=240).map(|i| 10f64.powf(1.0 + 9.0 * f64::from(i) / 240.0)).collect();
+        let settings: Vec<f64> = (0..=36).map(|i| 10f64.powf(1.0 + 9.0 * f64::from(i) / 36.0)).collect();
+        for strip in [1200.0_f32, 800.0] {
+            for &kelvin in &kelvins {
+                for &s in &settings {
+                    let cell = gas(kelvin, 1.0);
+                    let display = Display { glow_s: s, ..Display::default() };
+                    let l = legend(View::Glow, &display, &elements(), Some(&cell), glow_bar(s), strip, &width);
+                    let (title, labels, triangles) = row(&l, strip);
+                    assert!(title.0 >= 0.0 && title.1 <= strip, "T = {kelvin}, S = {s}, strip {strip}: the title leaves the strip ({title:?})");
+                    for (t, tri) in triangles.iter().enumerate() {
+                        assert!(!meet(title, *tri), "T = {kelvin}, S = {s}, strip {strip}: triangle {t} {tri:?} covers the title {title:?}");
+                        for (i, label) in labels.iter().enumerate() {
+                            assert!(!meet(*label, *tri), "T = {kelvin}, S = {s}, strip {strip}: triangle {t} {tri:?} covers label {i} {label:?}");
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn the_title_keeps_its_place_when_no_triangle_is_near() {
+        let l = legend(View::Glow, &Display::default(), &elements(), None, glow_bar(3_000.0), 1200.0, &width);
+        assert_eq!(top_row(&l, 1200.0, &width).0, 0.0);
+        assert_eq!(title_left(245.0, &[(600.0, 100.0)], 1200.0), 0.0);
+        assert_eq!(title_left(245.0, &[(240.0, 100.0)], 1200.0), 245.5);
+    }
+
+    #[test]
     fn a_mark_at_the_bars_left_end_puts_its_label_right_of_the_title() {
         let title = 245.0;
-        let lefts = mark_label_lefts(title, &[(0.0, 100.0)], 1200.0);
-        assert_eq!(lefts, [title + MARK_LABEL_GAP]);
+        // The title yields to the triangle (0 … 5 either side of x = 0), and the label goes right of the title.
+        let left = title_left(title, &[(0.0, 100.0)], 1200.0);
+        assert_eq!(left, MARK_HALF_WIDTH + TRIANGLE_CLEAR);
+        assert_eq!(mark_label_lefts(left, title, &[(0.0, 100.0)], 1200.0), [left + title + MARK_LABEL_GAP]);
         // Far from the title the label keeps its place right of the triangle; at the right edge it goes left of it.
-        assert_eq!(mark_label_lefts(title, &[(600.0, 100.0)], 1200.0), [606.0]);
-        assert_eq!(mark_label_lefts(title, &[(1190.0, 100.0)], 1200.0), [1084.0]);
+        assert_eq!(mark_label_lefts(0.0, title, &[(600.0, 100.0)], 1200.0), [606.0]);
+        assert_eq!(mark_label_lefts(0.0, title, &[(1190.0, 100.0)], 1200.0), [1084.0]);
     }
 }

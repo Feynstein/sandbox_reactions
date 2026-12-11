@@ -1,0 +1,35 @@
+ui_legend  27/0/0      47.09 s  GO
+ui_legend · clean: proven by M0-D250 2026-12-11T11:00:20-05:00 (fingerprint c0c639f4f20b) · a copy passed for M0-D250 2026-12-11T10:58:02-05:00
+ui_legend · plant legend-ticks-linear · RED (proven: 6 failed) · re-armed: (b) crates/sr-app/src/ui/legend.rs moved since its red
+ui_legend · plant legend-label-over-title · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/legend.rs moved since its red
+ui_legend · plant legend-notices-stack · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/legend.rs moved since its red
+ui_legend · plant legend-pick-linear · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/legend.rs moved since its red
+ui_legend · plant legend-title-under-triangle · RED (proven: 3 failed) · re-armed: (b) crates/sr-app/src/ui/legend.rs moved since its red
+redarm: 5 plants · 5 red · 0 vouched · 0 green · 0 errors · scope ui_legend · 206.64 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-D250.ui_legend.redarm.log
+FLAG oracle: tests/plants/legend-label-over-title.patch changed since M0-D250's start - a test, case or check M0-D250's Deliver: does not name
+FLAG oracle: tests/plants/legend-title-under-triangle.patch changed since M0-D250's start - a test, case or check M0-D250's Deliver: does not name
+FLAG oracle: tools/pb/verify.json changed since M0-D250's start - a test, case or check M0-D250's Deliver: does not name
+logs: milestones/m0/logs/M0-D250.<scope>.log · record: loop_times.jsonl · tree bd1416a0b8c8+076ecd51a774
+anchor: 1 path×scope entries moved by this run
+anchor: 507 paths checked · 564 skipped (5 classes) · 0 never checked · 3 stale · 0 unclassified · 0 owed · 510 covered of 1074 visible
+uncommitted: 8 path(s) not committed (5 changed, 3 untracked)
+left to the V: boot (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: build (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: capture (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: desktop (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: measure_ui (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: plan_lint (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_banner (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_display (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_inspect (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_presets (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_remnant (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_star (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_theme (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_tools (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_topbar (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_world (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_zoom (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: web (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+verify: 27 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 47.17 s + loop 207.17 s · mode claim · jobs 8 · box laserax-ai · python 3.12.3 · load 4.95->3.92 · base: M0-D250's start 2026-12-11T10:48:10-05:00
+=== GO ===

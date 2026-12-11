@@ -1646,6 +1646,87 @@ access date; "my arithmetic" and "opinion" keep the research reports' meaning.
     «protostar»; after the fix `protostar@280, failed_star@571, main_sequence@665` (logs/M0-D248.stage_order.log) — the lead's
     answers at M0-D248: «Fix the step-back (Recommended)» (the brief failed_star stays, §1.9.3's row), «Optional key
     (Recommended)».
+  - [M0-D251] §4.2's «Centre» (the world's rectangle drawn over bg.space, «nothing over the world but …» as [M0-D138] reads it) ·
+    **Centre: the world is framed by a 1-px `border.panel` (#232A3A) line, drawn outside its cells (none covered) at every zoom,
+    clipped as the world is [M0-D146]: at z = 1 the whole ring round the 800 × 800 world, zoomed in only the edges the view has
+    reached** — at z = 1 the world and the centre round it were both bg.space #05070D, so where matter «leaves for good» showed only
+    by the inspector flipping to «Empty space» (reports/walk1.md TW-W1); the lead at M0-D251, 2026-12-11 (M0-TW's walk 1):
+    «1-px border (Recommended)», shown as «A thin border.panel (#232A3A) line round the world, at every zoom» (crates/sr-app/src/ui/zoom.rs
+    `Zoom::border`, desktop.rs).
+  - [M0-D252] §1.8.5's «core collapse (the latch) → ×0.1» and §4.3's «core collapse → `banner.core_collapse`» (the latch's cut
+    naming a core collapse, as [M0-D92] and [M0-D190] leave it) · **the latch's cut still sets ×0.1 (§1.8.5's arming and re-arming
+    unchanged) but its banner is the new key `banner.iron_breakup` = «Slowed down: iron is breaking up in the core — press + to
+    speed up again» (§4.1's block and strings.rs, in that order); `banner.core_collapse` shows only once the core collapse itself
+    comes — the Tracker's `core_collapse` event, the stage's, replacing the iron-breakup banner while it still shows, the rung where
+    the cut put it (a banner change, never a faster clock), as a supernova replaces either [M0-V12]; the Tracker's collapse is no
+    longer swallowed after a cut (`Feed`'s «latched» flag is gone): it is its own event and slows to ×0.1, never faster** · measured
+    at M0-TW's walk 1 (reports/walk1.md TW-W31, images/tw/sun/sun3_ev2a–ev4a): the clean 1-Sun star's latch fired three times at
+    «Supergiant: iron core» (steps 169,521, 169,924, 170,255), each showing «Slowed down: core collapse», and the star then became
+    a white dwarf — no collapse; the lead at M0-D252, 2026-12-11: «Name it truly (Recommended)», shown as «The latch still slows
+    the clock, but its banner says what it saw (e.g. «Slowed down: iron is breaking up in the core»). «Core collapse» shows only
+    once the stage is Core collapse.» (`Event::IronBreakup`, sr-physics time.rs; ui/banner.rs `Feed`; bench.rs's `Feed`.)
+  - [M0-D253] §1.9.5's «Once a remnant stage (white_dwarf, neutron_star, black_hole, failed_star) has held for 10 t.u., the readout
+    shows the ending instead of the prediction» (the panel's «Fate:» line read from the object's mass until then, as [M0-D78] and
+    [M0-D161] leave it) · **the panel's line stops predicting from the mass once a remnant stage or the supernova shows
+    (`Predictor::shown_readout`; the engine's `ending` event and summary.json's ending, `Predictor::readout`, unchanged): a remnant
+    stage names that remnant — `fate.<its ending>` (a neutron star: `fate.supernova`) while it settles, `star.ending` once it has
+    held max(10 t.u., 20 τ_dyn) as before; the supernova stage names the ending the supernova leaves, the prediction for the
+    object's mass when it first showed core collapse (or the stage after it), kept — a white dwarf or a failed star in it read as
+    the supernova; and a star past the protostar (every stage but cloud, collapsing, protostar and failed_star) never reads «failed
+    star», a failed star in its prediction read as a white dwarf (the scribe's reading, the lead to strike it if wrong)** · measured
+    at M0-TW's walk 1 (reports/walk1.md TW-W18, TW-W25, TW-W32): the Giant's «Black hole» over «Fate: supernova, then a neutron star»
+    as its mass fell 33.6 → 16.3 Suns, the Massive's «Fate: white dwarf» under «Supernova» (5.52 Suns) and «Neutron star» (4.02), the
+    Sun-like's «Fate: Failed star … or white dwarf (close call)» under «Supergiant: iron core» (0.132); the lead at M0-D253,
+    2026-12-11: «Remnant names it (Recommended)», shown as «Once a remnant stage (or the supernova) shows, the line names that
+    remnant's ending and stops predicting from mass.» (sr-physics observe/ending.rs; sr-app ui/right.rs.)
+  - [M0-D254] §1.9.3's display hold as [M0-D134], [M0-D201] and [M0-D227] read it (iron_core free to show after any stage but the
+    early labels' rule, a remnant's ending withdrawn while it does) · **once a stage after iron_core is shown — black_hole,
+    neutron_star, supernova, core_collapse, white_dwarf, failed_star, planetary_nebula, the rows above iron_core's — iron_core never
+    shows again (stages.rs `steps_back`, `after_iron`); the rows, [M0-D201]'s burning stages after a white dwarf or a planetary
+    nebula and §1.9.5's hold unchanged** — declared by M0-D254 under §5.2 G-STAGE («a stage never steps back») and R22's «Not this
+    rule», not asked · measured on linux-pc's RTX 5090 (logs/M0-D254.log): the clean Sun-like's white dwarf (object 1 from step
+    169,448, X_Fe,c 0.688) heated at its centre from the step-215,000 dump showed iron_core at step 216,000 and white_dwarf at
+    216,768, the same id — off the settled test its iron-rich centre reads iron_core's row; at M0-TW's walk 1 (reports/walk1.md
+    TW-W33) its two-clump spiral stayed on «Supergiant: iron core», the ending withdrawn, the age 53.6 billion years the same
+    object's clock stopped at iron_core's; after the fix the heated white dwarf stays shown.
+  - [M0-D255] §1.12's heading «applied in P0» and §1.8.5's «Pause stops stepping» as edits read them (an edit lands only in a
+    step's P0, so a paused clock applies none; the preset drop's one step while paused, M0-T84's flag) and §2.9 [M0-D109]'s
+    «booked by P2 on the edit's step» · **while paused, every frame runs the edits queued since the last — P0 alone, no step
+    (`Step::apply_edits`): P0's own dispatches, the box's re-fit, Δt_{n+1} re-made over a paint or a drop ([M0-D110]) and P2's
+    list with its edit chain, so `edit_potential` is booked on that edit pass, on φ of the edited state; then the queue
+    empties, so a held tool lands every frame it is held and none is refused for a full queue. Sim time, the step count, the
+    Δt record's count and every other pass are untouched; the next step runs as the edits' own step would have. The drop's
+    one step is retired. Never inside a step: while a frame is unread the edits wait; behind a step whose P5 carried over
+    ([M0-TJ4] (6)) — begun before the pause, its Δt and count already taken by P1 — the paused frame first ends that step
+    (`Step::end_carried_step`: a frame holding its continuation alone, no new step, sim time and the step count unchanged),
+    then the edits land (M0-D255's first `capture` run: after the Massive's 768 forced steps the last frame left a step
+    carried and the paused drop never landed). The observers still watch steps (§1.9): the star
+    readout catches up at the next step, the cells and the inspector show the edit at once. Running, edits still land in the
+    next step's P0** · measured at M0-TW's walk 1 (reports/walk1.md TW-W6, TW-W14): paused, Brush held 1 s left the cell
+    unchanged and one Step applied one frame's paint; Heat held 1 s, one Step, ×1.57 once (8 frames, `MAX_EDITS`); a Clear
+    kept the star drawn until a step; after the fix on linux-pc's RTX 5090 (logs/M0-D255.window.log): Brush held 1 s paused →
+    Σ 7.48 = 374 frames × paint_sigma, step 38 unchanged; a Sun-like drop and a Clear shown at once, the step count
+    unchanged (Σ 7.68 and steps 38 | 37 on the final build); the lead at M0-D255, 2026-12-11: «Apply at once (Recommended)», shown as «While paused, run only the edit stage
+    (P0), so what you paint shows immediately and time stays frozen.»
+  - [M0-D256] §1.10.4's fuel-stage progress «φ = (X_f,c,start − X_f,c) / (X_f,c,start − 10⁻³)» (any fall of the centre's fuel
+    share read as burned) and §5.4's G-AGE (no case with a pollutant at the centre) · **a fuel stage's clock counts the fuel the
+    reactions burned: each frame Δφ = b / (X_f,c,start − 10⁻³), b the fall of X_f,c since the stage's last frame (each end
+    floored at 10⁻³, a rise counting 0) bounded by what the reactions at c spent of the fuel over the frame — the larger of the
+    two frames' spending × Δt, the spending being Σ_r share_f ω_r over the enabled records the fuel feeds, at (Σ_c, X_c, T_c,
+    Y_e,c) with no ladder gate and ÷ the burn clock k ([M0-D165]), as P6 burns c (the tracker's `spend_c`); X_f,c,start the most
+    X_f,c the stage has shown, as before; a pollutant that dilutes the centre (iron sinking in, helium painted on) adds only what
+    burned meanwhile, fuel painted on adds nothing until it burns; the clock's dump carries each fuel stage's last X_f,c and
+    spending (one written before reads them off φ, no spending). G-AGE gains a case: the Sun-like preset with iron painted onto
+    its main-sequence centre (scenes/age_iron.json, at X_H,c first under 0.72) for 7,000 steps — the iron lowers X_H,c ≥ 0.05,
+    and from its first main-sequence tick no summary adds over 10 × its visit's median; plant `age-burn-unbounded` (the fall
+    unbounded: the abundance clock)** — amended in place in §1.10.4 and §5.4 · measured at M0-TW's walk 1 (reports/walk1.md
+    TW-W13): a Sun-like at 467 million years with iron painted beside it read 6.38 billion years ≈ 2 min later; by M0-D256 on
+    laserax-ai's RTX 5090, 2026-12-11 (logs/M0-D256.age_iron.log, M0-D256.age_iron.redarm.log): the iron lowers X_H,c 0.204 at
+    step ≈ 4,976 and the age goes 2.88 → 3.57 × 10⁸ years over the 64 ticks after it, worst 5.4 × its visit's median; the
+    abundance clock (the plant) jumps 1,340 × there, 3.0 × 10⁸ → 1.40 × 10⁹ years — the lead at M0-TW, 2026-12-11: «Count
+    burned fuel (Recommended)», shown as «The clock advances by what the reactions actually burned, so pollution doesn't age
+    the star. G-AGE gains an iron-into-the-core case.» (what «burned» is measured from — the fall bounded by the reactions'
+    spending at c — declared by M0-D256).
 - **0.6 Arithmetic corrections:** none.
 - **0.7 Words.** *cell* — one square of the ~~600 × 400~~ [M0-D203] 800 × 800 world (§2.8); *step* — one pass sequence P0–P9
   (§1.3.2); *rung* — a speed setting (§1.8); *object* — a connected body of gas (§1.9.2); *star* —
@@ -1904,7 +1985,7 @@ the last 60 frames ÷ their wall time. [M0-TJ2] At Max the readout always shows 
 
 **1.8.5 Pause, step, the slow-down and its latch.** Pause stops stepping. Step: while paused, exactly
 one step; while running, it pauses. The automatic slow-down (B11), setting "Slow down for big
-events", on by default: ignition (§1.9.4) → ×1; core collapse (the latch) → ×0.1; supernova
+events", on by default: ignition (§1.9.4) → ×1; core collapse (the latch) → ×0.1 [M0-D252: its banner names the iron breaking up; «core collapse» is the stage's]; supernova
 (§1.9.4) → ×0.1 — only ever slower, never faster; the rung stays where the slow-down put it until
 the player changes it (no auto-return, D8), and the banner (§4.3) shows until then. The latch (a
 u32 flag): set in P6 when any cell's N_Fe rate is > 0, and in P3 when a sink forms; armed when
@@ -2017,8 +2098,10 @@ then translated.
 
 **1.10.4 Age → years: a stage clock** (TW-R7; D8). Each summary: age += max(Δφ, 0) · τ_s(M_suns),
 where φ is the current stage's progress ([M0-D228]: the shown stage's, save the burning stage the ladder holds the
-display above, §0.5): for a stage with a fuel (§1.9.3), φ = (X_f,c,start −
-X_f,c) / (X_f,c,start − 10⁻³) (SP-E2's end of the main sequence at 10⁻³); for other stages,
+display above, §0.5): for a stage with a fuel (§1.9.3), ~~φ = (X_f,c,start −
+X_f,c) / (X_f,c,start − 10⁻³)~~ [M0-D256] Δφ = b / (X_f,c,start − 10⁻³) each frame, b the fall of X_f,c since the last frame
+(each end floored at 10⁻³) bounded by the reactions' spending of the fuel at c × Δt (the larger of the frame's two ends; a
+pollutant diluting the centre adds nothing, §0.5) (SP-E2's end of the main sequence at 10⁻³); for other stages,
 φ = sandbox time in the stage ÷ that stage's calibrated sandbox duration at this mass
 (`stage_durations_sb`, log-log in mass; 10 t.u. where unmeasured); remnant stages add
 1 × 10⁸ years per t.u. (opinion). The age never decreases and never jumps (G-AGE): a mass change
@@ -2619,6 +2702,7 @@ time.speed_max = "Speed max (running ×{actual})"
 time.paused = "Paused"
 time.slowdown = "Slow down for big events"
 banner.ignition = "Slowed down: hydrogen ignition — press + to speed up again"
+banner.iron_breakup = "Slowed down: iron is breaking up in the core — press + to speed up again"
 banner.core_collapse = "Slowed down: core collapse — press + to speed up again"
 banner.supernova = "Slowed down: supernova — press + to speed up again"
 banner.ignition_notice = "Hydrogen ignition — the cloud has become a star"
@@ -2789,7 +2873,7 @@ colour and brightness"`, `legend.heat = "Temperature"`, `legend.density = "Densi
 
 ### 4.3 Time controls
 Rung buttons in ladder order; keys 1…n (§4.10). The banner key matches the event: ignition →
-`banner.ignition`, core collapse → `banner.core_collapse`, supernova → `banner.supernova`.
+`banner.ignition`, the latch's cut → `banner.iron_breakup` [M0-D252], core collapse → `banner.core_collapse`, supernova → `banner.supernova`.
 `time.speed_capped` replaces `time.speed` under §1.8.4's rule; `{actual}` takes two significant
 digits. [M0-TJ2] Max's button reads `time.rung_max` and, at Max, the readout is always `time.speed_max`. The two
 keys join §4.1's block and strings.rs together, in M0-T125 (before any build shows them), exactly: `time.rung_max = "Max"` and
@@ -3106,8 +3190,10 @@ over 10 minutes on ~~the Quadro~~ [M0-D240] the card that runs it (§6.4). A row
   decreases and no summary adds more than 10 × its stage's median increment ([M0-D231]: save one whose interval starts
   with the centre on the burn clock, k > 1 at c, §2.5.2 [M0-D165]); the Sun-like preset
   reaches its white-dwarf stage reading within a factor 1.5 of 1.21 × 10¹⁰ years (the τ_s sum at
-  1 Sun, §1.10.4; SP's ~11 Gyr arithmetic). *By construction* and by calibration. Scope `age` ⏱.
-  Plant `phi-unclamped`: Δφ < 0 not clamped.
+  1 Sun, §1.10.4; SP's ~11 Gyr arithmetic); [M0-D256] the Sun-like preset with iron painted onto its main-sequence centre
+  (scenes/age_iron.json) lowers X_H,c ≥ 0.05 and reads no summary over 10 × its visit's median from its first main-sequence
+  tick. *By construction* and by calibration. Scope `age` ⏱.
+  Plant `phi-unclamped`: Δφ < 0 not clamped. Plant `age-burn-unbounded` [M0-D256]: the fall not bounded by the reactions.
 - **G-CAL · calibration matches the physics** (§2.11). calibration.json's physics_hash equals the
   embedded assets' hash [M0-D203] and its `measured.world` the default world's (§2.8); on a mismatch — a world named
   otherwise or none — the engine refuses (`SR-ERROR calibration out of date`, exit

@@ -76,16 +76,15 @@ pub fn views(app: &mut impl Pass) -> (TopBar, Option<Banner>) {
 
 /// Feeds the clock's `on_event` from both sources and books each event once.
 ///
-/// The latch stops a frame at a core collapse and its report reaches the app first; the Tracker names the same collapse from
-/// that frame's block summary, the same frame or later. The latch's slow-down is the one that counts (§1.8.5), so the
-/// Tracker's `core_collapse` that follows it is the same event and is not booked again — otherwise a player who had already
-/// sped up would see a second banner for it. Ignition and supernova come from the Tracker alone.
+/// The latch stops a frame at the first N_Fe conversion and its report reaches the app first: ×0.1 and the iron-breakup
+/// banner, which names what the latch saw — a star can break up iron without ever collapsing (§0.5 [M0-D252]). A core
+/// collapse is the Tracker's alone: its event takes the banner over from the iron breakup's while that still shows, the rung
+/// where the cut put it, and slows the clock to ×0.1 if the player has sped up since. Ignition and supernova come from the
+/// Tracker alone.
 #[derive(Debug, Default)]
 pub struct Feed {
     /// Events already booked, by object (§1.9.4).
     fired: Vec<(u32, Event)>,
-    /// The latch slowed the clock for a collapse the Tracker has not yet named.
-    latched: bool,
     /// The egui time (s) the ignition notice stops showing at.
     notice_until: Option<f64>,
 }
@@ -95,10 +94,9 @@ impl Feed {
         Feed::default()
     }
 
-    /// A frame the latch cut (`Report::latch_fired`): core collapse, ×0.1. The clock ignores it with the setting off.
+    /// A frame the latch cut (`Report::latch_fired`): iron breakup, ×0.1. The clock ignores it with the setting off.
     pub fn latch(&mut self, time: &mut TimeControl) {
-        self.latched = true;
-        time.on_event(Event::CoreCollapse);
+        time.on_event(Event::IronBreakup);
     }
 
     /// An event of the Tracker, as the observers' `kind` writes it, for `object`, read back at egui time `wall`. An ignition
@@ -109,9 +107,6 @@ impl Feed {
             return;
         }
         self.fired.push((object, event));
-        if event == Event::CoreCollapse && std::mem::take(&mut self.latched) {
-            return;
-        }
         time.on_event(event);
         if event == Event::Ignition && time.banner() != Some(Event::Ignition) {
             self.notice_until = Some(wall + NOTICE_SECONDS);
@@ -294,11 +289,16 @@ mod tests {
     }
 
     #[test]
-    fn the_latch_slows_to_a_tenth_with_the_core_collapse_text() {
+    fn the_latch_slows_to_a_tenth_and_names_the_iron_breaking_up_not_a_collapse() {
         let (mut time, mut feed) = (clock(5), Feed::new());
         feed.latch(&mut time);
         assert_eq!(value(&time), 0.1);
-        assert_eq!(text(&time).as_deref(), Some("Slowed down: core collapse — press + to speed up again"));
+        assert_eq!(text(&time).as_deref(), Some("Slowed down: iron is breaking up in the core — press + to speed up again"));
+        // A 1-Sun star's latch fires again and again and never collapses: every cut says the same, none says collapse (M0-D252).
+        topbar::apply(&mut time, Command::Select(5));
+        feed.latch(&mut time);
+        assert_eq!((value(&time), text(&time).as_deref()), (0.1, Some(strings::get("banner.iron_breakup"))));
+        assert!(!text(&time).unwrap().contains("core collapse"));
     }
 
     #[test]
@@ -367,19 +367,30 @@ mod tests {
     }
 
     #[test]
-    fn a_core_collapse_named_two_frames_after_the_latch_is_not_a_second_banner() {
+    fn a_core_collapse_named_after_the_latch_takes_the_banner_over_at_the_same_rung() {
         let (mut time, mut feed) = (clock(5), Feed::new());
         feed.latch(&mut time);
-        assert_eq!((value(&time), text(&time).is_some()), (0.1, true));
-        // The player speeds up at once; the Tracker's event for the same collapse reaches the app two frames late.
-        topbar::apply(&mut time, Command::Faster);
-        assert_eq!(view(&time), None);
+        assert_eq!((value(&time), text(&time).as_deref()), (0.1, Some(strings::get("banner.iron_breakup"))));
+        // The Tracker names the collapse the latch cut for: the banner changes, the clock does not.
         feed.event(&mut time, 1, "core_collapse", 0.0);
-        assert_eq!((value(&time), view(&time)), (0.3, None), "no second slow-down, no second banner");
-        // The supernova that follows is its own event.
+        assert_eq!((value(&time), text(&time).as_deref()), (0.1, Some("Slowed down: core collapse — press + to speed up again")));
+        // The supernova that follows takes the slot over in its turn.
         feed.event(&mut time, 1, "supernova", 0.0);
-        assert_eq!(value(&time), 0.1);
-        assert_eq!(text(&time).as_deref(), Some("Slowed down: supernova — press + to speed up again"));
+        assert_eq!((value(&time), text(&time).as_deref()), (0.1, Some("Slowed down: supernova — press + to speed up again")));
+    }
+
+    #[test]
+    fn a_core_collapse_after_the_player_sped_up_is_its_own_slow_down_never_a_faster_clock() {
+        let (mut time, mut feed) = (clock(5), Feed::new());
+        feed.latch(&mut time);
+        topbar::apply(&mut time, Command::Faster);
+        assert_eq!((value(&time), view(&time)), (0.3, None));
+        feed.event(&mut time, 1, "core_collapse", 0.0);
+        assert_eq!((value(&time), text(&time).as_deref()), (0.1, Some(strings::get("banner.core_collapse"))));
+        // Already slower than ×0.1 the collapse changes nothing.
+        let mut time = clock(0);
+        feed.event(&mut time, 2, "core_collapse", 0.0);
+        assert_eq!((value(&time), view(&time)), (0.1, None));
     }
 
     #[test]

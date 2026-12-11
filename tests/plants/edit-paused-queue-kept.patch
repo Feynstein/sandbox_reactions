@@ -1,0 +1,10 @@
+--- a/crates/sr-engine/src/step/edit.rs
++++ b/crates/sr-engine/src/step/edit.rs
+@@ -375,7 +375,6 @@
+                 record_dispatches(&mut cpass, list);
+             }
+         }
+-        *edits.pending.borrow_mut() = Pending { at_step: n, ..Pending::default() };
+         true
+     }
+ 

@@ -308,11 +308,13 @@ fn the_latch_cuts_the_frame_at_the_first_n_fe_step_and_the_next_runs_at_a_tenth_
     assert!(t.planned >= 2, "the cut frame was planned {} step(s): a cut needs a frame planned past its first step", t.planned);
     assert!(t.steps_run < t.planned, "the cut frame was planned whole ({} steps) and ran {}", t.planned, t.steps_run);
     assert_eq!(t.steps_begun, dump.step + steps_before + u64::from(t.steps_run), "the step count after the cut");
-    // The next frame: ×0.1, the core collapse banner, no longer at Max.
+    // The next frame: ×0.1, no longer at Max, with the cut's banner (M0-D252: the iron breakup's). This dump is a real collapse, whose
+    // observers name it in the same read-back, so the core collapse's banner may already have taken the slot over at the same rung.
     let next = traces.get(cut + 1).expect("a frame after the cut");
     assert_eq!(next.rung_value, 0.1, "the frame after the cut runs at ×0.1");
-    assert_eq!(next.banner.map(Event::banner_key), Some("banner.core_collapse"));
-    assert_eq!(Event::CoreCollapse.banner_key(), "banner.core_collapse");
+    let key = next.banner.map(Event::banner_key);
+    assert!(matches!(key, Some("banner.iron_breakup" | "banner.core_collapse")), "the cut's banner or the collapse's over it: {key:?}");
+    assert_eq!(Event::IronBreakup.banner_key(), "banner.iron_breakup");
     assert_eq!(traces[cut].banner, None, "the cut frame was planned before any banner");
 }
 

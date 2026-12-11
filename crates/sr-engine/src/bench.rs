@@ -197,17 +197,15 @@ impl Run {
 }
 
 /// The slow-down's two sources booked once per event (the app's `Feed`, ui::banner, which this crate cannot reach): the latch's
-/// cut is a core collapse, ×0.1, and the observers' collapse that follows it is the same event.
+/// cut is an iron breakup, ×0.1 (§0.5 [M0-D252]), and the observers' events are their own.
 #[derive(Default)]
 struct Feed {
     fired: Vec<(u32, Event)>,
-    latched: bool,
 }
 
 impl Feed {
     fn latch(&mut self, time: &mut TimeControl) {
-        self.latched = true;
-        time.on_event(Event::CoreCollapse);
+        time.on_event(Event::IronBreakup);
     }
 
     fn event(&mut self, time: &mut TimeControl, object: u32, kind: &str) {
@@ -221,9 +219,6 @@ impl Feed {
             return;
         }
         self.fired.push((object, event));
-        if event == Event::CoreCollapse && std::mem::take(&mut self.latched) {
-            return;
-        }
         time.on_event(event);
     }
 }

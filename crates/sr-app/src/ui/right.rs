@@ -18,7 +18,7 @@ use sr_engine::summary::BlockSummary;
 use sr_engine::watch::report;
 use sr_physics::calibration::Calibration;
 use sr_physics::observe::age::AgeClock;
-use sr_physics::observe::ending::{Ending, Prediction, Predictor, Readout, Remnant};
+use sr_physics::observe::ending::{Ending, Prediction, Predictor, Readout, Shown};
 use sr_physics::observe::stages::hold_tau;
 use sr_physics::observe::tracker::SUN_MASS_NOMINAL;
 use sr_physics::eos::Eos;
@@ -125,6 +125,9 @@ pub struct Stars {
     last_sim: f64,
     /// Each object's displayed remnant stage and the sim time of the first frame that showed it (§1.9.5).
     remnants: BTreeMap<u32, (Stage, f64)>,
+    /// Each object's mass when it first showed core collapse or a stage after it: the supernova's line names the ending it pointed
+    /// to (§0.5 [M0-D253]).
+    collapse_mass: BTreeMap<u32, f64>,
     /// The tracker's id of the object last right-clicked (§1.9.6); none: the heaviest.
     selected: Option<u32>,
 }
@@ -144,6 +147,7 @@ impl Stars {
             translations: Translations::new(cal, physics).map_err(|e| e.to_string())?,
             last_sim: start_sim_time,
             remnants: BTreeMap::new(),
+            collapse_mass: BTreeMap::new(),
             selected: None,
         })
     }
@@ -165,7 +169,13 @@ impl Stars {
         self.ages.update(at.sim_time, wall, &objects, banked);
         let shown = |id: u32| self.stages.stage(id).and_then(|s| s.shown);
         self.remnants.retain(|id, _| objects.iter().any(|o| o.id == *id));
+        self.collapse_mass.retain(|id, _| objects.iter().any(|o| o.id == *id));
         for o in &objects {
+            if shown(o.id).is_some_and(remnant::ringed) {
+                self.collapse_mass.entry(o.id).or_insert(o.mass);
+            } else {
+                self.collapse_mass.remove(&o.id);
+            }
             match shown(o.id).filter(|s| Ending::of_stage(*s).is_some()) {
                 Some(stage) => {
                     let held = self.remnants.entry(o.id).or_insert((stage, at.sim_time));
@@ -235,13 +245,14 @@ impl Stars {
         let o = self.current()?;
         let shown = self.stages.stage(o.id).and_then(|s| s.shown);
         // The hold reads the degenerate centre's τ, else τ_dyn — as the engine's `ending` does (§0.5 [M0-D161]).
-        let remnant = self.remnants.get(&o.id).map(|&(stage, since)| Remnant { stage, held_t: self.last_sim - since, tau_dyn: hold_tau(o) });
+        let held_t = self.remnants.get(&o.id).map_or(0.0, |&(_, since)| self.last_sim - since);
+        let display = Shown { stage: shown, held_t, tau_dyn: hold_tau(o), collapse_mass_sb: self.collapse_mass.get(&o.id).copied() };
         Some(Facts {
             // Until a stage has held (§1.9.3) the star is the cold cloud it began as.
             stage: shown.unwrap_or(Stage::Cloud),
             supergiant: o.mass >= self.cal.m_up_sb,
             mass_suns: self.translations.mass.to_suns(o.mass),
-            readout: self.predictor.readout(o.mass, remnant),
+            readout: self.predictor.shown_readout(o.mass, display),
             age_years: self.ages.age(o.id).unwrap_or(0.0),
             rate: self.ages.rate(o.id, wall),
             surface_kelvin: self.translations.surface_kelvin(o.luminosity, o.radius),
@@ -630,6 +641,15 @@ mod star_tests {
         stars.restart(0.1);
         assert_eq!((stars.count(), stars.selected()), (0, None));
         assert_eq!(stars.panel(0.0, false).lines.len(), 0);
+    }
+
+    #[test]
+    fn a_remnant_stage_reads_the_fate_that_is_its_own_under_the_stage_label() {
+        // M0-D253: «Black hole» over «Fate: supernova, then a neutron star» was the mass of a star whose ejecta had left.
+        let black_hole = Facts { stage: Stage::BlackHole, readout: Some(Readout::Predicted(Prediction::Sure(Fate::BlackHole))), ..facts() };
+        let lines = view(Some(&black_hole), 1, false).lines;
+        assert_eq!(lines[0], "Black hole", "{lines:?}");
+        assert!(lines.contains(&"Fate: black hole".to_string()), "{lines:?}");
     }
 
     #[test]

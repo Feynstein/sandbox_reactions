@@ -1,0 +1,12 @@
+--- a/crates/sr-app/src/ui/zoom.rs
++++ b/crates/sr-app/src/ui/zoom.rs
+@@ -103,7 +103,8 @@
+     /// reached the world's edge; the rest are left out.
+     pub fn border(image: egui::Rect, viewport: egui::Rect, width: f32) -> Vec<egui::Rect> {
+         let wide = |min_x: f32, max_x: f32, min_y: f32, max_y: f32| egui::Rect::from_min_max(egui::pos2(min_x, min_y), egui::pos2(max_x, max_y));
+-        let (o, i) = (image.expand(width), image);
++        // Planted: the line drawn over the world's outermost cells, not outside them (M0-D251's plant).
++        let (o, i) = (image, image.shrink(width));
+         let clip = viewport.expand(width);
+         [
+             wide(o.min.x, o.max.x, o.min.y, i.min.y),

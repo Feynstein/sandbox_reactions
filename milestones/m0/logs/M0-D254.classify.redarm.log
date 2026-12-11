@@ -1,0 +1,2669 @@
+classify · clean: proven by M0-D254 2026-12-11T12:23:28-05:00 (fingerprint d2690dc94c70) · a copy passed for M0-D254 2026-12-11T12:20:16-05:00
+classify · plant classify-order · RED (proven: 2 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+classify · plant ignite-on-a-flash · RED (proven: 5 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+classify · plant ignite-light-only · RED (proven: 2 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+classify · plant ending-hold-ten-tu · RED (proven: 2 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+classify · plant snapshot-x-h-max-left-out · RED (proven: 2 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+classify · plant neutron-star-old-row · RED (proven: 5 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+classify · plant white-dwarf-any-mass · RED (proven: 2 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+classify · plant neutron-star-without-collapse · RED (proven: 4 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+classify · plant core-collapse-any-mass · RED (proven: 3 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+classify · plant failed-star-unsettled · RED (proven: 1 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+classify · plant stage-steps-back · RED (proven: 6 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+classify · plant remnant-unsettled · RED (proven: 7 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+classify · plant main-sequence-light-window · RED (proven: 3 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+classify · plant settled-no-rotation · RED (proven: 1 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+classify · plant hold-tau-dyn · RED (proven: 1 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+classify · plant white-dwarf-virial-only · RED (proven: 1 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+classify · plant burn-rows-whole-object · RED (proven: 2 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+classify · plant white-dwarf-centre-x-n · RED (proven: 3 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+classify · plant core-collapse-mass-only · RED (proven: 2 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+classify · plant core-collapse-x-n-rearmed · RED (proven: 1 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+classify · plant iron-core-steps-back · RED (proven: 3 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+classify · plant burning-ladder-steps-down · RED (proven: 2 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+classify · plant clock-follows-shown · RED (proven: 1 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+classify · plant white-dwarf-hydrogen-unread · RED (proven: 1 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+classify · plant remnant-steps-back-to-iron · RED (proven: 2 failed) · re-armed: (b) crates/sr-physics/src/observe/stages.rs moved since its red
+redarm: 25 plants · 25 red · 0 vouched · 0 green · 0 errors · scope classify · 90.14 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-D254.classify.redarm.log
+=== GO ===
+ok
+test observe::stages::tests::row_planetary_nebula ... ok
+test observe::stages::tests::row_protostar_and_the_cloud ... ok
+test observe::stages::tests::row_supernova_inside_the_window_with_unbound_mass ... ok
+test observe::stages::tests::row_white_dwarf ... ok
+test observe::stages::tests::rows_si_o_ne_c_burn ... ok
+test observe::stages::tests::sink_formed_fires_once_per_object_and_events_are_per_object ... ok
+test observe::stages::tests::steps_back_reads_only_the_three_early_labels ... ok
+test observe::stages::tests::supernova_before_core_collapse ... ok
+test observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back ... ok
+test observe::stages::tests::the_burning_ladder_never_steps_down ... ok
+test observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell ... ok
+test observe::stages::tests::the_classifier_reads_no_rung_or_frame ... ok
+test observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times ... ok
+test observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star ... ok
+test observe::stages::tests::the_light_window_still_ignites_by_light ... ok
+test observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light ... ok
+test observe::stages::tests::the_neutron_star_shows_before_core_collapse ... ok
+test observe::stages::tests::the_rows_are_in_the_contracts_order ... FAILED
+test observe::stages::tests::the_shown_stage_never_steps_back ... ok
+test observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it ... ok
+test observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it ... ok
+test observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation ... ok
+test observe::stages::tests::the_supernova_needs_a_collapse_in_the_last_20_tu ... ok
+test observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction ... ok
+test observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time ... ok
+
+failures:
+
+---- observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts stdout ----
+
+thread 'observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts' (214359) panicked at crates/sr-physics/src/observe/stages.rs:1731:9:
+assertion failed: pos(Stage::Collapsing) < pos(Stage::Protostar)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- observe::stages::tests::the_rows_are_in_the_contracts_order stdout ----
+
+thread 'observe::stages::tests::the_rows_are_in_the_contracts_order' (214392) panicked at crates/sr-physics/src/observe/stages.rs:733:9:
+assertion `left == right` failed
+  left: ["black_hole", "supernova", "neutron_star", "core_collapse", "white_dwarf", "failed_star", "planetary_nebula", "iron_core", "si_burn", "o_burn", "ne_burn", "c_burn", "he_core", "he_shell", "h_shell", "main_sequence", "protostar", "collapsing", "cloud"]
+ right: ["black_hole", "supernova", "neutron_star", "core_collapse", "white_dwarf", "failed_star", "planetary_nebula", "iron_core", "si_burn", "o_burn", "ne_burn", "c_burn", "he_core", "he_shell", "h_shell", "main_sequence", "collapsing", "protostar", "cloud"]
+
+
+failures:
+    observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts
+    observe::stages::tests::the_rows_are_in_the_contracts_order
+
+test result: FAILED. 64 passed; 2 failed; 0 ignored; 0 measured; 163 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-11T12:25:07-05:00 classify · plant ignite-on-a-flash · a fresh scratch copy of the tree
+planted ignite-on-a-flash: tests/plants/ignite-on-a-flash.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-11T12:25:08-05:00 classify · task M0-D254 · box laserax-ai :: bash tests/cpu.sh sr-physics observe::stages
+-- classify · exit=101 · 2.42 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-phgyi7a_/arm2/crates/sr-physics)
+    Finished `release` profile [optimized] target(s) in 2.33s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 66 tests
+test observe::stages::tests::a_burn_stage_needs_the_largest_group_and_its_fuel ... ok
+test observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes ... ok
+test observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf ... ok
+test observe::stages::tests::a_core_collapses_only_past_m_ch_sb ... ok
+test observe::stages::tests::a_different_result_restarts_the_hold ... ok
+test observe::stages::tests::a_failed_star_is_settled ... ok
+test observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite ... FAILED
+test observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite ... FAILED
+test observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star ... FAILED
+test observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf ... ok
+test observe::stages::tests::a_frame_with_ignition_classifies_with_the_flag_on ... ok
+test observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse ... ok
+test observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_planetary_nebula_is_settled ... ok
+test observe::stages::tests::a_sink_makes_the_black_hole_before_the_neutron_star ... ok
+test observe::stages::tests::a_spinning_remnant_is_settled ... ok
+test observe::stages::tests::a_stage_shows_after_three_identical_results ... ok
+test observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core ... ok
+test observe::stages::tests::a_supernova_shows_before_the_neutron_star ... ok
+test observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen ... ok
+test observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_white_dwarf_is_settled ... ok
+test observe::stages::tests::a_white_dwarf_never_matches_the_neutron_star_row ... ok
+test observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass ... ok
+test observe::stages::tests::burn_rows_come_in_si_o_ne_c_order_on_a_tie ... ok
+test observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts ... ok
+test observe::stages::tests::core_collapse_and_supernova_fire_once_each_in_order ... ok
+test observe::stages::tests::core_collapse_and_supernova_show_at_once ... ok
+test observe::stages::tests::ignition_fires_once_and_the_flag_stays_on ... ok
+test observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite ... FAILED
+test observe::stages::tests::past_iron_core_no_burning_stage_shows_again ... ok
+test observe::stages::tests::row_black_hole_a_sink_inside ... ok
+test observe::stages::tests::row_collapsing ... ok
+test observe::stages::tests::row_core_collapse_n_fe_converting ... ok
+test observe::stages::tests::row_failed_star_only_when_never_ignited ... ok
+test observe::stages::tests::row_h_shell ... ok
+test observe::stages::tests::row_he_core ... ok
+test observe::stages::tests::row_he_shell ... ok
+test observe::stages::tests::row_iron_core ... ok
+test observe::stages::tests::row_main_sequence ... ok
+test observe::stages::tests::row_neutron_star ... ok
+test observe::stages::tests::row_planetary_nebula ... ok
+test observe::stages::tests::row_protostar_and_the_cloud ... ok
+test observe::stages::tests::row_supernova_inside_the_window_with_unbound_mass ... ok
+test observe::stages::tests::row_white_dwarf ... ok
+test observe::stages::tests::rows_si_o_ne_c_burn ... ok
+test observe::stages::tests::sink_formed_fires_once_per_object_and_events_are_per_object ... ok
+test observe::stages::tests::steps_back_reads_only_the_three_early_labels ... ok
+test observe::stages::tests::supernova_before_core_collapse ... ok
+test observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back ... ok
+test observe::stages::tests::the_burning_ladder_never_steps_down ... ok
+test observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell ... ok
+test observe::stages::tests::the_classifier_reads_no_rung_or_frame ... ok
+test observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times ... ok
+test observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star ... ok
+test observe::stages::tests::the_light_window_still_ignites_by_light ... ok
+test observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light ... ok
+test observe::stages::tests::the_neutron_star_shows_before_core_collapse ... ok
+test observe::stages::tests::the_rows_are_in_the_contracts_order ... ok
+test observe::stages::tests::the_shown_stage_never_steps_back ... ok
+test observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it ... ok
+test observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time ... ok
+test observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it ... FAILED
+test observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation ... ok
+test observe::stages::tests::the_supernova_needs_a_collapse_in_the_last_20_tu ... ok
+test observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction ... ok
+
+failures:
+
+---- observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite stdout ----
+
+thread 'observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite' (214618) panicked at crates/sr-physics/src/observe/stages.rs:1678:9:
+no ignition event
+
+---- observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite stdout ----
+
+thread 'observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite' (214617) panicked at crates/sr-physics/src/observe/stages.rs:1986:9:
+assertion failed: !t.stage(1).unwrap().history.ignited
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star stdout ----
+
+thread 'observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star' (214619) panicked at crates/sr-physics/src/observe/stages.rs:1928:9:
+L_H > 2 L: no ignition by the light
+
+---- observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite stdout ----
+
+thread 'observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite' (214639) panicked at crates/sr-physics/src/observe/stages.rs:1970:9:
+assertion failed: t.update(&[flashing(0.0009)], 1.0).is_empty()
+
+---- observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it stdout ----
+
+thread 'observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it' (214672) panicked at crates/sr-physics/src/observe/stages.rs:2040:55:
+index out of bounds: the len is 0 but the index is 0
+
+
+failures:
+    observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite
+    observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite
+    observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star
+    observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite
+    observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it
+
+test result: FAILED. 61 passed; 5 failed; 0 ignored; 0 measured; 163 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-11T12:25:10-05:00 classify · plant ignite-light-only · a fresh scratch copy of the tree
+planted ignite-light-only: tests/plants/ignite-light-only.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-11T12:25:11-05:00 classify · task M0-D254 · box laserax-ai :: bash tests/cpu.sh sr-physics observe::stages
+-- classify · exit=101 · 2.42 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-phgyi7a_/arm3/crates/sr-physics)
+    Finished `release` profile [optimized] target(s) in 2.33s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 66 tests
+test observe::stages::tests::a_burn_stage_needs_the_largest_group_and_its_fuel ... ok
+test observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes ... ok
+test observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf ... ok
+test observe::stages::tests::a_core_collapses_only_past_m_ch_sb ... ok
+test observe::stages::tests::a_failed_star_is_settled ... ok
+test observe::stages::tests::a_different_result_restarts_the_hold ... ok
+test observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite ... ok
+test observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite ... ok
+test observe::stages::tests::a_frame_with_ignition_classifies_with_the_flag_on ... ok
+test observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star ... FAILED
+test observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf ... ok
+test observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse ... ok
+test observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_planetary_nebula_is_settled ... ok
+test observe::stages::tests::a_sink_makes_the_black_hole_before_the_neutron_star ... ok
+test observe::stages::tests::a_spinning_remnant_is_settled ... ok
+test observe::stages::tests::a_stage_shows_after_three_identical_results ... ok
+test observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core ... ok
+test observe::stages::tests::a_supernova_shows_before_the_neutron_star ... ok
+test observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen ... ok
+test observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_white_dwarf_is_settled ... ok
+test observe::stages::tests::a_white_dwarf_never_matches_the_neutron_star_row ... ok
+test observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass ... ok
+test observe::stages::tests::burn_rows_come_in_si_o_ne_c_order_on_a_tie ... ok
+test observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts ... ok
+test observe::stages::tests::core_collapse_and_supernova_fire_once_each_in_order ... ok
+test observe::stages::tests::core_collapse_and_supernova_show_at_once ... ok
+test observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite ... ok
+test observe::stages::tests::ignition_fires_once_and_the_flag_stays_on ... ok
+test observe::stages::tests::past_iron_core_no_burning_stage_shows_again ... ok
+test observe::stages::tests::row_black_hole_a_sink_inside ... ok
+test observe::stages::tests::row_collapsing ... ok
+test observe::stages::tests::row_core_collapse_n_fe_converting ... ok
+test observe::stages::tests::row_failed_star_only_when_never_ignited ... ok
+test observe::stages::tests::row_h_shell ... ok
+test observe::stages::tests::row_he_core ... ok
+test observe::stages::tests::row_he_shell ... ok
+test observe::stages::tests::row_iron_core ... ok
+test observe::stages::tests::row_main_sequence ... ok
+test observe::stages::tests::row_neutron_star ... ok
+test observe::stages::tests::row_planetary_nebula ... ok
+test observe::stages::tests::row_protostar_and_the_cloud ... ok
+test observe::stages::tests::row_supernova_inside_the_window_with_unbound_mass ... ok
+test observe::stages::tests::row_white_dwarf ... ok
+test observe::stages::tests::sink_formed_fires_once_per_object_and_events_are_per_object ... ok
+test observe::stages::tests::steps_back_reads_only_the_three_early_labels ... ok
+test observe::stages::tests::supernova_before_core_collapse ... ok
+test observe::stages::tests::rows_si_o_ne_c_burn ... ok
+test observe::stages::tests::the_burning_ladder_never_steps_down ... ok
+test observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell ... ok
+test observe::stages::tests::the_classifier_reads_no_rung_or_frame ... ok
+test observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back ... ok
+test observe::stages::tests::the_light_window_still_ignites_by_light ... ok
+test observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times ... ok
+test observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light ... ok
+test observe::stages::tests::the_neutron_star_shows_before_core_collapse ... ok
+test observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star ... ok
+test observe::stages::tests::the_rows_are_in_the_contracts_order ... ok
+test observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time ... ok
+test observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation ... ok
+test observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it ... FAILED
+test observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction ... ok
+test observe::stages::tests::the_shown_stage_never_steps_back ... ok
+test observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it ... ok
+test observe::stages::tests::the_supernova_needs_a_collapse_in_the_last_20_tu ... ok
+
+failures:
+
+---- observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star stdout ----
+
+thread 'observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star' (214839) panicked at crates/sr-physics/src/observe/stages.rs:1933:9:
+assertion `left == right` failed: 0.66 ≤ 0.9 × 0.7346
+  left: []
+ right: [Event { object: 1, kind: Ignition, time: 4.2, by: Some(Fuel) }]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it stdout ----
+
+thread 'observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it' (214892) panicked at crates/sr-physics/src/observe/stages.rs:2040:55:
+index out of bounds: the len is 0 but the index is 0
+
+
+failures:
+    observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star
+    observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it
+
+test result: FAILED. 64 passed; 2 failed; 0 ignored; 0 measured; 163 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-11T12:25:14-05:00 classify · plant ending-hold-ten-tu · a fresh scratch copy of the tree
+planted ending-hold-ten-tu: tests/plants/ending-hold-ten-tu.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-11T12:25:15-05:00 classify · task M0-D254 · box laserax-ai :: bash tests/cpu.sh sr-physics observe::stages
+-- classify · exit=101 · 2.42 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-phgyi7a_/arm4/crates/sr-physics)
+    Finished `release` profile [optimized] target(s) in 2.32s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 66 tests
+test observe::stages::tests::a_burn_stage_needs_the_largest_group_and_its_fuel ... ok
+test observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes ... ok
+test observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf ... ok
+test observe::stages::tests::a_core_collapses_only_past_m_ch_sb ... ok
+test observe::stages::tests::a_different_result_restarts_the_hold ... ok
+test observe::stages::tests::a_failed_star_is_settled ... ok
+test observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite ... ok
+test observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite ... ok
+test observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star ... ok
+test observe::stages::tests::a_frame_with_ignition_classifies_with_the_flag_on ... ok
+test observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf ... ok
+test observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse ... ok
+test observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_planetary_nebula_is_settled ... ok
+test observe::stages::tests::a_sink_makes_the_black_hole_before_the_neutron_star ... ok
+test observe::stages::tests::a_spinning_remnant_is_settled ... ok
+test observe::stages::tests::a_stage_shows_after_three_identical_results ... ok
+test observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core ... ok
+test observe::stages::tests::a_supernova_shows_before_the_neutron_star ... ok
+test observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen ... ok
+test observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_white_dwarf_is_settled ... ok
+test observe::stages::tests::a_white_dwarf_never_matches_the_neutron_star_row ... ok
+test observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass ... ok
+test observe::stages::tests::burn_rows_come_in_si_o_ne_c_order_on_a_tie ... ok
+test observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts ... ok
+test observe::stages::tests::core_collapse_and_supernova_fire_once_each_in_order ... ok
+test observe::stages::tests::core_collapse_and_supernova_show_at_once ... ok
+test observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite ... ok
+test observe::stages::tests::ignition_fires_once_and_the_flag_stays_on ... ok
+test observe::stages::tests::past_iron_core_no_burning_stage_shows_again ... ok
+test observe::stages::tests::row_black_hole_a_sink_inside ... ok
+test observe::stages::tests::row_collapsing ... ok
+test observe::stages::tests::row_core_collapse_n_fe_converting ... ok
+test observe::stages::tests::row_failed_star_only_when_never_ignited ... ok
+test observe::stages::tests::row_h_shell ... ok
+test observe::stages::tests::row_he_core ... ok
+test observe::stages::tests::row_he_shell ... ok
+test observe::stages::tests::row_iron_core ... ok
+test observe::stages::tests::row_main_sequence ... ok
+test observe::stages::tests::row_neutron_star ... ok
+test observe::stages::tests::row_planetary_nebula ... ok
+test observe::stages::tests::row_protostar_and_the_cloud ... ok
+test observe::stages::tests::row_supernova_inside_the_window_with_unbound_mass ... ok
+test observe::stages::tests::row_white_dwarf ... ok
+test observe::stages::tests::rows_si_o_ne_c_burn ... ok
+test observe::stages::tests::sink_formed_fires_once_per_object_and_events_are_per_object ... ok
+test observe::stages::tests::steps_back_reads_only_the_three_early_labels ... ok
+test observe::stages::tests::supernova_before_core_collapse ... ok
+test observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back ... ok
+test observe::stages::tests::the_burning_ladder_never_steps_down ... ok
+test observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell ... ok
+test observe::stages::tests::the_classifier_reads_no_rung_or_frame ... ok
+test observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star ... ok
+test observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times ... FAILED
+test observe::stages::tests::the_light_window_still_ignites_by_light ... ok
+test observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light ... ok
+test observe::stages::tests::the_neutron_star_shows_before_core_collapse ... ok
+test observe::stages::tests::the_rows_are_in_the_contracts_order ... ok
+test observe::stages::tests::the_shown_stage_never_steps_back ... ok
+test observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it ... ok
+test observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it ... ok
+test observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time ... FAILED
+test observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation ... ok
+test observe::stages::tests::the_supernova_needs_a_collapse_in_the_last_20_tu ... ok
+test observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction ... ok
+
+failures:
+
+---- observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times stdout ----
+
+thread 'observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times' (215104) panicked at crates/sr-physics/src/observe/stages.rs:2005:9:
+assertion `left == right` failed: τ_dyn 1: 20 t.u.
+  left: 10.0
+ right: 20.0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time stdout ----
+
+thread 'observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time' (215113) panicked at crates/sr-physics/src/observe/stages.rs:2022:9:
+the disk's R₉₀ held it 760 t.u.
+
+
+failures:
+    observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times
+    observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time
+
+test result: FAILED. 64 passed; 2 failed; 0 ignored; 0 measured; 163 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-11T12:25:18-05:00 classify · plant snapshot-x-h-max-left-out · a fresh scratch copy of the tree
+planted snapshot-x-h-max-left-out: tests/plants/snapshot-x-h-max-left-out.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-11T12:25:19-05:00 classify · task M0-D254 · box laserax-ai :: bash tests/cpu.sh sr-physics observe::stages
+-- classify · exit=101 · 2.42 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-phgyi7a_/arm5/crates/sr-physics)
+    Finished `release` profile [optimized] target(s) in 2.33s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 66 tests
+test observe::stages::tests::a_burn_stage_needs_the_largest_group_and_its_fuel ... ok
+test observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes ... ok
+test observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf ... ok
+test observe::stages::tests::a_core_collapses_only_past_m_ch_sb ... ok
+test observe::stages::tests::a_different_result_restarts_the_hold ... ok
+test observe::stages::tests::a_failed_star_is_settled ... ok
+test observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite ... ok
+test observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite ... ok
+test observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star ... ok
+test observe::stages::tests::a_frame_with_ignition_classifies_with_the_flag_on ... ok
+test observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf ... ok
+test observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse ... ok
+test observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_planetary_nebula_is_settled ... ok
+test observe::stages::tests::a_sink_makes_the_black_hole_before_the_neutron_star ... ok
+test observe::stages::tests::a_spinning_remnant_is_settled ... ok
+test observe::stages::tests::a_stage_shows_after_three_identical_results ... ok
+test observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core ... ok
+test observe::stages::tests::a_supernova_shows_before_the_neutron_star ... ok
+test observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen ... ok
+test observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_white_dwarf_is_settled ... ok
+test observe::stages::tests::a_white_dwarf_never_matches_the_neutron_star_row ... ok
+test observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass ... ok
+test observe::stages::tests::burn_rows_come_in_si_o_ne_c_order_on_a_tie ... ok
+test observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts ... ok
+test observe::stages::tests::core_collapse_and_supernova_fire_once_each_in_order ... ok
+test observe::stages::tests::core_collapse_and_supernova_show_at_once ... ok
+test observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite ... ok
+test observe::stages::tests::ignition_fires_once_and_the_flag_stays_on ... ok
+test observe::stages::tests::past_iron_core_no_burning_stage_shows_again ... ok
+test observe::stages::tests::row_black_hole_a_sink_inside ... ok
+test observe::stages::tests::row_collapsing ... ok
+test observe::stages::tests::row_core_collapse_n_fe_converting ... ok
+test observe::stages::tests::row_failed_star_only_when_never_ignited ... ok
+test observe::stages::tests::row_h_shell ... ok
+test observe::stages::tests::row_he_core ... ok
+test observe::stages::tests::row_he_shell ... ok
+test observe::stages::tests::row_iron_core ... ok
+test observe::stages::tests::row_main_sequence ... ok
+test observe::stages::tests::row_neutron_star ... ok
+test observe::stages::tests::row_planetary_nebula ... ok
+test observe::stages::tests::row_protostar_and_the_cloud ... ok
+test observe::stages::tests::row_supernova_inside_the_window_with_unbound_mass ... ok
+test observe::stages::tests::row_white_dwarf ... ok
+test observe::stages::tests::rows_si_o_ne_c_burn ... ok
+test observe::stages::tests::sink_formed_fires_once_per_object_and_events_are_per_object ... ok
+test observe::stages::tests::steps_back_reads_only_the_three_early_labels ... ok
+test observe::stages::tests::supernova_before_core_collapse ... ok
+test observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back ... ok
+test observe::stages::tests::the_burning_ladder_never_steps_down ... ok
+test observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell ... ok
+test observe::stages::tests::the_classifier_reads_no_rung_or_frame ... ok
+test observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times ... ok
+test observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star ... ok
+test observe::stages::tests::the_light_window_still_ignites_by_light ... ok
+test observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light ... ok
+test observe::stages::tests::the_neutron_star_shows_before_core_collapse ... ok
+test observe::stages::tests::the_rows_are_in_the_contracts_order ... ok
+test observe::stages::tests::the_shown_stage_never_steps_back ... ok
+test observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it ... FAILED
+test observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it ... FAILED
+test observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time ... ok
+test observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation ... ok
+test observe::stages::tests::the_supernova_needs_a_collapse_in_the_last_20_tu ... ok
+test observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction ... ok
+
+failures:
+
+---- observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it stdout ----
+
+thread 'observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it' (215386) panicked at crates/sr-physics/src/observe/stages.rs:2061:63:
+its own snapshot: "stages.x_h_max: not an f64 written as a string: null"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it stdout ----
+
+thread 'observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it' (215387) panicked at crates/sr-physics/src/observe/stages.rs:2035:63:
+its own snapshot: "stages.x_h_max: not an f64 written as a string: null"
+
+
+failures:
+    observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it
+    observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it
+
+test result: FAILED. 64 passed; 2 failed; 0 ignored; 0 measured; 163 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-11T12:25:21-05:00 classify · plant neutron-star-old-row · a fresh scratch copy of the tree
+planted neutron-star-old-row: tests/plants/neutron-star-old-row.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-11T12:25:22-05:00 classify · task M0-D254 · box laserax-ai :: bash tests/cpu.sh sr-physics observe::stages
+-- classify · exit=101 · 2.37 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-phgyi7a_/arm6/crates/sr-physics)
+    Finished `release` profile [optimized] target(s) in 2.31s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 66 tests
+test observe::stages::tests::a_burn_stage_needs_the_largest_group_and_its_fuel ... ok
+test observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf ... ok
+test observe::stages::tests::a_core_collapses_only_past_m_ch_sb ... ok
+test observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes ... FAILED
+test observe::stages::tests::a_failed_star_is_settled ... ok
+test observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite ... ok
+test observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star ... ok
+test observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite ... ok
+test observe::stages::tests::a_different_result_restarts_the_hold ... ok
+test observe::stages::tests::a_frame_with_ignition_classifies_with_the_flag_on ... ok
+test observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf ... ok
+test observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse ... FAILED
+test observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_planetary_nebula_is_settled ... ok
+test observe::stages::tests::a_sink_makes_the_black_hole_before_the_neutron_star ... ok
+test observe::stages::tests::a_spinning_remnant_is_settled ... ok
+test observe::stages::tests::a_stage_shows_after_three_identical_results ... ok
+test observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core ... ok
+test observe::stages::tests::a_supernova_shows_before_the_neutron_star ... FAILED
+test observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen ... ok
+test observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_white_dwarf_is_settled ... ok
+test observe::stages::tests::a_white_dwarf_never_matches_the_neutron_star_row ... ok
+test observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass ... ok
+test observe::stages::tests::burn_rows_come_in_si_o_ne_c_order_on_a_tie ... ok
+test observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts ... ok
+test observe::stages::tests::core_collapse_and_supernova_fire_once_each_in_order ... ok
+test observe::stages::tests::core_collapse_and_supernova_show_at_once ... ok
+test observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite ... ok
+test observe::stages::tests::ignition_fires_once_and_the_flag_stays_on ... ok
+test observe::stages::tests::past_iron_core_no_burning_stage_shows_again ... ok
+test observe::stages::tests::row_black_hole_a_sink_inside ... ok
+test observe::stages::tests::row_collapsing ... ok
+test observe::stages::tests::row_core_collapse_n_fe_converting ... ok
+test observe::stages::tests::row_failed_star_only_when_never_ignited ... ok
+test observe::stages::tests::row_h_shell ... ok
+test observe::stages::tests::row_he_core ... ok
+test observe::stages::tests::row_he_shell ... ok
+test observe::stages::tests::row_iron_core ... ok
+test observe::stages::tests::row_main_sequence ... ok
+test observe::stages::tests::row_neutron_star ... FAILED
+test observe::stages::tests::row_planetary_nebula ... ok
+test observe::stages::tests::row_protostar_and_the_cloud ... ok
+test observe::stages::tests::row_supernova_inside_the_window_with_unbound_mass ... ok
+test observe::stages::tests::row_white_dwarf ... ok
+test observe::stages::tests::rows_si_o_ne_c_burn ... ok
+test observe::stages::tests::sink_formed_fires_once_per_object_and_events_are_per_object ... ok
+test observe::stages::tests::steps_back_reads_only_the_three_early_labels ... ok
+test observe::stages::tests::supernova_before_core_collapse ... ok
+test observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back ... ok
+test observe::stages::tests::the_burning_ladder_never_steps_down ... ok
+test observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell ... ok
+test observe::stages::tests::the_classifier_reads_no_rung_or_frame ... ok
+test observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times ... ok
+test observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star ... ok
+test observe::stages::tests::the_light_window_still_ignites_by_light ... ok
+test observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light ... ok
+test observe::stages::tests::the_neutron_star_shows_before_core_collapse ... FAILED
+test observe::stages::tests::the_rows_are_in_the_contracts_order ... ok
+test observe::stages::tests::the_shown_stage_never_steps_back ... ok
+test observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it ... ok
+test observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it ... ok
+test observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time ... ok
+test observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation ... ok
+test observe::stages::tests::the_supernova_needs_a_collapse_in_the_last_20_tu ... ok
+test observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction ... ok
+
+failures:
+
+---- observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes stdout ----
+
+thread 'observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes' (215718) panicked at crates/sr-physics/src/observe/stages.rs:1859:9:
+assertion `left == right` failed: the remnant after the blast
+  left: Some(CoreCollapse)
+ right: Some(NeutronStar)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse stdout ----
+
+thread 'observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse' (215728) panicked at crates/sr-physics/src/observe/stages.rs:794:9:
+assertion `left == right` failed: passed core collapse: the remnant
+  left: CoreCollapse
+ right: NeutronStar
+
+---- observe::stages::tests::a_supernova_shows_before_the_neutron_star stdout ----
+
+thread 'observe::stages::tests::a_supernova_shows_before_the_neutron_star' (215735) panicked at crates/sr-physics/src/observe/stages.rs:827:9:
+assertion `left == right` failed: past the window the remnant shows
+  left: IronCore
+ right: NeutronStar
+
+---- observe::stages::tests::row_neutron_star stdout ----
+
+thread 'observe::stages::tests::row_neutron_star' (215757) panicked at crates/sr-physics/src/observe/stages.rs:770:9:
+assertion `left == right` failed: the gate's centre, moving: no |v_r| term
+  left: IronCore
+ right: NeutronStar
+
+---- observe::stages::tests::the_neutron_star_shows_before_core_collapse stdout ----
+
+thread 'observe::stages::tests::the_neutron_star_shows_before_core_collapse' (215774) panicked at crates/sr-physics/src/observe/stages.rs:836:9:
+assertion `left == right` failed
+  left: CoreCollapse
+ right: NeutronStar
+
+
+failures:
+    observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes
+    observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse
+    observe::stages::tests::a_supernova_shows_before_the_neutron_star
+    observe::stages::tests::row_neutron_star
+    observe::stages::tests::the_neutron_star_shows_before_core_collapse
+
+test result: FAILED. 61 passed; 5 failed; 0 ignored; 0 measured; 163 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-11T12:25:25-05:00 classify · plant white-dwarf-any-mass · a fresh scratch copy of the tree
+planted white-dwarf-any-mass: tests/plants/white-dwarf-any-mass.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-11T12:25:26-05:00 classify · task M0-D254 · box laserax-ai :: bash tests/cpu.sh sr-physics observe::stages
+-- classify · exit=101 · 2.42 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-phgyi7a_/arm7/crates/sr-physics)
+    Finished `release` profile [optimized] target(s) in 2.37s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 66 tests
+test observe::stages::tests::a_burn_stage_needs_the_largest_group_and_its_fuel ... ok
+test observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes ... ok
+test observe::stages::tests::a_core_collapses_only_past_m_ch_sb ... ok
+test observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf ... ok
+test observe::stages::tests::a_different_result_restarts_the_hold ... ok
+test observe::stages::tests::a_failed_star_is_settled ... ok
+test observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite ... ok
+test observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite ... ok
+test observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star ... ok
+test observe::stages::tests::a_frame_with_ignition_classifies_with_the_flag_on ... ok
+test observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf ... ok
+test observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse ... ok
+test observe::stages::tests::a_planetary_nebula_is_settled ... ok
+test observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb ... FAILED
+test observe::stages::tests::a_sink_makes_the_black_hole_before_the_neutron_star ... ok
+test observe::stages::tests::a_spinning_remnant_is_settled ... ok
+test observe::stages::tests::a_stage_shows_after_three_identical_results ... ok
+test observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core ... ok
+test observe::stages::tests::a_supernova_shows_before_the_neutron_star ... ok
+test observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen ... ok
+test observe::stages::tests::a_white_dwarf_is_settled ... ok
+test observe::stages::tests::a_white_dwarf_never_matches_the_neutron_star_row ... ok
+test observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass ... ok
+test observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb ... FAILED
+test observe::stages::tests::burn_rows_come_in_si_o_ne_c_order_on_a_tie ... ok
+test observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts ... ok
+test observe::stages::tests::core_collapse_and_supernova_fire_once_each_in_order ... ok
+test observe::stages::tests::core_collapse_and_supernova_show_at_once ... ok
+test observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite ... ok
+test observe::stages::tests::ignition_fires_once_and_the_flag_stays_on ... ok
+test observe::stages::tests::past_iron_core_no_burning_stage_shows_again ... ok
+test observe::stages::tests::row_black_hole_a_sink_inside ... ok
+test observe::stages::tests::row_collapsing ... ok
+test observe::stages::tests::row_core_collapse_n_fe_converting ... ok
+test observe::stages::tests::row_failed_star_only_when_never_ignited ... ok
+test observe::stages::tests::row_h_shell ... ok
+test observe::stages::tests::row_he_core ... ok
+test observe::stages::tests::row_he_shell ... ok
+test observe::stages::tests::row_iron_core ... ok
+test observe::stages::tests::row_main_sequence ... ok
+test observe::stages::tests::row_neutron_star ... ok
+test observe::stages::tests::row_planetary_nebula ... ok
+test observe::stages::tests::row_protostar_and_the_cloud ... ok
+test observe::stages::tests::row_supernova_inside_the_window_with_unbound_mass ... ok
+test observe::stages::tests::row_white_dwarf ... ok
+test observe::stages::tests::rows_si_o_ne_c_burn ... ok
+test observe::stages::tests::sink_formed_fires_once_per_object_and_events_are_per_object ... ok
+test observe::stages::tests::steps_back_reads_only_the_three_early_labels ... ok
+test observe::stages::tests::supernova_before_core_collapse ... ok
+test observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back ... ok
+test observe::stages::tests::the_burning_ladder_never_steps_down ... ok
+test observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell ... ok
+test observe::stages::tests::the_classifier_reads_no_rung_or_frame ... ok
+test observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times ... ok
+test observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star ... ok
+test observe::stages::tests::the_light_window_still_ignites_by_light ... ok
+test observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light ... ok
+test observe::stages::tests::the_neutron_star_shows_before_core_collapse ... ok
+test observe::stages::tests::the_rows_are_in_the_contracts_order ... ok
+test observe::stages::tests::the_shown_stage_never_steps_back ... ok
+test observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it ... ok
+test observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it ... ok
+test observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time ... ok
+test observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation ... ok
+test observe::stages::tests::the_supernova_needs_a_collapse_in_the_last_20_tu ... ok
+test observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction ... ok
+
+failures:
+
+---- observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb stdout ----
+
+thread 'observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb' (216036) panicked at crates/sr-physics/src/observe/stages.rs:1469:9:
+assertion `left == right` failed
+  left: WhiteDwarf
+ right: IronCore
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb stdout ----
+
+thread 'observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb' (216044) panicked at crates/sr-physics/src/observe/stages.rs:1456:9:
+assertion `left != right` failed: past m_ch_sb
+  left: WhiteDwarf
+ right: WhiteDwarf
+
+
+failures:
+    observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb
+    observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb
+
+test result: FAILED. 64 passed; 2 failed; 0 ignored; 0 measured; 163 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-11T12:25:28-05:00 classify · plant neutron-star-without-collapse · a fresh scratch copy of the tree
+planted neutron-star-without-collapse: tests/plants/neutron-star-without-collapse.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-11T12:25:30-05:00 classify · task M0-D254 · box laserax-ai :: bash tests/cpu.sh sr-physics observe::stages
+-- classify · exit=101 · 2.47 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-phgyi7a_/arm8/crates/sr-physics)
+    Finished `release` profile [optimized] target(s) in 2.38s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 66 tests
+test observe::stages::tests::a_burn_stage_needs_the_largest_group_and_its_fuel ... ok
+test observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes ... FAILED
+test observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf ... ok
+test observe::stages::tests::a_core_collapses_only_past_m_ch_sb ... ok
+test observe::stages::tests::a_different_result_restarts_the_hold ... ok
+test observe::stages::tests::a_failed_star_is_settled ... ok
+test observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite ... ok
+test observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite ... ok
+test observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star ... ok
+test observe::stages::tests::a_frame_with_ignition_classifies_with_the_flag_on ... ok
+test observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf ... ok
+test observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse ... FAILED
+test observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_planetary_nebula_is_settled ... ok
+test observe::stages::tests::a_sink_makes_the_black_hole_before_the_neutron_star ... ok
+test observe::stages::tests::a_spinning_remnant_is_settled ... ok
+test observe::stages::tests::a_stage_shows_after_three_identical_results ... ok
+test observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core ... ok
+test observe::stages::tests::a_supernova_shows_before_the_neutron_star ... ok
+test observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen ... ok
+test observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_white_dwarf_is_settled ... ok
+test observe::stages::tests::a_white_dwarf_never_matches_the_neutron_star_row ... ok
+test observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass ... FAILED
+test observe::stages::tests::burn_rows_come_in_si_o_ne_c_order_on_a_tie ... ok
+test observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts ... ok
+test observe::stages::tests::core_collapse_and_supernova_fire_once_each_in_order ... ok
+test observe::stages::tests::core_collapse_and_supernova_show_at_once ... ok
+test observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite ... ok
+test observe::stages::tests::ignition_fires_once_and_the_flag_stays_on ... ok
+test observe::stages::tests::past_iron_core_no_burning_stage_shows_again ... ok
+test observe::stages::tests::row_black_hole_a_sink_inside ... ok
+test observe::stages::tests::row_collapsing ... ok
+test observe::stages::tests::row_core_collapse_n_fe_converting ... ok
+test observe::stages::tests::row_failed_star_only_when_never_ignited ... ok
+test observe::stages::tests::row_h_shell ... ok
+test observe::stages::tests::row_he_core ... ok
+test observe::stages::tests::row_he_shell ... ok
+test observe::stages::tests::row_iron_core ... ok
+test observe::stages::tests::row_main_sequence ... ok
+test observe::stages::tests::row_neutron_star ... ok
+test observe::stages::tests::row_planetary_nebula ... ok
+test observe::stages::tests::row_protostar_and_the_cloud ... ok
+test observe::stages::tests::row_supernova_inside_the_window_with_unbound_mass ... ok
+test observe::stages::tests::row_white_dwarf ... ok
+test observe::stages::tests::rows_si_o_ne_c_burn ... ok
+test observe::stages::tests::sink_formed_fires_once_per_object_and_events_are_per_object ... ok
+test observe::stages::tests::steps_back_reads_only_the_three_early_labels ... ok
+test observe::stages::tests::supernova_before_core_collapse ... ok
+test observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back ... ok
+test observe::stages::tests::the_burning_ladder_never_steps_down ... ok
+test observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell ... ok
+test observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times ... ok
+test observe::stages::tests::the_light_window_still_ignites_by_light ... ok
+test observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light ... ok
+test observe::stages::tests::the_neutron_star_shows_before_core_collapse ... ok
+test observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star ... FAILED
+test observe::stages::tests::the_rows_are_in_the_contracts_order ... ok
+test observe::stages::tests::the_shown_stage_never_steps_back ... ok
+test observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time ... ok
+test observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it ... ok
+test observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it ... ok
+test observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation ... ok
+test observe::stages::tests::the_classifier_reads_no_rung_or_frame ... ok
+test observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction ... ok
+test observe::stages::tests::the_supernova_needs_a_collapse_in_the_last_20_tu ... ok
+
+failures:
+
+---- observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes stdout ----
+
+thread 'observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes' (216268) panicked at crates/sr-physics/src/observe/stages.rs:1849:9:
+assertion `left == right` failed
+  left: []
+ right: [CoreCollapse]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse stdout ----
+
+thread 'observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse' (216278) panicked at crates/sr-physics/src/observe/stages.rs:792:9:
+assertion `left == right` failed: never collapsed: the collapse shows first
+  left: NeutronStar
+ right: CoreCollapse
+
+---- observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass stdout ----
+
+thread 'observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass' (216290) panicked at crates/sr-physics/src/observe/stages.rs:950:9:
+assertion `left == right` failed: X̄_n 0.5018 under m_ch_sb, N_Fe idle: a collapsed core
+  left: NeutronStar
+ right: CoreCollapse
+
+---- observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star stdout ----
+
+thread 'observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star' (216321) panicked at crates/sr-physics/src/observe/stages.rs:977:9:
+assertion `left == right` failed: step 63,500: X̄_n 0.4988
+  left: Some(NeutronStar)
+ right: Some(WhiteDwarf)
+
+
+failures:
+    observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes
+    observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse
+    observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass
+    observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star
+
+test result: FAILED. 62 passed; 4 failed; 0 ignored; 0 measured; 163 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-11T12:25:32-05:00 classify · plant core-collapse-any-mass · a fresh scratch copy of the tree
+planted core-collapse-any-mass: tests/plants/core-collapse-any-mass.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-11T12:25:33-05:00 classify · task M0-D254 · box laserax-ai :: bash tests/cpu.sh sr-physics observe::stages
+-- classify · exit=101 · 2.37 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-phgyi7a_/arm9/crates/sr-physics)
+    Finished `release` profile [optimized] target(s) in 2.32s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 66 tests
+test observe::stages::tests::a_burn_stage_needs_the_largest_group_and_its_fuel ... ok
+test observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes ... ok
+test observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf ... ok
+test observe::stages::tests::a_core_collapses_only_past_m_ch_sb ... FAILED
+test observe::stages::tests::a_different_result_restarts_the_hold ... ok
+test observe::stages::tests::a_failed_star_is_settled ... ok
+test observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite ... ok
+test observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite ... ok
+test observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star ... ok
+test observe::stages::tests::a_frame_with_ignition_classifies_with_the_flag_on ... ok
+test observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf ... ok
+test observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse ... ok
+test observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_planetary_nebula_is_settled ... ok
+test observe::stages::tests::a_sink_makes_the_black_hole_before_the_neutron_star ... ok
+test observe::stages::tests::a_spinning_remnant_is_settled ... ok
+test observe::stages::tests::a_stage_shows_after_three_identical_results ... ok
+test observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core ... ok
+test observe::stages::tests::a_supernova_shows_before_the_neutron_star ... ok
+test observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen ... ok
+test observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_white_dwarf_is_settled ... ok
+test observe::stages::tests::a_white_dwarf_never_matches_the_neutron_star_row ... ok
+test observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass ... FAILED
+test observe::stages::tests::burn_rows_come_in_si_o_ne_c_order_on_a_tie ... ok
+test observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts ... ok
+test observe::stages::tests::core_collapse_and_supernova_fire_once_each_in_order ... ok
+test observe::stages::tests::core_collapse_and_supernova_show_at_once ... ok
+test observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite ... ok
+test observe::stages::tests::ignition_fires_once_and_the_flag_stays_on ... ok
+test observe::stages::tests::past_iron_core_no_burning_stage_shows_again ... ok
+test observe::stages::tests::row_black_hole_a_sink_inside ... ok
+test observe::stages::tests::row_collapsing ... ok
+test observe::stages::tests::row_core_collapse_n_fe_converting ... ok
+test observe::stages::tests::row_failed_star_only_when_never_ignited ... ok
+test observe::stages::tests::row_h_shell ... ok
+test observe::stages::tests::row_he_core ... ok
+test observe::stages::tests::row_he_shell ... ok
+test observe::stages::tests::row_iron_core ... ok
+test observe::stages::tests::row_main_sequence ... FAILED
+test observe::stages::tests::row_neutron_star ... ok
+test observe::stages::tests::row_planetary_nebula ... ok
+test observe::stages::tests::row_protostar_and_the_cloud ... ok
+test observe::stages::tests::row_supernova_inside_the_window_with_unbound_mass ... ok
+test observe::stages::tests::row_white_dwarf ... ok
+test observe::stages::tests::rows_si_o_ne_c_burn ... ok
+test observe::stages::tests::sink_formed_fires_once_per_object_and_events_are_per_object ... ok
+test observe::stages::tests::steps_back_reads_only_the_three_early_labels ... ok
+test observe::stages::tests::supernova_before_core_collapse ... ok
+test observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back ... ok
+test observe::stages::tests::the_burning_ladder_never_steps_down ... ok
+test observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell ... ok
+test observe::stages::tests::the_classifier_reads_no_rung_or_frame ... ok
+test observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times ... ok
+test observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star ... ok
+test observe::stages::tests::the_light_window_still_ignites_by_light ... ok
+test observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light ... ok
+test observe::stages::tests::the_neutron_star_shows_before_core_collapse ... ok
+test observe::stages::tests::the_rows_are_in_the_contracts_order ... ok
+test observe::stages::tests::the_shown_stage_never_steps_back ... ok
+test observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it ... ok
+test observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it ... ok
+test observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time ... ok
+test observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation ... ok
+test observe::stages::tests::the_supernova_needs_a_collapse_in_the_last_20_tu ... ok
+test observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction ... ok
+
+failures:
+
+---- observe::stages::tests::a_core_collapses_only_past_m_ch_sb stdout ----
+
+thread 'observe::stages::tests::a_core_collapses_only_past_m_ch_sb' (216532) panicked at crates/sr-physics/src/observe/stages.rs:868:9:
+assertion `left != right` failed: exactly m_ch_sb is a white dwarf's, no collapsing core
+  left: CoreCollapse
+ right: CoreCollapse
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass stdout ----
+
+thread 'observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass' (216552) panicked at crates/sr-physics/src/observe/stages.rs:966:9:
+assertion `left != right` failed
+  left: CoreCollapse
+ right: CoreCollapse
+
+---- observe::stages::tests::row_main_sequence stdout ----
+
+thread 'observe::stages::tests::row_main_sequence' (216568) panicked at crates/sr-physics/src/observe/stages.rs:1647:9:
+assertion `left == right` failed: L_N absorbs, it burns nothing
+  left: CoreCollapse
+ right: MainSequence
+
+
+failures:
+    observe::stages::tests::a_core_collapses_only_past_m_ch_sb
+    observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass
+    observe::stages::tests::row_main_sequence
+
+test result: FAILED. 63 passed; 3 failed; 0 ignored; 0 measured; 163 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-11T12:25:36-05:00 classify · plant failed-star-unsettled · a fresh scratch copy of the tree
+planted failed-star-unsettled: tests/plants/failed-star-unsettled.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-11T12:25:37-05:00 classify · task M0-D254 · box laserax-ai :: bash tests/cpu.sh sr-physics observe::stages
+-- classify · exit=101 · 2.37 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-phgyi7a_/arm10/crates/sr-physics)
+    Finished `release` profile [optimized] target(s) in 2.30s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 66 tests
+test observe::stages::tests::a_burn_stage_needs_the_largest_group_and_its_fuel ... ok
+test observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes ... ok
+test observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf ... ok
+test observe::stages::tests::a_core_collapses_only_past_m_ch_sb ... ok
+test observe::stages::tests::a_different_result_restarts_the_hold ... ok
+test observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite ... ok
+test observe::stages::tests::a_failed_star_is_settled ... FAILED
+test observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite ... ok
+test observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star ... ok
+test observe::stages::tests::a_frame_with_ignition_classifies_with_the_flag_on ... ok
+test observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf ... ok
+test observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse ... ok
+test observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_planetary_nebula_is_settled ... ok
+test observe::stages::tests::a_sink_makes_the_black_hole_before_the_neutron_star ... ok
+test observe::stages::tests::a_spinning_remnant_is_settled ... ok
+test observe::stages::tests::a_stage_shows_after_three_identical_results ... ok
+test observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core ... ok
+test observe::stages::tests::a_supernova_shows_before_the_neutron_star ... ok
+test observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen ... ok
+test observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_white_dwarf_is_settled ... ok
+test observe::stages::tests::a_white_dwarf_never_matches_the_neutron_star_row ... ok
+test observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass ... ok
+test observe::stages::tests::burn_rows_come_in_si_o_ne_c_order_on_a_tie ... ok
+test observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts ... ok
+test observe::stages::tests::core_collapse_and_supernova_fire_once_each_in_order ... ok
+test observe::stages::tests::core_collapse_and_supernova_show_at_once ... ok
+test observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite ... ok
+test observe::stages::tests::ignition_fires_once_and_the_flag_stays_on ... ok
+test observe::stages::tests::past_iron_core_no_burning_stage_shows_again ... ok
+test observe::stages::tests::row_black_hole_a_sink_inside ... ok
+test observe::stages::tests::row_collapsing ... ok
+test observe::stages::tests::row_core_collapse_n_fe_converting ... ok
+test observe::stages::tests::row_failed_star_only_when_never_ignited ... ok
+test observe::stages::tests::row_h_shell ... ok
+test observe::stages::tests::row_he_core ... ok
+test observe::stages::tests::row_he_shell ... ok
+test observe::stages::tests::row_iron_core ... ok
+test observe::stages::tests::row_main_sequence ... ok
+test observe::stages::tests::row_neutron_star ... ok
+test observe::stages::tests::row_planetary_nebula ... ok
+test observe::stages::tests::row_supernova_inside_the_window_with_unbound_mass ... ok
+test observe::stages::tests::row_white_dwarf ... ok
+test observe::stages::tests::rows_si_o_ne_c_burn ... ok
+test observe::stages::tests::sink_formed_fires_once_per_object_and_events_are_per_object ... ok
+test observe::stages::tests::steps_back_reads_only_the_three_early_labels ... ok
+test observe::stages::tests::row_protostar_and_the_cloud ... ok
+test observe::stages::tests::supernova_before_core_collapse ... ok
+test observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back ... ok
+test observe::stages::tests::the_burning_ladder_never_steps_down ... ok
+test observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell ... ok
+test observe::stages::tests::the_classifier_reads_no_rung_or_frame ... ok
+test observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times ... ok
+test observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star ... ok
+test observe::stages::tests::the_light_window_still_ignites_by_light ... ok
+test observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light ... ok
+test observe::stages::tests::the_neutron_star_shows_before_core_collapse ... ok
+test observe::stages::tests::the_rows_are_in_the_contracts_order ... ok
+test observe::stages::tests::the_shown_stage_never_steps_back ... ok
+test observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it ... ok
+test observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it ... ok
+test observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time ... ok
+test observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation ... ok
+test observe::stages::tests::the_supernova_needs_a_collapse_in_the_last_20_tu ... ok
+test observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction ... ok
+
+failures:
+
+---- observe::stages::tests::a_failed_star_is_settled stdout ----
+
+thread 'observe::stages::tests::a_failed_star_is_settled' (216828) panicked at crates/sr-physics/src/observe/stages.rs:1003:9:
+assertion `left == right` failed: falling in: a collapse, however cold
+  left: FailedStar
+ right: Collapsing
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    observe::stages::tests::a_failed_star_is_settled
+
+test result: FAILED. 65 passed; 1 failed; 0 ignored; 0 measured; 163 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-11T12:25:39-05:00 classify · plant stage-steps-back · a fresh scratch copy of the tree
+planted stage-steps-back: tests/plants/stage-steps-back.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-11T12:25:40-05:00 classify · task M0-D254 · box laserax-ai :: bash tests/cpu.sh sr-physics observe::stages
+-- classify · exit=101 · 2.37 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-phgyi7a_/arm11/crates/sr-physics)
+    Finished `release` profile [optimized] target(s) in 2.30s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 66 tests
+test observe::stages::tests::a_burn_stage_needs_the_largest_group_and_its_fuel ... ok
+test observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes ... ok
+test observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf ... ok
+test observe::stages::tests::a_core_collapses_only_past_m_ch_sb ... ok
+test observe::stages::tests::a_different_result_restarts_the_hold ... ok
+test observe::stages::tests::a_failed_star_is_settled ... ok
+test observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite ... ok
+test observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite ... ok
+test observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star ... ok
+test observe::stages::tests::a_frame_with_ignition_classifies_with_the_flag_on ... ok
+test observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf ... ok
+test observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse ... ok
+test observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_planetary_nebula_is_settled ... ok
+test observe::stages::tests::a_sink_makes_the_black_hole_before_the_neutron_star ... ok
+test observe::stages::tests::a_spinning_remnant_is_settled ... ok
+test observe::stages::tests::a_stage_shows_after_three_identical_results ... ok
+test observe::stages::tests::a_supernova_shows_before_the_neutron_star ... ok
+test observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core ... FAILED
+test observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen ... ok
+test observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_white_dwarf_is_settled ... ok
+test observe::stages::tests::a_white_dwarf_never_matches_the_neutron_star_row ... ok
+test observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass ... ok
+test observe::stages::tests::burn_rows_come_in_si_o_ne_c_order_on_a_tie ... ok
+test observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts ... ok
+test observe::stages::tests::core_collapse_and_supernova_fire_once_each_in_order ... ok
+test observe::stages::tests::core_collapse_and_supernova_show_at_once ... ok
+test observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite ... ok
+test observe::stages::tests::ignition_fires_once_and_the_flag_stays_on ... ok
+test observe::stages::tests::past_iron_core_no_burning_stage_shows_again ... FAILED
+test observe::stages::tests::row_black_hole_a_sink_inside ... ok
+test observe::stages::tests::row_collapsing ... ok
+test observe::stages::tests::row_core_collapse_n_fe_converting ... ok
+test observe::stages::tests::row_failed_star_only_when_never_ignited ... ok
+test observe::stages::tests::row_h_shell ... ok
+test observe::stages::tests::row_he_core ... ok
+test observe::stages::tests::row_he_shell ... ok
+test observe::stages::tests::row_iron_core ... ok
+test observe::stages::tests::row_main_sequence ... ok
+test observe::stages::tests::row_neutron_star ... ok
+test observe::stages::tests::row_planetary_nebula ... ok
+test observe::stages::tests::row_protostar_and_the_cloud ... ok
+test observe::stages::tests::row_supernova_inside_the_window_with_unbound_mass ... ok
+test observe::stages::tests::row_white_dwarf ... ok
+test observe::stages::tests::rows_si_o_ne_c_burn ... ok
+test observe::stages::tests::sink_formed_fires_once_per_object_and_events_are_per_object ... ok
+test observe::stages::tests::steps_back_reads_only_the_three_early_labels ... ok
+test observe::stages::tests::supernova_before_core_collapse ... ok
+test observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back ... FAILED
+test observe::stages::tests::the_burning_ladder_never_steps_down ... FAILED
+test observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell ... ok
+test observe::stages::tests::the_classifier_reads_no_rung_or_frame ... ok
+test observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times ... ok
+test observe::stages::tests::the_shown_stage_never_steps_back ... FAILED
+test observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it ... FAILED
+test observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation ... ok
+test observe::stages::tests::the_supernova_needs_a_collapse_in_the_last_20_tu ... ok
+test observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star ... ok
+test observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light ... ok
+test observe::stages::tests::the_neutron_star_shows_before_core_collapse ... ok
+test observe::stages::tests::the_light_window_still_ignites_by_light ... ok
+test observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction ... ok
+test observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time ... ok
+test observe::stages::tests::the_rows_are_in_the_contracts_order ... ok
+test observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it ... ok
+
+failures:
+
+---- observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core stdout ----
+
+thread 'observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core' (217138) panicked at crates/sr-physics/src/observe/stages.rs:1138:9:
+assertion `left == right` failed: iron_core's row after the white dwarf
+  left: Some(IronCore)
+ right: Some(WhiteDwarf)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- observe::stages::tests::past_iron_core_no_burning_stage_shows_again stdout ----
+
+thread 'observe::stages::tests::past_iron_core_no_burning_stage_shows_again' (217151) panicked at crates/sr-physics/src/observe/stages.rs:1111:9:
+assertion `left == right` failed: main_sequence's row past iron_core
+  left: Some(MainSequence)
+ right: Some(IronCore)
+
+---- observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back stdout ----
+
+thread 'observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back' (217170) panicked at crates/sr-physics/src/observe/stages.rs:1236:9:
+assertion `left == right` failed: the display still holds he_core
+  left: Some(MainSequence)
+ right: Some(HeCore)
+
+---- observe::stages::tests::the_burning_ladder_never_steps_down stdout ----
+
+thread 'observe::stages::tests::the_burning_ladder_never_steps_down' (217171) panicked at crates/sr-physics/src/observe/stages.rs:1190:9:
+assertion `left == right` failed: main_sequence's row after he_core
+  left: Some(MainSequence)
+ right: Some(HeCore)
+
+---- observe::stages::tests::the_shown_stage_never_steps_back stdout ----
+
+thread 'observe::stages::tests::the_shown_stage_never_steps_back' (217180) panicked at crates/sr-physics/src/observe/stages.rs:1031:9:
+assertion `left == right` failed: a cloud after the collapse
+  left: Some(Cloud)
+ right: Some(Collapsing)
+
+---- observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it stdout ----
+
+thread 'observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it' (217181) panicked at crates/sr-physics/src/observe/stages.rs:2064:9:
+assertion `left == right` failed: restored, no collapse after the protostar
+  left: Some(Collapsing)
+ right: Some(FailedStar)
+
+
+failures:
+    observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core
+    observe::stages::tests::past_iron_core_no_burning_stage_shows_again
+    observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back
+    observe::stages::tests::the_burning_ladder_never_steps_down
+    observe::stages::tests::the_shown_stage_never_steps_back
+    observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it
+
+test result: FAILED. 60 passed; 6 failed; 0 ignored; 0 measured; 163 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-11T12:25:43-05:00 classify · plant remnant-unsettled · a fresh scratch copy of the tree
+planted remnant-unsettled: tests/plants/remnant-unsettled.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-11T12:25:44-05:00 classify · task M0-D254 · box laserax-ai :: bash tests/cpu.sh sr-physics observe::stages
+-- classify · exit=101 · 2.47 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-phgyi7a_/arm12/crates/sr-physics)
+warning: constant `DEGENERATE_AT_REST` is never used
+   --> crates/sr-physics/src/observe/stages.rs:177:7
+    |
+177 | const DEGENERATE_AT_REST: f64 = 0.9;
+    |       ^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `degenerate_at_rest` is never used
+   --> crates/sr-physics/src/observe/stages.rs:183:4
+    |
+183 | fn degenerate_at_rest(c: &Ctx) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^
+
+warning: `sr-physics` (lib test) generated 2 warnings
+    Finished `release` profile [optimized] target(s) in 2.38s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 66 tests
+test observe::stages::tests::a_burn_stage_needs_the_largest_group_and_its_fuel ... ok
+test observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes ... ok
+test observe::stages::tests::a_core_collapses_only_past_m_ch_sb ... ok
+test observe::stages::tests::a_different_result_restarts_the_hold ... ok
+test observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf ... FAILED
+test observe::stages::tests::a_failed_star_is_settled ... ok
+test observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite ... ok
+test observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite ... ok
+test observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star ... ok
+test observe::stages::tests::a_frame_with_ignition_classifies_with_the_flag_on ... ok
+test observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf ... FAILED
+test observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse ... ok
+test observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_planetary_nebula_is_settled ... FAILED
+test observe::stages::tests::a_sink_makes_the_black_hole_before_the_neutron_star ... ok
+test observe::stages::tests::a_spinning_remnant_is_settled ... FAILED
+test observe::stages::tests::a_stage_shows_after_three_identical_results ... ok
+test observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core ... FAILED
+test observe::stages::tests::a_supernova_shows_before_the_neutron_star ... ok
+test observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen ... ok
+test observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_white_dwarf_is_settled ... FAILED
+test observe::stages::tests::a_white_dwarf_never_matches_the_neutron_star_row ... ok
+test observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass ... ok
+test observe::stages::tests::burn_rows_come_in_si_o_ne_c_order_on_a_tie ... ok
+test observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts ... ok
+test observe::stages::tests::core_collapse_and_supernova_fire_once_each_in_order ... ok
+test observe::stages::tests::core_collapse_and_supernova_show_at_once ... ok
+test observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite ... ok
+test observe::stages::tests::ignition_fires_once_and_the_flag_stays_on ... ok
+test observe::stages::tests::past_iron_core_no_burning_stage_shows_again ... ok
+test observe::stages::tests::row_black_hole_a_sink_inside ... ok
+test observe::stages::tests::row_collapsing ... ok
+test observe::stages::tests::row_core_collapse_n_fe_converting ... ok
+test observe::stages::tests::row_failed_star_only_when_never_ignited ... ok
+test observe::stages::tests::row_h_shell ... ok
+test observe::stages::tests::row_he_core ... ok
+test observe::stages::tests::row_he_shell ... ok
+test observe::stages::tests::row_iron_core ... ok
+test observe::stages::tests::row_main_sequence ... ok
+test observe::stages::tests::row_neutron_star ... ok
+test observe::stages::tests::row_planetary_nebula ... ok
+test observe::stages::tests::row_protostar_and_the_cloud ... ok
+test observe::stages::tests::row_supernova_inside_the_window_with_unbound_mass ... ok
+test observe::stages::tests::row_white_dwarf ... ok
+test observe::stages::tests::rows_si_o_ne_c_burn ... ok
+test observe::stages::tests::sink_formed_fires_once_per_object_and_events_are_per_object ... ok
+test observe::stages::tests::steps_back_reads_only_the_three_early_labels ... ok
+test observe::stages::tests::supernova_before_core_collapse ... ok
+test observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back ... ok
+test observe::stages::tests::the_burning_ladder_never_steps_down ... ok
+test observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell ... ok
+test observe::stages::tests::the_classifier_reads_no_rung_or_frame ... ok
+test observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times ... ok
+test observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star ... ok
+test observe::stages::tests::the_light_window_still_ignites_by_light ... ok
+test observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light ... ok
+test observe::stages::tests::the_neutron_star_shows_before_core_collapse ... ok
+test observe::stages::tests::the_rows_are_in_the_contracts_order ... ok
+test observe::stages::tests::the_shown_stage_never_steps_back ... ok
+test observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it ... ok
+test observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it ... ok
+test observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time ... ok
+test observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation ... FAILED
+test observe::stages::tests::the_supernova_needs_a_collapse_in_the_last_20_tu ... ok
+test observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction ... ok
+
+failures:
+
+---- observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf stdout ----
+
+thread 'observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf' (217563) panicked at crates/sr-physics/src/observe/stages.rs:1408:9:
+assertion `left == right` failed: d_c 0.8999: settled() alone, which it fails
+  left: WhiteDwarf
+ right: MainSequence
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf stdout ----
+
+thread 'observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf' (217571) panicked at crates/sr-physics/src/observe/stages.rs:1484:9:
+assertion `left != right` failed: pulsing: not settled
+  left: WhiteDwarf
+ right: WhiteDwarf
+
+---- observe::stages::tests::a_planetary_nebula_is_settled stdout ----
+
+thread 'observe::stages::tests::a_planetary_nebula_is_settled' (217574) panicked at crates/sr-physics/src/observe/stages.rs:1431:9:
+assertion `left != right` failed: moving at 0.0501 √(GM/R)
+  left: PlanetaryNebula
+ right: PlanetaryNebula
+
+---- observe::stages::tests::a_spinning_remnant_is_settled stdout ----
+
+thread 'observe::stages::tests::a_spinning_remnant_is_settled' (217576) panicked at crates/sr-physics/src/observe/stages.rs:1338:9:
+assertion `left == right` failed: its rotation left out: 2P/|W| 0.356
+  left: WhiteDwarf
+ right: IronCore
+
+---- observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core stdout ----
+
+thread 'observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core' (217578) panicked at crates/sr-physics/src/observe/stages.rs:1131:9:
+assertion `left == right` failed: the stirred remnant's raw row
+  left: WhiteDwarf
+ right: IronCore
+
+---- observe::stages::tests::a_white_dwarf_is_settled stdout ----
+
+thread 'observe::stages::tests::a_white_dwarf_is_settled' (217582) panicked at crates/sr-physics/src/observe/stages.rs:1305:9:
+assertion `left != right` failed: step 433, +0.18 √(GM/R)
+  left: WhiteDwarf
+ right: WhiteDwarf
+
+---- observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation stdout ----
+
+thread 'observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation' (217624) panicked at crates/sr-physics/src/observe/stages.rs:1360:9:
+assertion `left != right` failed: step 577: 2(P + K_t)/|W| 0.7979
+  left: WhiteDwarf
+ right: WhiteDwarf
+
+
+failures:
+    observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf
+    observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf
+    observe::stages::tests::a_planetary_nebula_is_settled
+    observe::stages::tests::a_spinning_remnant_is_settled
+    observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core
+    observe::stages::tests::a_white_dwarf_is_settled
+    observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation
+
+test result: FAILED. 59 passed; 7 failed; 0 ignored; 0 measured; 163 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-11T12:25:46-05:00 classify · plant main-sequence-light-window · a fresh scratch copy of the tree
+planted main-sequence-light-window: tests/plants/main-sequence-light-window.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-11T12:25:47-05:00 classify · task M0-D254 · box laserax-ai :: bash tests/cpu.sh sr-physics observe::stages
+-- classify · exit=101 · 2.42 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-phgyi7a_/arm13/crates/sr-physics)
+warning: function `burns` is never used
+   --> crates/sr-physics/src/observe/stages.rs:150:4
+    |
+150 | fn burns(c: &Ctx, g: usize, fuel: usize) -> bool {
+    |    ^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-physics` (lib test) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 2.34s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 66 tests
+test observe::stages::tests::a_burn_stage_needs_the_largest_group_and_its_fuel ... ok
+test observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes ... ok
+test observe::stages::tests::a_core_collapses_only_past_m_ch_sb ... ok
+test observe::stages::tests::a_different_result_restarts_the_hold ... ok
+test observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf ... FAILED
+test observe::stages::tests::a_failed_star_is_settled ... ok
+test observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite ... ok
+test observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite ... ok
+test observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star ... ok
+test observe::stages::tests::a_frame_with_ignition_classifies_with_the_flag_on ... ok
+test observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf ... ok
+test observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse ... ok
+test observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_planetary_nebula_is_settled ... ok
+test observe::stages::tests::a_sink_makes_the_black_hole_before_the_neutron_star ... ok
+test observe::stages::tests::a_spinning_remnant_is_settled ... ok
+test observe::stages::tests::a_stage_shows_after_three_identical_results ... ok
+test observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core ... ok
+test observe::stages::tests::a_supernova_shows_before_the_neutron_star ... ok
+test observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen ... ok
+test observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_white_dwarf_is_settled ... ok
+test observe::stages::tests::a_white_dwarf_never_matches_the_neutron_star_row ... ok
+test observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass ... ok
+test observe::stages::tests::burn_rows_come_in_si_o_ne_c_order_on_a_tie ... ok
+test observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts ... ok
+test observe::stages::tests::core_collapse_and_supernova_fire_once_each_in_order ... ok
+test observe::stages::tests::core_collapse_and_supernova_show_at_once ... ok
+test observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite ... ok
+test observe::stages::tests::ignition_fires_once_and_the_flag_stays_on ... ok
+test observe::stages::tests::past_iron_core_no_burning_stage_shows_again ... ok
+test observe::stages::tests::row_black_hole_a_sink_inside ... ok
+test observe::stages::tests::row_collapsing ... ok
+test observe::stages::tests::row_core_collapse_n_fe_converting ... ok
+test observe::stages::tests::row_failed_star_only_when_never_ignited ... ok
+test observe::stages::tests::row_h_shell ... ok
+test observe::stages::tests::row_he_core ... ok
+test observe::stages::tests::row_he_shell ... ok
+test observe::stages::tests::row_iron_core ... ok
+test observe::stages::tests::row_neutron_star ... ok
+test observe::stages::tests::row_main_sequence ... FAILED
+test observe::stages::tests::row_planetary_nebula ... ok
+test observe::stages::tests::row_protostar_and_the_cloud ... ok
+test observe::stages::tests::row_supernova_inside_the_window_with_unbound_mass ... ok
+test observe::stages::tests::row_white_dwarf ... ok
+test observe::stages::tests::rows_si_o_ne_c_burn ... ok
+test observe::stages::tests::sink_formed_fires_once_per_object_and_events_are_per_object ... ok
+test observe::stages::tests::steps_back_reads_only_the_three_early_labels ... ok
+test observe::stages::tests::supernova_before_core_collapse ... ok
+test observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back ... ok
+test observe::stages::tests::the_burning_ladder_never_steps_down ... ok
+test observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell ... ok
+test observe::stages::tests::the_classifier_reads_no_rung_or_frame ... ok
+test observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times ... ok
+test observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star ... ok
+test observe::stages::tests::the_light_window_still_ignites_by_light ... ok
+test observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light ... FAILED
+test observe::stages::tests::the_neutron_star_shows_before_core_collapse ... ok
+test observe::stages::tests::the_rows_are_in_the_contracts_order ... ok
+test observe::stages::tests::the_shown_stage_never_steps_back ... ok
+test observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it ... ok
+test observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time ... ok
+test observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it ... ok
+test observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation ... ok
+test observe::stages::tests::the_supernova_needs_a_collapse_in_the_last_20_tu ... ok
+test observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction ... ok
+
+failures:
+
+---- observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf stdout ----
+
+thread 'observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf' (217817) panicked at crates/sr-physics/src/observe/stages.rs:1410:9:
+assertion `left == right` failed: d_c 0.8999: settled() alone, which it fails
+  left: Cloud
+ right: MainSequence
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- observe::stages::tests::row_main_sequence stdout ----
+
+thread 'observe::stages::tests::row_main_sequence' (217854) panicked at crates/sr-physics/src/observe/stages.rs:1630:9:
+assertion `left != right` failed: never ignited
+  left: MainSequence
+ right: MainSequence
+
+---- observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light stdout ----
+
+thread 'observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light' (217871) panicked at crates/sr-physics/src/observe/stages.rs:1661:9:
+assertion `left == right` failed: step 289, L_H 0.21 L
+  left: Cloud
+ right: MainSequence
+
+
+failures:
+    observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf
+    observe::stages::tests::row_main_sequence
+    observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light
+
+test result: FAILED. 63 passed; 3 failed; 0 ignored; 0 measured; 163 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-11T12:25:50-05:00 classify · plant settled-no-rotation · a fresh scratch copy of the tree
+planted settled-no-rotation: tests/plants/settled-no-rotation.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-11T12:25:51-05:00 classify · task M0-D254 · box laserax-ai :: bash tests/cpu.sh sr-physics observe::stages
+-- classify · exit=101 · 2.37 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-phgyi7a_/arm14/crates/sr-physics)
+    Finished `release` profile [optimized] target(s) in 2.32s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 66 tests
+test observe::stages::tests::a_burn_stage_needs_the_largest_group_and_its_fuel ... ok
+test observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes ... ok
+test observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf ... ok
+test observe::stages::tests::a_core_collapses_only_past_m_ch_sb ... ok
+test observe::stages::tests::a_failed_star_is_settled ... ok
+test observe::stages::tests::a_different_result_restarts_the_hold ... ok
+test observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite ... ok
+test observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite ... ok
+test observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star ... ok
+test observe::stages::tests::a_frame_with_ignition_classifies_with_the_flag_on ... ok
+test observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf ... ok
+test observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse ... ok
+test observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_planetary_nebula_is_settled ... ok
+test observe::stages::tests::a_sink_makes_the_black_hole_before_the_neutron_star ... ok
+test observe::stages::tests::a_stage_shows_after_three_identical_results ... ok
+test observe::stages::tests::a_spinning_remnant_is_settled ... FAILED
+test observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core ... ok
+test observe::stages::tests::a_supernova_shows_before_the_neutron_star ... ok
+test observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen ... ok
+test observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_white_dwarf_is_settled ... ok
+test observe::stages::tests::a_white_dwarf_never_matches_the_neutron_star_row ... ok
+test observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass ... ok
+test observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts ... ok
+test observe::stages::tests::core_collapse_and_supernova_fire_once_each_in_order ... ok
+test observe::stages::tests::core_collapse_and_supernova_show_at_once ... ok
+test observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite ... ok
+test observe::stages::tests::ignition_fires_once_and_the_flag_stays_on ... ok
+test observe::stages::tests::past_iron_core_no_burning_stage_shows_again ... ok
+test observe::stages::tests::row_black_hole_a_sink_inside ... ok
+test observe::stages::tests::burn_rows_come_in_si_o_ne_c_order_on_a_tie ... ok
+test observe::stages::tests::row_collapsing ... ok
+test observe::stages::tests::row_core_collapse_n_fe_converting ... ok
+test observe::stages::tests::row_failed_star_only_when_never_ignited ... ok
+test observe::stages::tests::row_h_shell ... ok
+test observe::stages::tests::row_he_core ... ok
+test observe::stages::tests::row_he_shell ... ok
+test observe::stages::tests::supernova_before_core_collapse ... ok
+test observe::stages::tests::the_burning_ladder_never_steps_down ... ok
+test observe::stages::tests::the_supernova_needs_a_collapse_in_the_last_20_tu ... ok
+test observe::stages::tests::row_iron_core ... ok
+test observe::stages::tests::row_main_sequence ... ok
+test observe::stages::tests::row_protostar_and_the_cloud ... ok
+test observe::stages::tests::row_white_dwarf ... ok
+test observe::stages::tests::rows_si_o_ne_c_burn ... ok
+test observe::stages::tests::sink_formed_fires_once_per_object_and_events_are_per_object ... ok
+test observe::stages::tests::the_shown_stage_never_steps_back ... ok
+test observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star ... ok
+test observe::stages::tests::the_rows_are_in_the_contracts_order ... ok
+test observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time ... ok
+test observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back ... ok
+test observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light ... ok
+test observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell ... ok
+test observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it ... ok
+test observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it ... ok
+test observe::stages::tests::the_neutron_star_shows_before_core_collapse ... ok
+test observe::stages::tests::the_light_window_still_ignites_by_light ... ok
+test observe::stages::tests::row_neutron_star ... ok
+test observe::stages::tests::row_supernova_inside_the_window_with_unbound_mass ... ok
+test observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction ... ok
+test observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times ... ok
+test observe::stages::tests::row_planetary_nebula ... ok
+test observe::stages::tests::the_classifier_reads_no_rung_or_frame ... ok
+test observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation ... ok
+test observe::stages::tests::steps_back_reads_only_the_three_early_labels ... ok
+
+failures:
+
+---- observe::stages::tests::a_spinning_remnant_is_settled stdout ----
+
+thread 'observe::stages::tests::a_spinning_remnant_is_settled' (218045) panicked at crates/sr-physics/src/observe/stages.rs:1338:9:
+assertion `left == right` failed: 2(P + K_t)/|W| 0.934 at d_c 0.89
+  left: IronCore
+ right: WhiteDwarf
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    observe::stages::tests::a_spinning_remnant_is_settled
+
+test result: FAILED. 65 passed; 1 failed; 0 ignored; 0 measured; 163 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-11T12:25:54-05:00 classify · plant hold-tau-dyn · a fresh scratch copy of the tree
+planted hold-tau-dyn: tests/plants/hold-tau-dyn.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-11T12:25:55-05:00 classify · task M0-D254 · box laserax-ai :: bash tests/cpu.sh sr-physics observe::stages
+-- classify · exit=101 · 2.42 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-phgyi7a_/arm15/crates/sr-physics)
+    Finished `release` profile [optimized] target(s) in 2.34s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 66 tests
+test observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes ... ok
+test observe::stages::tests::a_burn_stage_needs_the_largest_group_and_its_fuel ... ok
+test observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf ... ok
+test observe::stages::tests::a_different_result_restarts_the_hold ... ok
+test observe::stages::tests::a_core_collapses_only_past_m_ch_sb ... ok
+test observe::stages::tests::a_failed_star_is_settled ... ok
+test observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite ... ok
+test observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite ... ok
+test observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star ... ok
+test observe::stages::tests::a_frame_with_ignition_classifies_with_the_flag_on ... ok
+test observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf ... ok
+test observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse ... ok
+test observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_planetary_nebula_is_settled ... ok
+test observe::stages::tests::a_sink_makes_the_black_hole_before_the_neutron_star ... ok
+test observe::stages::tests::a_spinning_remnant_is_settled ... ok
+test observe::stages::tests::a_stage_shows_after_three_identical_results ... ok
+test observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core ... ok
+test observe::stages::tests::a_supernova_shows_before_the_neutron_star ... ok
+test observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen ... ok
+test observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_white_dwarf_is_settled ... ok
+test observe::stages::tests::a_white_dwarf_never_matches_the_neutron_star_row ... ok
+test observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass ... ok
+test observe::stages::tests::burn_rows_come_in_si_o_ne_c_order_on_a_tie ... ok
+test observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts ... ok
+test observe::stages::tests::core_collapse_and_supernova_fire_once_each_in_order ... ok
+test observe::stages::tests::core_collapse_and_supernova_show_at_once ... ok
+test observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite ... ok
+test observe::stages::tests::ignition_fires_once_and_the_flag_stays_on ... ok
+test observe::stages::tests::past_iron_core_no_burning_stage_shows_again ... ok
+test observe::stages::tests::row_black_hole_a_sink_inside ... ok
+test observe::stages::tests::row_collapsing ... ok
+test observe::stages::tests::row_core_collapse_n_fe_converting ... ok
+test observe::stages::tests::row_failed_star_only_when_never_ignited ... ok
+test observe::stages::tests::row_h_shell ... ok
+test observe::stages::tests::row_he_core ... ok
+test observe::stages::tests::row_he_shell ... ok
+test observe::stages::tests::row_iron_core ... ok
+test observe::stages::tests::row_main_sequence ... ok
+test observe::stages::tests::row_neutron_star ... ok
+test observe::stages::tests::row_planetary_nebula ... ok
+test observe::stages::tests::row_protostar_and_the_cloud ... ok
+test observe::stages::tests::row_supernova_inside_the_window_with_unbound_mass ... ok
+test observe::stages::tests::row_white_dwarf ... ok
+test observe::stages::tests::rows_si_o_ne_c_burn ... ok
+test observe::stages::tests::sink_formed_fires_once_per_object_and_events_are_per_object ... ok
+test observe::stages::tests::steps_back_reads_only_the_three_early_labels ... ok
+test observe::stages::tests::supernova_before_core_collapse ... ok
+test observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back ... ok
+test observe::stages::tests::the_burning_ladder_never_steps_down ... ok
+test observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell ... ok
+test observe::stages::tests::the_classifier_reads_no_rung_or_frame ... ok
+test observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times ... ok
+test observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star ... ok
+test observe::stages::tests::the_light_window_still_ignites_by_light ... ok
+test observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light ... ok
+test observe::stages::tests::the_neutron_star_shows_before_core_collapse ... ok
+test observe::stages::tests::the_rows_are_in_the_contracts_order ... ok
+test observe::stages::tests::the_shown_stage_never_steps_back ... ok
+test observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it ... ok
+test observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it ... ok
+test observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation ... ok
+test observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time ... FAILED
+test observe::stages::tests::the_supernova_needs_a_collapse_in_the_last_20_tu ... ok
+test observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction ... ok
+
+failures:
+
+---- observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time stdout ----
+
+thread 'observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time' (218384) panicked at crates/sr-physics/src/observe/stages.rs:2020:9:
+assertion `left == right` failed: 20 τ_deg = 8.8 t.u.: the 10 t.u. floor
+  left: 760.346
+ right: 10.0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time
+
+test result: FAILED. 65 passed; 1 failed; 0 ignored; 0 measured; 163 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-11T12:25:57-05:00 classify · plant white-dwarf-virial-only · a fresh scratch copy of the tree
+planted white-dwarf-virial-only: tests/plants/white-dwarf-virial-only.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-11T12:25:58-05:00 classify · task M0-D254 · box laserax-ai :: bash tests/cpu.sh sr-physics observe::stages
+-- classify · exit=101 · 2.47 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-phgyi7a_/arm16/crates/sr-physics)
+warning: constant `DEGENERATE_AT_REST` is never used
+   --> crates/sr-physics/src/observe/stages.rs:177:7
+    |
+177 | const DEGENERATE_AT_REST: f64 = 0.9;
+    |       ^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `degenerate_at_rest` is never used
+   --> crates/sr-physics/src/observe/stages.rs:183:4
+    |
+183 | fn degenerate_at_rest(c: &Ctx) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^
+
+warning: `sr-physics` (lib test) generated 2 warnings
+    Finished `release` profile [optimized] target(s) in 2.37s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 66 tests
+test observe::stages::tests::a_burn_stage_needs_the_largest_group_and_its_fuel ... ok
+test observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes ... ok
+test observe::stages::tests::a_core_collapses_only_past_m_ch_sb ... ok
+test observe::stages::tests::a_different_result_restarts_the_hold ... ok
+test observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf ... FAILED
+test observe::stages::tests::a_failed_star_is_settled ... ok
+test observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite ... ok
+test observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite ... ok
+test observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star ... ok
+test observe::stages::tests::a_frame_with_ignition_classifies_with_the_flag_on ... ok
+test observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf ... ok
+test observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse ... ok
+test observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_planetary_nebula_is_settled ... ok
+test observe::stages::tests::a_sink_makes_the_black_hole_before_the_neutron_star ... ok
+test observe::stages::tests::a_spinning_remnant_is_settled ... ok
+test observe::stages::tests::a_stage_shows_after_three_identical_results ... ok
+test observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core ... ok
+test observe::stages::tests::a_supernova_shows_before_the_neutron_star ... ok
+test observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen ... ok
+test observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_white_dwarf_is_settled ... ok
+test observe::stages::tests::a_white_dwarf_never_matches_the_neutron_star_row ... ok
+test observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass ... ok
+test observe::stages::tests::burn_rows_come_in_si_o_ne_c_order_on_a_tie ... ok
+test observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts ... ok
+test observe::stages::tests::core_collapse_and_supernova_fire_once_each_in_order ... ok
+test observe::stages::tests::core_collapse_and_supernova_show_at_once ... ok
+test observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite ... ok
+test observe::stages::tests::ignition_fires_once_and_the_flag_stays_on ... ok
+test observe::stages::tests::past_iron_core_no_burning_stage_shows_again ... ok
+test observe::stages::tests::row_black_hole_a_sink_inside ... ok
+test observe::stages::tests::row_collapsing ... ok
+test observe::stages::tests::row_core_collapse_n_fe_converting ... ok
+test observe::stages::tests::row_failed_star_only_when_never_ignited ... ok
+test observe::stages::tests::row_h_shell ... ok
+test observe::stages::tests::row_he_core ... ok
+test observe::stages::tests::row_he_shell ... ok
+test observe::stages::tests::row_iron_core ... ok
+test observe::stages::tests::row_main_sequence ... ok
+test observe::stages::tests::row_neutron_star ... ok
+test observe::stages::tests::row_planetary_nebula ... ok
+test observe::stages::tests::row_protostar_and_the_cloud ... ok
+test observe::stages::tests::row_supernova_inside_the_window_with_unbound_mass ... ok
+test observe::stages::tests::row_white_dwarf ... ok
+test observe::stages::tests::rows_si_o_ne_c_burn ... ok
+test observe::stages::tests::sink_formed_fires_once_per_object_and_events_are_per_object ... ok
+test observe::stages::tests::steps_back_reads_only_the_three_early_labels ... ok
+test observe::stages::tests::supernova_before_core_collapse ... ok
+test observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back ... ok
+test observe::stages::tests::the_burning_ladder_never_steps_down ... ok
+test observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell ... ok
+test observe::stages::tests::the_classifier_reads_no_rung_or_frame ... ok
+test observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times ... ok
+test observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star ... ok
+test observe::stages::tests::the_light_window_still_ignites_by_light ... ok
+test observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light ... ok
+test observe::stages::tests::the_neutron_star_shows_before_core_collapse ... ok
+test observe::stages::tests::the_rows_are_in_the_contracts_order ... ok
+test observe::stages::tests::the_shown_stage_never_steps_back ... ok
+test observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it ... ok
+test observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it ... ok
+test observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time ... ok
+test observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation ... ok
+test observe::stages::tests::the_supernova_needs_a_collapse_in_the_last_20_tu ... ok
+test observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction ... ok
+
+failures:
+
+---- observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf stdout ----
+
+thread 'observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf' (218536) panicked at crates/sr-physics/src/observe/stages.rs:1406:9:
+assertion `left == right` failed: d_c 0.99994, |v_r| 0.043 √(GM/R), 2(P + K_t)/|W| 0.779
+  left: MainSequence
+ right: WhiteDwarf
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf
+
+test result: FAILED. 65 passed; 1 failed; 0 ignored; 0 measured; 163 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-11T12:26:01-05:00 classify · plant burn-rows-whole-object · a fresh scratch copy of the tree
+planted burn-rows-whole-object: tests/plants/burn-rows-whole-object.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-11T12:26:02-05:00 classify · task M0-D254 · box laserax-ai :: bash tests/cpu.sh sr-physics observe::stages
+-- classify · exit=101 · 2.42 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-phgyi7a_/arm17/crates/sr-physics)
+    Finished `release` profile [optimized] target(s) in 2.33s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 66 tests
+test observe::stages::tests::a_burn_stage_needs_the_largest_group_and_its_fuel ... ok
+test observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes ... ok
+test observe::stages::tests::a_core_collapses_only_past_m_ch_sb ... ok
+test observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf ... ok
+test observe::stages::tests::a_different_result_restarts_the_hold ... ok
+test observe::stages::tests::a_failed_star_is_settled ... ok
+test observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite ... ok
+test observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite ... ok
+test observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star ... ok
+test observe::stages::tests::a_frame_with_ignition_classifies_with_the_flag_on ... ok
+test observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf ... ok
+test observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse ... ok
+test observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_planetary_nebula_is_settled ... ok
+test observe::stages::tests::a_sink_makes_the_black_hole_before_the_neutron_star ... ok
+test observe::stages::tests::a_spinning_remnant_is_settled ... ok
+test observe::stages::tests::a_stage_shows_after_three_identical_results ... ok
+test observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core ... ok
+test observe::stages::tests::a_supernova_shows_before_the_neutron_star ... ok
+test observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen ... ok
+test observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_white_dwarf_is_settled ... ok
+test observe::stages::tests::a_white_dwarf_never_matches_the_neutron_star_row ... ok
+test observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass ... ok
+test observe::stages::tests::burn_rows_come_in_si_o_ne_c_order_on_a_tie ... ok
+test observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts ... ok
+test observe::stages::tests::core_collapse_and_supernova_fire_once_each_in_order ... ok
+test observe::stages::tests::core_collapse_and_supernova_show_at_once ... ok
+test observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite ... ok
+test observe::stages::tests::ignition_fires_once_and_the_flag_stays_on ... ok
+test observe::stages::tests::past_iron_core_no_burning_stage_shows_again ... ok
+test observe::stages::tests::row_black_hole_a_sink_inside ... ok
+test observe::stages::tests::row_collapsing ... ok
+test observe::stages::tests::row_core_collapse_n_fe_converting ... ok
+test observe::stages::tests::row_failed_star_only_when_never_ignited ... ok
+test observe::stages::tests::row_h_shell ... ok
+test observe::stages::tests::row_he_core ... ok
+test observe::stages::tests::row_he_shell ... ok
+test observe::stages::tests::row_iron_core ... FAILED
+test observe::stages::tests::row_main_sequence ... ok
+test observe::stages::tests::row_neutron_star ... ok
+test observe::stages::tests::row_planetary_nebula ... ok
+test observe::stages::tests::row_protostar_and_the_cloud ... ok
+test observe::stages::tests::row_supernova_inside_the_window_with_unbound_mass ... ok
+test observe::stages::tests::row_white_dwarf ... ok
+test observe::stages::tests::rows_si_o_ne_c_burn ... ok
+test observe::stages::tests::sink_formed_fires_once_per_object_and_events_are_per_object ... ok
+test observe::stages::tests::steps_back_reads_only_the_three_early_labels ... ok
+test observe::stages::tests::supernova_before_core_collapse ... ok
+test observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back ... ok
+test observe::stages::tests::the_burning_ladder_never_steps_down ... ok
+test observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell ... FAILED
+test observe::stages::tests::the_classifier_reads_no_rung_or_frame ... ok
+test observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times ... ok
+test observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star ... ok
+test observe::stages::tests::the_light_window_still_ignites_by_light ... ok
+test observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light ... ok
+test observe::stages::tests::the_neutron_star_shows_before_core_collapse ... ok
+test observe::stages::tests::the_rows_are_in_the_contracts_order ... ok
+test observe::stages::tests::the_shown_stage_never_steps_back ... ok
+test observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it ... ok
+test observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it ... ok
+test observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time ... ok
+test observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation ... ok
+test observe::stages::tests::the_supernova_needs_a_collapse_in_the_last_20_tu ... ok
+test observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction ... ok
+
+failures:
+
+---- observe::stages::tests::row_iron_core stdout ----
+
+thread 'observe::stages::tests::row_iron_core' (218843) panicked at crates/sr-physics/src/observe/stages.rs:1501:9:
+assertion `left == right` failed: silicon lit at c, its fuel at 10⁻³
+  left: IronCore
+ right: SiBurn
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell stdout ----
+
+thread 'observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell' (218856) panicked at crates/sr-physics/src/observe/stages.rs:1523:9:
+assertion `left == right` failed
+  left: HeShell
+ right: OBurn
+
+
+failures:
+    observe::stages::tests::row_iron_core
+    observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell
+
+test result: FAILED. 64 passed; 2 failed; 0 ignored; 0 measured; 163 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-11T12:26:04-05:00 classify · plant white-dwarf-centre-x-n · a fresh scratch copy of the tree
+planted white-dwarf-centre-x-n: tests/plants/white-dwarf-centre-x-n.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-11T12:26:06-05:00 classify · task M0-D254 · box laserax-ai :: bash tests/cpu.sh sr-physics observe::stages
+-- classify · exit=101 · 2.37 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-phgyi7a_/arm18/crates/sr-physics)
+    Finished `release` profile [optimized] target(s) in 2.33s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 66 tests
+test observe::stages::tests::a_burn_stage_needs_the_largest_group_and_its_fuel ... ok
+test observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes ... ok
+test observe::stages::tests::a_core_collapses_only_past_m_ch_sb ... ok
+test observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf ... ok
+test observe::stages::tests::a_different_result_restarts_the_hold ... ok
+test observe::stages::tests::a_failed_star_is_settled ... ok
+test observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite ... ok
+test observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite ... ok
+test observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star ... ok
+test observe::stages::tests::a_frame_with_ignition_classifies_with_the_flag_on ... ok
+test observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf ... ok
+test observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse ... ok
+test observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_planetary_nebula_is_settled ... ok
+test observe::stages::tests::a_sink_makes_the_black_hole_before_the_neutron_star ... ok
+test observe::stages::tests::a_spinning_remnant_is_settled ... ok
+test observe::stages::tests::a_stage_shows_after_three_identical_results ... ok
+test observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core ... ok
+test observe::stages::tests::a_supernova_shows_before_the_neutron_star ... ok
+test observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen ... ok
+test observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_white_dwarf_is_settled ... ok
+test observe::stages::tests::a_white_dwarf_never_matches_the_neutron_star_row ... ok
+test observe::stages::tests::burn_rows_come_in_si_o_ne_c_order_on_a_tie ... ok
+test observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass ... FAILED
+test observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts ... ok
+test observe::stages::tests::core_collapse_and_supernova_fire_once_each_in_order ... ok
+test observe::stages::tests::core_collapse_and_supernova_show_at_once ... ok
+test observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite ... ok
+test observe::stages::tests::ignition_fires_once_and_the_flag_stays_on ... ok
+test observe::stages::tests::past_iron_core_no_burning_stage_shows_again ... ok
+test observe::stages::tests::row_black_hole_a_sink_inside ... ok
+test observe::stages::tests::row_collapsing ... ok
+test observe::stages::tests::row_core_collapse_n_fe_converting ... ok
+test observe::stages::tests::row_failed_star_only_when_never_ignited ... ok
+test observe::stages::tests::row_h_shell ... ok
+test observe::stages::tests::row_he_core ... ok
+test observe::stages::tests::row_he_shell ... ok
+test observe::stages::tests::row_iron_core ... ok
+test observe::stages::tests::row_main_sequence ... ok
+test observe::stages::tests::row_neutron_star ... ok
+test observe::stages::tests::row_planetary_nebula ... ok
+test observe::stages::tests::row_protostar_and_the_cloud ... ok
+test observe::stages::tests::row_supernova_inside_the_window_with_unbound_mass ... ok
+test observe::stages::tests::row_white_dwarf ... ok
+test observe::stages::tests::rows_si_o_ne_c_burn ... ok
+test observe::stages::tests::sink_formed_fires_once_per_object_and_events_are_per_object ... ok
+test observe::stages::tests::steps_back_reads_only_the_three_early_labels ... ok
+test observe::stages::tests::supernova_before_core_collapse ... ok
+test observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back ... ok
+test observe::stages::tests::the_burning_ladder_never_steps_down ... ok
+test observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell ... ok
+test observe::stages::tests::the_classifier_reads_no_rung_or_frame ... ok
+test observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times ... ok
+test observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star ... FAILED
+test observe::stages::tests::the_light_window_still_ignites_by_light ... ok
+test observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light ... ok
+test observe::stages::tests::the_neutron_star_shows_before_core_collapse ... ok
+test observe::stages::tests::the_rows_are_in_the_contracts_order ... ok
+test observe::stages::tests::the_shown_stage_never_steps_back ... ok
+test observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it ... ok
+test observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it ... ok
+test observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time ... ok
+test observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation ... ok
+test observe::stages::tests::the_supernova_needs_a_collapse_in_the_last_20_tu ... ok
+test observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction ... FAILED
+
+failures:
+
+---- observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass stdout ----
+
+thread 'observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass' (219037) panicked at crates/sr-physics/src/observe/stages.rs:954:9:
+assertion `left == right` failed: X̄_n 0.4999: the white dwarf's
+  left: HeShell
+ right: WhiteDwarf
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star stdout ----
+
+thread 'observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star' (219068) panicked at crates/sr-physics/src/observe/stages.rs:977:9:
+assertion `left == right` failed: step 63,500: X̄_n 0.4988
+  left: Some(HeShell)
+ right: Some(WhiteDwarf)
+
+---- observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction stdout ----
+
+thread 'observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction' (219079) panicked at crates/sr-physics/src/observe/stages.rs:924:9:
+assertion `left == right` failed: one neutron-rich cell at c does not refuse the remnant
+  left: HeShell
+ right: WhiteDwarf
+
+
+failures:
+    observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass
+    observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star
+    observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction
+
+test result: FAILED. 63 passed; 3 failed; 0 ignored; 0 measured; 163 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-11T12:26:08-05:00 classify · plant core-collapse-mass-only · a fresh scratch copy of the tree
+planted core-collapse-mass-only: tests/plants/core-collapse-mass-only.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-11T12:26:09-05:00 classify · task M0-D254 · box laserax-ai :: bash tests/cpu.sh sr-physics observe::stages
+-- classify · exit=101 · 2.37 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-phgyi7a_/arm19/crates/sr-physics)
+    Finished `release` profile [optimized] target(s) in 2.31s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 66 tests
+test observe::stages::tests::a_burn_stage_needs_the_largest_group_and_its_fuel ... ok
+test observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes ... ok
+test observe::stages::tests::a_core_collapses_only_past_m_ch_sb ... ok
+test observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf ... ok
+test observe::stages::tests::a_different_result_restarts_the_hold ... ok
+test observe::stages::tests::a_failed_star_is_settled ... ok
+test observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite ... ok
+test observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite ... ok
+test observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star ... ok
+test observe::stages::tests::a_frame_with_ignition_classifies_with_the_flag_on ... ok
+test observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf ... ok
+test observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse ... ok
+test observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_planetary_nebula_is_settled ... ok
+test observe::stages::tests::a_sink_makes_the_black_hole_before_the_neutron_star ... ok
+test observe::stages::tests::a_spinning_remnant_is_settled ... ok
+test observe::stages::tests::a_stage_shows_after_three_identical_results ... ok
+test observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core ... ok
+test observe::stages::tests::a_supernova_shows_before_the_neutron_star ... ok
+test observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen ... ok
+test observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_white_dwarf_is_settled ... ok
+test observe::stages::tests::a_white_dwarf_never_matches_the_neutron_star_row ... ok
+test observe::stages::tests::burn_rows_come_in_si_o_ne_c_order_on_a_tie ... ok
+test observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass ... FAILED
+test observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts ... ok
+test observe::stages::tests::core_collapse_and_supernova_fire_once_each_in_order ... ok
+test observe::stages::tests::core_collapse_and_supernova_show_at_once ... ok
+test observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite ... ok
+test observe::stages::tests::ignition_fires_once_and_the_flag_stays_on ... ok
+test observe::stages::tests::past_iron_core_no_burning_stage_shows_again ... ok
+test observe::stages::tests::row_black_hole_a_sink_inside ... ok
+test observe::stages::tests::row_collapsing ... ok
+test observe::stages::tests::row_core_collapse_n_fe_converting ... ok
+test observe::stages::tests::row_failed_star_only_when_never_ignited ... ok
+test observe::stages::tests::row_h_shell ... ok
+test observe::stages::tests::row_he_core ... ok
+test observe::stages::tests::row_he_shell ... ok
+test observe::stages::tests::row_iron_core ... ok
+test observe::stages::tests::row_main_sequence ... ok
+test observe::stages::tests::row_neutron_star ... ok
+test observe::stages::tests::row_planetary_nebula ... ok
+test observe::stages::tests::row_protostar_and_the_cloud ... ok
+test observe::stages::tests::row_supernova_inside_the_window_with_unbound_mass ... ok
+test observe::stages::tests::row_white_dwarf ... ok
+test observe::stages::tests::rows_si_o_ne_c_burn ... ok
+test observe::stages::tests::sink_formed_fires_once_per_object_and_events_are_per_object ... ok
+test observe::stages::tests::steps_back_reads_only_the_three_early_labels ... ok
+test observe::stages::tests::supernova_before_core_collapse ... ok
+test observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back ... ok
+test observe::stages::tests::the_burning_ladder_never_steps_down ... ok
+test observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell ... ok
+test observe::stages::tests::the_classifier_reads_no_rung_or_frame ... ok
+test observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times ... ok
+test observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star ... FAILED
+test observe::stages::tests::the_light_window_still_ignites_by_light ... ok
+test observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light ... ok
+test observe::stages::tests::the_neutron_star_shows_before_core_collapse ... ok
+test observe::stages::tests::the_rows_are_in_the_contracts_order ... ok
+test observe::stages::tests::the_shown_stage_never_steps_back ... ok
+test observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it ... ok
+test observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it ... ok
+test observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time ... ok
+test observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation ... ok
+test observe::stages::tests::the_supernova_needs_a_collapse_in_the_last_20_tu ... ok
+test observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction ... ok
+
+failures:
+
+---- observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass stdout ----
+
+thread 'observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass' (219328) panicked at crates/sr-physics/src/observe/stages.rs:950:9:
+assertion `left == right` failed: X̄_n 0.5018 under m_ch_sb, N_Fe idle: a collapsed core
+  left: HeShell
+ right: CoreCollapse
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star stdout ----
+
+thread 'observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star' (219359) panicked at crates/sr-physics/src/observe/stages.rs:979:9:
+assertion `left == right` failed
+  left: []
+ right: [CoreCollapse]
+
+
+failures:
+    observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass
+    observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star
+
+test result: FAILED. 64 passed; 2 failed; 0 ignored; 0 measured; 163 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-11T12:26:12-05:00 classify · plant core-collapse-x-n-rearmed · a fresh scratch copy of the tree
+planted core-collapse-x-n-rearmed: tests/plants/core-collapse-x-n-rearmed.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-11T12:26:13-05:00 classify · task M0-D254 · box laserax-ai :: bash tests/cpu.sh sr-physics observe::stages
+-- classify · exit=101 · 2.42 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-phgyi7a_/arm20/crates/sr-physics)
+    Finished `release` profile [optimized] target(s) in 2.34s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 66 tests
+test observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes ... ok
+test observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf ... ok
+test observe::stages::tests::a_burn_stage_needs_the_largest_group_and_its_fuel ... ok
+test observe::stages::tests::a_different_result_restarts_the_hold ... ok
+test observe::stages::tests::a_failed_star_is_settled ... ok
+test observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite ... ok
+test observe::stages::tests::a_core_collapses_only_past_m_ch_sb ... ok
+test observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite ... ok
+test observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star ... ok
+test observe::stages::tests::a_frame_with_ignition_classifies_with_the_flag_on ... ok
+test observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf ... ok
+test observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse ... ok
+test observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_planetary_nebula_is_settled ... ok
+test observe::stages::tests::a_sink_makes_the_black_hole_before_the_neutron_star ... ok
+test observe::stages::tests::a_spinning_remnant_is_settled ... ok
+test observe::stages::tests::a_stage_shows_after_three_identical_results ... ok
+test observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core ... ok
+test observe::stages::tests::a_supernova_shows_before_the_neutron_star ... ok
+test observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen ... ok
+test observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_white_dwarf_is_settled ... ok
+test observe::stages::tests::a_white_dwarf_never_matches_the_neutron_star_row ... ok
+test observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass ... FAILED
+test observe::stages::tests::burn_rows_come_in_si_o_ne_c_order_on_a_tie ... ok
+test observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts ... ok
+test observe::stages::tests::core_collapse_and_supernova_fire_once_each_in_order ... ok
+test observe::stages::tests::core_collapse_and_supernova_show_at_once ... ok
+test observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite ... ok
+test observe::stages::tests::ignition_fires_once_and_the_flag_stays_on ... ok
+test observe::stages::tests::past_iron_core_no_burning_stage_shows_again ... ok
+test observe::stages::tests::row_black_hole_a_sink_inside ... ok
+test observe::stages::tests::row_collapsing ... ok
+test observe::stages::tests::row_core_collapse_n_fe_converting ... ok
+test observe::stages::tests::row_failed_star_only_when_never_ignited ... ok
+test observe::stages::tests::row_h_shell ... ok
+test observe::stages::tests::row_he_core ... ok
+test observe::stages::tests::row_he_shell ... ok
+test observe::stages::tests::row_iron_core ... ok
+test observe::stages::tests::row_main_sequence ... ok
+test observe::stages::tests::row_neutron_star ... ok
+test observe::stages::tests::row_planetary_nebula ... ok
+test observe::stages::tests::row_protostar_and_the_cloud ... ok
+test observe::stages::tests::row_supernova_inside_the_window_with_unbound_mass ... ok
+test observe::stages::tests::row_white_dwarf ... ok
+test observe::stages::tests::rows_si_o_ne_c_burn ... ok
+test observe::stages::tests::sink_formed_fires_once_per_object_and_events_are_per_object ... ok
+test observe::stages::tests::steps_back_reads_only_the_three_early_labels ... ok
+test observe::stages::tests::supernova_before_core_collapse ... ok
+test observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back ... ok
+test observe::stages::tests::the_burning_ladder_never_steps_down ... ok
+test observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell ... ok
+test observe::stages::tests::the_classifier_reads_no_rung_or_frame ... ok
+test observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times ... ok
+test observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star ... ok
+test observe::stages::tests::the_light_window_still_ignites_by_light ... ok
+test observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light ... ok
+test observe::stages::tests::the_neutron_star_shows_before_core_collapse ... ok
+test observe::stages::tests::the_rows_are_in_the_contracts_order ... ok
+test observe::stages::tests::the_shown_stage_never_steps_back ... ok
+test observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it ... ok
+test observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it ... ok
+test observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time ... ok
+test observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation ... ok
+test observe::stages::tests::the_supernova_needs_a_collapse_in_the_last_20_tu ... ok
+test observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction ... ok
+
+failures:
+
+---- observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass stdout ----
+
+thread 'observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass' (219531) panicked at crates/sr-physics/src/observe/stages.rs:960:9:
+assertion `left != right` failed: after a collapse the X̄_n arm reads nothing
+  left: CoreCollapse
+ right: CoreCollapse
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass
+
+test result: FAILED. 65 passed; 1 failed; 0 ignored; 0 measured; 163 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-11T12:26:15-05:00 classify · plant iron-core-steps-back · a fresh scratch copy of the tree
+planted iron-core-steps-back: tests/plants/iron-core-steps-back.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-11T12:26:16-05:00 classify · task M0-D254 · box laserax-ai :: bash tests/cpu.sh sr-physics observe::stages
+-- classify · exit=101 · 2.42 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-phgyi7a_/arm21/crates/sr-physics)
+    Finished `release` profile [optimized] target(s) in 2.35s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 66 tests
+test observe::stages::tests::a_burn_stage_needs_the_largest_group_and_its_fuel ... ok
+test observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes ... ok
+test observe::stages::tests::a_core_collapses_only_past_m_ch_sb ... ok
+test observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf ... ok
+test observe::stages::tests::a_failed_star_is_settled ... ok
+test observe::stages::tests::a_different_result_restarts_the_hold ... ok
+test observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite ... ok
+test observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite ... ok
+test observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star ... ok
+test observe::stages::tests::a_frame_with_ignition_classifies_with_the_flag_on ... ok
+test observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf ... ok
+test observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse ... ok
+test observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_planetary_nebula_is_settled ... ok
+test observe::stages::tests::a_sink_makes_the_black_hole_before_the_neutron_star ... ok
+test observe::stages::tests::a_spinning_remnant_is_settled ... ok
+test observe::stages::tests::a_stage_shows_after_three_identical_results ... ok
+test observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core ... ok
+test observe::stages::tests::a_supernova_shows_before_the_neutron_star ... ok
+test observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen ... ok
+test observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_white_dwarf_is_settled ... ok
+test observe::stages::tests::a_white_dwarf_never_matches_the_neutron_star_row ... ok
+test observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass ... ok
+test observe::stages::tests::burn_rows_come_in_si_o_ne_c_order_on_a_tie ... ok
+test observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts ... ok
+test observe::stages::tests::core_collapse_and_supernova_fire_once_each_in_order ... ok
+test observe::stages::tests::core_collapse_and_supernova_show_at_once ... ok
+test observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite ... ok
+test observe::stages::tests::ignition_fires_once_and_the_flag_stays_on ... ok
+test observe::stages::tests::row_black_hole_a_sink_inside ... ok
+test observe::stages::tests::row_collapsing ... ok
+test observe::stages::tests::past_iron_core_no_burning_stage_shows_again ... FAILED
+test observe::stages::tests::row_core_collapse_n_fe_converting ... ok
+test observe::stages::tests::row_failed_star_only_when_never_ignited ... ok
+test observe::stages::tests::row_h_shell ... ok
+test observe::stages::tests::row_he_core ... ok
+test observe::stages::tests::row_he_shell ... ok
+test observe::stages::tests::row_iron_core ... ok
+test observe::stages::tests::row_main_sequence ... ok
+test observe::stages::tests::row_neutron_star ... ok
+test observe::stages::tests::row_planetary_nebula ... ok
+test observe::stages::tests::row_supernova_inside_the_window_with_unbound_mass ... ok
+test observe::stages::tests::row_protostar_and_the_cloud ... ok
+test observe::stages::tests::row_white_dwarf ... ok
+test observe::stages::tests::rows_si_o_ne_c_burn ... ok
+test observe::stages::tests::sink_formed_fires_once_per_object_and_events_are_per_object ... ok
+test observe::stages::tests::supernova_before_core_collapse ... ok
+test observe::stages::tests::steps_back_reads_only_the_three_early_labels ... ok
+test observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell ... ok
+test observe::stages::tests::the_burning_ladder_never_steps_down ... FAILED
+test observe::stages::tests::the_classifier_reads_no_rung_or_frame ... ok
+test observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times ... ok
+test observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back ... FAILED
+test observe::stages::tests::the_light_window_still_ignites_by_light ... ok
+test observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light ... ok
+test observe::stages::tests::the_neutron_star_shows_before_core_collapse ... ok
+test observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star ... ok
+test observe::stages::tests::the_rows_are_in_the_contracts_order ... ok
+test observe::stages::tests::the_shown_stage_never_steps_back ... ok
+test observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time ... ok
+test observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation ... ok
+test observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it ... ok
+test observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it ... ok
+test observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction ... ok
+test observe::stages::tests::the_supernova_needs_a_collapse_in_the_last_20_tu ... ok
+
+failures:
+
+---- observe::stages::tests::past_iron_core_no_burning_stage_shows_again stdout ----
+
+thread 'observe::stages::tests::past_iron_core_no_burning_stage_shows_again' (219756) panicked at crates/sr-physics/src/observe/stages.rs:1086:17:
+assertion `left == right` failed: SiBurn after IronCore
+  left: false
+ right: true
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- observe::stages::tests::the_burning_ladder_never_steps_down stdout ----
+
+thread 'observe::stages::tests::the_burning_ladder_never_steps_down' (219776) panicked at crates/sr-physics/src/observe/stages.rs:1205:9:
+assertion `left == right` failed: he_shell past iron_core (§0.5 [M0-D201])
+  left: Some(HeShell)
+ right: Some(IronCore)
+
+---- observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back stdout ----
+
+thread 'observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back' (219775) panicked at crates/sr-physics/src/observe/stages.rs:1256:9:
+assertion `left == right` failed: main_sequence's row past iron_core
+  left: Some(MainSequence)
+ right: Some(IronCore)
+
+
+failures:
+    observe::stages::tests::past_iron_core_no_burning_stage_shows_again
+    observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back
+    observe::stages::tests::the_burning_ladder_never_steps_down
+
+test result: FAILED. 63 passed; 3 failed; 0 ignored; 0 measured; 163 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-11T12:26:19-05:00 classify · plant burning-ladder-steps-down · a fresh scratch copy of the tree
+planted burning-ladder-steps-down: tests/plants/burning-ladder-steps-down.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-11T12:26:20-05:00 classify · task M0-D254 · box laserax-ai :: bash tests/cpu.sh sr-physics observe::stages
+-- classify · exit=101 · 2.42 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-phgyi7a_/arm22/crates/sr-physics)
+    Finished `release` profile [optimized] target(s) in 2.33s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 66 tests
+test observe::stages::tests::a_burn_stage_needs_the_largest_group_and_its_fuel ... ok
+test observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes ... ok
+test observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf ... ok
+test observe::stages::tests::a_core_collapses_only_past_m_ch_sb ... ok
+test observe::stages::tests::a_different_result_restarts_the_hold ... ok
+test observe::stages::tests::a_failed_star_is_settled ... ok
+test observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite ... ok
+test observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite ... ok
+test observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star ... ok
+test observe::stages::tests::a_frame_with_ignition_classifies_with_the_flag_on ... ok
+test observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf ... ok
+test observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse ... ok
+test observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_planetary_nebula_is_settled ... ok
+test observe::stages::tests::a_sink_makes_the_black_hole_before_the_neutron_star ... ok
+test observe::stages::tests::a_spinning_remnant_is_settled ... ok
+test observe::stages::tests::a_stage_shows_after_three_identical_results ... ok
+test observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core ... ok
+test observe::stages::tests::a_supernova_shows_before_the_neutron_star ... ok
+test observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen ... ok
+test observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_white_dwarf_is_settled ... ok
+test observe::stages::tests::a_white_dwarf_never_matches_the_neutron_star_row ... ok
+test observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass ... ok
+test observe::stages::tests::burn_rows_come_in_si_o_ne_c_order_on_a_tie ... ok
+test observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts ... ok
+test observe::stages::tests::core_collapse_and_supernova_fire_once_each_in_order ... ok
+test observe::stages::tests::core_collapse_and_supernova_show_at_once ... ok
+test observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite ... ok
+test observe::stages::tests::ignition_fires_once_and_the_flag_stays_on ... ok
+test observe::stages::tests::past_iron_core_no_burning_stage_shows_again ... ok
+test observe::stages::tests::row_black_hole_a_sink_inside ... ok
+test observe::stages::tests::row_collapsing ... ok
+test observe::stages::tests::row_core_collapse_n_fe_converting ... ok
+test observe::stages::tests::row_failed_star_only_when_never_ignited ... ok
+test observe::stages::tests::row_h_shell ... ok
+test observe::stages::tests::row_he_core ... ok
+test observe::stages::tests::row_he_shell ... ok
+test observe::stages::tests::row_iron_core ... ok
+test observe::stages::tests::row_main_sequence ... ok
+test observe::stages::tests::row_neutron_star ... ok
+test observe::stages::tests::row_planetary_nebula ... ok
+test observe::stages::tests::row_protostar_and_the_cloud ... ok
+test observe::stages::tests::row_supernova_inside_the_window_with_unbound_mass ... ok
+test observe::stages::tests::row_white_dwarf ... ok
+test observe::stages::tests::rows_si_o_ne_c_burn ... ok
+test observe::stages::tests::sink_formed_fires_once_per_object_and_events_are_per_object ... ok
+test observe::stages::tests::steps_back_reads_only_the_three_early_labels ... ok
+test observe::stages::tests::supernova_before_core_collapse ... ok
+test observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back ... FAILED
+test observe::stages::tests::the_burning_ladder_never_steps_down ... FAILED
+test observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell ... ok
+test observe::stages::tests::the_classifier_reads_no_rung_or_frame ... ok
+test observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times ... ok
+test observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star ... ok
+test observe::stages::tests::the_light_window_still_ignites_by_light ... ok
+test observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light ... ok
+test observe::stages::tests::the_neutron_star_shows_before_core_collapse ... ok
+test observe::stages::tests::the_rows_are_in_the_contracts_order ... ok
+test observe::stages::tests::the_shown_stage_never_steps_back ... ok
+test observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it ... ok
+test observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it ... ok
+test observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time ... ok
+test observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation ... ok
+test observe::stages::tests::the_supernova_needs_a_collapse_in_the_last_20_tu ... ok
+test observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction ... ok
+
+failures:
+
+---- observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back stdout ----
+
+thread 'observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back' (220046) panicked at crates/sr-physics/src/observe/stages.rs:1236:9:
+assertion `left == right` failed: the display still holds he_core
+  left: Some(MainSequence)
+ right: Some(HeCore)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- observe::stages::tests::the_burning_ladder_never_steps_down stdout ----
+
+thread 'observe::stages::tests::the_burning_ladder_never_steps_down' (220047) panicked at crates/sr-physics/src/observe/stages.rs:1165:17:
+assertion `left == right` failed: MainSequence after HShell
+  left: false
+ right: true
+
+
+failures:
+    observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back
+    observe::stages::tests::the_burning_ladder_never_steps_down
+
+test result: FAILED. 64 passed; 2 failed; 0 ignored; 0 measured; 163 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-11T12:26:22-05:00 classify · plant clock-follows-shown · a fresh scratch copy of the tree
+planted clock-follows-shown: tests/plants/clock-follows-shown.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-11T12:26:24-05:00 classify · task M0-D254 · box laserax-ai :: bash tests/cpu.sh sr-physics observe::stages
+-- classify · exit=101 · 2.37 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-phgyi7a_/arm23/crates/sr-physics)
+    Finished `release` profile [optimized] target(s) in 2.30s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 66 tests
+test observe::stages::tests::a_burn_stage_needs_the_largest_group_and_its_fuel ... ok
+test observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes ... ok
+test observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf ... ok
+test observe::stages::tests::a_core_collapses_only_past_m_ch_sb ... ok
+test observe::stages::tests::a_different_result_restarts_the_hold ... ok
+test observe::stages::tests::a_failed_star_is_settled ... ok
+test observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite ... ok
+test observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite ... ok
+test observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star ... ok
+test observe::stages::tests::a_frame_with_ignition_classifies_with_the_flag_on ... ok
+test observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf ... ok
+test observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse ... ok
+test observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_planetary_nebula_is_settled ... ok
+test observe::stages::tests::a_sink_makes_the_black_hole_before_the_neutron_star ... ok
+test observe::stages::tests::a_spinning_remnant_is_settled ... ok
+test observe::stages::tests::a_stage_shows_after_three_identical_results ... ok
+test observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core ... ok
+test observe::stages::tests::a_supernova_shows_before_the_neutron_star ... ok
+test observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen ... ok
+test observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_white_dwarf_is_settled ... ok
+test observe::stages::tests::a_white_dwarf_never_matches_the_neutron_star_row ... ok
+test observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass ... ok
+test observe::stages::tests::burn_rows_come_in_si_o_ne_c_order_on_a_tie ... ok
+test observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts ... ok
+test observe::stages::tests::core_collapse_and_supernova_fire_once_each_in_order ... ok
+test observe::stages::tests::core_collapse_and_supernova_show_at_once ... ok
+test observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite ... ok
+test observe::stages::tests::ignition_fires_once_and_the_flag_stays_on ... ok
+test observe::stages::tests::past_iron_core_no_burning_stage_shows_again ... ok
+test observe::stages::tests::row_black_hole_a_sink_inside ... ok
+test observe::stages::tests::row_collapsing ... ok
+test observe::stages::tests::row_core_collapse_n_fe_converting ... ok
+test observe::stages::tests::row_failed_star_only_when_never_ignited ... ok
+test observe::stages::tests::row_h_shell ... ok
+test observe::stages::tests::row_he_core ... ok
+test observe::stages::tests::row_he_shell ... ok
+test observe::stages::tests::row_iron_core ... ok
+test observe::stages::tests::row_main_sequence ... ok
+test observe::stages::tests::row_neutron_star ... ok
+test observe::stages::tests::row_planetary_nebula ... ok
+test observe::stages::tests::row_protostar_and_the_cloud ... ok
+test observe::stages::tests::row_supernova_inside_the_window_with_unbound_mass ... ok
+test observe::stages::tests::row_white_dwarf ... ok
+test observe::stages::tests::rows_si_o_ne_c_burn ... ok
+test observe::stages::tests::sink_formed_fires_once_per_object_and_events_are_per_object ... ok
+test observe::stages::tests::steps_back_reads_only_the_three_early_labels ... ok
+test observe::stages::tests::supernova_before_core_collapse ... ok
+test observe::stages::tests::the_burning_ladder_never_steps_down ... ok
+test observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back ... FAILED
+test observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell ... ok
+test observe::stages::tests::the_classifier_reads_no_rung_or_frame ... ok
+test observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times ... ok
+test observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star ... ok
+test observe::stages::tests::the_light_window_still_ignites_by_light ... ok
+test observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light ... ok
+test observe::stages::tests::the_neutron_star_shows_before_core_collapse ... ok
+test observe::stages::tests::the_rows_are_in_the_contracts_order ... ok
+test observe::stages::tests::the_shown_stage_never_steps_back ... ok
+test observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it ... ok
+test observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it ... ok
+test observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time ... ok
+test observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation ... ok
+test observe::stages::tests::the_supernova_needs_a_collapse_in_the_last_20_tu ... ok
+test observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction ... ok
+
+failures:
+
+---- observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back stdout ----
+
+thread 'observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back' (220275) panicked at crates/sr-physics/src/observe/stages.rs:1237:9:
+assertion `left == right` failed: 3 frames: the clock banks the hydrogen that burns
+  left: Some(HeCore)
+ right: Some(MainSequence)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back
+
+test result: FAILED. 65 passed; 1 failed; 0 ignored; 0 measured; 163 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-11T12:26:26-05:00 classify · plant white-dwarf-hydrogen-unread · a fresh scratch copy of the tree
+planted white-dwarf-hydrogen-unread: tests/plants/white-dwarf-hydrogen-unread.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-11T12:26:27-05:00 classify · task M0-D254 · box laserax-ai :: bash tests/cpu.sh sr-physics observe::stages
+-- classify · exit=101 · 2.37 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-phgyi7a_/arm24/crates/sr-physics)
+warning: function `hydrogen_burnt` is never used
+   --> crates/sr-physics/src/observe/stages.rs:172:4
+    |
+172 | fn hydrogen_burnt(c: &Ctx) -> bool {
+    |    ^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-physics` (lib test) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 2.31s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 66 tests
+test observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes ... ok
+test observe::stages::tests::a_burn_stage_needs_the_largest_group_and_its_fuel ... ok
+test observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf ... ok
+test observe::stages::tests::a_different_result_restarts_the_hold ... ok
+test observe::stages::tests::a_failed_star_is_settled ... ok
+test observe::stages::tests::a_core_collapses_only_past_m_ch_sb ... ok
+test observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite ... ok
+test observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite ... ok
+test observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star ... ok
+test observe::stages::tests::a_frame_with_ignition_classifies_with_the_flag_on ... ok
+test observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf ... ok
+test observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse ... ok
+test observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_planetary_nebula_is_settled ... ok
+test observe::stages::tests::a_sink_makes_the_black_hole_before_the_neutron_star ... ok
+test observe::stages::tests::a_spinning_remnant_is_settled ... ok
+test observe::stages::tests::a_stage_shows_after_three_identical_results ... ok
+test observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core ... ok
+test observe::stages::tests::a_supernova_shows_before_the_neutron_star ... ok
+test observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen ... FAILED
+test observe::stages::tests::a_white_dwarf_is_settled ... ok
+test observe::stages::tests::a_white_dwarf_never_matches_the_neutron_star_row ... ok
+test observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass ... ok
+test observe::stages::tests::burn_rows_come_in_si_o_ne_c_order_on_a_tie ... ok
+test observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts ... ok
+test observe::stages::tests::core_collapse_and_supernova_fire_once_each_in_order ... ok
+test observe::stages::tests::core_collapse_and_supernova_show_at_once ... ok
+test observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite ... ok
+test observe::stages::tests::ignition_fires_once_and_the_flag_stays_on ... ok
+test observe::stages::tests::past_iron_core_no_burning_stage_shows_again ... ok
+test observe::stages::tests::row_black_hole_a_sink_inside ... ok
+test observe::stages::tests::row_collapsing ... ok
+test observe::stages::tests::row_core_collapse_n_fe_converting ... ok
+test observe::stages::tests::row_failed_star_only_when_never_ignited ... ok
+test observe::stages::tests::row_h_shell ... ok
+test observe::stages::tests::row_he_core ... ok
+test observe::stages::tests::row_he_shell ... ok
+test observe::stages::tests::row_iron_core ... ok
+test observe::stages::tests::row_main_sequence ... ok
+test observe::stages::tests::row_neutron_star ... ok
+test observe::stages::tests::row_planetary_nebula ... ok
+test observe::stages::tests::row_protostar_and_the_cloud ... ok
+test observe::stages::tests::row_supernova_inside_the_window_with_unbound_mass ... ok
+test observe::stages::tests::row_white_dwarf ... ok
+test observe::stages::tests::rows_si_o_ne_c_burn ... ok
+test observe::stages::tests::sink_formed_fires_once_per_object_and_events_are_per_object ... ok
+test observe::stages::tests::steps_back_reads_only_the_three_early_labels ... ok
+test observe::stages::tests::supernova_before_core_collapse ... ok
+test observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back ... ok
+test observe::stages::tests::the_burning_ladder_never_steps_down ... ok
+test observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell ... ok
+test observe::stages::tests::the_classifier_reads_no_rung_or_frame ... ok
+test observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times ... ok
+test observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star ... ok
+test observe::stages::tests::the_light_window_still_ignites_by_light ... ok
+test observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light ... ok
+test observe::stages::tests::the_neutron_star_shows_before_core_collapse ... ok
+test observe::stages::tests::the_rows_are_in_the_contracts_order ... ok
+test observe::stages::tests::the_shown_stage_never_steps_back ... ok
+test observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it ... ok
+test observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it ... ok
+test observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time ... ok
+test observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation ... ok
+test observe::stages::tests::the_supernova_needs_a_collapse_in_the_last_20_tu ... ok
+test observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction ... ok
+
+failures:
+
+---- observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen stdout ----
+
+thread 'observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen' (220568) panicked at crates/sr-physics/src/observe/stages.rs:1371:9:
+assertion `left != right` failed: X_H,c 0.7318 of 0.7346: its hydrogen unburnt
+  left: WhiteDwarf
+ right: WhiteDwarf
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen
+
+test result: FAILED. 65 passed; 1 failed; 0 ignored; 0 measured; 163 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-11T12:26:30-05:00 classify · plant remnant-steps-back-to-iron · a fresh scratch copy of the tree
+planted remnant-steps-back-to-iron: tests/plants/remnant-steps-back-to-iron.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-11T12:26:31-05:00 classify · task M0-D254 · box laserax-ai :: bash tests/cpu.sh sr-physics observe::stages
+-- classify · exit=101 · 2.42 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-phgyi7a_/arm25/crates/sr-physics)
+    Finished `release` profile [optimized] target(s) in 2.32s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 66 tests
+test observe::stages::tests::a_burn_stage_needs_the_largest_group_and_its_fuel ... ok
+test observe::stages::tests::a_different_result_restarts_the_hold ... ok
+test observe::stages::tests::a_compact_remnant_at_rest_is_a_white_dwarf ... ok
+test observe::stages::tests::a_core_collapses_only_past_m_ch_sb ... ok
+test observe::stages::tests::a_centre_neutronized_inside_one_frame_still_collapses_then_explodes ... ok
+test observe::stages::tests::a_failed_star_is_settled ... ok
+test observe::stages::tests::a_flash_burning_under_a_tenth_does_not_ignite ... ok
+test observe::stages::tests::a_flash_inside_a_dark_cloud_does_not_ignite ... ok
+test observe::stages::tests::a_flashed_centre_ignites_by_its_burnt_fuel_and_its_core_is_no_failed_star ... ok
+test observe::stages::tests::a_frame_with_ignition_classifies_with_the_flag_on ... ok
+test observe::stages::tests::a_heavy_stars_flashed_iron_core_is_no_white_dwarf ... ok
+test observe::stages::tests::a_neutron_star_needs_a_passed_core_collapse ... ok
+test observe::stages::tests::a_planetary_nebula_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_planetary_nebula_is_settled ... ok
+test observe::stages::tests::a_sink_makes_the_black_hole_before_the_neutron_star ... ok
+test observe::stages::tests::a_spinning_remnant_is_settled ... ok
+test observe::stages::tests::a_stage_shows_after_three_identical_results ... ok
+test observe::stages::tests::a_supernova_shows_before_the_neutron_star ... ok
+test observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core ... FAILED
+test observe::stages::tests::a_white_dwarf_has_burnt_its_hydrogen ... ok
+test observe::stages::tests::a_white_dwarf_holds_at_most_m_ch_sb ... ok
+test observe::stages::tests::a_white_dwarf_is_settled ... ok
+test observe::stages::tests::a_white_dwarf_never_matches_the_neutron_star_row ... ok
+test observe::stages::tests::an_object_half_neutrons_is_a_collapsed_core_whatever_its_mass ... ok
+test observe::stages::tests::burn_rows_come_in_si_o_ne_c_order_on_a_tie ... ok
+test observe::stages::tests::collapsing_and_protostar_do_not_overlap_so_the_table_order_is_the_contracts ... ok
+test observe::stages::tests::core_collapse_and_supernova_fire_once_each_in_order ... ok
+test observe::stages::tests::core_collapse_and_supernova_show_at_once ... ok
+test observe::stages::tests::hydrogen_gone_without_burning_does_not_ignite ... ok
+test observe::stages::tests::ignition_fires_once_and_the_flag_stays_on ... ok
+test observe::stages::tests::past_iron_core_no_burning_stage_shows_again ... FAILED
+test observe::stages::tests::row_black_hole_a_sink_inside ... ok
+test observe::stages::tests::row_collapsing ... ok
+test observe::stages::tests::row_core_collapse_n_fe_converting ... ok
+test observe::stages::tests::row_failed_star_only_when_never_ignited ... ok
+test observe::stages::tests::row_h_shell ... ok
+test observe::stages::tests::row_he_core ... ok
+test observe::stages::tests::row_he_shell ... ok
+test observe::stages::tests::row_iron_core ... ok
+test observe::stages::tests::row_main_sequence ... ok
+test observe::stages::tests::row_neutron_star ... ok
+test observe::stages::tests::row_planetary_nebula ... ok
+test observe::stages::tests::row_protostar_and_the_cloud ... ok
+test observe::stages::tests::row_supernova_inside_the_window_with_unbound_mass ... ok
+test observe::stages::tests::row_white_dwarf ... ok
+test observe::stages::tests::rows_si_o_ne_c_burn ... ok
+test observe::stages::tests::sink_formed_fires_once_per_object_and_events_are_per_object ... ok
+test observe::stages::tests::steps_back_reads_only_the_three_early_labels ... ok
+test observe::stages::tests::supernova_before_core_collapse ... ok
+test observe::stages::tests::the_age_clock_banks_the_stage_the_ladder_holds_back ... ok
+test observe::stages::tests::the_burning_ladder_never_steps_down ... ok
+test observe::stages::tests::the_burning_rows_read_the_centre_under_a_brighter_shell ... ok
+test observe::stages::tests::the_classifier_reads_no_rung_or_frame ... ok
+test observe::stages::tests::the_ending_hold_is_ten_tu_or_twenty_dynamical_times ... ok
+test observe::stages::tests::the_erased_remnant_collapses_once_then_ends_a_neutron_star ... ok
+test observe::stages::tests::the_light_window_still_ignites_by_light ... ok
+test observe::stages::tests::the_main_sequence_reads_its_burning_not_its_light ... ok
+test observe::stages::tests::the_neutron_star_shows_before_core_collapse ... ok
+test observe::stages::tests::the_rows_are_in_the_contracts_order ... ok
+test observe::stages::tests::the_shown_stage_never_steps_back ... ok
+test observe::stages::tests::the_snapshot_carries_the_furthest_early_stage_and_reads_one_without_it ... ok
+test observe::stages::tests::the_snapshot_round_trips_the_history_and_refuses_one_without_it ... ok
+test observe::stages::tests::the_spun_up_remnant_holds_for_its_degenerate_centre_s_time ... ok
+test observe::stages::tests::the_sun_like_s_false_white_dwarf_has_no_rotation ... ok
+test observe::stages::tests::the_supernova_needs_a_collapse_in_the_last_20_tu ... ok
+test observe::stages::tests::the_white_dwarf_row_reads_the_whole_object_s_neutron_fraction ... ok
+
+failures:
+
+---- observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core stdout ----
+
+thread 'observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core' (220826) panicked at crates/sr-physics/src/observe/stages.rs:1138:9:
+assertion `left == right` failed: iron_core's row after the white dwarf
+  left: Some(IronCore)
+ right: Some(WhiteDwarf)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- observe::stages::tests::past_iron_core_no_burning_stage_shows_again stdout ----
+
+thread 'observe::stages::tests::past_iron_core_no_burning_stage_shows_again' (220839) panicked at crates/sr-physics/src/observe/stages.rs:1086:17:
+assertion `left == right` failed: IronCore after CoreCollapse
+  left: false
+ right: true
+
+
+failures:
+    observe::stages::tests::a_stirred_white_dwarf_never_steps_back_to_its_iron_core
+    observe::stages::tests::past_iron_core_no_burning_stage_shows_again
+
+test result: FAILED. 64 passed; 2 failed; 0 ignored; 0 measured; 163 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+

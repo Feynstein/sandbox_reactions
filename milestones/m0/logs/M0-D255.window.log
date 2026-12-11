@@ -1,0 +1,36 @@
+window 2097154
+Window 2097154
+  Position: 0,0 (screen: 0)
+  Geometry: 1760x940
+p0_paused: {"adapter":"NVIDIA GeForce RTX 5090","fps":380.0,"frame":1425,"sim_time":16.99409943819046,"status":"ready","step":38}
+p1_brush_held_1s: {"adapter":"NVIDIA GeForce RTX 5090","fps":384.0,"frame":2333,"sim_time":16.99409943819046,"status":"ready","step":38}
+p2_brush_hover: {"adapter":"NVIDIA GeForce RTX 5090","fps":377.0,"frame":2935,"sim_time":16.99409943819046,"status":"ready","step":38}
+p3_heat_held_1s: {"adapter":"NVIDIA GeForce RTX 5090","fps":368.0,"frame":3821,"sim_time":16.99409943819046,"status":"ready","step":38}
+p4_still_paused: {"adapter":"NVIDIA GeForce RTX 5090","fps":369.0,"frame":4598,"sim_time":16.99409943819046,"status":"ready","step":38}
+done
+q0_paused: {"adapter":"NVIDIA GeForce RTX 5090","fps":330.0,"frame":1292,"sim_time":15.652460008859634,"status":"ready","step":35}
+q1_drop_paused: {"adapter":"NVIDIA GeForce RTX 5090","fps":361.0,"frame":1952,"sim_time":15.652460008859634,"status":"ready","step":35}
+q2_clear_dialog: {"adapter":"NVIDIA GeForce RTX 5090","fps":384.0,"frame":2424,"sim_time":15.652460008859634,"status":"ready","step":35}
+q3_cleared_paused: {"adapter":"NVIDIA GeForce RTX 5090","fps":334.0,"frame":3359,"sim_time":15.652460008859634,"status":"ready","step":35}
+done
+q0_paused: {"adapter":"NVIDIA GeForce RTX 5090","fps":342.0,"frame":1278,"sim_time":15.20524686574936,"status":"ready","step":34}
+q1_drop_paused: {"adapter":"NVIDIA GeForce RTX 5090","fps":331.0,"frame":1913,"sim_time":15.20524686574936,"status":"ready","step":34}
+q2_clear_dialog: {"adapter":"NVIDIA GeForce RTX 5090","fps":350.0,"frame":2343,"sim_time":15.20524686574936,"status":"ready","step":34}
+q3_cleared_paused: {"adapter":"NVIDIA GeForce RTX 5090","fps":368.0,"frame":3336,"sim_time":15.20524686574936,"status":"ready","step":34}
+done
+--- final build 2026-12-11T12:45:32-05:00
+window 2097154
+Window 2097154
+  Position: 0,0 (screen: 0)
+  Geometry: 1760x940
+p0_paused: {"adapter":"NVIDIA GeForce RTX 5090","fps":387.0,"frame":1448,"sim_time":16.99409943819046,"status":"ready","step":38}
+p1_brush_held_1s: {"adapter":"NVIDIA GeForce RTX 5090","fps":384.0,"frame":2371,"sim_time":16.99409943819046,"status":"ready","step":38}
+p2_brush_hover: {"adapter":"NVIDIA GeForce RTX 5090","fps":383.0,"frame":2985,"sim_time":16.99409943819046,"status":"ready","step":38}
+p3_heat_held_1s: {"adapter":"NVIDIA GeForce RTX 5090","fps":382.0,"frame":3898,"sim_time":16.99409943819046,"status":"ready","step":38}
+p4_still_paused: {"adapter":"NVIDIA GeForce RTX 5090","fps":365.0,"frame":4669,"sim_time":16.99409943819046,"status":"ready","step":38}
+done
+q0_paused: {"adapter":"NVIDIA GeForce RTX 5090","fps":348.0,"frame":1375,"sim_time":16.546886295080185,"status":"ready","step":37}
+q1_drop_paused: {"adapter":"NVIDIA GeForce RTX 5090","fps":354.0,"frame":2041,"sim_time":16.546886295080185,"status":"ready","step":37}
+q2_clear_dialog: {"adapter":"NVIDIA GeForce RTX 5090","fps":381.0,"frame":2511,"sim_time":16.546886295080185,"status":"ready","step":37}
+q3_cleared_paused: {"adapter":"NVIDIA GeForce RTX 5090","fps":372.0,"frame":3553,"sim_time":16.546886295080185,"status":"ready","step":37}
+done

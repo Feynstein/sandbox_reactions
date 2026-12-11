@@ -7,7 +7,11 @@
 //! each end. The band is closed: a mass exactly 10 % from a threshold is a close call.
 //!
 //! Once an object has *displayed* a remnant stage for [`stages::ending_hold`] t.u. — max(10 t.u., 20 τ_dyn), §0.5
-//! [M0-D78] — the readout shows that ending instead of the prediction ([`readout`]).
+//! [M0-D78] — the readout shows that ending instead of the prediction ([`Predictor::readout`]).
+//!
+//! The panel's line reads further than the engine's `ending` does (§0.5 [M0-D253], the lead: «Remnant names it»): from the
+//! supernova stage on it stops predicting from the falling mass ([`Predictor::shown_readout`]) — the supernova names the ending
+//! the mass at core collapse pointed to, a remnant stage names that remnant — and a star that has ignited is never a failed star.
 
 use super::stages::{ending_hold, Stage};
 use super::translate::{MassScale, TranslateError, MASS_SUNS};
@@ -92,6 +96,42 @@ pub struct Remnant {
     pub tau_dyn: f64,
 }
 
+/// What the panel knows of a star's shown stage (§0.5 [M0-D253]): the stage, for a remnant stage how long it has shown at the
+/// star's τ_dyn, and the mass the star had when it first showed core collapse (or the stage after it).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Shown {
+    pub stage: Option<Stage>,
+    pub held_t: f64,
+    pub tau_dyn: f64,
+    pub collapse_mass_sb: Option<f64>,
+}
+
+/// Whether a shown stage is one of a star that has ignited: every stage past the protostar's.
+fn ignited(stage: Stage) -> bool {
+    !matches!(stage, Stage::Cloud | Stage::Collapsing | Stage::Protostar | Stage::FailedStar)
+}
+
+/// `prediction` with each of its fates passed through `f`; a close call whose two fates meet reads as one sure fate.
+fn map_fates(prediction: Prediction, f: impl Fn(Fate) -> Fate) -> Prediction {
+    match prediction {
+        Prediction::Sure(a) => Prediction::Sure(f(a)),
+        Prediction::CloseCall(a, b) if f(a) == f(b) => Prediction::Sure(f(a)),
+        Prediction::CloseCall(a, b) => Prediction::CloseCall(f(a), f(b)),
+    }
+}
+
+impl Fate {
+    /// The fate a remnant's ending is, for the line that names the remnant while it settles (a neutron star is the supernova's).
+    fn of_ending(ending: Ending) -> Fate {
+        match ending {
+            Ending::FailedStar => Fate::FailedStar,
+            Ending::WhiteDwarf => Fate::WhiteDwarf,
+            Ending::NeutronStar => Fate::Supernova,
+            Ending::BlackHole => Fate::BlackHole,
+        }
+    }
+}
+
 /// The predictor: the mass scale and the three calibrated thresholds it cuts at.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Predictor {
@@ -153,6 +193,34 @@ impl Predictor {
             }
         }
         self.predict(mass_sb).map(Readout::Predicted)
+    }
+
+    /// What the panel's line shows (§0.5 [M0-D253]; §1.9.5 as the lead's «Remnant names it» reads it): a remnant stage names
+    /// its remnant — as an ending once it has held [`ending_hold`] t.u., before that as the fate that is its own; the supernova
+    /// stage names the ending the supernova leaves, read from the mass at core collapse and no more than a supernova (never a
+    /// white dwarf or a failed star); a star that has ignited never reads a failed star; every other stage reads the mass.
+    pub fn shown_readout(&self, mass_sb: f64, shown: Shown) -> Option<Readout> {
+        let Some(stage) = shown.stage else {
+            return self.predict(mass_sb).map(Readout::Predicted);
+        };
+        if let Some(ending) = Ending::of_stage(stage) {
+            let held = Remnant { stage, held_t: shown.held_t, tau_dyn: shown.tau_dyn };
+            return match self.readout(mass_sb, Some(held)) {
+                Some(Readout::Ended(e)) => Some(Readout::Ended(e)),
+                _ => Some(Readout::Predicted(Prediction::Sure(Fate::of_ending(ending)))),
+            };
+        }
+        if stage == Stage::Supernova {
+            let from = shown.collapse_mass_sb.unwrap_or(mass_sb);
+            let supernova_at_least = |f| if matches!(f, Fate::FailedStar | Fate::WhiteDwarf) { Fate::Supernova } else { f };
+            return self.predict(from).map(|p| Readout::Predicted(map_fates(p, supernova_at_least)));
+        }
+        let prediction = self.predict(mass_sb)?;
+        Some(Readout::Predicted(if ignited(stage) {
+            map_fates(prediction, |f| if f == Fate::FailedStar { Fate::WhiteDwarf } else { f })
+        } else {
+            prediction
+        }))
     }
 }
 
@@ -301,6 +369,77 @@ mod tests {
         ] {
             assert_eq!(p.readout(7_000.0, remnant(stage, 10.0, 0.1)), Some(Readout::Ended(ending)));
         }
+    }
+
+    fn shown(stage: Stage, held_t: f64, collapse_mass_sb: Option<f64>) -> Shown {
+        Shown { stage: Some(stage), held_t, tau_dyn: 0.1, collapse_mass_sb }
+    }
+
+    fn predicted(p: Prediction) -> Option<Readout> {
+        Some(Readout::Predicted(p))
+    }
+
+    // M0-D253 (the lead, «Remnant names it»): M_BH is 25 Suns, M_UP 8, M_IGN 0.08 on the synthetic ladder.
+
+    #[test]
+    fn a_remnant_stage_names_its_remnant_not_the_falling_mass() {
+        let p = predictor();
+        // M0-TW walk 1's Giant: a black hole while the ejecta leave and the mass falls from the black-hole band to the
+        // supernova's (33.6 → 16.3 Suns) — the line named «supernova, then a neutron star» under «Black hole».
+        for mass in [20_000.0, 10_500.0, 9_500.0, 7_000.0] {
+            assert_eq!(p.shown_readout(mass, shown(Stage::BlackHole, 3.0, Some(20_000.0))), predicted(Prediction::Sure(Fate::BlackHole)), "mass {mass}");
+        }
+        // The Massive: «white dwarf» under «Neutron star» at 4.02 Suns.
+        assert_eq!(p.shown_readout(2_500.0, shown(Stage::NeutronStar, 3.0, Some(5_200.0))), predicted(Prediction::Sure(Fate::Supernova)));
+        assert_eq!(p.shown_readout(2_500.0, shown(Stage::WhiteDwarf, 3.0, None)), predicted(Prediction::Sure(Fate::WhiteDwarf)));
+        assert_eq!(p.shown_readout(2_500.0, shown(Stage::FailedStar, 3.0, None)), predicted(Prediction::Sure(Fate::FailedStar)));
+        // The hold passed, the «Ending:» line as before.
+        assert_eq!(p.shown_readout(7_000.0, shown(Stage::BlackHole, 10.0, Some(20_000.0))), Some(Readout::Ended(Ending::BlackHole)));
+        assert_eq!(p.shown_readout(2_500.0, shown(Stage::NeutronStar, 10.0, Some(5_200.0))), Some(Readout::Ended(Ending::NeutronStar)));
+    }
+
+    #[test]
+    fn the_supernova_stage_names_the_ending_the_mass_at_core_collapse_pointed_to() {
+        let p = predictor();
+        // The Massive's «Fate: white dwarf» under «Supernova» from 5.52 Suns: the mass at core collapse (a close call between
+        // a white dwarf and a supernova, 5,200) read, a supernova happening so no white dwarf, and frozen against the falling mass.
+        for mass in [5_200.0, 4_500.0, 2_760.0] {
+            assert_eq!(p.shown_readout(mass, shown(Stage::Supernova, 0.0, Some(5_200.0))), predicted(Prediction::Sure(Fate::Supernova)), "mass {mass}");
+        }
+        // A heavy star's supernova names the black hole it leaves, and a close call to it keeps both.
+        assert_eq!(p.shown_readout(7_000.0, shown(Stage::Supernova, 0.0, Some(20_000.0))), predicted(Prediction::Sure(Fate::BlackHole)));
+        assert_eq!(
+            p.shown_readout(7_000.0, shown(Stage::Supernova, 0.0, Some(9_800.0))),
+            predicted(Prediction::CloseCall(Fate::Supernova, Fate::BlackHole))
+        );
+        // Without a mass kept, the mass now.
+        assert_eq!(p.shown_readout(7_000.0, shown(Stage::Supernova, 0.0, None)), predicted(Prediction::Sure(Fate::Supernova)));
+    }
+
+    #[test]
+    fn a_star_that_has_ignited_never_reads_a_failed_star() {
+        let p = predictor();
+        // The Sun-like's «Failed star (too light to ignite) or white dwarf (close call)» under «Supergiant: iron core» at 0.132 Suns.
+        for stage in [Stage::MainSequence, Stage::HShell, Stage::CBurn, Stage::IronCore, Stage::PlanetaryNebula, Stage::CoreCollapse] {
+            assert_eq!(p.shown_readout(105.0, shown(stage, 0.0, None)), predicted(Prediction::Sure(Fate::WhiteDwarf)), "{stage:?}: a close call");
+            assert_eq!(p.shown_readout(50.0, shown(stage, 0.0, None)), predicted(Prediction::Sure(Fate::WhiteDwarf)), "{stage:?}: a sure one");
+        }
+        // The stages before ignition, and no stage at all, read the mass as it is.
+        for stage in [Stage::Cloud, Stage::Collapsing, Stage::Protostar] {
+            assert_eq!(p.shown_readout(50.0, shown(stage, 0.0, None)), predicted(Prediction::Sure(Fate::FailedStar)), "{stage:?}");
+        }
+        assert_eq!(p.shown_readout(50.0, Shown { stage: None, held_t: 0.0, tau_dyn: 0.1, collapse_mass_sb: None }), predicted(Prediction::Sure(Fate::FailedStar)));
+        // The other fates are the mass's.
+        assert_eq!(p.shown_readout(7_000.0, shown(Stage::IronCore, 0.0, None)), predicted(Prediction::Sure(Fate::Supernova)));
+        assert_eq!(p.shown_readout(5_000.0, shown(Stage::IronCore, 0.0, None)), predicted(Prediction::CloseCall(Fate::WhiteDwarf, Fate::Supernova)));
+        assert_eq!(p.shown_readout(f64::NAN, shown(Stage::IronCore, 0.0, None)), None);
+    }
+
+    #[test]
+    fn the_engines_readout_is_the_old_one() {
+        // The engine's `ending` event and summary.json read `readout`, not the panel's line: no remnant names nothing before its hold.
+        let p = predictor();
+        assert_eq!(p.readout(7_000.0, remnant(Stage::BlackHole, 3.0, 0.1)), predicted(Prediction::Sure(Fate::Supernova)));
     }
 
     #[test]

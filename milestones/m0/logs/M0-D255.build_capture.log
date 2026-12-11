@@ -1,0 +1,9 @@
+build     2/0/0        2.38 s  GO
+capture   2/1/0       29.51 s  NO-GO
+logs: milestones/m0/logs/M0-D255.<scope>.log · record: loop_times.jsonl · tree bd1416a0b8c8+3a65d770aef4
+anchor: 180 path×scope entries moved by this run
+anchor: 346 paths checked · 568 skipped (5 classes) · 167 never checked · 2 stale · 0 unclassified · 0 owed · 515 covered of 1083 visible
+FAILED:
+  capture: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the world of drop-at is the same as star-heat-fit's: the drop at (80, 80) never reached the world · log milestones/m0/logs/M0-D255.capture.log
+verify: 4 passed, 1 failed, 0 skipped · 1/2 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 26.36 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 1.09->3.24
+=== NO-GO: capture: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the world of drop-at is the same as star-heat-fit's: the drop at (80, 80) never reached the world · log milestones/m0/logs/M0-D255.capture.log ===

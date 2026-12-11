@@ -136,8 +136,8 @@ but for `hover` and `select`.
   left click in the world drops it there** through `Sim::place` (the engine's `Edit::drop_preset`), and the click is spent — it reaches the
   preset or the brush, never both. A drop that does not fit shows `presets.no_room` for 3 s and **keeps the preset armed**; Esc (only Esc)
   disarms. The cloud's outline follows the cursor at `cloud_radius`'s radius, the engine's own (`scene::cloud_shape`, capped at 150 cells),
-  and agrees with the refusal. A drop while the clock is paused asks for one Step to show (M0-T84's flag; the engine takes the edit at the next
-  step's P0, as Clear does).
+  and agrees with the refusal. While the clock is paused every edit — a drop, the brush, Clear — lands in the next frame with no step
+  (`Step::apply_edits`, contract §0.5 [M0-D255], which retired M0-T84's one step); running, the engine takes it at the next step's P0.
 - **Views** (`Views`; M0-T91, in `ui_tools`): Glow (active at first), Heat, Element, Density — the four buttons, the active one `accent`, and F1–F4.
   A switch leaves the brush, the element and the size alone. The renderer draws `views.active()`.
 - **Display controls** (`ui/display.rs`; scope `ui_display`, M0-T127b; the renderer's side `Renderer::set_display` and `Display`, scopes `views`

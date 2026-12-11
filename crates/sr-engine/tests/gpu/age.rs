@@ -5,7 +5,12 @@
 //!   0.5 (the fuel painted back in: the clock's Δφ goes negative and is clamped, never subtracted), and later, when X_H,c first
 //!   falls under 0.3 on the burn that follows, 30 % of the mass erased from outside in (the mass changes the rate going forward,
 //!   never the age banked) — to its ending;
-//! - `sun`: the Sun-like preset, untouched, to its white dwarf.
+//! - `sun`: the Sun-like preset, untouched, to its white dwarf;
+//! - `iron` (M0-D256, the lead's case of 2026-12-11: «G-AGE gains an iron-into-the-core case»): the Sun-like preset under
+//!   scenes/age_iron.json — twenty radius-6 iron paints of 8 frames at the core when X_H,c first falls under 0.72, early on its
+//!   main sequence — run [`IRON_STEPS`] steps, graded for jumps from its first main-sequence tick: the iron dilutes the centre's hydrogen with nothing burned, and a clock that read
+//!   the abundance (§1.10.4 before §0.5 [M0-D256]) banked that fall as main-sequence age (M0-TW's walk, TW-W13: 467 million →
+//!   6.38 billion years). The fall must be [`DILUTE`] at least, else the case grades nothing about it.
 //!
 //! What a case reads, and from where (R12's one adapter): every progress tick's heaviest object — its tracker id, shown stage,
 //! sim time, mass, X_H,c and `age_years` (`Tick::star`) — and, for the Sun-like life, summary.json's `objects[until.object]`
@@ -62,6 +67,13 @@ const PAINT_RISE: f64 = 0.02;
 const ERASE_SHARE: f64 = 0.2;
 /// A mass moving this much (relative) between two ticks is an edit landing.
 const MOVED: f64 = 0.01;
+/// The iron must lower the centre's hydrogen by at least this within [`IRON_WINDOW`] ticks of landing (else the dilution the clock
+/// must not count never reached c).
+const DILUTE: f64 = 0.05;
+const IRON_WINDOW: usize = 64;
+/// The iron life's length: the paint lands near step 4,800 (X_H,c 0.725 at step 3,201 and 0.715 at 6,401 in M0-V16-r2's Sun-like
+/// life), then the diluted centre runs on some 2,000 steps — 8 minutes at 9,000 steps on the RTX 5090 (M0-D256), not the whole life.
+const IRON_STEPS: u64 = 7_000;
 
 /// One progress tick of the heaviest object.
 #[derive(Clone, Debug)]
@@ -100,14 +112,16 @@ struct Life {
     unbanked: Option<u64>,
 }
 
-/// The preset at `mass` run to its ending (with `edits` when given, in the world `edge`) on the physics adapter, summary.json kept.
-fn life(id: &str, preset: &str, mass: f64, edits: Option<&str>, edge: &str) -> Life {
+/// The preset at `mass` run to its ending or `max_steps` (with `edits` when given, in the world `edge`) on the physics adapter,
+/// summary.json kept.
+fn life(id: &str, preset: &str, mass: f64, edits: Option<&str>, edge: &str, max_steps: u64) -> Life {
     let scene = Scene::preset_mass(preset, mass, Default::default()).unwrap();
     let out = std::env::temp_dir().join(format!("sr-age-{}-{id}", std::process::id()));
     let _ = std::fs::remove_dir_all(&out);
     let out_dir = out.display().to_string();
     let label = format!("age:{id}");
-    let mut args: Vec<String> = ["--scene", &label, "--until", "ending", "--max-steps", "600000", "--out", &out_dir, "--edge", edge]
+    let cap = max_steps.to_string();
+    let mut args: Vec<String> = ["--scene", &label, "--until", "ending", "--max-steps", &cap, "--out", &out_dir, "--edge", edge]
         .map(String::from)
         .to_vec();
     if let Some(e) = edits {
@@ -428,6 +442,30 @@ fn grade_edits(samples: &[Sample]) -> Result<(f64, f64), String> {
     Ok((rise, share))
 }
 
+/// What the iron life's ticks say the paint did: it landed (the mass jumped up) on a tick the clock banked main_sequence, and the
+/// centre's hydrogen fell [`DILUTE`] at least within [`IRON_WINDOW`] ticks of it, on the same object. `Ok` is (the fall, the
+/// age before the paint, the age at the window's end).
+fn grade_iron(samples: &[Sample]) -> Result<(f64, f64, f64), String> {
+    let jump = samples
+        .windows(2)
+        .position(|p| p[0].id == p[1].id && p[1].mass > p[0].mass * (1.0 + MOVED))
+        .ok_or("no iron landed: the mass never jumped up between two ticks of one object (X_H,c never under 0.72, or P0 dropped the edit)")?;
+    let before = &samples[jump];
+    if before.banked != "main_sequence" {
+        return Err(format!("the iron landed at step {} on {}, not on the main sequence", samples[jump + 1].step, named(before)));
+    }
+    let window: Vec<&Sample> = samples[jump + 1..].iter().take_while(|s| s.id == before.id).take(IRON_WINDOW).collect();
+    let low = window.iter().map(|s| s.x_h_c).fold(f64::MAX, f64::min);
+    let fall = before.x_h_c - low;
+    if !(fall >= DILUTE) {
+        return Err(format!(
+            "the iron lowered X_H,c {fall:.4} (from {:.4} to at least {low:.4}), under {DILUTE}: the dilution never reached c — regenerate scenes/age_iron.json",
+            before.x_h_c
+        ));
+    }
+    Ok((fall, before.age, window.last().map_or(before.age, |s| s.age)))
+}
+
 fn calibration() -> Calibration {
     calibration::resolve(calibration::EMBEDDED, true).unwrap().expect("a calibration")
 }
@@ -437,7 +475,7 @@ fn touched() -> &'static Life {
     static LIFE: OnceLock<Life> = OnceLock::new();
     LIFE.get_or_init(|| {
         let cal = calibration();
-        let l = life("touch", "massive", cal.preset_mass_sb.massive, Some("age_touch.json"), "leave");
+        let l = life("touch", "massive", cal.preset_mass_sb.massive, Some("age_touch.json"), "leave", 600_000);
         println!("touch: {} steps, exit {}, {} ticks with an age, summary objects {}", l.steps, l.code, l.samples.len(), l.summary["objects"]);
         l
     })
@@ -667,6 +705,27 @@ fn graders_are_graded() {
         s.mass = 10000.0;
     }
     assert!(grade_edits(&shallow).unwrap_err().contains("took"), "accepted an erase of 9 %");
+
+    // The iron's grader: the paint lands on the main sequence (the mass up) and X_H,c falls 0.2 on the next ticks.
+    let mut iron: Vec<Sample> = (0..20).map(|i| sample(i + 1, 1, "main_sequence", 10.0 + i as f64, 9000.0, 0.72 - 0.0001 * i as f64)).collect();
+    iron.extend((20..60).map(|i| sample(i + 1, 1, "main_sequence", 10.0 + i as f64, 9800.0, 0.52 - 0.0001 * i as f64)));
+    let (fall, _, _) = grade_iron(&iron).expect("the right iron refused");
+    assert!(fall > 0.19, "the iron's fall read {fall}");
+    let mut no_iron = iron.clone();
+    for s in no_iron.iter_mut() {
+        s.mass = 9000.0;
+    }
+    assert!(grade_iron(&no_iron).unwrap_err().contains("no iron"), "accepted a life no iron landed in");
+    let mut no_fall = iron.clone();
+    for s in no_fall.iter_mut() {
+        s.x_h_c = 0.72;
+    }
+    assert!(grade_iron(&no_fall).unwrap_err().contains("never reached"), "accepted iron that never reached c");
+    let mut late = iron.clone();
+    for s in late.iter_mut() {
+        s.banked = "he_core".to_string();
+    }
+    assert!(grade_iron(&late).unwrap_err().contains("not on the main sequence"), "accepted iron painted off the main sequence");
     println!("graders graded on hand-made values");
 }
 
@@ -694,10 +753,28 @@ fn the_age_of_the_massive_star_never_falls_and_never_jumps_under_a_paint_and_an_
 fn the_sun_like_star_reaches_its_white_dwarf_reading_about_the_age_the_table_sums_to() {
     graders_are_graded();
     let cal = calibration();
-    let l = life("sun", "sun", cal.preset_mass_sb.sun, None, "leave");
+    let l = life("sun", "sun", cal.preset_mass_sb.sun, None, "leave", 600_000);
     grade_banked(&l).unwrap_or_else(|e| panic!("sun: {e}"));
     let (stages, _) = tally(&l.samples).unwrap_or_else(|e| panic!("sun: {e}"));
     println!("sun: {} steps, exit {}; each stage's share of the age: {}", l.steps, l.code, shares(&l.samples, &stages));
     let age = grade_sun(&l.summary, l.code).unwrap_or_else(|e| panic!("sun: {e}"));
     println!("sun: the white dwarf reads {age:.4e} years ({:.2} × {SUN_YEARS:.2e})", age / SUN_YEARS);
+}
+
+#[test]
+fn the_age_of_a_sun_like_star_with_iron_painted_into_its_centre_never_jumps() {
+    graders_are_graded();
+    let cal = calibration();
+    let l = life("iron", "sun", cal.preset_mass_sb.sun, Some("age_iron.json"), "leave", IRON_STEPS);
+    println!("iron: {} steps, exit {}, {} ticks with an age", l.steps, l.code, l.samples.len());
+    grade_banked(&l).unwrap_or_else(|e| panic!("iron: {e}"));
+    let (fall, before, after) = grade_iron(&l.samples).unwrap_or_else(|e| panic!("iron: {e}"));
+    println!("iron: X_H,c fell {fall:.3} with the iron; the age {before:.4e} → {after:.4e} years over the {IRON_WINDOW} ticks after it");
+    // Graded from the main sequence on: the iron's stage and what follows. The collapse before ignition is the untouched Sun-like's,
+    // which §5.4 does not grade for jumps (measured M0-D256: its collapsing visit reads 10.2 × its median at step 288 under the
+    // one-step chunks an unspent trigger forces).
+    let from = l.samples.iter().position(|s| s.banked == "main_sequence").unwrap_or_else(|| panic!("iron: no tick banks main_sequence"));
+    let graded = &l.samples[from..];
+    let stages = grade_series(graded).unwrap_or_else(|e| panic!("iron: {e}"));
+    println!("iron: graded from step {}; each stage's share of the age: {}", graded[0].step, shares(graded, &stages));
 }

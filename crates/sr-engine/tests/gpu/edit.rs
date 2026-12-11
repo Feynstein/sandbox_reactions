@@ -900,3 +900,171 @@ fn whole_steps_after_a_paint_on_an_older_dumps_zero_vacuum_stay_finite() {
     let g = run.edit_and_run(Edit::Paint { cell: [64, 64], radius: 8, species: SP_H }, [56, 56], [73, 73], "paint on Σ = 0 vacuum");
     assert!(close(g.added, brush_mass(&run, (64, 64), 8), 1e-4), "painted {}: the paint landed", g.added);
 }
+
+// M0-D255 (§0.5 [M0-D255]) — edits with no step, the paused clock's: `Step::apply_edits` records P0 alone (its re-fit,
+// Δt's re-reduction and P2's edit chain with it) and empties the queue. Walk 1 (reports/walk1.md TW-W6, W14): paused, a
+// brush held 1 s showed nothing, one Step then applied one frame's paint, and Heat's 1 s held came out ×1.57 once — the
+// queue's eight frames, the rest refused.
+
+/// The disk of the first whole-step case and its paint at (96, 96), outside the disk's box.
+const PAUSED_DISK: &str = r#"{"kind": "disk", "x": 32, "y": 32, "a": 10, "sigma_c": 0.5, "t": 1.0, "composition": {"H": 1.0}}"#;
+/// Frames of a held tool while paused: past the queue's [`MAX_EDITS`].
+const HELD_FRAMES: usize = 20;
+
+impl Whole {
+    /// `Step::apply_edits` in a submission of its own, waited for: whether it recorded.
+    fn apply(&self) -> bool {
+        let mut encoder = self.gpu.device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("edits") });
+        let applied = self.step.apply_edits(&mut encoder);
+        self.gpu.queue.submit([encoder.finish()]);
+        self.gpu.device.poll(wgpu::PollType::wait_indefinitely()).unwrap();
+        applied
+    }
+
+    /// The Δt record's sim time and steps begun, as bits — what a paused edit leaves alone.
+    fn clock(&self) -> [u64; 2] {
+        let d = self.bits().1;
+        [d[2], d[3]]
+    }
+}
+
+/// Paused, a paint lands at once and no step runs: the brush's cells hold the paint before any step, the sim time and the
+/// steps begun unchanged, the box holding it. The step after it then runs as the paint's own step would have (the twin,
+/// queued and stepped as before): every plane, the Δt record and the ledger's record bit for bit — the booking (painted,
+/// tools, edit_potential on φ of the edited state) and Δt's re-reduction (§0.5 [M0-D110]) done once, in the edit pass.
+#[test]
+fn a_paused_paint_lands_at_once_with_no_step_as_on_its_own_step() {
+    let scene = scene_128(PAUSED_DISK);
+    let (mut paused, mut stepped) = (Whole::new(&scene, false), Whole::new(&scene, false));
+    let paint = Edit::Paint { cell: [96, 96], radius: 8, species: SP_H };
+    paused.step();
+    stepped.step();
+    let (clock, before) = (paused.clock(), paused.state.readback(&paused.gpu.device, &paused.gpu.queue));
+    paused.step.queue_edit(&paused.gpu.queue, &paint).unwrap();
+    assert!(paused.apply(), "the paint applied with no step");
+    assert!(!paused.apply(), "a second call with nothing queued records nothing");
+    let after = paused.state.readback(&paused.gpu.device, &paused.gpu.queue);
+    let ds = paused.physics.get("paint_sigma").unwrap();
+    let (was, now) = (read(&before, paused.world, 96, 96).sigma, read(&after, paused.world, 96, 96).sigma);
+    assert!(close(now - was, ds, 1e-4), "the brush's centre Σ {was} → {now} before any step: + paint_sigma {ds}");
+    assert_eq!(paused.clock(), clock, "sim time and steps begun (bits) unchanged by the edit");
+    let b = paused.step.read_box(&paused.gpu.device, &paused.gpu.queue);
+    assert!(b.x0 <= 88 && b.y0 <= 88 && b.x0 + b.w >= 105 && b.y0 + b.h >= 105, "the box {b:?} holds the paint before any step");
+    paused.step();
+    stepped.step.queue_edit(&stepped.gpu.queue, &paint).unwrap();
+    stepped.step();
+    let ((p1, d1), (p0, d0)) = (paused.bits(), stepped.bits());
+    assert_eq!(d1, d0, "the Δt records (Δt_n, Δt_{{n+1}}, sim time, steps as bits) after the step");
+    if let Some(i) = p1.iter().zip(&p0).position(|(a, b)| a != b) {
+        let n = paused.world.cells();
+        panic!("cell {} channel {}: {:#x} painted while paused, {:#x} painted on its step", i % n, i / n, p1[i], p0[i]);
+    }
+    let (l1, l0) = (paused.ledger.last().unwrap(), stepped.ledger.last().unwrap());
+    println!(
+        "paused paint: painted {:.6e}, tools {:.6e}, edit_potential {:.6e}; on its step {:.6e}, {:.6e}, {:.6e}",
+        l1.mass.painted, l1.energy.tools, l1.energy.edit_potential, l0.mass.painted, l0.energy.tools, l0.energy.edit_potential
+    );
+    assert!(l1.energy.edit_potential != 0.0, "edit_potential booked");
+    assert_eq!(l1, l0, "the ledger's record after the step, every term");
+}
+
+/// Paused, a held tool lands every frame: Heat held [`HELD_FRAMES`] frames, each frame's edit applied with no step, none
+/// refused for a full queue, ε_th at the brush's centre × heat_factor^frames (§1.12), the clock unchanged.
+#[test]
+fn a_paused_held_tool_lands_every_frame_past_the_queues_eight() {
+    let mut run = Whole::new(&scene_128(PAUSED_DISK), false);
+    run.step();
+    let c = constants();
+    let (clock, before) = (run.clock(), run.state.readback(&run.gpu.device, &run.gpu.queue));
+    for frame in 0..HELD_FRAMES {
+        run.step.queue_edit(&run.gpu.queue, &Edit::Heat { cell: [32, 32], radius: 4 }).unwrap_or_else(|e| panic!("frame {frame}: {e}"));
+        assert!(run.apply(), "frame {frame}: the heat applied with no step");
+    }
+    let after = run.state.readback(&run.gpu.device, &run.gpu.queue);
+    let (was, now) = (eps_th(&c, &read(&before, run.world, 32, 32)), eps_th(&c, &read(&after, run.world, 32, 32)));
+    let want = c.get("heat_factor").powi(HELD_FRAMES as i32);
+    println!("paused heat held {HELD_FRAMES} frames: ε_th {was:.6e} → {now:.6e}, × {:.6} against × {want:.6}", now / was);
+    assert!(close(now / was, want, 1e-3), "ε_th × {} after {HELD_FRAMES} frames, against heat_factor^{HELD_FRAMES} = {want}", now / was);
+    assert_eq!(run.clock(), clock, "sim time and steps begun (bits) unchanged by the edits");
+}
+
+/// Paused, Clear empties the world at once: every cell the floor state (Σ_floor, at rest), the sinks' count 0, the clock
+/// unchanged — the world no longer draws the star until a step (TW-W14).
+#[test]
+fn a_paused_clear_empties_the_world_with_no_step() {
+    let mut run = Whole::new(&scene_128(PAUSED_DISK), false);
+    run.step();
+    let clock = run.clock();
+    run.step.queue_edit(&run.gpu.queue, &Edit::Clear).unwrap();
+    assert!(run.apply(), "the clear applied with no step");
+    let planes = run.state.readback(&run.gpu.device, &run.gpu.queue);
+    let (n, floor) = (run.world.cells(), run.physics.get("sigma_floor").unwrap() as f32);
+    for i in 0..n {
+        assert!(planes[i] == floor && planes[n + i] == 0.0 && planes[2 * n + i] == 0.0, "cell {i}: Σ {} (floor {floor}), mom ({}, {})", planes[i], planes[n + i], planes[2 * n + i]);
+    }
+    assert_eq!(run.clock(), clock, "sim time and steps begun (bits) unchanged by the clear");
+}
+
+/// The edits wait while a frame is unread — the state may not stand at a step's end (a step's P5 carried over, §0.5
+/// [M0-TJ4] (6)) — and land once it is read back.
+#[test]
+fn paused_edits_wait_for_the_last_frames_read_back() {
+    let mut run = Whole::new(&scene_128(PAUSED_DISK), false);
+    run.step();
+    let mut encoder = run.gpu.device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("frame") });
+    run.step.encode_frame(&FramePlan { steps: 1, slow_down: false }, &mut encoder);
+    run.gpu.queue.submit([encoder.finish()]);
+    run.step.queue_edit(&run.gpu.queue, &Edit::Paint { cell: [96, 96], radius: 8, species: SP_H }).unwrap();
+    assert!(!run.apply(), "refused while the frame is unread");
+    run.gpu.device.poll(wgpu::PollType::wait_indefinitely()).unwrap();
+    let reports = run.step.poll(&run.gpu.device);
+    assert_eq!(reports.len(), 1, "the frame read back");
+    assert!(!reports[0].carried, "the frame ended its step");
+    assert!(run.apply(), "applied once the frame is read back");
+    let planes = run.state.readback(&run.gpu.device, &run.gpu.queue);
+    assert!(read(&planes, run.world, 96, 96).sigma > run.physics.get("paint_sigma").unwrap() * 0.99, "the paint landed");
+}
+
+/// A step begun before the pause whose P5 carried over (§0.5 [M0-TJ4] (6), forced here with P5's fewest rounds a
+/// submission, 8): the edit waits — `apply_edits` refuses mid-step — and `end_carried_step` ends that step as a frame with
+/// no new step (the Δt record's sim time and steps begun unchanged: P1 took them when it began), then the edit lands with
+/// no step. Measured at M0-D255's first `capture` run: after the Massive preset's 768 forced steps the last frame left a step
+/// carried, and the paused drop never landed.
+#[test]
+fn a_paused_edit_behind_a_carried_step_ends_that_step_then_lands() {
+    use sr_engine::step::heat::MIN_ROUNDS;
+    let scene = std::fs::read_to_string(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../scenes/sun_disk.json")).unwrap();
+    let mut run = Whole::new(&scene, false);
+    run.step();
+    run.step.set_heat_rounds(Some(MIN_ROUNDS));
+    let frame = |run: &Whole, end: bool| {
+        let mut encoder = run.gpu.device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("frame") });
+        let recorded = if end {
+            run.step.end_carried_step(false, &mut encoder)
+        } else {
+            run.step.encode_frame(&FramePlan { steps: 1, slow_down: false }, &mut encoder);
+            true
+        };
+        run.gpu.queue.submit([encoder.finish()]);
+        run.gpu.device.poll(wgpu::PollType::wait_indefinitely()).unwrap();
+        recorded.then(|| run.step.poll(&run.gpu.device).pop().expect("the frame read back"))
+    };
+    let carried = (0..64).find(|_| frame(&run, false).unwrap().carried);
+    assert!(carried.is_some(), "no frame of 8 rounds left a step carried in 64 frames");
+    let clock = run.clock();
+    let cell = [40, 40];
+    run.step.queue_edit(&run.gpu.queue, &Edit::Paint { cell, radius: 4, species: SP_H }).unwrap();
+    let mut ended = 0;
+    while !run.apply() {
+        let report = frame(&run, true).expect("a carried step to end while the edit waits");
+        ended += 1;
+        assert!(ended < 64, "the carried step never ended");
+        assert_eq!(report.steps_run, u32::from(!report.carried), "a frame that ends the carried step runs no other");
+    }
+    let planes = run.state.readback(&run.gpu.device, &run.gpu.queue);
+    let sigma = read(&planes, run.world, cell[0], cell[1]).sigma;
+    println!("carried step ended in {ended} frame(s); the paint at {cell:?}: Σ {sigma:.4e}");
+    assert!(ended > 0, "the edit landed without ending the carried step");
+    assert!(sigma > run.physics.get("paint_sigma").unwrap() * 0.99, "the paint landed: Σ {sigma}");
+    assert_eq!(run.clock(), clock, "sim time and steps begun (bits) unchanged: the carried step had begun");
+}

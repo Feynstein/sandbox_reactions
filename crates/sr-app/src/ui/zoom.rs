@@ -97,6 +97,26 @@ impl Zoom {
         egui::Rect::from_min_size(min, size)
     }
 
+    /// The world's edge (M0-D251, §0.5): a line `width` thick round `image`, outside its cells (no cell covered), as the four
+    /// strips that make it — the top and bottom ones span the corners — each clipped to the viewport grown by `width`, the
+    /// ring the line stands in at z = 1. Zoomed in, the image covers the viewport, so a strip shows only where the view has
+    /// reached the world's edge; the rest are left out.
+    pub fn border(image: egui::Rect, viewport: egui::Rect, width: f32) -> Vec<egui::Rect> {
+        let wide = |min_x: f32, max_x: f32, min_y: f32, max_y: f32| egui::Rect::from_min_max(egui::pos2(min_x, min_y), egui::pos2(max_x, max_y));
+        let (o, i) = (image.expand(width), image);
+        let clip = viewport.expand(width);
+        [
+            wide(o.min.x, o.max.x, o.min.y, i.min.y),
+            wide(o.min.x, o.max.x, i.max.y, o.max.y),
+            wide(o.min.x, i.min.x, i.min.y, i.max.y),
+            wide(i.max.x, o.max.x, i.min.y, i.max.y),
+        ]
+        .into_iter()
+        .map(|strip| strip.intersect(clip))
+        .filter(|strip| strip.width() > 0.0 && strip.height() > 0.0)
+        .collect()
+    }
+
     /// The part of the world's image the viewport shows, as the texture's uv rectangle.
     pub fn uv(&self, viewport: egui::Rect, image: egui::Rect) -> egui::Rect {
         egui::Rect::from_min_max(
@@ -252,6 +272,47 @@ mod zoom_tests {
         assert_eq!(zoom.cell_at(egui::pos2(vp.min.x - 1.0, vp.min.y + 40.0), vp, world, 1.0), None);
         assert_eq!(zoom.cell_at(egui::pos2(vp.max.x, vp.min.y + 40.0), vp, world, 1.0), None);
         assert!(zoom.cell_at(vp.center(), vp, world, 1.0).is_some());
+    }
+
+    /// Whether the border line covers the pixel whose top-left corner is `px`.
+    fn border_covers(strips: &[egui::Rect], px: egui::Pos2) -> bool {
+        let centre = px + egui::vec2(0.5, 0.5);
+        strips.iter().any(|strip| strip.contains(centre))
+    }
+
+    #[test]
+    fn the_world_has_a_one_pixel_edge_line_outside_its_cells() {
+        let (world, vp, _) = view();
+        // z = 1: a ring round the world, every pixel of it, none of the world's own.
+        let zoom = Zoom::home(world);
+        let strips = Zoom::border(zoom.image(vp, world, 1.0), vp, 1.0);
+        assert_eq!(strips.len(), 4);
+        for (x, y) in [(vp.min.x - 1.0, vp.min.y - 1.0), (vp.min.x - 1.0, vp.center().y), (vp.max.x, vp.center().y), (vp.center().x, vp.min.y - 1.0), (vp.center().x, vp.max.y), (vp.max.x, vp.max.y)] {
+            assert!(border_covers(&strips, egui::pos2(x, y)), "({x}, {y}) is on the line");
+        }
+        for pos in [vp.min, vp.max - egui::vec2(1.0, 1.0), vp.center(), egui::pos2(vp.min.x - 2.0, vp.center().y), egui::pos2(vp.center().x, vp.max.y + 1.0)] {
+            assert!(!border_covers(&strips, pos), "{pos:?} is not on the line");
+        }
+        // z = 8 at the world's top-left corner: the line is on the top and the left, out of the cells, and none else shows.
+        let mut zoom = Zoom::home(world);
+        zoom.step(7, vp.min, vp, world);
+        zoom.pan(egui::vec2(1e6, 1e6), vp, world);
+        let image = zoom.image(vp, world, 1.0);
+        assert_eq!(image.min, vp.min);
+        let strips = Zoom::border(image, vp, 1.0);
+        assert_eq!(strips.len(), 2, "{strips:?}");
+        assert!(border_covers(&strips, egui::pos2(vp.min.x - 1.0, vp.center().y)));
+        assert!(border_covers(&strips, egui::pos2(vp.center().x, vp.min.y - 1.0)));
+        assert!(!border_covers(&strips, vp.center()) && !border_covers(&strips, vp.min));
+        assert!(!border_covers(&strips, egui::pos2(vp.max.x, vp.center().y)));
+        // Panned off the edges, nothing shows; at the far corner the bottom and the right do.
+        zoom.pan(egui::vec2(-300.0, -300.0), vp, world);
+        assert!(Zoom::border(zoom.image(vp, world, 1.0), vp, 1.0).is_empty());
+        zoom.pan(egui::vec2(-1e6, -1e6), vp, world);
+        let strips = Zoom::border(zoom.image(vp, world, 1.0), vp, 1.0);
+        assert!(border_covers(&strips, egui::pos2(vp.max.x, vp.center().y)));
+        assert!(border_covers(&strips, egui::pos2(vp.center().x, vp.max.y)));
+        assert!(!border_covers(&strips, vp.max - egui::vec2(1.0, 1.0)));
     }
 
     #[test]

@@ -1,0 +1,38 @@
+latch     7/0/0       24.61 s  GO
+logs: milestones/m0/logs/M0-D252.<scope>.log · record: loop_times.jsonl · tree bd1416a0b8c8+083bce95b886
+anchor: 133 path×scope entries moved by this run
+anchor: 502 paths checked · 566 skipped (5 classes) · 0 never checked · 10 stale · 0 unclassified · 0 owed · 512 covered of 1078 visible
+verify: 7 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 24.70 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 2.81->2.62
+=== GO ===
+an driver=NVIDIA
+k = 1: FrameReport { steps_run: 1, advanced: 0.44721362, sim_time: 0.44721361994743347, dt: 0.44721362, dt_next: 0.44721362, steps: 1, latch_fired: Some(1), carried: false, cost: None }, box-sized hook dispatches run 1
+k = 15: FrameReport { steps_run: 15, advanced: 6.7082043, sim_time: 6.708204299211502, dt: 0.44721362, dt_next: 0.44721362, steps: 15, latch_fired: Some(15), carried: false, cost: None }, box-sized hook dispatches run 15
+k = 40: FrameReport { steps_run: 40, advanced: 17.888538, sim_time: 17.88854479789734, dt: 0.44721362, dt_next: 0.44721362, steps: 40, latch_fired: Some(40), carried: false, cost: None }, box-sized hook dispatches run 40
+ok
+test latch::an_edit_flagged_on_the_step_the_latch_fires_refits_the_box_once_then_nothing_runs ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+edit flagged, latch at the frame's step 1: FrameReport { steps_run: 1, advanced: 0.44721362, sim_time: 1.7888544797897339, dt: 0.44721362, dt_next: 0.44721362, steps: 4, latch_fired: Some(1), carried: false, cost: None }, box BoxReport { x0: 88, y0: 40, w: 32, h: 32, fft: [64, 64], from_step: 3, fits: 3, tiles: [4, 4, 1], cells: [4, 1, 1] }
+ok
+test latch::poll_never_waits_and_reports_each_frame_once_in_order ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+0 report(s) on the first poll after submit; [FrameReport { steps_run: 20, advanced: 8.944271, sim_time: 8.94427239894867, dt: 0.44721362, dt_next: 0.44721362, steps: 20, latch_fired: None, carried: false, cost: None }, FrameReport { steps_run: 11, advanced: 4.9193497, sim_time: 13.863622218370438, dt: 0.44721362, dt_next: 0.44721362, steps: 31, latch_fired: Some(11), carried: false, cost: None }]
+ok
+test latch::the_latch_cuts_the_frame_at_the_first_n_fe_step_and_the_next_runs_at_a_tenth_with_the_banner ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+frames 40, cut at frame 1: Trace { planned: 121, steps_run: 29, latch_fired: Some(29), rung_value: inf, banner: None, steps_begun: 21430 }, steps run before it 1; planned [1, 121, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1]
+ok
+test latch::the_latch_re_arms_only_after_1_tu_without_a_set ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+Δt of the start 0.44721362
+frame 0, hook (4, 5, 1): FrameReport { steps_run: 5, advanced: 2.236068, sim_time: 2.2360680997371674, dt: 0.44721362, dt_next: 0.44721362, steps: 5, latch_fired: Some(5), carried: false, cost: None }
+frame 1, hook (6, 45, 2): FrameReport { steps_run: 40, advanced: 17.888538, sim_time: 20.124612897634506, dt: 0.44721362, dt_next: 0.44721362, steps: 45, latch_fired: None, carried: false, cost: None }
+frame 2, hook (46, 50, 3): FrameReport { steps_run: 5, advanced: 2.236068, sim_time: 22.360680997371674, dt: 0.44721362, dt_next: 0.44721362, steps: 50, latch_fired: Some(5), carried: false, cost: None }
+frame 3, hook (88, 89, 1): FrameReport { steps_run: 40, advanced: 17.888538, sim_time: 40.24922579526901, dt: 0.44721362, dt_next: 0.44721362, steps: 90, latch_fired: None, carried: false, cost: None }
+ok
+test latch::with_the_slow_down_off_the_frame_runs_all_40_steps_through_the_flag ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+slow-down off, flag at step 15: FrameReport { steps_run: 40, advanced: 17.888538, sim_time: 17.88854479789734, dt: 0.44721362, dt_next: 0.44721362, steps: 40, latch_fired: None, carried: false, cost: None }, box-sized hook dispatches run 40
+ok
+test latch::with_the_slow_down_off_the_frames_run_whole_through_the_collapse_and_stay_at_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 575 filtered out; finished in 17.13s
+
+

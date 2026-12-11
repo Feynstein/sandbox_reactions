@@ -533,6 +533,11 @@ impl eframe::App for SandboxApp {
                 hovered = hover;
                 let painter = ui.painter();
                 painter.image(self.sim.texture(), rect, self.zoom.uv(rect, image), egui::Color32::WHITE);
+                // The world's edge (§0.5 [M0-D251]): a 1-px `border.panel` line outside the cells, at every zoom where the view
+                // has reached an edge, clipped as the world is (ui::zoom::Zoom::border).
+                for strip in Zoom::border(image, rect, 1.0 / ppp) {
+                    painter.rect_filled(strip, 0.0, BORDER_PANEL);
+                }
                 // The remnant's ring from core collapse on (§0.5 [M0-D138], ui::remnant), in every view and at every zoom: `accent`
                 // over a `bg.space` halo, so it reads on Glow's white ejecta and on the dark sky alike; the banner stays above it.
                 for ring in remnant::rings(&self.sim.remnant_centres(), &self.zoom, rect, world, ppp) {
@@ -555,14 +560,16 @@ impl eframe::App for SandboxApp {
                 // The legend of the active view under the world (§4.2, M0-T128), then the lines under it: the hint while armed, the
                 // refusal for 3 s in its place (§4.5, M0-D136: the slot holds one line).
                 let view = self.sim.views().active();
-                // In Glow the bar is a control of S (§4.2, M0-T132): a press or a drag on it sends the slider's own command, before the
+                // In Glow the bar is a control of S (§4.2, M0-T132): a press, a drag or a click on it (one shorter than a frame, a touchpad's
+                // tap, is a click and never a held press, M0-D250) sends the slider's own command, before the
                 // bar and the mark are read below, so they show this frame's S. Heat, Density and Element take no click.
                 if view == View::Glow {
                     let pick = ui.interact(legend::pick_rect(placed_at.legend), egui::Id::new("glow_bar"), egui::Sense::click_and_drag());
                     if !modal && pick.hovered() {
                         ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
                     }
-                    if !modal && pick.is_pointer_button_down_on() && ui.input(|i| i.pointer.primary_down()) {
+                    let held = pick.is_pointer_button_down_on() && ui.input(|i| i.pointer.primary_down());
+                    if !modal && (held || pick.clicked_by(egui::PointerButton::Primary)) {
                         let bar = legend::bar_rect(placed_at.legend);
                         let along = pick.interact_pointer_pos().map(|p| f64::from((p.x - bar.left()) / bar.width()));
                         if let Some(kelvin) = along.and_then(legend::glow_pick) {
@@ -600,7 +607,11 @@ impl eframe::App for SandboxApp {
                     }
                     return None;
                 }
-                let down = !modal && response.is_pointer_button_down_on() && ui.input(|i| i.pointer.primary_down());
+                // A press held, or a tap shorter than a frame (a press and its release in the same frame: down by the frame's end no
+                // longer, but clicked, M0-D250); a click after a held press was painted by that press.
+                let held = response.is_pointer_button_down_on() && ui.input(|i| i.pointer.primary_down());
+                let tapped = response.clicked_by(egui::PointerButton::Primary) && ui.input(|i| i.pointer.button_pressed(egui::PointerButton::Primary));
+                let down = !modal && (held || tapped);
                 down.then(|| response.interact_pointer_pos().and_then(cell_at)).flatten()
             })
             .inner;
@@ -934,8 +945,10 @@ const LEGEND_FONT: f32 = 12.0;
 /// `text.primary`.
 fn draw_legend(painter: &egui::Painter, strip: egui::Rect, legend: &Legend, text_width: &dyn Fn(&str) -> f32) {
     let font = egui::FontId::proportional(LEGEND_FONT);
-    painter.text(strip.left_top(), egui::Align2::LEFT_TOP, &legend.title, font.clone(), TEXT_SECONDARY);
     let bar = legend::bar_rect(strip);
+    // The top row: the title and the marks' labels step aside of the triangles that hang in it (`legend::top_row`, M0-D250).
+    let (title_left, lefts) = legend::top_row(legend, strip.width(), text_width);
+    painter.text(egui::pos2(strip.left() + title_left, strip.top()), egui::Align2::LEFT_TOP, &legend.title, font.clone(), TEXT_SECONDARY);
     let slices = match &legend.bar {
         Bar::Gradient(colours) | Bar::Swatches(colours) => colours,
     };
@@ -957,17 +970,19 @@ fn draw_legend(painter: &egui::Painter, strip: egui::Rect, legend: &Legend, text
         }
     }
     // The marks' labels sit on the top row to the right of their triangle, to its left at the strip's right edge or where the
-    // cursor's would cover the Glow setting's, and right of the title where either would meet it (`legend::mark_label_lefts`).
+    // cursor's would cover the Glow setting's, and right of the title or of a triangle where either would meet it.
     let marks: Vec<(&legend::Mark, egui::Color32)> =
         legend.white.iter().map(|m| (m, ACCENT)).chain(legend.cursor.iter().map(|m| (m, TEXT_PRIMARY))).collect();
-    let xs: Vec<(f32, f32)> = marks.iter().map(|(m, _)| (bar.width() * m.position as f32, text_width(&m.label))).collect();
-    let lefts = legend::mark_label_lefts(text_width(&legend.title), &xs, strip.width());
     for ((mark, colour), left) in marks.into_iter().zip(lefts) {
         let x = bar.left() + bar.width() * mark.position as f32;
         let tip = bar.top();
         let top = tip - legend::MARK_TRIANGLE;
         painter.add(egui::Shape::convex_polygon(
-            vec![egui::pos2(x - 5.0, top), egui::pos2(x + 5.0, top), egui::pos2(x, tip)],
+            vec![
+                egui::pos2(x - legend::MARK_HALF_WIDTH, top),
+                egui::pos2(x + legend::MARK_HALF_WIDTH, top),
+                egui::pos2(x, tip),
+            ],
             colour,
             egui::Stroke::NONE,
         ));
@@ -1373,7 +1388,8 @@ mod sim {
         }
 
         /// One frame of the left button held on `cell` (none: not held), as the tool and the brush size stand (§1.12): the
-        /// edit for the next step's P0. A full queue (MAX_EDITS in one step) refuses it, and the held button asks again.
+        /// edit for the next step's P0 — paused, for the next frame's ([`Sim::frame`], §0.5 [M0-D255]). A full queue
+        /// (MAX_EDITS in one step) refuses it, and the held button asks again.
         pub fn edit(&mut self, cell: Option<[u32; 2]>) -> Result<(), sr_engine::step::edit::EditError> {
             match left::frame_edit(&self.tools, cell) {
                 Some(edit) => self.step.queue_edit(&self.queue, &edit),
@@ -1381,7 +1397,7 @@ mod sim {
             }
         }
 
-        /// Clear world (§1.12): the engine's `Clear` edit for the next step's P0 — every cell to the floor state, the sinks
+        /// Clear world (§1.12): the engine's `Clear` edit for the next step's P0 (paused: the next frame's, §0.5 [M0-D255]) — every cell to the floor state, the sinks
         /// removed — and the observers of the old objects start over with the new world's first frame, the frames still in
         /// flight booking nothing (M0-D122). The rung, the view, the edge mode and the slow-down are not touched.
         fn clear(&mut self) {
@@ -1428,12 +1444,10 @@ mod sim {
         }
 
         /// The left click on the world at `cell` while a preset is armed (§4.5): the engine's `DropPreset` (§3.1) centred
-        /// there, for the next step's P0. Dropped, the click is spent; `NoRoom` is shown as `presets.no_room` at egui time
+        /// there, for the next step's P0 — paused, for the next frame's, with no step (§0.5 [M0-D255], which retired M0-T84's
+        /// one step). Dropped, the click is spent; `NoRoom` is shown as `presets.no_room` at egui time
         /// `now` and the preset stays armed. Another refusal (the step's queue full) is the caller's, and the preset stays
         /// armed for another click. Nothing armed: nothing happens.
-        ///
-        /// An edit lands at a step's P0, and a paused clock takes none: a drop while paused asks the clock for one step
-        /// (the Step button's own), so the star is on screen when it is dropped (M0-T84's flag).
         pub fn place(&mut self, cell: [u32; 2], now: f64) -> Result<(), EditError> {
             let Some(preset) = self.presets.armed() else { return Ok(()) };
             let dropped = Edit::drop_preset(preset.name(), self.preset_mass(preset), cell, self.world, &self.physics, &self.elements)
@@ -1441,9 +1455,6 @@ mod sim {
             match dropped {
                 Ok(()) => {
                     self.presets.placed();
-                    if self.time.paused() {
-                        self.command(Command::Step);
-                    }
                     Ok(())
                 }
                 Err(EditError::NoRoom) => {
@@ -1522,6 +1533,12 @@ mod sim {
                 self.step.encode_frame(&FramePlan { steps, slow_down }, &mut encoder);
                 self.frames.submitted(forced);
                 self.submitted += u64::from(steps);
+                self.frames_sent += 1;
+            } else if self.time.paused() && !self.step.apply_edits(&mut encoder) && self.step.end_carried_step(slow_down, &mut encoder) {
+                // Paused: the edits queued since the last frame land now, P0 alone, no step (§0.5 [M0-D255]) — drawn below,
+                // read by the next inspector. A step begun before the pause whose P5 carried over is ended first, as a frame
+                // with no new step (its Δt already in sim time); the edits land once its report is read.
+                self.frames.submitted(false);
                 self.frames_sent += 1;
             }
             self.renderer.render(self.views.active(), self.alpha, &self.target, &mut encoder);

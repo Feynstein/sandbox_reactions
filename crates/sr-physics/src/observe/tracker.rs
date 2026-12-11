@@ -79,9 +79,9 @@ const LINK: i64 = 1;
 const R_ACC_MIN: f64 = 2.0;
 
 /// What the tracker needs of the constants: Σ_obj and the block edge (§2.7), G (§2.1), the light speed c_sb of the
-/// accretion radius (§2.6), the wisp mass (§1.9.2), and the burning at c (§0.5 [M0-D169]): each enabled record's group, q and
-/// rate law, and the ladder's temperatures T_H … T_Si by group; and the burn clock at c (§0.5 [M0-D231]): K_burn and each
-/// species' (Z + 1)/A, 1/μ's weights (§1.5).
+/// accretion radius (§2.6), the wisp mass (§1.9.2), and the burning at c (§0.5 [M0-D169]): each enabled record's group, q,
+/// rate law and inputs (species, share — what it spends, §0.5 [M0-D256]), and the ladder's temperatures T_H … T_Si by group;
+/// and the burn clock at c (§0.5 [M0-D231]): K_burn and each species' (Z + 1)/A, 1/μ's weights (§1.5).
 #[derive(Clone, Debug, PartialEq)]
 pub struct TrackerConfig {
     pub sigma_obj: f64,
@@ -89,11 +89,14 @@ pub struct TrackerConfig {
     pub g: f64,
     pub c_sb: f64,
     pub wisp_mass: f64,
-    pub burning: Vec<(usize, f64, Omega)>,
+    pub burning: Vec<(usize, f64, Omega, Inputs)>,
     pub ladder: [f64; 6],
     pub burn_k: f64,
     pub inv_mu: [f64; 10],
 }
+
+/// A record's inputs as (species, share) — what it spends of each (§1.6.1).
+pub type Inputs = Vec<(usize, f64)>;
 
 /// The free neutrons' index in §1.5's order (a block's `species`, an object's `x_c`).
 const X_N: usize = 9;
@@ -116,7 +119,10 @@ impl TrackerConfig {
                 .records()
                 .iter()
                 .filter(|r| r.enabled)
-                .map(|r| (GROUPS.iter().position(|g| *g == r.group).expect("a record books into a §1.9.1 group"), r.q(physics), Omega::new(r)))
+                .map(|r| {
+                    let group = GROUPS.iter().position(|g| *g == r.group).expect("a record books into a §1.9.1 group");
+                    (group, r.q(physics), Omega::new(r), r.inputs.iter().map(|s| (s.species, s.share)).collect())
+                })
                 .collect(),
             ladder: LADDER_KEYS.map(|k| physics.get(k).expect("the ladder's temperatures are physics.json keys")),
             burn_k: physics.get("burn_k").expect("burn_k is a physics.json key"),
@@ -161,6 +167,10 @@ pub struct Object {
     /// records (§1.6.1's law), 0 while T_c is under the group's ladder temperature (N, which absorbs, has none) — the core's
     /// burning, which §1.9.3's c/ne/o/si_burn and iron_core rows read (§0.5 [M0-D169]); zeros for a lone sink.
     pub q_c: [f64; 7],
+    /// Each species' spending at c: the mass fraction per t.u. the enabled records take of it there, Σ_r share_i ω_r over the
+    /// records it is an input of, at (Σ_c, X_c, T_c, Y_e,c) with no ladder gate and slowed by the burn clock (÷ k, §2.5.2
+    /// [M0-D165]) — what P6 burns at c. The age clock's bound on a fuel's fall (§1.10.4, §0.5 [M0-D256]); zeros for a lone sink.
+    pub spend_c: [f64; 10],
     /// L_ν: the neutrino power lost, and the part deposited back.
     pub l_nu: f64,
     pub l_nu_deposited: f64,
@@ -242,20 +252,7 @@ impl Tracker {
     /// k > 1 the centre burns at its sound crossings' pace, not at its fuel's law (the touched Massive after its helium flash,
     /// M0-D231: k 5,807 → 1 over steps 7,286–7,406): G-AGE leaves such a tick ungraded for jumps (§5.4).
     pub fn burn_clock(&self, o: &Object) -> f64 {
-        let c = &self.config;
-        let inv_mu: f64 = c.inv_mu.iter().zip(&o.x_c).map(|(w, x)| w * x).sum();
-        if c.burn_k <= 0.0 || inv_mu <= 0.0 || o.t_c <= 0.0 || o.sigma_c <= 0.0 {
-            return 1.0;
-        }
-        let y_e = electron_fraction(&o.x_c);
-        let qdot: f64 = c.burning.iter().map(|(_, q_r, omega)| q_r * omega.omega(o.sigma_c, &o.x_c, o.t_c, y_e)).sum();
-        let eps_th = o.t_c * inv_mu;
-        let q_max = eps_th * (2.0 * eps_th).sqrt() / c.burn_k;
-        if qdot > q_max {
-            qdot / q_max
-        } else {
-            1.0
-        }
+        clock_at(&self.config, o.sigma_c, &o.x_c, o.t_c)
     }
 
     /// A frame's report in: its objects out, by id. Every id is new or inherited by §1.9.2's rule, never reused.
@@ -472,6 +469,7 @@ impl Object {
         m.insert("kinetic_t".into(), exact(o.kinetic_t));
         m.insert("x_n_mean".into(), exact(o.x_n_mean));
         m.insert("q_c".into(), o.q_c.iter().map(|x| exact(*x)).collect());
+        m.insert("spend_c".into(), o.spend_c.iter().map(|x| exact(*x)).collect());
         for (k, xs) in o.lists() {
             m.insert(k.into(), xs.iter().map(|x| exact(*x)).collect());
         }
@@ -513,6 +511,17 @@ impl Object {
             }
             for (x, s) in o.q_c.iter_mut().zip(list) {
                 *x = read_exact(s, "q_c")?;
+            }
+        }
+        // One written before §0.5 [M0-D256] has no spending at c: zeros — the age clock's fuel stages wait — until the next
+        // frame measures it.
+        if !v["spend_c"].is_null() {
+            let list = read_list(v, "spend_c")?;
+            if list.len() != o.spend_c.len() {
+                return Err(format!("objects.spend_c: {} values, expected {}", list.len(), o.spend_c.len()));
+            }
+            for (x, s) in o.spend_c.iter_mut().zip(list) {
+                *x = read_exact(s, "spend_c")?;
             }
         }
         // One written before §0.5 [M0-D189] has no X̄_n: the centre's X_n — the row's old reading — until the next frame
@@ -663,6 +672,42 @@ fn measure_sink(config: &TrackerConfig, report: &Report, k: usize) -> Found {
     Found { object, weights: Weights::new(), list: Vec::new(), sinks: vec![k] }
 }
 
+/// §2.5.2 [M0-D165]'s k = q̇/q_max at a cell of density `sigma`, fractions `x`, temperature `t` ([`Tracker::burn_clock`]): every
+/// enabled record by its own law, no ladder gate; exactly 1 under q_max, with K_burn = 0 or no gas.
+fn clock_at(c: &TrackerConfig, sigma: f64, x: &[f64; 10], t: f64) -> f64 {
+    let inv_mu: f64 = c.inv_mu.iter().zip(x).map(|(w, x)| w * x).sum();
+    if c.burn_k <= 0.0 || inv_mu <= 0.0 || t <= 0.0 || sigma <= 0.0 {
+        return 1.0;
+    }
+    let y_e = electron_fraction(x);
+    let qdot: f64 = c.burning.iter().map(|(_, q_r, omega, _)| q_r * omega.omega(sigma, x, t, y_e)).sum();
+    let eps_th = t * inv_mu;
+    let q_max = eps_th * (2.0 * eps_th).sqrt() / c.burn_k;
+    if qdot > q_max {
+        qdot / q_max
+    } else {
+        1.0
+    }
+}
+
+/// Each species' spending at a cell (`Object::spend_c`, §0.5 [M0-D256]): Σ_r share_i ω_r over the enabled records, no ladder
+/// gate, ÷ the burn clock k there — the rate P6 takes each fuel at; zeros with no gas or no heat.
+fn spending_at(config: &TrackerConfig, sigma: f64, x: &[f64; 10], t: f64) -> [f64; 10] {
+    let mut spend = [0.0; 10];
+    if sigma <= 0.0 || t <= 0.0 {
+        return spend;
+    }
+    let y_e = electron_fraction(x);
+    for (_, _, omega, inputs) in &config.burning {
+        let w = omega.omega(sigma, x, t, y_e);
+        for &(i, share) in inputs {
+            spend[i] += share * w;
+        }
+    }
+    let k = clock_at(config, sigma, x, t);
+    spend.map(|v| v / k)
+}
+
 /// One component's object (id 0 until the tracker names it), with its blocks' gas for the next frame's identity.
 /// q̇ by group at a cell of density `sigma`, fractions `x`, temperature `t` (§0.5 [M0-D169]): Σ_r q_r ω_r over each group's
 /// enabled records, a group counted only once `t` reaches its ladder temperature; N_Fe (absorbing) as its law gives it. The
@@ -672,7 +717,7 @@ fn measure_sink(config: &TrackerConfig, report: &Report, k: usize) -> Found {
 fn burning_at(config: &TrackerConfig, sigma: f64, x: &[f64; 10], t: f64) -> [f64; 7] {
     let y_e = electron_fraction(x);
     let mut q = [0.0; 7];
-    for (g, q_r, omega) in &config.burning {
+    for (g, q_r, omega, _) in &config.burning {
         if *g == GROUP_N || t >= config.ladder[*g] {
             q[*g] += q_r * omega.omega(sigma, x, t, y_e);
         }
@@ -784,6 +829,7 @@ fn measure(config: &TrackerConfig, report: &Report, members: Vec<usize>) -> Foun
     let l_group: [f64; 7] = std::array::from_fn(|g| per_time(sum(&|b| b.nuclear[g])));
     let l_nuc: f64 = l_group.iter().filter(|l| **l > 0.0).sum();
     let q_c = burning_at(config, cb.max_sigma, &cb.max_x, cb.max_t);
+    let spend_c = spending_at(config, cb.max_sigma, &cb.max_x, cb.max_t);
     // The light credited from outside the object is added by `credit_light` once every object is known.
     let luminosity_own = per_time(sum(&|b| b.radiated));
 
@@ -822,6 +868,7 @@ fn measure(config: &TrackerConfig, report: &Report, members: Vec<usize>) -> Foun
         l_group,
         l_nuc,
         q_c,
+        spend_c,
         l_nu: per_time(sum(&|b| b.neutrino_lost)),
         l_nu_deposited: per_time(sum(&|b| b.neutrino_deposited)),
         sigma_c: cb.max_sigma,
@@ -1493,6 +1540,46 @@ mod tests {
         // K_burn 0 turns the clock off; a lone sink (no gas at c) reads 1.
         assert_eq!(Tracker::new(TrackerConfig { burn_k: 0.0, ..config }).burn_clock(&hot), 1.0);
         assert_eq!(tracker.burn_clock(&Object::default()), 1.0);
+    }
+
+    #[test]
+    fn the_spending_at_c_is_what_p6_takes_of_each_fuel_there() {
+        // §0.5 [M0-D256]: each species' spending at c, Σ_r share_i ω_r over the records it feeds, no ladder gate, ÷ k. The two
+        // centres of the burn clock's test: the cooled one off the clock (k = 1), the flash's hot one on it.
+        let physics = Physics::shipped().unwrap();
+        let config = TrackerConfig::from_physics(&physics, SUN_MASS_NOMINAL);
+        let reactions = Reactions::shipped(&Elements::shipped().unwrap(), &physics).unwrap();
+        let w = |id: &str, sigma: f64, x: &[f64; 10], t: f64| Omega::new(reactions.get(id).unwrap()).omega(sigma, x, t, electron_fraction(x));
+        let near = |a: f64, b: f64| (a - b).abs() <= 1e-12 * b.abs();
+        let cool = (3.627154, [0.56669247, 0.02252925, 0.08114871, 0.32767513, 0.00109966, 0.00028356, 0.00040015, 0.00017099, 9.1514e-8, 0.0], 75.41468);
+        let hot = (8.374619, [0.58184457, 0.00853167, 0.08456845, 0.32335141, 0.00098904, 0.00025378, 0.00032295, 0.00013803, 6.4454e-8, 0.0], 145.695923);
+        for (sigma, x, t) in [cool, hot] {
+            let k = clock_at(&config, sigma, &x, t);
+            let s = spending_at(&config, sigma, &x, t);
+            // The shares of §1.6.2, typed here: H_burn takes H whole; He_burn He, C_alpha 0.25 He and 0.75 C; C_burn C.
+            let want_h = w("H_burn", sigma, &x, t) / k;
+            let want_he = (w("He_burn", sigma, &x, t) + 0.25 * w("C_alpha", sigma, &x, t)) / k;
+            let want_c = (0.75 * w("C_alpha", sigma, &x, t) + w("C_burn", sigma, &x, t)) / k;
+            assert!(want_h > 0.0 && near(s[0], want_h), "H at T_c {t}: {} against {want_h}", s[0]);
+            assert!(want_he > 0.0 && near(s[1], want_he), "He at T_c {t}: {} against {want_he}", s[1]);
+            assert!(near(s[2], want_c), "C at T_c {t}: {} against {want_c}", s[2]);
+            assert_eq!(s[9], 0.0, "no record takes neutron matter");
+        }
+        assert_eq!(clock_at(&config, cool.0, &cool.1, cool.2), 1.0, "the cooled centre is off the clock");
+        assert!(clock_at(&config, hot.0, &hot.1, hot.2) > 100.0, "the hot centre is on it: its spending is the law ÷ k");
+        assert_eq!(spending_at(&config, 0.0, &cool.1, cool.2), [0.0; 10], "no gas at c spends nothing");
+        // The frame's object carries it, measured at c; the snapshot carries it, and one written before it restores zeros.
+        let mut r = report(5, 5);
+        rect(&mut r, 0..5, 0..5, 50.0);
+        let c = 2 * 5 + 2;
+        (r.blocks[c].max_sigma, r.blocks[c].max_x, r.blocks[c].max_t) = cool;
+        let o = Tracker::new(config.clone()).update(&r).to_vec();
+        assert_eq!(o[0].spend_c, spending_at(&config, cool.0, &cool.1, cool.2));
+        let snap = o[0].snapshot();
+        assert_eq!(Object::restore(&snap), Ok(o[0].clone()), "round trip");
+        let mut old = snap;
+        old.as_object_mut().unwrap().remove("spend_c");
+        assert_eq!(Object::restore(&old), Ok(Object { spend_c: [0.0; 10], ..o[0].clone() }));
     }
 
     /// A sink at (`x`, `y`) moving at (`vx`, `vy`).

@@ -1,6 +1,14 @@
---- a/crates/sr-physics/src/observe/age.rs	2026-10-28 13:40:19.069861688 -0400
-+++ b/crates/sr-physics/src/observe/age.rs	2026-10-28 13:40:19.070740580 -0400
-@@ -188,7 +188,7 @@
+--- a/crates/sr-physics/src/observe/age.rs
++++ b/crates/sr-physics/src/observe/age.rs
+@@ -208,14 +208,14 @@
+                 prog.x_start = prog.x_start.max(x);
+                 // The fall since the last frame, down to the spent mark, and no more than the reactions at c took of the fuel
+                 // over the frame (§0.5 [M0-D256]): what a pollutant diluted away was never burned.
+-                let fall = (prog.x_last.max(SPENT) - x.max(SPENT)).max(0.0);
++                let fall = prog.x_last.max(SPENT) - x.max(SPENT);
+                 let burned = fall.min(prog.spend_last.max(spend) * dt);
+                 (prog.x_last, prog.spend_last) = (x, spend);
+                 if prog.x_start <= SPENT { prog.phi } else { prog.phi + burned / (prog.x_start - SPENT) }
              }
              None => (prog.phi + dt / self.duration(stage, o.mass)).clamp(0.0, 1.0),
          };

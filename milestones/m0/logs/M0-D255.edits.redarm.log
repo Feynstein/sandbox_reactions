@@ -1,0 +1,619 @@
+==== 2026-12-11T12:36:16-05:00 edits · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai - one clean copy runs, and is recorded
+==== 2026-12-11T12:35:23-05:00 edits · clean · a fresh scratch copy of the tree
+== 2026-12-11T12:35:24-05:00 edits · task M0-D255 · box laserax-ai :: bash tests/gpu.sh edit physics
+-- edits · exit=0 · 16.41 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-z6st9191/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-z6st9191/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.11s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 21 tests
+test edit::a_drop_that_would_leave_the_world_is_refused_with_no_room ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::a_frame_applies_the_queued_edit_once_in_its_first_step ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::a_paint_queued_before_the_first_step_steps_on_its_bound ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint before step 0: Δt_0 0.0673, §2.3.3's bound for the painted gas 0.0673
+ok
+test edit::a_paused_clear_empties_the_world_with_no_step ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::a_paused_held_tool_lands_every_frame_past_the_queues_eight ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paused heat held 20 frames: ε_th 2.000037e0 → 5.306671e0, × 2.653287 against × 2.653298
+ok
+test edit::a_paused_paint_lands_at_once_with_no_step_as_on_its_own_step ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paused paint: painted 3.940000e0, tools 1.741370e1, edit_potential -6.194131e0; on its step 3.940000e0, 1.741370e1, -6.194131e0
+ok
+test edit::a_preset_drop_writes_the_cloud_centred_on_the_cell_and_books_it ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::an_edit_on_a_hot_dense_field_acts_exactly_as_on_gas ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::clear_restores_the_floor_state_removes_the_sinks_and_books_cleared ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::erase_writes_the_floor_state_and_books_what_left ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::heat_and_cool_scale_the_thermal_energy_floor_it_and_leave_vacuum_alone ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::paint_adds_paint_sigma_at_rest_mixed_by_mass_and_books_it ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::paused_edits_wait_for_the_last_frames_read_back ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::queued_edits_apply_once_in_order_and_the_queue_is_bounded ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::the_box_grows_to_an_edit_outside_it_and_only_then ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::whole_steps_after_a_paint_into_a_cold_box_step_on_the_paints_bound ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint into a cold box: steps 1..14, sim time 0.8228, the edit's Δt 0.0726 (P9's before it 0.2928), its vacuum_reset 9.793e-6, box BoxReport { x0: 32, y0: 32, w: 64, h: 64, fft: [128, 128], from_step: 1, fits: 2, tiles: [8, 8, 1], cells: [16, 1, 1] }; mass 8.131928e0, invariant drift 4.969e-9 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 1.828e-4); energy invariant: the edit's step 2.6242e-6 against its twin's 1.3485e-5 — 3.093e-6 of edit_potential -3.5112e0 (bound 2e-2; ΔW -3.4952e0); the 12 steps after it 7.1428e-5 of |W| 4.1731e0 (tools 1.8202e1, floor_added 2.2705e-3, radiated 8.0051e-7)
+paint into a cold box: §2.3.3's bound for the painted gas 0.0726
+ok
+test edit::whole_steps_after_a_paint_into_an_empty_world_stay_finite_and_balanced ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint into an empty world: steps 1..14, sim time 0.5002, the edit's Δt 0.0673 (P9's before it 0.4472), its vacuum_reset 0.000e0, box BoxReport { x0: 48, y0: 48, w: 40, h: 40, fft: [128, 128], from_step: 1, fits: 3, tiles: [5, 5, 1], cells: [7, 1, 1] }; mass 3.940012e0, invariant drift 4.528e-8 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 1.519e-4); energy invariant: the edit's step -3.1851e-7 against its twin's 0.0000e0 — 1.929e-7 of edit_potential -1.6509e0 (bound 2e-2; ΔW -1.6357e0); the 12 steps after it 5.8602e-5 of |W| 1.5800e0 (tools 1.7414e1, floor_added -2.9762e-3, radiated 8.2047e-1)
+paint into an empty world: §2.3.3's bound for the painted gas 0.0673
+ok
+test edit::whole_steps_after_a_paint_on_an_older_dumps_zero_vacuum_stay_finite ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint on Σ = 0 vacuum: steps 1..14, sim time 0.5002, the edit's Δt 0.0673 (P9's before it 0.4472), its vacuum_reset -1.355e-5, box BoxReport { x0: 48, y0: 48, w: 40, h: 40, fft: [128, 128], from_step: 1, fits: 3, tiles: [5, 5, 1], cells: [7, 1, 1] }; mass 3.940010e0, invariant drift 4.036e-6 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 1.383e-4); energy invariant: the edit's step -1.5760e-6 against its twin's 0.0000e0 — 9.546e-7 of edit_potential -1.6509e0 (bound 2e-2; ΔW -1.6357e0); the 12 steps after it 5.8670e-5 of |W| 1.5800e0 (tools 1.7414e1, floor_added -2.9749e-3, radiated 8.2048e-1)
+ok
+test edit::whole_steps_after_a_paint_outside_a_stars_box_stay_finite_and_balanced ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint beside a star: steps 1..14, sim time 0.4645, the edit's Δt 0.0416 (P9's before it 0.0416), its vacuum_reset -3.542e-11, box BoxReport { x0: 8, y0: 8, w: 112, h: 112, fft: [256, 256], from_step: 1, fits: 3, tiles: [14, 14, 1], cells: [49, 1, 1] }; mass 1.088957e2, invariant drift 7.125e-10 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 3.780e-4); energy invariant: the edit's step -3.8397e-5 against its twin's 3.1202e-5 — 1.124e-5 of edit_potential -6.1941e0 (bound 2e-2; ΔW -5.3090e0); the 12 steps after it 2.1462e-3 of |W| 1.0097e3 (tools 1.7414e1, floor_added -5.2305e-3, radiated 8.3050e-1)
+ok
+test edit::whole_steps_after_a_preset_drop_outside_the_box_stay_finite_and_balanced ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+preset drop beside a star: steps 1..14, sim time 0.3238, the edit's Δt 0.0303 (P9's before it 0.0416), its vacuum_reset 6.365e-11, box BoxReport { x0: 24, y0: 24, w: 200, h: 200, fft: [512, 512], from_step: 1, fits: 3, tiles: [25, 25, 1], cells: [157, 1, 1] }; mass 3.455988e3, invariant drift 1.107e-8 of it (painted 0.000000e0, preset_dropped 3.351032e3, vacuum_reset 8.808e-4); energy invariant: the edit's step -7.6211e-3 against its twin's 3.1202e-5 — 2.876e-8 of edit_potential -2.6610e5 (bound 2e-2; ΔW -2.6611e5); the 12 steps after it 7.3964e-2 of |W| 2.6803e5 (tools 6.3485e4, floor_added -2.6820e-2, radiated 5.9588e1)
+ok
+test edit::whole_steps_without_an_edit_keep_their_bits ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 565 filtered out; finished in 5.19s
+
+
+==== 2026-12-11T12:35:41-05:00 edits · plant edit-potential-unbooked · a fresh scratch copy of the tree
+planted edit-potential-unbooked: tests/plants/edit-potential-unbooked.patch -> crates/sr-engine/src/step/edit.rs
+== 2026-12-11T12:35:42-05:00 edits · task M0-D255 · box laserax-ai :: bash tests/gpu.sh edit physics
+-- edits · exit=101 · 16.32 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-z6st9191/arm4/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-z6st9191/arm4/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.16s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 21 tests
+test edit::a_drop_that_would_leave_the_world_is_refused_with_no_room ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::a_frame_applies_the_queued_edit_once_in_its_first_step ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::a_paint_queued_before_the_first_step_steps_on_its_bound ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint before step 0: Δt_0 0.0673, §2.3.3's bound for the painted gas 0.0673
+ok
+test edit::a_paused_clear_empties_the_world_with_no_step ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::a_paused_held_tool_lands_every_frame_past_the_queues_eight ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paused heat held 20 frames: ε_th 2.000037e0 → 5.306671e0, × 2.653287 against × 2.653298
+ok
+test edit::a_paused_paint_lands_at_once_with_no_step_as_on_its_own_step ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paused paint: painted 3.940000e0, tools 1.741370e1, edit_potential 0.000000e0; on its step 3.940000e0, 1.741370e1, 0.000000e0
+
+thread 'edit::a_paused_paint_lands_at_once_with_no_step_as_on_its_own_step' (235248) panicked at crates/sr-engine/tests/gpu/edit.rs:967:5:
+edit_potential booked
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test edit::a_preset_drop_writes_the_cloud_centred_on_the_cell_and_books_it ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::an_edit_on_a_hot_dense_field_acts_exactly_as_on_gas ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::clear_restores_the_floor_state_removes_the_sinks_and_books_cleared ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::erase_writes_the_floor_state_and_books_what_left ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::heat_and_cool_scale_the_thermal_energy_floor_it_and_leave_vacuum_alone ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::paint_adds_paint_sigma_at_rest_mixed_by_mass_and_books_it ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::paused_edits_wait_for_the_last_frames_read_back ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::queued_edits_apply_once_in_order_and_the_queue_is_bounded ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::the_box_grows_to_an_edit_outside_it_and_only_then ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::whole_steps_after_a_paint_into_a_cold_box_step_on_the_paints_bound ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint into a cold box: steps 1..14, sim time 0.8228, the edit's Δt 0.0726 (P9's before it 0.2928), its vacuum_reset 9.793e-6, box BoxReport { x0: 32, y0: 32, w: 64, h: 64, fft: [128, 128], from_step: 1, fits: 2, tiles: [8, 8, 1], cells: [16, 1, 1] }; mass 8.131928e0, invariant drift 4.969e-9 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 1.828e-4); energy invariant: the edit's step -3.5112e0 against its twin's 1.3485e-5 — inf of edit_potential 0.0000e0 (bound 2e-2; ΔW -3.4952e0); the 12 steps after it 7.1428e-5 of |W| 4.1731e0 (tools 1.8202e1, floor_added 2.2705e-3, radiated 8.0051e-7)
+
+thread 'edit::whole_steps_after_a_paint_into_a_cold_box_step_on_the_paints_bound' (235316) panicked at crates/sr-engine/tests/gpu/edit.rs:740:9:
+paint into a cold box: the energy invariant across the edit's step -3.511170e0 against its twin's 1.348510e-5: inf of edit_potential 0.000000e0 (bound 2e-2)
+FAILED
+test edit::whole_steps_after_a_paint_into_an_empty_world_stay_finite_and_balanced ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint into an empty world: steps 1..14, sim time 0.5002, the edit's Δt 0.0673 (P9's before it 0.4472), its vacuum_reset 0.000e0, box BoxReport { x0: 48, y0: 48, w: 40, h: 40, fft: [128, 128], from_step: 1, fits: 3, tiles: [5, 5, 1], cells: [7, 1, 1] }; mass 3.940012e0, invariant drift 4.528e-8 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 1.519e-4); energy invariant: the edit's step -1.6509e0 against its twin's 0.0000e0 — inf of edit_potential 0.0000e0 (bound 2e-2; ΔW -1.6357e0); the 12 steps after it 5.8602e-5 of |W| 1.5800e0 (tools 1.7414e1, floor_added -2.9762e-3, radiated 8.2047e-1)
+
+thread 'edit::whole_steps_after_a_paint_into_an_empty_world_stay_finite_and_balanced' (235329) panicked at crates/sr-engine/tests/gpu/edit.rs:740:9:
+paint into an empty world: the energy invariant across the edit's step -1.650853e0 against its twin's 0.000000e0: inf of edit_potential 0.000000e0 (bound 2e-2)
+FAILED
+test edit::whole_steps_after_a_paint_on_an_older_dumps_zero_vacuum_stay_finite ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint on Σ = 0 vacuum: steps 1..14, sim time 0.5002, the edit's Δt 0.0673 (P9's before it 0.4472), its vacuum_reset -1.355e-5, box BoxReport { x0: 48, y0: 48, w: 40, h: 40, fft: [128, 128], from_step: 1, fits: 3, tiles: [5, 5, 1], cells: [7, 1, 1] }; mass 3.940010e0, invariant drift 4.036e-6 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 1.383e-4); energy invariant: the edit's step -1.6509e0 against its twin's 0.0000e0 — inf of edit_potential 0.0000e0 (bound 2e-2; ΔW -1.6357e0); the 12 steps after it 5.8670e-5 of |W| 1.5800e0 (tools 1.7414e1, floor_added -2.9749e-3, radiated 8.2048e-1)
+
+thread 'edit::whole_steps_after_a_paint_on_an_older_dumps_zero_vacuum_stay_finite' (235356) panicked at crates/sr-engine/tests/gpu/edit.rs:740:9:
+paint on Σ = 0 vacuum: the energy invariant across the edit's step -1.650853e0 against its twin's 0.000000e0: inf of edit_potential 0.000000e0 (bound 2e-2)
+FAILED
+test edit::whole_steps_after_a_paint_outside_a_stars_box_stay_finite_and_balanced ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint beside a star: steps 1..14, sim time 0.4645, the edit's Δt 0.0416 (P9's before it 0.0416), its vacuum_reset -3.542e-11, box BoxReport { x0: 8, y0: 8, w: 112, h: 112, fft: [256, 256], from_step: 1, fits: 3, tiles: [14, 14, 1], cells: [49, 1, 1] }; mass 1.088957e2, invariant drift 7.125e-10 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 3.780e-4); energy invariant: the edit's step -6.1942e0 against its twin's 3.1202e-5 — inf of edit_potential 0.0000e0 (bound 2e-2; ΔW -5.3090e0); the 12 steps after it 2.1462e-3 of |W| 1.0097e3 (tools 1.7414e1, floor_added -5.2305e-3, radiated 8.3050e-1)
+
+thread 'edit::whole_steps_after_a_paint_outside_a_stars_box_stay_finite_and_balanced' (235369) panicked at crates/sr-engine/tests/gpu/edit.rs:740:9:
+paint beside a star: the energy invariant across the edit's step -6.194169e0 against its twin's 3.120214e-5: inf of edit_potential 0.000000e0 (bound 2e-2)
+FAILED
+test edit::whole_steps_after_a_preset_drop_outside_the_box_stay_finite_and_balanced ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+preset drop beside a star: steps 1..14, sim time 0.3238, the edit's Δt 0.0303 (P9's before it 0.0416), its vacuum_reset 6.365e-11, box BoxReport { x0: 24, y0: 24, w: 200, h: 200, fft: [512, 512], from_step: 1, fits: 3, tiles: [25, 25, 1], cells: [157, 1, 1] }; mass 3.455988e3, invariant drift 1.107e-8 of it (painted 0.000000e0, preset_dropped 3.351032e3, vacuum_reset 8.808e-4); energy invariant: the edit's step -2.6610e5 against its twin's 3.1202e-5 — inf of edit_potential 0.0000e0 (bound 2e-2; ΔW -2.6611e5); the 12 steps after it 7.3964e-2 of |W| 2.6803e5 (tools 6.3485e4, floor_added -2.6820e-2, radiated 5.9588e1)
+
+thread 'edit::whole_steps_after_a_preset_drop_outside_the_box_stay_finite_and_balanced' (235378) panicked at crates/sr-engine/tests/gpu/edit.rs:740:9:
+preset drop beside a star: the energy invariant across the edit's step -2.661046e5 against its twin's 3.120214e-5: inf of edit_potential 0.000000e0 (bound 2e-2)
+FAILED
+test edit::whole_steps_without_an_edit_keep_their_bits ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+
+failures:
+
+failures:
+    edit::a_paused_paint_lands_at_once_with_no_step_as_on_its_own_step
+    edit::whole_steps_after_a_paint_into_a_cold_box_step_on_the_paints_bound
+    edit::whole_steps_after_a_paint_into_an_empty_world_stay_finite_and_balanced
+    edit::whole_steps_after_a_paint_on_an_older_dumps_zero_vacuum_stay_finite
+    edit::whole_steps_after_a_paint_outside_a_stars_box_stay_finite_and_balanced
+    edit::whole_steps_after_a_preset_drop_outside_the_box_stay_finite_and_balanced
+
+test result: FAILED. 15 passed; 6 failed; 0 ignored; 0 measured; 565 filtered out; finished in 5.04s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-11T12:35:58-05:00 edits · plant edit-paused-queue-kept · a fresh scratch copy of the tree
+planted edit-paused-queue-kept: tests/plants/edit-paused-queue-kept.patch -> crates/sr-engine/src/step/edit.rs
+== 2026-12-11T12:35:59-05:00 edits · task M0-D255 · box laserax-ai :: bash tests/gpu.sh edit physics
+-- edits · exit=101 · 16.56 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-z6st9191/arm6/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-z6st9191/arm6/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.41s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 21 tests
+test edit::a_drop_that_would_leave_the_world_is_refused_with_no_room ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::a_frame_applies_the_queued_edit_once_in_its_first_step ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::a_paint_queued_before_the_first_step_steps_on_its_bound ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint before step 0: Δt_0 0.0673, §2.3.3's bound for the painted gas 0.0673
+ok
+test edit::a_paused_clear_empties_the_world_with_no_step ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::a_paused_held_tool_lands_every_frame_past_the_queues_eight ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+
+thread 'edit::a_paused_held_tool_lands_every_frame_past_the_queues_eight' (235898) panicked at crates/sr-engine/tests/gpu/edit.rs:980:107:
+frame 8: edit refused: 8 edits already wait for the next step
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test edit::a_paused_paint_lands_at_once_with_no_step_as_on_its_own_step ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+
+thread 'edit::a_paused_paint_lands_at_once_with_no_step_as_on_its_own_step' (235905) panicked at crates/sr-engine/tests/gpu/edit.rs:945:5:
+a second call with nothing queued records nothing
+FAILED
+test edit::a_preset_drop_writes_the_cloud_centred_on_the_cell_and_books_it ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::an_edit_on_a_hot_dense_field_acts_exactly_as_on_gas ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::clear_restores_the_floor_state_removes_the_sinks_and_books_cleared ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::erase_writes_the_floor_state_and_books_what_left ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::heat_and_cool_scale_the_thermal_energy_floor_it_and_leave_vacuum_alone ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::paint_adds_paint_sigma_at_rest_mixed_by_mass_and_books_it ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::paused_edits_wait_for_the_last_frames_read_back ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::queued_edits_apply_once_in_order_and_the_queue_is_bounded ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::the_box_grows_to_an_edit_outside_it_and_only_then ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::whole_steps_after_a_paint_into_a_cold_box_step_on_the_paints_bound ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint into a cold box: steps 1..14, sim time 0.8228, the edit's Δt 0.0726 (P9's before it 0.2928), its vacuum_reset 9.793e-6, box BoxReport { x0: 32, y0: 32, w: 64, h: 64, fft: [128, 128], from_step: 1, fits: 2, tiles: [8, 8, 1], cells: [16, 1, 1] }; mass 8.131928e0, invariant drift 4.969e-9 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 1.828e-4); energy invariant: the edit's step 2.6242e-6 against its twin's 1.3485e-5 — 3.093e-6 of edit_potential -3.5112e0 (bound 2e-2; ΔW -3.4952e0); the 12 steps after it 7.1428e-5 of |W| 4.1731e0 (tools 1.8202e1, floor_added 2.2705e-3, radiated 8.0051e-7)
+paint into a cold box: §2.3.3's bound for the painted gas 0.0726
+ok
+test edit::whole_steps_after_a_paint_into_an_empty_world_stay_finite_and_balanced ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint into an empty world: steps 1..14, sim time 0.5002, the edit's Δt 0.0673 (P9's before it 0.4472), its vacuum_reset 0.000e0, box BoxReport { x0: 48, y0: 48, w: 40, h: 40, fft: [128, 128], from_step: 1, fits: 3, tiles: [5, 5, 1], cells: [7, 1, 1] }; mass 3.940012e0, invariant drift 4.528e-8 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 1.519e-4); energy invariant: the edit's step -3.1851e-7 against its twin's 0.0000e0 — 1.929e-7 of edit_potential -1.6509e0 (bound 2e-2; ΔW -1.6357e0); the 12 steps after it 5.8602e-5 of |W| 1.5800e0 (tools 1.7414e1, floor_added -2.9762e-3, radiated 8.2047e-1)
+paint into an empty world: §2.3.3's bound for the painted gas 0.0673
+ok
+test edit::whole_steps_after_a_paint_on_an_older_dumps_zero_vacuum_stay_finite ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint on Σ = 0 vacuum: steps 1..14, sim time 0.5002, the edit's Δt 0.0673 (P9's before it 0.4472), its vacuum_reset -1.355e-5, box BoxReport { x0: 48, y0: 48, w: 40, h: 40, fft: [128, 128], from_step: 1, fits: 3, tiles: [5, 5, 1], cells: [7, 1, 1] }; mass 3.940010e0, invariant drift 4.036e-6 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 1.383e-4); energy invariant: the edit's step -1.5760e-6 against its twin's 0.0000e0 — 9.546e-7 of edit_potential -1.6509e0 (bound 2e-2; ΔW -1.6357e0); the 12 steps after it 5.8670e-5 of |W| 1.5800e0 (tools 1.7414e1, floor_added -2.9749e-3, radiated 8.2048e-1)
+ok
+test edit::whole_steps_after_a_paint_outside_a_stars_box_stay_finite_and_balanced ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint beside a star: steps 1..14, sim time 0.4645, the edit's Δt 0.0416 (P9's before it 0.0416), its vacuum_reset -3.542e-11, box BoxReport { x0: 8, y0: 8, w: 112, h: 112, fft: [256, 256], from_step: 1, fits: 3, tiles: [14, 14, 1], cells: [49, 1, 1] }; mass 1.088957e2, invariant drift 7.125e-10 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 3.780e-4); energy invariant: the edit's step -3.8397e-5 against its twin's 3.1202e-5 — 1.124e-5 of edit_potential -6.1941e0 (bound 2e-2; ΔW -5.3090e0); the 12 steps after it 2.1462e-3 of |W| 1.0097e3 (tools 1.7414e1, floor_added -5.2305e-3, radiated 8.3050e-1)
+ok
+test edit::whole_steps_after_a_preset_drop_outside_the_box_stay_finite_and_balanced ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+preset drop beside a star: steps 1..14, sim time 0.3238, the edit's Δt 0.0303 (P9's before it 0.0416), its vacuum_reset 6.365e-11, box BoxReport { x0: 24, y0: 24, w: 200, h: 200, fft: [512, 512], from_step: 1, fits: 3, tiles: [25, 25, 1], cells: [157, 1, 1] }; mass 3.455988e3, invariant drift 1.107e-8 of it (painted 0.000000e0, preset_dropped 3.351032e3, vacuum_reset 8.808e-4); energy invariant: the edit's step -7.6211e-3 against its twin's 3.1202e-5 — 2.876e-8 of edit_potential -2.6610e5 (bound 2e-2; ΔW -2.6611e5); the 12 steps after it 7.3964e-2 of |W| 2.6803e5 (tools 6.3485e4, floor_added -2.6820e-2, radiated 5.9588e1)
+ok
+test edit::whole_steps_without_an_edit_keep_their_bits ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+
+failures:
+
+failures:
+    edit::a_paused_held_tool_lands_every_frame_past_the_queues_eight
+    edit::a_paused_paint_lands_at_once_with_no_step_as_on_its_own_step
+
+test result: FAILED. 19 passed; 2 failed; 0 ignored; 0 measured; 565 filtered out; finished in 5.06s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-11T12:45:25-05:00 edits · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai - one clean copy runs, and is recorded
+==== 2026-12-11T12:44:11-05:00 edits · clean · a fresh scratch copy of the tree
+== 2026-12-11T12:44:13-05:00 edits · task M0-D255 · box laserax-ai :: bash tests/gpu.sh edit physics
+-- edits · exit=0 · 17.25 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-8m_z6om5/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-8m_z6om5/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.33s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 22 tests
+test edit::a_drop_that_would_leave_the_world_is_refused_with_no_room ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::a_frame_applies_the_queued_edit_once_in_its_first_step ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::a_paint_queued_before_the_first_step_steps_on_its_bound ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint before step 0: Δt_0 0.0673, §2.3.3's bound for the painted gas 0.0673
+ok
+test edit::a_paused_clear_empties_the_world_with_no_step ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::a_paused_edit_behind_a_carried_step_ends_that_step_then_lands ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+carried step ended in 5 frame(s); the paint at [40, 40]: Σ 2.0000e-2
+ok
+test edit::a_paused_held_tool_lands_every_frame_past_the_queues_eight ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paused heat held 20 frames: ε_th 2.000037e0 → 5.306671e0, × 2.653287 against × 2.653298
+ok
+test edit::a_paused_paint_lands_at_once_with_no_step_as_on_its_own_step ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paused paint: painted 3.940000e0, tools 1.741370e1, edit_potential -6.194131e0; on its step 3.940000e0, 1.741370e1, -6.194131e0
+ok
+test edit::a_preset_drop_writes_the_cloud_centred_on_the_cell_and_books_it ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::an_edit_on_a_hot_dense_field_acts_exactly_as_on_gas ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::clear_restores_the_floor_state_removes_the_sinks_and_books_cleared ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::erase_writes_the_floor_state_and_books_what_left ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::heat_and_cool_scale_the_thermal_energy_floor_it_and_leave_vacuum_alone ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::paint_adds_paint_sigma_at_rest_mixed_by_mass_and_books_it ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::paused_edits_wait_for_the_last_frames_read_back ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::queued_edits_apply_once_in_order_and_the_queue_is_bounded ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::the_box_grows_to_an_edit_outside_it_and_only_then ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::whole_steps_after_a_paint_into_a_cold_box_step_on_the_paints_bound ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint into a cold box: steps 1..14, sim time 0.8228, the edit's Δt 0.0726 (P9's before it 0.2928), its vacuum_reset 9.793e-6, box BoxReport { x0: 32, y0: 32, w: 64, h: 64, fft: [128, 128], from_step: 1, fits: 2, tiles: [8, 8, 1], cells: [16, 1, 1] }; mass 8.131928e0, invariant drift 4.969e-9 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 1.828e-4); energy invariant: the edit's step 2.6242e-6 against its twin's 1.3485e-5 — 3.093e-6 of edit_potential -3.5112e0 (bound 2e-2; ΔW -3.4952e0); the 12 steps after it 7.1428e-5 of |W| 4.1731e0 (tools 1.8202e1, floor_added 2.2705e-3, radiated 8.0051e-7)
+paint into a cold box: §2.3.3's bound for the painted gas 0.0726
+ok
+test edit::whole_steps_after_a_paint_into_an_empty_world_stay_finite_and_balanced ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint into an empty world: steps 1..14, sim time 0.5002, the edit's Δt 0.0673 (P9's before it 0.4472), its vacuum_reset 0.000e0, box BoxReport { x0: 48, y0: 48, w: 40, h: 40, fft: [128, 128], from_step: 1, fits: 3, tiles: [5, 5, 1], cells: [7, 1, 1] }; mass 3.940012e0, invariant drift 4.528e-8 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 1.519e-4); energy invariant: the edit's step -3.1851e-7 against its twin's 0.0000e0 — 1.929e-7 of edit_potential -1.6509e0 (bound 2e-2; ΔW -1.6357e0); the 12 steps after it 5.8602e-5 of |W| 1.5800e0 (tools 1.7414e1, floor_added -2.9762e-3, radiated 8.2047e-1)
+paint into an empty world: §2.3.3's bound for the painted gas 0.0673
+ok
+test edit::whole_steps_after_a_paint_on_an_older_dumps_zero_vacuum_stay_finite ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint on Σ = 0 vacuum: steps 1..14, sim time 0.5002, the edit's Δt 0.0673 (P9's before it 0.4472), its vacuum_reset -1.355e-5, box BoxReport { x0: 48, y0: 48, w: 40, h: 40, fft: [128, 128], from_step: 1, fits: 3, tiles: [5, 5, 1], cells: [7, 1, 1] }; mass 3.940010e0, invariant drift 4.036e-6 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 1.383e-4); energy invariant: the edit's step -1.5760e-6 against its twin's 0.0000e0 — 9.546e-7 of edit_potential -1.6509e0 (bound 2e-2; ΔW -1.6357e0); the 12 steps after it 5.8670e-5 of |W| 1.5800e0 (tools 1.7414e1, floor_added -2.9749e-3, radiated 8.2048e-1)
+ok
+test edit::whole_steps_after_a_paint_outside_a_stars_box_stay_finite_and_balanced ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint beside a star: steps 1..14, sim time 0.4645, the edit's Δt 0.0416 (P9's before it 0.0416), its vacuum_reset -3.542e-11, box BoxReport { x0: 8, y0: 8, w: 112, h: 112, fft: [256, 256], from_step: 1, fits: 3, tiles: [14, 14, 1], cells: [49, 1, 1] }; mass 1.088957e2, invariant drift 7.125e-10 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 3.780e-4); energy invariant: the edit's step -3.8397e-5 against its twin's 3.1202e-5 — 1.124e-5 of edit_potential -6.1941e0 (bound 2e-2; ΔW -5.3090e0); the 12 steps after it 2.1462e-3 of |W| 1.0097e3 (tools 1.7414e1, floor_added -5.2305e-3, radiated 8.3050e-1)
+ok
+test edit::whole_steps_after_a_preset_drop_outside_the_box_stay_finite_and_balanced ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+preset drop beside a star: steps 1..14, sim time 0.3238, the edit's Δt 0.0303 (P9's before it 0.0416), its vacuum_reset 6.365e-11, box BoxReport { x0: 24, y0: 24, w: 200, h: 200, fft: [512, 512], from_step: 1, fits: 3, tiles: [25, 25, 1], cells: [157, 1, 1] }; mass 3.455988e3, invariant drift 1.107e-8 of it (painted 0.000000e0, preset_dropped 3.351032e3, vacuum_reset 8.808e-4); energy invariant: the edit's step -7.6211e-3 against its twin's 3.1202e-5 — 2.876e-8 of edit_potential -2.6610e5 (bound 2e-2; ΔW -2.6611e5); the 12 steps after it 7.3964e-2 of |W| 2.6803e5 (tools 6.3485e4, floor_added -2.6820e-2, radiated 5.9588e1)
+ok
+test edit::whole_steps_without_an_edit_keep_their_bits ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 565 filtered out; finished in 5.82s
+
+
+==== 2026-12-11T12:44:30-05:00 edits · plant edit-potential-unbooked · a fresh scratch copy of the tree
+planted edit-potential-unbooked: tests/plants/edit-potential-unbooked.patch -> crates/sr-engine/src/step/edit.rs
+== 2026-12-11T12:44:31-05:00 edits · task M0-D255 · box laserax-ai :: bash tests/gpu.sh edit physics
+-- edits · exit=101 · 17.52 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-8m_z6om5/arm4/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-8m_z6om5/arm4/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.80s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 22 tests
+test edit::a_drop_that_would_leave_the_world_is_refused_with_no_room ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::a_frame_applies_the_queued_edit_once_in_its_first_step ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::a_paint_queued_before_the_first_step_steps_on_its_bound ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint before step 0: Δt_0 0.0673, §2.3.3's bound for the painted gas 0.0673
+ok
+test edit::a_paused_clear_empties_the_world_with_no_step ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::a_paused_edit_behind_a_carried_step_ends_that_step_then_lands ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+carried step ended in 5 frame(s); the paint at [40, 40]: Σ 2.0000e-2
+ok
+test edit::a_paused_held_tool_lands_every_frame_past_the_queues_eight ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paused heat held 20 frames: ε_th 2.000037e0 → 5.306671e0, × 2.653287 against × 2.653298
+ok
+test edit::a_paused_paint_lands_at_once_with_no_step_as_on_its_own_step ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paused paint: painted 3.940000e0, tools 1.741370e1, edit_potential 0.000000e0; on its step 3.940000e0, 1.741370e1, 0.000000e0
+
+thread 'edit::a_paused_paint_lands_at_once_with_no_step_as_on_its_own_step' (260474) panicked at crates/sr-engine/tests/gpu/edit.rs:967:5:
+edit_potential booked
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test edit::a_preset_drop_writes_the_cloud_centred_on_the_cell_and_books_it ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::an_edit_on_a_hot_dense_field_acts_exactly_as_on_gas ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::clear_restores_the_floor_state_removes_the_sinks_and_books_cleared ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::erase_writes_the_floor_state_and_books_what_left ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::heat_and_cool_scale_the_thermal_energy_floor_it_and_leave_vacuum_alone ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::paint_adds_paint_sigma_at_rest_mixed_by_mass_and_books_it ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::paused_edits_wait_for_the_last_frames_read_back ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::queued_edits_apply_once_in_order_and_the_queue_is_bounded ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::the_box_grows_to_an_edit_outside_it_and_only_then ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::whole_steps_after_a_paint_into_a_cold_box_step_on_the_paints_bound ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint into a cold box: steps 1..14, sim time 0.8228, the edit's Δt 0.0726 (P9's before it 0.2928), its vacuum_reset 9.793e-6, box BoxReport { x0: 32, y0: 32, w: 64, h: 64, fft: [128, 128], from_step: 1, fits: 2, tiles: [8, 8, 1], cells: [16, 1, 1] }; mass 8.131928e0, invariant drift 4.969e-9 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 1.828e-4); energy invariant: the edit's step -3.5112e0 against its twin's 1.3485e-5 — inf of edit_potential 0.0000e0 (bound 2e-2; ΔW -3.4952e0); the 12 steps after it 7.1428e-5 of |W| 4.1731e0 (tools 1.8202e1, floor_added 2.2705e-3, radiated 8.0051e-7)
+
+thread 'edit::whole_steps_after_a_paint_into_a_cold_box_step_on_the_paints_bound' (260571) panicked at crates/sr-engine/tests/gpu/edit.rs:740:9:
+paint into a cold box: the energy invariant across the edit's step -3.511170e0 against its twin's 1.348510e-5: inf of edit_potential 0.000000e0 (bound 2e-2)
+FAILED
+test edit::whole_steps_after_a_paint_into_an_empty_world_stay_finite_and_balanced ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint into an empty world: steps 1..14, sim time 0.5002, the edit's Δt 0.0673 (P9's before it 0.4472), its vacuum_reset 0.000e0, box BoxReport { x0: 48, y0: 48, w: 40, h: 40, fft: [128, 128], from_step: 1, fits: 3, tiles: [5, 5, 1], cells: [7, 1, 1] }; mass 3.940012e0, invariant drift 4.528e-8 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 1.519e-4); energy invariant: the edit's step -1.6509e0 against its twin's 0.0000e0 — inf of edit_potential 0.0000e0 (bound 2e-2; ΔW -1.6357e0); the 12 steps after it 5.8602e-5 of |W| 1.5800e0 (tools 1.7414e1, floor_added -2.9762e-3, radiated 8.2047e-1)
+
+thread 'edit::whole_steps_after_a_paint_into_an_empty_world_stay_finite_and_balanced' (260580) panicked at crates/sr-engine/tests/gpu/edit.rs:740:9:
+paint into an empty world: the energy invariant across the edit's step -1.650853e0 against its twin's 0.000000e0: inf of edit_potential 0.000000e0 (bound 2e-2)
+FAILED
+test edit::whole_steps_after_a_paint_on_an_older_dumps_zero_vacuum_stay_finite ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint on Σ = 0 vacuum: steps 1..14, sim time 0.5002, the edit's Δt 0.0673 (P9's before it 0.4472), its vacuum_reset -1.355e-5, box BoxReport { x0: 48, y0: 48, w: 40, h: 40, fft: [128, 128], from_step: 1, fits: 3, tiles: [5, 5, 1], cells: [7, 1, 1] }; mass 3.940010e0, invariant drift 4.036e-6 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 1.383e-4); energy invariant: the edit's step -1.6509e0 against its twin's 0.0000e0 — inf of edit_potential 0.0000e0 (bound 2e-2; ΔW -1.6357e0); the 12 steps after it 5.8670e-5 of |W| 1.5800e0 (tools 1.7414e1, floor_added -2.9749e-3, radiated 8.2048e-1)
+
+thread 'edit::whole_steps_after_a_paint_on_an_older_dumps_zero_vacuum_stay_finite' (260589) panicked at crates/sr-engine/tests/gpu/edit.rs:740:9:
+paint on Σ = 0 vacuum: the energy invariant across the edit's step -1.650853e0 against its twin's 0.000000e0: inf of edit_potential 0.000000e0 (bound 2e-2)
+FAILED
+test edit::whole_steps_after_a_paint_outside_a_stars_box_stay_finite_and_balanced ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint beside a star: steps 1..14, sim time 0.4645, the edit's Δt 0.0416 (P9's before it 0.0416), its vacuum_reset -3.542e-11, box BoxReport { x0: 8, y0: 8, w: 112, h: 112, fft: [256, 256], from_step: 1, fits: 3, tiles: [14, 14, 1], cells: [49, 1, 1] }; mass 1.088957e2, invariant drift 7.125e-10 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 3.780e-4); energy invariant: the edit's step -6.1942e0 against its twin's 3.1202e-5 — inf of edit_potential 0.0000e0 (bound 2e-2; ΔW -5.3090e0); the 12 steps after it 2.1462e-3 of |W| 1.0097e3 (tools 1.7414e1, floor_added -5.2305e-3, radiated 8.3050e-1)
+
+thread 'edit::whole_steps_after_a_paint_outside_a_stars_box_stay_finite_and_balanced' (260598) panicked at crates/sr-engine/tests/gpu/edit.rs:740:9:
+paint beside a star: the energy invariant across the edit's step -6.194169e0 against its twin's 3.120214e-5: inf of edit_potential 0.000000e0 (bound 2e-2)
+FAILED
+test edit::whole_steps_after_a_preset_drop_outside_the_box_stay_finite_and_balanced ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+preset drop beside a star: steps 1..14, sim time 0.3238, the edit's Δt 0.0303 (P9's before it 0.0416), its vacuum_reset 6.365e-11, box BoxReport { x0: 24, y0: 24, w: 200, h: 200, fft: [512, 512], from_step: 1, fits: 3, tiles: [25, 25, 1], cells: [157, 1, 1] }; mass 3.455988e3, invariant drift 1.107e-8 of it (painted 0.000000e0, preset_dropped 3.351032e3, vacuum_reset 8.808e-4); energy invariant: the edit's step -2.6610e5 against its twin's 3.1202e-5 — inf of edit_potential 0.0000e0 (bound 2e-2; ΔW -2.6611e5); the 12 steps after it 7.3964e-2 of |W| 2.6803e5 (tools 6.3485e4, floor_added -2.6820e-2, radiated 5.9588e1)
+
+thread 'edit::whole_steps_after_a_preset_drop_outside_the_box_stay_finite_and_balanced' (260607) panicked at crates/sr-engine/tests/gpu/edit.rs:740:9:
+preset drop beside a star: the energy invariant across the edit's step -2.661046e5 against its twin's 3.120214e-5: inf of edit_potential 0.000000e0 (bound 2e-2)
+FAILED
+test edit::whole_steps_without_an_edit_keep_their_bits ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+
+failures:
+
+failures:
+    edit::a_paused_paint_lands_at_once_with_no_step_as_on_its_own_step
+    edit::whole_steps_after_a_paint_into_a_cold_box_step_on_the_paints_bound
+    edit::whole_steps_after_a_paint_into_an_empty_world_stay_finite_and_balanced
+    edit::whole_steps_after_a_paint_on_an_older_dumps_zero_vacuum_stay_finite
+    edit::whole_steps_after_a_paint_outside_a_stars_box_stay_finite_and_balanced
+    edit::whole_steps_after_a_preset_drop_outside_the_box_stay_finite_and_balanced
+
+test result: FAILED. 16 passed; 6 failed; 0 ignored; 0 measured; 565 filtered out; finished in 5.61s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-11T12:44:49-05:00 edits · plant edit-paused-queue-kept · a fresh scratch copy of the tree
+planted edit-paused-queue-kept: tests/plants/edit-paused-queue-kept.patch -> crates/sr-engine/src/step/edit.rs
+== 2026-12-11T12:44:50-05:00 edits · task M0-D255 · box laserax-ai :: bash tests/gpu.sh edit physics
+-- edits · exit=101 · 17.27 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-8m_z6om5/arm6/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-8m_z6om5/arm6/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.54s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 22 tests
+test edit::a_drop_that_would_leave_the_world_is_refused_with_no_room ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::a_frame_applies_the_queued_edit_once_in_its_first_step ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::a_paint_queued_before_the_first_step_steps_on_its_bound ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint before step 0: Δt_0 0.0673, §2.3.3's bound for the painted gas 0.0673
+ok
+test edit::a_paused_clear_empties_the_world_with_no_step ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::a_paused_edit_behind_a_carried_step_ends_that_step_then_lands ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+carried step ended in 5 frame(s); the paint at [40, 40]: Σ 2.0000e-2
+ok
+test edit::a_paused_held_tool_lands_every_frame_past_the_queues_eight ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+
+thread 'edit::a_paused_held_tool_lands_every_frame_past_the_queues_eight' (260958) panicked at crates/sr-engine/tests/gpu/edit.rs:980:107:
+frame 8: edit refused: 8 edits already wait for the next step
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test edit::a_paused_paint_lands_at_once_with_no_step_as_on_its_own_step ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+
+thread 'edit::a_paused_paint_lands_at_once_with_no_step_as_on_its_own_step' (260963) panicked at crates/sr-engine/tests/gpu/edit.rs:945:5:
+a second call with nothing queued records nothing
+FAILED
+test edit::a_preset_drop_writes_the_cloud_centred_on_the_cell_and_books_it ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::an_edit_on_a_hot_dense_field_acts_exactly_as_on_gas ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::clear_restores_the_floor_state_removes_the_sinks_and_books_cleared ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::erase_writes_the_floor_state_and_books_what_left ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::heat_and_cool_scale_the_thermal_energy_floor_it_and_leave_vacuum_alone ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::paint_adds_paint_sigma_at_rest_mixed_by_mass_and_books_it ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::paused_edits_wait_for_the_last_frames_read_back ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::queued_edits_apply_once_in_order_and_the_queue_is_bounded ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::the_box_grows_to_an_edit_outside_it_and_only_then ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::whole_steps_after_a_paint_into_a_cold_box_step_on_the_paints_bound ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint into a cold box: steps 1..14, sim time 0.8228, the edit's Δt 0.0726 (P9's before it 0.2928), its vacuum_reset 9.793e-6, box BoxReport { x0: 32, y0: 32, w: 64, h: 64, fft: [128, 128], from_step: 1, fits: 2, tiles: [8, 8, 1], cells: [16, 1, 1] }; mass 8.131928e0, invariant drift 4.969e-9 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 1.828e-4); energy invariant: the edit's step 2.6242e-6 against its twin's 1.3485e-5 — 3.093e-6 of edit_potential -3.5112e0 (bound 2e-2; ΔW -3.4952e0); the 12 steps after it 7.1428e-5 of |W| 4.1731e0 (tools 1.8202e1, floor_added 2.2705e-3, radiated 8.0051e-7)
+paint into a cold box: §2.3.3's bound for the painted gas 0.0726
+ok
+test edit::whole_steps_after_a_paint_into_an_empty_world_stay_finite_and_balanced ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint into an empty world: steps 1..14, sim time 0.5002, the edit's Δt 0.0673 (P9's before it 0.4472), its vacuum_reset 0.000e0, box BoxReport { x0: 48, y0: 48, w: 40, h: 40, fft: [128, 128], from_step: 1, fits: 3, tiles: [5, 5, 1], cells: [7, 1, 1] }; mass 3.940012e0, invariant drift 4.528e-8 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 1.519e-4); energy invariant: the edit's step -3.1851e-7 against its twin's 0.0000e0 — 1.929e-7 of edit_potential -1.6509e0 (bound 2e-2; ΔW -1.6357e0); the 12 steps after it 5.8602e-5 of |W| 1.5800e0 (tools 1.7414e1, floor_added -2.9762e-3, radiated 8.2047e-1)
+paint into an empty world: §2.3.3's bound for the painted gas 0.0673
+ok
+test edit::whole_steps_after_a_paint_on_an_older_dumps_zero_vacuum_stay_finite ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint on Σ = 0 vacuum: steps 1..14, sim time 0.5002, the edit's Δt 0.0673 (P9's before it 0.4472), its vacuum_reset -1.355e-5, box BoxReport { x0: 48, y0: 48, w: 40, h: 40, fft: [128, 128], from_step: 1, fits: 3, tiles: [5, 5, 1], cells: [7, 1, 1] }; mass 3.940010e0, invariant drift 4.036e-6 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 1.383e-4); energy invariant: the edit's step -1.5760e-6 against its twin's 0.0000e0 — 9.546e-7 of edit_potential -1.6509e0 (bound 2e-2; ΔW -1.6357e0); the 12 steps after it 5.8670e-5 of |W| 1.5800e0 (tools 1.7414e1, floor_added -2.9749e-3, radiated 8.2048e-1)
+ok
+test edit::whole_steps_after_a_paint_outside_a_stars_box_stay_finite_and_balanced ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint beside a star: steps 1..14, sim time 0.4645, the edit's Δt 0.0416 (P9's before it 0.0416), its vacuum_reset -3.542e-11, box BoxReport { x0: 8, y0: 8, w: 112, h: 112, fft: [256, 256], from_step: 1, fits: 3, tiles: [14, 14, 1], cells: [49, 1, 1] }; mass 1.088957e2, invariant drift 7.125e-10 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 3.780e-4); energy invariant: the edit's step -3.8397e-5 against its twin's 3.1202e-5 — 1.124e-5 of edit_potential -6.1941e0 (bound 2e-2; ΔW -5.3090e0); the 12 steps after it 2.1462e-3 of |W| 1.0097e3 (tools 1.7414e1, floor_added -5.2305e-3, radiated 8.3050e-1)
+ok
+test edit::whole_steps_after_a_preset_drop_outside_the_box_stay_finite_and_balanced ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+preset drop beside a star: steps 1..14, sim time 0.3238, the edit's Δt 0.0303 (P9's before it 0.0416), its vacuum_reset 6.365e-11, box BoxReport { x0: 24, y0: 24, w: 200, h: 200, fft: [512, 512], from_step: 1, fits: 3, tiles: [25, 25, 1], cells: [157, 1, 1] }; mass 3.455988e3, invariant drift 1.107e-8 of it (painted 0.000000e0, preset_dropped 3.351032e3, vacuum_reset 8.808e-4); energy invariant: the edit's step -7.6211e-3 against its twin's 3.1202e-5 — 2.876e-8 of edit_potential -2.6610e5 (bound 2e-2; ΔW -2.6611e5); the 12 steps after it 7.3964e-2 of |W| 2.6803e5 (tools 6.3485e4, floor_added -2.6820e-2, radiated 5.9588e1)
+ok
+test edit::whole_steps_without_an_edit_keep_their_bits ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+
+failures:
+
+failures:
+    edit::a_paused_held_tool_lands_every_frame_past_the_queues_eight
+    edit::a_paused_paint_lands_at_once_with_no_step_as_on_its_own_step
+
+test result: FAILED. 20 passed; 2 failed; 0 ignored; 0 measured; 565 filtered out; finished in 5.62s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-11T12:45:07-05:00 edits · plant edit-carried-records-stale · a fresh scratch copy of the tree
+planted edit-carried-records-stale: tests/plants/edit-carried-records-stale.patch -> crates/sr-engine/src/step/edit.rs
+== 2026-12-11T12:45:08-05:00 edits · task M0-D255 · box laserax-ai :: bash tests/gpu.sh edit physics
+-- edits · exit=101 · 16.37 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-8m_z6om5/arm7/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-8m_z6om5/arm7/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 10.88s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 22 tests
+test edit::a_drop_that_would_leave_the_world_is_refused_with_no_room ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::a_frame_applies_the_queued_edit_once_in_its_first_step ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::a_paint_queued_before_the_first_step_steps_on_its_bound ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint before step 0: Δt_0 0.0673, §2.3.3's bound for the painted gas 0.0673
+ok
+test edit::a_paused_clear_empties_the_world_with_no_step ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::a_paused_edit_behind_a_carried_step_ends_that_step_then_lands ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+
+thread 'edit::a_paused_edit_behind_a_carried_step_ends_that_step_then_lands' (261412) panicked at crates/sr-engine/tests/gpu/edit.rs:1059:40:
+a carried step to end while the edit waits
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test edit::a_paused_held_tool_lands_every_frame_past_the_queues_eight ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paused heat held 20 frames: ε_th 2.000037e0 → 5.306671e0, × 2.653287 against × 2.653298
+ok
+test edit::a_paused_paint_lands_at_once_with_no_step_as_on_its_own_step ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paused paint: painted 3.940000e0, tools 1.741370e1, edit_potential -6.194131e0; on its step 3.940000e0, 1.741370e1, -6.194131e0
+ok
+test edit::a_preset_drop_writes_the_cloud_centred_on_the_cell_and_books_it ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::an_edit_on_a_hot_dense_field_acts_exactly_as_on_gas ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::clear_restores_the_floor_state_removes_the_sinks_and_books_cleared ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::erase_writes_the_floor_state_and_books_what_left ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::heat_and_cool_scale_the_thermal_energy_floor_it_and_leave_vacuum_alone ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::paint_adds_paint_sigma_at_rest_mixed_by_mass_and_books_it ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::paused_edits_wait_for_the_last_frames_read_back ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::queued_edits_apply_once_in_order_and_the_queue_is_bounded ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::the_box_grows_to_an_edit_outside_it_and_only_then ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test edit::whole_steps_after_a_paint_into_a_cold_box_step_on_the_paints_bound ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint into a cold box: steps 1..14, sim time 0.8228, the edit's Δt 0.0726 (P9's before it 0.2928), its vacuum_reset 9.793e-6, box BoxReport { x0: 32, y0: 32, w: 64, h: 64, fft: [128, 128], from_step: 1, fits: 2, tiles: [8, 8, 1], cells: [16, 1, 1] }; mass 8.131928e0, invariant drift 4.969e-9 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 1.828e-4); energy invariant: the edit's step 2.6242e-6 against its twin's 1.3485e-5 — 3.093e-6 of edit_potential -3.5112e0 (bound 2e-2; ΔW -3.4952e0); the 12 steps after it 7.1428e-5 of |W| 4.1731e0 (tools 1.8202e1, floor_added 2.2705e-3, radiated 8.0051e-7)
+paint into a cold box: §2.3.3's bound for the painted gas 0.0726
+ok
+test edit::whole_steps_after_a_paint_into_an_empty_world_stay_finite_and_balanced ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint into an empty world: steps 1..14, sim time 0.5002, the edit's Δt 0.0673 (P9's before it 0.4472), its vacuum_reset 0.000e0, box BoxReport { x0: 48, y0: 48, w: 40, h: 40, fft: [128, 128], from_step: 1, fits: 3, tiles: [5, 5, 1], cells: [7, 1, 1] }; mass 3.940012e0, invariant drift 4.528e-8 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 1.519e-4); energy invariant: the edit's step -3.1851e-7 against its twin's 0.0000e0 — 1.929e-7 of edit_potential -1.6509e0 (bound 2e-2; ΔW -1.6357e0); the 12 steps after it 5.8602e-5 of |W| 1.5800e0 (tools 1.7414e1, floor_added -2.9762e-3, radiated 8.2047e-1)
+paint into an empty world: §2.3.3's bound for the painted gas 0.0673
+ok
+test edit::whole_steps_after_a_paint_on_an_older_dumps_zero_vacuum_stay_finite ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint on Σ = 0 vacuum: steps 1..14, sim time 0.5002, the edit's Δt 0.0673 (P9's before it 0.4472), its vacuum_reset -1.355e-5, box BoxReport { x0: 48, y0: 48, w: 40, h: 40, fft: [128, 128], from_step: 1, fits: 3, tiles: [5, 5, 1], cells: [7, 1, 1] }; mass 3.940010e0, invariant drift 4.036e-6 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 1.383e-4); energy invariant: the edit's step -1.5760e-6 against its twin's 0.0000e0 — 9.546e-7 of edit_potential -1.6509e0 (bound 2e-2; ΔW -1.6357e0); the 12 steps after it 5.8670e-5 of |W| 1.5800e0 (tools 1.7414e1, floor_added -2.9749e-3, radiated 8.2048e-1)
+ok
+test edit::whole_steps_after_a_paint_outside_a_stars_box_stay_finite_and_balanced ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+paint beside a star: steps 1..14, sim time 0.4645, the edit's Δt 0.0416 (P9's before it 0.0416), its vacuum_reset -3.542e-11, box BoxReport { x0: 8, y0: 8, w: 112, h: 112, fft: [256, 256], from_step: 1, fits: 3, tiles: [14, 14, 1], cells: [49, 1, 1] }; mass 1.088957e2, invariant drift 7.125e-10 of it (painted 3.940000e0, preset_dropped 0.000000e0, vacuum_reset 3.780e-4); energy invariant: the edit's step -3.8397e-5 against its twin's 3.1202e-5 — 1.124e-5 of edit_potential -6.1941e0 (bound 2e-2; ΔW -5.3090e0); the 12 steps after it 2.1462e-3 of |W| 1.0097e3 (tools 1.7414e1, floor_added -5.2305e-3, radiated 8.3050e-1)
+ok
+test edit::whole_steps_after_a_preset_drop_outside_the_box_stay_finite_and_balanced ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+preset drop beside a star: steps 1..14, sim time 0.3238, the edit's Δt 0.0303 (P9's before it 0.0416), its vacuum_reset 6.365e-11, box BoxReport { x0: 24, y0: 24, w: 200, h: 200, fft: [512, 512], from_step: 1, fits: 3, tiles: [25, 25, 1], cells: [157, 1, 1] }; mass 3.455988e3, invariant drift 1.107e-8 of it (painted 0.000000e0, preset_dropped 3.351032e3, vacuum_reset 8.808e-4); energy invariant: the edit's step -7.6211e-3 against its twin's 3.1202e-5 — 2.876e-8 of edit_potential -2.6610e5 (bound 2e-2; ΔW -2.6611e5); the 12 steps after it 7.3964e-2 of |W| 2.6803e5 (tools 6.3485e4, floor_added -2.6820e-2, radiated 5.9588e1)
+ok
+test edit::whole_steps_without_an_edit_keep_their_bits ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+
+failures:
+
+failures:
+    edit::a_paused_edit_behind_a_carried_step_ends_that_step_then_lands
+
+test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 565 filtered out; finished in 5.38s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

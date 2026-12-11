@@ -1,0 +1,11 @@
+--- a/crates/sr-physics/src/observe/stages.rs
++++ b/crates/sr-physics/src/observe/stages.rs
+@@ -362,7 +362,7 @@
+     if shown.is_some_and(|q| ladder_holds(stage, q)) {
+         return true;
+     }
+-    if stage == Stage::IronCore && shown.is_some_and(after_iron) {
++    if stage == Stage::IronCore && shown.is_some_and(after_iron) && false {
+         return true;
+     }
+     let Some(r) = early_rank(stage) else { return false };

@@ -3,8 +3,12 @@
 //! Display only: the physics never reads it (G-WATCH). Each summary an object's age grows by `max(Δφ, 0) · τ_s(M_suns)`,
 //! φ the progress of the stage it shows — the caller passes [`super::stages::ObjectStage::burning`], which is the shown stage
 //! save where the ladder holds the display above the stage the centre burns (§0.5 [M0-D228]). A stage with a fuel (§1.9.3: main_sequence H, he_core He, c_burn C, ne_burn Ne,
-//! o_burn O, si_burn Si) measures φ = (X_f,c,start − X_f,c) / (X_f,c,start − 10⁻³); any other stage measures it in
-//! calibrated sandbox time (`stage_durations_sb`, 10 t.u. where unmeasured); a remnant stage adds 10⁸ years per t.u.
+//! o_burn O, si_burn Si) counts the fuel the reactions burned (§0.5 [M0-D256]): each frame Δφ = b / (X_f,c,start − 10⁻³), b the
+//! fall of X_f,c since the last frame (each end floored at 10⁻³) bounded by what the reactions at c spend of it over the frame,
+//! the larger of the two frames' spending ([`Object::spend_c`]) × Δt — so a pollutant that dilutes the centre (iron sinking in,
+//! helium painted on) lowers X_f,c and adds nothing, and fuel painted on (a rise) adds nothing until it burns; any other stage
+//! measures φ in calibrated sandbox time (`stage_durations_sb`, 10 t.u. where unmeasured); a remnant stage adds 10⁸ years per
+//! t.u.
 //!
 //! The clock integrates: the age is a running sum of the Δφ's, so it never decreases and never jumps (G-AGE). A mass
 //! change moves τ_s, which acts on the Δφ still to come, never on what is banked. A stage that ends is banked up to the
@@ -14,7 +18,7 @@
 //! The "1 s ≈ …" rate is the age gained over the last wall second ([`AgeClock::rate`]).
 //!
 //! [`AgeClock::snapshot`] and [`AgeClock::restore`] carry what the next frame reads — each object's age, its last frame's
-//! sim time and shown stage, and each stage's φ and fuel start — so a life cut at a dump and continued counts on from the
+//! sim time and shown stage, and each stage's φ, fuel start, and its fuel's abundance and spending at the last frame — so a life cut at a dump and continued counts on from the
 //! cut (§0.5 [M0-D103]); the rate's wall-time samples are not carried (the rate restarts with the next frames).
 
 use std::collections::{BTreeMap, VecDeque};
@@ -100,12 +104,23 @@ pub fn tau_years(stage: Stage, suns: f64) -> Option<f64> {
     Some(log_log(&points, suns))
 }
 
-/// One stage's progress for one object: φ as last measured, and the fuel abundance it began from.
+/// One stage's progress for one object: φ as last measured, the fuel abundance it began from, and its fuel at the last frame.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 struct Progress {
     phi: f64,
     /// The most X_f,c the stage has shown (a fuel stage); fuel added raises it.
     x_start: f64,
+    /// A fuel stage's X_f,c and the reactions' spending of it at c (`Object::spend_c`) at the last frame it was read.
+    x_last: f64,
+    spend_last: f64,
+}
+
+/// A fuel stage's progress, the fuel at `x` now: what it was at its first frame.
+fn first(stage: Stage, o: &Object) -> Progress {
+    match fuel(stage) {
+        Some(f) => Progress { phi: 0.0, x_start: o.x_c[f], x_last: o.x_c[f], spend_last: o.spend_c[f] },
+        None => Progress::default(),
+    }
 }
 
 /// What the clock keeps for one object.
@@ -185,13 +200,18 @@ impl AgeClock {
             return dt * REMNANT_YEARS_PER_TU;
         }
         let tau = tau_years(stage, suns).expect("a non-remnant stage has a table row");
-        let prog = t.progress.entry(stage).or_insert_with(|| Progress { phi: 0.0, x_start: fuel(stage).map_or(0.0, |f| o.x_c[f]) });
+        let prog = t.progress.entry(stage).or_insert_with(|| first(stage, o));
         let phi = match fuel(stage) {
             Some(f) => {
-                let x = o.x_c[f];
-                // Fuel added raises the start, so φ stays in [0, 1] and the burning of it counts again.
+                let (x, spend) = (o.x_c[f], o.spend_c[f]);
+                // Fuel added raises the start: the burning of it counts again, at the share of the fuel there is.
                 prog.x_start = prog.x_start.max(x);
-                if prog.x_start <= SPENT { 1.0 } else { ((prog.x_start - x) / (prog.x_start - SPENT)).clamp(0.0, 1.0) }
+                // The fall since the last frame, down to the spent mark, and no more than the reactions at c took of the fuel
+                // over the frame (§0.5 [M0-D256]): what a pollutant diluted away was never burned.
+                let fall = (prog.x_last.max(SPENT) - x.max(SPENT)).max(0.0);
+                let burned = fall.min(prog.spend_last.max(spend) * dt);
+                (prog.x_last, prog.spend_last) = (x, spend);
+                if prog.x_start <= SPENT { prog.phi } else { prog.phi + burned / (prog.x_start - SPENT) }
             }
             None => (prog.phi + dt / self.duration(stage, o.mass)).clamp(0.0, 1.0),
         };
@@ -200,17 +220,16 @@ impl AgeClock {
         gained
     }
 
-    /// A stage newly shown: a fuel stage's φ is set from the abundance now without banking it, so a stage entered again
-    /// after the fuel moved elsewhere does not jump.
+    /// A stage newly shown: a fuel stage reads its fuel from the abundance now without banking anything, so a stage entered
+    /// again after the fuel moved elsewhere does not jump; its φ goes on from where it stood.
     fn enter(&self, t: &mut Track, stage: Stage, o: &Object) {
         if is_remnant(stage) {
             return;
         }
-        let prog = t.progress.entry(stage).or_insert_with(|| Progress { phi: 0.0, x_start: fuel(stage).map_or(0.0, |f| o.x_c[f]) });
+        let prog = t.progress.entry(stage).or_insert_with(|| first(stage, o));
         if let Some(f) = fuel(stage) {
-            let x = o.x_c[f];
-            prog.x_start = prog.x_start.max(x);
-            prog.phi = if prog.x_start <= SPENT { 1.0 } else { ((prog.x_start - x) / (prog.x_start - SPENT)).clamp(0.0, 1.0) };
+            prog.x_start = prog.x_start.max(o.x_c[f]);
+            (prog.x_last, prog.spend_last) = (o.x_c[f], o.spend_c[f]);
         }
     }
 
@@ -229,18 +248,20 @@ impl AgeClock {
         (span > 0.0).then(|| (latest.1 - reference.1) / span)
     }
 
-    /// Each object's track as `[id, [age, last_now, stage | null, [[stage, φ, x_start]…]]]`, every f64 [`exact`] — what
+    /// Each object's track as `[id, [age, last_now, stage | null, [[stage, φ, x_start, x_last, spend_last]…]]]`, every f64
+    /// [`exact`] — what
     /// [`AgeClock::restore`] reads back. The wall-time samples of the rate are left out.
     pub fn snapshot(&self) -> Value {
         let track = |t: &Track| {
-            let progress: Vec<Value> = t.progress.iter().map(|(s, p)| json!([s.id(), exact(p.phi), exact(p.x_start)])).collect();
+            let progress: Vec<Value> = t.progress.iter().map(|(s, p)| json!([s.id(), exact(p.phi), exact(p.x_start), exact(p.x_last), exact(p.spend_last)])).collect();
             json!([exact(t.age), exact(t.last_now), t.stage.map(Stage::id), progress])
         };
         Value::Array(self.tracks.iter().map(|(id, t)| json!([id, track(t)])).collect())
     }
 
     /// The tracks [`AgeClock::snapshot`] wrote, onto this clock's mass scale and durations (the calibration's); the rate starts
-    /// over from the next frame.
+    /// over from the next frame. A stage written before §0.5 [M0-D256] (`[stage, φ, x_start]`) reads its last fuel off φ — the
+    /// abundance the old clock's φ stood for — and no spending, so the next frame's bound is its own.
     pub fn restore(&mut self, v: &Value) -> Result<(), String> {
         let list = |v: &Value, at: &str| v.as_array().cloned().ok_or_else(|| format!("{at}: not a list: {v}"));
         let mut tracks = BTreeMap::new();
@@ -250,7 +271,15 @@ impl AgeClock {
             let stage = if t[2].is_null() { None } else { Some(Stage::from_id(&t[2])?) };
             let progress = list(&t[3], "ages.progress")?
                 .iter()
-                .map(|p| Ok((Stage::from_id(&p[0])?, Progress { phi: read_exact(&p[1], "ages.phi")?, x_start: read_exact(&p[2], "ages.x_start")? })))
+                .map(|p| {
+                    let (phi, x_start) = (read_exact(&p[1], "ages.phi")?, read_exact(&p[2], "ages.x_start")?);
+                    let (x_last, spend_last) = if p[3].is_null() {
+                        (x_start - phi.min(1.0) * (x_start - SPENT).max(0.0), 0.0)
+                    } else {
+                        (read_exact(&p[3], "ages.x_last")?, read_exact(&p[4], "ages.spend_last")?)
+                    };
+                    Ok((Stage::from_id(&p[0])?, Progress { phi, x_start, x_last, spend_last }))
+                })
                 .collect::<Result<BTreeMap<_, _>, String>>()?;
             let track = Track { age: read_exact(&t[0], "ages.age")?, last_now: read_exact(&t[1], "ages.last_now")?, stage, progress, samples: VecDeque::new() };
             tracks.insert(id, track);
@@ -283,10 +312,19 @@ mod tests {
         MassScale::new(ANCHORS.0, ANCHORS.1, ANCHORS.2, ANCHORS.3).unwrap().to_sb(suns)
     }
 
-    /// An object of `suns` whose centre holds `x` of species `f`.
+    /// The spending at c of a centre that burns its fuel as fast as it falls: no fall in these tests is over it.
+    const BURNING: f64 = 1e9;
+
+    /// An object of `suns` whose centre holds `x` of species `f`, burning it ([`BURNING`]).
     fn obj(id: u32, suns: f64, f: usize, x: f64) -> Object {
+        spending(id, suns, f, x, BURNING)
+    }
+
+    /// An object of `suns` whose centre holds `x` of species `f` and whose reactions take `spend` of it per t.u.
+    fn spending(id: u32, suns: f64, f: usize, x: f64, spend: f64) -> Object {
         let mut o = Object { id, mass: mass(suns), ..Object::default() };
         o.x_c[f] = x;
+        o.spend_c[f] = spend;
         o
     }
 
@@ -499,6 +537,88 @@ mod tests {
             last = age;
         }
         assert!(last > 0.0);
+    }
+
+    #[test]
+    fn a_pollutant_diluting_the_centre_adds_nothing() {
+        // M0-TW's walk (TW-W13): a Sun-like at 467 million years, X_H,c ≈ 0.667; iron sinks into its centre and dilutes the
+        // hydrogen to 0.254 in a few frames while the reactions there burn 10⁻⁴ of it per t.u. The old clock, reading the
+        // abundance, banked 0.59 of the main sequence (≈ 5.9 billion years); the reactions burned 2 × 10⁻⁴.
+        let mut c = clock();
+        let start = step(&mut c, 0.0, 0.0, spending(1, 1.0, 0, 0.7, 1e-4), Stage::MainSequence);
+        let before = step(&mut c, 1.0, 0.1, obj(1, 1.0, 0, 0.667), Stage::MainSequence);
+        assert!(near(before - start, 0.033 / 0.699 * 1e10), "the burn before the iron: {}", before - start);
+        step(&mut c, 1.0, 0.15, spending(1, 1.0, 0, 0.667, 1e-4), Stage::MainSequence);
+        let mut last = before;
+        for (k, x) in [0.6, 0.45, 0.3, 0.254].into_iter().enumerate() {
+            let now = step(&mut c, 1.5 + 0.5 * k as f64, 0.2 + 0.1 * k as f64, spending(1, 1.0, 0, x, 1e-4), Stage::MainSequence);
+            assert!(near(now - last, 1e-4 * 0.5 / 0.699 * 1e10), "frame {k}: only the burn, 0.5 t.u. at 10⁻⁴: {}", now - last);
+            last = now;
+        }
+        assert!(last - before < 1e7, "the iron aged the star {} years", last - before);
+        // The centre reads iron_core and back: the main sequence goes on from the diluted share, owing nothing for the fall.
+        let iron = step(&mut c, 4.0, 0.7, spending(1, 1.0, 0, 0.1, 1e-4), Stage::IronCore);
+        assert!(iron - last < 1e7 + 1.0, "banking the main sequence's last frame and entering iron_core: {}", iron - last);
+        let back = step(&mut c, 4.1, 0.8, spending(1, 1.0, 0, 0.1, 1e-4), Stage::MainSequence);
+        let again = step(&mut c, 5.1, 0.9, spending(1, 1.0, 0, 0.0995, 1e-4), Stage::MainSequence);
+        assert!(near(again - back, 1e-4 / 0.699 * 1e10), "the burn after: {}", again - back);
+        // Helium painted on dilutes the same way: X_H,c falls with nothing burning (spending 0) — no age.
+        let mut c = clock();
+        step(&mut c, 0.0, 0.0, spending(2, 1.0, 0, 0.6, 0.0), Stage::MainSequence);
+        assert_eq!(step(&mut c, 1.0, 0.1, spending(2, 1.0, 0, 0.3, 0.0), Stage::MainSequence), 0.0, "helium painted on aged the star");
+    }
+
+    #[test]
+    fn the_burn_bounds_the_fall_by_the_larger_spending_of_the_frame_s_two_ends() {
+        // A frame of 2 t.u.: the fall is 0.1; the reactions at c spent 0.01 per t.u. at one end and 0.02 at the other, so they
+        // burned at most 0.04 — the bound, whichever end held the larger rate.
+        for (a, b) in [(0.01, 0.02), (0.02, 0.01)] {
+            let mut c = clock();
+            step(&mut c, 0.0, 0.0, spending(1, 1.0, 0, 0.5, a), Stage::MainSequence);
+            let got = step(&mut c, 2.0, 0.1, spending(1, 1.0, 0, 0.4, b), Stage::MainSequence);
+            assert!(near(got, 0.04 / 0.499 * 1e10), "spending {a} then {b}: {got}");
+        }
+        // A fall under the bound is the burn: 0.1 burned of a bound 0.2.
+        let mut c = clock();
+        step(&mut c, 0.0, 0.0, spending(1, 1.0, 0, 0.5, 0.1), Stage::MainSequence);
+        assert!(near(step(&mut c, 2.0, 0.1, spending(1, 1.0, 0, 0.4, 0.1), Stage::MainSequence), 0.1 / 0.499 * 1e10));
+        // No reactions at either end: the centre's fuel can fall, nothing was burned.
+        let mut c = clock();
+        step(&mut c, 0.0, 0.0, spending(1, 1.0, 0, 0.5, 0.0), Stage::MainSequence);
+        assert_eq!(step(&mut c, 2.0, 0.1, spending(1, 1.0, 0, 0.1, 0.0), Stage::MainSequence), 0.0);
+        // Every fuel stage reads its own fuel's spending: helium burning bounded by He's, not H's.
+        let mut c = clock();
+        let he = |x: f64, spend_he: f64| {
+            let mut o = spending(1, 5.0, 1, x, spend_he);
+            o.spend_c[0] = BURNING;
+            o
+        };
+        step(&mut c, 0.0, 0.0, he(0.9, 0.001), Stage::HeCore);
+        let got = step(&mut c, 1.0, 0.1, he(0.5, 0.001), Stage::HeCore);
+        assert!(near(got, 0.001 / 0.899 * tau_years(Stage::HeCore, 5.0).unwrap()), "{got}");
+    }
+
+    #[test]
+    fn a_dump_carries_the_fuel_s_last_frame_and_an_older_one_reads_it_off_phi() {
+        let mut c = clock();
+        step(&mut c, 0.0, 0.0, spending(1, 1.0, 0, 0.7, 0.05), Stage::MainSequence);
+        step(&mut c, 1.0, 0.1, spending(1, 1.0, 0, 0.6, 0.05), Stage::MainSequence);
+        let snap = c.snapshot();
+        let mut resumed = clock();
+        resumed.restore(&snap).unwrap();
+        assert_eq!(resumed.snapshot(), snap, "round trip");
+        let next = spending(1, 1.0, 0, 0.55, 0.01);
+        assert_eq!(step(&mut resumed, 2.0, 0.2, next.clone(), Stage::MainSequence), step(&mut c, 2.0, 0.2, next, Stage::MainSequence));
+        // Written before §0.5 [M0-D256]: [stage, φ, x_start] — the last fuel is the abundance φ stood for, the spending none.
+        let mut old = c.snapshot();
+        let p = &mut old[0][1][3][0];
+        let phi = p[1].clone();
+        *p = serde_json::json!([p[0].clone(), phi, exact(0.7)]);
+        let mut aged = clock();
+        aged.restore(&old).unwrap();
+        let phi = read_exact(&old[0][1][3][0][1], "phi").unwrap();
+        let x_last = read_exact(&aged.snapshot()[0][1][3][0][3], "x_last").unwrap();
+        assert!(near(x_last, 0.7 - phi * 0.699), "x_last {x_last} for φ {phi}");
     }
 
     #[test]

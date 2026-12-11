@@ -17,6 +17,7 @@ pub const STRINGS: &[(&str, &str)] = &[
     ("time.paused", "Paused"),
     ("time.slowdown", "Slow down for big events"),
     ("banner.ignition", "Slowed down: hydrogen ignition — press + to speed up again"),
+    ("banner.iron_breakup", "Slowed down: iron is breaking up in the core — press + to speed up again"),
     ("banner.core_collapse", "Slowed down: core collapse — press + to speed up again"),
     ("banner.supernova", "Slowed down: supernova — press + to speed up again"),
     ("banner.ignition_notice", "Hydrogen ignition — the cloud has become a star"),

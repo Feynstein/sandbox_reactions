@@ -1,0 +1,25 @@
+==== 2026-12-11T13:33:06-05:00 age · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai - one clean copy runs, and is recorded
+==== 2026-12-11T13:23:01-05:00 age · clean · a fresh scratch copy of the tree
+== 2026-12-11T13:23:02-05:00 age · task M0-D256 · box laserax-ai :: bash tests/gpu.sh age physics
+-- age · exit=stopped by SIGTERM · 604.28 s
+(died of a native fault: signal 15 SIGTERM)
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-wjrwmnua/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-wjrwmnua/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.65s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 4 tests
+test age::the_age_of_a_sun_like_star_with_iron_painted_into_its_centre_never_jumps ... graders graded on hand-made values
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+PB-PROGRESS age-iron step=3200 of=?
+iron step=3200 t=38.39 stage=main_sequence banked=main_sequence id=1 M=3123.2 X_H,c=0.725 Σ_c=9.005 R=14.6 age=2.1587e8 yr
+PB-PROGRESS age-iron step=6405 of=?
+iron step=6405 t=73.23 stage=main_sequence banked=main_sequence id=1 M=3478.3 X_H,c=0.511 Σ_c=12.076 R=18.0 age=3.7082e8 yr
+SR-HEADLESS DONE steps=7000 sim_time=79.772364 until=unmet
+iron: 6997 steps, exit 2, 437 ticks with an age
+iron: X_H,c fell 0.204 with the iron; the age 2.8768e8 → 3.5671e8 years over the 64 ticks after it
+iron: graded from step 672; each stage's share of the age: main_sequence: 2.607e8 yr = 100.00 % (worst 5.4 × its visit's median, 5.4 × the stage's)
+ok
+test age::the_age_of_the_massive_star_never_falls_and_never_jumps_under_a_paint_and_an_erase ... graders graded on hand-made values
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+

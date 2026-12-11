@@ -1,0 +1,8 @@
+ui_legend · clean · GO
+ui_legend · plant legend-ticks-linear · RED (proven: 6 failed) · re-armed: (b) crates/sr-app/src/ui/legend.rs moved since its red
+ui_legend · plant legend-label-over-title · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/legend.rs moved since its red
+ui_legend · plant legend-notices-stack · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/legend.rs moved since its red
+ui_legend · plant legend-pick-linear · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/legend.rs moved since its red
+ui_legend · plant legend-title-under-triangle · RED (proven: 3 failed) · re-armed: (a) no red proof yet
+redarm: 5 plants · 5 red · 0 vouched · 0 green · 0 errors · scope ui_legend · 332.58 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-D250.ui_legend.redarm.log
+=== GO ===

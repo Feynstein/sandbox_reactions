@@ -1,0 +1,79 @@
+ui_banner     19/0/0       7.24 s  GO
+strings       3/0/0        8.49 s  GO
+time_control  24/0/0       2.32 s  GO
+logs: milestones/m0/logs/M0-D252.<scope>.log · record: loop_times.jsonl · tree bd1416a0b8c8+ad35b9f527f0
+anchor: 151 path×scope entries moved by this run
+anchor: 501 paths checked · 566 skipped (5 classes) · 0 never checked · 10 stale · 0 unclassified · 0 owed · 511 covered of 1077 visible
+time_control · plant slowdown-supernova-no-takeover · stale - tests/plants/slowdown-supernova-no-takeover.patch: its anchor - the old lines of crates/sr-physics/src/time.rs @@ -329,10 +329,6 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+ui_banner · plant banner-notice-tied-to-setting · stale - tests/plants/banner-notice-tied-to-setting.patch: its anchor - the old lines of crates/sr-app/src/ui/banner.rs @@ -113,7 +113,8 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+FAILED:
+  time_control · plant slowdown-supernova-no-takeover · stale - tests/plants/slowdown-supernova-no-takeover.patch: its anchor - the old lines of crates/sr-physics/src/time.rs @@ -329,10 +329,6 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+  ui_banner · plant banner-notice-tied-to-setting · stale - tests/plants/banner-notice-tied-to-setting.patch: its anchor - the old lines of crates/sr-app/src/ui/banner.rs @@ -113,7 +113,8 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+verify: 46 passed, 0 failed, 0 skipped · 3/3 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 8.58 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 0.39->1.86
+=== NO-GO: time_control · plant slowdown-supernova-no-takeover · stale - tests/plants/slowdown-supernova-no-takeover.patch: its anchor - the old lines of crates/sr-physics/src/time.rs @@ -329,10 +329,6 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads); ui_banner · plant banner-notice-tied-to-setting · stale - te... ===
+ent_world_ignites ... ok
+test ui::banner::tests::a_frame_submitted_before_a_clear_books_nothing_after_it ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 152 filtered out; finished in 0.05s
+
+
+== 2026-12-11T11:09:17-05:00 ui_banner · task M0-D252 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::banner
+-- ui_banner · exit=0 · 0.21 s
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Finished `release` profile [optimized] target(s) in 0.08s
+     Running unittests src/main.rs (build/target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 19 tests
+test ui::banner::tests::a_collapse_the_latch_did_not_cut_still_slows_the_clock ... ok
+test ui::banner::tests::a_core_collapse_after_the_player_sped_up_is_its_own_slow_down_never_a_faster_clock ... ok
+test ui::banner::tests::a_second_latch_slows_the_clock_again ... ok
+test ui::banner::tests::a_core_collapse_named_after_the_latch_takes_the_banner_over_at_the_same_rung ... ok
+test ui::banner::tests::events_that_are_not_the_slow_downs_do_nothing ... ok
+test ui::banner::tests::each_event_fires_once_per_object ... ok
+test ui::banner::tests::ignition_slows_to_one_and_says_so ... ok
+test ui::banner::tests::nothing_slowed_nothing_shown ... ok
+test ui::banner::tests::only_ever_slower ... ok
+test ui::banner::tests::supernova_slows_to_a_tenth_with_its_text ... ok
+test ui::banner::tests::the_banner_stays_until_the_player_changes_the_rung ... ok
+test ui::banner::tests::the_pass_that_reads_an_event_draws_the_bar_and_the_banner_from_the_slowed_clock ... ok
+test ui::banner::tests::the_setting_off_means_no_slow_down_and_no_banner ... ok
+test ui::banner::tests::the_latch_slows_to_a_tenth_and_names_the_iron_breaking_up_not_a_collapse ... ok
+test ui::banner::tests::with_the_setting_on_the_slow_down_banner_is_unchanged_and_the_notice_fills_only_its_silence ... ok
+test ui::banner::tests::with_the_setting_off_an_ignition_shows_the_notice_and_keeps_the_speed ... ok
+test ui::banner::tests::a_main_sequence_frame_of_the_current_world_ignites ... ok
+test ui::banner::tests::a_clear_ends_the_notice ... ok
+test ui::banner::tests::a_frame_submitted_before_a_clear_books_nothing_after_it ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 152 filtered out; finished in 0.05s
+
+
+== 2026-12-11T11:11:15-05:00 ui_banner · task M0-D252 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::banner
+-- ui_banner · exit=0 · 0.16 s
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running unittests src/main.rs (build/target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 19 tests
+test ui::banner::tests::a_core_collapse_after_the_player_sped_up_is_its_own_slow_down_never_a_faster_clock ... ok
+test ui::banner::tests::each_event_fires_once_per_object ... ok
+test ui::banner::tests::events_that_are_not_the_slow_downs_do_nothing ... ok
+test ui::banner::tests::ignition_slows_to_one_and_says_so ... ok
+test ui::banner::tests::a_core_collapse_named_after_the_latch_takes_the_banner_over_at_the_same_rung ... ok
+test ui::banner::tests::a_collapse_the_latch_did_not_cut_still_slows_the_clock ... ok
+test ui::banner::tests::a_second_latch_slows_the_clock_again ... ok
+test ui::banner::tests::nothing_slowed_nothing_shown ... ok
+test ui::banner::tests::only_ever_slower ... ok
+test ui::banner::tests::supernova_slows_to_a_tenth_with_its_text ... ok
+test ui::banner::tests::the_banner_stays_until_the_player_changes_the_rung ... ok
+test ui::banner::tests::the_latch_slows_to_a_tenth_and_names_the_iron_breaking_up_not_a_collapse ... ok
+test ui::banner::tests::the_pass_that_reads_an_event_draws_the_bar_and_the_banner_from_the_slowed_clock ... ok
+test ui::banner::tests::with_the_setting_on_the_slow_down_banner_is_unchanged_and_the_notice_fills_only_its_silence ... ok
+test ui::banner::tests::the_setting_off_means_no_slow_down_and_no_banner ... ok
+test ui::banner::tests::with_the_setting_off_an_ignition_shows_the_notice_and_keeps_the_speed ... ok
+test ui::banner::tests::a_clear_ends_the_notice ... ok
+test ui::banner::tests::a_main_sequence_frame_of_the_current_world_ignites ... ok
+test ui::banner::tests::a_frame_submitted_before_a_clear_books_nothing_after_it ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 152 filtered out; finished in 0.05s
+
+

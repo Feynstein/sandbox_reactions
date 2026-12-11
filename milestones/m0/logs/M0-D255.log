@@ -1,0 +1,55 @@
+M0-D255 started 2026-12-11T12:28:58-05:00 on linux-pc
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 2.93s
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#neg_cmp_op_on_partial_ord
+
+error: the use of negated comparison operators on partially ordered types produces code that is hard to read and refactor, please consider using the `partial_cmp` method instead, to make it clear that the two values could be incomparable
+   --> crates/sr-engine/tests/gpu/thermostat.rs:208:8
+    |
+208 |     if !(r.kicked >= KICK_MIN) {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#neg_cmp_op_on_partial_ord
+
+error: the use of negated comparison operators on partially ordered types produces code that is hard to read and refactor, please consider using the `partial_cmp` method instead, to make it clear that the two values could be incomparable
+   --> crates/sr-engine/tests/gpu/thermostat.rs:211:8
+    |
+211 |     if !(r.peak <= PEAK_MAX) {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#neg_cmp_op_on_partial_ord
+
+error: could not compile `sr-engine` (test "gpu") due to 54 previous errors
+    Finished `release` profile [optimized] target(s) in 0.06s
+error: unexpected argument 'edit::paused' found
+
+Usage: cargo test [OPTIONS] [TESTNAME] [-- [ARGS]...]
+
+For more information, try '--help'.
+    Finished `release` profile [optimized] target(s) in 7.75s
+
+running 4 tests
+SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+test edit::a_paused_clear_empties_the_world_with_no_step ... ok
+paused heat held 20 frames: ε_th 2.000037e0 → 5.306671e0, × 2.653287 against × 2.653298
+test edit::paused_edits_wait_for_the_last_frames_read_back ... ok
+test edit::a_paused_held_tool_lands_every_frame_past_the_queues_eight ... ok
+paused paint: painted 3.940000e0, tools 1.741370e1, edit_potential -6.194130e0; on its step 3.940000e0, 1.741370e1, -6.194130e0
+test edit::a_paused_paint_lands_at_once_with_no_step_as_on_its_own_step ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 582 filtered out; finished in 1.34s
+
+   Compiling sr-app v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 4.05s
+test edit::a_paused_clear_empties_the_world_with_no_step ... ok
+test edit::paused_edits_wait_for_the_last_frames_read_back ... ok
+test edit::a_paused_held_tool_lands_every_frame_past_the_queues_eight ... ok
+carried step ended in 5 frame(s); the paint at [40, 40]: Σ 2.0000e-2
+test edit::a_paused_edit_behind_a_carried_step_ends_that_step_then_lands ... ok
+test edit::a_paused_paint_lands_at_once_with_no_step_as_on_its_own_step ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 582 filtered out; finished in 1.42s
