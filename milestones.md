@@ -84,3 +84,4 @@ lives in the current plan — `milestones/m0/m0_implementation_plan.md` today.
   in a tilted view with jet matter as particles above the sheet (the lead: «Tilted view (Recommended)») —
   milestones/m0/reports/rotation_jets.md.
 - **2026-11-30 · PLAYBOOK v13 propagated** — PLAYBOOK.md v13 written (byte-identical to canonical); AGENTS.md written from §C, CLAUDE.md and GEMINI.md set to `@AGENTS.md`; in milestones/m0/m0_implementation_plan.md: M0-TE-V13, M0-TH-adopt-b inserted after M0-T100. Committed and pushed by tools/propagate.py after the lead's go (19:43).
+- **2026-12-12 · PLAYBOOK v13.1 propagated** — PLAYBOOK.md v13.1 written (byte-identical to canonical); AGENTS.md written from §C, CLAUDE.md and GEMINI.md set to `@AGENTS.md`; in milestones/m0/m0_implementation_plan.md: M0-TE-V13.1, M0-TH-adopt-c inserted after M0-D256. Committed and pushed by tools/propagate.py after the lead's go (20:02).

@@ -1,6 +1,6 @@
 # PLAYBOOK — how our agent team builds a project together
 
-**Version: 13 — 2026-11-27.** Changelog in §16. A correction from the lead becomes a version
+**Version: 13.1 — 2026-12-10.** Changelog in §16. A correction from the lead becomes a version
 bump in the same session — an unwritten rule dies with the session, and the version number — a
 point version written `<major>.<n>` — is how every copy detects drift (§15). **This file is self-contained and it is the only
 file that travels:** every project copy is **byte-identical** to the canonical one in the
@@ -94,19 +94,29 @@ The bootstrap agent:
    OPT-F) · optional modules (§13) · milestone size class (§2.5) · the `Changes by asking:` line
    (§0) · **the ladder** (§0): the models and levels the lead runs in this agent, their usual pair
    and their pair for gates — first the probe (§B.3) and this agent's model pages, read on the
-   day, so the question recommends what they found · standing self-run grants (OPT-C) · anything
+   day, so the question recommends what they found; where the ladder holds `Fable 5.2, high`
+   and `Opus 5.5, xhigh`, the gate pair is the lead's pick between them, recommended from the
+   project (§0): `Gate rung: recommend <Fable 5.2, high | Opus 5.5, xhigh> — basis: <one line
+   from the project>` · standing self-run grants (OPT-C) · anything
    the description left open. A question that freezes a clause restates its consequence in one
    plain sentence (§12). Never invent an answer.
 3. **Authors** the tracker (`milestones.md` by default — its name goes in the plan's Repo facts)
    and `milestones/m0/m0_implementation_plan.md` from the skeleton (§14.1), sized per §2.5, with
-   the M0 goal distilled from the description and the interview, its `Models:` line the ladder,
-   every block it writes rated (§0) — an S plan's whole pipeline, which no TB re-rates. Where the
+   the M0 goal distilled from the description and the interview, its `Models:` line the ladder
+   with the lead's gate pick marked `(gate)` (§0), every block it writes rated (§0) — an S plan's whole pipeline, which no TB re-rates. Where the
    ladder's agent is Claude Code, writes the switch's hook line (§B.3), puts ` · switch` after
    every rating it writes (§3.2), and names to the lead the install, once per machine, and any
    rung of the ladder the switch's `RUNGS` lacks (§B.3). Creates
    `milestones/m0/{logs,reports,tasks,images}/` now (§1). It writes `.gitignore` lines (§14.3's
-   TH) only where a repository exists — an existing `.gitignore`, or `git rev-parse` answering —
-   and none in a folder with no repository. What the interview settled (commands,
+   TH) and the standard `.gitattributes` only where a repository exists — an existing
+   `.gitignore`, or `git rev-parse` answering — and none in a folder with no repository. The
+   standard `.gitattributes` (v13.1, item 8) is four lines, LF everywhere and CRLF only for the
+   Windows scripts, so every box checks out the same bytes: `* text=auto eol=lf` ·
+   `*.cmd text eol=crlf` · `*.bat text eol=crlf` · `*.ps1 text eol=crlf`. An existing
+   `.gitattributes` is never rewritten: its missing lines are named to the lead. Where the
+   repository already holds files, the bootstrap names what `git ls-files --eol` lists with `i/crlf`
+   or `i/mixed` in its index column (read-only) — the files a next checkout would re-end — and leaves the re-adding to the project's
+   agent, asked, never run by the bootstrap. What the interview settled (commands,
    ports, shells, boxes) goes into the plan's Repo facts, where `M0-TH` reads it to extract the
    toolkit and write its manifests (annex §A, §B.4). A bootstrap never writes the list of roots
    (§15): it may run on a box that does not hold the canonical checkout.
@@ -256,13 +266,18 @@ first in one that already has tools (§14.3 TH-adopt) — with LF endings, `0755
 starts `#!`; it refuses a block whose md5 differs or whose path climbs, deletes nothing, and ends
 in the §4 Rule 4 verdict.
 
+What it writes is the toolkit's one identical copy: a file under `tools/pb/` equals its marker's
+md5 (CRLF-stripped) or it is one of two things — an open proposal, a row in
+`tools/pb/proposals.md` whose `md5` it equals (`PROPOSED <block id>`), or drift (§15). A copy that
+differs with no open proposal is drift, whatever the edit says.
+
 ---
 
 ## §C The instruction file — generated from this block by the bootstrap (never hand-edited, never carried)
 
 ```markdown
 # How we work here
-<!-- Mirrored from PLAYBOOK.md v13 (§C). Identical in every project — never edited here.
+<!-- Mirrored from PLAYBOOK.md v13.1 (§C). Identical in every project — never edited here.
      Project facts, hazards and grants live in the current plan's ## Repo facts and ## Rules.
      Precedence: the plan's dated derogations > this block > PLAYBOOK.md. Open PLAYBOOK.md
      only when a line below points there. -->
@@ -273,8 +288,11 @@ fresh. Here's how we work.
 
 * **One task, done by you.** A session launched with « Read
   milestones/m<N>/m<N>_implementation_plan.md and execute M<N>-<id> » does that task itself —
-  no sub-agents, no orchestrating, no waiting on background work. The one exception: the exact
-  launch words « you are an orchestrator ».
+  no sub-agents, no orchestrating, no waiting on background work. Two exceptions: the exact
+  launch words « you are an orchestrator » (PLAYBOOK §7); and, while the harness confirms ultracode on —
+  in a message of its own, never a word in a prompt, never inferred — a workflow of your own
+  inside this one task, where you judge it more efficient, less costly or faster in wall clock,
+  and say which before you start it. Solo is the default; PLAYBOOK §4 Rule 0 holds the limits.
 * **Start from your block.** First act, before any other read: one grep of your heading —
   `grep -n "^## M<N>-<id> " milestones/m<N>/m<N>_implementation_plan.md` — for its type, rating
   and switch segment; where it has « · switch », apply the switch right then (PLAYBOOK §B.3).
@@ -289,10 +307,11 @@ fresh. Here's how we work.
   report, D blocks and moves, never a fix. PLAN: blocks, contract, Rules, your report, never
   code. MOVE: text moved byte for byte, a pointer where it stood, never reworded.
 * **Test the way the team tests.** One harness, one routine (PLAYBOOK §4 Rule 4): iterate on
-  your scope alone until it's green, red-arm it if you added the scope or changed its check
-  (`verify.py --redarm <scope>`), make your plan edits; your claim is your last call, `verify.py
-  <scope>… --claim`, a smoke, never `--changed`: the plants of a scope you added or changed, the
-  flags; the rest your changes touch reads `left to the V` (complete loop, red-arm sweep; TR too).
+  your scope alone until it's green, red-arm what you added — a scope or a plant
+  (`verify.py --redarm <scope>`); a plant whose check you changed your claim lands and leaves
+  `arm owed` to the phase-closing V — make your plan edits; your claim is your last call, `verify.py
+  <scope>… --claim`, a smoke, never `--changed`: the plants you added, the flags; the rest your
+  changes touch reads `left to the V` (complete loop, red-arm sweep; TR too).
   Below `(usual)`, a NO-GO claim ends your try: trail into your `Carried flags:`, rating `(usual)`,
   back to TODO (PLAYBOOK §0). A late fix is re-verified on the scopes it could have moved, each in
   its own block. Add a scope, never a second runner. Don't re-run a suite already green on the same tree.
@@ -302,9 +321,14 @@ fresh. Here's how we work.
   are in the plan's Repo facts, and a wrong call prints the right one — never read its code or
   its help (a call or flag the tools lack: your adoption has not run; use the plan's own routine,
   say so). Until it exists, edit the plan with your file-edit tool; an ad-hoc script over it is a defect.
+* **A tool in `tools/pb/` is the annex's, not yours.** A copy stays identical to the playbook's
+  (`verify.py copies`); a block that must change one shows its planted bug red and, in the same
+  edit, writes the proposal (PLAYBOOK §15) — the diff and one row in `tools/pb/proposals.md`,
+  `asked` — never a quiet edit, which is drift. The lead's one approval comes at the phase's V.
 * **Run what's yours to run.** Without a grant: the project's deterministic suites, GPU tests,
   one boot smoke (the project's `launch.py smoke` — probes the port first; never reuse or stop a
-  stack you didn't start), the read-only probes the plan names, read-only git. Open
+  stack you didn't start), the read-only probes the plan names, read-only git, and the git of
+  a plan-marked `∥ set`'s scratch copy (PLAYBOOK §6, §10) alone. Open
   `milestones/m<N>/logs/<TASK-ID>.log` before the command runs so a crash still leaves a
   trace; report ≤3 lines plus the path. A run over 10 minutes is the lead's, in one visible
   terminal (PLAYBOOK §4 Rule 4); so are installs, git writes, dev servers as acceptance, paid
@@ -318,7 +342,9 @@ fresh. Here's how we work.
   authored is a plan, not a report. A skipped suite is `NOT RUN (<missing dependency>)`, never
   green; failed-then-passed reports both; ran nothing → say so. Every verdict names the
   machine it was measured on.
-  A fence is one command line; the line above says how long it takes, approximately, from the runner's last record (`first run` where none).
+  A fence is one command line; the line above says how long it takes: `~16 min — basis: <what was
+  measured> on <box>`, a number always, a thin basis said in one line, never a range. Every duration a
+  person reads — handoff, report, ETA: `45 s` · `16 min` · `1 h 05 min`, never raw seconds past a minute.
 * **Hand back a verdict, not a dump.** Runners print one counts line, failures and skips only
   when non-zero, and end with `=== GO ===` or `=== NO-GO: <reason> ===` (exit 0 / non-zero),
   derived from the counts: zero passes is NO-GO; fewer cases than `Pass:` expects is NO-GO.
@@ -326,21 +352,23 @@ fresh. Here's how we work.
   lines, with a refusal arm where refusing is a legitimate outcome. Evidence from synthetic
   fixtures or a source read alone is `NOT PROVEN (synthetic | source only)`, not PASS.
 * **The contract is our shared agreement.** `m<N>_contrat.md` fixes every schema, endpoint,
-  formula and string. Wrong or ambiguous → ask. A frozen passage your milestone's own goal
+  formula and string. Wrong or ambiguous → PLAYBOOK §12's test first: a reading that is cheap to reverse is taken and declared in the handoff, else ask. A frozen passage your milestone's own goal
   requires changing is declared, not escalated (PLAYBOOK §9): one override line in the current
   contract's §0, a mirror line in Superseded and in your handoff, then carry on. Still ask for
   unsettled product forks, changes outside the milestone's scope, and anything touching
   persisted data or migrations. Where the plan header reads `Changes by asking: every block`, you
   may also propose a small, durable change to the contract or the plan by asking — never a
-  bypass that makes a failing thing pass. A guard or check you declare isn't done until you've
-  shown it red under an injected bug (`verify.py --redarm`), in the same task.
-* **Ask well, and don't stall.** A genuine fork → the question tool (none: numbered options in
-  your message), up to four questions per call, one decision each, options (a)/(b) with your
-  recommendation first, in plain words (PLAYBOOK §12); if the turn must end, `Status: IN
-  PROGRESS (awaiting: <question>)`. A cheap-to-reverse default → take it, declare it in the
-  handoff, keep going. A fact the disk holds (shell, version, path) is probed, not asked. Never
-  make the lead re-key data the system already has. A request to author a task is not a request
-  to build it.
+  bypass that makes a failing thing pass. A guard or check you add isn't done until you've
+  shown it red under an injected bug (`verify.py --redarm`), in the same task; one you change
+  is landed by your claim and its arm is owed to the phase-closing V (PLAYBOOK §8).
+* **Ask well, and don't stall.** The test first (PLAYBOOK §12): a cheap-to-reverse default, a fact
+  the disk holds (shell, version, path), or an answer that changes nothing your block delivers →
+  adapt, declare it in the handoff, carry on; asking below it is the violation, for an orchestrator
+  relaying a sub-agent's question too. Above it, a genuine fork (the cases named as always asked
+  never fall below) → the question tool (none: numbered options in your message), up to four
+  questions per call, one decision each, options (a)/(b) with your recommendation first, in plain
+  words; if the turn must end, `Status: IN PROGRESS (awaiting: <question>)`. Never make the lead
+  re-key data the system already has. A request to author a task is not a request to build it.
 * **A stated direction is a premise.** Raise a real risk once, in ≤3 lines, then execute; a
   restated instruction is final. Quote the lead's words; label a paraphrase as your reading.
   Superseded surface is retired `N/A — superseded by <decision, date>` with a traceable
@@ -354,8 +382,8 @@ fresh. Here's how we work.
   stays linear). You write the spec; you don't
   build it. Something measured and not filed goes in your handoff with the reason.
 * **Handoff.** ≤8 lines inline: what exists now, deviations, every finding you measured and
-  didn't act on (with why), what the next teammate needs, the model and level you ran on,
-  `Next:`. Detail → `milestones/m<N>/tasks/<TASK-ID>.md`. Same edit: `plan.py close` (status,
+  didn't act on (with why), what the next teammate needs, the model and level you ran on, while
+  ultracode is on the one `workflow:` line (PLAYBOOK §4 Rule 0: gain, rung, acts), `Next:`. Detail → `milestones/m<N>/tasks/<TASK-ID>.md`. Same edit: `plan.py close` (status,
   handoff, the Pipeline state's open-D register), then `plan.py flag` for any flag aimed at a
   later task, into its `Carried flags:`. Edit only your own `Status:`/`Handoff:` plus what the
   playbook lets you append (a `D` you file, a `TC<n>` the header budget fires); a CHECK block
@@ -415,7 +443,9 @@ Changes by asking: PLAN only | every block — <one line why>
   per machine (§B.3), runs every request of the task session on the rung's model and level, and
   the task agent reads them back with `rung_record.py now` — and the lead's pick becomes the
   override: the lead deletes ` · switch` from a heading to run that block on the picker's model
-  and level, the rating kept. Never under-power a judgment or honesty gate, and
+  and level, the rating kept. Never under-power a judgment or honesty gate — read for both
+  rungs of the gate pick (below): a gate runs on the pick and never under it, an act that cannot
+  be undone on `Fable 5.2, high` whatever the pick — and
   never step a block up on a guess (below); your own block's type and rating are not yours to
   change, but for escalation's step up (below).
 - **The ladder** is the header's `Models:` line — the rungs the lead runs, in the agent's own
@@ -429,12 +459,31 @@ Changes by asking: PLAN only | every block — <one line why>
   — a model retired, renamed or added, a price or a level changed → the line rewritten and
   dated, the lead's answer first where a rung they run changes. One rung up is the rung listed
   before; the top rung has none.
+- **The gate rung is a pick, per project (v13.1).** Where the ladder holds both `Fable 5.2, high`
+  and `Opus 5.5, xhigh`, the rung marked `(gate)` is the project's pick between those two —
+  `Opus 5.5, xhigh` the cheaper per token on the day's list prices, `Fable 5.2, high` the
+  stronger — recommended by an agent, picked by the lead, never by the agent. The `Models:` line
+  keeps exactly one `(gate)` and one `(usual)`; where the pick is not `Fable 5.2, high`, its
+  source part ends `· LEAD go on Fable 5.2, high (v13.1 §0)`. **The recommendation always names
+  its basis, in one line.** At the bootstrap (§B.2 step 2) it reads the project — its
+  description, the lead's interview answers, its size class: `Fable 5.2, high` when the
+  project's gates will often touch a FROZEN contract, persisted data or migrations, money or
+  secrets, numeric precision or concurrency, else `Opus 5.5, xhigh` — and prints `Gate rung:
+  recommend <Fable 5.2, high | Opus 5.5, xhigh> — basis: <one line from the project>`. **At every
+  rating task** (TB and its re-run `TB-V<N>`, a `TM<n>`, a `TE-V<N>`'s ladder re-read) it reads
+  the project's record instead — `rung_record.py report` and the plan's D blocks — and prints
+  `Gate rung: keep <rung> | flip to <rung> — basis: gate blocks <n> · escalated <e> · D a gate
+  should have caught <d> · $<x> per gate block`; a flip is never recommended on a record of no
+  gate block. **A flip** lands on the lead's word as a `TM<n>`: `(gate)` moved on the `Models:`
+  line, dated, its `LEAD go` clause kept in step, every open CHECK, PLAN and `LEAD go` block
+  re-rated by the rubric — no tool call of its own.
 - **The rating — the rubric, first match wins:**
   (1) **escalation** (below) — a block whose first `--claim` call ended NO-GO on a rung below `(usual)` →
   `(usual)`; one escalated after two failed attempts on `(usual)` or above → one rung above the
   rung it failed on;
-  (2) **gates** — every CHECK and PLAN block, and every act that cannot be undone (a `LEAD go`: a
-  push, a paid or long run, a live plan's edit) → `(gate)`;
+  (2) **gates** — every CHECK and PLAN block → `(gate)`, the project's pick; every act that
+  cannot be undone (a `LEAD go`: a push, a paid or long run, a live plan's edit) → `Fable 5.2,
+  high` whatever the pick (a ladder without that rung: `(gate)`);
   (3) **the cheapest rung that fits** — a BUILD or MOVE block → `Sizing: E` and a MOVE the
   ladder's lowest rung, any other BUILD block the highest rung below `(usual)` (`Sonnet 5.5,
   medium` and `Sonnet 5.5, high` under an `Opus 5.5, high (usual)`), unless rule (4) moved its
@@ -451,7 +500,8 @@ Changes by asking: PLAN only | every block — <one line why>
   plus the D blocks traced to it — is above the same class's on `(usual)`, or above the plan's
   `(usual)` BUILD blocks' where the class has fewer than 10 there; the cost read by
   `tools/pb/rung_record.py` (annex §A) from the agent's session files where they are readable,
-  else by list prices — a move when its first-try rate on the first `--claim` call is below that
+  else by list prices — a move when its first-try rate on the first `--claim` call — a task
+  charged with a GREEN plant (§8) counted a miss, whatever its claim read — is below that
   comparison's times the price ratio, the cheaper rung's list price per output token over the
   usual rung's, read that day (1 between two levels of one model);
   (5) **the rest** — a block with a reason from (3)'s list → `(usual)`.
@@ -479,8 +529,9 @@ Changes by asking: PLAN only | every block — <one line why>
   <YYYY-MM-DD> by <id>` line names the last block that rated the plan (the bootstrap, TB, a
   `TE-V<N>`, a `TM<n>`). Filed by any agent on: a ladder change (a model added or gone,
   another agent) or a version change · a block over the ~15 above · a phase-closing V whose record moves a class
-  (rule (4)), which files it · the lead's word — never on a count of carried flags alone. It runs
-  next, after a pending `TC<n>`.
+  (rule (4)), which files it · the lead's word, a gate-rung flip included (above) — never on a
+  count of carried flags alone. It re-reads the gate rung against the record and prints its
+  `Gate rung:` line (above). It runs next, after a pending `TC<n>`.
 - **Escalation carries the trail.** Below `(usual)`, the block's first `--claim` call (§4 Rule 4's
   step 5) that ends NO-GO, or its `Verify:` list where no scope declares paths; never a red
   while a scope iterates — ends the try on that rung, with no second attempt there: the session writes
@@ -508,7 +559,8 @@ Changes by asking: PLAN only | every block — <one line why>
   keep whole a block that fails §2.1's tests.
 - **The rating is a trial** (v12.1, §16) — kept at the v13 bump only if its keep test holds: over
   ≥20 blocks of a class on a cheaper rung, their cost per DONE block at or below what rule (4)
-  compares it with, and D blocks per task no higher. v12's two model trials are folded into the
+  compares it with, and D blocks per task no higher — a task charged with a GREEN plant (§8)
+  counting its try a miss and its D traced to it. v12's two model trials are folded into the
   rubric: the cheaper model where the work allows is rule (3), its price is rule (4)'s record, and
   size is §2.1's (no step up on a guess, above).
 
@@ -520,7 +572,7 @@ Changes by asking: PLAN only | every block — <one line why>
 AGENTS.md                          # the instruction file: §C, generated by the bootstrap and at every bump
 CLAUDE.md · GEMINI.md              # the one line `@AGENTS.md` each — generated the same way
 PLAYBOOK.md                        # this file, byte-identical to canonical
-tools/pb/                          # the toolkit — extracted by TH from annex §A; the project's own to fix or extend, never copied between projects
+tools/pb/                          # the toolkit — extracted by TH from annex §A; a copy stays identical to the annex, a change is a proposal (§15)
 milestones.md                      # master tracker (name recorded in the plan's Repo facts)
 milestones/
   m<N>/
@@ -621,7 +673,9 @@ tool (§12), up to four per call, and only what is approved is applied.
    (§11) before the first task runs. TB also audits type tags against the ids (§0), flags
    un-failable `Verify:` lines and any `Deliver:` item no check names (§3.2).
    **The rating** (at the seed and at every re-run): every block rated by §0's rubric — TG wrote
-   each rung by type alone — and the register's `Model ratings:` line written.
+   each rung by type alone — and the register's `Model ratings:` line written, the gate rung
+   re-read against the record (§0): its `Gate rung: keep | flip to … — basis: …` line printed
+   in the report, a flip put to the lead.
 
 ### §2.2 Seed tasks (the first milestone, or any plan built from scratch)
 **TI · lead interview (PLAN + LEAD answers, first)** — gather every on-disk fact first, then ask
@@ -660,13 +714,22 @@ work never depends on anyone's memory.
 --force --phase <the phase's first task>` once — it names, per red, the task whose files it reaches; a phase
 longer than the runner's kept starts names a later first task and says so in its report. `--force`
 because every scope truly runs once a phase (a scope that reads a file its key omits is run by no
-call that reads earlier passes) and it is the loop the budget times; its price is the loop's seconds,
+call that reads earlier passes) and it is the loop the budget times; its price is the loop's duration,
 once per phase, capped by the budget line below. The V records, from `plan.py` and `verify.py report`, wall clock per task (the Status stamps)
-and the complete loop's seconds on each box; then it runs `rung_record.py report` and keeps its
+and the complete loop's duration on each box — after a toolkit swap, beside the 'before' durations the
+adoption quoted, with the sweep's duration for the slowest `plants` scope (a sweep that would not arm it: named in the
+handoff as a question for the lead, no run added); then it runs `rung_record.py report` and keeps its
 table in its report — per class and rung: blocks, first-try passes on the first `--claim` call (§4 Rule
-4's step 5), cost per DONE block, D blocks traced — the record §0's rubric rates from (rule (4)). The V also runs
-`verify.py --redarm --moved` (§4 Rule 4's heavy tier) and keeps its counts line. A complete loop
-over the budget stated in Rules, in plain seconds (counted as §4 Rule 4 says: normalized by the load
+4's step 5; a task charged with a GREEN plant counted a miss, §8), cost per DONE block, D blocks traced — the
+record §0's rubric rates from (rule (4)). **Each phase-closing V also arms every plant owed:**
+`verify.py --redarm --moved` (§4 Rule 4's heavy tier) arms each plant `arm owed` by a task of the phase, and
+each `moved` one, on the phase's final tree, and its counts line is kept — it runs **before** the complete loop,
+which refuses while an arm is owed (`=== NO-GO: <a> arms owed — python3 tools/pb/verify.py --redarm --moved
+--task <ID> ===`). A GREEN plant makes the sweep NO-GO and the V files its D above itself (§8). The V hands its
+commit gate only on a GO sweep and ` · 0 arms owed`: no push from a phase-closing V's gate carries an owed arm — a commit
+gate outside a V, mid-phase, names the arms owed above its line instead (§10) — and a milestone's last phase-closing
+V reads `0 arms owed` (a plan with no V: its last task, §2.5), so a milestone never closes with one. A complete loop
+over the budget stated in Rules, in plain hours and minutes — seconds under a minute (§4 Rule 4) (counted as §4 Rule 4 says: normalized by the load
 it ran under, never one run over the box's CPUs) → the V appends a `TR`; a class the record moves → a `TM<n>` (§0).
 
 **The lead's eye lands early — after the agent's own look.** Each phase that adds or changes
@@ -718,8 +781,10 @@ The bootstrap interview or TZ assigns each milestone a class; the lead confirms 
 - **S (≤~4 tasks, ≤2 sessions)** — TP only (may open the first session); frozen-decisions block
   inline instead of a contract; no TB/TZ — so the bootstrap or the TZ that authors it rates every
   block (§0); journal style allowed. No TG and no V: **the plan's last task** holds the claim a regular
-  task no longer runs — it runs `verify.py --all --force --phase <the plan's first task>` once before
-  the user gate and files one D per red (§4 Rule 4, step 5).
+  task no longer runs — it first arms every plant owed (`verify.py --redarm --moved --task <its id>`, GO
+  and ` · 0 arms owed`, before anything else), then runs `verify.py --all --force --phase <the plan's first
+  task>` once before the user gate, which refuses while an arm is owed, and files one D per red (§4 Rule 4,
+  step 5).
 - **M (≤~10 tasks)** — TP + TB; contract required; TZ optional.
 - **L** — the full apparatus: TI → TP → seed lot → TB, contract, planned V cadence, final V, doc
   task, TZ. Dynamic rules (§5) and the user gate apply at every class except X.
@@ -807,7 +872,7 @@ pre-v12 id keeps the kind its plan gave it (§0). In prose an id carries its mil
   its own `Pass:` and `Fail:` lines — the expected count in `Pass:`, a refusal/N-A arm where a
   refusal is a legitimate outcome, BLOCKED where the task may prove impossible as written | "none">
 - Adversarial: <the strongest reason this could be wrong, and the measurement that would catch it>
-- Handoff: <placeholder — ≤8 lines inline when done; detail → tasks/<ID>.md>
+- Handoff: <placeholder — ≤8 lines inline when done, the `workflow:` line (§4 Rule 0) among them while ultracode is on; detail → tasks/<ID>.md>
 ```
 `- Status:` is the first line under the heading; one blank line separates blocks; `Adversarial:`
 is mandatory on implementation blocks in M/L milestones. A LEAD tag after the type says what the
@@ -847,7 +912,31 @@ conditional correction block from N/A-candidate to TODO and rewrite its `Deliver
 0. **You are the task agent.** Fixed launch prompt (§14.5). Execute your one task; don't spawn,
    delegate or orchestrate, and never end a turn waiting for background work you will not hear
    from (§6). "Fresh independent agents" describes how the lead launches sessions — one per task.
-   The one exception: the launch words « you are an orchestrator » (§7).
+   Two exceptions: the launch words « you are an orchestrator » (§7), and **ultracode** (a v13.1
+   trial, §16).
+   **Ultracode — a workflow inside your one task.** *When:* the harness confirms ultracode on for
+   the session, in a message of its own. A prompt that only names the word — a question about it,
+   a block's text — does not turn it on, and you never infer it; off or unconfirmed, the rule above
+   stands unchanged. *What:* you may run a workflow (sub-agents you orchestrate through the
+   harness) where you judge the task gains at least one of — the same result for less work
+   (efficiency), fewer tokens (cost), a shorter wall clock — and you name which before you start
+   one. Solo stays the default: the harness's « a workflow for every substantive task » does not
+   bind here, and a task of a handful of calls runs solo. You end no turn before the workflow's
+   result is in. *What does not move:* one task, one thread — a second thread is a split named in
+   the handoff, never a fan-out · the type's write lane (§0) binds every sub-agent: a BUILD's
+   writes only what `Deliver:` names, a CHECK's nothing but its report to you · one harness, one
+   routine (Rule 4): no sub-agent runs a scope's suite, the claim or a red arm, and the claim stays
+   your own last call · no sub-agent edits the plan or writes git · « Run what's yours » binds
+   them: nothing paid, long, windowed or irreversible · every sub-agent runs on your task's rung,
+   never a costlier model · the code ceilings (≤6 files, ≤600 new lines) count every sub-agent's
+   writes · several plan tasks in one session stay « you are an orchestrator »'s (§7). *The
+   record:* while ultracode is on, your handoff carries one line — `workflow: <name> · <n> agents ·
+   ~<duration> · for <efficiency | cost | wall clock> — <why, one line> · rung <the rung they ran
+   on> · ran <none | each named: suites, the claim or a red arm, plan edits, git writes>`, or
+   `workflow: none`; off, no line. The rung and the acts are read from the sub-agents' transcripts
+   where the harness keeps them (`<session id>/subagents/`), never from your word or theirs; where
+   none is kept, the line says `not shown (no transcript)`, and a limit shown broken is a finding
+   in the handoff, never rewritten as none.
 1. **Start from your block.** First one grep of your own heading, then the switch where the
    heading has one (§B.3), then `plan.py show <ID>`, which prints your start read — the plan's
    header without its Flow table (the Flow is the gates' jump index), then your block — in place of the
@@ -867,7 +956,7 @@ conditional correction block from N/A-candidate to TODO and rewrite its `Deliver
    the table, ask with license, cost, free tier and exit path (default OSS, commercial use
    permitted; flag copyleft). Every code task ships its tests in the same task, as scopes of the
    one harness.
-3. **The contract is our shared agreement** (§9). Implement as written; wrong or ambiguous → ask.
+3. **The contract is our shared agreement** (§9). Implement as written; wrong or ambiguous → §12's test first (a cheap-to-reverse reading is taken and declared in the handoff, else ask).
    Prior-milestone contracts are read-only.
 4. **Run what's yours, once, and say what you ran.**
    **Bounded self-run without a grant:** the project's deterministic suites (no live server, no
@@ -918,20 +1007,32 @@ manifest's `expected` read from the runner's last clean run, never typed, jobs d
    1. author the artifact and its scope, with the scope's planted bugs;
    2. iterate on **your scope alone** until it is green — never a wider run while the artifact
       moves; `--case <id>` while one case iterates;
-   3. red-arm the scope **only when the task added it or changed its check** — its manifest entry,
-      its plants, or a test file its `Deliver:` names: `verify.py --redarm <scope>` — the clean
-      copy GO, each plant NO-GO; when a declaration was wrong, re-run the campaign, not the loop.
-      A scope the task only runs is not re-armed (the sweep below covers it). This is the
-      iteration run; the proof is step 5's;
+   3. red-arm **what the task added** — a scope, or a plant in an existing scope: `verify.py --redarm
+      <scope>` — the clean copy GO, each plant NO-GO, still red in its task; when a declaration was
+      wrong, re-run the campaign, not the loop. A plant whose **check the task changed** — its
+      scope's manifest entry, its `plants` entry, the script or patch file it runs — is not armed
+      here: step 5's claim lands it and leaves it `arm owed` to the phase-closing V (an explicit
+      `verify.py --redarm <scope>` in the task arms it early and clears it). A scope the task only runs is not
+      re-armed (the sweep below covers it). This is the iteration run; the proof is step 5's;
    4. make every structural plan edit (`plan.py`: status, blocks you file, register, flags);
    5. **your claim is your last call, `verify.py <scope>… --claim`** (+ the smoke when the stack
-      changed) — your own scopes once, then the plants of a scope the block added or changed (a proof
-      already on the same bytes stands) and the flags (the type and `Deliver:` ones), the record's
-      `touched` kept, each other scope a path you touched reaches named `left to the V`: a smoke,
+      changed) — your own scopes once, then the plants the block added, and any plant last read `GREEN`
+      whose scope or reach the block moved (a proof already on the same bytes stands), and the flags
+      (the type and `Deliver:` ones); a plant whose check the block changed is landed and left `arm
+      owed`, one line per scope — `<scope> · arm owed: <n> plant(s) landed, not armed — the
+      phase-closing V arms them (§8)` — its counts line gaining ` · <a> arms owed` after ` · <o> owed`
+      (`owed on <box>` is another thing: a scope only another box can run, §8; `arm owed` is a plant
+      of this box whose proof is deferred), an owed arm never changing the smoke's verdict, a plant that
+      cannot land ending the claim NO-GO at once — a function plant reached only through a planting
+      script other plants share is owed **not landed**, `<scope> · arm owed: <n> plant(s) not landed — a
+      planting script other plants share moved (<script>); the phase-closing V lands and arms them (§8)`
+      (one landing is one copy of the tree: an edit to such a script would land every plant); the record's `touched` kept, each other scope a path you
+      touched reaches named `left to the V`: a smoke,
       never `verify.py --changed`. The claim over those scopes is the phase-closing V's, which runs
       the complete loop forced (`--all --force --phase <the phase's first task>`) and files each red it
       finds (§5, E4) — in a plan with no V (class S, §2.5), the last task's, once before the user gate,
-      one D per red. The complete loop never runs per task;
+      one D per red, after it arms every plant owed (`verify.py --redarm --moved --task <its id>`, GO and
+      ` · 0 arms owed`: the loop refuses while one is owed). The complete loop never runs per task;
    6. write the handoff prose and numbers from that call;
    7. a fix that lands after step 5 is re-verified **scoped**, one block per scope that could have
       moved, each with its own tag and verdict. A test the task is not building that fails: one fix,
@@ -940,23 +1041,32 @@ manifest's `expected` read from the runner's last clean run, never typed, jobs d
       that did not change is reported as still failing, with the D that holds it, and not run again;
       a changed file or `--force` runs it. The loop is not a re-run tool; a second green loop on an
       unchanged tree is named in the handoff as waste.
-   *The heavy tier — the phase-closing V and the `TR`:* `verify.py --all --force --phase <the phase's
-   first task>` — forced, once per phase: every scope truly runs, and it is the loop the budget times —
-   then `verify.py --redarm
-   --moved` — the sweep: a proof is recorded with the plant and the files the plant reaches, and
-   a plant is re-armed only when a file it reaches moved, a test it runs changed, or it has no
-   proof — each declares the files it reaches, or a function plant that declares none has the files
+   *The heavy tier — the phase-closing V and the `TR`:* the sweep first, `verify.py --redarm --moved`:
+   it arms every plant `arm owed` by a task of the phase, one line each — `<scope> · arm owed by <task>:
+   RED` or `… : GREEN`; one a claim left unlanded is landed here and its proof decides, `… : VOUCHED` where
+   what it writes did not move — and every plant a file moved under; a proof is recorded with the plant and the
+   files the plant reaches, and a plant is re-armed only when it is owed, a file it reaches moved, a test it
+   runs changed, or it has no proof — each declares the files it reaches, or a function plant that declares none has the files
    it changed at its first arm recorded as its reach; the rest are named on the proof they stand on; its
-   counts line is the V's. A project whose manifest declares no plants has nothing to sweep (the sweep reads NO-GO
+   counts line is the V's, and it is NO-GO while any arm stays owed or a plant reads `GREEN`. Then
+   `verify.py --all --force --phase <the phase's first task>` — forced, once per phase: every scope truly
+   runs, and it is the loop the budget times — which refuses before anything runs while an arm is owed
+   (`=== NO-GO: <a> arms owed — python3 tools/pb/verify.py --redarm --moved --task <ID> ===`, a
+   `TR<n>`'s complete loop the same). A GREEN plant that was `arm owed` is **charged** to the task whose
+   claim left it owed (`"charged": "<task>"` in the campaign's record): that task's first try a miss in
+   `verify.py report` and `rung_record.py` (§0, §2.3), the D filed as usual and its `Caused by:` that
+   task; after the fix the claim of the D arms the plants of that scope read `GREEN`, those alone, and the
+   V re-runs the sweep, which arms only what moved since. A project whose manifest declares no plants has nothing to sweep (the sweep reads NO-GO
    `nothing to sweep`): its Rules carry the dated derogation that says so, and the V names it.
    The order and the tiers are the whole of the cost — no `Pass:` weakened, no case dropped, no
-   scope optional; what moves is **when a check is proven red**: per check, the task that writes or
-   changes it, and at the phase's close every other scope once more (§16, v12.3).
-   **`TR` · test-time pass (BUILD).** Fires when the complete loop's seconds exceed
-   the budget line in Rules — stated in plain seconds, never "at an idle box", so no block waits
+   scope optional; what moves is **when a check is proven red**: the task that adds it, for a check it
+   adds; the phase-closing V, for a check a task changes (`arm owed`, §16, v13.1), and at the phase's
+   close every other scope once more (§16, v12.3).
+   **`TR` · test-time pass (BUILD).** Fires when the complete loop's duration exceeds
+   the budget line in Rules — stated in plain hours and minutes, never "at an idle box", so no block waits
    for a quiet box — on its box, or on the lead's word — no other trigger. The seconds are normalized by the load the box carried during the run
    (`seconds_norm = seconds / (1 + k × load / cpus)`, §A.2), read as the median of the box's last
-   three counted complete loops, each run printing its seconds against the budget, raw and
+   three counted complete loops, each run printing its duration against the budget, raw and
    normalized; a loop run over the box's CPUs, with no
    load sample, or one that read a pass or a known red (it timed part of the tree; the V's forced loop is the
    budget's) is never counted — the V names it and the budget is not read raw. Measures where the loop spends its
@@ -974,13 +1084,23 @@ report in declared
    it is not re-argued.
    **Run report — mandatory.** Every handed-over block carries its tag on the prose line
    immediately above the fence; the fence holds one command line and nothing else, and the prose
-   line says how long it takes, approximately — from the runner's last record of that scope on
-   this box, `first run` where there is none. Tags:
+   line says how long it takes — **an estimate is a number with its basis** (v13.1, item 5):
+   `~<duration> — basis: <what was measured> on <box>`, the basis the first that holds: this box's
+   last record of that scope · the same scope's record on another box, named · the case count × the
+   mean case time on this box · a similar scope, named. A thin basis is said in one line and the
+   number still given: `~<duration> — thin basis: <what it is read from> (<why thin>)`. Never `first
+   run`, never `ETA ?`, never a range spanning most of a day. Tags:
    `[ALREADY RUN — PASS|FAIL (<what>) on <box>]` · `[NOT RUN — for you]` · `[NOT RUN — owed on
    <other box>]`. The tag is re-measured at handover, never copied from the authored spec. N
    near-identical runs report per run; a skipped suite reports `NOT RUN (<missing dependency>)`;
    failed-then-passed reports both; ran nothing → "nothing run". Every verdict names its box — a
    green runner is a claim about an environment, not a tree.
+   **Durations, as a person reads them** (v13.1, item 3): every duration in a report, a handoff, a
+   summary, an ETA, a budget line or a runner's printed line is `<s> s` under a minute (`45 s`),
+   `<m> min` from a minute to an hour, rounded half up (`16 min`), `<h> h <mm> min` beyond
+   (`1 h 05 min`), an ETA prefixed `~`; raw seconds past a minute are never a reporting unit.
+   « Plain » keeps its sense: not normalized for load. The runner's records (`loop_times.jsonl`, the
+   pass and proof records, `--json`) stay in seconds, and every comparison is made on them.
    **Verdict, not a dump — mandatory.** Every runner, harness, probe or verify command you write,
    port or hand over ends in `=== GO ===` or `=== NO-GO: <reason> ===` (exit 0 / non-zero), after
    one counts line and one line per failure and per skip, only when non-zero. The verdict is
@@ -997,7 +1117,24 @@ never the default. A command
    packaged build. Criteria live on their own `Pass:` / `Fail:` lines with a refusal arm where a
    refusal is legitimate. Any self-run beyond a few seconds shows live stderr progress —
    on a terminal one line, overwritten in place, the case running and an ETA to completion;
-   display-only, never inside a measured span.
+   display-only, never inside a measured span. **No silent runner** (v13.1, item 4): a runner that
+   can outlast a few minutes prints as it goes, and one that prints nothing until its final
+   `=== GO ===` / `=== NO-GO ===` does not ship. Where its stderr is no terminal (an agent's call,
+   `tee`, a log) it prints whole plain lines, never a carriage return: `progress: <unit> <result>
+   <duration> · <done>/<total> <units> · elapsed <duration> · ETA ~<duration>` as each unit ends
+   (a scope; a red-arm campaign as `progress: campaign <scope> <armed>/<total> plants · RED <r> ·
+   GREEN <g> · ERROR <e> · <duration>`; a capture's shot as `progress: shot <stem> <ok|FAIL>
+   <duration> · <done>/<total> shots · …`), and `progress: still running <what> · elapsed
+   <duration> · ETA ~<duration>` when none was printed for 30 s; the counts line and the verdict
+   stay last and nothing is written after them. This reverses v13's reading of a pipe — « no
+   line, no carriage return, no heartbeat » (DEC-10, ruled at M1-TJ1) — which kept it silent; the
+   terminal's one overwritten line is unchanged, and `--json` prints no progress line.
+   **Project code that matches text — one rule** (v13.1, item 8). One commit reaches each box
+   with CRLF or LF endings (a checkout's `core.autocrlf`, a `.gitattributes` rule, §B.2), so
+   project code that reads a text file and matches it — a parser, a `grep`, a check, a hash —
+   reads it **CRLF-stripped** (`\r\n` as `\n`) before it matches, never the raw bytes, and a test
+   that matches text runs on **both endings**: the same fixture once LF, once CRLF, one verdict
+   each. A binary file is read raw. §A.0's rule for the annex tools is this rule's first case.
    **Long runs — one rule, never dictated again per project.** GPU tests and smoke tests are
    yours to run. A run expected to take over 10 minutes — a training, a long CPU job — is the
    lead's: hand it over as one command for one visible terminal, with a fine progress bar that
@@ -1020,7 +1157,7 @@ never the default. A command
    expensive or hard to reverse. Then the question tool (§12), up to four questions per call, one
    decision each, options + your recommendation; if the turn must end, `IN PROGRESS (awaiting:)`.
    Below the bar → the sane default, declared in the handoff (`Assumed: <X>, because <Y> —
-   reversible by <Z>`). Never re-ask an answered question in new words (§2.6 P1). Money, pricing,
+   reversible by <Z>`), by §12's threshold test; asking below it is the violation. Never re-ask an answered question in new words (§2.6 P1). Money, pricing,
    client-facing and legal/safety calls always clear the bar. **Ask before deleting or editing
    documents**: no deletion, and no edit to contracts, README or build docs without the lead's
    confirmation — itemized; the tracker is yours to keep current (§1). Exempt: an `N/A` mark
@@ -1033,8 +1170,8 @@ never the default. A command
    marked UNVERIFIED — refuted by default — and is never quietly promoted.
 8. **Handoff and single writer.** On completion: `plan.py close <ID>` — the status, the ≤8-line
    handoff (what exists, deviations, **every finding you measured and chose not to act on, with
-   the reason**, what the next teammate needs, the model you ran on, `Next: M<N>-<id>`) and the
-   register lines, in one call; detail in `tasks/<ID>.md`, the summary atop your report. A flag
+   the reason**, what the next teammate needs, the model you ran on, while ultracode is on the
+   `workflow:` line (Rule 0), `Next: M<N>-<id>`) and the register lines, in one call; detail in `tasks/<ID>.md`, the summary atop your report. A flag
    aimed at a later task is written into that task's `Carried
    flags:` now. Change nothing else — except that a CHECK block (V, TA, TL, the TW scribe) may
    move blocks it did not write, move only, to keep the plan runnable top to bottom (E8).
@@ -1094,7 +1231,7 @@ and increments its counter in one call; its filer writes its heading's rating (�
 - **E4 · V findings.** Each defect a V finds becomes its own D (E1's three tests, files named or
   marked unverified), appended right after the V, except a red the V finds that a task's own claim no longer runs
 (§4 Rule 4): the V's `verify.py --all --force --phase <the phase's first task>` (a plan with no V: its
-last task's, §2.5) names the task whose files each red reaches, and each red becomes one D, filed above
+last task's, §2.5, after the sweep of the plants owed) names the task whose files each red reaches, and each red becomes one D, filed above
 the V — never a fix inside the V. A V that files a D per red goes `BLOCKED-D<n>` on them (E1's rule) and
 waits; once they are DONE it runs the complete loop again (`verify.py --all --phase <the phase's first task>`,
 not forced — the forced loop stays once a phase), reading the earlier passes, then closes.
@@ -1138,6 +1275,44 @@ not forced — the forced loop stays once a phase), reading the earlier passes, 
   each D above the block it blocks. No task reads a same-wave peer's in-flight
   files. Shared codegen, cache and import steps run solo. A set whose blocks all write to one new
   schema or checker runs one of them first, alone, until its check is GO; the rest start after.
+- **Parallel without fast mode: one scratch copy per task.** Several sessions at once, each in a
+  copy of its own, finish a batch sooner instead of `/fast`; the text sets no rule about `/fast`.
+  Only a plan-marked `∥ set-X` whose blocks share no file runs this way, started right after a
+  commit gate (a copy begins at the last commit, never at work not yet committed; a gate outside a
+  phase-closing V names the arms owed above its line, §10), and only where
+  a repository exists — with none the method cannot run and the set runs in sequence. It also
+  runs only where the runner's usage names a call that writes a copy's own records (its start,
+  claim, `arm owed` and pass lines) into the main checkout's logs folder — never into the copy's —
+  as `verify.py` and `plan.py show` name it, `--logs-root <the main checkout>`, which every call
+  the copy makes carries, so that none reaches git from a copy (a tracked record file would conflict on the second merge;
+  an ignored one would leave with the copy, and the phase-closing V's `--phase` would never see
+  the task or its arms owed); where the usage names none, the set runs in sequence. Each task,
+  by hand, with git and `ln` alone:
+  1. **make the copy** from the main checkout: `git worktree add <the root's parent
+     folder>/scratch_<root folder>_<task id> -b scratch/<task id>`; then, **before any link**,
+     append to the file `info/exclude` under `git rev-parse --git-common-dir` one line per link
+     the copy will hold, each only where not already there — the name from the root with a
+     leading slash and no trailing one (`/.venv`, `/venv`, `/node_modules`, `/data`, `/models`),
+     because a `.gitignore` line for a folder (`data/`) never matches a link, and git would
+     commit the link; then link from the main checkout into the copy, where it holds them,
+     those same folders (`ln -s`, never a copy — §11). A link is never committed, never added by
+     force (`git add -f`), never left visible to git;
+  2. **work in it**: its checks and its claim run there (§4 Rule 4), its own files committed on
+     `scratch/<task id>` — `git add -A` and `git add <the task's files>` then commit the same
+     files, the links being invisible to git;
+  3. **merge from the main checkout**, one merge at a time: `git merge --no-ff scratch/<task id>
+     -m "<task id> merged from its scratch copy"`; a conflict is the agent's to resolve, in the
+     main checkout: it edits the conflicted files, re-runs its claim on the merged tree, then
+     `git add`s the files it resolved and runs the one `git commit` that concludes the merge —
+     nothing else (§10);
+  4. **remove it**: `git worktree remove <folder>`, never with a force flag — the links being
+     invisible to git and the records kept out of the copy, it leaves on every outcome of step 2;
+     a copy it refuses to remove is reported to the lead, never forced, and never deleted by a
+     command that follows a link into the main checkout (`rm -r <folder>/data/`): a link goes as
+     a link. Then `git branch -d scratch/<task id>`. The `info/exclude` lines stay; a later copy
+     finds them there.
+
+  The push stays the lead's; the handoff names the merge commit. The grant is §10's.
 - **Wind-down — stop first, write second:** on any wrap-up, stop every background process first,
   then write the resume-exact handoff; a task wound down at the lead's word records its state in
   `tasks/<ID>.md`, dated, and resumes from it. **Never idle-wait** for a notification you will
@@ -1153,15 +1328,21 @@ not forced — the forced loop stays once a phase), reading the earlier passes, 
 - **O1 Dispatch, don't do.** Spawn one fresh sub-agent per task id, its type from the heading and
   its model and level the ones the lead named for the batch — "each heading's rating" is such a
   naming (§0). Agents obey §4; Rule 0 forbids them sub-spawning. An agent with no sub-agents
-  (§B.3) does not orchestrate: the lead launches one session per task.
+  (§B.3) does not orchestrate: the lead launches one session per task. Rule 0's ultracode
+  exception is one task's own workflow, never this mode: several plan tasks in one session are
+  these words' alone.
 - **O2 Read only the plan** — never deliverables, reports, logs or repo files. An agent returns
   its ≤8-line handoff.
 - **O3 Single writer.** You alone edit the plan during your batch (`plan.py`): paste handoffs,
   set statuses. Verification stays shallow (the deliverable path exists); depth belongs to V.
 - **O4 Ordering.** Parallel dispatch only for plan-marked ∥ sets, never assumed — ask before any
-  batch. Gate order (§2.1) holds. BLOCKED or a critical question returns to the lead.
+  batch. A set is launched right after a commit gate (outside a phase-closing V, one that names the arms owed above its line, §10), one agent per task id, each making,
+  working in, committing and merging its own scratch copy (§6); you read their handoffs and set
+  statuses once the merges are in, never inside a copy. Gate order (§2.1) holds. BLOCKED or a critical question returns to the lead.
 - **O5 Notes.** Bugs or questions not yours to settle → `- Orchestrator notes (<date>):` after
-  the last dispatched block, `BUG:` / `QUESTION:` bullets.
+  the last dispatched block, `BUG:` / `QUESTION:` bullets. A sub-agent's question clears §12's
+  threshold before it becomes a `QUESTION:`; below it, it is not relayed. A runner a sub-agent
+  handed back that printed nothing for minutes before its verdict is a `BUG:` (Rule 4).
 - **O6 Your handoff.** ≤8 lines: tasks DONE/BLOCKED + a pointer to the notes.
 - **O7 A block an agent files runs next** — before you resume your own queue, recursively; a
   defect found mid-chain is not built upon for four more blocks.
@@ -1171,7 +1352,8 @@ not forced — the forced loop stays once a phase), reading the earlier passes, 
   in the queue in run order, each task's status and running time, an **attention list**
   (decisions you took without the lead, things to commit, things to know), and questions. A
   non-critical question is posted and the run continues on a declared default; a **critical one — proceeding would be unsafe or unrecoverable: a push, anything
-  destructive or paid, a freeze — halts that block until answered.** Poll the page until the run
+  destructive or paid, a freeze — halts that block until answered.** A long task's running time
+  is read against its runner's progress lines (Rule 4), so a silent task is told from a long one. Poll the page until the run
   ends (`status_page.py poll`): a message posted while you were done polling is the incident this
   rule closes. Run-scoped grants (a push, GPU, steering a V) never carry to the next run.
 
@@ -1193,10 +1375,12 @@ not forced — the forced loop stays once a phase), reading the earlier passes, 
   the loop the budget times — and the fast numbers are recorded (§2.3).
 - **A test must fail under the bug.** A green run proves a fix only if the same test is red on the
   unfixed code. A declared guard, filter, scanner, exclusion or contract clause ships **red-armed
-  in the same task** — per check: the task that writes or changes it, the sweep at the phase's close
-  re-proving the rest (§4 Rule 4): its scope declares the planted bug and `verify.py --redarm` proves it red —
-  injected in memory or in a scratch copy, never by editing a source or data file; the loop runs
-  the plants of every scope a block added or changed; a diagnostic is evidence only once its branches are
+  in the same task** — per check: the task that adds it; a check the task only **changes** is landed
+  by its claim and its arm is `arm owed` to the phase-closing V, which arms it before its commit gate
+  (§4 Rule 4, §2.3), and the sweep at the phase's close re-proves the rest: its scope declares the
+  planted bug and `verify.py --redarm` proves it red —
+  injected in memory or in a scratch copy, never by editing a source or data file; the claim runs
+  the plants a block added, and lands those it changed; a diagnostic is evidence only once its branches are
   shown reachable; widening a guard is not wiring a value; an exclusion fails toward red. A
   `Verify:` that cannot fail is banned at authoring; a check that cannot pass on the artifact it
   runs against is equally useless.
@@ -1280,11 +1464,20 @@ not forced — the forced loop stays once a phase), reading the earlier passes, 
 - Agents never write git — no add, commit, checkout, restore, stash, reset, clean, push. Read-only
   git is always allowed: `status`, `diff`, `log`, `rev-parse`, `show`. Commit and branch
   decisions are the lead's.
-- **The one exception: a bump's propagation run** (§15). After the lead's go, the propagation tool
+- **The first exception: a bump's propagation run** (§15). After the lead's go, the propagation tool
   pulls each adopter that is a repository (`--ff-only`), writes the new version, commits everything
   in one commit per repository (`git add -A`) and pushes when the lead said yes — never a force, a
   reset, a merge or a branch switch. In the canonical repository it runs no git write at all. A
   root with no repository is written on the go without git (§15).
+- **The second exception, a loosening of the rule above (§15): the parallel scratch copy** (§6).
+  For that method and no other, an agent runs `git worktree add … -b scratch/<task id>`, `git
+  add` and `git commit` in the copy on that branch, `git merge --no-ff scratch/<task id>` in the
+  main checkout and, where that merge conflicts, `git add` of the files it resolved and the one
+  `git commit` that concludes it, there, `git worktree remove` and `git branch -d scratch/<task
+  id>` — and, outside git, the lines §6's step 1 appends to the `info/exclude` file — never
+  `push`, `reset`, `rebase`, `checkout`, `restore`, a force flag, `branch -D`, or a commit on the
+  main branch other than the merge's. The push stays the lead's. With no repository there is no
+  method.
 - Every measured number carries the tree id — the `tree` field of the `verify.py` record, a hash
   of the listed content (it carries the `HEAD` prefix only where a repository answers) — plus the
   commit's SHA (`git rev-parse HEAD`, plus `git status --short` when the tree is dirty) where a
@@ -1293,7 +1486,11 @@ not forced — the forced loop stays once a phase), reading the earlier passes, 
   milestone — small, reviewable commits, never a commit per block. Each phase's closing step is a
   `> **Commit gate (lead):**` block with one command line — `git add -A`, `git commit -m "M<N>
   Phase X: <what>"`, `git push` — in the lead's shell (§4 Rule 5), to paste and run once, above it
-  the `git status --short` list the line will carry. Raw logs, scratch copies and media folders are
+  the `git status --short` list the line will carry. A gate outside a phase-closing V (a mid-phase gate, the
+  one before a `∥` set) also names the arms owed above its line, read-only —
+  `verify.py --redarm --moved --eta --task <the gate's task>`, one line each plant, or `0 arms owed`; it
+  arms nothing, and the lead sees them before the push: the phase-closing V's gate is the one that carries
+  none. Raw logs, scratch copies and media folders are
   git-ignored from the day the folder exists, the agent adding the line to `.gitignore` in its own
   task and saying so in its handoff; the gate flags any single file over 10 MB before the line,
   and a large file already tracked leaves through `git rm --cached <path>` at the head of that
@@ -1337,7 +1534,8 @@ shaves facts.
   phase-closing V with more than ten blocks to stub · a bump that finds the header past the
   margin · the lead's word.
 - **`TM<n>` · rating pass (PLAN, §0) — the same shape.** Filed (one `plan.py append`, by any agent) on a
-  ladder or version change, by a phase-closing V or on the lead's word (§0) — `plan.py lint` has no
+  ladder or version change, by a phase-closing V or on the lead's word (§0) — a gate-rung flip
+  included, `(gate)` moved and dated — `plan.py lint` has no
   flag count — and it runs next, after a pending `TC<n>`. A phase-closing V whose record moves a class (§0's rule (4)) files one by hand. It moves a block up only by a rule it names (§0, no step up on a guess). It
   also carries the rating off
   any authoring or adoption block that would rate more than ~15 blocks in its own session, so no
@@ -1399,7 +1597,22 @@ handoff and summary the lead reads; batch related questions; resolve open forks 
 written. A question that freezes a clause restates its consequence in one plain sentence
 ("if yes, X will never …"). If the turn must end on a question, `Status: IN PROGRESS (awaiting:
 <question>)`. Zero mid-task questions across a milestone is the desired outcome — forks are
-pre-resolved at gates. **Unattended and orchestrated runs** use the Q block (§14.3) or the status
+pre-resolved at gates. **The threshold, a test an agent applies alone (the « brush it off » rung,
+v13.1).** First the classes that are always asked and never fall below it: billing, pricing,
+client-facing and legal/safety calls · an unsettled product fork · a change outside the
+milestone's scope · anything touching persisted data or a migration · a deletion, or an edit to
+contracts, README or build docs (Rule 6) · a push, anything destructive or paid, a run over 10
+minutes (Rule 4). Then, for any other question, three tests; a yes to one puts it **below** the
+threshold: (1) a cheap-to-reverse default settles it — one edit or one re-run undoes it; (2) a fact
+the disk holds settles it — probed, never asked (a shell, a version, a path); (3) no answer would
+change what the block delivers — not its `Deliver:`, not its `Pass:`, not a later block's input.
+Below it, the agent adapts, declares the default in the handoff (`Assumed: <X>, because <Y> —
+reversible by <Z>`, Rule 6) and carries on. Above it — a genuine fork, none of the three holding —
+it asks, by the rest of this section. **Escalating below the threshold is itself the violation**: a
+non-issue put to the lead spends their attention and stalls the run, and a V or a handoff names it as such. An
+orchestrator relaying a sub-agent's question (§7 O5) applies the same test before it relays: below
+it, the sub-agent's declared default stands, no `QUESTION:` is posted and the batch goes on.
+**Unattended and orchestrated runs** use the Q block (§14.3) or the status
 page's question channel (§7 O8): a non-critical question continues on a declared default, a
 critical one halts. Clear Rule 6's three bars first; below the bar, default and declare. A fact
 the disk holds is probed, never asked. The lead's exact words for any direction land in the
@@ -1523,7 +1736,7 @@ yourself — you are the task agent, not an orchestrator. Grep for your own head
 
 ## Rules
 PLAYBOOK.md v<X> + the instruction file bind every agent (cited once, never per block). Full text of every
-rule below: m<N>_rules.md. Header budget: <600 / 60 unless tuned>. Full-loop budget: <N s on <box>,
+rule below: m<N>_rules.md. Header budget: <600 / 60 unless tuned>. Full-loop budget: <duration on <box>,
 measured <date> by <task>>. OPT modules: <list>. Grants (OPT-C lanes: scope · exclusions · ceiling):
 <index lines>. Derogations, dated: <index lines>. Sizing bar: §2.1 — ceilings and named exceptions
 by id; E blocks: <count>. What a capture cannot show here: <list, or none>.
@@ -1566,12 +1779,15 @@ blocks stubbed by the V that closes their phase or by TC (§11). A phase ends wi
 ## M<N>-D<n> · <short bug title> · **BUILD** · <model>, <level>
 - Status: TODO
 - Blocks: <M<N>-<id> | nothing>
-- Caused by: <M<N>-<id> whose work it repairs, when measured | unknown>
+- Caused by: <M<N>-<id> whose work it repairs, when measured — for a GREEN plant that was `arm owed`, the task charged in the campaign's record | unknown>
 - Files: <paths opened and verified | unverified — the executing task confirms first>
 - Read: this file (rules + this task) + <exact files>
 - Symptom: <observed + exact repro> · Suspected cause: <hypothesis | unknown>
 - Deliver: the smallest fix resolving the symptom without breaking contracts; if the real cause is
   out of scope, stop and ask (§12). One attempt + self-verify; a visual symptom is capture-confirmed.
+  A fix that changes an annex tool in `tools/pb/` shows its planted bug red and, in the same
+  edit, writes its proposal (§15): `tools/pb/proposals/<block id>.diff` and one row of
+  `tools/pb/proposals.md`, `asked` and `open` — the lead is asked nothing about the annex here.
 - Done when: <observable criterion, on <box>>
 - Handoff: <placeholder>
 ```
@@ -1582,15 +1798,21 @@ blocks stubbed by the V that closes their phase or by TC (§11). A phase ends wi
 - Deliver: contract-vs-code on <scope>; each defect → its own D (E4), files named; every declared
   enforcement re-checked red-armed (`verify.py --redarm`, §8); the verdict names its blind spot,
   its box, and NOT PROVEN where only synthetic or source-only evidence exists. If this V closes a
-  phase: stub its DONE blocks (≤10, else append a TC<n>), check the header budget, run the
+  phase: stub its DONE blocks (≤10, else append a TC<n>), check the header budget, arm every plant
+  owed — `verify.py --redarm --moved --task <this V's id>`, before anything else: GO and ` · 0 arms owed`
+  — then run the
   complete loop, forced — `verify.py --all --force --phase <the phase's first task>`, once: every scope truly
   runs once a phase, and it is the loop the budget times — the claim over every scope the phase's
   tasks reached — file one D per red it finds, naming the task whose files it reaches, above the
-  V (the V goes `BLOCKED-D<n>`, E4; once they are DONE it runs `verify.py --all --phase <the phase's
-  first task>` again, not forced, then closes), record the fast numbers, and run `rung_record.py report` and keep its
+  V (a GREEN plant that was `arm owed` too: its `Caused by:` the task the campaign's record charges,
+  §8; the V goes `BLOCKED-D<n>`, E4; once they are DONE it re-runs `--redarm --moved`, then `verify.py
+  --all --phase <the phase's first task>` again, not forced, then closes), hand its commit gate
+  only on a GO sweep and ` · 0 arms owed` — no push from this gate carries an owed arm; a gate outside a V names them (§10) — record the fast numbers, and run `rung_record.py report` and keep its
   table — per class and rung: blocks, first-try passes on the first `--claim` call, cost per DONE block, D
   blocks traced (§2.3) — the record the next ratings read (§0); a class it moves → a `TM<n>`
-  filed. A cheaper rating it finds risky with none of §0's rules (1)–(4) to name is an
+  filed; run `python3 tools/pb/verify.py copies` and put every `asked` row of `tools/pb/proposals.md`
+  that its phase wrote to the lead, one question each (§15 (2), §12), a revert's D filed above the V,
+  a `DRIFT` copy a D above the V. A cheaper rating it finds risky with none of §0's rules (1)–(4) to name is an
   observation in its report, never a defect, never a re-rating up (§0, no step up on a guess).
 - Done when: verdict recorded; D's created; register updated.
 - Handoff: <placeholder>
@@ -1637,7 +1859,8 @@ blocks stubbed by the V that closes their phase or by TC (§11). A phase ends wi
   and the double-click start/stop files (§A.3: `launch.py start --task <id>`, Enter, `launch.py
   stop`), routes.json when there is UI · `.*implementation_plan.md.lock`, raw logs, scratch copies and
   media folders in `.gitignore` where a repository tracks `milestones/`, none with no repository
-  (the plan tool's lock file, §A.1) ·
+  (the plan tool's lock file, §A.1) · `tools/pb/.launch.pid.json.lock` (the launcher's lock, §A.3,
+  under `tools/pb/`) in `.gitignore` where a repository exists, none with no repository ·
   plan_lint wired as a scope · the
   coverage anchor seeded · docs/agent/testing.md (how to add a scope; cost per scope) · the
   routine (§4 Rule 4) written into Rules · the "Using the tools" part of Repo facts · one measured
@@ -1656,16 +1879,27 @@ where there is none (an id is never reused, §3.1).
   runners, launchers and capture scripts named in Repo facts
 - Deliver: annex §A extracted into a temp folder and every tool's selftest run there → Verify 1,
   2 · the project's `plan.py` and `verify.py` replaced by the annex builds — each project build
-  that differs from its annex file copied to `<root>/.pb-backup/<date>/` and diffed into
-  tasks/toolkit_local_diff.md first, a local feature the annex lacks named there as a ledger row
-  (§15) and re-added by no hand → Verify 3 · any annex tool the project lacks
+  that differs from its annex file copied to `<root>/.pb-backup/<date>/` first and the difference
+  kept in tasks/M<N>-TH-adopt-<x>.md; a build the census ruled `project-only` (§15 (3)) is not
+  replaced but kept in the copy as its open proposal, written here — its diff in
+  `tools/pb/proposals/M<N>-TH-adopt-<x>.diff` and its row in `tools/pb/proposals.md`, `Approval`
+  `asked`, `State` `open` — never overwritten by the annex's file, and a differing build the
+  census did not read, a local feature the annex lacks, is put to the lead (§12) before it is
+  replaced → Verify 3 · any annex tool the project lacks
   extracted → Verify 3 · its project-only tools, its own builds of the other annex tools and
   every manifest kept, a D filed where a kept build lacks a call this file relies on → none —
   M<N>-TH-adopt-<y> runs them · a tool new to the project given its `tools_selftest` case in the
   project's `verify.json` where it has one, the one manifest edit, every other line kept → none —
   M<N>-TH-adopt-<y>'s Verify 2 runs it · `.*implementation_plan.md.lock` in `.gitignore` where a
   repository tracks `milestones/`, none with no repository (the plan tool's lock file, §A.1) →
-  Verify 4.
+  Verify 4 · the standard `.gitattributes` where a repository exists and none is there —
+  `* text=auto eol=lf` · `*.cmd text eol=crlf` · `*.bat text eol=crlf` · `*.ps1 text eol=crlf`
+  (§B.2's step 3) — an existing `.gitattributes` never rewritten, its missing lines named to
+  the lead; what `git ls-files --eol` lists with `i/crlf` or `i/mixed` in its index
+  column (read-only), the files a next checkout would re-end, named in tasks/M<N>-TH-adopt-<x>.md and the re-adding left to the project's agent,
+  asked, never run by this block → Verify 5 · the `.gitignore` lines `.pb-backup/` and
+  `tools/pb/.launch.pid.json.lock` where a repository exists and a line is missing, none with no
+  repository → Verify 5.
 - Verify:
   1. §B.4's one line, the project's copy of PLAYBOOK.md first, the temp folder second ·
      Pass: GO, `refused: 0` · Fail: NO-GO.
@@ -1677,26 +1911,36 @@ where there is none (an id is never reused, §3.1).
   4. Where a repository exists, `git check-ignore -q milestones/m<N>/.m<N>_implementation_plan.md.lock`
      · Pass: exit 0 — ignored by the line, or with `milestones/` itself; with no repository,
      `NOT RUN (no repository)`, named in the handoff · Fail: exit 1.
+  5. Where a repository exists, `git check-ignore .pb-backup/x tools/pb/.launch.pid.json.lock`
+     · Pass: both paths printed, and the four
+     `.gitattributes` lines each read in the file, or the lines an existing file lacks named
+     to the lead in the handoff; with no repository, `NOT RUN (no repository)`, named in the
+     handoff · Fail: a path not printed, or a line neither present nor named.
 - Handoff: <placeholder>
 ```
 ```markdown
 ## M<N>-TH-adopt-<y> · Adopt the toolkit — the routine, the loop budget · **BUILD** · <model>, <level>
 - Status: TODO
 - Read: this file (rules + this task) + PLAYBOOK.md §4 Rule 4 and annex §A.2's section text +
-  tasks/toolkit_local_diff.md + the project's runners and verify.json named in Repo facts
+  tasks/M<N>-TH-adopt-<x>.md + the project's runners and verify.json named in Repo facts
 - Deliver: every existing runner mapped onto verify.json — the existing command becomes a
   scope, nothing rewritten unless it lacks the verdict shape — and each scope the swapped runner
   names NOT RUN mapped onto its keys: a key under another name renamed, a `VAR=value cmd` written
   `env VAR=value cmd` (the runner starts no shell), a `{…}` in a path only the runner reads set to
   that path, a top-level key a scope needs (its WARN line) given to that scope, and any other
-  refused form a ledger row in tasks/toolkit_local_diff.md (§15), re-added by no hand, its scopes
-  held by one D right after this block → Verify 1, 2 · each scope's paths, planted bugs and
+  refused form named in tasks/M<N>-TH-adopt-<y>.md, its scopes held by one D right after this
+  block, the manifest rewrite the project's and never this block's → Verify 1, 2 · each scope's paths, planted bugs and
   `box:` declared, the coverage anchor seeded, plan_lint as a scope → Verify 2 · the manifest
-  re-read, each line `verify.py list` prints answered in tasks/toolkit_local_diff.md: the function
+  re-read, each line `verify.py list` prints answered in tasks/M<N>-TH-adopt-<y>.md: the function
   plants with no recorded reach (each arms once, nothing to write), each `rerun: true` scope
   marked `outside: true` where it reads outside the tree and else left with its reason, each
   `tree_extra` file some scopes hold and others load named in those scopes' `paths` and else left
-  with its reason → Verify 1 · one measured complete loop per box → the budget line → Verify 3 ·
+  with its reason → Verify 1 · one measured complete loop per box, forced → the budget line →
+  Verify 2, 3 · the project's slowest `plants` scope — the scope its complete loop's record shows
+  slowest among those that hold plants — and its last red arm's duration, read from the project's
+  records as `verify.py report` prints it, in §4 Rule 4's form with its record's date (`none in the
+  records`, named, where there is none), no red arm run here: the 'after' duration is the project's
+  next phase-closing V's sweep (item 7: every project verified on the fixed runner) → Verify 5 ·
   the routine written into Rules, the "Using the tools" part of Repo facts, every remaining
   `Verify:` naming its scope, docs/agent/testing.md → none — text the next blocks read · this plan
   GO under the annex lint — a finding on a block still to run fixed in the plan, never filed, a
@@ -1705,13 +1949,18 @@ where there is none (an id is never reused, §3.1).
   1. `python3 tools/pb/verify.py list` · Pass: GO, no part NOT RUN, `0 NOT RUN` — or each scope
      NOT RUN for a refused form holding its D, named with the counts in the handoff — each WARN
      line answered in the handoff, each `rerun` and `tree_extra` line answered in
-     tasks/toolkit_local_diff.md · Fail: a scope or part NOT RUN with no D, a `rerun` or
+     tasks/M<N>-TH-adopt-<y>.md · Fail: a scope or part NOT RUN with no D, a `rerun` or
      `tree_extra` line unanswered, or zero runnable.
-  2. `python3 tools/pb/verify.py --all --task M<N>-TH-adopt-<y>` · Pass: GO, every scope present
-     (a scope held by its D NOT RUN, named) · Fail: any NO-GO.
-  3. `python3 tools/pb/verify.py report` · Pass: GO, this loop's seconds on this box · Fail: NO-GO.
+  2. `python3 tools/pb/verify.py --all --force --task M<N>-TH-adopt-<y>` · Pass: GO, every scope
+     present (a scope held by its D NOT RUN, named) · Fail: any NO-GO.
+  3. `python3 tools/pb/verify.py report` · Pass: GO, this loop's duration on this box · Fail: NO-GO.
   4. `python3 tools/pb/plan.py lint --plan milestones/m<N>/m<N>_implementation_plan.md` ·
      Pass: GO · Fail: NO-GO.
+  5. `python3 tools/pb/verify.py report` (the same read as Verify 3, no run) · Pass: GO, the
+     slowest `plants` scope's last red arm duration quoted in the handoff in §4 Rule 4's form with its
+     record's date, and Verify 3's loop duration beside it; `none in the records` or `NOT RUN (no
+     scope holds a plant)`, named, where there is none · Fail: NO-GO, or a duration quoted with no
+     record date, or a red arm run in this task.
 - Handoff: <placeholder>
 ```
 The tool swap (§15), at a point version and at a major bump alike, in the pair's place where the
@@ -1720,7 +1969,7 @@ last two `TH-adopt` blocks are DONE, or whose bootstrap `TH`, newest `TE-V<k>` a
 after it are DONE (the bootstrap extracted the annex, a TODO tool swap passed over), or a plan born
 on the version before v<V>; every live plan of that project gets the swap, so the pair never
 replaces a `verify.py` the swap keeps: one block, `<x>` the next free letter as above; the tools
-are those v<V>'s §16 entry names as changed — every other tool and its local fixes stay as the
+are those v<V>'s §16 entry names as changed — every other tool and its open proposals stay as the
 pair left them; the manifest takes three edits and no other: a tool new to the project gets its
 `tools_selftest` case, a key the swapped runner names under another spelling is renamed, and the
 re-read's two marks, each a line `verify.py list` prints.
@@ -1728,28 +1977,49 @@ re-read's two marks, each a line `verify.py list` prints.
 ## M<N>-TH-adopt-<x> · Adopt the toolkit — the tools v<V> changed · **BUILD** · <model>, <level>
 - Status: TODO
 - Read: this file (rules + this task) + PLAYBOOK.md §16's v<V> entry + annex §A's sections of the
-  tools it names + those tools in the project's tools/pb/ + tasks/toolkit_local_diff.md
+  tools it names + those tools in the project's tools/pb/ + tools/pb/proposals.md + the
+  `docs/agent/` pages that teach those tools
 - Deliver: annex §A extracted into a temp folder and each changed tool's selftest run there →
   Verify 1, 2 · before the swap, `python3 tools/pb/verify.py list` over every manifest the
   project runs, with its own build — its `tools/pb/verify.json` and each track's `verify.json`
   under `tools/pb/tracks/`, with the `--manifest` and `--root` its Repo facts use — each counts
-  line kept in tasks/toolkit_local_diff.md → Verify 3 · each changed tool replaced by its annex
+  line kept in tasks/M<N>-TH-adopt-<x>.md → Verify 3 · also before the swap, no run: the two 'before'
+  durations read from the project's own records, as `python3 tools/pb/verify.py report` prints them
+  — its last complete loop, and the last red arm of its slowest `plants` scope (the scope its
+  complete loop's record shows slowest among those that hold plants) — each in §4 Rule 4's form with
+  its record's date, `none in the records` named where there is none, kept in
+  tasks/M<N>-TH-adopt-<x>.md → Verify 7 · each changed tool replaced by its annex
   build — the project's build, where it differs from the annex's, copied to
-  `<root>/.pb-backup/<date>/` and diffed against it into tasks/toolkit_local_diff.md first, a
-  local fix the annex lacks named there and re-added by no hand → Verify 2 · each scope newly
+  `<root>/.pb-backup/<date>/` first and the difference kept in tasks/M<N>-TH-adopt-<x>.md; a
+  tool whose census row (§15 (3)) is ruled `project-only`, or whose copy already matches an
+  `open` row of `tools/pb/proposals.md`, is not replaced: its build stays in the copy as its
+  open proposal, written here when the row is not yet there — the diff in
+  `tools/pb/proposals/M<N>-TH-adopt-<x>.diff` and its row in `tools/pb/proposals.md`, `Approval`
+  `asked`, `State` `open` — never overwritten by the annex's file → Verify 2 · each scope newly
   `NOT RUN` under the swapped runner: a key its own line names under another spelling renamed in
   the manifest, any other refused form — a key, a plant form, a `parse` kind, an `expected`
-  shape — a row in tasks/toolkit_local_diff.md and one D (§5) right after this block, its scopes
-  listed in it, re-added by no hand (the rewrite is the project's, never this block's), and the
+  shape — named in tasks/M<N>-TH-adopt-<x>.md and one D (§5) right after this block, its scopes
+  listed in it, the manifest rewrite the project's and never this block's, and the
   plants gone stale on a replaced tool together one more D → Verify 3 · a tool new to the
   project given its `tools_selftest` case in the project's `verify.json` → Verify 2 · the
   manifest re-read, each line the swapped `verify.py list` prints answered in
-  tasks/toolkit_local_diff.md: the function plants with no recorded reach (each arms once,
+  tasks/M<N>-TH-adopt-<x>.md: the function plants with no recorded reach (each arms once,
   nothing to write), each `rerun: true` scope marked `outside: true` where it reads outside the
   tree and else left with its reason, each `tree_extra` file some scopes hold and others load
   named in those scopes' `paths` and else left with its reason → Verify 3 · every other tool, its
-  local fixes and every other manifest line kept, byte for byte → none — nothing else is
-  written · this plan GO under the swapped lint → Verify 4.
+  open proposals and every other manifest line kept, byte for byte → none — nothing else is
+  written · the standard `.gitattributes` where a repository exists and none is there —
+  `* text=auto eol=lf` · `*.cmd text eol=crlf` · `*.bat text eol=crlf` · `*.ps1 text eol=crlf`
+  (§B.2's step 3) — an existing `.gitattributes` never rewritten, its missing lines named to
+  the lead; what `git ls-files --eol` lists with `i/crlf` or `i/mixed` in its index
+  column (read-only), the files a next checkout would re-end, named in tasks/M<N>-TH-adopt-<x>.md and the re-adding left to the project's agent,
+  asked, never run by this block → Verify 5 · the `.gitignore` lines `.pb-backup/` and
+  `tools/pb/.launch.pid.json.lock` where a repository exists and the line is missing, none
+  with no repository → Verify 5 · this plan GO under the swapped lint → Verify 4 · the last
+  step, after every other: each `docs/agent/` page that teaches a tool this block swapped,
+  re-read against that tool's annex section, and any passage that contradicts it named in
+  tasks/M<N>-TH-adopt-<x>.md with its page and line — a page the project's, never rewritten by
+  this block → Verify 6.
 - Verify:
   1. §B.4's one line, the project's copy of PLAYBOOK.md first, the temp folder second ·
      Pass: GO, `refused: 0` · Fail: NO-GO.
@@ -1758,12 +2028,26 @@ re-read's two marks, each a line `verify.py list` prints.
   3. the same `python3 tools/pb/verify.py list` calls as before the swap, the swapped build ·
      Pass: each manifest's `runnable` count as before the swap, every scope newly `NOT RUN`
      renamed or holding its D (the counts before and after in the handoff), and each `rerun`
-     and `tree_extra` line answered in tasks/toolkit_local_diff.md · Fail: a scope newly
+     and `tree_extra` line answered in tasks/M<N>-TH-adopt-<x>.md · Fail: a scope newly
      `NOT RUN`, renamed by no spelling the runner's line names and holding no D, or a line
      unanswered — the counts compared, never `list`'s verdict (GO while one scope runs); a scope
      `NOT RUN` before the swap for its own reason (bound to another box) counts as before.
   4. `python3 tools/pb/plan.py lint --plan milestones/m<N>/m<N>_implementation_plan.md` ·
      Pass: GO · Fail: NO-GO — each finding on an open block fixed, the run repeated.
+  5. Where a repository exists, `git check-ignore .pb-backup/x tools/pb/.launch.pid.json.lock`
+     · Pass: both paths printed, and the four `.gitattributes` lines each read in the file, or the lines an
+     existing file lacks named to the lead in the handoff; with no repository, `NOT RUN (no
+     repository)`, named in the handoff · Fail: a path not printed, or a line neither present nor named.
+  6. the `docs/agent/` pages re-read · Pass: each page that teaches a swapped tool listed in
+     tasks/M<N>-TH-adopt-<x>.md, `no contradiction` or each passage named with its line ·
+     Fail: a page not read.
+  7. `python3 tools/pb/verify.py report` (read-only, no run) · Pass: GO, the two 'before'
+     durations — the last complete loop and the slowest `plants` scope's last red arm — quoted in the
+     handoff in §4 Rule 4's form, each with its record's date (`none in the records`, or `NOT RUN
+     (no scope holds a plant)` for the red arm, named where there is none), and the two 'after'
+     durations named owed to the project's next phase-closing V, its forced loop and its sweep (item 7
+     of v13.1: every project verified on the fixed runner, §14.3), the task closing DONE with them
+     owed · Fail: a 'before' duration quoted with no record date, or a timed run left in this task.
 - Handoff: <placeholder>
 ```
 ```markdown
@@ -1793,20 +2077,24 @@ re-read's two marks, each a line `verify.py list` prints.
 ```markdown
 ## M<N>-TM<n> · Rating pass — <what fired it> · **PLAN** · <model>, <level>
 - Status: TODO
-- Read: this file (rules + this task) + PLAYBOOK.md §0 (the ladder, the rubric) and §B.3 (the
-  probe) + the agent's model pages the ladder cites + the record (`rung_record.py report`, the last
-  phase-closing V's table)
+- Read: this file (rules + this task) + PLAYBOOK.md §0 (the ladder, the rubric, the gate rung) and
+  §B.3 (the probe) + the agent's model pages the ladder cites + the record (`rung_record.py
+  report`, the last phase-closing V's table)
 - Deliver: the ladder re-read on the day — the probe and the model pages: a model retired,
   renamed or added, a price or a level changed → the `Models:` line rewritten and dated, the
   lead's answer first where a rung they run changes (§12) · every open block's rating re-derived
   by §0's rubric from its heading, `Sizing:`, `Deliver:`, `Verify:` and `Carried flags:` and the
-  record — its rating segment rewritten, nothing else in the block · the register's `Model
-  ratings: <YYYY-MM-DD> by M<N>-TM<n>` line · in the handoff, the ratings changed, counted by rung.
+  record — its rating segment rewritten, nothing else in the block · the gate rung re-read
+  against the record (§0): `Gate rung: keep <rung> | flip to <rung> — basis: …` in the task
+  file; a flip only on the lead's word, then `(gate)` moved on the `Models:` line, dated, its
+  `LEAD go` clause in step, every open CHECK, PLAN and `LEAD go` block re-rated · the register's
+  `Model ratings: <YYYY-MM-DD> by M<N>-TM<n>` line · in the handoff, the ratings changed, counted by rung.
 - Pass: `plan.py lint` GO; every open block on a rung of the ladder, each above the cheapest rung
   that fits named in the task file with its rule; the diff touches rating segments, the `Models:`
   line and the register's line only. Fail: any other byte changed; a BUILD or MOVE block above
   the cheapest rung that fits with none of §0's rules (1)–(4) named; a CHECK or PLAN block below
-  `(gate)`.
+  `(gate)`; a `LEAD go` block off `Fable 5.2, high`; `(gate)` moved without the lead's word or
+  with no basis line; the `Models:` line with other than one `(gate)` and one `(usual)`.
 - Handoff: <placeholder>
 ```
 ```markdown
@@ -1877,7 +2165,9 @@ retargeted block, and the first session that wakes it runs it.
   probe's reading recommended — and every open block rated by §0's rubric, a role word (§3.2)
   converted, the register's `Model ratings:` line written and the Counters' `TM=0` beside it
   where the line has no `TM=` (a rating pass's `append` refuses without it); past ~15 open blocks, a rating pass
-  (§0) filed to run next does the rating instead → Verify 2 · where the ladder's agent is Claude
+  (§0) filed to run next does the rating instead · the gate rung re-read against the record (§0),
+  its `Gate rung: keep | flip to … — basis: …` line (§0's form) in this block's record, a flip
+  put to the lead in the call below, never applied silently → Verify 2 · where the ladder's agent is Claude
   Code, the switch wired (§B.3): its hook line in `.claude/settings.json`, every other key kept,
   an older switch's hook line replaced and its `.claude/skills/pb-*` deleted — the bump's roll-out
   writes them first where the lead's go covers the folder, this block writes what is missing; the
@@ -1893,7 +2183,9 @@ retargeted block, and the first session that wakes it runs it.
   register of pointers · closed blocks stubbed · `logs/ reports/ tasks/ images/` exist → Verify 2
   · the `M<N>-TB-V<V>` filed when the version changed the sizing rules (§2.1), its re-run that
   block's · the toolkit left to the TH-adopt pair after this block, when the chain holds one — a
-  PLAN block writes no tool · this block's record, `tasks/M<N>-TE-V<V>.md`: each §16 entry
+  PLAN block writes no tool · each row of `tools/pb/proposals.md` whose fix the applied §16 entry
+  carries into the annex closed, its `State` `carried v<V>` (§15 (3)) → none — `verify.py copies`
+  reads it (§15 (4)) · this block's record, `tasks/M<N>-TE-V<V>.md`: each §16 entry
   applied and what it moved, the counts, written last → Verify 1.
 - Deliver — BEHAVIOUR-CHANGING, put to the lead in blocks of ≤4, never silently applied: <each
   rule of v<V> that widens or narrows a grant, adds a task type to a live pipeline, or changes a
@@ -1921,7 +2213,7 @@ retargeted block, and the first session that wakes it runs it.
   Drift is the canonical repository's check (§15 (4)), never run here.
 - Adversarial: a structural pass that changes a Deliver's meaning or drops a fact — diff every
   moved block byte-for-byte, report the count.
-- Handoff: ≤8 lines inline · full record → tasks/M<N>-TE-V<V>.md · Next: <the next block>
+- Handoff: ≤8 lines inline, the `workflow:` line (§4 Rule 0) among them while ultracode is on · full record → tasks/M<N>-TE-V<V>.md · Next: <the next block>
 ```
 
 ### §14.4 Contract skeleton (`m<N>_contrat.md`)
@@ -1951,9 +2243,9 @@ is carried here in full source, each file in one marked block — a pb:file mark
 path and md5, then a four-tilde fence holding the file byte for byte. `TH` extracts them at
 bootstrap, `TH-adopt` in a project already under way, with §B.4's one line. The source is the
 contract: a tool extracted from here behaves the same in every project, so the routine, the lint
-and the review page mean the same thing everywhere. A project may fix or extend its copy; the
-next bump's census diffs every project's build against this annex and carries the changes worth
-keeping — nothing is copied sideways between projects. Each tool's section below says what it
+and the review page mean the same thing everywhere. A project's copy stays identical to it; a
+change to a tool is a proposal, approved once and carried by the next point version's harvest
+(§15) — nothing is copied sideways between projects. Each tool's section below says what it
 does and the calls a task makes; its marked block follows the section.
 
 ### §A.0 Conventions for every tool
@@ -1969,7 +2261,8 @@ does and the calls a task makes; its marked block follows the section.
   GO on a clean fixture, plants one violation and proves it goes NO-GO, and cleans up only what it
   created. A tool without a red-armed selftest is not done (§8).
 - **Files:** read and write UTF-8, and print UTF-8 safely on any console; detect and preserve the
-  edited file's line endings, and hash CRLF-stripped bytes (a CRLF checkout is not a change);
+  edited file's line endings, and hash CRLF-stripped bytes (a CRLF checkout is not a change) —
+  §4 Rule 4's one rule for code that matches text, which an annex tool follows first;
   write atomically (temp file, then replace), retrying the replace while another process still
   holds the file open; take a lock around every read-modify-write of the plan; never delete a
   file; never run a git write on the project — a selftest's own temp repository is its fixture
@@ -2007,9 +2300,12 @@ is never a rating. The *ladder* is the header's `Models:` line once it reads `<a
 `--plan <path>`, else the newest `milestones/*/*implementation_plan.md` holding a TODO or
 IN PROGRESS block.
 **The calls** (the ones a task makes also sit in the plan's Repo facts, §14.1):
-- `show <ID>` — the block's start read: the header without its Flow table, then the block (§4
+- `show <ID> [--logs-root <dir>]` — the block's start read: the header without its Flow table, then the block (§4
   Rule 1; a v12 trial), then one line `baseline: <ID>, <n> files, <ts>` — the task's own start,
-  `verify.py start --task <ID>` run beside it (§A.2; a second `show` keeps the first start), with the
+  `verify.py start --task <ID>` run beside it (§A.2; a second `show` keeps the first start; a scratch
+  copy's call adds `--logs-root <dir>`, the main checkout: the start is written under that checkout's
+  `<logs_dir>`, never the copy's, and a folder that does not exist reads `baseline: not recorded -
+  --logs-root names no folder`), with the
   manifest beside `verify.py` and the project root — or, in a shared toolkit (§13 OPT-F), the track's
   `tracks/<track>/verify.json` (`<track>` the folder holding the plan's `milestones/`) and the root from which
   its `logs_dir` names the plan's own `logs/`; with no `verify.py`, no such manifest, no root that fits, or a
@@ -2106,7 +2402,7 @@ the plan); one ending everywhere, and a CRLF plan stays CRLF. Every write call l
 in place and never deleted (§A.0); a read (`show`, `lint`, `header`) leaves none.
 
 #### `tools/pb/plan.py`
-<!-- pb:file tools/pb/plan.py md5:a9e78f2b0bfd -->
+<!-- pb:file tools/pb/plan.py md5:8ebb3e1e0ee1 -->
 ~~~~python
 #!/usr/bin/env python3
 """tools/pb/plan.py - every edit an agent makes to the plan, one call each.
@@ -2227,7 +2523,7 @@ ID_TYPES = (              # (the id's local part, the types it may carry, the ta
 
 # The calls, exactly as typed: a wrong call prints its line (§A.1).
 CALLS = {
-    "show": "show <ID>",
+    "show": "show <ID> [--logs-root <main checkout>]",
     "status": 'status <ID> "<STATUS>"',
     "close": 'close <ID> --status "<STATUS>" --text "<handoff>" [--set "<Key>=<value>"]...',
     "handoff": 'handoff <ID> --text "<handoff>"   (or --file <md>)',
@@ -3749,17 +4045,18 @@ def fit_roots(plan_path, manifest):
         d = up
 
 
-def baseline_line(plan_path, task, tools_dir=None):
+def baseline_line(plan_path, task, tools_dir=None, logs_root=None):
     """The task's own start (annex §A.2): `verify.py start --task <ID>` records the tree as the task found it,
     and this is its one `baseline: <ID>, <n> files, <ts>` line - or `baseline: not recorded - <why>`. Show's
     verdict never depends on it. The manifest is the one beside verify.py, run from the project root; else
     the track's (OPT-F), with the root its `logs_dir` fits to the plan's own `logs/`. A plan outside the
     project the tools sit in (a fixture, another checkout) records nothing: the start would write into a tree
-    that is not the plan's."""
-    return start_record(plan_path, task, tools_dir)[0]
+    that is not the plan's. `logs_root` (M1-D41, X-4): a scratch copy's call - the start goes to that checkout's
+    `<logs_dir>` (`verify.py start --logs-root`), the main checkout's, never the copy's."""
+    return start_record(plan_path, task, tools_dir, logs_root)[0]
 
 
-def start_record(plan_path, task, tools_dir=None):
+def start_record(plan_path, task, tools_dir=None, logs_root=None):
     """`baseline_line`'s run, and where it landed: (the line, the record's path or None, True when this call
     wrote the start - `verify.py start` printed `written`, not `kept`)."""
     tools = os.path.abspath(tools_dir or os.path.dirname(os.path.abspath(__file__)))
@@ -3782,7 +4079,11 @@ def start_record(plan_path, task, tools_dir=None):
                        else "%d folders above the plan fit %s's `logs_dir`" % (len(fits), name))
             else:
                 root, args, manifest = fits[0], ["--manifest", track, "--root", fits[0]], track
+    if why is None and logs_root is not None and not os.path.isdir(logs_root):
+        why = "--logs-root names no folder: %s" % logs_root
     if why is None:
+        if logs_root is not None:
+            args = args + ["--logs-root", os.path.abspath(logs_root)]
         try:
             run = subprocess.run([sys.executable, verify, "start", "--task", task] + args, cwd=root,
                                  capture_output=True, timeout=120)
@@ -3790,7 +4091,7 @@ def start_record(plan_path, task, tools_dir=None):
             line = next((x for x in out if x.startswith("baseline: ")), None)
             if run.returncode == 0 and line:
                 written = any(x.startswith("start: ") and " · written" in x for x in out)
-                return line, record_path(root, manifest, task), written
+                return line, record_path(logs_root or root, manifest, task), written
             reason = next((x for x in reversed(out) if x.startswith("=== NO-GO")), "exit %d" % run.returncode)
             why = "verify.py start: " + reason.strip("= ")
         except (OSError, subprocess.SubprocessError) as exc:
@@ -3876,7 +4177,7 @@ def cmd_show(plan, a):
     while body and not body[-1].strip():
         body.pop()
     text = "\n".join(head + [""] + body)
-    base, rec, written = start_record(plan.path, b.id)
+    base, rec, written = start_record(plan.path, b.id, logs_root=getattr(a, "logs_root", None))
     counts = [("header", len(head)), ("flow_left_out", left_out), ("block", len(body)), ("total", len(head) + 1 + len(body))]
     fields = dict([("checks", 2), ("failed", 0), ("warnings", 0)] + counts)
     stored = store_show(rec, b.id, counts_line("show", 2, 0, 0, counts), fields, written) if rec else "not stored - " + base
@@ -4598,6 +4899,7 @@ def cmd_selftest(_plan, a):
         write_text(os.path.join(stk, "verify.json"), json.dumps({"logs_dir": "milestones/m1/logs"}), "\n")
         write_text(os.path.join(stk, "verify.py"),
                    "import json, os, sys\na = sys.argv\nt = a[a.index('--task') + 1]\ntop = a[a.index('--root') + 1]\n"
+                   "top = a[a.index('--logs-root') + 1] if '--logs-root' in a else top\n"
                    "d = os.path.join(top, 'milestones', 'm1', 'logs', '.baseline')\nos.makedirs(d, exist_ok=True)\n"
                    "f = os.path.join(d, t + '.json')\nkept = os.path.isfile(f)\n"
                    "if not kept:\n    open(f, 'w').write(json.dumps({'version': 1, 'task': t, 'ts': '2026-01-01T00:00:00+00:00', "
@@ -4610,13 +4912,13 @@ def cmd_selftest(_plan, a):
         s_rec = lambda t: os.path.join(sroot, "milestones", "m1", "logs", ".baseline", t + ".json")
         sr_real = start_record
 
-        def show_in(task, plan_text=None):
+        def show_in(task, plan_text=None, *extra):
             """`show <task>` on the project at showp/, its start run by the stub verify.py there."""
             if plan_text is not None:
                 write_text(s_plan, plan_text, "\n")
-            globals()["start_record"] = lambda pp, t, _td=None: sr_real(pp, t, stk)
+            globals()["start_record"] = lambda pp, t, _td=None, logs_root=None: sr_real(pp, t, stk, logs_root)
             try:
-                return run(["--plan", s_plan, "show", task])
+                return run(["--plan", s_plan, "show", task] + list(extra))
             finally:
                 globals()["start_record"] = sr_real
 
@@ -4658,6 +4960,28 @@ def cmd_selftest(_plan, a):
               "start's own keys unchanged", rc == 0 and got is not None and got["line"] == counts_of(out)
               and got["with_start"] is False and {k: v for k, v in json.loads(read_text(s_rec("M12.1-D1"))[0]).items()
                                                    if k != "show"} == json.loads(older), out)
+        main_root = os.path.join(root, "showp_main")           # M1-D41 (X-4): a scratch copy's show - its start in the main checkout
+        os.makedirs(main_root)
+        m_rec = lambda t: os.path.join(main_root, "milestones", "m1", "logs", ".baseline", t + ".json")
+        rc, out = show_in("M12.1-T1", None, "--logs-root", main_root)
+        check("`show --logs-root <main checkout>`: the start and its stored counts line land under that checkout's logs, "
+              "the copy's own logs folder not given this task's record",
+              rc == 0 and read_show(m_rec("M12.1-T1"), "M12.1-T1") is not None
+              and read_show(m_rec("M12.1-T1"), "M12.1-T1")["line"] == counts_of(out)
+              and not os.path.exists(s_rec("M12.1-T1")), out)
+        rc, out = show_in("M12.1-TP", None, "--logs-root", os.path.join(root, "no_such_checkout"))
+        check("... a `--logs-root` naming no folder: the start not recorded and said so, the show still GO, nothing created",
+              rc == 0 and "baseline: not recorded - --logs-root names no folder" in out
+              and not os.path.exists(os.path.join(root, "no_such_checkout")) and not os.path.exists(s_rec("M12.1-TP")), out)
+        sr_drop = lambda pp, t, _td=None, logs_root=None: sr_real(pp, t, stk, None)       # the option read and dropped
+        globals()["start_record"] = sr_drop
+        try:
+            rc, out = run(["--plan", s_plan, "show", "M12.1-T2a", "--logs-root", main_root])
+        finally:
+            globals()["start_record"] = sr_real
+        plant("a `show` that drops `--logs-root` - red, the start back in the copy's logs, none in the main checkout's",
+              os.path.exists(s_rec("M12.1-T2a")) and not os.path.exists(m_rec("M12.1-T2a")), out)
+        os.remove(s_rec("M12.1-T2a"))
         check("a plan outside a project: nothing stored, the show still GO",
               go("show", "M12.1-T2b")[0] == 0 and not os.path.exists(os.path.join(mdir, "logs", ".baseline")))
         os.remove(s_rec("M12.1-T2a")) if os.path.exists(s_rec("M12.1-T2a")) else None
@@ -6078,7 +6402,10 @@ def main(argv=None):
         s.set_defaults(fn=fn)
         return s
 
-    add("show", cmd_show, "the block's start read: the header without its Flow table, then the block").add_argument("id")
+    s = add("show", cmd_show, "the block's start read: the header without its Flow table, then the block")
+    s.add_argument("id")
+    s.add_argument("--logs-root", default=None, metavar="DIR",
+                   help="a scratch copy's call: the start is written under this checkout's logs folder, the main one's")
     s = add("status", cmd_status, "the Status line and its Flow cell in one write; IN PROGRESS / DONE stamped")
     s.add_argument("id")
     s.add_argument("status", nargs="+")
@@ -6175,14 +6502,15 @@ if __name__ == "__main__":
 ```json
 {"scopes": {"<name>": {"cmd": "<command>", "cwd": ".", "parse": "pytest|jest|gonogo|regex",
   "regex": "(?P<passed>\\d+) passed.*?(?P<failed>\\d+) failed", "expected": 0, "exclusive": false,
+  "holds": "<the one outside resource it holds while it runs, optional>",
   "timeout_s": 900, "case_cmd": "<command with {case}>", "paths": ["<globs this scope checks>"],
   "box": "<the one box that can run it, when only one can>", "rerun": false, "outside": false,
   "arms_at_once": 1, "manual": "<lane: a scope run by name only>", "scratch_include": ["<a file git ignores it reads>"],
-  "seed": ["<a tree file the copy leaves out that a plant needs>"],
+  "seed": ["<a tree file the copy leaves out that a plant needs>"], "teardown": "<a command run after its command was killed>",
   "count": "<a pattern with (?P<n>...) and, optional, (?P<f>...) failures and (?P<k>...) skips>",
   "needs": [{"port": 8000, "fix": "<the one line that starts its stack>"}, {"path": "<from the root>", "fix": "<one line>"}],
   "plants": [{"id": "<plant>", "patch": "<patch file or function>", "case": "<one case id, optional>",
-              "targets": ["<file a function plant writes or reads>"],
+              "args": "<added to its case's command, optional>", "targets": ["<file a function plant writes or reads>"],
               "cmd": "<a narrower command, optional>", "expected": 1}]}},
  "smoke": "<command, optional>", "jobs_cap": 8, "logs_dir": "milestones/<current>/logs", "adapter_vars": ["<VAR>"],
  "scratch_keep": ["<a folder the copy drops that it keeps whole>"],
@@ -6192,12 +6520,15 @@ if __name__ == "__main__":
 **The calls:** `<scope>` · `--changed [--base <commit>]` (every scope whose `paths` a file the task changed touches, read from the
 coverage anchor, the changes read against the task's own start; a changed path no scope covers is NO-GO;
 `--base` alone takes a commit, a named one, never HEAD) · `<scope>… --claim` (a regular task's last call, the smoke tier:
-below) · `--all [--phase <ID>]` (the complete loop: phase-closing V and TR; `--phase`, the V's: below) · `--case <id>` ·
+below) · `--all [--phase <ID>]` (the complete loop: phase-closing V and TR; `--phase`, the V's: below) · `--case <id>`
+(an id, a file, or `<file>:<line>` — the tests declared on that line, Playwright's own form, a `describe` line every test
+under it; the line is digits ≥ 1 at the very end, so `<file>:0`, `<file>:abc`, a space, a backslash or `C:/…` are refused and a
+drive letter is never a line; a line that matches no test is the runner's « No tests found », NO-GO, never a vacuous GO) ·
 `--force` (a scope run, `--case` or `--all` runs every scope and case named even when it is already GO on these
 bytes; `--all --force` is the budget's loop) · `--measure` (v13, N-18: a test-time pass's deliberate re-run of a scope,
 `--case` or `--all` — run as `--force`, its record marked `kind: measure`, never a redundant loop in `report`; refused
 with `--changed` and `--claim`, which read the passes) · `--redarm <scope> [--with-clean]` (the plants only, one scratch copy
-each, side by side, each NO-GO, a plant whose proof stands named, not armed; the clean copy is the scope's own pass on these bytes beside a
+each, side by side once the clean copy is GO, each NO-GO, a plant whose proof stands named, not armed; the clean copy is the scope's own pass on these bytes beside a
 copy record, else one clean copy runs; `--with-clean` a fresh campaign, the clean arm and every plant; its record carries
 each RED plant's reach) · `--redarm --moved` (the phase's re-proof sweep, below) · `list` ·
 `report [--since <date>] [--budget <s>]` · `start [--fresh]` (the task's own start: every file the walk lists
@@ -6207,10 +6538,15 @@ anchor's subject; a second call for the same id keeps the first unless `--fresh`
 newer than the newest GO complete loop's own start on the box (all of them while none is on record: a phase may still read it);
 `plan.py show` runs it) · `touched [--task <ID>] [--path <glob>]` (from the claim records: per task, the
 files it touched at its last claim; with `--path`, per matching path every task that touched it, newest
-first; no record naming its files → NO-GO) · `anchor` (the coverage gate alone, read-only: below) · `selftest`; every run takes `--task <ID>`.
-**Behaviour:** jobs = min(CPU count, `jobs_cap`); `exclusive` scopes run alone after the rest;
+first; no record naming its files → NO-GO) · `anchor` (the coverage gate alone, read-only: below) · `copies` (each annex tool
+against the root's own marker, read-only: below) · `selftest [--shard <k>/<n> | --only <section>[,<section>]]` (the sections
+of the selftest: below); every run takes `--task <ID>`.
+**Behaviour:** jobs = min(CPU count, `jobs_cap`); `exclusive` scopes run alone after the rest; two scopes that `holds`
+the same outside resource (v13.1, MV-34: a controller, a device) never run at once — a worker skips a held unit for the
+next and waits only when every unit left is held, each case of a holding scope holding it too (`side_by_side`); the
+exclusion is between the run's own units, never a wait on the resource's own state;
 each scope's log opens at `<logs_dir>/<TASK>.<scope>.log` before its command starts; one line per
-scope (`scope passed/failed/skipped seconds GO|NO-GO`); a scope whose `box` is another box reads
+scope (`scope passed/failed/skipped <duration> GO|NO-GO`); a scope whose `box` is another box reads
 `owed on <box>`, never NO-GO. **A scope run by name only** (v13, DEC-8, M1-T37a; census L-53, L-83, L-91), `manual:
 "<lane>"`: `--all` and `--changed` print it `SKIP (manual: <lane> - run by name only …)` and never run it, a path only
 such scopes check reads `owed`, never NO-GO; the sweep and the loop's plant check arm none of its plants, naming
@@ -6250,7 +6586,18 @@ Every command of every scope and plant — the scope's, its `cases_cmd` and `cas
 with `PB_PYTHON` (the harness's interpreter: a command that is not Python, the canonical `capture_web.mjs`, never spawns
 whatever `python` the PATH finds first) and `PYTHONFAULTHANDLER=1` (a native crash leaves its Python stack in the log), and
 with `PB_SRC_ROOT`, the absolute root of the tree under test — in a `--redarm` arm the SOURCE tree, never the scratch copy,
-which holds no `data/` or `models/` (§A.7); a command that reads real data reads it from there. **`SIGINT`, `SIGTERM` and
+which holds no `data/` or `models/` (§A.7); a command that reads real data reads it from there, and compares it as a path,
+never as text (the runner resolves its root, a caller may name another spelling of it: a symlink, a Windows 8.3 short
+name — v13.1, MV-11: the selftest's `srcroot` and `bugif` kinds compare `normcase(realpath)` of a non-empty absolute path).
+And with `PB_RUN`, one token per command started: `launch.py start` records it, `launch.py stop --same-run` stops only
+what it started (§A.3). **A scope's `teardown`** (v13.1, MV-8; M0-D71): a command, run once the runner killed the scope's
+command — its timeout, the run's stop, its arm's cut — where that command ran, with its environment and its `PB_RUN`,
+120 s at most (`TEARDOWN_S`). A command that started a service in a process group of its own (`launch.py start`) leaves
+it outside the tree the runner stops, on Windows and POSIX alike; `launch.py stop <svc> --same-run` as its teardown stops
+that stack and never another run's. Its block joins the scope's log after the command's (`-- <label> (teardown) · exit=…`);
+it never changes the verdict, never runs for a command that ended on its own, and no key holds it — fingerprint, suite,
+copy or entry key: a key that only cleans up defines no pass. A manifest without it reads as before; a blank one is
+refused, the scope NOT RUN. **`SIGINT`, `SIGTERM` and
 `SIGHUP` take one path**: the run sets a stop, no command or arm starts after it, every command the run itself started —
 tracked from its start to its end, its own process group — is stopped (SIGINT to each at once, SIGKILL to what is still there
 after the grace; Windows, `taskkill /T` on its tree), a red arm's `finally` shuts its pool down, joins its parts and removes
@@ -6272,7 +6619,20 @@ never — a project whose tools sit at `notebooks/tools/pb/` keeps its plans a f
 `is no block of a plan`. **`anchor`** is the coverage gate alone, read-only: it lists the tree, reads the anchor and prints the
 lines a `--changed` claim prints at its end — every covered path never checked or stale, every unclassified path, the skipped
 classes with their reasons, the counts — NO-GO naming each; it starts no scope, opens no log, writes no record and never
-writes the anchor file (a missing anchor reads empty and is not created); a scope may not be named `anchor`. **One line at
+writes the anchor file (a missing anchor reads empty and is not created); a scope may not be named `anchor`, `copies` or any
+other command. **`copies`** (v13.1, item 6) reads each annex file in the root's `tools/pb/` against the root's own `PLAYBOOK.md`
+copy — its `<!-- pb:file … md5:<12> -->` marker, CRLF read as LF: equal → `OK`; else equal to the `md5` of a
+`tools/pb/proposals.md` row whose `State` is `open` → `PROPOSED <block id>` (a row stands for a copy by its md5 alone: an edit
+made after the row reads `DRIFT`); else `DRIFT`; in a root whose live plans hold the copy's own `TE-V<N>` not DONE (its swap
+not run yet) every file it holds reads `ADOPTION OWED`, never `DRIFT` — until any plan, live or closed, holds that `TE-V<N>` or
+its tool swap (`TH-adopt-<x> · Adopt the toolkit — the tools v<N> changed`) DONE: a parked plan's block owes nothing after
+another plan's swap ran; the plans read are the root's and, for a shared toolkit, those of each track its
+`tools/pb/tracks/<t>/` names (`<root>/<t>`) (M1-D44); an annex file the root lacks reads `ABSENT` (a project
+extracts the tools it uses: no NO-GO). One line per file, `copy <tool> <state> · md5 <12> · marker <12>`, then `copies: <n>
+files · OK <o> · PROPOSED <p> · DRIFT <d> · ADOPTION OWED <a> · ABSENT <b>`, NO-GO `<d> drifted` and on nothing else; it reads
+no manifest, starts nothing, opens no log and writes nothing — no record, never the proposals file. Its selftest holds a case
+per state and seven plants: `copy_drift_read_ok`, `copy_open_row_ignored`, `copy_crlf_drift`, `copy_owed_parked`,
+`copy_swap_unread`, `copy_swap_prefix`, `copy_tracks_unread`. **One line at
 every claim (`--claim`, `--changed`) and every complete loop**, `uncommitted: <n> path(s) not committed (<m> changed, <k>
 untracked)` or `uncommitted: 0 paths - the tree is committed`, counts the tree's uncommitted paths from `git --no-optional-locks
 status` (each untracked file, not each folder), leaving out the runner's own logs folder and anchor as the tree id does; it
@@ -6302,8 +6662,10 @@ alone — two tasks run side by side share the files moved between them, and a f
 list (the logs folder, the anchor, a `tree_extra` file) is no task's.
 **The red-arm proof — each plant on its own** (v13, N-16; census_green GM-3, M1-T65): a plant is not armed again
 while its proof stands — the newest `redarm` record on this box, any task's, that armed it says RED, and since then
-nothing it reaches moved (its manifest entry, notes aside; its `.patch` / `.diff` file and every file it patches; a
-function plant's scripts and its `targets`), no file of the scope's tests that can turn its red green moved (the
+nothing it reaches moved (its manifest entry, notes aside, and its own `cmd`'s scripts; a `.patch` / `.diff` plant's
+file, every file it patches and its `targets`; a function plant's every file it changes when it lands today, its bytes
+before and after — never its script's hash, so an edit to one function of a script several plants share re-arms the
+plant whose writes moved, `what it writes to <path> moved since its red`, and no other; v13.1, item 7, cause 4), no file of the scope's tests that can turn its red green moved (the
 files its commands name, the files under a folder they name or under its `cwd`, and the shared `tree_extra` files:
 one it failed in, one those load, or one that is no test module — a test module edited elsewhere leaves its red
 standing), its check is the same (the scope's entry, its plants, `paths` and `expected` aside, and `verify.py`
@@ -6312,19 +6674,21 @@ same (DEC-5). Every other plant is armed, and only those: the line says why (`re
 is named on its proof (`<scope> · plant <id> · vouched (red at <task> <ts>)`); a scope whose every plant stands is not
 armed at all — no copy, no clean arm, no record — and the loop prints `<scope> · red-arm proven by <task> <ts>
 (<plants>) - not re-run`. A record that kept no reach for a plant — one written before this rule, or one whose bytes
-moved under its campaign — is no proof. A function plant may declare its `targets` (every file it writes, any it
-reads): one that writes a file they leave out is an ERROR at its arm, so never vouched. One that declares none is
-armed all the same (M1-D19; the lead, 2026-11-30: "Runner records them (Recommended)"): the files its command
-changed in the copy are its reach, recorded at that arm (the record's `recorded`; the line ends `reach recorded, not
-declared: <files>`) and read at its next proof as a declared one — a declared `targets` wins; one whose command
-changes no file is an ERROR, never a red, never vouched; until its first arm on a box it has no reach there, and
-`list` counts those on its counts line (each arms once). **The killing case first** (a v13 trial, N-13): a
+moved under its campaign — is no proof; one from before cause 4 is read as before, and a function plant on it (its
+script's hash, none of the bytes it left) re-arms once: `(b) its red at <task> <ts> kept a reach from before cause 4
+(its script's hash, not what it writes) - re-armed once on what it writes`. A function plant may declare its
+`targets` (every file it writes): one that writes a file they leave out is an ERROR at its arm, so never vouched. One
+that declares none is armed all the same (M1-D19; the lead, 2026-11-30: "Runner records them (Recommended)"): the
+files its command changed in the copy are recorded at that arm (the record's `recorded`; the line ends `reach
+recorded, not declared: <files>`); one whose command changes no file is an ERROR, never a red, and its landing reads
+no reach — never vouched; until its first arm on a box `list` counts it on its counts line (each arms once). **The killing case first** (a v13 trial, N-13): a
 plant's proof records the cases its red failed in (`failed_in`); a re-armed plant runs the cheapest of them first and
 stops at its red, and the whole scope in the same copy only when it stays GO — or from the start when a file of the
 tests that red failed in moved since (`<file> moved since its red: the whole scope` in the log). The cost,
-named (N-16): a plant's reach is what it declares, or what it changed at its arm — a bug its patch plants that a file
-outside its reach and its scope's tests could mask stands vouched, and so does one a file the plant only reads, undeclared,
-would stop planting; the toolchain, the interpreter, the drivers and the box's GPU are left out too — a
+named (N-16): a plant's reach is what it declares, or what it changes — a bug it plants that a file outside its reach
+and its scope's tests could mask stands vouched; a file a function plant reads to decide what to write is read at its
+landing, so a change in what it writes re-arms it. Every read of the proofs — the campaign, the claim's plant check, the
+sweep, `--eta` — lands every function plant of the scope (cause 4), once per process on the same tree; the toolchain, the interpreter, the drivers and the box's GPU are left out too — a
 proof is read on its own box only; change one of them and run `--redarm <scope> --with-clean`.
 **What a red arm's copy holds** (v13, DEC-4; census L-59, L-87, L-94, L-5, L-43, L-154, L-13, L-146, L-158, L-52,
 L-23): in a repository, git's set — the tracked files and the untracked ones git does not ignore, listed by `git
@@ -6354,12 +6718,17 @@ day: an entry directly in the system temp dir named `pb-redarm-` and `tempfile`'
 never a link, a junction or a file — whose newest mtime, its own and its arms', is over 24 h old. A foreign name, a
 link and a younger folder are never touched; what was swept is named.
 **The red arm, faster:** a campaign's arms — the clean copy and each plant, each in its own scratch copy (a
-`*.part` file, a running command's output, left out) —
-run side by side up to the run's jobs, the jobs shared out between them; a scope holding `free_ports` runs its arms
-one at a time; one with `arms_at_once: <n>` (v13, DEC-8, M1-T37a; census L-27, L-113) up to n at once, never above the
+`*.part` file, a running command's output, left out) — **the clean arm first and alone** (v13.1, MV-6: `arm_waves`),
+the plant arms only once it has ended GO — a clean arm not GO ends the campaign before any plant arm starts (side by
+side, the plant arms' processes stretched a clean copy past its case timeout, and a red clean copy counts none of their
+reds) — then the plant arms side by side up to the run's jobs, the jobs shared out between them; **the clean arm runs its
+scope's cases at the run's jobs** (v13.1, item 7, cause 1: `arm_jobs`), longest first, as the scope runs on the tree, never one
+at a time inside a plant arm's share, its commands' thread share `cpus // jobs`; a clean arm read from the record (above)
+runs nothing, and the plant arms start at once; a scope holding `free_ports` or an outside resource (`holds`, v13.1,
+MV-34: each arm's copy still meets the one controller) runs its arms one at a time, whatever its `arms_at_once`; one with `arms_at_once: <n>` (v13, DEC-8, M1-T37a; census L-27, L-113) up to n at once, never above the
 jobs — read before `exclusive`, which keeps the scope alone in a loop while its arms, each in its own copy, run side by
 side; else an `exclusive` scope one at a time. A `box` names the machine, never a device: it serialises nothing (census
-L-38, L-80). `arms_at_once` is scheduling — no fingerprint, check or copy record holds it. Lines, log and record come
+L-38, L-80). `arms_at_once` is scheduling — no fingerprint, check or copy record holds it (nor `teardown`, nor `holds`). Lines, log and record come
 out in declared order. **A plant's own `cmd`** (v13, DEC-8; census L-139), on a scope with a `cmd`: its arm runs that
 narrower command in the planted copy in place of the scope's whole run, the scope's parse kept, read against the
 plant's `expected` (a whole number > 0; none given, no floor but `zero passed`); the clean arm runs the scope's own;
@@ -6369,15 +6738,33 @@ A plant may name `case`, one case of its scope: its arm runs that case alone and
 scope does not list (its `cases`, or what its `cases_cmd` lists in the planted copy) is an ERROR, never a
 red, never a skip, and `list` names it. On a scope with a `case_cmd` and no list (v13; census L-85, L-147) any id is
 taken: a `{case}` word that reads as a path (a `/` or a `.`) must name a file of the planted copy, and an arm that
-graded no case is an ERROR — a red there would prove nothing. The clean copy is a pass of the whole scope on these bytes, read from
+graded no case is an ERROR — a red there would prove nothing.
+**A plant's `args`** (v13.1, MV-32; a project's `--redarm tools_selftest`, where five plants each re-ran a 364-check selftest to prove
+one check red — `--redarm tools_selftest` 605–697 s → 45.9 s): with its `case`, its arm runs that case's command with
+`args` added (its `cases` entry, else the scope's `case_cmd`; the parse, `count` and timeout kept) — `selftest --only
+<section>`, MV-33's lever. Each such narrowed command also runs once with no plant, in its own scratch copy, submitted
+first in the plant wave — once per command, however many plants share it — and its line is `<scope> · clean (case <c>
+<args>) · GO (<n> passed …)`. A plant's red under it counts only while that clean is GO with at least one check
+(`narrow_why`): a filter on nothing, on zero checks or on a fixture it cannot build is red with no plant, so the
+plant is an ERROR, never a RED; a narrowed clean not GO ends the campaign (N-12), named. It is never read from the record:
+no pass of the scope or its case is a pass of the narrowed command. `args` with no `case`, empty, or beside a plant's own
+`cmd`: the scope NOT RUN, named. Like the rest of a plant's entry, `args` keys its reach and nothing a scope's pass, check or
+copy key reads (M1-T77's rule): moving it re-arms that plant alone. `list` shows it beside the case; `--eta` prices each
+narrowed clean at its first plant's arm. Its selftest: section G6, its plant `narrow_clean_unread` (the narrowed clean never
+run: a filter on nothing reads RED).
+The clean copy is a pass of the whole scope on these bytes, read from
 the record of passes (below) — a run of the real tree, any task's, or a red arm's clean arm; when every plant
 names a `case`, each of those cases' pass: the line `<scope> · clean: proven by <task> <ts> (fingerprint <12
 hex>) · a copy passed for <task> <ts>` stands in its place and the record says `clean: PROVEN` — **only beside
 the copy record** (M1-D8; the lead at M1-V6: « One clean copy, once »): a scope's clean arm GO, whole, in a scratch
-copy on this box under the same manifest entry (notes aside) and the same copy rules (§A.7's names, the copy
-function's text), any task's, the newest such word GO. A scope that reads a folder the copy leaves out passes on the
+copy on this box under the same copy key and the same copy rules (§A.7's names, the copy function's text), any
+task's, the newest such word GO. The copy key is what a clean copy runs: the scope's manifest entry without its
+notes, schedule, `plants`, `paths` and `expected`, as the check key reads it — a plant runs in its own arm, `paths`
+choose and run nothing, `expected` grades the pass of these bytes read beside the record — so a plant added, a path
+given or `expected` moved keep the record, and a command, `cases`, `scratch_include`, `seed`, `cwd` or `timeout_s`
+changed lose it; a record written before v13.1 under the whole entry as it reads now still stands. A scope that reads a folder the copy leaves out passes on the
 tree and goes red in a copy, and a plant's arm would read RED by the copy alone; so with no copy record — a scope's
-first red arm, after an edit of its entry or of the copy rules, after a clean copy NO-GO — one clean copy runs
+first red arm, after an edit of what its clean copy runs or of the copy rules, after a clean copy NO-GO — one clean copy runs
 whatever the mode and the record keeps it (`copy`); a clean copy NO-GO ends the campaign NO-GO. A copy record is not
 read on the bytes: once a copy passed, every later campaign runs the plants only. `--redarm <scope>` with a copy
 record and no such pass runs no arm: NO-GO, one reason named — `red`, `another adapter`, `another box`, `a path, a
@@ -6388,16 +6775,54 @@ with `--all`): every scope with a plant whose proof no longer stands on this box
 re-arming those plants alone and writing its own record; the rest are named on the proof they stand on;
 one counts line `moved: <m> of <n> armed scopes, plants RED <r>, GREEN <g>, ERROR <e>`; GO only when every
 campaign is GO, nothing moved is GO (named), no scope with plants is NO-GO.
+**The arm owed** (v13.1, item 10 — a loosening of §8's « red-armed in the same task » for a changed check alone, a trial):
+a regular task's claim (`--claim`, the smoke tier) arms the plants of a scope or plant the task **added** and a plant whose
+newest arm here read `GREEN` (re-armed by the next claim that changes its check or a file it reaches, or its scope's
+`paths` — never deferred twice); a plant whose **check** the task changed — its scope's entry (`check_key`'s part), its own
+`plants` entry, or a file of its own check (a `.patch` file, a script its planting command or `cmd` runs that its `targets`
+and its scope's `paths` do not name) — is landed (a function plant that cannot land: the claim NO-GO at once) and not armed:
+one line per scope `<scope> · arm owed: <n> plant(s) landed, not armed — the phase-closing V arms them (§8)`, the record's
+`arm_owed`, and the counts line ` · <a> arms owed` right after ` · <o> owed` (every arm owed on this box, the claim's own
+in) — two numbers, never one: `owed` is a scope run on another box. An owed arm never changes a smoke claim's verdict; the
+rest of a scope whose entry changed is armed as before, a plant only a moved file reaches is the sweep's (`moved`). Every
+other tier arms as v13. An arm owed is read from the record, never a note: a claim's `arm_owed` names it, the task the last
+to leave it; a later campaign on this box that reads it `RED`, `GREEN` or `VOUCHED` settles it (`--redarm <scope>` in the
+task arms it early); a plant or scope the manifest lost is owed no more. A function plant whose every moved file of its own
+check is one other plants' checks run too (one planting script, many plants: `touched_plants` "shared") is owed and **not
+landed** (M1-D45): `<scope> · arm owed: <n> plant(s) not landed — a planting script other plants share moved (<script>); the
+phase-closing V lands and arms them (§8)`, the record's `arm_owed_unlanded` beside `arm_owed`; a scope with nothing else to
+do is neither landed nor proved; an added plant, a changed entry and a `GREEN` plant are landed as above. The sweep arms
+every owed plant whatever its proof says — but one left unlanded, which it lands and arms only where its proof falls, else
+settles `VOUCHED` (a campaign with nothing to arm writes that word alone, `"settled": true`) — with the moved ones, one line each `<scope> · arm owed by <task>: RED` (or `GREEN`, `ERROR`, `VOUCHED`), its counts line ending
+` · <a> arms owed`; a scope it cannot arm here (NOT RUN, a placeholder, another box's, `manual`) names each owed plant
+`cannot be armed here`, and an arm still owed makes the sweep NO-GO. A complete-tier claim (`--all`; not `--measure`, not
+`--eta`) refuses before anything runs while one is owed: `=== NO-GO: <a> arms owed — python3 tools/pb/verify.py --redarm
+--moved --task <ID> ===`, each named — so the V sweeps before its loop, hands its commit gate on a GO sweep and ` · 0 arms
+owed`, and no push carries one. A plant the sweep reads `GREEN` that was owed is charged: its campaign's scope entry
+`charged` (`{plant: task}`) — `report` reads that task's first try a miss — and the V files its D
+as usual, `Caused by:` the charged task; the D's claim re-arms that plant alone (per-plant invalidation).
 **A plant checked before it is armed** (v13, N-12; agenda A-58, Z-7 — 15 D blocks for a plant that stopped
 planting): when the manifest loads, every plant of the scopes a call runs or reads (`list`: all) is read on the tree —
 its `.patch` / `.diff` file reads and parses, and each hunk's anchor, its old lines, occurs exactly once in its file (a
 function plant has no anchor: its `targets` bound it). One that fails is stale: `<scope> · plant <id> · stale - <why> -
 refused, never armed: re-cut it on the code as it reads now` — the call NO-GO on it, so the edit that moved its anchor
 finds it; the scope's own verdict and pass stand. `--redarm` refuses such a campaign before any copy, arm or record, and
-the sweep and the claim's plant check name the refusal; the plant helper (§A.12) uses the same words. A campaign ends at the
-first arm that errors or stays GREEN (or a clean arm not GO): the arm itself decides it, so no later arm starts — each
-named `not armed: the campaign ended at plant <id>`, recorded `NOT RUN` (re-armed at the next campaign), and the
-counts line adds `<n> not armed (ended at plant <id>)`. **A crash is no red** (v13; census L-69, L-86): a command that
+the sweep and the claim's plant check name the refusal; the plant helper (§A.12) uses the same words. **A function plant
+lands before any arm** (v13.1, item 7, cause 3): `--redarm` lands every function plant of the scope, armed or not
+(cause 4: what it changes there is its reach), in a throwaway copy of its own — its command, its exit, nothing stricter
+— `arms_at_once` at a time, before the proofs and the clean copy's are read and before any arm; an armed one that cannot
+land refuses the campaign NO-GO, `plant <id> cannot land: <why> - its output: <its last
+400 characters> - the campaign refused before any arm`, nothing armed or recorded; the log holds one `landing: <n>
+function plant(s) … - <k> land, <j> cannot` line. What it writes stays its arm's to check (`targets`, M1-D19). A campaign
+ends at the first arm that errors or stays GREEN (or a clean arm not GO): the arm itself decides it, so no later arm
+starts — each named `not armed: the campaign ended at plant <id>`, recorded `NOT RUN` (re-armed at the next campaign),
+and the counts line adds `<n> not armed (ended at plant <id>)`. **The arm that ends it stops the arms still running**
+(v13.1, item 7, cause 3), its clean arm included: their copies are cut — no command starts in them after — and their
+process groups stopped as a signal stops the run's, never another arm's, another campaign's or a process the run did not
+start; each is named `stopped: the campaign ended at <clean | plant <id>>`, recorded `STOPPED` (re-armed at the next
+campaign) — never a verdict: a stopped clean arm makes the campaign NO-GO and counts none of its reds (`red, not counted:
+the clean arm was stopped`, no reach kept); the failure of the arm that ended it adds `, <n> arm(s) stopped`, the counts
+line `<n> stopped (ended at <arm>)`. **A crash is no red** (v13; census L-69, L-86): a command that
 died of a native fault — an NTSTATUS exit ≥ 0xC0000000 on Windows, a signal on POSIX — gets the reason `died of a
 native fault (exit 0xC0000005 | signal 9 SIGKILL) - a crash, not its checks' verdict` first; its record holds `crashed`
 and no fingerprint — never a pass, never a known red, the next call runs it; a red arm reads it ERROR, the clean arm
@@ -6438,12 +6863,20 @@ hash, hashed before any case ran, run only when it is new or moved.
 on these bytes on this box and adapter is GO — any task's — runs nothing and prints `<scope>  GO (already GO on
 these bytes at <ts> by <task>, fingerprint <12 hex> — not re-run)`, the counts reading that pass (`<n> not
 re-run`), the anchor advanced as by a run; in a run of the whole scope each case already GO on these bytes is read
-too (`(<k> case(s) already GO on these bytes — not re-run)`). The key: the scope's `fingerprint` (above) and its
-`suite` (every file any of its commands names and every shared `tree_extra` file — one no scope's `paths` match and
+too (`(<k> case(s) already GO on these bytes — not re-run)`). A `--case` pass is its case's, kept verbatim: `<file>:<line>`
+is its own key — a line's pass never stands for its file, nor the file's for a line — and an edit anywhere in a file
+in the key voids it; a `--case` whose file (its `:<line>` dropped, read from the scope's `cwd`) is outside the key —
+outside the scope's `paths`, or not a file the tree lists for a scope with no `paths` — reads and writes no pass and no
+known red: it runs at every call (MV-31). The key: the scope's `fingerprint` (its manifest entry
+without its `plants`, every file its `paths` match, every file a `.patch` / `.diff` plant patches — outside `paths` too
+—, the scripts its commands name, `verify.py`) and its `suite` (its entry without its `plants`, every file any of its
+commands names and every shared `tree_extra` file — one no scope's `paths` match and
 no skip class names, M1-D10: a `tree_extra` file a scope's `paths` match is in that scope's fingerprint alone, one a
 skip class names moves no key; the anchor's case entries read this same suite); a scope with no `paths` adds the
 tree id (any tracked file edited runs it); the values of the manifest's `adapter_vars` (the run mode) beside it;
-the smoke is read on the tree id. A run writes the key only on bytes that held still while it ran. Runs again:
+the smoke is read on the tree id. Neither key holds what only defines a plant (v13.1, item 7, cause 4) — its `plants`
+entry, a function plant's script, a `.patch` file, a plant's own `cmd` — which its own reach keys: one plant's edit
+re-arms that plant and re-runs no scope. A run writes the key only on bytes that held still while it ran. Runs again:
 one byte of the key moved, another box or adapter, a waived case, `--force` (`--all --force`: the budget's loop;
 `--changed --force` is no call). **A known red is read, not run again** (N-15): a red on these bytes voids an older
 pass and is read on the same key — a scope, or the case asked, whose newest word there is a red a run of the tree
@@ -6474,11 +6907,12 @@ seconds_norm, load_norm}` to
 `--all`) adds `base` (the counts' tail without `base: ` — whose start, or the commit), `touched`
 (`{added, modified, deleted}`: the task's own files against that base) and `loop_seconds` (the loop's base
 read, plants and flags, timed apart; `seconds` stays the scopes' alone, and the counts line reads
-`<s> s + loop <s> s`; `loop_seconds_norm` beside it) and `proven` (`{scope: "<task> <ts> (<plants>)"}`, each scope the proof spared); `--claim` adds `left_to_v` (`{scope:
-paths}`), `--all --phase` adds `phase` (`{from, to, tasks: {task: paths}, reaches: {scope: [task]}, unchecked}`). A
+`<duration> + loop <duration>`; `loop_seconds_norm` beside it) and `proven` (`{scope: "<task> <ts> (<plants>)"}`, each scope the proof spared); `--claim` adds `left_to_v` (`{scope:
+paths}`) and, where it left one, `arm_owed` (`{scope: [plant]}`, item 10), `--all --phase` adds `phase` (`{from, to, tasks: {task: paths}, reaches: {scope: [task]}, unchecked}`). A
 `redarm` record adds `arms_at_once`, its end load and, per scope, `plants` (`RED`, `GREEN`, `ERROR`, `VOUCHED` or `NOT RUN`:
 the campaign ended before it), `clean` (`GO`, `NO-GO`, `ERROR` — a crash — or `PROVEN`), `fingerprint`, `reach` (per plant RED on bytes that held still, `{path: hash}` with its
-`entry`), `tests` (`{path: hash}`), `check`, `expected` and `failed_in` (per such plant, the cases and test files it failed in).
+`entry`; a function plant's each file it changed, `<path>` its bytes before and `<path> (planted)` after), `tests` (`{path: hash}`), `check`, `expected` and `failed_in` (per such plant, the cases and test files it failed in); since
+item 10 every campaign carries `split: true` and a scope entry `charged` (`{plant: task}`) per GREEN plant that was owed.
 A run that skipped scopes adds `not_rerun` (`{scope: "<ts> by <task>"}`), one that read a known red `still_failing`
 (the same form), the scope held in no `scopes` entry of it. A scope entry a run wrote adds `fingerprint` (a whole run; `null`: the bytes moved), `case_fingerprint`,
 `case_go` and `case_red` (the cases it ran), `suite`, `adapter`, `reused` (each case read, by whom) and `crashed` (a native
@@ -6493,9 +6927,12 @@ names which k (`k 0.224 (manifest <box> load_k 0.007 x 32 cpus) · load 16 / 32 
 the CPUs). No load sample: `seconds_norm` null and `load_norm` the reason (`none: …`) — never the raw copied in.
 `report` prints loops per task, redundant loops (two GO runs of one mode on one tree; a scope not
 re-run is counted apart, `not re-run <n>`, a known red read `still failing <n>`), the runs and seconds per tier (`tiers:
-smoke <n> run(s) <s> s · complete <n> run(s) <s> s …`), the median
+smoke <n> run(s) <duration> · complete <n> run(s) <duration> …`), the red arms split (item 10's keep test: `arms: added <a> · owed <o>
+(deferred ~<duration>) · swept <s> · GREEN charged <g>` — plants a claim's campaign armed, arms claims left owed, each at
+its own last arm, those a later campaign settled, owed plants read GREEN; a claim's campaign from before the split counted
+` · <u> before the split`, never added or owed), the median
 complete-loop seconds per box — the scopes' and the loop's, each second once — raw and at an idle box
-(`<box> <s> s (<s> s idle)`; a record's own `seconds_norm`, else derived from its load with today's k), the
+(`<box> <duration> (<duration> idle)`; a record's own `seconds_norm`, else derived from its load with today's k), the
 slowest scopes both ways, the budget — each loop's normalised seconds against `base_s + per_case_s × (cases −
 at_cases)`, stated at an idle box; a loop is graded only when it is a loop of every scope plus the manifest's
 `smoke` when it sets one, read BY NAME, never by count (census L-44, L-93, L-149: with a smoke declared every loop held
@@ -6504,57 +6941,136 @@ does not, and a loop off the set (`SCOPE SET DIFFERS (<n> of <m> by name · miss
 verdict is not GO (`NO-GO: not graded`) or one that read passes (`READ, NOT RUN (<n>: <s>): not graded` — it timed part
 of the tree; `--all --force` is the budget's loop) keeps its row and its seconds, never graded — first-try passes per
 block, read on each task's claim run by `rung_record.py`'s rule (§A.9: its first `claim` record, else its first
-`changed` or `all`, else its first record; each task's line ends `claim <verdict> (<mode>)`, M1-D21), and the TR line
+`changed` or `all`, else its first record; each task's line ends `claim <verdict> (<mode>)`, M1-D21; a task a campaign
+charged, a miss), and the TR line
 when the median of the box's last 3 counted complete loops, at an idle box, is over `--budget`: a loop that read a
 pass or a known red — a scope `not_rerun` or `still_failing`, or cases `reused` or `vouched` — timed part of the tree,
 one scope of twelve as much as twelve, so it stays out of every median and of the TR line's last three and is never a
 redundant loop (`read loops <n> (not counted)` on the counts line, M1-D21); a loop with no load sample, or a load over
 its CPUs (the queue, not the tree), is never counted, named, and a box with none counted is named (`the TR line
 cannot read this box`), never read raw; a slower tree still fires it, load or none. With `--budget` (v13, N-17: the
-budget line in plain seconds) the box's median line ends `against the --budget <s> s: raw OVER|under, idle
-OVER|under|n/a` and each complete loop gets a line of its own — `<box>: <task> <ts> · <s> s raw · <s> s idle · budget
-<s> s - under | OVER`, read on the normalised seconds as the TR line reads them, or `not counted: read <n> of <m>
+budget line plain, not normalized for load) the box's median line ends `against the --budget <duration>: raw OVER|under, idle
+OVER|under|n/a` and each complete loop gets a line of its own — `<box>: <task> <ts> · <duration> raw · <duration> idle · budget
+<duration> - under | OVER`, read on the normalised seconds as the TR line reads them, or `not counted: read <n> of <m>
 scopes` / `not counted: no load sample` / `not counted: load <l> > <n> cpus`. A run recorded `kind: measure` (N-18) is never a redundant loop; `report` counts
-those runs apart (`measure: <n> run(s), <s> s …`, `measure <n>` on the counts line) and keeps their seconds in the
+those runs apart (`measure: <n> run(s), <duration> …`, `measure <n>` on the counts line) and keeps their seconds in the
 medians — they are the pass's measurement; a record with no `kind`, or one in another shape, reads as before. A
 complete loop recorded before the field reads its loop as 0, named (`loop seconds unknown before <date>`). A wrong
 call prints the right one.
+**Durations a person reads** (v13.1, item 3, M1-T79; `m1_contrat.md` §14.3): one formatter, `duration_text`, for every
+duration the runner prints — the scope lines, the counts line, `--eta`, the progress line and its file, a campaign's lines, `report`'s
+medians, budget lines and tiers: under a minute `<s> s` (`2.39 s` under ten seconds, `45 s` from ten), from a minute `<m> min`
+rounded half up (`16 min`; 59.5 s is `1 min`), from an hour `<h> h <mm> min` (`1 h 05 min`), an estimate prefixed `~`; a ratio with
+no seconds is `n/a`. « Plain » keeps v13's sense — not normalized for load. The records (`loop_times.jsonl`, the pass and proof
+records, `--json`) and each command's block in a scope's log keep seconds, an older record reads as before, and every comparison
+(a budget, a TR line) is made on the seconds, never on the printed text.
 **The live line** (v13, M1-T56, N-21): while a run's units last, on a terminal's stderr, ONE line overwritten in place (`\r`,
-never a newline) — `[done/total] <the unit running> (+n) · <elapsed> · ETA ~<m:ss>`, redrawn each second and cleared when the run
+never a newline) — `[done/total] <the unit running> (+n) · <elapsed> · ETA ~<duration>`, redrawn each second and cleared when the run
 ends, so what stays on the screen is the run's last lines alone: the scope lines, the flags, the failures, the counts line and the
 verdict, byte for byte as before. The ETA is the units still to run, each at the last recorded seconds of its scope on this box
-(`loop_times.jsonl`: the scope's seconds over the cases that record ran; a unit with no record: the mean of the units done; none to go
-on: `ETA ?`), over the workers in use. A stream that is no terminal (`tee`, a log, a pipe) or `--no-progress` gets nothing — no
-line, no carriage return, no heartbeat; no flag forces the line onto a pipe (the lead's ruling, DEC-10's second reading). Display
-only: it starts and ends outside each command's timer, so no scope's seconds carry it.
+(`loop_times.jsonl`: the scope's seconds over the cases that record ran; a unit with no record: the mean of the units done; none done
+yet: the time so far over the units left — a number each time, its basis named, item 5 below), over the workers in use. The line is never drawn on a stream that is no terminal — no carriage return there; no
+flag forces it onto a pipe. Display only: it starts and ends outside each command's timer, so no scope's seconds carry it.
+**No silent run on a pipe** (v13.1, item 4; the lead's R2, reversing DEC-10's pipe reading): a call whose stderr is no terminal —
+an agent's call, `tee`, a log — prints whole plain lines on stderr, never a carriage return: `progress: scope <name> <verdict>
+<duration> · <done>/<total> scopes · elapsed <duration> · ETA ~<duration>` as each scope it runs ends; `progress: campaign <scope>
+<armed>/<total> plants · RED <r> · GREEN <g> · ERROR <e> · <duration>` as each red-arm campaign ends (a claim's, a sweep's, one
+`--redarm <scope>`); and `progress: still running <what> · elapsed <duration> · ETA ~<duration>` when no line was printed for 30 s,
+<what> the unit running (a campaign's or the selftest's, its head first), else the call. The heartbeat is stopped before the
+counts line, so the counts line and the verdict on stdout stay last and nothing is written after them. `--json` (one object,
+nothing else for a parser), `--no-progress` and `--eta` print none; on a terminal the one overwritten line stands alone, unchanged.
+Display only, never the record.
 **Where a run is, and how long is left** (v13, M1-T68, N-19, N-21): `--eta` on any run call (a scope, `--case`, `--claim`,
 `--changed`, `--all`, `--redarm <scope>`, `--redarm --moved`) makes the same choice the call would and starts nothing — no
 command (a `cases_cmd` scope's cases are those its last run on this box listed), no log, no record, no anchor move. One line
 per scope: the units it would run, each at its last recorded seconds on this box (a case last run alone: that run's own),
-`first run` where this box has none — never a guess — and apart, what it would read and not run (a pass or a known red on these
+else the basis chain of item 5 below — never `first run`, never a guess — and apart, what it would read and not run (a pass or a known red on these
 bytes, a case GO or red on them, a case the anchor vouches for, a plant its red vouches for); a loop's plant check after its
-scopes and a red arm's campaign at this box's last campaign of the scope (its seconds over its waves). Then
-`eta: <n> unit(s) to run, <m> read and not run, ~<m:ss> on <box>` (`+ <k> first run`), GO — NO-GO only where the call itself
-would refuse. While a run lasts, `<logs_dir>/<task>.progress` holds the one line a terminal shows, whatever the stream:
+scopes and a red arm's campaign priced from this box's own records, each arm apart (cause 5): the clean copy at its scope's last
+whole run (its cases' seconds over the cases it ran, priced for every case it listed, pooled at the run's jobs), each plant at
+its own last arm (the cheapest of its `failed_in` seconds; a plant armed before with no seconds kept, the mean of the scope's
+plant arms; a plant this box never armed, the chain below), the campaign the clean arm's seconds plus the plants pooled at
+the arms run at once (the clean arm runs alone before them, MV-6) — the plain sum where one at a time; a claim's plant check prices no arm it leaves owed, named `<n> arm(s)
+owed to the phase-closing V`, but prices the landing it runs first, one unit per scope at the scope's newest recorded landing
+on this box per wave of arms at once (a campaign's `landing`, a claim's `landings`; else any scope's, thin; else unpriced,
+named), and names each scope the task touches through a plant's own check, one left unlanded `nothing to land` (M1-D45); and `--redarm --moved --eta` prices the owed arms apart, each plant at its own last arm:
+`arm owed: <n> plant(s) · ~<duration> — basis: each plant's last arm on <box>` (a plant with no seconds of its own: `thin
+basis: the scope's mean plant arm …`). Then
+`eta: <n> unit(s) to run, <m> read and not run, ~<duration> — basis: <what was measured> on <box>` (or `— thin basis: <what it is
+read from> (<why thin>)` when any unit is priced from something but its own scope's record), GO — NO-GO only where the call itself
+would refuse. **An estimate is a number, its basis named in one line** (v13.1, M1-T81, item 5; `m1_contrat.md` §14.3): `--eta`'s
+counts line, a scope's and a campaign's line, the live line, the progress file and the `progress:` lines print `~<duration> —
+basis: …`, never `first run`, never `ETA ?`, never a range. The basis, first that holds: this box's last whole run of the scope
+(`last run of <scope> on <box> (<day>)`); the same scope's last run on another box, named; the case count × the mean case time of
+this box's last runs (thin: no record of the scope on any box); the scope nearest by name, its box and day named (thin); the
+scope's `timeout_s` as its whole, over its units (thin — the most it may take). A plant follows the same order: its own last arm,
+the same plant's on another box, the scope's mean plant arm, one case of the scope. `--json`'s `eta` carries `seconds`, `basis`
+and `thin`. While a run lasts, `<logs_dir>/<task>.progress` holds the one line a terminal shows, whatever the stream:
 rewritten at each unit's start and end and every 5 s, removed when the run ends, never a log or the record — what an agent
 whose call is piped reads to say where the run is. A red arm draws one campaign line (`redarm <scope>: [arms done/to run] <arm
 running> · <elapsed> · ETA`, its arms' own lines off), the sweep one line over its campaigns, `selftest` one over its sections
-(`selftest --task <ID>` also writes its file; run by the runner, the runner's own file names it) — on a terminal only, and in
-the file.
+(`selftest --task <ID>` also writes its file; run by the runner, the runner's own file names it) — on a terminal, and in
+the file; on a pipe, the plain lines above.
 **Longest first** (v13; census L-32): the shared units are submitted to the pool longest first — each at the last seconds
 this box recorded for its scope (the live line's own figure) — a unit with no record first, so a new scope is never
 starved, ties in the manifest's order; the lines, the record and the verdict stay in declared order, only the
 submission moves. A pool ends no sooner than `max(longest unit, total / workers)`: submitted last, the longest scope
-left a loop well above that bound. The `exclusive` scopes still run alone after, in declared order.
+left a loop well above that bound; `--eta` adds each held resource's units one after another (v13.1, MV-34). The
+`exclusive` scopes still run alone after, in declared order.
 **The selftest's timing checks** (v13; census L-9, L-24, L-75, L-100, L-107, L-64, L-77, L-101, L-135, L-108, L-151,
 L-133): none is graded on a fixed second or on the wall clock, so none passes only on a quiet box. The walk of 3,001 files
-is graded on CPU time — within 10 times a bare directory listing's, both in this process's CPU seconds, the least of
-five runs each (a clean walk reads about 3 times, one ten times slower about 30). The fixture runs read a stub load
+is graded on calls, never seconds (v13.1, MV-9; M0-D70) — `os.scandir` at most once per folder and `ignored` at most once
+per entry of a bare `os.walk` of the same tree (clean: 61 listings of 121 folders, 3,121 matches of 3,121 entries; ten
+times slower: 610 and 31,210); the CPU-time bar it replaces read under 1 time a bare listing on Windows, where the
+listing's system calls dominate both, so a walk ten times slower passed there. The fixture runs read a stub load
 sample, the real sampler put back before the load checks (a box's own sample never moves a fixture's record). The claim's
 slow-down check is graded against its own slow-down: the loop is slowed by `max(1 s, 5 × the unslowed loop's seconds)`,
 and `seconds` must stay under it, `loop_seconds` at or over it. The two-shared-scopes check runs the two scopes alone in a
 pool of two and reads the pool's own start and end stamps, so neither their queue position nor a slow process start moves
-it. An arm's thread share, longest first and the walk's no-`stat` each have their own case and plant.
+it. An arm's thread share, longest first and the walk's no-`stat` each have their own case and plant — the no-`stat`
+counter counts `os.stat`, `os.lstat` and `os.path`'s `isfile`, `isdir`, `islink`, `exists`, `lexists`, each put back after
+(v13.1, MV-10: Windows' `os.path.isfile` is `nt._path_isfile` since Python 3.12, no `os.stat`); the Windows readings
+print `NOT RUN — owed on a Windows box` on another box. The clean arm at
+the run's jobs (cause 1) is read by a meeting of two — its two cases, no plant arm beside it — its plant the clean arm
+given the plant arms' share again, its cases one after another; the clean arm alone (MV-6) by its cases' spans ending
+before the plant arm's first begins, its plant `clean_beside_plants` the arms in one wave again, and a clean copy NO-GO
+by the one scratch copy it makes, its plant `plants_beside_red_clean`.
+**`selftest --only <section>[,<section>]`** (v13.1, MV-33; M1-T110): the sections named and the ones whose fixture they read, run
+as the full selftest runs them — the function's own source with the other sections dropped before it is compiled, as `--shard`
+does. A section is named by its `# -- ` marker's title (`A · …`, `G4 · …`, `M1-D22: …`; a second use of a name takes a `'`:
+`G2'`), the markers under it with no name of their own (`# -- the cases:`) belong to it, and what it reads is what its
+`# shard: joins <title>` lines name, followed to the end (`G4` runs `G`, `H`, `G4`). A name that is no section, an empty name,
+`--only` with `--shard` or with any call but `selftest`: a wrong call, the calls and the section names printed, nothing run.
+Its counts line names the sections (`selftest --only G,H,G4 (of 40 sections): checks=… · failed=… · plants=…`). NO-GO: zero
+checks, a failed check, a plant left green, or a section this run holds (a shard's too) that ran no check (`selftest_verdict`;
+its plants `selftest_zero_checks_go` and `selftest_empty_section_go`). A unit before the first named section is a section the
+map lacks (`selftest_map` refuses it). The selftest's own run is the whole, as are the `--shard` cases the scope runs.
+**The pool** (v13.1, MV-28; M1-T114): `selftest` and `selftest --shard k/n` run the sections they hold as jobs side by side,
+each job a `selftest --only <its sections> --json` child of this same file — so the pool and `--only` read one map. A job is
+a part no `# shard: joins` crosses (a section and the sections it reads, followed both ways: `selftest_parts`), the longest
+source first; each child hands its checks back with their sections (`PB_SELFTEST_SEQ=1`) and they are merged in the
+selftest's order (`pool_merge`) — the same checks in the same order as the run in one process — the plants summed, the
+verdict `selftest_verdict`'s over every section the run holds; a job that prints no verdict is a failure of its own, its
+sections then ran no check. Workers (`selftest_workers`): `-j N` typed, else the share the run that started it gives its
+commands — `PB_SHARE`, the box's CPUs over the run's jobs, a red arm's own thread share where it has one, set by the runner
+on every command it starts, a caller's own value kept (`run_share`) — else the box's CPUs; those two at most 4
+(`SELFTEST_WORKERS`). One worker, one part, or a section that reads one the run does not hold: the run is whole, in this
+process, as before; `--serial` the same by hand; `--only` is always one process (the pool's child). The counts line is the
+serial run's, one line before it names the jobs, the workers and the longest job. Measured on the canonical's box (32 CPUs,
+idle): the whole selftest 84–88 s in one process → 29 s pooled, the five `tools_selftest` shards side by side 42.8 s →
+29.8 s, the scope's wall 44–46 s → 30 s — the floor is the longest part, the red arms' sections (`G2'`, `G2-f`, `G3`, `G5`, `G5b`); the (section, check)
+sequence identical, 930 of 930 (section P's 13 among them). Selftest, section P: the parts closed under `joins`, a shard's parts its units unit for
+unit, each part what `--only` picks, the workers and the share as read, a case of a run reading its share, a real pool of
+two parts against the run in one process; plants `pool_cut_joins`, `pool_share_ignored`, `pool_share_unset`,
+`pool_drops_job`.
+**`--logs-root <dir>`** (M1-D41; a scratch copy's call, §6): `--root` stays the tree under test — the copy — and the
+records go to `<dir>`'s `<logs_dir>`, the main checkout's: the task's start (`.baseline/<ID>.json`, with `plan.py show
+--logs-root`), each scope's and campaign's log, the progress file and `loop_times.jsonl` (the claim, `arm owed` and pass
+lines, appended one line each, never rewritten), which the V's `--all --phase` and `report` read there when run in the
+main checkout. The tree's walk, its id and the anchor read the copy as before, its own `<logs_dir>` held out of the walk
+empty or not and nothing written there. The folder must exist (a wrong call otherwise, nothing created); `selftest` and
+`copies` take none. Selftest, section L2c; plant `records_in_copy` (the option read and dropped); `plan.py`'s selftest holds
+`show`'s case and its plant.
 **Kept manifests:** `_` keys and `note`/`desc`/`why`/`hint`/`reason` are notes, an unknown top-level key WARNs;
 any other unknown key or bad value NOT RUNs its scope or part, named (`--all` NO-GO), a misspelt key with its near
 match — a plant's too; `report` counts other shapes `foreign`. Not taken (DEC-8), each NOT RUN with the form named,
@@ -6562,7 +7078,7 @@ its project's to rewrite: `before_parallel`; the in-place plant, `{"id", "cmd"}`
 (spelt `arms_at_once` here), `owner: "lead"` and `all: false` (spelt `manual: "<lane>"`).
 
 #### `tools/pb/verify.py`
-<!-- pb:file tools/pb/verify.py md5:81f41a7988fb -->
+<!-- pb:file tools/pb/verify.py md5:5e4c5ad64a0b -->
 ~~~~python
 #!/usr/bin/env python3
 """tools/pb/verify.py - the one runner, the routine's instrument (PLAYBOOK annex §A.2).
@@ -6573,18 +7089,24 @@ its project's to rewrite: `before_parallel`; the in-place plant, `{"id", "cmd"}`
   --all --task <ID>                        the complete loop: every scope, then the smoke
   --all --phase <ID> --task <ID>           the phase-closing V's: the complete loop, each red named with the phase's tasks
                                            whose own files reach it - read from the tasks' starts, from <ID>'s on
-  <scope> --case <id> --task <ID>          one case: PARTIAL, never the loop
+  <scope> --case <id> --task <ID>          one case - an id, a file, or <file>:<line> (the tests declared on that line):
+                                           PARTIAL, never the loop
   <scope>... [--case <id>] --force ...     the same, a scope already GO on this tree run again (else it is not re-run)
   --all --measure / <scope>... --measure   a test-time pass's deliberate re-run: as --force, recorded `kind: measure`,
                                            never counted a redundant loop by `report`
   --changed [--base <commit>] --task <ID>  every scope a changed path touches, read from the coverage anchor
-  --redarm <scope> --task <ID>             one scratch copy per arm, the arms side by side: clean GO, each plant NO-GO -
+  --redarm <scope> --task <ID>             one scratch copy per arm, the clean alone first, then the plants side by side:
+                                           clean GO, each plant NO-GO -
                                            a plant whose proof still stands (what it reaches unmoved) is named, not armed
   --redarm --moved --task <ID>             the phase's re-proof sweep: every armed scope with a plant its proof no longer vouches for
   <any run call above> --eta               what it would run and read, and ~how long on this box from the records -
                                            nothing started; while a run lasts, <logs_dir>/<TASK>.progress holds its line
-  list      report [--since YYYY-MM-DD] [--budget <s>]      selftest
-  options: -j N | --serial · --json · --manifest <file> · --root <dir> · --no-progress
+  a run on a pipe (not --json) prints `progress:` lines on stderr - each scope, each campaign, a heartbeat after 30 s
+  list     report [--since YYYY-MM-DD] [--budget <s>]      selftest [--shard <k>/<n> | --only <section>[,<section>]]
+  options: -j N | --serial · --json · --manifest <file> · --root <dir> · --logs-root <dir> · --no-progress
+  --logs-root <dir>                        a scratch copy's call: the records (the start, the claim, `arm owed` and pass lines, each
+                                           scope's log, the progress file) go to <dir>'s <logs_dir> - the main checkout's - and
+                                           `--phase` reads them there; the tree under test, its id and the anchor stay the copy's
 
 PLAYBOOK annex §A.0 (conventions) + §A.2 (this tool).  Python 3.9+, standard library only, Windows and
 POSIX.  The scopes are the entries of tools/pb/verify.json; docs/agent/testing.md says how to add one and
@@ -6602,6 +7124,8 @@ and its id comes from content: git is read only where a call names it (--base) o
 from __future__ import annotations
 
 import argparse
+import ast
+import collections
 import contextlib
 import datetime as _dt
 import difflib
@@ -6634,7 +7158,7 @@ ROOT = TOOL_DIR.parent.parent                       # the repository: tools/pb/v
 MANIFEST = TOOL_DIR / "verify.json"
 PROG = "python3 tools/pb/verify.py"
 PARSERS = ("gonogo", "pytest", "jest", "regex", "exit")
-COMMANDS = ("anchor", "list", "report", "selftest", "start", "touched")
+COMMANDS = ("anchor", "copies", "list", "report", "selftest", "start", "touched")
 BASELINES_KEPT = 20                                 # the newest starts a box keeps (M0-T62)
 CALLS = ("<scope>... --task <ID>", "<scope>... --claim --task <ID>", "--all --task <ID>", "--all --phase <ID> --task <ID>",
          "<scope> --case <id> --task <ID>",
@@ -6642,7 +7166,8 @@ CALLS = ("<scope>... --task <ID>", "<scope>... --claim --task <ID>", "--all --ta
          "--all --measure --task <ID>", "<scope>... [--case <id>] --measure --task <ID>",
          "--redarm <scope> [--with-clean] --task <ID>", "--redarm --moved --task <ID>", "<any run call> --eta", "list",
          "report [--since YYYY-MM-DD] [--budget <s>]", "start [--fresh] --task <ID>",
-         "touched [--task <ID>] [--path <glob>]", "anchor", "selftest")
+         "touched [--task <ID>] [--path <glob>]", "anchor", "copies",
+         "selftest [--shard <k>/<n> | --only <section>[,<section>]]")
 TOUCH_KINDS = ("added", "modified", "deleted")
 # The record's `tier` (M1-T55, DEC-1's smoke tier, N-14): what a run was - a regular task's short check (`smoke`: a scope,
 # a case, its claim, a red arm it names) or the phase-closing V's complete testing (`complete`: `--all`, the sweep);
@@ -6650,6 +7175,11 @@ TOUCH_KINDS = ("added", "modified", "deleted")
 TIERS = {"scope": "smoke", "case": "smoke", "claim": "smoke", "redarm": "smoke", "all": "complete", "changed": "changed"}
 NAME_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 ID_RE = re.compile(r"^[\w./@+-]+$")             # a case id lands in a command: no space, no shell character
+# `--case` takes an id, or `<file>:<line>` - the tests declared on that line (Playwright's own form; a `describe` line,
+# every test under it; MV-31). The line is digits >= 1 at the very end: `C:\...` (a backslash) and `C:/...` (no digits
+# after the colon) are no case, so a drive letter is never read as a line. Every id ID_RE takes, CASE_RE takes as is.
+CASE_RE = re.compile(r"^[\w./@+-]+(?::[1-9][0-9]{0,6})?$")
+LINE_RE = re.compile(r":[1-9][0-9]{0,6}$")
 TASK_RE = re.compile(r"^[\w.-]+$")              # a task id lands in a file name
 COUNTS_RE = re.compile(r"(\d+) passed, (\d+) failed, (\d+) skipped")
 VERDICT_RE = re.compile(r"^=== (GO|NO-GO(?::[^\n]*?)?) ===[ \t]*$")
@@ -6674,24 +7204,29 @@ TOP_KEYS = {"scopes", "smoke", "jobs_cap", "logs_dir", "tree_extra", "anchor", "
             "adapter_vars", "scratch_keep"}
 SCOPE_KEYS = {"cmd", "cases", "cases_cmd", "case_cmd", "placeholder", "parse", "regex", "count",
               "expected", "exclusive", "timeout_s", "cwd", "paths", "box", "plants", "free_ports", "good", "rerun",
-              "outside", "arms_at_once", "manual", "scratch_include", "seed", "needs"}
+              "outside", "arms_at_once", "manual", "scratch_include", "seed", "needs", "teardown", "holds"}
+RUN_ENV = "PB_RUN"                                       # one token per command started: launch.py records it (MV-8, M0-D71)
+TEARDOWN_S = 120                                         # a scope's `teardown`, run after the runner killed its command
 NEED_KEYS = {"port", "path", "fix"}                      # a scope's `needs` entry (M1-T37h, N-20): what must hold to start
 NOTE_KEYS = ("note", "desc", "why", "hint", "reason")    # and any `_` key: a note - read, never acted on
 SPEC_KEYS = ("cmd", "cases", "cases_cmd", "case_cmd", "parse", "regex", "count", "expected", "cwd", "good")
-PLANT_KEYS = {"id", "patch", "case", "targets", "cmd", "expected"}
+PLANT_KEYS = {"id", "patch", "case", "args", "targets", "cmd", "expected"}
 PLANT_ENV = "PB_PLANT"                                   # "1" in a plant arm's scope command only (census L-140)
 SRC_ENV = "PB_SRC_ROOT"                                  # the tree under test, every scope and plant command (M1-T37i, L-42)
 STOP_SIGNALS = ("SIGINT", "SIGTERM", "SIGHUP")           # one stop path (M1-T37i, L-41, L-45): `on_signal`
 THREAD_VARS = ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS")  # an arm's share (L-47)
 STALE = "stale - {why} - refused, never armed: re-cut it on the code as it reads now"   # N-12's words (plants.py's too)
-SCHEDULE_KEYS = ("arms_at_once",)                       # how a campaign is scheduled, never what a check or plant is
+SCHEDULE_KEYS = ("arms_at_once", "teardown", "holds")  # how a campaign is scheduled, what cleans up after a killed
+                                                         # command (MV-8), the outside resource a scope holds (MV-34) -
+                                                         # never what a check or plant is: no key reads them
 NOT_TAKEN = {   # forms a project holds that the annex does not take (DEC-8, M1-TJ1): the scope NOT RUN, named
     "before_parallel": "`before_parallel` is not taken (DEC-8: one project's form) - make the build it orders a scope "
                        "of its own, or keep the project's runner",
     "redarm_jobs": "`redarm_jobs` is spelt `arms_at_once` here (DEC-8)",
     "owner": "`owner` is spelt `manual: \"<lane>\"` here (DEC-8)",
     "all": "`all: false` is spelt `manual: \"<lane>\"` here (DEC-8)"}
-PLANT_FORM = ("a plant is {\"id\": \"<plant>\", \"patch\": \"<patch file or command>\"[, \"case\": \"<one case id>\"]"
+PLANT_FORM = ("a plant is {\"id\": \"<plant>\", \"patch\": \"<patch file or command>\"[, \"case\": \"<one case id>\""
+              "[, \"args\": \"<added to its case's command>\"]]"
               "[, \"targets\": [\"<file it writes>\", ...]][, \"cmd\": \"<a narrower command>\"[, \"expected\": <n>]]}")
 RECORD_KEYS = {"ts", "task", "mode", "scopes", "seconds", "verdict", "tree"}
 TEST_MODULE_RE = re.compile(r"(?:^|/)test_[^/]*\.py$|(?:^|/)[^/]*_test\.[^/]+$|\.(?:test|spec)\.[^/]+$")   # a file of tests
@@ -6732,6 +7267,10 @@ ANCHOR_NOTE = ("written by tools/pb/verify.py - covered path -> the scope that g
 PROGRESS = True                                          # live stderr progress on a terminal, display only
 PROGRESS_FILE_S = 5                                      # `<logs>/<task>.progress` rewritten at least this often (M1-T68)
 ARM_LINES = False                                        # a red arm's own run draws no line: the campaign's line does (M1-T68)
+HEARTBEAT_S = 30                                         # a piped run's `progress: still running` after this silence (item 4)
+PIPE = None                                              # this call's plain progress lines (`Pipe`), set by `main`; None: none
+PIPE_CLOCK = time.monotonic                              # the selftest's seams: the clock the heartbeat reads,
+PIPE_POLL_S = 1.0                                        # and the seconds between its looks
 WIN32_LOAD_WINDOW_S = 0.25                               # the GetSystemTimes window, never inside `seconds`
 DEFAULT_LOAD_K = 0.15                                    # seconds / (1 + k x load / cpus): the fleet's median, M0-T64d
 TR_LOOPS = 3                                             # the TR line reads the median of a box's last 3 counted loops
@@ -6740,6 +7279,7 @@ LIVE_LOCK = threading.RLock()                            # the live commands and
 LIVE = set()                                             # every command this run started and has not yet seen end (Popen)
 STOP = threading.Event()                                 # set once, by `on_signal`: no command or arm starts after it
 STOPPED_BY = []                                          # [the signal's name] - the first one only
+CUT = set()                                              # the copies of the arms a campaign ended (cause 3): nothing starts in them
 PART = [0]                                               # part-file counter (under LOCK)
 HOME = str(Path.home())
 
@@ -7041,6 +7581,8 @@ def scope_errors(name, s):
         out.append("`expected` is an integer >= 0")
     if not isinstance(s.get("timeout_s", 1), (int, float)) or s.get("timeout_s", 1) <= 0:
         out.append("`timeout_s` is a number > 0")
+    if "teardown" in s and not (isinstance(s["teardown"], str) and s["teardown"].strip()):
+        out.append("`teardown` is a command")
     if not isinstance(s.get("exclusive", False), bool):
         out.append("`exclusive` is true or false")
     if not isinstance(s.get("rerun", False), bool):
@@ -7053,6 +7595,8 @@ def scope_errors(name, s):
         out.append("`box` names the one box that can run it")
     if "arms_at_once" in s and not (is_int(s["arms_at_once"]) and s["arms_at_once"] >= 1):
         out.append("`arms_at_once` is an integer >= 1")
+    if "holds" in s and not (isinstance(s["holds"], str) and s["holds"].strip()):
+        out.append("`holds` names the one outside resource it holds while it runs - a non-empty string")
     if "manual" in s and not (isinstance(s["manual"], str) and s["manual"].strip()):
         out.append("`manual` names the lane that runs it - a non-empty string")
     if "scratch_include" in s:
@@ -7094,6 +7638,9 @@ def scope_errors(name, s):
             out.append(f"{PLANT_FORM}: {p!r}")
         elif "case" in p and not (isinstance(p["case"], str) and ID_RE.match(p["case"])):
             out.append(f"plant `{p['id']}`: `case` is one case id of the scope")
+        elif "args" in p and not ("case" in p and isinstance(p["args"], str) and p["args"].strip()):
+            out.append(f"plant `{p['id']}`: `args` is a non-empty string added to the command of its `case` (MV-32) - "
+                       f"a plant with no `case` narrows by its own `cmd`")
         elif ("cmd" in p or "expected" in p) and plant_cmd_error(s, p):
             out.append(f"plant `{p['id']}`: {plant_cmd_error(s, p)}")
         elif "targets" in p and not (str_list(p["targets"]) and p["targets"] and all(
@@ -7205,13 +7752,33 @@ def manifest_lines(man):
             + [f"NOT RUN ({why}) - {PARTS[k]}" for k, why in top_errors(man).items()])
 
 
+LOGS_ROOT = None        # `--logs-root` (M1-D41, X-4): the checkout whose <logs_dir> holds this call's records - None: the root's own
+
+
 def logs_of(man, root):
     """<root>/<logs_dir> - refused, named, when `logs_dir` is no path this runner can use: every run opens its
-    logs and appends its record there, and `report` reads them there."""
+    logs and appends its record there, and `report` reads them there. A scratch copy's call carries `--logs-root`
+    (M1-D41, X-4): the same `<logs_dir>` under the main checkout, so the copy's start, claim, `arm owed` and pass
+    lines, each scope's log and the progress file leave with no copy and the V's `--phase` reads them."""
     why = top_errors(man).get("logs_dir")
     if why:
         raise Refused(f"NOT RUN ({why}) - every run opens its logs and appends its record there: nothing ran")
-    return Path(root) / man.get("logs_dir", "logs")
+    return Path(LOGS_ROOT or root) / man.get("logs_dir", "logs")
+
+
+def inside(path, root):
+    """True when `path` is `root` or lies under it (by absolute spelling; another drive is outside)."""
+    a, b = os.path.abspath(str(path)), os.path.abspath(str(root))
+    try:
+        return os.path.commonpath([a, b]) == b
+    except ValueError:
+        return False
+
+
+def tree_logs(man, root, logs):
+    """The logs folder the tree's walk holds out: `logs` where it lies in the tree; where `--logs-root` put the records
+    in another checkout, the tree's own `<logs_dir>` - the walk never lists it, whatever a copy holds there."""
+    return Path(logs) if inside(logs, root) else Path(root) / man.get("logs_dir", "logs")
 
 
 def load_manifest(path):
@@ -7422,7 +7989,7 @@ def live_add(proc):
     """Track one command from its start. -> False, and nothing tracked, once the run is stopped: the command is not
     to be left running - the caller stops it itself (a group never outlives the run that started it)."""
     with LIVE_LOCK:
-        if STOP.is_set():
+        if STOP.is_set() or getattr(proc, "pb_root", None) in CUT:
             return False
         LIVE.add(proc)
         return True
@@ -7433,12 +8000,49 @@ def live_drop(proc):
         LIVE.discard(proc)
 
 
+def arm_key(path):
+    """The key a command started in a copy is tracked by (`pb_root`, `CUT`): the copy's path, absolute and case-folded
+    where the file system folds case."""
+    return os.path.normcase(os.path.abspath(str(path)))
+
+
+def started_in(proc, path):
+    """`proc` tagged with the copy it runs in (cause 3): what `cut_arms` stops it by. -> proc."""
+    proc.pb_root = arm_key(path)
+    return proc
+
+
+def not_started(proc=None, path=None):
+    """Why a command was refused its start: its arm's campaign ended (cause 3), else the run's stop signal."""
+    key = getattr(proc, "pb_root", None) if path is None else arm_key(path)
+    return "the campaign ended" if key in CUT else stop_note()
+
+
+def cut_arms(paths):
+    """Stop the arms whose copies are `paths` - their campaign ended (cause 3, `arm_stops`): no command starts in them
+    after this call, and every live group started in them is stopped as `stop_live` stops one - never another arm's,
+    another campaign's or a process this run did not start."""
+    keys = {arm_key(p) for p in paths}
+    with LIVE_LOCK:
+        CUT.update(keys)
+        procs = [p for p in LIVE if getattr(p, "pb_root", None) in keys and p.poll() is None]
+    stop_groups(procs)
+
+
 def stop_live():
     """Stop every command the run still has live - the process GROUPS it started, never another process: SIGINT to
     each at once, SIGKILL to what is still there after the grace (all of them side by side, so the stop takes the grace
     once, never once per command). The foreign sleeper beside the run is in none of them (M1-T37i, census L-41)."""
     with LIVE_LOCK:
         procs = [p for p in LIVE if p.poll() is None]
+    stop_groups(procs)
+
+
+def stop_groups(procs):
+    """`stop_live`'s stop of these commands' groups, side by side: the grace taken once. Each is marked `pb_killed`
+    first: its own `run_command` then runs the scope's `teardown` (MV-8) - a command that ended on its own never is."""
+    for p in procs:
+        p.pb_killed = True
     if os.name == "nt":
         for p in procs:
             stop_tree(p)
@@ -7503,6 +8107,7 @@ def stop_path():
     STOP.clear()
     STOPPED_BY.clear()
     LIVE.clear()
+    CUT.clear()
     if threading.current_thread() is not threading.main_thread():
         yield
         return
@@ -7595,7 +8200,7 @@ class ScopeRun:
             return f"{self.name:<{w}}NOT RUN ({self.cannot[0]}) - fix: {self.cannot[1]}"
         if self.owed:
             return f"{self.name:<{w}}owed on {self.owed} (this box: {box}) - not run here, never NO-GO"
-        return (f"{self.name:<{w}}{f'{self.passed}/{self.failed}/{self.skipped}':<10}{self.seconds:7.2f} s  "
+        return (f"{self.name:<{w}}{f'{self.passed}/{self.failed}/{self.skipped}':<10}{duration_text(self.seconds):>9}  "
                 f"{'NO-GO' if self.red() else 'GO'}" + (f" · {len(self.waived)} waived" if self.waived else "")
                 + (f" ({OUTSIDE_WHY})" if outside(self.spec) else "")
                 + (f" ({len(self.reused)} case(s) already GO on these bytes \u2014 not re-run)" if self.reused else "")
@@ -7611,12 +8216,14 @@ def run_command(sr, label, cmd, case, root, man, env, task, box):
     with LOCK:
         PART[0] += 1
         part = Path(f"{sr.log}.{os.getpid()}.{PART[0]}.part")
+        run = f"{os.getpid()}.{PART[0]}.{os.urandom(4).hex()}"   # this command's token: what it starts is recorded under it
         with open(sr.log, "a", encoding="utf-8") as fh:
             fh.write(f"== {stamp()} {label} · task {task} · box {box} :: {cmd}\n")
-    t0, rc, note, timed_out, out = time.monotonic(), None, None, False, ""
+    env = dict(os.environ if env is None else env, **{RUN_ENV: run})
+    t0, rc, note, timed_out, out, killed, down = time.monotonic(), None, None, False, "", False, ""
     busy = [p for p in spec.get("free_ports", []) if port_open(p)]
-    if STOP.is_set():
-        note = f"not started: {stop_note()}"                      # no command starts after a stop (census L-41, L-45)
+    if STOP.is_set() or arm_key(root) in CUT:
+        note = f"not started: {not_started(path=root)}"           # no command starts after a stop (census L-41, L-45, cause 3)
     elif busy:
         note = f"NOT RUN (:{busy[0]} answers - a stack this run did not start: never reused, never stopped)"
     else:
@@ -7635,25 +8242,29 @@ def run_command(sr, label, cmd, case, root, man, env, task, box):
                         note = f"not started: {exc}"
                     else:
                         try:
-                            if not live_add(proc):                 # stopped between the check and the start
+                            if not live_add(started_in(proc, root)):   # stopped between the check and the start
                                 stop_tree(proc)
-                                note = f"not started: {stop_note()}"
+                                note = f"not started: {not_started(proc)}"
                             else:
                                 try:
                                     rc = proc.wait(timeout=float(spec.get("timeout_s", 900)))
                                 except subprocess.TimeoutExpired:
-                                    timed_out = True
+                                    timed_out = killed = True
                                     stop_tree(proc)
                         finally:                                   # an exception here (the stop signal's) leaves no group behind
                             if proc.poll() is None:
+                                killed = True
                                 stop_tree(proc)
                             live_drop(proc)
+                            killed = killed or getattr(proc, "pb_killed", False)   # the run's stop, or its arm's cut
+                            if killed and spec.get("teardown"):    # what it started outside its own tree (MV-8, M0-D71)
+                                down = teardown(label, spec, root, man, env, case)
                 if STOP.is_set() and rc is not None and note is None:
                     note = stop_note()                             # a command this run's stop ended: not a verdict of its own
             except Interrupted:                                    # the stop signal, in the main thread: the block still joins
                 with contextlib.suppress(OSError):
                     out = part.read_bytes().decode("utf-8", "replace").replace("\r\n", "\n")
-                joined(sr, label, None, stop_note(), False, time.monotonic() - t0, out)
+                joined(sr, label, None, stop_note(), False, time.monotonic() - t0, out, down)
                 raise
             finally:                                               # the part file is this run's own: joined below, never left
                 with contextlib.suppress(OSError):
@@ -7661,17 +8272,39 @@ def run_command(sr, label, cmd, case, root, man, env, task, box):
                 with contextlib.suppress(OSError):
                     part.unlink()
     secs = time.monotonic() - t0
-    joined(sr, label, rc, note, timed_out, secs, out)
+    joined(sr, label, rc, note, timed_out, secs, out, down)
     return rc, out, secs, note, timed_out
 
 
-def joined(sr, label, rc, note, timed_out, secs, out):
-    """The command's block in its scope's log: its end line, then what it printed."""
+def joined(sr, label, rc, note, timed_out, secs, out, down=""):
+    """The command's block in its scope's log: its end line, then what it printed, then its teardown's block."""
     crash = crash_of(rc)
     with LOCK, open(sr.log, "a", encoding="utf-8") as fh:
         fh.write(f"-- {label} · exit={'timeout' if timed_out else note or rc} · {secs:.2f} s\n"
                  + (f"(died of a native fault: {crash})\n" if crash else "")
-                 + out + ("\n" if out and not out.endswith("\n") else "") + "\n")
+                 + out + ("\n" if out and not out.endswith("\n") else "") + "\n" + down)
+
+
+def teardown(label, spec, root, man, env, case):
+    """The scope's `teardown`, once the runner killed its command (its timeout, the run's stop, its arm's cut) - MV-8,
+    M0-D71. A command that started a service in a process group of its own (launch.py's) leaves it outside the tree
+    the runner stops: on Windows `taskkill /T` walks parents, and the service's, `launch.py start`, has exited; on POSIX
+    the service's own session is no group of the command's. The teardown runs where the command ran, with its
+    environment and its `PB_RUN` token, so it stops only what that command started (`launch.py stop <svc> --same-run`).
+    -> its block for the scope's log; it never changes the verdict (a killed command's scope is NO-GO already) and it is
+    no part of the scope's pass key (`spec_hash` reads `SPEC_KEYS`): a key that only cleans up defines no pass."""
+    t0, cmd = time.monotonic(), spec["teardown"]
+    try:
+        argv = argv_of(cmd, man, root, case)
+        done = subprocess.run(argv, cwd=str(Path(root) / spec.get("cwd", ".")), env=env, stdin=subprocess.DEVNULL,
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=TEARDOWN_S, **new_group())
+        end, said = f"exit={done.returncode}", done.stdout.decode("utf-8", "replace").replace("\r\n", "\n")
+    except subprocess.TimeoutExpired as exc:
+        end, said = f"exit=timeout after {TEARDOWN_S} s", (exc.stdout or b"").decode("utf-8", "replace")
+    except (OSError, ValueError) as exc:
+        end, said = f"not started: {exc}", ""
+    return (f"-- {label} (teardown) · {end} · {time.monotonic() - t0:.2f} s :: {cmd}\n"
+            + said + ("\n" if said and not said.endswith("\n") else "") + "\n")
 
 
 def crash_of(rc):
@@ -7715,17 +8348,20 @@ def src_root(root):
 
 
 def unit_estimates(logs, box, todo):
-    """{label: seconds or None} - what each unit still to run took the last time this box ran its scope: that
-    record's scope seconds over the cases it ran (`case_go` + `case_red`, less the `reused`), one command when it
-    lists none. None where this box has no record of the scope. Display only: read after the scopes are chosen, on
-    a terminal only (M1-T56, N-21); `--eta` reads the same (M1-T68, DEC-10's first reading: "first run" where None).
-    A case this box last ran alone (`--case`) reads that run's own seconds, never spread over its scope's other cases."""
-    last, one = {}, last_runs(logs, box, alone=True)
-    for name, e in last_runs(logs, box).items():
-        n = len(e.get("case_go") or {}) + len(e.get("case_red") or []) - len(e.get("reused") or {})
-        last[name] = entry_num(e, "seconds") / max(1, n)
-    return {label: (one.get((sr.name, unit_case(sr.name, label, val))) or {}).get("seconds", last.get(sr.name))
-            for sr, label, _cmd, val in todo}
+    """{label: Est} - what each unit still to run will take, as the basis chain reads it (`scope_est`, item 5): this box's
+    last whole run of its scope (that record's scope seconds over the cases it ran, one command when it lists none), else
+    another box's, else a thin basis - always a number. A case this box last ran alone (`--case`) reads that run's own
+    seconds, never spread over its scope's other cases. Display only: read after the scopes are chosen; `--eta` reads the
+    same (M1-T68, M1-T81)."""
+    runs, one, count = whole_runs(logs), last_runs(logs, box, alone=True), {}
+    for sr, *_ in todo:
+        count[sr.name] = count.get(sr.name, 0) + 1
+    out = {}
+    for sr, label, _cmd, val in todo:
+        a = one.get((sr.name, unit_case(sr.name, label, val)))
+        out[label] = (Est(a["seconds"], "own", f"last `--case` run of {label} on {box} ({str(a.get('_ts'))[:10]})", "", box,
+                          str(a.get("_ts"))[:10]) if a else scope_est(runs, box, sr.name, sr.spec, count[sr.name]))
+    return out
 
 
 def last_runs(logs, box, alone=False):
@@ -7737,24 +8373,196 @@ def last_runs(logs, box, alone=False):
             continue
         for name, e in r["scopes"].items():
             if isinstance(e, dict) and e.get("verdict") in ("GO", "NO-GO") and entry_num(e, "seconds") is not None:
-                last[(name, r["case"]) if alone else name] = e
+                last[(name, r["case"]) if alone else name] = dict(e, _ts=r.get("ts"))
     return last
 
 
-def campaign_seconds(logs, box, name, n, workers):
-    """(seconds, seconds per arm) of a red-arm campaign of `n` arms, `workers` at a time, read from this box's newest
-    campaign of the scope that ran an arm: its seconds over its waves (arms run / arms at once), times the waves to come.
-    (None, None) where this box has none - "first run", never a guess (M1-T68, N-19)."""
+# ---- an estimate is a number, its basis named in one line (item 5, m1_contrat.md §14.3) ----------------------------------
+Est = collections.namedtuple("Est", "secs kind detail why src date", defaults=("", "", ""))
+EST_KINDS = ("own", "other", "mean", "similar", "bound")      # the basis, first that holds - and the last three are thin
+THIN_KINDS = EST_KINDS[2:]
+
+
+def whole_runs(logs):
+    """{scope: [(ts, box, entry)]} - every whole run of the tree on any box, oldest first (never a red arm's, never a
+    `--case` run): what an estimate on another box, or for a scope this box never ran, is read from."""
+    out = {}
+    for r in records_in(Path(logs) / "loop_times.jsonl")[1]:
+        if r.get("mode") == "redarm" or "case" in r:
+            continue
+        for name, e in r["scopes"].items():
+            if isinstance(e, dict) and e.get("verdict") in ("GO", "NO-GO") and entry_num(e, "seconds") is not None:
+                out.setdefault(name, []).append((str(r.get("ts") or ""), r.get("box"), e))
+    return out
+
+
+def run_cases(e):
+    """How many cases an entry's run ran (a case reused ran none); one command counts one."""
+    return max(1, len(e.get("case_go") or {}) + len(e.get("case_red") or []) - len(e.get("reused") or {}))
+
+
+def scope_est(runs, box, name, spec, n=1):
+    """The price of ONE unit of scope `name` (`n` of them to run), as `Est`: the first basis that holds, never `first run`,
+    never a guess - this box's last whole run of the scope (`own`) · another box's (`other`, named) · the mean case time of
+    this box's last runs (`mean`, thin) · the scope nearest by name (`similar`, thin) · the scope's `timeout_s` as its whole,
+    spread over its `n` units (`bound`, thin: nothing is on record on any box)."""
+    mine = runs.get(name) or []
+    for kind, pool in (("own", [x for x in mine if x[1] == box]), ("other", [x for x in mine if x[1] != box])):
+        if pool:
+            ts, b, e = pool[-1]
+            return Est(entry_num(e, "seconds") / run_cases(e), kind, f"last run of {name} on {b} ({ts[:10]})"
+                       + (", not this box" if kind == "other" else ""), "", b, ts[:10])
+    why = f"no record of {name} on any box"
+    here = [[x for x in v if x[1] == box][-1][2] for v in runs.values() if any(x[1] == box for x in v)]
+    if here:
+        per = sum(entry_num(e, "seconds") for e in here) / sum(run_cases(e) for e in here)
+        return Est(per, "mean", f"the mean case time {duration_text(per)} of {len(here)} scope(s)' last runs on {box}", why, box)
+    near = difflib.get_close_matches(name, [k for k in runs if k != name], 1, 0.3)
+    if near:
+        pool = runs[near[0]]
+        ts, b, e = ([x for x in pool if x[1] == box] or pool)[-1]
+        return Est(entry_num(e, "seconds") / run_cases(e), "similar",
+                   f"{near[0]}'s last run on {b} ({ts[:10]}), the scope nearest {name} by name", why, b, ts[:10])
+    t = spec.get("timeout_s", 900) if isinstance(spec, dict) and is_num(spec.get("timeout_s", 900)) else 900
+    return Est(t / max(1, n), "bound", f"{name}'s timeout of {duration_text(t)} as its whole, over {max(1, n)} unit(s)",
+               "nothing on record on any box, the timeout is the most it may take")
+
+
+def basis_phrase(ests, box):
+    """The one line that names what an estimate was read from: `basis: <what was measured> on <box>`, or - when any unit
+    is priced from something other than its own scope's record - `thin basis: <what it is read from> (<why thin>)`.
+    Each kind names its records (box and date); more than two records of a kind are counted, with their dates' range."""
+    parts, whys = [], []
+    for kind in EST_KINDS:
+        g = [e for e in ests if e.kind == kind]
+        if not g:
+            continue
+        ds = sorted({e.detail for e in g})
+        if len(ds) > 2 and kind in ("own", "other"):
+            dates = sorted(e.date for e in g if e.date)
+            srcs = ", ".join(sorted({e.src for e in g}))
+            parts.append(f"{len(g)} units from {len(ds)} last-run records on {srcs} ({dates[0]} to {dates[-1]})"
+                         + (", not this box" if kind == "other" else ""))
+        else:
+            parts.append("; ".join(ds[:2]) + (f" and {len(ds) - 2} more" if len(ds) > 2 else ""))
+        whys += [e.why for e in g if e.why]
+    if not parts:
+        return f"basis: nothing to run on {box}"
+    thin = any(e.kind in THIN_KINDS for e in ests)
+    return ("thin basis: " if thin else "basis: ") + "; ".join(parts) + (f" ({'; '.join(sorted(set(whys)))})" if thin else "")
+
+
+def eta_phrase(secs, ests, box):
+    """`~<duration> — basis: ...` / `~<duration> — thin basis: ...` (§14.3): the one shape every estimate prints."""
+    return f"~{duration_text(secs or 0)} — {basis_phrase(ests, box)}"
+
+
+def clean_seconds(logs, box, name, jobs):
+    """Seconds of a red arm's clean copy at `jobs` (cause 5): this box's last whole run of the scope (`last_runs`) - its
+    cases' seconds, summed as that run recorded them, over the cases it ran (`case_go` + `case_red`, less the `reused`),
+    priced for every case the run listed, pooled at the jobs the clean arm runs its cases at (`arm_jobs`, cause 1): the
+    way the scope runs on the tree, never spread over the campaign's other arms. None where this box has no whole run."""
+    e = last_runs(logs, box).get(name)
+    return None if e is None else clean_from(e, jobs)
+
+
+def clean_from(e, jobs):
+    """A scope's whole-run entry priced as a red arm's clean copy at `jobs` (see `clean_seconds`)."""
+    total = len(e.get("case_go") or {}) + len(e.get("case_red") or []) or 1
+    ran = max(1, total - len(e.get("reused") or {}))
+    return pool_seconds([entry_num(e, "seconds") / ran] * total, jobs)
+
+
+def plant_arms(logs, box, name):
+    """({plant id: seconds of its last arm}, {every id an arm ran}) of the scope's red-arm campaigns on this box, each
+    plant read at the newest campaign that armed it (RED, GREEN or ERROR): the cheapest of its `failed_in` seconds - the
+    case its arm runs first and goes red in (`redarm`) - or none where that record kept no seconds (cause 5)."""
+    own, seen = {}, set()
     for r in green_recs(logs):
         e = (r.get("scopes") or {}).get(name) if r.get("mode") == "redarm" and r.get("box") == box else None
-        if not isinstance(e, dict) or not is_num(r.get("seconds")):
+        if not isinstance(e, dict):
             continue
-        ran = (sum(v in ("RED", "GREEN", "ERROR") for v in (e.get("plants") or {}).values())
-               + (e.get("clean") in ("GO", "NO-GO", "ERROR")))
-        if ran:
-            wave = r["seconds"] / -(-ran // max(1, int(r.get("arms_at_once") or 1)))
-            return wave * -(-n // max(1, workers)), wave
-    return None, None
+        for i, v in (e.get("plants") or {}).items():
+            if v not in ("RED", "GREEN", "ERROR") or i in seen:
+                continue
+            seen.add(i)
+            secs = ((e.get("failed_in") or {}).get(i) or {}).get("seconds")
+            vals = [x for x in secs.values() if is_num(x)] if isinstance(secs, dict) else []
+            if vals:
+                own[i] = min(vals)
+    return own, seen
+
+
+def arm_book(logs, name):
+    """[(ts, box, plant id, seconds or None)] - every arm of the scope's campaigns that reached RED, GREEN or ERROR, on any
+    box, newest first (`plant_arms`' own reading, with the record each came from): the cheapest of its `failed_in` seconds."""
+    out = []
+    for r in green_recs(logs):
+        e = (r.get("scopes") or {}).get(name) if r.get("mode") == "redarm" else None
+        for i, v in ((e.get("plants") or {}).items() if isinstance(e, dict) and isinstance(e.get("plants"), dict) else ()):
+            if v in ("RED", "GREEN", "ERROR"):
+                secs = ((e.get("failed_in") or {}).get(i) or {}).get("seconds")
+                vals = [x for x in secs.values() if is_num(x)] if isinstance(secs, dict) else []
+                out.append((str(r.get("ts") or ""), r.get("box"), i, min(vals) if vals else None))
+    return out
+
+
+def clean_est(logs, box, name, jobs, spec=None):
+    """A red arm's clean copy, as `Est` (item 5): this box's last whole run of the scope (`clean_seconds`), else another
+    box's, else the scope's per-case price (`scope_est`) over the cases its manifest lists - always a number."""
+    runs, secs = whole_runs(logs), clean_seconds(logs, box, name, jobs)
+    mine = [x for x in runs.get(name, ()) if x[1] == box]
+    if secs is not None:
+        ts = mine[-1][0][:10] if mine else ""
+        return Est(secs, "own", f"last whole run of {name} on {box} ({ts})", "", box, ts)
+    away = [x for x in runs.get(name, ()) if x[1] != box]
+    if away:
+        ts, b, e = away[-1]
+        return Est(clean_from(e, jobs), "other", f"last whole run of {name} on {b} ({ts[:10]}), not this box", "", b, ts[:10])
+    cases = (spec or {}).get("cases") if isinstance(spec, dict) else None
+    n = len(cases) if isinstance(cases, (dict, list)) and cases else 1
+    u = scope_est(runs, box, name, spec, n)
+    return u._replace(secs=pool_seconds([u.secs] * n, jobs), detail=f"the clean copy of {name}: {u.detail} x {n} case(s)")
+
+
+def plant_est(logs, box, name, pid, own, mean, spec, runs, book):
+    """One plant's arm, as `Est`: its own last arm on this box (`own`, `plant_arms`), the same plant's on another box, the
+    mean of the scope's plant arms on this box (thin), else one case of the scope as `scope_est` reads it (thin)."""
+    def hit(here):
+        return next(((t, b, x) for t, b, i, x in book if i == pid and x is not None and (b == box) == here), None)
+    if pid in own:
+        ts = (hit(True) or ("", 0, 0))[0][:10]
+        return Est(own[pid], "own", f"plant {pid}'s last arm on {box} ({ts})", "", box, ts)
+    if (h := hit(False)) is not None:
+        return Est(h[2], "other", f"plant {pid}'s last arm on {h[1]} ({h[0][:10]}), not this box", "", h[1], h[0][:10])
+    why = f"no arm of plant {pid} with seconds on record"
+    if mean is not None:
+        return Est(mean, "mean", f"the scope's mean plant arm on {box}", why, box)
+    u = scope_est(runs, box, name, spec, 1)
+    return u._replace(kind="mean" if u.kind in ("own", "other") else u.kind, why=why,
+                      detail=f"one case of {name}: {u.detail}")
+
+
+def campaign_price(logs, box, name, jobs, workers, with_clean, armed, spec=None, narrow=()):
+    """What a red-arm campaign of the scope costs -> {secs, thin, est: {"clean" | "plant <id>": seconds}, ests: {the same
+    keys: Est}}. The clean arm, where one runs, at its scope's last whole run (`clean_est`); each plant `armed` (its ids)
+    at its own last arm (`plant_est`); the plants pooled at `workers` (`pool_seconds`), the campaign the clean arm's
+    seconds plus theirs: the clean arm runs alone before them (`arm_waves`, MV-6). Every arm has a number and the basis it was
+    read from, `thin` the count read from something other than the arm's own record (item 5: never `first run`). `narrow`:
+    [(label, plant id)] - each narrowed command's own clean (MV-32), pooled with the plants at that plant's price."""
+    own, _seen = plant_arms(logs, box, name)
+    mean = sum(own.values()) / len(own) if own else None
+    runs, book = whole_runs(logs), arm_book(logs, name)
+    ests = {"clean": clean_est(logs, box, name, jobs, spec)} if with_clean else {}
+    for i in armed:
+        ests[f"plant {i}"] = plant_est(logs, box, name, i, own, mean, spec, runs, book)
+    for label, i in narrow:
+        ests[label] = plant_est(logs, box, name, i, own, mean, spec, runs, book)
+    plants = [e.secs for k, e in ests.items() if k != "clean"]
+    clean = ests["clean"].secs if "clean" in ests else 0.0
+    secs = (pool_seconds(plants, workers) if workers > 1 else sum(plants)) + clean
+    return {"secs": secs, "thin": sum(e.kind in THIN_KINDS for e in ests.values()),
+            "est": {k: e.secs for k, e in ests.items()}, "ests": ests}
 
 
 def schedule_order(todo, est):
@@ -7766,52 +8574,231 @@ def schedule_order(todo, est):
     return sorted(todo, key=lambda u: (est.get(u[1]) is not None, -(est.get(u[1]) or 0.0)))
 
 
-def clock_text(s):
-    s = int(max(0, s) + 0.5)
-    return f"{s // 3600}:{s % 3600 // 60:02d}:{s % 60:02d}" if s >= 3600 else f"{s // 60}:{s % 60:02d}"
+def side_by_side(units, jobs, one, holds=lambda u: None):
+    """Run `one` over `units`, up to `jobs` at a time, each worker taking the first unit left in their order (the order
+    `schedule_order` gave) - but never two units that hold the same outside resource at once (a scope's `holds`, v13.1,
+    MV-34, from a project's M0-D27: two scopes that each run a program on one controller, each refusing where the other's
+    runs). A worker skips a unit whose resource a running unit holds and takes the next; it waits only when every unit
+    left is held, and a held unit's end wakes it: the run ends whatever the count of holders against the jobs. The
+    exclusion is between this run's own units - never a wait on the resource's own state: a program someone else left
+    there is the scope's own refusal, NOT RUN, never waited out. Every unit of a holding scope holds it: its cases too."""
+    pending, busy, cv = list(units), set(), threading.Condition()
+
+    def worker():
+        while True:
+            with cv:
+                while True:
+                    if not pending:
+                        return
+                    u = next((x for x in pending if not holds(x) or holds(x) not in busy), None)
+                    if u is not None:
+                        break
+                    cv.wait()
+                pending.remove(u)
+                h = holds(u)
+                if h:
+                    busy.add(h)
+            try:
+                one(u)
+            finally:
+                with cv:
+                    busy.discard(h)
+                    cv.notify_all()
+
+    n = max(1, min(int(jobs), len(pending)))
+    with ThreadPoolExecutor(max_workers=n) as pool:
+        for f in [pool.submit(worker) for _ in range(n)]:
+            f.result()
+
+
+def unit_holds(u):
+    """The outside resource a unit of `run_scopes` holds while it runs - its scope's `holds` - or None."""
+    h = u[0].spec.get("holds")
+    return h if isinstance(h, str) and h.strip() else None
+
+
+def duration_text(s):
+    """The one formatter of a duration a person reads (`m1_contrat.md` §14.3, item 3): `<s> s` under a minute (`2.39 s`
+    under ten, `45 s` from ten), `<m> min` from a minute (rounded half up: 59.5 s is `1 min`), `<h> h <mm> min` from an
+    hour (`1 h 05 min`); a ratio with no seconds (`nan`) is `n/a`. Display only: the records, `--json`, a log's block
+    line and every comparison keep the seconds - a figure is compared as seconds, never as this text."""
+    try:
+        s = float(s or 0)
+    except (TypeError, ValueError):
+        return "n/a"
+    if s != s:
+        return "n/a"
+    s = max(0.0, s)
+    if s < 59.5:
+        return f"{s:.2f} s" if s < 9.995 else f"{s:.0f} s"
+    m = int(s / 60 + 0.5)
+    return f"{m} min" if m < 60 else f"{m // 60} h {m % 60:02d} min"
+
+
+class Pipe:
+    """A call whose output is not a terminal - an agent's call, `tee`, a log - is never silent (m1_contrat.md §14.3,
+    item 4, the lead's R2 at M1-TJ2, reversing DEC-10's pipe reading): whole plain lines on stderr, never a carriage
+    return - `progress: scope ...` as each scope ends (`run_scopes`), `progress: campaign ...` as each red-arm campaign
+    ends (`redarm`), and `progress: still running <what> · elapsed <duration> · ETA ~<duration>` when nothing was
+    printed for `HEARTBEAT_S` seconds, <what> the newest `Live` open (`doing`), else the call. `main` opens one per call
+    (`pipe_for`) and stops it before the counts line, so the counts line and the verdict stay last and no line is
+    written after them: `stop` turns it off under its lock, then joins the heartbeat's thread. `--json` and
+    `--no-progress` open none; on a terminal the live line stands alone, unchanged. Display only, never the record."""
+
+    def __init__(self, stream, what, clock=None, every=None):
+        self.stream, self.what = stream, what
+        self.clock = clock or PIPE_CLOCK
+        self.every = HEARTBEAT_S if every is None else every
+        self.t0 = self.last = self.clock()
+        self.lives, self.lock, self.halt, self.thread, self.on = [], threading.Lock(), threading.Event(), None, True
+
+    def say(self, text):
+        """One whole line, `progress: ` first; False once stopped - nothing is written after `stop`."""
+        with self.lock:
+            if not self.on:
+                return False
+            with contextlib.suppress(OSError, ValueError):
+                self.stream.write(f"progress: {text}\n")
+                self.stream.flush()
+            self.last = self.clock()
+            return True
+
+    def elapsed(self):
+        return duration_text(self.clock() - self.t0)
+
+    def enter(self, live):
+        with self.lock:
+            self.lives.append(live)
+
+    def leave(self, live):
+        with self.lock:
+            if live in self.lives:
+                self.lives.remove(live)
+
+    def beat(self):
+        """One look: the heartbeat line when nothing was printed for `every` seconds -> True if it printed."""
+        with self.lock:
+            if not self.on or self.clock() - self.last < self.every:
+                return False
+            live = self.lives[-1] if self.lives else None
+        if live is None:
+            what, eta = self.what, f"~{duration_text(self.clock() - self.t0)} — thin basis: as long again as the time so far (no unit is open yet)"
+        else:
+            with live.lock:
+                what, eta = live.doing(), live.eta_phrase()
+        return self.say(f"still running {what} · elapsed {self.elapsed()} · ETA {eta}")
+
+    def start(self):
+        def look():
+            while not self.halt.wait(PIPE_POLL_S):
+                self.beat()
+        self.thread = threading.Thread(target=look, name="pb-heartbeat", daemon=True)
+        self.thread.start()
+        return self
+
+    def stop(self):
+        with self.lock:
+            self.on = False
+        self.halt.set()
+        if self.thread is not None:
+            self.thread.join(5)
+
+
+def pipe_for(what, as_json):
+    """This call's `Pipe`, started - or None: `--json` (one JSON object, nothing else), `--no-progress`, or a terminal."""
+    if not PROGRESS or as_json or getattr(sys.stderr, "isatty", lambda: False)():
+        return None
+    return Pipe(sys.stderr, what).start()
 
 
 class Live:
     """The running test on ONE line of a terminal's stderr, overwritten in place (`\\r`, never a newline): the
     units done of the total, the one running (+ how many more), the time spent and an ETA - the units left, each
     at its last recorded seconds on this box (a unit with none: the mean of those done so far), over the workers
-    in use. Cleared when the run ends, so only the run's last lines stay on the screen. Display only; a stream
-    that is not a terminal (`tee`, a log, a pipe) or `--no-progress` writes nothing at all - no carriage return,
-    no heartbeat (DEC-10, M1-T56). `clock` and `stream` are the selftest's seams.
+    in use. Cleared when the run ends, so only the run's last lines stay on the screen. Display only; Live itself
+    never writes to a stream that is not a terminal (`tee`, a log, a pipe) - no carriage return there; `--no-progress`
+    writes nothing anywhere. `clock` and `stream` are the selftest's seams.
+    `pipe` (M1-T80, item 4): the call's `Pipe` where its output is not a terminal - this Live is what its heartbeat
+    names while it lasts (`doing`, `eta`), and `run_scopes` prints a scope's `progress:` line through it.
     `path` (M1-T68): the same text in `<logs>/<task>.progress`, whatever the stream - what an agent whose call is piped
     reads to say where a run is - rewritten at each unit's start and end and every `PROGRESS_FILE_S` seconds, removed
-    when the run ends; never a log, never the record. `head` leads the text (`redarm <scope>: `); `show` False: no line
-    and no file (a red arm's own run inside its campaign)."""
+    when the run ends; never a log, never the record. `head` leads the text (`redarm <scope>: `); `show` False: no line,
+    no file, no pipe (a red arm's own run inside its campaign).
+    `basis` (M1-T81, item 5): the line naming what the estimate was read from (`basis_phrase`) - the ETA always prints
+    `~<duration> — <basis>`, never `?`: a unit with no figure takes the mean of those done, and with none done yet the
+    time so far over the units left (`thin basis`)."""
 
-    def __init__(self, total, est, jobs, stream=None, clock=time.monotonic, width=None, path=None, head="", show=True):
+    def __init__(self, total, est, jobs, stream=None, clock=time.monotonic, width=None, path=None, head="", show=True,
+                 basis=None):
         self.stream = stream if stream is not None else sys.stderr
         self.on = bool(show and PROGRESS and total and getattr(self.stream, "isatty", lambda: False)())
         self.path = Path(path) if show and path and total else None
+        self.pipe = PIPE if show and PROGRESS and total else None
         self.total, self.est, self.jobs, self.clock, self.width = total, est, max(1, jobs), clock, width
         self.t0, self.running, self.done_s, self.shown, self.lock = clock(), {}, {}, 0, threading.Lock()
-        self.stop, self.head = threading.Event(), head
+        self.stop, self.head, self.basis = threading.Event(), head, basis
         self.ticker = None
+
+    def over(self):
+        """The units running past their own estimate (M1-D48, X-59): the figure is spent, so what is left of them is not
+        `estimate - time so far` (a floor of zero, `ETA ~0.00 s` with a unit still running) - item 5's fallback reads
+        them, `as long again as the time so far`."""
+        now = self.clock()
+        mean = sum(self.done_s.values()) / len(self.done_s) if self.done_s else None
+        out = []
+        for label, t in self.running.items():
+            x = self.est.get(label) if self.est.get(label) is not None else mean
+            if label not in self.done_s and x is not None and now - t >= x:
+                out.append(label)
+        return out
 
     def eta(self):
         """seconds left, or None when no unit has a recorded or a measured time to go on"""
         now, mean = self.clock(), (sum(self.done_s.values()) / len(self.done_s) if self.done_s else None)
-        left = [(self.est.get(label) if self.est.get(label) is not None else mean) for label in self.est
-                if label not in self.done_s]
+        labels = [label for label in self.est if label not in self.done_s]
+        left = [(self.est.get(label) if self.est.get(label) is not None else mean) for label in labels]
         if not left:
             return 0.0
         if any(x is None for x in left):
             return None
         spent = {label: now - t for label, t in self.running.items()}
-        work = sum(max(0.0, x - spent.get(label, 0.0)) for label, x in
-                   zip([label for label in self.est if label not in self.done_s], left))
+        work = sum((spent[label] if label in spent and spent[label] >= x else max(0.0, x - spent.get(label, 0.0)))
+                   for label, x in zip(labels, left))        # past its figure: as long again as the time so far
         return work / min(self.jobs, len(left))
 
-    def text(self):
+    def eta_phrase(self):
+        """`~<duration> — basis: ...` (item 5): the recorded seconds, else the mean of the units done, else the time so
+        far over the units left - a number each time, its basis named. A unit running past its figure reads as long
+        again as the time so far (M1-D48); nothing left reads `basis: nothing to run on <box>`, the one `~0.00 s`."""
         eta = self.eta()
+        left = [label for label in self.est if label not in self.done_s]
+        if not left:
+            return f"~{duration_text(0.0)} — basis: nothing to run on {this_box()}"
+        if eta is None:
+            spent = self.clock() - self.t0
+            return (f"~{duration_text(spent * len(left) / min(self.jobs, max(1, len(left))))} — thin basis: the time so far "
+                    f"x the {len(left)} unit(s) left (nothing has ended, none has a record)")
+        over = self.over()
+        if over:
+            return (f"~{duration_text(eta)} — thin basis: as long again as the time so far for the {len(over)} unit(s) "
+                    f"running past their estimate")
+        if any(self.est.get(label) is None for label in left):
+            return (f"~{duration_text(eta)} — thin basis: the mean of the {len(self.done_s)} unit(s) done for "
+                    f"{sum(self.est.get(label) is None for label in left)} with no record")
+        return f"~{duration_text(eta)} — " + (self.basis or f"basis: each unit's last recorded seconds on {this_box()}")
+
+    def text(self):
         names = sorted(self.running, key=self.running.get)
         what = (names[0] + (f" +{len(names) - 1}" if len(names) > 1 else "")) if names else "..."
-        return (f"{self.head}[{len(self.done_s)}/{self.total}] {what} · {clock_text(self.clock() - self.t0)} · "
-                f"ETA {'?' if eta is None else '~' + clock_text(eta)}")
+        return (f"{self.head}[{len(self.done_s)}/{self.total}] {what} · {duration_text(self.clock() - self.t0)} · "
+                f"ETA {self.eta_phrase()}")
+
+    def doing(self):
+        """What the heartbeat names (M1-T80): the head and the unit running longest (+ how many more), else the head
+        and `[done/total]`."""
+        names = sorted(self.running, key=self.running.get)
+        what = (names[0] + (f" +{len(names) - 1}" if len(names) > 1 else "")) if names else f"[{len(self.done_s)}/{self.total}]"
+        return f"{self.head}{what}"
 
     def draw(self, clear=False):
         if not self.on:
@@ -7831,14 +8818,14 @@ class Live:
                 replace_retry(tmp, self.path)
 
     def start(self, label):
-        if self.on or self.path:
+        if self.on or self.path or self.pipe:
             with self.lock:
                 self.running[label] = self.clock()
                 self.draw()
                 self.put()
 
     def end(self, label):
-        if self.on or self.path:
+        if self.on or self.path or self.pipe:
             with self.lock:
                 t = self.running.pop(label, None)
                 self.done_s[label] = 0.0 if t is None else self.clock() - t
@@ -7846,6 +8833,8 @@ class Live:
                 self.put()
 
     def begin(self):                                   # the line is redrawn each second, the file every 5 s
+        if self.pipe:
+            self.pipe.enter(self)
         if self.on or self.path:
             self.put()
 
@@ -7865,6 +8854,8 @@ class Live:
         self.stop.set()
         if self.ticker:
             self.ticker.join(2)
+        if self.pipe:
+            self.pipe.leave(self)
         with self.lock:
             self.draw(clear=True)
             if self.path is not None:
@@ -7975,7 +8966,7 @@ def held_out(root, man, logs):
     """The two paths every run rewrites: the logs folder and the coverage anchor - bookkeeping about the
     tree, never a surface a scope grades."""
     ap = anchor_path(man, root)
-    return rel(logs, root).rstrip("/") + "/", rel(ap, root) if ap is not None else None
+    return rel(tree_logs(man, root, logs), root).rstrip("/") + "/", rel(ap, root) if ap is not None else None
 
 
 def is_held(p, held):
@@ -7988,7 +8979,7 @@ def extra_files(root, man, logs):
     `logs` left out - the runner writes there. None when `tree_extra` is no list of paths (NOT RUN)."""
     if "tree_extra" in top_errors(man):
         return None
-    out, logs = [], os.path.abspath(str(logs))
+    out, logs = [], os.path.abspath(str(tree_logs(man, root, logs)))
     for p in man.get("tree_extra") or ():
         full = Path(root) / p
         if full.is_file():
@@ -8587,14 +9578,16 @@ def shared_extra(man, root, logs):
 
 
 def suite_hash(man, name, root, logs):
-    """What every case of the scope reads beside its own file, as one hash: its manifest entry (notes aside),
-    every file its case commands name, every `shared_extra` file. One rule for both readers: the anchor's case
+    """What every case of the scope reads beside its own file, as one hash: its manifest entry (notes, its `plants` -
+    a plant's own reach keys it, cause 4 - and its scheduling aside), every file its case commands name, every
+    `shared_extra` file. One rule for both readers: the anchor's case
     entries and the key a pass stands on (`green_state`, `case_greens`, the clean proof) read this same suite.
     None when `tree_extra` cannot be read: then no case is vouched for, no pass read."""
     s, extra = man["scopes"][name], shared_extra(man, root, logs)
     if extra is None:
         return None
-    parts = [["entry", json.dumps({k: v for k, v in s.items() if not is_note(k) and k not in SCHEDULE_KEYS}, sort_keys=True)]]
+    parts = [["entry", json.dumps({k: v for k, v in s.items() if not is_note(k) and k not in ("plants",) + SCHEDULE_KEYS},
+                                  sort_keys=True)]]
     parts += [[p, file_sha256(Path(root) / p) or "absent"] for p in sorted(named_files(man, root, s) | set(extra))]
     return hashlib.sha256(json.dumps(parts).encode("utf-8")).hexdigest()[:16]
 
@@ -9064,9 +10057,9 @@ def plant(arm, root, copy, man, env, log):
         proc = subprocess.Popen(argv, cwd=str(copy), env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                                 stderr=subprocess.PIPE, **new_group())
         try:
-            if not live_add(proc):                           # a stopped run starts nothing (census L-41, L-45)
+            if not live_add(started_in(proc, copy)):         # a stopped run starts nothing (census L-41, L-45, cause 3)
                 stop_tree(proc)
-                return f"the plant's command did not run: {stop_note()}"
+                return f"the plant's command did not run: {not_started(proc)}"
             try:
                 out_b, err_b = proc.communicate(timeout=300)
             except subprocess.TimeoutExpired:
@@ -9083,6 +10076,103 @@ def plant(arm, root, copy, man, env, log):
         fh.write(f"planted {arm['id']}: {patch} -> exit {p.returncode}\n"
                  + p.stdout.decode("utf-8", "replace") + p.stderr.decode("utf-8", "replace"))
     return None if p.returncode == 0 else f"the plant's command exited {p.returncode}"
+
+
+def land_plants(arms, root, man, env, include, keep, workers, tmp, log=None, wrote=None):
+    """Cause 3: every function plant of `arms` landed as its arm lands it - a fresh scratch copy of its own
+    (`scratch_copy`), its command run there (`plant`: its exit, never a stricter rule - `swap` replaces a first
+    occurrence, so an anchor found twice lands as it does in its arm) - `workers` at a time, before any arm, nothing
+    recorded. What it wrote (`fn_writes`: none, or a file its `targets` leave out) stays its arm's ERROR, recorded
+    and re-armed (M1-D19, M1-T65). A `.patch` / `.diff` plant is read at load (`stale_plants`).
+    -> ({plant id: why it cannot land, with its command's output}, the plants landed). Each copy is removed once read;
+    `log` gets the landing's one line and each refusal's. `wrote` (cause 4) gets, per plant that lands, ({path: (its
+    bytes before, after)} of each file it changed, why that is an ERROR or None - `fn_writes`)."""
+    fns, tmp = [a for a in arms if fn_plant(a)], Path(tmp)
+    if not fns:
+        return {}, 0
+
+    def land(k, arm):
+        copy, part, left = tmp / f"land{k}", tmp / f"land{k}.out", []
+        try:
+            scratch_copy(root, copy, include, keep)
+            before = copy_marks(copy) if wrote is not None else None
+            err = plant(arm, root, copy, man, env, part)
+            if before is not None and not err:               # cause 4: what it changed, its bytes before and after
+                moved, werr = fn_writes(arm, before, copy_marks(copy))
+                wrote[arm["id"]] = ({q: (short_hash(Path(root) / q), short_hash(copy / q)) for q in moved}, werr)
+            out = ""
+            with contextlib.suppress(OSError):
+                out = part.read_text(encoding="utf-8", errors="replace").split("\n", 1)[-1].strip()
+            return None if not err else err + (f" - its output: {out[-400:]}" if out else " - it printed nothing")
+        except OSError as exc:
+            return f"its throwaway copy cannot be made ({type(exc).__name__}: {exc})"
+        finally:
+            remove_tree(copy, left)
+            with contextlib.suppress(OSError):
+                part.unlink()
+
+    t0 = time.monotonic()
+    with ThreadPoolExecutor(max_workers=max(1, min(int(workers), len(fns)))) as pool:
+        got = dict(zip([a["id"] for a in fns], pool.map(lambda ka: land(*ka), enumerate(fns))))
+    bad = {i: w for i, w in got.items() if w}
+    if log is not None:
+        with LOCK, open(log, "a", encoding="utf-8") as fh:
+            fh.write(f"==== {stamp()} landing: {len(fns)} function plant(s), each in a throwaway copy, {workers} at a time - "
+                     f"{len(fns) - len(bad)} land, {len(bad)} cannot · {time.monotonic() - t0:.2f} s\n"
+                     + "".join(f"  plant {i} cannot land: {w}\n" for i, w in bad.items()))
+    return bad, len(fns)
+
+
+LANDINGS = {}       # cause 4: {(root, tree id, plant, vars, copy rules): its landing} - this process's, never a file
+
+
+def scope_landing(man, name, root, logs=None, jobs=None, log=None, task="landing", skip=()):
+    """Cause 4: every function plant of scope `name` landed as its arm lands it (`land_plants`, cause 3), armed or not:
+    what each changed - its bytes before and after - is its reach (`plant_reach`). -> {"bad": {plant id: why it cannot
+    land}, "wrote": {plant id: ({path: (before, after)}, why it is an ERROR or None)}, "landed": the function plants,
+    "fresh": those landed now, "workers", "seconds": the landing's}. A landing of the same plant on the same tree
+    (`tree_id`), vars and copy rules is read from this process's own, never run twice; one that could not land is landed
+    again. A landing never counts as a red. `skip` (M1-D45): plants a smoke claim leaves unlanded - touched only through
+    a planting script other plants share (`touched_plants` "shared"): no reach, so no proof, so owed to the V's sweep,
+    which lands them."""
+    s = man["scopes"][name]
+    fns = [a for a in s.get("plants") or [] if fn_plant(a) and a.get("id") not in set(skip)]
+    out = {"bad": {}, "wrote": {}, "landed": len(fns), "fresh": 0, "workers": 0, "seconds": 0.0}
+    if not fns:
+        return out
+    root = Path(root)
+    logs = Path(logs) if logs else logs_of(man, root)
+    keep, include = tuple(man.get("scratch_keep") or ()), tuple(s.get("scratch_include") or ()) + seed_files(s, root)
+    tree = tree_id(root, man, logs)
+    key = lambda a: (os.path.realpath(root), tree, json.dumps(a, sort_keys=True),        # noqa: E731
+                     json.dumps(man.get("vars"), sort_keys=True), include, keep)
+    with LOCK:
+        out["wrote"] = {a["id"]: LANDINGS[key(a)] for a in fns if tree is not None and key(a) in LANDINGS}
+    todo = [a for a in fns if a["id"] not in out["wrote"]]
+    if todo:
+        env = arm_env(dict(os.environ, PB_TASK=task))
+        env[SRC_ENV] = src_root(root)
+        env.setdefault("PYTHONIOENCODING", "utf-8")
+        cap = 1 if "jobs_cap" in top_errors(man) else int(man.get("jobs_cap", 8))
+        land_dir, wrote = Path(tempfile.mkdtemp(prefix=SCRATCH_PREFIX, dir=str(scratch_root()))), {}
+        t0, workers = time.monotonic(), arm_workers(s, jobs or cap, len(todo))
+        try:
+            out["bad"], _n = land_plants(todo, root, dict(man, scopes={name: s}), env, include, keep,
+                                         workers, land_dir, log, wrote=wrote)
+        finally:
+            remove_tree(land_dir, [])
+        out.update(fresh=len(todo), workers=workers, seconds=round(time.monotonic() - t0, 3))   # M1-D45: --eta's basis
+        with LOCK:
+            for a in todo:
+                if a["id"] in wrote and a["id"] not in out["bad"]:
+                    out["wrote"][a["id"]] = wrote[a["id"]]
+                    if tree is not None:
+                        LANDINGS[key(a)] = wrote[a["id"]]
+    if log is not None and len(todo) < len(fns):
+        with LOCK, open(log, "a", encoding="utf-8") as fh:
+            fh.write(f"==== {stamp()} landing: {len(fns) - len(todo)} function plant(s) read from this run's own landing "
+                     f"on the same tree, not landed again\n")
+    return out
 
 
 # ------------------------------------- the red-arm proof: plants already red on the same bytes are not re-run
@@ -9110,26 +10200,24 @@ def patch_targets(text):
 
 
 def fingerprint(man, name, root, visible, tool=None):
-    """What a scope's plants are a function of, as one sha256 (PLAYBOOK §A.2, the red-arm proof): its manifest
-    entry (canonical JSON, notes aside, as `scope_changes` reads it), every visible file its `paths` match,
-    each `.patch` / `.diff` plant file and every file it patches (outside `paths` too; one it creates reads
-    `absent`), the scripts a function plant or the scope's own command names, and this runner. Left out: the
-    toolchain, the interpreter, the drivers, the box's GPU - a proof is read on its own box only. None when it
-    cannot be told (the tree unlisted, a member unreadable): a proof nobody can recompute proves nothing."""
+    """The key a scope's pass is read by, as one sha256 (PLAYBOOK §A.2): its manifest entry (canonical JSON, notes,
+    its `plants` and its scheduling aside), every visible file its `paths` match, every file a `.patch` / `.diff`
+    plant patches (outside `paths` too; one it creates reads `absent`), the scripts the scope's own commands name,
+    and this runner. Left out (cause 4): what only defines a plant - its `plants` entry, a function plant's script, a
+    `.patch` file, a plant's own `cmd` - which its own reach keys (`plant_reach`), so one plant's edit re-runs no
+    scope (`suite_hash` leaves its `plants` out too). Left out too: the toolchain, the interpreter, the drivers, the
+    box's GPU - a pass is read on its own box only. None when it cannot be told (the tree unlisted, a member
+    unreadable): a key nobody can recompute proves nothing."""
     s = man["scopes"].get(name)
     if visible is None or not isinstance(s, dict):
         return None
     root, rx = Path(root), globs(s.get("paths"))
     members = {p: False for p in visible if rx is not None and rx.match(p)}          # path -> may be absent
-    cmds = list(commands(s)) + plant_commands(s)
+    cmds = list(commands(s))                                 # cause 4: a plant's command and `cmd` are its reach's
     for a in s.get("plants") or []:
         patch = a.get("patch") if isinstance(a, dict) else None
-        if not isinstance(patch, str):
-            continue
-        if not patch.endswith((".patch", ".diff")):
-            cmds.append(patch)
-            continue
-        members[patch] = False
+        if not isinstance(patch, str) or not patch.endswith((".patch", ".diff")):
+            continue                                         # the file it patches is the check's; the patch is the plant's
         with contextlib.suppress(OSError, UnicodeDecodeError):
             members.update({t: True for t in patch_targets((root / patch).read_text(encoding="utf-8"))
                             if t not in members})
@@ -9137,7 +10225,8 @@ def fingerprint(man, name, root, visible, tool=None):
         with contextlib.suppress(ValueError):
             members.update({t: False for t in shlex.split(cmd) if t.endswith(CODE_SUFFIXES) and not t.startswith("-")
                             and t not in members and (root / t).is_file()})
-    parts = [["entry", json.dumps({k: v for k, v in s.items() if not is_note(k) and k not in SCHEDULE_KEYS}, sort_keys=True)]]
+    parts = [["entry", json.dumps({k: v for k, v in s.items() if not is_note(k) and k not in ("plants",) + SCHEDULE_KEYS},
+                                  sort_keys=True)]]
     for p in sorted(members):
         h = file_sha256(root / p)
         if h is None and not (members[p] and not (root / p).exists()):
@@ -9162,34 +10251,51 @@ def bare_plant(arm):
     return fn_plant(arm) and not arm.get("targets")
 
 
-def plant_reach(arm, root, recorded=None):
+PLANTED = " (planted)"                                    # a reach key: the bytes a function plant left in that file
+
+
+def reach_entry(arm):
+    """A plant's manifest entry, notes aside, cut to 16 hex: the `entry` of its reach."""
+    return hashlib.sha256(json.dumps({k: v for k, v in arm.items() if not is_note(k)}, sort_keys=True)
+                          .encode("utf-8")).hexdigest()[:16]
+
+
+def plant_reach(arm, root, landed=None):
     """{path: hash} of what one plant is a function of (census_green GM-3, GB-15's build; M1-T65): its manifest entry
-    (`entry`, notes aside), its `.patch` / `.diff` file and every file it patches - or a function plant's scripts -
-    and every file its `targets` name; for a function plant that declares none, the files its command changed in the
-    copy at its arm (`recorded`, M1-D19 - a declared `targets` wins over it). None when that cannot be told: such a
-    plant never armed on this box (no `recorded`), a patch file that cannot be read. A glob target (a file the plant
-    names as it writes it, new in the copy) is checked at its arm, never hashed."""
+    (`entry`, notes aside), the scripts of its own narrower `cmd` (DEC-8), and a `.patch` / `.diff` plant's file, every
+    file it patches and every non-glob file its `targets` name. A function plant (cause 4): for each file it changed
+    at its landing (`landed`: {path: (before, after)}, `scope_landing`), the file's bytes before it planted (`path`)
+    and after (`path (planted)`) - never its script's hash, so an edit to one function of a shared script moves that
+    plant's reach alone, and one that leaves what it writes the same moves none. None when that cannot be told: a
+    function plant with no landing, or one that changed nothing (an ERROR at its arm), a patch file that cannot be
+    read."""
     root, patch = Path(root), str(arm.get("patch") or "")
-    files = [t for t in arm.get("targets") or [] if not any(ch in t for ch in "*?[")]
+    files = []
     if not fn_plant(arm):
+        files = [t for t in arm.get("targets") or [] if not any(ch in t for ch in "*?[")]
         try:
             files += [patch] + patch_targets((root / patch).read_text(encoding="utf-8"))
         except (OSError, UnicodeDecodeError):
             return None
-    elif not arm.get("targets") and recorded is None:
+    elif not landed:
         return None
-    else:
-        files += [] if arm.get("targets") else [str(p) for p in recorded]
-        with contextlib.suppress(ValueError):
-            files += [t for t in shlex.split(patch) if t.endswith(CODE_SUFFIXES) and not t.startswith("-")
-                      and (root / t).is_file()]
     with contextlib.suppress(ValueError):                    # a plant's own narrower command (DEC-8): its scripts
         files += [t for t in shlex.split(str(arm.get("cmd") or "")) if t.endswith(CODE_SUFFIXES) and not t.startswith("-")
                   and (root / t).is_file()]
-    out = {"entry": hashlib.sha256(json.dumps({k: v for k, v in arm.items() if not is_note(k)}, sort_keys=True)
-                                   .encode("utf-8")).hexdigest()[:16]}
+    out = {"entry": reach_entry(arm)}
     out.update({p: short_hash(root / p) for p in sorted(set(files))})
+    for p, (before, after) in sorted((landed or {}).items()):
+        out[p], out[p + PLANTED] = before, after
     return out
+
+
+def reach_holds(arm, reach, root):
+    """Whether `reach` - one plant's, as its arm read it - still reads the tree (cause 4): a patch plant's read again;
+    a function plant's entry and every file it read before planting - what it left after is its arm's, never re-run."""
+    if not fn_plant(arm):
+        return plant_reach(arm, root) == reach
+    return reach.get("entry") == reach_entry(arm) and all(
+        short_hash(Path(root) / p) == h for p, h in reach.items() if p != "entry" and not p.endswith(PLANTED))
 
 
 def scope_tests(man, name, root, visible, logs):
@@ -9298,25 +10404,33 @@ def test_hit(edited, failed, tests, root):
     return None
 
 
-def plant_proofs(man, name, root, logs, box, tool=None, visible=None):
+def plant_proofs(man, name, root, logs, box, tool=None, visible=None, landing=None):
     """Each plant's red-arm proof (census_green GM-3, M1-T65; N-16) -> (vouched {plant id: (task, ts)}, why {plant id:
     why it re-arms}, now {reach, tests, check, tree, failed}). A plant's proof is the newest `redarm` record of this
     scope on this box, any task's, that armed it: RED there, with the bytes it reached then (`reach`) today's, under
     today's adapter, for a scope with no `paths` (no file bounds what its check reads - DEC-5) on today's tree id, no
     file of the scope's tests that can turn its red green (`test_hit`) edited, added or deleted since, the same check
     (`check_key`) and no lower `expected`. A record that kept no reach for it - one from before M1-T65, or one whose
-    bytes moved under its campaign - is no proof; a function plant that declares no `targets` is read on the files that
-    record says its command changed (`recorded`, M1-D19), and has none before its first arm here. A scope marked
+    bytes moved under its campaign - is no proof; a function plant is read on what it changes at its landing today
+    (`scope_landing`, cause 4 - `landing`, when the caller landed them already): the files' bytes before and after, never
+    its script's hash; one that cannot land or changes nothing has no reach (`now["unreached"]`), and a record from
+    before cause 4 (no bytes after planting) re-arms it once, named so. A scope marked
     `outside` is read like any (M1-D9 guards its passes and its clean copy). `now["failed"]`: where each plant's newest
     red failed; `now["was"]`: the scope's tests that red stood on (N-13: its killing case runs first while they hold).
-    A plant whose newest arm was NOT RUN - its campaign ended before it (N-12) - re-arms."""
+    A plant whose newest arm was NOT RUN - its campaign ended before it (N-12) - or STOPPED - running when its campaign
+    ended (cause 3) - re-arms."""
     s, ad = man["scopes"][name], adapter_of(man)
     visible = visible_files(root, man, logs) if visible is None else visible
     arms_ = [a for a in s.get("plants") or [] if isinstance(a, dict)]
-    now = {"reach": {a["id"]: plant_reach(a, root) for a in arms_}, "tests": scope_tests(man, name, root, visible, logs),
-           "check": check_key(man, name, tool), "tree": None if s.get("paths") else tree_id(root, man, logs), "failed": {},
-           "was": {}, "recorded": {}}
-    bare = {a["id"]: a for a in arms_ if bare_plant(a)}
+    landing = scope_landing(man, name, root, logs) if landing is None else landing
+    lw = landing.get("wrote") or {}
+    unreached = {i: f"it cannot land ({w[:160]})" for i, w in (landing.get("bad") or {}).items()}
+    unreached.update({i: f"its landing: {w[1]}" for i, w in lw.items() if w[1]})
+    landed = {i: w[0] for i, w in lw.items() if not w[1]}
+    now = {"reach": {a["id"]: plant_reach(a, root, landed=landed.get(a["id"])) for a in arms_},
+           "tests": scope_tests(man, name, root, visible, logs), "check": check_key(man, name, tool),
+           "tree": None if s.get("paths") else tree_id(root, man, logs), "failed": {}, "was": {},
+           "recorded": {i: sorted(w) for i, w in landed.items()}, "unreached": unreached}
     tests, vouched, why, pending = now["tests"], {}, {}, {a["id"] for a in arms_}
     if tests is None or now["check"] is None or ad is None or (not s.get("paths") and now["tree"] is None):
         return {}, {i: "(b) the tree, the runner or `adapter_vars` cannot be read - no proof" for i in pending}, now
@@ -9328,10 +10442,6 @@ def plant_proofs(man, name, root, logs, box, tool=None, visible=None):
             now["failed"][pid] = (sc.get("failed_in") or {}).get(pid) if said_[pid] == "RED" and isinstance(
                 sc.get("failed_in"), dict) else None
             now["was"][pid] = sc.get("tests") if isinstance(sc.get("tests"), dict) else {}
-            got = (sc.get("recorded") or {}).get(pid) if isinstance(sc.get("recorded"), dict) else None
-            if pid in bare and isinstance(got, list):         # M1-D19: the files its command changed at that arm
-                now["recorded"][pid] = got
-                now["reach"][pid] = plant_reach(bare[pid], root, recorded=got)
             w = proof_why(r, sc, pid, s, now, ad, root)
             if w:
                 why[pid] = w
@@ -9341,6 +10451,12 @@ def plant_proofs(man, name, root, logs, box, tool=None, visible=None):
             break
     why.update({p: "(a) no red proof yet" for p in pending})
     return vouched, why, now
+
+
+def older_reach(was, today):
+    """A function plant's reach recorded before cause 4 - its script's hash and the files it changed, none of the bytes it
+    left - read against today's, which holds them: the record is read as before, its plant re-armed once, named so."""
+    return any(p.endswith(PLANTED) for p in today) and not any(p.endswith(PLANTED) for p in was)
 
 
 def proof_why(r, sc, pid, s, now, ad, root):
@@ -9353,13 +10469,19 @@ def proof_why(r, sc, pid, s, now, ad, root):
     if said != "RED":
         return f"(a) its last arm ({who}) was {said}"
     if today is None:
-        return (f"(b) a function plant with no `targets` whose red at {who} recorded no files it changed - no proof"
-                if fn_plant(next((a for a in s.get("plants") or [] if isinstance(a, dict) and a.get("id") == pid), {}))
+        return (f"(b) a function plant whose landing reads no reach - {(now.get('unreached') or {}).get(pid, 'none ran')} "
+                "- no proof" if fn_plant(next((a for a in s.get("plants") or [] if isinstance(a, dict)
+                                                and a.get("id") == pid), {}))
                 else "(b) its reach cannot be read (a patch file unreadable) - no proof")
     if not isinstance(was, dict):
         return f"(b) its red at {who} kept no reach (a record from before M1-T65, or bytes that moved) - no proof"
+    if was != today and older_reach(was, today):
+        return (f"(b) its red at {who} kept a reach from before cause 4 (its script's hash, not what it writes) - "
+                "re-armed once on what it writes")
     if was != today:
-        return "(b) " + next((f"{'its manifest entry' if p == 'entry' else p} moved since its red"
+        said_as = lambda p: ("its manifest entry" if p == "entry" else "what it writes to " + p[:-len(PLANTED)]   # noqa: E731
+                             if p.endswith(PLANTED) else p)
+        return "(b) " + next((f"{said_as(p)} moved since its red"
                               for p in sorted(set(was) | set(today)) if was.get(p) != today.get(p)), "?")
     if (sc.get("adapter") or {}) != ad:
         return "(c) another adapter since its red"
@@ -9381,6 +10503,99 @@ def proof_words(vouched):
     for pid, who in sorted(vouched.items()):
         by.setdefault(who, []).append(pid)
     return "; ".join(f"{t} {ts} ({', '.join(ids)})" for (t, ts), ids in sorted(by.items(), key=lambda x: x[0][1]))
+
+
+# ---------------------------------- the arm owed (item 10, `m1_contrat.md` §14.5): a changed check's arm deferred to the V
+ARMED = ("RED", "GREEN", "VOUCHED")          # a word that settles an owed arm: armed, or vouched for on today's bytes
+
+
+def plant_states(logs, box):
+    """{scope: {plant id: its newest arm's word}} on this box - RED, GREEN, ERROR, STOPPED, NOT RUN - VOUCHED read past."""
+    out = {}
+    for r in green_recs(logs):                                   # newest first
+        for n, e in (r.get("scopes") or {}).items() if r.get("mode") == "redarm" and r.get("box") == box else ():
+            for i, v in ((e.get("plants") or {}).items() if isinstance(e, dict) and isinstance(e.get("plants"), dict) else ()):
+                if v != "VOUCHED":
+                    out.setdefault(n, {}).setdefault(i, v)
+    return out
+
+
+def owed_arms(man, logs, box, extra=None):
+    """{scope: {plant id: task}} - every `arm owed` on this box the record still holds (§14.5 (1)): a claim's `arm_owed`
+    names it, the task the last to leave it; a later campaign's RED, GREEN or VOUCHED settles it; a plant or scope the
+    manifest lost is owed no more. `extra`: a record not yet written, read last (the claim's own)."""
+    owed = {}
+    for r in green_recs(logs)[::-1] + ([extra] if extra else []):          # oldest first
+        if r.get("box") != box:
+            continue
+        for n, ids in (r.get("arm_owed") or {}).items() if isinstance(r.get("arm_owed"), dict) else ():
+            owed.setdefault(n, {}).update({i: str(r.get("task", "?")) for i in ids if isinstance(ids, list)})
+        for n, e in (r.get("scopes") or {}).items() if r.get("mode") == "redarm" else ():
+            for i, v in ((e.get("plants") or {}).items() if isinstance(e, dict) and isinstance(e.get("plants"), dict) else ()):
+                if v in ARMED:
+                    owed.get(n, {}).pop(i, None)
+    live = {n: {a.get("id") for a in s.get("plants") or [] if isinstance(a, dict)}
+            for n, s in man["scopes"].items() if isinstance(s, dict)}
+    out = {n: {i: t for i, t in d.items() if i in live.get(n, ())} for n, d in owed.items()}
+    return {n: d for n, d in out.items() if d}
+
+
+def owed_unlanded(man, logs, box):
+    """{scope: {plant id}} - the owed arms (`owed_arms`) whose newest owing claim left them unlanded (M1-D45:
+    `arm_owed_unlanded`, a planting script other plants share moved): the sweep lands them and their proof decides,
+    never armed by force. A later claim that owes one landed makes it forced again."""
+    how = {}
+    for r in green_recs(logs)[::-1]:                                       # oldest first
+        if r.get("box") != box or not isinstance(r.get("arm_owed"), dict):
+            continue
+        un = r.get("arm_owed_unlanded") if isinstance(r.get("arm_owed_unlanded"), dict) else {}
+        for n, ids in r["arm_owed"].items():
+            for i in ids if isinstance(ids, list) else ():
+                how[(n, i)] = i in (un.get(n) or ())
+    out = {n: {i for i in d if how.get((n, i))} for n, d in owed_arms(man, logs, box).items()}
+    return {n: d for n, d in out.items() if d}
+
+
+def owed_count(owed):
+    return sum(len(d) for d in owed.values())
+
+
+def own_files(arm, s, root):
+    """The files a plant's own check is: a `.patch` / `.diff` plant's file, the scripts its planting command and its own
+    `cmd` run - a file of the tree, none its `targets` or its scope's `paths` name (what it plants into is code, never
+    its check). An edit to one is a change of its check (§14.5 (1)), never a code edit under it."""
+    out, rx = [str(arm.get("patch"))] if not fn_plant(arm) else [], globs(list(arm.get("targets") or ()) + list(s.get("paths") or ()))
+    for c in ([arm.get("patch")] if fn_plant(arm) else []) + [arm.get("cmd")]:
+        with contextlib.suppress(ValueError):
+            out += [t for t in shlex.split(str(c or "")) if t.endswith(CODE_SUFFIXES) and not t.startswith("-")
+                    and (Path(root) / t).is_file() and not (rx is not None and rx.match(t))]
+    return set(out)
+
+
+def touched_plants(man, root, changed, states):
+    """{scope: {plant id: "own" | "shared" | "green"}} of the plants a task's changed paths reach (§14.5 (1), (2)): "own" -
+    a file of its own check moved (an arm owed); "shared" (M1-D45) - a function plant whose every moved file of its own
+    check is one other plants' checks run too (one planting script, many plants): an arm owed the claim does not land,
+    the V's sweep lands it and its proof decides; "green" - its newest arm here read GREEN and a file it reaches moved, or
+    its scope's `paths` (armed by this claim: a GREEN plant is never owed twice)."""
+    out, moved, own, users = {}, set(changed or ()), {}, collections.Counter()
+    for n, s in man["scopes"].items():
+        for a in (s.get("plants") or []) if isinstance(s, dict) else ():
+            if isinstance(a, dict) and "id" in a:
+                own[(n, a["id"])] = own_files(a, s, root)
+                users.update(own[(n, a["id"])])
+    for n, s in man["scopes"].items():
+        rx = globs(s.get("paths")) if isinstance(s, dict) else None
+        for a in (s.get("plants") or []) if isinstance(s, dict) else ():
+            if not isinstance(a, dict) or "id" not in a:
+                continue
+            hit = own[(n, a["id"])] & moved
+            if hit:
+                out.setdefault(n, {})[a["id"]] = "shared" if fn_plant(a) and all(users[f] > 1 for f in hit) else "own"
+            elif (states.get(n) or {}).get(a["id"]) == "GREEN" and (
+                    set(plant_reach(a, root) or ()) & moved or any(rx is not None and rx.match(p) for p in moved)):
+                out.setdefault(n, {})[a["id"]] = "green"
+    return out
 
 
 def copy_marks(copy):
@@ -9440,6 +10655,18 @@ def evidence(r, e, fp, suite, tree=None, arms=False):
         cases = {c: n for c, n in (e.get("case_go") or {}).items() if isinstance(n, list) and len(n) == 3}
         cases.update(dict.fromkeys(e.get("case_red") or []))
     return (whole, cases) if whole or cases else None
+
+
+def case_unkeyed(s, case, root, visible):
+    """A `--case` whose file - the id, its `:<line>` dropped, read from the scope's `cwd` - is a file under the root that
+    the scope's key does not hold (MV-31): outside its `paths`, or, for a scope with no `paths` (keyed on the tree,
+    DEC-5), not a file the tree lists. Its bytes are in no key, so an edit to it would not void a pass: such a case reads
+    and writes no pass and no known red - it runs at every call. A case id that is no file keys as before."""
+    f = posixpath.normpath(posixpath.join(str(s.get("cwd", ".")).replace("\\", "/"), LINE_RE.sub("", case)))
+    if not (Path(root) / f).is_file():
+        return False
+    rx = globs(s.get("paths"))
+    return f not in set(visible or ()) or (rx is not None and not rx.match(f))
 
 
 def green_recs(logs):
@@ -9567,7 +10794,7 @@ def clean_proof(name, logs, box, fp, suite, ad, tree=None, cases=None):
 def copy_rules(keep=()):
     """The rules a red arm's copy is made by, as one hash (M1-D8): what the copy leaves out, empties and links
     back, the manifest's `scratch_keep` (`keep`), and the copy's own functions' text - an edit to any of them is new
-    rules, and every copy record stands aside. (A scope's `scratch_include` and `seed` are its entry's, in `entry_key`.)"""
+    rules, and every copy record stands aside. (A scope's `scratch_include` and `seed` are its entry's, in `copy_key`.)"""
     try:
         src = "".join(inspect.getsource(f) for f in COPY_FNS)
     except (OSError, TypeError):
@@ -9594,17 +10821,40 @@ def entry_key(s):
                                      sort_keys=True).encode("utf-8")).hexdigest()[:16]
 
 
+COPY_ASIDE = ("plants", "paths", "expected")              # never what a clean copy runs (cause 2; as `check_key`)
+
+
+def copy_key(s):
+    """What a clean copy runs, as one hash (cause 2 of the test-time measure): the scope's entry with notes, the
+    schedule keys and `COPY_ASIDE` set aside, as `check_key` sets them aside - its `plants` (each runs in its own arm,
+    never in the clean one), its `paths` (they choose, run nothing) and its `expected` (graded on the pass of these
+    bytes `clean_proof` reads beside the record). Every command, `cases`, `scratch_include`, `seed`, `cwd`,
+    `timeout_s` and every other key stay: one changed, the copy record stands aside."""
+    return hashlib.sha256(json.dumps({k: v for k, v in s.items() if not is_note(k) and k not in COPY_ASIDE + SCHEDULE_KEYS},
+                                     sort_keys=True).encode("utf-8")).hexdigest()[:16]
+
+
+def copy_keys(s):
+    """The keys a copy record of this entry is read under: `copy_key`, the one written since cause 2, then
+    `entry_key`, the one written before it - a record of the whole entry as it reads now ran no less than the clean
+    copy runs, so it reads as before."""
+    return (copy_key(s), entry_key(s))
+
+
 def copy_proof(name, logs, box, entry, rules):
     """That a copy of the tree can pass this check (M1-D8; the lead at M1-V6: « One clean copy, once ») -> (task,
-    ts) or None. The newest red arm on this box, any task's, whose clean arm ran whole in a copy under this manifest
-    entry and these copy rules (its `copy`) speaks: GO stands, NO-GO does not. Not keyed on the bytes: a copy that
-    passed once stands until the check's definition or the copy rules change. A clean arm of one case, a record of
-    another box, entry or rules says nothing - a scope red in a copy and GO on the tree reads every plant RED by the
-    copy alone, so a red arm stands on a pass of the tree only beside this record."""
+    ts) or None. The newest red arm on this box, any task's, whose clean arm ran whole in a copy under one of these
+    copy keys (`entry`: a key or a tuple of keys - `copy_keys`: the entry without its plants, `paths` and
+    `expected`, then a record written under the whole entry before cause 2) and these copy rules (its `copy`)
+    speaks: GO stands, NO-GO does not. Not keyed on the bytes: a copy that passed once stands until what a clean copy
+    runs or the copy rules change - a plant added, a `paths` entry or `expected` moved keep it. A clean arm of one
+    case, a record of another box, entry or rules says nothing - a scope red in a copy and GO on the tree reads every
+    plant RED by the copy alone, so a red arm stands on a pass of the tree only beside this record."""
+    entries = (entry,) if isinstance(entry, str) else tuple(entry)
     for r in green_recs(logs):
         e = (r.get("scopes") or {}).get(name) if r.get("mode") == "redarm" and r.get("box") == box else None
         c = e.get("copy") if isinstance(e, dict) else None
-        if (not isinstance(c, dict) or c.get("entry") != entry or c.get("rules") != rules or c.get("case") is not None
+        if (not isinstance(c, dict) or c.get("entry") not in entries or c.get("rules") != rules or c.get("case") is not None
                 or e.get("clean") not in ("GO", "NO-GO")):
             continue
         return (str(r.get("task", "?")), str(r.get("ts", "?"))) if e["clean"] == "GO" else None
@@ -9637,16 +10887,38 @@ def unit_case(name, label, value):
 
 def arm_workers(s, jobs, n):
     """How many arms run at once: up to the run's jobs; one at a time for a scope holding `free_ports` (two arms would
-    race for one port); else up to the scope's `arms_at_once` when it declares one (DEC-8, census L-27, L-113, L-49:
+    race for one port) or an outside resource, `holds` (v13.1, MV-34: each arm in its own copy still runs against the one
+    controller or device - two arms would meet on it; `arms_at_once` raises it never); else up to the scope's `arms_at_once` when it declares one (DEC-8, census L-27, L-113, L-49:
     read before `exclusive` - the scope stays alone in a loop, its arms each in its own copy - never above the jobs);
     else one at a time for an `exclusive` scope. A `box` names the machine that can run the scope, never a device:
     it serialises nothing (census L-38, L-80)."""
-    if s.get("free_ports"):
+    if s.get("free_ports") or s.get("holds"):
         return 1
     cap = s.get("arms_at_once") if is_int(s.get("arms_at_once")) else None
     if cap is None and s.get("exclusive"):
         return 1
     return max(1, min(int(jobs), n, cap or n))
+
+
+def arm_jobs(clean, jobs, inner):
+    """How many of its scope's cases one arm runs at once (cause 1 of the test-time measure): the clean arm, the run's
+    `jobs` - its cases as `run_scopes` runs them on the tree, longest first - beside the plant arms; a plant arm, its
+    share `inner` of them. Before it the clean arm was given `inner` too, which is 1 whenever the arms fill the jobs:
+    a scope of 22 case files run one after another in its clean copy. Since MV-6 the clean arm runs alone, before the
+    plant arms (`arm_waves`): the run's jobs are all its own."""
+    return max(1, int(jobs)) if clean else inner
+
+
+def arm_waves(todo):
+    """The arms of a campaign in the waves they start in (MV-6; the clean arm runs first and alone at the run's jobs,
+    the plant arms start only once it is green): the clean arm (`None`) alone, then the plant arms side by side. Each
+    wave starts once the one before it has ended; a clean arm that is not GO ends the campaign (`arm_stops`), so no
+    plant arm starts. Side by side, the plant arms' processes stretched a clean copy of browser tests past its case
+    timeout and starved its frame-paced checks, and a red clean copy counts none of their reds anyway. In the second
+    wave each narrowed command's own clean (`narrow_of`, MV-32) is submitted before the plant arms: a short run, and
+    one that is not GO ends the campaign before the plants that read it start."""
+    rest = [u for u in todo if u[1] is not None]
+    return [w for w in ([u for u in todo if u[1] is None], sorted(rest, key=lambda u: not narrow_of(u[1]))) if w]
 
 
 def arm_threads(jobs, workers, inner, env=None, cpus=None):
@@ -9670,16 +10942,20 @@ def arm_state(err, row):
     return ("GREEN", None) if row["verdict"] == "GO" else ("RED", None)
 
 
-def arm_stops(i, res):
-    """The campaign ends at this arm (N-12): a clean arm that is not GO, or a plant arm that errors or stays GREEN -
-    the arms not started never start, each named. A RED goes on."""
-    return (res[1] is None or res[1]["verdict"] != "GO" or bool(res[1].get("crashed"))) if i == 0 \
+def arm_stops(i, res, clean=None):
+    """The campaign ends at this arm (N-12): a clean arm that is not GO - the scope's (arm 0) or a narrowed command's
+    (`clean`, MV-32) - or a plant arm that errors or stays GREEN - the arms not started never start, each named. A RED
+    goes on."""
+    return (res[1] is None or res[1]["verdict"] != "GO" or bool(res[1].get("crashed"))) if (i == 0 if clean is None
+                                                                                             else clean) \
         else arm_state(*res)[0] != "RED"
 
 
-def ended_words(here, n):
-    """The tail of the failure of the arm a campaign ended at: the `n` plants it left unarmed."""
-    return f" - the campaign ended here, {n} plant(s) not armed" if here and n else ""
+def ended_words(here, n, stopped=0):
+    """The tail of the failure of the arm a campaign ended at: the `n` plants it left unarmed, the `stopped` arms it
+    stopped running (cause 3)."""
+    return (f" - the campaign ended here, {n} plant(s) not armed" if here and n else
+            " - the campaign ended here" if here and stopped else "") + (f", {stopped} arm(s) stopped" if here and stopped else "")
 
 
 def case_moved(failed, was, tests):
@@ -9698,6 +10974,57 @@ def narrowed(s, arm):
 def plant_case(arm):
     """The one case a plant's arm runs - its `case` - or None: the whole scope."""
     return arm.get("case") if isinstance(arm, dict) else None
+
+
+def plant_args(arm):
+    """What a plant's arm adds to its case's command (`args`, MV-32: a narrower run of that case - `selftest --only
+    <section>`), or None."""
+    return arm.get("args") if isinstance(arm, dict) and isinstance(arm.get("args"), str) and arm["args"].strip() else None
+
+
+def narrow_of(arm):
+    """(case, args) of a narrowed command's own clean arm - no plant, that command alone (MV-32) - or None: any other arm."""
+    return arm.get("clean_of") if isinstance(arm, dict) else None
+
+
+def narrow_cmds(armed):
+    """The narrowed commands the plants `armed` run, each once (MV-32): [(case, args)] - two plants with one `args`
+    on one case share their command, so its clean runs once for both."""
+    return sorted({(plant_case(a), plant_args(a)) for a in armed if plant_args(a)})
+
+
+def narrow_pairs(armed):
+    """[(label, plant id)] - each narrowed command's own clean arm (MV-32) and the first plant that runs it: the arm the
+    campaign's price reads it at (`campaign_price`), no record of its own."""
+    return [(arm_label({"clean_of": ca}), next(a["id"] for a in armed if (plant_case(a), plant_args(a)) == ca))
+            for ca in narrow_cmds(armed)]
+
+
+def with_args(s, case, args):
+    """The scope's entry with `args` added to `case`'s command (MV-32): the arm runs `<the case's command> <args>` - its
+    `cases` entry, else its `case_cmd`; the scope's parse, `count` and timeout kept."""
+    if not args:
+        return s
+    if isinstance(s.get("cases"), dict) and case in s["cases"]:
+        return dict(s, cases=dict(s["cases"], **{case: f"{s['cases'][case]} {args}"}))
+    return dict(s, case_cmd=f"{s['case_cmd']} {args}") if "case_cmd" in s else s
+
+
+def narrow_why(nwhy, nrow, args):
+    """Why a red under the narrowed command `args` proves nothing (MV-32), or None: that command's own clean (no plant)
+    did not run, errored, or is not GO with at least one check - a filter on nothing, on zero checks or on a fixture it
+    cannot build is red with no plant, so a red under it is an ERROR, never a RED."""
+    if not nwhy and nrow is not None and nrow["verdict"] == "GO" and not nrow.get("crashed") and (nrow.get("passed") or 0) >= 1:
+        return None
+    what = nwhy or ("ERROR: " + (nrow.get("crashed") or "crashed") if nrow is not None and nrow.get("crashed") else
+                    f"NO-GO: {'; '.join(nrow['reasons'])[:160] or 'zero checks'}" if nrow is not None else "not run")
+    return f"its narrowed command (`{args}`) is {what} with no plant - a red under it proves nothing"
+
+
+def arm_label(arm):
+    """An arm's name in a campaign's lines and log: `clean`, `clean (case <c> <args>)` (MV-32), `plant <id>`."""
+    n = narrow_of(arm)
+    return "clean" if arm is None else f"clean (case {n[0]} {n[1]})" if n else f"plant {arm['id']}"
 
 
 def case_listed(sr, case, copy, man, env, task, box):
@@ -9767,18 +11094,26 @@ def redarm_gate(man, name, root, box):
 
 
 def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracked_fn=None, tool=None,
-           clean="auto", given=None, claim=False, all_plants=False, tier="smoke", show=True):
+           clean="auto", given=None, claim=False, all_plants=False, tier="smoke", show=True, only=None, force=(), skip=(),
+           settle=()):
     """The red-arm campaign of one scope: a fresh scratch copy per arm - the clean copy must go GO (a red
     with no plant proves nothing), each declared plant, planted in its own copy, must go NO-GO; a timeout
     or a command that did not start is an error, never a red. The arms run side by side, up to `jobs`
-    (`arm_workers`: a scope that must run alone, one at a time), the jobs shared out between them; their
-    lines, logs and record in declared order. A plant's `case` runs that case alone. The clean arm is not run when
+    (`arm_workers`: a scope that must run alone, one at a time), the jobs shared out between the plant arms; the
+    clean arm runs first and alone, its cases at the run's jobs, as the scope runs on the tree (`arm_jobs`, cause 1),
+    and the plant arms start only once it has ended GO (`arm_waves`, MV-6); their
+    lines, logs and record in declared order. A plant's `case` runs that case alone; its `args` (MV-32) are added to that
+    case's command (`with_args`: `selftest --only <section>`), and each such narrowed command also runs once with no plant,
+    in its own copy, first in the plant wave (`narrow_cmds`, one per command whichever plants share it) - a plant's red
+    under it counts only while that clean is GO with at least one check (`narrow_why`), else an ERROR: a filter on
+    nothing is red with no plant; one not GO ends the campaign (`arm_stops`). It is never read from a record: no pass
+    of the scope is a pass of the narrowed command. The clean arm is not run when
     the record of passes has the scope GO, whole, on these bytes on this box and adapter (`clean_proof`: a run of
     the real tree, any task's, or a red arm's clean arm; or, when every plant names a `case`, each of those cases GO
     on its own), or `given` ((task, ts): the claim's own green run, not yet read back) stands for it - never for a
     scope marked `outside` (M1-D9: its clean copy runs at every campaign, as `--with-clean`) - and only
-    beside the copy record (`copy_proof`, M1-D8): a clean arm GO in a copy under this manifest entry and these copy
-    rules on this box. With none, one clean copy runs whatever the mode, and its record (`copy`) spares every later
+    beside the copy record (`copy_proof`, M1-D8): a clean arm GO in a copy under this copy key (`copy_key`: a plant
+    added, `paths` or `expected` moved keep it) and these copy rules on this box. With none, one clean copy runs whatever the mode, and its record (`copy`) spares every later
     campaign; a clean copy NO-GO ends the campaign NO-GO, its plants not counted. `clean`: "auto" - the record when
     one stands, else the clean arm (the sweep, the claim's plant check); "record" - the CLI's `--redarm <scope>`:
     the plants only, and with a copy record but no pass nothing runs, NO-GO naming why (`green_why`) and the run to
@@ -9789,10 +11124,24 @@ def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracke
     named on the proof it stands on; only the others are (all of them with `all_plants`, "fresh" or `outside`), and
     with none to arm no copy is made, no clean arm runs and nothing is recorded. A re-armed plant whose last red
     failed in some of the scope's cases runs the cheapest of them first, the whole scope in the same copy only when it
-    stays GO (red needs one). A function plant that declares no `targets` is armed: the files its command changed in
-    the copy are its reach, recorded (`recorded`, M1-D19), and one that changed none is an ERROR; one that declares
-    them and writes a file they do not name is an ERROR. The record keeps, per plant RED on bytes that held still, its `reach`, and
-    the scope's `tests`, `check`, `expected` and where each red failed (`failed_in`) - what the next reader compares."""
+    stays GO (red needs one). A function plant's reach is what it changes - each file's bytes before and after it
+    planted (cause 4), the files of one with no `targets` recorded (`recorded`, M1-D19) - and one that changed none is
+    an ERROR; one that declares `targets` and writes a file they do not name is an ERROR. Before anything else the
+    campaign reads or runs - the plants' proofs, the clean copy's, the « make it first » refusal - every function plant
+    of the scope, armed or not, lands in a throwaway copy of its own (`scope_landing`, cause 4, over cause 3's
+    `land_plants`): what it changed there is the reach its proof is read on, and an armed one that cannot land refuses
+    the campaign NO-GO, named with its command's output, nothing armed or recorded. The arm that ends a campaign stops the arms still running (`cut_arms`): each is named `stopped`,
+    never a verdict - a stopped clean arm counts no red of its campaign. The record keeps, per plant RED on bytes that
+    held still, its `reach`, and the scope's `tests`, `check`, `expected` and where each red failed (`failed_in`) - what
+    the next reader compares.
+    Item 10 (`m1_contrat.md` §14.5): `only` - a regular task's claim arms these plants alone, the others its proof does
+    not vouch for left unarmed and unrecorded (an `arm owed`, or `moved`: the phase-closing V's); `force` - the sweep
+    arms these owed plants whatever their proof says. A plant `arm owed` that this campaign reads GREEN is charged to the
+    task that left it owed (`charged`, §14.5 (6)); every record carries `split` - the claim's arms told apart (§14.5 (7)).
+    M1-D45: `skip` - plants the claim leaves unlanded (`claim_defer`); `settle` - the sweep's owed plants a claim left
+    unlanded, armed only where their proof, on this landing, falls: one it vouches for settles VOUCHED, and a campaign
+    with nothing to arm writes that word alone (`"settled": true`, no clean, no arm). Each record keeps its landing's
+    `landing` {plants, workers, seconds} - `--eta`'s basis for the next landing."""
     box, root = box or this_box(), Path(root)
     logs = Path(logs) if logs else logs_of(man, root)
     s, keep = redarm_gate(man, name, root, box), tuple(man.get("scratch_keep") or ())
@@ -9801,32 +11150,71 @@ def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracke
         return result(f"redarm: 0 plants · scope {name} · box {box}",
                       nogo=f"`{name}` declares no plant - an unarmed scope (§8: a check ships red-armed)")
     ad, tree = adapter_of(man), None if s.get("paths") else tree_id(root, man, logs)
+    logs.mkdir(parents=True, exist_ok=True)
+    log = logs / f"{task}.{name}.redarm.log"
+    refused = refuse_log(root, [log], tracked_fn, task)
+    if refused:
+        raise Refused(refused)
+    t0 = time.monotonic()
     visible = visible_files(root, man, logs)
     fp = fingerprint(man, name, root, visible, tool)       # the bytes, before
     suite = suite_hash(man, name, root, logs)
-    vouch, why, now = plant_proofs(man, name, root, logs, box, tool, visible)
+    landing = scope_landing(man, name, root, logs, jobs, log=log, task=task, skip=skip)   # cause 4: every function plant, armed or not
+    landed_ = ({"landing": {"plants": landing["fresh"], "workers": landing["workers"], "seconds": landing["seconds"]}}
+               if landing["fresh"] else {})
+    vouch, why, now = plant_proofs(man, name, root, logs, box, tool, visible, landing=landing)
     all_plants = all_plants or clean == "fresh"
     if all_plants:
         vouch, why = {}, {a["id"]: "every plant (a fresh campaign)" for a in plants}
-    armed = [a for a in plants if a["id"] not in vouch]
+    vouch = {i: w for i, w in vouch.items() if i not in force}             # item 10: an owed arm runs, its proof aside
+    why.update({i: "its arm was owed" for i in force})
+    held = {a["id"] for a in plants if a["id"] not in vouch and only is not None and a["id"] not in only}
+    armed = [a for a in plants if a["id"] not in vouch and a["id"] not in held]
     need = {plant_case(a) for a in armed}                    # a plant with no `case` needs the whole scope's pass
     if not armed:                                            # every plant on its proof: no copy, no arm, no record
-        logs.mkdir(parents=True, exist_ok=True)
-        log = logs / f"{task}.{name}.redarm.log"
-        refused = refuse_log(root, [log], tracked_fn, task)
-        if refused:
-            raise Refused(refused)
         lines = [f"{name} · plant {a['id']}" + (f" (case {plant_case(a)})" if plant_case(a) is not None else "")
-                 + f" · vouched (red at {vouch[a['id']][0]} {vouch[a['id']][1]})" for a in plants]
+                 + (f" · vouched (red at {vouch[a['id']][0]} {vouch[a['id']][1]})" if a["id"] in vouch
+                    else " · not armed by this claim (arm owed or moved: the phase-closing V arms it)") for a in plants]
         with LOCK, open(log, "a", encoding="utf-8") as fh:
             fh.write(f"==== {stamp()} {name} · every plant stands on its proof - no copy made, no arm run\n"
                      + "\n".join(lines) + "\n")
+        settled = sorted(set(settle) & set(vouch))
+        if record and settled:                               # M1-D45: an owed plant its landing vouches for, settled
+            rec = {"ts": stamp(), "task": task, "mode": "redarm", "seconds": round(time.monotonic() - t0, 2),
+                   "tree": tree or tree_id(root, man, logs), "verdict": "GO", "box": box, "python": PYTHON,
+                   "arms_at_once": 0, "tier": tier, "split": True, "settled": True,
+                   "scopes": {name: {"plants": {i: "VOUCHED" for i in settled}, "verdict": "GO", "clean": "NOT NEEDED",
+                                     **landed_}}}
+            normalise(rec, man)
+            with LOCK, open(logs / "loop_times.jsonl", "a", encoding="utf-8") as fh:
+                fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
         return result(f"redarm: {len(plants)} plants · 0 red · {len(plants)} vouched · 0 green · 0 errors · scope {name} · "
-                      f"0.00 s · 0 arm(s) at a time · box {box} · log {rel(log, root)}", lines=lines,
-                      red=0, green=0, errors=0, clean="NOT NEEDED", workers=0, vouched=vouch, rearmed={})
-    ekey, rkey = entry_key(s), copy_rules(keep)
+                      f"{duration_text(time.monotonic() - t0)} · 0 arm(s) at a time · box {box} · log {rel(log, root)}", lines=lines,
+                      red=0, green=0, errors=0, clean="NOT NEEDED", workers=0, vouched=vouch, rearmed={},
+                      arms={i: "VOUCHED" for i in vouch})
+    if include_error(root, s):
+        return result(f"redarm: {len(plants)} plants · 0 run · scope {name} · box {box}",
+                      lines=[f"{name} · copy: {include_error(root, s)} - no arm run"],
+                      nogo=f"`{name}`'s copy cannot be made: {include_error(root, s)}")
+    one = dict(man, scopes={name: s})
+    env = arm_env(dict(os.environ, PB_TASK=task))           # planting, listing: no `PB_PLANT`, the caller's neither
+    env[SRC_ENV] = src_root(root)                           # a plant's command and every arm's: the SOURCE tree, never the copy
+    env.setdefault("PYTHONIOENCODING", "utf-8")
+    include = tuple(s.get("scratch_include") or ()) + seed_files(s, root)
+    fns, landed = [a for a in armed if fn_plant(a)], landing["landed"]
+    if fns:                         # cause 3: every armed function plant landed first - before the clean copy's proof is read
+        bad = {a["id"]: landing["bad"][a["id"]] for a in fns if a["id"] in landing["bad"]}
+        if bad:
+            return result(f"redarm: {len(plants)} plants · {len(bad)} cannot land · 0 armed · scope {name} · "
+                          f"{duration_text(time.monotonic() - t0)} · box {box} · log {rel(log, root)}",
+                          failures=[f"plant {i} cannot land: {w} - the campaign refused before any arm"
+                                    for i, w in bad.items()],
+                          lines=[f"{name} · plant {i} · cannot land: {w}" for i, w in bad.items()],
+                          red=0, green=0, errors=0, clean="NOT RUN", workers=0, vouched=vouch, rearmed={},
+                          landed=landed, unlanded=sorted(bad))
+    ekey, rkey = copy_key(s), copy_rules(keep)                      # written under `copy_key`, read under `copy_keys`
     marked, clean = outside(s), "fresh" if outside(s) else clean    # a marked scope: its clean copy at every campaign
-    copied = None if clean == "fresh" else copy_proof(name, logs, box, ekey, rkey)   # no copy passed yet: one runs
+    copied = None if clean == "fresh" else copy_proof(name, logs, box, copy_keys(s), rkey)   # no copy passed yet: one runs
     proof = None if not copied else (tuple(given[:2]) + (None,) if given else clean_proof(
         name, logs, box, fp, suite, ad, tree, cases=None if None in need else need))
     if clean == "record" and copied and not proof:
@@ -9838,41 +11226,35 @@ def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracke
                              + f" ({green_why(name, logs, box, fp, suite, ad, tree)}) - no arm run"],
                       nogo=f"no pass of `{name}` on these bytes to stand for the clean copy - make it first: "
                            f"python3 tools/pb/verify.py {name} --task {task}{each} (or --with-clean for a fresh campaign)")
-    if include_error(root, s):
-        return result(f"redarm: {len(plants)} plants · 0 run · scope {name} · box {box}",
-                      lines=[f"{name} · copy: {include_error(root, s)} - no arm run"],
-                      nogo=f"`{name}`'s copy cannot be made: {include_error(root, s)}")
-    logs.mkdir(parents=True, exist_ok=True)
-    log = logs / f"{task}.{name}.redarm.log"
-    refused = refuse_log(root, [log], tracked_fn, task)
-    if refused:
-        raise Refused(refused)
-    one = dict(man, scopes={name: s})
-    env = arm_env(dict(os.environ, PB_TASK=task))           # planting, listing: no `PB_PLANT`, the caller's neither
-    env[SRC_ENV] = src_root(root)                           # a plant's command and every arm's: the SOURCE tree, never the copy
-    env.setdefault("PYTHONIOENCODING", "utf-8")
-    t0 = time.monotonic()
     todo = [(i, arm) for i, arm in enumerate([None] + plants) if (arm is None and not proof)
-            or (arm is not None and arm["id"] not in vouch)]
+            or (arm is not None and arm["id"] not in vouch and arm["id"] not in held)]   # D35: a held plant is no arm
+    nclean = {ca: len(plants) + 1 + j for j, ca in enumerate(narrow_cmds(armed))}   # MV-32: each narrowed command's clean
+    todo += [(i, {"clean_of": ca}) for ca, i in nclean.items()]
+    label_of = lambda i: "clean" if i == 0 else f"plant {plants[i - 1]['id']}" if i <= len(plants) else \
+        arm_label({"clean_of": next(ca for ca, j in nclean.items() if j == i)})   # noqa: E731
     texts = {}                                               # a re-armed plant's own log, read before it is joined
-    wrote = {}                                               # M1-D19: {plant id: (files its command changed, its reach)}
+    wrote = {}                                               # M1-D19, cause 4: {plant id: (files it changed, this arm's reach)}
     workers = arm_workers(s, jobs, len(todo))
     inner = max(1, int(jobs) // workers)                     # the run's jobs shared out between the arms
     share = arm_threads(jobs, workers, inner)                # a test process's BLAS / OpenMP pool: its arm's share (L-47)
     env.update(share)
     share = {**share, SRC_ENV: env[SRC_ENV]}                 # the arm's run_scopes is given the same source tree (L-42)
+    cjobs = arm_jobs(True, jobs, inner)                      # cause 1: the clean arm, at the run's jobs - its own share
+    cshare = {**arm_threads(jobs, 1, cjobs), SRC_ENV: env[SRC_ENV]}
     part = lambda i: Path(f"{log}.arm{i}.part")              # noqa: E731 - each arm's own log, joined in order
     left = []                                                # what a removal could not delete
     swept = sweep_scratch(scratch_root(), left)              # the runner's own folders older than a day (Q8)
     tmp = Path(tempfile.mkdtemp(prefix=SCRATCH_PREFIX, dir=str(scratch_root())))
-    include = tuple(s.get("scratch_include") or ()) + seed_files(s, root)
 
     def arm_run(i, arm):
         """One arm in its own copy -> (why it is an error, or None; its scope's row, or None), or None: never started,
-        the campaign ended at an arm before it (`arm_stops`, N-12) - decided by that arm, so no later arm starts."""
-        if halt or STOP.is_set():                            # the campaign ended, or the run was stopped: no arm starts
-            return None
-        label = "clean" if arm is None else f"plant {arm['id']}"
+        the campaign ended at an arm before it (`arm_stops`, N-12) - decided by that arm, so no later arm starts. The arm
+        that ends it stops the arms still running (cause 3, `cut_arms`): each is named `stopped`, its row never read."""
+        with LOCK:
+            if halt or STOP.is_set():                        # the campaign ended, or the run was stopped: no arm starts
+                return None
+            running.add(i)
+        label = arm_label(arm)
         with LOCK, open(part(i), "a", encoding="utf-8") as fh:
             fh.write(f"==== {stamp()} {name} · {label} · a fresh scratch copy of the tree\n")
         copy = tmp / f"arm{i}"
@@ -9883,14 +11265,20 @@ def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracke
             live.end(label)
             remove_tree(copy, left)              # this arm's copy, its result in: the disk holds one per worker (L-60)
         with LOCK:
-            if not halt and arm_stops(i, res):
-                halt.append(i)
+            running.discard(i)
+            if i in cut or halt or not arm_stops(i, res, arm is None or bool(narrow_of(arm))):
+                return res
+            halt.append(i)
+            cut.update(running)                              # the arms still running when the campaign ended
+        cut_arms([tmp / f"arm{j}" for j in cut])
         return res
 
     def arm_in(i, arm, label, copy):
         scratch_copy(root, copy, include, keep)
-        case, first = plant_case(arm), None
-        if arm is not None:
+        nar = narrow_of(arm)                                  # MV-32: a narrowed command's own clean - no plant
+        case, first = (nar[0] if nar else plant_case(arm)), None
+        args = nar[1] if nar else plant_args(arm)
+        if arm is not None and not nar:
             before = copy_marks(copy) if fn_plant(arm) else None
             err = plant(arm, root, copy, one, env, part(i))
             if err:
@@ -9898,9 +11286,9 @@ def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracke
             if before is not None:
                 written, err = fn_writes(arm, before, copy_marks(copy))
                 if err:
-                    return err, None
-                if bare_plant(arm):                           # M1-D19: its reach, read on the tree as it stands now
-                    wrote[arm["id"]] = (written, plant_reach(arm, root, recorded=written))
+                    return err, None                          # cause 4: its reach, the bytes this arm planted on
+                wrote[arm["id"]] = (written, plant_reach(arm, root, landed={
+                    q: (short_hash(root / q), short_hash(copy / q)) for q in written}))
             if case is not None:
                 err = case_listed(ScopeRun(name, s, 0, part(i)), case, copy, one, env, task, box)
                 if err:
@@ -9913,10 +11301,12 @@ def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracke
             elif got.get("cases"):                            # the cheapest case its last red failed in, first (N-13)
                 c = min(got["cases"], key=lambda c: (got.get("seconds") or {}).get(c, float("inf")))
                 first = None if case_listed(ScopeRun(name, s, 0, part(i)), c, copy, one, env, task, box) else c
-        spec = one if arm is None or "cmd" not in arm else dict(one, scopes={name: narrowed(s, arm)})
-        run = lambda c: run_scopes(spec, [name], copy, task, inner, case=c, mode="redarm", box=box, logs=logs, env_add=share,  # noqa: E731
+        spec = (dict(one, scopes={name: narrowed(s, arm)}) if arm is not None and "cmd" in arm
+                else dict(one, scopes={name: with_args(s, case, args)}) if args else one)
+        n_jobs, add = (cjobs, cshare) if arm is None else (arm_jobs(False, jobs, inner), share)
+        run = lambda c: run_scopes(spec, [name], copy, task, n_jobs, case=c, mode="redarm", box=box, logs=logs, env_add=add,  # noqa: E731
                                    log_for=lambda n: part(i), anchor=False, record=False,
-                                   tracked_fn=lambda _r, _p: [], planted=arm is not None)["data"]["rows"][0]
+                                   tracked_fn=lambda _r, _p: [], planted=arm is not None and not nar)["data"]["rows"][0]
         row = run(case or first)
         if first is not None and row["verdict"] == "GO":         # its red's case is green now: the whole scope
             with LOCK, open(part(i), "a", encoding="utf-8") as fh:
@@ -9924,21 +11314,26 @@ def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracke
             row = run(None)
         if arm is not None and graded_none(s, case, row):        # census L-147: counted nothing, proves nothing
             return "its `case` arm graded no case (the scope lists none to check it against)", None
-        if arm is not None:
+        if arm is not None and not nar:
             with contextlib.suppress(OSError):
                 texts[i] = part(i).read_text(encoding="utf-8", errors="replace")
         return None, row
 
     done, halt = {}, []                                      # halt: [the arm the campaign ended at] (N-12)
-    wave = campaign_seconds(logs, box, name, len(todo), workers)[1]     # before this campaign's own record
-    live = Live(len(todo), {"clean" if a is None else f"plant {a['id']}": wave for _i, a in todo}, workers,
-                path=logs / f"{task}.progress", head=f"redarm {name}: ", show=show).begin()   # one line: the campaign's
+    running, cut = set(), set()                              # the arms in flight; those the end stopped (cause 3)
+    price = campaign_price(logs, box, name, jobs, workers, any(a is None for _i, a in todo),   # before this campaign's own record
+                           [a["id"] for _i, a in todo if a is not None and not narrow_of(a)], s, narrow=narrow_pairs(armed))
+    live = Live(len(todo), price["est"], workers, path=logs / f"{task}.progress", head=f"redarm {name}: ", show=show,
+                basis=basis_phrase(list(price["ests"].values()), box)).begin()   # one line: the campaign's
     try:
         with ThreadPoolExecutor(max_workers=workers) as pool:
-            futs = {i: pool.submit(arm_run, i, arm) for i, arm in todo}
-            done = {i: r for i, f in futs.items() if (r := f.result()) is not None}
+            for wave in arm_waves(todo):                     # MV-6: the clean arm alone, then the plant arms
+                futs = {i: pool.submit(arm_run, i, arm) for i, arm in wave}
+                done.update({i: r for i, f in futs.items() if (r := f.result()) is not None})
     finally:
         live.finish()
+        with LIVE_LOCK:                                      # this campaign's copies are gone: their keys with them
+            CUT.difference_update(arm_key(tmp / f"arm{j}") for j in cut)
         with LOCK, open(log, "a", encoding="utf-8") as fh:
             if proof:
                 fh.write(f"==== {stamp()} {name} · clean: proven by {proof[0]} {proof[1]} (fingerprint {(fp or '?')[:12]})"
@@ -9962,11 +11357,18 @@ def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracke
     lines, fails, red, green, errors, arms, where = [], [], 0, 0, 0, {}, {}
     lines += [f"{name} · swept {len(swept)} scratch folder(s) older than a day: "
               + ", ".join(n for n, _h in swept)] * bool(swept) + [f"{name} · {left_line(left)}"] * bool(left)
+    ended = halt[0] if halt else None
+    stop = None if ended is None else label_of(ended)
+    never = [i for i, a in todo if i not in done and not narrow_of(a)]
     if proof:
         clean = "PROVEN"
         lines.append(f"{name} · clean: proven by {proof[0]} {proof[1]} (fingerprint {(fp or '?')[:12]})"
                      + (f" - its cases {', '.join(proof[2])}" if proof[2] else "")
                      + f" · a copy passed for {copied[0]} {copied[1]}")
+    elif 0 in cut or 0 not in done:                         # cause 3: stopped (or never started) by the campaign's end
+        clean = "STOPPED"
+        lines.append(f"{name} · clean · stopped: the campaign ended at {stop}")
+        fails.append(f"clean: stopped: the campaign ended at {stop} - no verdict, so no red of this campaign is counted")
     else:
         row = done[0][1]
         clean = "ERROR" if row.get("crashed") else row["verdict"]          # census L-69, L-86: proves nothing either way
@@ -9977,41 +11379,73 @@ def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracke
                          + (" - the tree passes on these bytes, so the copy alone is red: a scope that reads a folder "
                             "the copy leaves out cannot pass in one (annex §A.7)"
                             if clean != "ERROR" and not marked and clean_proof(name, logs, box, fp, suite, ad, tree) else ""))
-    ended = halt[0] if halt else None
-    stop, never = (f"plant {plants[ended - 1]['id']}" if ended else None), [i for i, _a in todo if i not in done]
-    for i, arm in enumerate(plants, 1):
-        if clean not in ("GO", "PROVEN"):
+            lines += [f"{name} · {label_of(j)} · stopped: the campaign ended at {stop}" for j in sorted(cut) if j]
+    nwhy = {}                                                # MV-32: (case, args) -> why its plants' reds prove nothing
+    for ca, i in nclean.items():
+        if clean not in ("GO", "PROVEN", "STOPPED"):
             break
-        label = f"plant {arm['id']}" + (f" (case {plant_case(arm)})" if plant_case(arm) is not None else "")
+        lab = label_of(i)
+        if i in cut or i not in done:
+            nwhy[ca] = narrow_why(f"{'stopped' if i in cut else 'not run'}: the campaign ended at {stop}", None, ca[1])
+            lines.append(f"{name} · {lab} · {'stopped' if i in cut else 'not run'}: the campaign ended at {stop}")
+            continue
+        nwhy[ca] = narrow_why(*done[i], ca[1])
+        err, nrow = done[i]
+        lines.append(f"{name} · {lab} · " + ("ERROR" if err or nrow.get("crashed") else nrow["verdict"])
+                     + (f" ({nwhy[ca]})" if nwhy[ca] else f" ({nrow.get('passed')} passed - its plants' reds count)"))
+        if nwhy[ca]:
+            fails.append(f"{lab}: {nwhy[ca]}" + ended_words(i == ended, len(never), len(cut)))
+    for i, arm in enumerate(plants, 1):
+        if clean not in ("GO", "PROVEN", "STOPPED"):
+            break
+        label = f"plant {arm['id']}" + (f" (case {plant_case(arm)}" + (f" {plant_args(arm)}" if plant_args(arm) else "")
+                                        + ")" if plant_case(arm) is not None else "")
+        if arm["id"] in held:                                # item 10: not this claim's to arm - nothing recorded
+            lines.append(f"{name} · {label} · not armed by this claim (arm owed or moved: the phase-closing V arms it)")
+            continue
         if arm["id"] in vouch:
             arms[arm["id"]] = "VOUCHED"
             lines.append(f"{name} · {label} · vouched (red at {vouch[arm['id']][0]} {vouch[arm['id']][1]})")
             continue
         because = f" · re-armed: {why.get(arm['id'], '?')}"
+        if i in cut:                                         # cause 3: running when the campaign ended - stopped, no verdict
+            arms[arm["id"]] = "STOPPED"
+            lines.append(f"{name} · {label} · stopped: the campaign ended at {stop}{because}")
+            continue
         if i not in done:                                    # never started: the campaign ended at `stop` (N-12)
             arms[arm["id"]] = "NOT RUN"
             lines.append(f"{name} · {label} · not armed: the campaign ended at {stop}{because}")
             continue
         state, err = arm_state(*done[i])
         row = done[i][1]
+        if state == "RED" and plant_args(arm) and nwhy.get((plant_case(arm), plant_args(arm))):
+            j = nclean[(plant_case(arm), plant_args(arm))]
+            if j in cut or j not in done:
+                arms[arm["id"]] = "STOPPED"                  # its narrowed clean has no verdict: the campaign ended first
+                lines.append(f"{name} · {label} · red, not counted: {nwhy[(plant_case(arm), plant_args(arm))]}{because}")
+                continue
+            state, err = "ERROR", nwhy[(plant_case(arm), plant_args(arm))]   # MV-32: a red its own clean does not stand beside
         if err:
             errors += 1
             arms[arm["id"]] = "ERROR"
             lines.append(f"{name} · {label} · ERROR ({err}){because}")
-            fails.append(f"{label}: {err} - an error, not a red" + ended_words(i == ended, len(never)))
+            fails.append(f"{label}: {err} - an error, not a red" + ended_words(i == ended, len(never), len(cut)))
             continue
         honest = state == "RED"
         arms[arm["id"]] = state
-        if honest:
+        if honest and clean == "STOPPED":                    # no clean verdict stands beside it: no proof, never counted
+            lines.append(f"{name} · {label} · red, not counted: the clean arm was stopped{because}")
+        elif honest:
             red += 1
             where[arm["id"]] = arm_failed(texts.get(i, ""), name, s, one, root, now["tests"] or {})
             lines.append(f"{name} · {label} · RED (proven: {'; '.join(row['reasons'])[:120]}){because}"
                          + (f" · reach recorded, not declared: {', '.join(wrote[arm['id']][0][:3])}"
-                            f"{' ...' if len(wrote[arm['id']][0]) > 3 else ''}" if arm["id"] in wrote else ""))
+                            f"{' ...' if len(wrote[arm['id']][0]) > 3 else ''}" if arm["id"] in wrote and bare_plant(arm)
+                            else ""))
         else:
             green += 1
             lines.append(f"{name} · {label} · GREEN (unfailable){because}")
-            fails.append(f"{label}: stayed GO - the scope cannot see this bug" + ended_words(i == ended, len(never)))
+            fails.append(f"{label}: stayed GO - the scope cannot see this bug" + ended_words(i == ended, len(never), len(cut)))
     secs = round(time.monotonic() - t0, 2)
     unarmed = sum(v == "NOT RUN" for v in arms.values())
     proven = red + len(vouch) if clean in ("GO", "PROVEN") else 0
@@ -10021,20 +11455,24 @@ def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracke
                                or suite_hash(man, name, root, logs) != suite or (tree and tree_id(root, man, logs) != tree)
                                or scope_tests(man, name, root, vis1, logs) != now["tests"]):
             fp = None                          # the bytes moved under the campaign: its arms saw two trees, no proof
-        reach = dict(now["reach"], **{i: w[1] for i, w in wrote.items()})   # a recorded reach: this arm's (M1-D19)
-        kept = {} if fp is None else {i: reach[i] for i, v in arms.items() if v == "RED" and reach.get(i)
-                                      and plant_reach(next(a for a in plants if a["id"] == i), root,
-                                                      recorded=wrote[i][0] if i in wrote else None) == reach[i]}
+        reach = dict(now["reach"], **{i: w[1] for i, w in wrote.items()})   # a function plant's: this arm's (cause 4)
+        arm_of = {a["id"]: a for a in plants}
+        kept = {} if fp is None or clean == "STOPPED" else {i: reach[i] for i, v in arms.items() if v == "RED" and reach.get(i)
+                                                             and reach_holds(arm_of[i], reach[i], root)}
+        owed = owed_arms(man, logs, box).get(name) or {}
+        charged = {i: owed[i] for i, v in arms.items() if v == "GREEN" and i in owed}       # §14.5 (6): the block charged
         rec = {"ts": stamp(), "task": task, "mode": "redarm", "seconds": secs, "tree": tree or tree_id(root, man, logs),
                "verdict": "NO-GO" if fails or not proven else "GO", "box": box, "python": PYTHON, "arms_at_once": workers,
-               "tier": tier, **({"claim": True} if claim else {}),
+               "tier": tier, **({"claim": True} if claim else {}), "split": True,
                "scopes": {name: {"plants": arms, "verdict": "NO-GO" if fails or not proven else "GO",
                                  "clean": clean, "fingerprint": fp, "suite": suite, **({"adapter": ad} if ad else {}),
-                                 "reach": kept, **({"recorded": {i: wrote[i][0] for i in sorted(kept) if i in wrote}}
-                                                   if any(i in wrote for i in kept) else {}),
+                                 "reach": kept, **landed_, **({"recorded": rec_}
+                                                   if (rec_ := {i: wrote[i][0] for i in sorted(kept) if i in wrote
+                                                                and bare_plant(arm_of[i])}) else {}),
                                  "tests": now["tests"], "check": now["check"], "expected": s.get("expected"),
                                  "failed_in": {i: f for i, f in where.items() if f and i in kept},
                                  **({"clean_cases": proof[2]} if proof and proof[2] else {}),
+                                 **({"charged": charged} if charged else {}),
                                  **({"copy": {"entry": ekey, "rules": rkey, "case": None}}    # the clean arm ran, whole
                                     if not proof else {})}}}
         load, load_source = sample_load()                  # after `secs`: sampling never bills the campaign
@@ -10044,22 +11482,33 @@ def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracke
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
     counts = (f"redarm: {len(plants)} plants · {red} red · {len(vouch)} vouched · {green} green · {errors} errors · "
               + (f"{unarmed} not armed (ended at {stop}) · " if unarmed else "")
-              + f"scope {name} · {secs:.2f} s · {workers} arm(s) at a time · box {box} · log {rel(log, root)}")
+              + (f"{len(cut)} stopped (ended at {stop}) · " if cut else "")
+              + f"scope {name} · {duration_text(secs)} · {workers} arm(s) at a time · box {box} · log {rel(log, root)}")
+    if PROGRESS and PIPE is not None:                      # the campaign's line on a pipe (item 4, M1-T80)
+        PIPE.say(f"campaign {name} {sum(v in ('RED', 'GREEN', 'ERROR') for v in arms.values())}/{len(plants)} plants · "
+                 f"RED {red} · GREEN {green} · ERROR {errors} · {duration_text(secs)}")
     return result(counts, failures=fails, lines=lines,
                   nogo=None if not fails and proven else ("zero plants red" if not fails else None),
                   red=red, green=green, errors=errors, clean=clean, workers=workers, vouched=vouch,
                   rearmed={i: why.get(i) for i in (a["id"] for a in armed)}, swept=swept, left=left,
-                  unarmed=unarmed, ended=plants[ended - 1]["id"] if ended else None)
+                  unarmed=unarmed, ended=(plants[ended - 1]["id"] if ended <= len(plants) else label_of(ended)) if ended else None,
+                  stopped=["clean" if j == 0 else plants[j - 1]["id"] if j <= len(plants) else label_of(j) for j in sorted(cut)],
+                  landed=landed, arms=arms, narrowed={label_of(i): (None if not nwhy.get(ca) else nwhy[ca]) for ca, i in nclean.items()
+                                                      if ca in nwhy})
 
 
 def sweep_plan(man, root, box, logs, tool=None):
     """The sweep's reading of each armed scope, in manifest order, nothing started: [{name, moved (re-armed), here (1:
-    swept on this box), vouch, line, fail}] - `moved_sweep` runs the moved ones, `--redarm --moved --eta` estimates them."""
-    bl, out, visible = blocked(man), [], None
+    swept on this box), vouch, line, fail, owed}] - `moved_sweep` runs the moved ones, `--redarm --moved --eta` estimates them.
+    A scope with an `arm owed` (item 10, §14.5 (3)) is moved whatever its proofs say, `owed` {plant id: task} armed by
+    force but `unlanded` (M1-D45: a claim left them unlanded - armed where this landing's proof falls); one the sweep cannot arm here (NOT RUN, a placeholder, another box's, `manual`) names each owed plant, a fail."""
+    bl, out, visible, owed = blocked(man), [], None, owed_arms(man, logs, box)
+    unl = owed_unlanded(man, logs, box)
     for name, s in man["scopes"].items():
         if not (isinstance(s, dict) and s.get("plants")):
             continue
-        p = {"name": name, "moved": False, "here": 0, "vouch": {}, "line": None, "fail": None}
+        p = {"name": name, "moved": False, "here": 0, "vouch": {}, "line": None, "fail": None, "owed": owed.get(name) or {},
+             "unlanded": unl.get(name) or set()}                  # M1-D45: owed, landed here, their proof decides
         out.append(p)
         if name in bl:
             p.update(line=f"{name} · NOT RUN ({bl[name]})",
@@ -10078,9 +11527,12 @@ def sweep_plan(man, root, box, logs, tool=None):
                     raise Refused("the tree's files cannot be listed (a folder or .gitignore is unreadable) - no "
                                   "fingerprint, so the sweep cannot tell a moved scope: nothing ran")
             vouch, why, _now = plant_proofs(man, name, root, logs, box, tool, visible)
-            p.update(here=1, vouch=vouch, moved=not (vouch and not why))
+            p.update(here=1, vouch=vouch, moved=not (vouch and not why) or bool(p["owed"]))
             if not p["moved"]:
                 p["line"] = f"{name} · proven by {proof_words(vouch)} - not moved"
+        if p["owed"] and not p["here"]:
+            p["fail"] = "; ".join([p["fail"]] * bool(p["fail"]) + [f"{name} · arm owed by {t}: cannot be armed here - "
+                                                                    f"{p['line'] or 'NOT RUN'}" for i, t in sorted(p["owed"].items())])
     return out
 
 
@@ -10097,8 +11549,8 @@ def moved_sweep(man, root, task, jobs, box=None, logs=None, tool=None):
                       nogo="no scope declares plants - nothing to sweep (§8: a check ships red-armed)")
     plan = sweep_plan(man, root, box, logs, tool)
     t0, lines, fails, n = time.monotonic(), [], [], {"moved": 0, "here": 0, "red": 0, "green": 0, "errors": 0}
-    est = {p["name"]: campaign_eta(man, p["name"], root, jobs, box, logs, "auto")["secs"] or None
-           for p in plan if p["moved"]}                       # each campaign at its last seconds on this box
+    est = {p["name"]: campaign_eta(man, p["name"], root, jobs, box, logs, "auto", landing=True)["secs"]
+           for p in plan if p["moved"]}                       # each campaign at its last seconds on this box (else its basis chain)
     live = Live(len(est), est, 1, path=logs / f"{task}.progress", head="redarm --moved: ").begin()   # one line, the sweep's
     try:
         for p in plan:
@@ -10111,7 +11563,8 @@ def moved_sweep(man, root, task, jobs, box=None, logs=None, tool=None):
             n["moved"] += 1
             live.start(name)
             try:
-                r = redarm(man, name, root, task, jobs, box=box, logs=logs, tool=tool, tier="complete", show=False)
+                r = redarm(man, name, root, task, jobs, box=box, logs=logs, tool=tool, tier="complete", show=False,
+                           force=set(p["owed"]) - p["unlanded"], settle=p["unlanded"])
             except Refused as exc:
                 lines.append(f"{name} · refused ({exc})")
                 fails.append(f"redarm {name}: {exc}")
@@ -10119,6 +11572,8 @@ def moved_sweep(man, root, task, jobs, box=None, logs=None, tool=None):
             finally:
                 live.end(name)
             lines += r["lines"] + [r["counts"]]
+            lines += [f"{name} · arm owed by {t}: {(r['data'].get('arms') or {}).get(i, 'not armed')}"
+                      for i, t in sorted(p["owed"].items())]                    # §14.5 (3): one line per owed plant
             for k in ("red", "green", "errors"):
                 n[k] += r["data"].get(k, 0)
             fails += [f"redarm {name}: {x}" for x in (r["failures"] or ([r["nogo"]] if r["nogo"] else []))]
@@ -10126,8 +11581,11 @@ def moved_sweep(man, root, task, jobs, box=None, logs=None, tool=None):
         live.finish()
     if not n["moved"] and not fails:
         lines.append(f"nothing moved: every armed scope on this box stands on its proof ({n['here']})")
+    left = owed_count(owed_arms(man, logs, box))                  # §14.5 (4): the V's gate reads ` · 0 arms owed`
+    if left and not fails:
+        fails.append(f"{left} arms still owed - each named above; the complete tier refuses until none is")
     counts = (f"moved: {n['moved']} of {n['here']} armed scopes, plants RED {n['red']}, GREEN {n['green']}, "
-              f"ERROR {n['errors']} · {time.monotonic() - t0:.2f} s · box {box}")
+              f"ERROR {n['errors']} · {duration_text(time.monotonic() - t0)} · box {box} · {left} arms owed")
     return result(counts, failures=fails, lines=lines, **n)
 
 
@@ -10185,8 +11643,30 @@ def scope_changes(man, olds):
         return None
     canon = lambda s: json.dumps({k: v for k, v in s.items() if not is_note(k)} if isinstance(s, dict) else s,  # noqa: E731
                                  sort_keys=True)
-    return {n: ("added" if n not in olds else "changed") for n, s in man["scopes"].items()
+    return {n: Change.of(s, olds.get(n)) for n, s in man["scopes"].items()
             if n not in olds or not isinstance(olds[n], dict) or canon(s) != canon(olds[n])}
+
+
+class Change(str):
+    """A scope's manifest change, `added` or `changed`, and per plant what moved in it (item 10, `m1_contrat.md` §14.5):
+    `new` the plants its old entry lacked (armed at the claim), `checked` those whose check moved - the scope's own entry
+    (`check_key`'s part of it) or the plant's own - each `arm owed` at a regular task's claim."""
+    new, checked = frozenset(), frozenset()
+
+    @classmethod
+    def of(cls, s, old):
+        ids = lambda e: {a["id"]: reach_entry(a) for a in (e.get("plants") or []) if isinstance(a, dict) and "id" in a}  # noqa: E731
+        now = ids(s) if isinstance(s, dict) else {}
+        if not isinstance(old, dict):
+            c = cls("added")
+            c.new = frozenset(now)
+            return c
+        was, c = ids(old), cls("changed")
+        part = lambda e: {k: v for k, v in e.items() if not is_note(k) and k not in ("plants", "paths", "expected")  # noqa: E731
+                          + SCHEDULE_KEYS}
+        c.new = frozenset(i for i in now if i not in was)
+        c.checked = frozenset(i for i in now if i in was and (part(s) != part(old) or now[i] != was[i]))
+        return c
 
 
 # ----------------------------------------- the task's own start: the tree as the task found it (PLAYBOOK §A.2)
@@ -10311,6 +11791,160 @@ def cmd_anchor(man, root):
     st = anchor_status(man, root, anchor_read(apath), visible)
     counts, lines = anchor_lines(st)
     return result(counts, lines=lines, nogo=anchor_nogo(st), anchor=rel(apath, root))
+
+
+# ------------------------------------------- copies: each annex tool against the root's own PLAYBOOK.md marker (item 6)
+COPY_MARKER_RE = re.compile(r"^<!-- pb:file (tools/pb/[\w./-]+) md5:([0-9a-f]{12}) -->$")    # the annex's marker line
+COPY_VERSION_RE = re.compile(r"^\*\*Version:? ?([0-9]+(?:\.[0-9]+)*)")
+COPY_STATES = ("OK", "PROPOSED", "DRIFT", "ADOPTION OWED", "ABSENT")
+COPY_OWED = ("TODO", "IN PROGRESS", "BLOCKED", "DEFERRED")                  # a TE-V<N> in these: its swap not run yet
+PROPOSALS = "tools/pb/proposals.md"
+PLAN_ID_RE = re.compile(r"^## [0-9]*M[0-9.]+[a-z]?-(\S+)")
+
+
+def copy_md5(path):
+    """A copy's md5, 12 characters, its CRLF read as LF - a Windows checkout of an unchanged tool is no drift."""
+    return hashlib.md5(Path(path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:12]
+
+
+def copy_markers(text):
+    """[(tools/pb/<file>, marker md5)] of a PLAYBOOK.md copy's `<!-- pb:file ... -->` lines, in order, each file once."""
+    out, seen = [], set()
+    for ln in text.splitlines():
+        m = COPY_MARKER_RE.match(ln.rstrip("\r"))
+        if m and m.group(1) not in seen:
+            seen.add(m.group(1))
+            out.append((m.group(1), m.group(2)))
+    return out
+
+
+def open_proposals(root):
+    """{(tools/pb/<file>, md5): block id} of `tools/pb/proposals.md`'s rows whose `State` is `open` (`| Block | Tool | md5 |
+    Red shown | What it fixes | Approval | State |`); no file -> {}. A row stands for a copy by its md5 alone: an edit made
+    after the row is no longer the row's, and reads DRIFT."""
+    try:
+        text = (Path(root) / PROPOSALS).read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return {}
+    except (OSError, UnicodeDecodeError) as exc:
+        raise Refused(f"copies: {PROPOSALS} cannot be read ({type(exc).__name__}) - an open proposal cannot be told from drift")
+    out = {}
+    for ln in text.splitlines():
+        cells = [c.strip().strip("`").strip() for c in ln.strip().strip("|").split("|")]
+        if len(cells) < 7 or cells[0] == "Block" or not cells[0] or set(cells[0]) <= set("-: "):
+            continue
+        tool = cells[1] if cells[1].startswith("tools/pb/") else "tools/pb/" + cells[1]
+        if cells[-1].lower() == "open" and re.fullmatch(r"[0-9a-f]{12}", cells[2]):
+            out.setdefault((tool, cells[2]), cells[0])
+    return out
+
+
+def plan_state(line):
+    """A `- Status:` line's word: TODO, IN PROGRESS, DONE, BLOCKED, DEFERRED, N/A, or ? - its `**` and backticks dropped."""
+    t = re.sub(r"^-\s*\**Status\**:\s*", "", line.strip()).lstrip("*` ").upper()
+    return next((w for w in ("IN PROGRESS", "TODO", "DONE", "BLOCKED", "DEFERRED", "N/A") if t.startswith(w)), "?")
+
+
+COPY_SWAP_RE = re.compile(r"^## [0-9]*M[0-9.]+[a-z]?-TH-adopt-[A-Za-z0-9]+ · Adopt the toolkit — the tools v([0-9]+(?:\.[0-9]+)*)"
+                          r" changed(?: |$)")                         # the roll-out's tool swap, told by its title (SWAP_TITLE)
+
+
+def copy_roots(root):
+    """The roots whose plans speak for the toolkit at `root` (M1-D44, X-63): the root, then `<root>/<t>` for each folder
+    `tools/pb/tracks/<t>/` whose `<root>/<t>` is a folder - a shared toolkit (`notebooks/`) holds no milestones/ of its own,
+    its plans sit in the tracks it serves. check_drift.sh reads the same roots, and the listed roots under it besides."""
+    r = Path(root)
+    with contextlib.suppress(OSError):
+        tracks = sorted(t.name for t in (r / "tools" / "pb" / "tracks").iterdir() if t.is_dir() and (r / t.name).is_dir())
+        return [r] + [r / t for t in tracks]
+    return [r]
+
+
+def adoption_reads(plan, version):
+    """(live, [TE-V<version> states], [states of the version's tool swap]) of one plan: live where a block is TODO or IN
+    PROGRESS; the swap is a `TH-adopt-<x>` titled `Adopt the toolkit — the tools v<version> changed`. A heading or a Status
+    inside a code fence is text. An unreadable plan reads (False, [], [])."""
+    try:
+        lines = plan.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return False, [], []
+    fence, at, swap, live, te, sw = None, None, False, False, [], []
+    for ln in lines:
+        s = ln.strip()
+        if fence:
+            fence = None if s.startswith(fence) and not s.strip(fence[0]) else fence
+            continue
+        if s.startswith(("```", "~~~")):
+            fence = s[:3]
+            continue
+        m = PLAN_ID_RE.match(ln)
+        if m or ln.startswith(("# ", "## ")):
+            at = m.group(1).rstrip(".-") if m else None
+            swap = bool((w := COPY_SWAP_RE.match(ln)) and w.group(1) == version)
+        elif at is not None and re.match(r"^- \**Status\**:", ln):
+            st = plan_state(ln)
+            live |= st in ("TODO", "IN PROGRESS")
+            if at == f"TE-V{version}":
+                te.append(st)
+            if swap:
+                sw.append(st)
+            at, swap = None, False
+    return live, te, sw
+
+
+def adoption_owed(root, version):
+    """[(plan, state)] of the live plans (one TODO or IN PROGRESS block at least) whose `<pfx>-TE-V<version>` is TODO, IN
+    PROGRESS, BLOCKED or DEFERRED - the copy's swap not run yet - read in the plans of `copy_roots`; none while any of
+    those plans, live or closed, holds that `TE-V<version>` or its tool swap DONE: a DONE swap ends the owing, and a parked
+    milestone's block keeps no root owed after a later plan's swap ran (M1-D44, X-51). N/A owes nothing and ends nothing."""
+    owing, ran = [], False
+    for r in copy_roots(root):
+        for plan in sorted(r.glob("milestones/*/*implementation_plan.md")):
+            live, te, sw = adoption_reads(plan, version)
+            ran |= "DONE" in te or "DONE" in sw
+            if live and any(st in COPY_OWED for st in te):
+                owing.append((plan, next(st for st in te if st in COPY_OWED)))
+    return [] if ran else owing
+
+
+def copy_state(got, marker, block, owed):
+    """One annex file's state (item 6, the contract's order): the root lacks it -> ABSENT; the root's swap not run ->
+    ADOPTION OWED, never DRIFT; equal to its marker -> OK; equal to an open proposal's md5 -> PROPOSED; else DRIFT."""
+    if got is None:
+        return "ABSENT"
+    if owed:
+        return "ADOPTION OWED"
+    if got == marker:
+        return "OK"
+    return "PROPOSED" if block else "DRIFT"
+
+
+def cmd_copies(root):
+    """`copies`: each annex file in the root's tools/pb/ against its own PLAYBOOK.md copy's marker, CRLF read as LF - OK,
+    PROPOSED <block> (an open row of tools/pb/proposals.md holds its md5), DRIFT, ADOPTION OWED (a live plan's TE-V<N> of
+    the copy's version not DONE, and no plan's TE-V<N> or swap DONE - the root's plans and its tracks': `adoption_owed`),
+    ABSENT (a project extracts the tools it uses: no NO-GO). Read-only: no log, no record, nothing written - NO-GO on a
+    drifted copy alone."""
+    try:
+        text = (Path(root) / "PLAYBOOK.md").read_text(encoding="utf-8", errors="replace")
+    except OSError as exc:
+        raise Refused(f"copies: no PLAYBOOK.md at the root ({type(exc).__name__}) - nothing to read the tools against")
+    marks = copy_markers(text)
+    if not marks:
+        raise Refused("copies: the root's PLAYBOOK.md holds no `<!-- pb:file ... -->` marker - nothing to read the tools against")
+    ver = next((m.group(1) for m in map(COPY_VERSION_RE.match, text.splitlines()) if m), None)
+    owed, rows = bool(ver and adoption_owed(root, ver)), open_proposals(root)
+    lines, tally = [], dict.fromkeys(COPY_STATES, 0)
+    for path, marker in marks:
+        f = Path(root) / path
+        got = copy_md5(f) if f.is_file() else None
+        block = rows.get((path, got))
+        state = copy_state(got, marker, block, owed)
+        tally[state] += 1
+        lines.append(f"copy {path[len('tools/pb/'):]} {state}{' ' + block if state == 'PROPOSED' else ''} · md5 {got or '-'}"
+                     f" · marker {marker}")
+    counts = f"copies: {len(marks)} files · " + " · ".join(f"{k} {tally[k]}" for k in COPY_STATES)
+    return result(counts, lines=lines, nogo=f"{tally['DRIFT']} drifted" if tally["DRIFT"] else None, states=tally)
 
 
 def uncommitted_line(root, man=None, git=git_out):
@@ -10453,7 +12087,8 @@ def loop_flags(block, changed, mchanges, man, manifest_rel, task, rev):
 
 
 def loop_checks(man, root, task, jobs, box, manifest, base_sha=None, git=git_out, block=False, changed=False,
-                mchanges=False, label=None, tool=None, proven=None, fresh=None, tier="changed"):
+                mchanges=False, label=None, tool=None, proven=None, fresh=None, tier="changed", owed=None, unlanded=None,
+                landings=None):
     """What the loop adds to its scopes (PLAYBOOK §8, §A.2): the plants of every scope added or changed
     since the base run, and must each go NO-GO - unless each plant's red-arm proof on this box, any task's, stands
     (`plant_proofs`, M1-T65: then the scope is not armed; else only its moved plants are; `proven` collects {scope:
@@ -10461,7 +12096,15 @@ def loop_checks(man, root, task, jobs, box, manifest, base_sha=None, git=git_out
     by the next claim) and takes its clean copy from a pass on these bytes - the claim's own (`fresh`: {scope: (task,
     ts, fingerprint)}) or the record's; a scope the claim itself ran red (`fresh` {scope: None}) arms nothing: the
     claim is NO-GO already. The flags. The base is the task's own start (`loop_base`, which hands `changed`,
-    `mchanges` and `label` in); a `--base` commit reads git; passing neither reads HEAD. -> (lines, failures)."""
+    `mchanges` and `label` in); a `--base` commit reads git; passing neither reads HEAD. -> (lines, failures).
+    A regular task's claim (`tier` "smoke"; item 10, `m1_contrat.md` §14.5 (2)): a plant the task added, or whose newest
+    arm read GREEN, is armed; one whose check it changed (`Change.checked`, or a file of its own check it moved -
+    `touched_plants`) is landed and not armed - `arm owed`, one line per scope, `owed` ({scope: [plant]}) filled for
+    the record; one that cannot land makes the claim NO-GO at once. M1-D45: a function plant touched only through a
+    planting script other plants share (`touched_plants` "shared") is owed and NOT landed - its own line, `unlanded`
+    ({scope: [plant]}) filled for the record, the V's sweep lands it and its proof decides; a scope holding no other work
+    is neither landed nor proved. `landings` ({scope: {plants, workers, seconds}}) gets each landing this claim ran -
+    `--eta`'s basis. Every other tier arms as v13 does."""
     rev, lines, fails = base_sha or "HEAD", [], []
     label = label or rev[:12]
     manifest_rel = rel(manifest, root)
@@ -10471,7 +12114,9 @@ def loop_checks(man, root, task, jobs, box, manifest, base_sha=None, git=git_out
     if mchanges is None:
         lines.append(f"plants: {manifest_rel} as of {label} cannot be read - the scopes added or changed are unknown")
     bl, logs, visible = blocked(man), logs_of(man, root), False
-    for n, how in sorted((mchanges or {}).items()):
+    states = plant_states(logs, box) if tier == "smoke" else {}
+    touched = touched_plants(man, root, changed, states) if tier == "smoke" and changed else {}
+    for n, how in sorted({**dict.fromkeys(touched), **(mchanges or {})}.items()):
         s = man["scopes"][n]
         if n in bl or "placeholder" in s or owed_on(s, box):          # a NOT RUN scope is named on its own line
             continue
@@ -10487,15 +12132,44 @@ def loop_checks(man, root, task, jobs, box, manifest, base_sha=None, git=git_out
         if n in (fresh or {}) and fresh[n] is None:
             lines.append(f"{n} · plants not armed: the claim's own run of it is NO-GO on these bytes")
             continue
-        vouch, why, _now = plant_proofs(man, n, root, logs, box, tool, visible)
+        defer = claim_defer(how, touched.get(n) or {}, states.get(n) or {}) if tier == "smoke" else set()
+        if defer and how is None and set(touched.get(n) or {}) == defer:     # M1-D45: nothing here to land or to arm
+            lines.append(unlanded_line(n, s, root, defer, changed))
+            if owed is not None:
+                owed[n] = sorted(defer)
+            if unlanded is not None:
+                unlanded[n] = sorted(defer)
+            continue
+        landing = scope_landing(man, n, root, logs, jobs, task=task, skip=defer)
+        if landings is not None and landing["fresh"]:
+            landings[n] = {"plants": landing["fresh"], "workers": landing["workers"], "seconds": landing["seconds"]}
+        vouch, why, _now = plant_proofs(man, n, root, logs, box, tool, visible, landing=landing)
         if vouch and not why:
             lines.append(f"{n} · red-arm proven by {proof_words(vouch)} - not re-run")
             if proven is not None:
                 proven[n] = proof_words(vouch)
             continue
+        only = None
+        if tier == "smoke":                              # item 10: what this claim arms, what it leaves owed to the V
+            arm_, owe_, bad_ = claim_split(s, how, touched.get(n) or {}, vouch, states.get(n) or {}, landing)
+            fails += [f"plant {i} cannot land: {w} - the claim is NO-GO, never an arm owed (M1-T74)" for i, w in bad_.items()]
+            lines += [f"{n} · plant {i} · cannot land: {w}" for i, w in bad_.items()]
+            un_ = [i for i in owe_ if i in defer]
+            if len(owe_) > len(un_):
+                lines.append(f"{n} · arm owed: {len(owe_) - len(un_)} plant(s) landed, not armed — the phase-closing V "
+                             "arms them (§8)")
+            if un_:
+                lines.append(unlanded_line(n, s, root, un_, changed))
+                if unlanded is not None:
+                    unlanded[n] = sorted(un_)
+            if owe_ and owed is not None:
+                owed[n] = sorted(owe_)
+            if bad_ or not arm_:
+                continue
+            only = set(arm_)
         fp, mine = fingerprint(man, n, root, visible, tool), (fresh or {}).get(n)
         try:
-            r = redarm(man, n, root, task, jobs, box=box, tool=tool, claim=True, tier=tier,
+            r = redarm(man, n, root, task, jobs, box=box, tool=tool, claim=True, tier=tier, only=only, skip=defer,
                        given=mine[:2] if mine and fp is not None and mine[2] == fp else None)
         except Refused as exc:
             lines.append(f"{n} · refused ({exc})")
@@ -10504,6 +12178,46 @@ def loop_checks(man, root, task, jobs, box, manifest, base_sha=None, git=git_out
         lines += r["lines"] + [r["counts"]]
         fails += [f"redarm {n}: {x}" for x in (r["failures"] or ([r["nogo"]] if r["nogo"] else []))]
     return lines + loop_flags(block, changed, mchanges, man, manifest_rel, task, label), fails
+
+
+def claim_split(s, how, touched, vouch, states, landing):
+    """A regular task's claim over one scope (§14.5 (2)) -> (arm, owed, cannot land {id: why}): of the plants no proof
+    vouches for, those it added (`Change.new`, or a scope `added`) or whose newest arm read GREEN are armed; those whose
+    check it changed (`Change.checked`, or a file of their own moved - `touched` "own") are owed, a function plant among
+    them that cannot land its own refusal; the rest of a scope the manifest changed armed as v13 arms them, of a scope
+    only `touched`, left to the V (`moved`)."""
+    ids = [a["id"] for a in s.get("plants") or [] if isinstance(a, dict) and a.get("id") not in vouch]
+    new = set(ids) if how == "added" else set(getattr(how, "new", ()))
+    checked = set(getattr(how, "checked", ())) | {i for i, k in touched.items() if k in ("own", "shared")}
+    arm, owed = [], []
+    for i in ids:
+        if i in new or states.get(i) == "GREEN":
+            arm.append(i)
+        elif i in checked:
+            owed.append(i)
+        elif how is not None:
+            arm.append(i)
+    bad = {i: w for i, w in (landing.get("bad") or {}).items() if i in owed}
+    return arm, [i for i in owed if i not in bad], bad
+
+
+def claim_defer(how, touched, states):
+    """M1-D45: the plants a smoke claim leaves unlanded in one scope - touched only through a planting script other plants
+    share ("shared"), neither added, nor changed in the manifest, nor last read GREEN (each of those is landed: an added
+    plant and a GREEN one are armed, a changed entry is owed landed). Their landing is the sweep's, as their arm is."""
+    if how == "added":
+        return set()
+    new, checked = set(getattr(how, "new", ())), set(getattr(how, "checked", ()))
+    return {i for i, k in touched.items() if k == "shared" and states.get(i) != "GREEN" and i not in new | checked}
+
+
+def unlanded_line(n, s, root, ids, changed):
+    """The claim's line for a scope's plants owed unlanded (M1-D45), naming the shared script(s) that moved."""
+    moved, ids = set(changed or ()), set(ids)
+    via = sorted(set().union(*[own_files(a, s, root) & moved for a in s.get("plants") or []
+                               if isinstance(a, dict) and a.get("id") in ids]) or {"?"})
+    return (f"{n} · arm owed: {len(ids)} plant(s) not landed — a planting script other plants share moved "
+            f"({', '.join(via[:3])}{' ...' if len(via) > 3 else ''}); the phase-closing V lands and arms them (§8)")
 
 
 def loop_bill(elapsed, before_s, hook_s):
@@ -10554,7 +12268,7 @@ def run_scopes(man, names, root, task, jobs, case=None, mode="scope", box=None, 
         vis0 = visible_files(root, man, logs) if visible is None else visible
         fp0 = {n: fingerprint(man, n, root, vis0, tool) for n, s, no in specs if not no and n != "smoke"
                and "placeholder" not in s and not owed_on(s, box) and not held(s) and vis0 is not None
-               and (s.get("paths") or tree)}
+               and (s.get("paths") or tree) and not (case is not None and case_unkeyed(s, case, root, vis0))}
         su0 = {n: suite_hash(man, n, root, logs) for n in fp0}
     if reuse and tree:
         recs = green_recs(logs)
@@ -10592,6 +12306,7 @@ def run_scopes(man, names, root, task, jobs, case=None, mode="scope", box=None, 
     env = arm_env(dict(os.environ, PB_TASK=task), planted)      # `planted`: a plant arm's run (census L-140)
     env[SRC_ENV] = src_root(root)                               # the tree under test (census L-42)
     env.update(env_add or {})                                   # a red-arm arm's share (L-47) and its SOURCE tree (L-42)
+    env.setdefault(SHARE_ENV, run_share(jobs, env_add))         # what a pool inside a command may start (MV-28)
     env.setdefault("PYTHONIOENCODING", "utf-8")
     t0, runs, todo, frecs = time.monotonic(), [], [], None
     for name, s, no in specs:
@@ -10657,11 +12372,17 @@ def run_scopes(man, names, root, task, jobs, case=None, mode="scope", box=None, 
                     sr.case_out[c], sr.unit_out[c] = (False, 1), (False, [0, 1, 0])
             todo += [(sr,) + u for u in us]
 
-    est = unit_estimates(logs, box, todo)               # read before the pool starts: the scheduler's read bills no unit
+    ests = unit_estimates(logs, box, todo)             # read before the pool starts: the scheduler's read bills no unit
+    est = {label: e.secs for label, e in ests.items()}
     if eta:                                              # nothing started: the estimate, from this box's records
-        return eta_result(man, root, task, jobs, box, logs, mode, runs, todo, est, hook, not_run)
-    live = Live(len(todo), est, jobs, path=logs / f"{task}.progress", show=show and (ARM_LINES or mode != "redarm"))
+        return eta_result(man, root, task, jobs, box, logs, mode, runs, todo, ests, hook, not_run)
+    live = Live(len(todo), est, jobs, path=logs / f"{task}.progress", show=show and (ARM_LINES or mode != "redarm"),
+                basis=basis_phrase(list(ests.values()), box))
     live.begin()
+    units_left = {}                                          # a scope's units not ended yet: its pipe line at the last
+    for u in todo:
+        units_left[id(u[0])] = units_left.get(id(u[0]), 0) + 1
+    scopes_done = []
 
     def one(u):
         sr, label, cmd, value = u
@@ -10674,10 +12395,20 @@ def run_scopes(man, names, root, task, jobs, case=None, mode="scope", box=None, 
         live.end(label)
         with LOCK:
             sr.ended = time.time()
+            units_left[id(sr)] -= 1
+            if units_left[id(sr)] or not live.pipe:
+                return
+            scopes_done.append(sr.name)                   # the scope's last unit: its line on a pipe (item 4, M1-T80)
+            said = (f"scope {sr.name} {'NO-GO' if sr.red() else 'GO'} {duration_text(sr.ended - sr.started)} wall · "
+                    f"{len(scopes_done)}/{len(units_left)} scopes · elapsed {live.pipe.elapsed()} · ETA ")
+        with live.lock:
+            said += live.eta_phrase()
+        live.pipe.say(said)
 
     try:
-        with ThreadPoolExecutor(max_workers=max(1, jobs)) as pool:
-            list(pool.map(one, schedule_order([u for u in todo if not u[0].spec.get("exclusive")], est)))
+        known = {label: e.secs if e.kind in ("own", "other") else None for label, e in ests.items()}   # a thin figure sorts first
+        side_by_side(schedule_order([u for u in todo if not u[0].spec.get("exclusive")], known), jobs, one,
+                     holds=unit_holds)                  # MV-34: two units holding one resource never at once
         for u in [u for u in todo if u[0].spec.get("exclusive")]:        # alone, after the rest, in declared order
             one(u)
     finally:
@@ -10731,6 +12462,10 @@ def run_scopes(man, names, root, task, jobs, case=None, mode="scope", box=None, 
         lines += hook_lines
         failures += hook_fails
         rec.update(loop_bill(elapsed, rec.get("loop_seconds") or 0.0, time.monotonic() - th))
+        for k_ in ("arm_owed", "arm_owed_unlanded", "landings"):   # item 10, M1-D45: only where the claim left some
+            if not rec.get(k_):
+                rec.pop(k_, None)
+    n_owed = owed_count(owed_arms(man, logs, box, dict(rec, box=box))) if hook else None   # §14.5 (2): every one left
     tail = []
     if snap or gate:
         with contextlib.suppress(Refused, OSError):
@@ -10779,14 +12514,41 @@ def run_scopes(man, names, root, task, jobs, case=None, mode="scope", box=None, 
     counts = (f"verify: {passed} passed, {failed} failed, {skipped} skipped{f', {len(waived)} waived' if waived else ''} · "
               f"{n_go}/{len(ran) + len(kept) + len(still)} scopes GO · "
               f"{sum(1 for sr in runs if sr.skip)} skipped · {sum(1 for sr in runs if sr.owed)} owed · "
-              f"{f'{len(kept)} not re-run · ' if kept else ''}{f'{len(still)} still failing · ' if still else ''}"
-              f"{len(unrun) + len(unable)} NOT RUN · {len(not_run)} not impacted · {elapsed:.2f} s"
-              + (f" + loop {rec['loop_seconds']:.2f} s" if is_num(rec.get("loop_seconds")) else "") + f" · mode {mode}{partial} · "
+              f"{'' if n_owed is None else f'{n_owed} arms owed · '}{f'{len(kept)} not re-run · ' if kept else ''}{f'{len(still)} still failing · ' if still else ''}"
+              f"{len(unrun) + len(unable)} NOT RUN · {len(not_run)} not impacted · {duration_text(elapsed)}"
+              + (f" + loop {duration_text(rec['loop_seconds'])}" if is_num(rec.get("loop_seconds")) else "") + f" · mode {mode}{partial} · "
               f"jobs {jobs} · box {box} · "
               f"python {PYTHON} · load {load_start}->{load if load is not None else load_source}")
     rows = [dict(sr.record(), scope=sr.name, reasons=sr.red(), log=str(sr.log), started=sr.started, ended=sr.ended,
                  crashed=sr.crashed) for sr in runs]
     return result(counts, failures=failures, lines=lines, nogo=notrun, notrun=bool(notrun), rows=rows, record=rec)
+
+
+def arms_line(man, root, recs):
+    """`report`'s split of the red arms (item 10, §14.5 (7)) -> (the `arms:` line, {task charged}): `added` the plants a
+    claim's campaign armed since the split (its record marked `split`), `owed` the arms claims left owed - `deferred` each
+    at its own last arm on its box (`plant_arms`) - `swept` those a later campaign settled, `GREEN charged` the plants a
+    campaign read GREEN that were owed (§14.5 (6): their task's first try a miss); a claim's campaign from before the
+    split is counted ` · <u> before the split`, never as added or owed."""
+    logs, n, owed, secs, charged = logs_of(man, Path(root)), dict.fromkeys(("added", "before", "owed", "swept"), 0), {}, 0.0, {}
+    for r in recs:
+        for sc, ids in (r.get("arm_owed") or {}).items() if isinstance(r.get("arm_owed"), dict) else ():
+            for i in ids if isinstance(ids, list) else ():
+                owed[(r.get("box"), sc, i)], n["owed"] = r.get("task"), n["owed"] + 1
+                secs += plant_arms(logs, r.get("box"), sc)[0].get(i) or 0.0
+        for sc, e in (r.get("scopes") or {}).items() if r.get("mode") == "redarm" else ():
+            said = e.get("plants") if isinstance(e, dict) and isinstance(e.get("plants"), dict) else {}
+            if r.get("claim"):
+                n["added" if r.get("split") else "before"] += sum(v in ("RED", "GREEN", "ERROR") for v in said.values())
+            for i, v in said.items():
+                if v in ARMED and owed.pop((r.get("box"), sc, i), None) is not None:
+                    n["swept"] += 1
+            charged.update({t: sc for t in (e.get("charged") or {}).values()} if isinstance(e, dict)
+                           and isinstance(e.get("charged"), dict) else {})
+    g = sum(len(e.get("charged") or {}) for r in recs if r.get("mode") == "redarm" for e in (r.get("scopes") or {}).values()
+            if isinstance(e, dict) and isinstance(e.get("charged"), dict))
+    return (f"arms: added {n['added']} · owed {n['owed']} (deferred ~{duration_text(secs)}) · swept {n['swept']} · "
+            f"GREEN charged {g}" + (f" · {n['before']} before the split" if n["before"] else "")), set(charged)
 
 
 def not_run_end(runs, failures, passed, box):
@@ -10806,20 +12568,14 @@ def not_run_end(runs, failures, passed, box):
 
 
 # ------------------------------------- --eta (M1-T68, N-19, DEC-10): what a call would run and how long, nothing started
-def eta_words(secs, unknown):
-    """`~m:ss`, `~m:ss + <n> first run`, or `first run`: a unit this box has no record of is named, never guessed."""
-    if unknown and not secs:
-        return "first run"
-    return f"~{clock_text(secs or 0)}" + (f" + {unknown} first run" if unknown else "")
-
-
 def pool_seconds(vals, jobs):
     """The shared pool's end at `jobs` workers: max(the longest unit, the work over the workers) - schedule_order's bound."""
     return max(max(vals), sum(vals) / min(max(1, jobs), len(vals))) if vals else 0.0
 
 
-def eta_line(n_run, n_read, secs, unknown, box, mode, jobs):
-    return (f"eta: {n_run} unit(s) to run, {n_read} read and not run, {eta_words(secs, unknown)} on {box} · mode {mode} · "
+def eta_line(n_run, n_read, secs, ests, box, mode, jobs):
+    """`--eta`'s counts line (§14.3, item 5): `~<duration> — basis: <what was measured> on <box>` or `— thin basis: ...`."""
+    return (f"eta: {n_run} unit(s) to run, {n_read} read and not run, {eta_phrase(secs, ests, box)} · mode {mode} · "
             f"jobs {jobs} · nothing started")
 
 
@@ -10829,7 +12585,7 @@ def eta_result(man, root, task, jobs, box, logs, mode, runs, todo, est, hook, no
     case the anchor vouches for) - then the plants the loop would arm after the scopes (`hook.mchanges`), and the counts
     line. A unit read and not run is never in the estimate. GO; NO-GO only where the call itself would refuse a scope."""
     w = max([len(sr.name) for sr in runs] + [len(n) for n, _g in not_run] + [8]) + 2
-    lines, fails, n_run, n_read, unknown, shared, alone = [], [], 0, 0, 0, [], 0.0
+    lines, fails, n_run, n_read, used, shared, alone, held = [], [], 0, 0, [], [], 0.0, {}
     for sr in runs:
         mine = [u for u in todo if u[0] is sr]
         if sr.green or sr.known:
@@ -10840,16 +12596,17 @@ def eta_result(man, root, task, jobs, box, logs, mode, runs, todo, est, hook, no
         if not sr.ran():
             lines.append(sr.line(w, box))
             continue
-        ks = [est.get(u[1]) for u in mine]
-        got = [x for x in ks if x is not None]
-        unknown += len(ks) - len(got)
+        got = [est[u[1]].secs for u in mine]
+        used += [est[u[1]] for u in mine]
         if sr.spec.get("exclusive"):
             alone += sum(got)
         else:
             shared += got
+            if mine and unit_holds(mine[0]):              # MV-34: one resource's units run one after another
+                held[unit_holds(mine[0])] = held.get(unit_holds(mine[0]), 0.0) + sum(got)
         read = {"GO on these bytes": len(sr.reused), "still failing": len(sr.still), "vouched by the anchor": sr.vouched}
         n_run, n_read = n_run + len(mine), n_read + sum(read.values())
-        lines.append(f"{sr.name:<{w}}{len(mine)} unit(s) to run ({eta_words(sum(got), len(ks) - len(got))})"
+        lines.append(f"{sr.name:<{w}}{len(mine)} unit(s) to run ({eta_phrase(sum(got), [est[u[1]] for u in mine], box)})"
                      + (" · " + str(sum(read.values())) + " read and not run ("
                         + ", ".join(f"{k} {v}" for k, v in read.items() if v) + ")" if any(read.values()) else "")
                      + (" · its cases as its last run on this box listed them" if "cases_cmd" in sr.spec and sr.listed
@@ -10858,34 +12615,60 @@ def eta_result(man, root, task, jobs, box, logs, mode, runs, todo, est, hook, no
                      + (f" · would end NO-GO: {'; '.join(sr.reasons)}" if sr.reasons else ""))
         fails += [f"{sr.name}: {r}" for r in sr.reasons if not mine]
     lines += [f"{n:<{w}}not run ({g})" for n, g in not_run]
-    secs = pool_seconds(shared, jobs) + alone
+    secs = max([pool_seconds(shared, jobs)] + list(held.values())) + alone
     mch = getattr(hook, "mchanges", None)
     if mch is not None:                                  # the loop's plants, armed after the scopes
-        p = eta_plants(man, root, jobs, box, logs, mch(), {sr.name for sr in runs if sr.green or sr.ran()})
+        ch = getattr(hook, "changed", None)
+        p = eta_plants(man, root, jobs, box, logs, mch(), {sr.name for sr in runs if sr.green or sr.ran()},
+                       getattr(hook, "tier", None), changed=ch() if ch else None)
         lines += p["lines"]
-        n_run, n_read, secs, unknown = n_run + p["run"], n_read + p["read"], secs + p["secs"], unknown + p["unknown"]
-    return result(eta_line(n_run, n_read, secs, unknown, box, mode, jobs), failures=fails, lines=lines,
-                  eta={"run": n_run, "read": n_read, "seconds": round(secs, 3), "unknown": unknown})
+        n_run, n_read, secs, used = n_run + p["run"], n_read + p["read"], secs + p["secs"], used + p["ests"]
+    return result(eta_line(n_run, n_read, secs, used, box, mode, jobs), failures=fails, lines=lines,
+                  eta=eta_data(n_run, n_read, secs, used, box))
 
 
-def campaign_eta(man, name, root, jobs, box, logs, clean, given=False, all_plants=False):
-    """What `redarm` would arm, read the way it reads it, nothing started: {line, run, read, secs, unknown, wave, nogo}.
+def eta_data(n_run, n_read, secs, ests, box):
+    """`--json`'s `eta` object: the seconds a number always, the basis as the line prints it, how many units are thin."""
+    return {"run": n_run, "read": n_read, "seconds": round(secs, 3), "basis": basis_phrase(ests, box),
+            "thin": sum(e.kind in THIN_KINDS for e in ests)}
+
+
+def campaign_eta(man, name, root, jobs, box, logs, clean, given=False, all_plants=False, force=(), tier=None, how=None,
+                 touched=None, skip=(), landing=False):
+    """What `redarm` would arm, read the way it reads it, nothing started: {line, run, read, secs, ests, nogo}.
     `run`: the arms (the clean copy where nothing stands for it, each plant its proof does not vouch for); `read`: the
-    plants vouched; `secs` from this box's last campaign of the scope (`campaign_seconds`)."""
+    plants vouched; `secs` and `ests` from the records (`campaign_price`, cause 5; item 5's basis chain): the clean arm from its
+    scope's last whole run, each plant from its own last arm. A smoke claim's (M1-D45): `touched` its plants the task's
+    paths reach (`touched_plants`), `skip` those it leaves unlanded - read as `loop_checks` splits them (`claim_split`).
+    `landing` (M1-D52, X-57): a campaign of its own (`--redarm <scope>`, `--redarm --moved`) lands every function plant
+    before it reads a proof, armed or not - one unit, priced at the scope's recorded landing (`landing_est`, the claim's
+    basis) and named in the line; the claim's plant check prices its landing itself (`eta_plants`), so it leaves this off."""
     s, logs = man["scopes"][name], Path(logs)
     plants = [a for a in s.get("plants") or [] if isinstance(a, dict)]
-    out = {"run": 0, "read": 0, "secs": 0.0, "unknown": 0, "wave": None, "nogo": None}
+    out = {"run": 0, "read": 0, "secs": 0.0, "ests": [], "nogo": None}
     if not plants:
         return dict(out, line=f"{name} · no plant", nogo=f"`{name}` declares no plant - an unarmed scope (§8)")
-    vouch, _why, _now = plant_proofs(man, name, root, logs, box)
+    n_land = sum(1 for a in plants if fn_plant(a) and a.get("id") not in set(skip)) if landing else 0
+    land = landing_est(logs, box, name, n_land, arm_workers(s, jobs, n_land)) if n_land else None
+    lnote = f"landing: {n_land} function plant(s) ({eta_phrase(land.secs, [land], box)}) · " if land else ""
+    if land:                                                     # the run lands them before it arms or reads a proof
+        out.update(run=1, secs=land.secs, ests=[land])
+    vouch, _why, _now = plant_proofs(man, name, root, logs, box,
+                                     landing=scope_landing(man, name, root, logs, skip=skip) if skip else None)
     if all_plants or clean == "fresh":
         vouch = {}
-    armed = [a for a in plants if a["id"] not in vouch]
+    vouch = {i: w for i, w in vouch.items() if i not in force}             # item 10: an owed arm, priced whatever its proof
+    if tier == "smoke" and (how is not None or touched):                    # item 10: a claim prices no owed arm
+        arm_, owe, _bad = claim_split(s, how, touched or {}, vouch, plant_states(logs, box).get(name) or {}, {})
+        armed = [a for a in plants if a["id"] in set(arm_)]
+    else:
+        owe, armed = [], [a for a in plants if a["id"] not in vouch]
     out["read"] = len(vouch)
     if not armed:
-        return dict(out, line=f"{name} · 0 arm(s) to run · {len(vouch)} plant(s) read and not run (each vouched by its red)")
+        return dict(out, line=f"{name} · {lnote}0 arm(s) to run · {len(vouch)} plant(s) read and not run (each vouched by its red)"
+                    + (f" · {len(owe)} arm(s) owed to the phase-closing V" if owe else ""))
     clean = "fresh" if outside(s) else clean
-    copied = None if clean == "fresh" else copy_proof(name, logs, box, entry_key(s), copy_rules(tuple(man.get("scratch_keep") or ())))
+    copied = None if clean == "fresh" else copy_proof(name, logs, box, copy_keys(s), copy_rules(tuple(man.get("scratch_keep") or ())))
     need = {plant_case(a) for a in armed}
     proof = bool(copied) and (given or bool(clean_proof(
         name, logs, box, fingerprint(man, name, root, visible_files(root, man, logs)), suite_hash(man, name, root, logs),
@@ -10894,29 +12677,97 @@ def campaign_eta(man, name, root, jobs, box, logs, clean, given=False, all_plant
         return dict(out, line=f"{name} · 0 arm(s) to run: no pass of the scope on these bytes stands for the clean copy",
                     nogo=f"no pass of `{name}` on these bytes to stand for the clean copy - run it first: "
                          f"{PROG} {name} --task <ID> (or --with-clean)")
-    n = len(armed) + (0 if proof else 1)
+    nar = narrow_pairs(armed)                               # MV-32: each narrowed command's own clean, once
+    n = len(armed) + (0 if proof else 1) + len(nar)
     workers = arm_workers(s, jobs, n)
-    secs, wave = campaign_seconds(logs, box, name, n, workers)
-    return dict(out, run=n, secs=secs or 0.0, unknown=0 if secs is not None else n, wave=wave,
-                line=f"{name} · {n} arm(s) to run ({'' if proof else 'the clean copy + '}{len(armed)} plant(s), {workers} at "
-                     f"a time, {eta_words(secs, 0 if secs is not None else n)})"
-                     + (f" · {len(vouch)} plant(s) read and not run (vouched)" if vouch else ""))
+    price = campaign_price(logs, box, name, jobs, workers, not proof, [a["id"] for a in armed], s, narrow=nar)
+    return dict(out, run=n + out["run"], secs=price["secs"] + out["secs"], ests=out["ests"] + list(price["ests"].values()),
+                line=f"{name} · {lnote}{n} arm(s) to run ({'' if proof else 'the clean copy + '}"
+                     f"{f'{len(nar)} narrowed clean(s) + ' if nar else ''}{len(armed)} plant(s), {workers} at "
+                     f"a time, {eta_phrase(price['secs'], price['ests'].values(), box)})"
+                     + (f" · {len(vouch)} plant(s) read and not run (vouched)" if vouch else "")
+                     + (f" · {len(owe)} arm(s) owed to the phase-closing V" if owe else ""))
 
 
-def eta_plants(man, root, jobs, box, logs, mchanges, given):
+def eta_plants(man, root, jobs, box, logs, mchanges, given, tier=None, changed=None):
     """The loop's plant check after its scopes (`loop_checks`), estimated: each scope added or changed since the base that
-    it would red-arm, its clean copy spared where the run itself passes it (`given`)."""
-    bl, out = blocked(man), {"lines": [], "run": 0, "read": 0, "secs": 0.0, "unknown": 0}
-    for name in sorted(mchanges or {}):
+    it would red-arm, its clean copy spared where the run itself passes it (`given`) - and, at the smoke tier (M1-D45),
+    each scope whose plants the task's `changed` paths touch (`touched_plants`). The landing the loop runs first is
+    priced too, one unit per scope (`landing_est`); a scope whose touched plants are all owed unlanded (`claim_defer`)
+    lands nothing and arms nothing, named so."""
+    bl, out = blocked(man), {"lines": [], "run": 0, "read": 0, "secs": 0.0, "ests": []}
+    states = plant_states(logs, box) if tier == "smoke" and changed else {}
+    touched = touched_plants(man, root, changed, states) if tier == "smoke" and changed else {}
+    for name, how in sorted({**dict.fromkeys(touched), **(mchanges or {})}.items()):
         s = man["scopes"].get(name)
         if (not isinstance(s, dict) or name in bl or "placeholder" in s or owed_on(s, box) or not s.get("plants")
                 or manual_of(s)):
             continue
-        c = campaign_eta(man, name, root, jobs, box, logs, "auto", given=name in given)
-        out["lines"].append("plants: " + c["line"])
-        for k in ("run", "read", "secs", "unknown"):
+        t_ = touched.get(name) or {}
+        defer = claim_defer(how, t_, states.get(name) or {}) if tier == "smoke" else set()
+        if defer and how is None and set(t_) == defer:
+            out["lines"].append(f"plants: {name} · 0 arm(s) to run · {len(defer)} arm(s) owed to the phase-closing V, not "
+                                "landed (a planting script other plants share moved) · nothing to land")
+            continue
+        n_land = sum(1 for a in s["plants"] if isinstance(a, dict) and fn_plant(a) and a.get("id") not in defer)
+        if n_land:                                       # cause 4: the loop lands them before it reads a proof
+            e_ = landing_est(logs, box, name, n_land, arm_workers(s, jobs, n_land))
+            out["lines"].append(f"plants: {name} · landing: {n_land} function plant(s) ({eta_phrase(e_.secs, [e_], box)})")
+            out["run"], out["secs"], out["ests"] = out["run"] + 1, out["secs"] + e_.secs, out["ests"] + [e_]
+        c = campaign_eta(man, name, root, jobs, box, logs, "auto", given=name in given, tier=tier, how=how,
+                         touched=t_, skip=defer)
+        out["lines"].append("plants: " + c["line"]
+                            + (f" · {len(defer)} of them not landed (a planting script other plants share moved)"
+                               if defer else ""))
+        for k in ("run", "read", "secs", "ests"):
             out[k] += c[k]
     return out
+
+
+def landing_est(logs, box, name, n, workers):
+    """M1-D45: what landing `n` function plants of scope `name`, `workers` at a time, costs, as `Est` - a landing is one
+    throwaway copy of the tree per plant (`land_plants`), so each wave of `workers` is priced at the scope's newest
+    recorded landing on this box (`own`: a campaign's or a claim's `landing`), else at this box's newest landing of any
+    scope (`similar`, thin: the same tree is copied), else `bound` - 0 s, unpriced, named."""
+    waves = lambda k, w: -(-int(k) // max(1, int(w or 1)))                      # noqa: E731
+    other = None
+    for r in green_recs(logs):                                                  # newest first
+        if r.get("box") != box:
+            continue
+        got = ({sc: e.get("landing") for sc, e in (r.get("scopes") or {}).items() if isinstance(e, dict)}
+               if r.get("mode") == "redarm" else r.get("landings") if isinstance(r.get("landings"), dict) else {})
+        for sc, ld in got.items():
+            if not (isinstance(ld, dict) and is_num(ld.get("seconds")) and is_num(ld.get("plants")) and ld["plants"] > 0):
+                continue
+            per, date = ld["seconds"] / waves(ld["plants"], ld.get("workers")), str(r.get("ts") or "")[:10]
+            if sc == name:
+                return Est(per * waves(n, workers), "own", f"last landing of {name} on {box} ({date})", "", box, date)
+            other = other or Est(per * waves(n, workers), "similar", f"last landing of {sc} on {box} ({date})",
+                                 f"no landing of {name} on record", box, date)
+    return other or Est(0.0, "bound", f"no landing on record on {box}", f"a landing of {n} plant(s) unpriced", box, "")
+
+
+def owed_price(man, logs, box, owed):
+    """`--redarm --moved --eta`'s line for the owed arms (§14.5 (3)), in §14.3's estimate format: each plant at its own
+    last arm on this box (`plant_arms`, M1-T78's basis); one with none at its scope's mean plant arm - a thin basis."""
+    secs, thin, n = 0.0, 0, owed_count(owed)
+    for name, d in owed.items():
+        own, _seen = plant_arms(logs, box, name)
+        mean = sum(own.values()) / len(own) if own else 0.0
+        secs += sum(own.get(i, mean) for i in d)
+        thin += sum(1 for i in d if i not in own)
+    return (f"arm owed: {n} plant(s) · ~{duration_text(secs)} — " + (f"thin basis: the scope's mean plant arm on {box} "
+            f"({thin} of {n} with no seconds of its own on record)" if thin else f"basis: each plant's last arm on {box}"))
+
+
+def refuse_owed(man, root, task, exempt=False, box=None):
+    """A claim at the complete tier (the phase-closing V's, a `TR<n>`'s) refuses while an arm is owed on this box
+    (§14.5 (4)), each named - nothing runs; a measuring run or an estimate is no claim (`exempt`)."""
+    box = box or this_box()
+    owed = {} if exempt else owed_arms(man, logs_of(man, Path(root)), box)
+    if owed:
+        raise Refused(f"{owed_count(owed)} arms owed — python3 tools/pb/verify.py --redarm --moved --task {task}",
+                      lines=[f"{n} · plant {i} · arm owed by {t}" for n, d in sorted(owed.items()) for i, t in sorted(d.items())])
 
 
 def redarm_eta(man, a, root, task, jobs, box=None):
@@ -10924,24 +12775,25 @@ def redarm_eta(man, a, root, task, jobs, box=None):
     box, logs = box or this_box(), logs_of(man, root)
     if a.moved:
         plan = sweep_plan(man, root, box, logs)
-        lines, fails, n = [], [], {"run": 0, "read": 0, "secs": 0.0, "unknown": 0}
+        lines, fails, n = [], [], {"run": 0, "read": 0, "secs": 0.0, "ests": []}
         for p in plan:
             if not p["moved"]:
                 lines.append(p["line"])
                 fails += [p["fail"]] if p["fail"] else []
                 n["read"] += len(p["vouch"])
                 continue
-            c = campaign_eta(man, p["name"], root, jobs, box, logs, "auto")
+            c = campaign_eta(man, p["name"], root, jobs, box, logs, "auto", force=set(p["owed"]) - p["unlanded"],
+                             landing=True)
             lines.append(c["line"])
             for k in n:
                 n[k] += c[k]
-        return result(eta_line(n["run"], n["read"], n["secs"], n["unknown"], box, "redarm --moved", jobs),
-                      failures=fails, lines=lines, eta=dict(n, seconds=round(n["secs"], 3)))
+        lines += [owed_price(man, logs, box, {p["name"]: p["owed"] for p in plan if p["owed"]})] * any(p["owed"] for p in plan)
+        return result(eta_line(n["run"], n["read"], n["secs"], n["ests"], box, "redarm --moved", jobs),
+                      failures=fails, lines=lines, eta=eta_data(n["run"], n["read"], n["secs"], n["ests"], box))
     redarm_gate(man, a.redarm, root, box)
-    c = campaign_eta(man, a.redarm, root, jobs, box, logs, "fresh" if a.with_clean else "record")
-    return result(eta_line(c["run"], c["read"], c["secs"], c["unknown"], box, "redarm", jobs), lines=[c["line"]],
-                  nogo=c["nogo"], eta={"run": c["run"], "read": c["read"], "seconds": round(c["secs"], 3),
-                                       "unknown": c["unknown"]})
+    c = campaign_eta(man, a.redarm, root, jobs, box, logs, "fresh" if a.with_clean else "record", landing=True)
+    return result(eta_line(c["run"], c["read"], c["secs"], c["ests"], box, "redarm", jobs), lines=[c["line"]],
+                  nogo=c["nogo"], eta=eta_data(c["run"], c["read"], c["secs"], c["ests"], box))
 
 
 def task_of(a):
@@ -10976,7 +12828,7 @@ def changed_run(man, root, task, jobs, base=None, box=None, git=git_out, visible
     if not [n for n in chosen if n in bl or ("placeholder" not in man["scopes"][n] and not owed_on(man["scopes"][n], box)
                                             and not manual_of(man["scopes"][n]))]:
         if eta:
-            return result(eta_line(0, 0, 0.0, 0, box, "changed", jobs), lines=[f"{n}  not run ({g})" for n, g in not_run])
+            return result(eta_line(0, 0, 0.0, [], box, "changed", jobs), lines=[f"{n}  not run ({g})" for n, g in not_run])
         return result(f"verify: 0 passed, 0 failed, 0 skipped · 0 scopes chosen · {len(not_run)} not impacted · "
                       f"mode changed · box {box}",
                       lines=[f"{n}  NOT RUN ({g})" for n, g in not_run],
@@ -10993,21 +12845,26 @@ def loop_hook(man, root, task, jobs, manifest, sha=None, tier="changed"):
     git. The fields: `base` (the line's text - whose start, or the commit), `touched` (the task's own files,
     added / modified / deleted), `loop_seconds` so far (this read; `run_scopes` adds the hook's) and `proven`
     (each scope the red-arm proof spared, filled by the hook before the record is written)."""
-    t0, proven = time.monotonic(), {}
+    t0, proven, owed, unlanded, landings = time.monotonic(), {}, {}, {}, {}
     if sha:
         hook = lambda fresh=None: loop_checks(man, root, task, jobs, this_box(), manifest, sha,  # noqa: E731
-                                              proven=proven, fresh=fresh, tier=tier)
+                                              proven=proven, fresh=fresh, tier=tier, owed=owed, unlanded=unlanded,
+                                              landings=landings)
         line, touched = f"base: commit {sha[:12]}", touched_git(root, sha)
         hook.mchanges = lambda: manifest_changes(man, root, manifest, sha)      # what --eta reads (M1-T68)
+        hook.changed = lambda: changed_paths(root, sha)                         # M1-D45: the plants it touches
     else:
         lb = loop_base(man, root, task, manifest)
         hook = lambda fresh=None: loop_checks(man, root, task, jobs, this_box(), manifest,  # noqa: E731
                                               changed=lb["changed"], mchanges=lb["mchanges"], label=lb["label"],
-                                              proven=proven, fresh=fresh, tier=tier)
+                                              proven=proven, fresh=fresh, tier=tier, owed=owed, unlanded=unlanded,
+                                              landings=landings)
         line, touched = lb["line"], lb["touched"]
         hook.mchanges = lambda: lb["mchanges"]
+        hook.changed = lambda: lb["changed"]
+    hook.tier = tier
     fields = {"base": line[len("base: "):], "touched": touched, "loop_seconds": round(time.monotonic() - t0, 3),
-              "proven": proven}
+              "proven": proven, "arm_owed": owed, "arm_owed_unlanded": unlanded, "landings": landings}
     return hook, " \u00b7 " + line, fields
 
 
@@ -11163,6 +13020,7 @@ def run_call(man, a, root, manifest):
     names = list(man["scopes"])
     force, mk = a.force or a.measure, ({"kind": "measure"} if a.measure else {})   # N-18: a measuring re-run runs all
     if a.all:
+        refuse_owed(man, root, task, a.measure or a.eta)                     # §14.5 (4): the complete tier, no arm owed
         phase = phase_starts(man, root, a.phase, task) if a.phase else None     # refused before anything runs
         hook, tail, fields = loop_hook(man, root, task, jobs, manifest, tier="complete")
         if phase is not None:
@@ -11181,8 +13039,9 @@ def run_call(man, a, root, manifest):
             raise CallError(f"--case takes exactly one scope (scopes with cases: {', '.join(with_case) or 'none'})")
         if chosen[0] not in man["scopes"]:
             raise Refused(f"no scope {chosen[0]!r} - `list` shows them")
-        if not ID_RE.match(a.case):
-            raise Refused(f"--case `{a.case}` has a space or a shell character")
+        if not CASE_RE.match(a.case):
+            raise Refused(f"--case `{a.case}` is no case: an id or a file (no space, no shell character), or "
+                          f"`<file>:<line>` - the line digits >= 1, at the very end")
         return run_scopes(man, chosen, root, task, jobs, case=a.case, mode="case", reuse=not force, extra=mk, **ek)
     unknown = [n for n in a.scopes if n not in man["scopes"]]
     if unknown:
@@ -11296,8 +13155,9 @@ def cmd_list(man, root=None, box=None):
             continue
         form = (f"placeholder until {s['placeholder']}" if "placeholder" in s else "cases from `cases_cmd`"
                 if "cases_cmd" in s else f"{len(s['cases'])} case(s)" if "cases" in s else "1 command")
-        cased = [f"{p['id']}: case {p['case']}" + ("" if not isinstance(s.get("cases"), (list, dict)) or p["case"]
-                                                   in s["cases"] else " - not one of its cases: its arm is an ERROR")
+        cased = [f"{p['id']}: case {p['case']}" + (f" {plant_args(p)}" if plant_args(p) else "")
+                 + ("" if not isinstance(s.get("cases"), (list, dict)) or p["case"]
+                    in s["cases"] else " - not one of its cases: its arm is an ERROR")
                  for p in s.get("plants") or [] if "case" in p]
         more = [f for f, on in ((f"paths {len(s.get('paths', []))}", s.get("paths")),
                                 (f"plants {len(s.get('plants', []))}" + (f" ({'; '.join(cased)})" if cased else ""),
@@ -11306,6 +13166,7 @@ def cmd_list(man, root=None, box=None):
                                 (f"box {s.get('box')}", s.get("box")), ("exclusive", s.get("exclusive")), ("rerun", s.get("rerun")),
                                 (f"manual {manual_of(s)}", manual_of(s)),
                                 (f"arms_at_once {s.get('arms_at_once')}", s.get("arms_at_once")),
+                                (f"holds {s.get('holds')}", s.get("holds")),
                                 ("outside", s.get("outside")),
                                 (f"free_ports {s.get('free_ports')}", s.get("free_ports")),
                                 (f"needs {len(s.get('needs') or [])}", s.get("needs"))) if on]
@@ -11434,10 +13295,10 @@ def budget_lines(man, box, rows):
     band, ref, base = float(bb.get("band_pct") or 0) / 100.0, int(bb["at_cases"]), float(bb["base_s"])
     k, src = norm_k(man, box, bb.get("cpus") or (rows[-1].get("cpus") if rows else None))
     scope = bud.get("cases_scope")
-    out = [f"{box or '?':<8} {len(rows)} loops · budget E = {base:g} s + {per:g} s/case x (cases - {ref}) at an idle box"
+    out = [f"{box or '?':<8} {len(rows)} loops · budget E = {duration_text(base)} + {per:g} s/case x (cases - {ref}) at an idle box"
            f" · seconds normalised by (1 + k x load / cpus), k {k:g} ({src}) · band +/-{band * 100:.0f} % · stated for"
            f" load <= cpus" + (f" · {bb['measured']}" if bb.get("measured") else ""),
-           f"{'':<8} {'task':<16}{'obs':>8}{'norm':>8}{'E':>8}{'delta':>8}{'load':>7}{'cases':>7}"]
+           f"{'':<8} {'task':<16}{'obs':>10}{'norm':>10}{'E':>10}{'delta':>8}{'load':>7}{'cases':>7}"]
     over, blind, oor = [], [], []
     few = lambda what, ns: f" · {what} {', '.join(ns[:2])}{f' +{len(ns) - 2}' if len(ns) > 2 else ''}" if ns else ""  # noqa: E731
     want = len(man.get("scopes") or {}) + bool(man.get("smoke"))
@@ -11464,8 +13325,8 @@ def budget_lines(man, box, rows):
         elif abs(val - exp) > band * exp:
             over.append(f"{r.get('task')} {delta:+.0f} %")
             mark = "  OVER BAND"
-        out.append(f"{'':<8} {str(r.get('task')):<16}{obs:>8.1f}{(norm if norm is not None else float('nan')):>8.1f}"
-                   f"{exp:>8.1f}{delta:>+7.1f}%"
+        out.append(f"{'':<8} {str(r.get('task')):<16}{duration_text(obs):>10}{duration_text(norm if norm is not None else float('nan')):>10}"
+                   f"{duration_text(exp):>10}{delta:>+7.1f}%"
                    f"{(load if is_num(load) else float('nan')):>7.2f}{cases:>7}{mark}")
     out.append(f"{'':<8} over band: {', '.join(over) or 'none'} · out of range: {', '.join(oor) or 'none'}"
                + (f" · NO LOAD SAMPLE: {len(blind)} of {len(rows)} ({', '.join(blind[:3])}"
@@ -11496,8 +13357,8 @@ def run_line(box, r, f, man, budget):
     read, stood = read_of(r)
     state = (f"not counted: read {len(read)} of {stood} scopes" if read else "not counted: no load sample" if f is None
              else f"not counted: load {load} > {cpus} cpus" if not counted(r, f, man) else "OVER" if norm > budget else "under")
-    return (f"{box}: {str(r.get('task')):<14} {r.get('ts')} · {raw:.2f} s raw · "
-            + (f"{norm:.2f} s idle" if norm is not None else "idle n/a") + f" · budget {budget:g} s - {state}"
+    return (f"{box}: {str(r.get('task')):<14} {r.get('ts')} · {duration_text(raw)} raw · "
+            + (f"{duration_text(norm)} idle" if norm is not None else "idle n/a") + f" · budget {duration_text(budget)} - {state}"
             + (" · kind measure" if r.get("kind") == "measure" else ""))
 
 
@@ -11523,14 +13384,14 @@ def tier_of(r):
 
 
 def tier_line(recs):
-    """`tiers: smoke <n> run(s) <s> s · complete ...` - each tier's runs and seconds (the scopes' and the loop's, each
+    """`tiers: smoke <n> run(s) <duration> · complete ...` - each tier's runs and seconds (the scopes' and the loop's, each
     second once), and how many records carry the field; the keep test of DEC-1 reads the tests' share per tier."""
     got = {}
     for r in recs:
         g = got.setdefault(tier_of(r), [0, 0.0])
         g[0], g[1] = g[0] + 1, g[1] + loop_total(r)
     named = sum(1 for r in recs if r.get("tier") in ("smoke", "complete", "changed"))
-    return ("tiers: " + " · ".join(f"{k} {got[k][0]} run(s) {got[k][1]:.2f} s" for k in ("smoke", "complete", "changed")
+    return ("tiers: " + " · ".join(f"{k} {got[k][0]} run(s) {duration_text(got[k][1])}" for k in ("smoke", "complete", "changed")
                                    if k in got)
             + f" ({named} of {len(recs)} record(s) name their tier, the rest read from their mode)"), got
 
@@ -11595,8 +13456,9 @@ def cmd_report(man, root, since=None, budget=None):
                                    + f" · claim {claim[t].get('verdict')} ({claim[t].get('mode')})"
                                    for t, rs in by_task.items() if t in looped]
     lines.append(f"({len(by_task) - len(looped)} further task label(s) ran scoped, case or redarm runs only - each "
-                 "read on its first run)")
-    first = {t: claim[t].get("verdict") == "GO" for t in by_task}
+                 "counted at their first record)")
+    aline, charged = arms_line(man, root, recs)              # item 10: §14.5 (6), (7)
+    first = {t: claim[t].get("verdict") == "GO" and t not in charged for t in by_task}
     groups = {}
     for t, rs in by_task.items():
         if claim[t].get("type") or claim[t].get("model"):
@@ -11635,11 +13497,11 @@ def cmd_report(man, root, since=None, budget=None):
                         per_scope[name][1].append(raw * f)
         med = statistics.median(loop_total(r) for r, _f in timed) if timed else None   # the scopes and the loop, once
         nmed = statistics.median(loop_total(r) * f for r, f in idle) if idle else None
-        raw_t = f"{med:.2f} s" if med is not None else "n/a"
-        medians.append(f"{box} {raw_t}" + (f" ({nmed:.2f} s idle)" if nmed is not None else " (idle n/a)"))
+        raw_t = duration_text(med) if med is not None else "n/a"
+        medians.append(f"{box} {raw_t}" + (f" ({duration_text(nmed)} idle)" if nmed is not None else " (idle n/a)"))
         k, src = norm_k(man, box, loop_cpus(rows[-1], man))
         lines.append(f"{box}: at an idle box, seconds / (1 + k x load / cpus), k {k:g} ({src}): median "
-                     + (f"{nmed:.2f} s over {len(idle)} counted complete loop(s), raw {raw_t}" if idle
+                     + (f"{duration_text(nmed)} over {len(idle)} counted complete loop(s), raw {raw_t}" if idle
                         else f"n/a - no complete loop counted, raw {raw_t}")
                      + (f" · read {len(read)} (a pass or a known red read, never counted: --all --force is the "
                         "budget's loop)" if read else "")
@@ -11648,19 +13510,19 @@ def cmd_report(man, root, since=None, budget=None):
                         + ")" if oor else "")
                      + (f" · NO LOAD SAMPLE {[f for _r, f in timed].count(None)} of {len(rows)} (never counted)"
                         if any(f is None for _r, f in timed) else "")
-                     + (f" · against the --budget {budget:g} s: raw "
+                     + (f" · against the --budget {duration_text(budget)}: raw "
                         + ("n/a" if med is None else 'OVER' if med > budget else 'under') + ", idle "
                         + ("n/a" if nmed is None else 'OVER' if nmed > budget else 'under') if budget is not None else ""))
         if budget is not None:                       # N-17: each run printed against the budget, raw and normalised
             lines += [run_line(box, r, f, man, budget) for r, f in zip(rows, fs)]
         billed = [float(r["loop_seconds"]) for r, _f in timed if is_num(r.get("loop_seconds"))]
         if billed:
-            lines.append(f"{box}: the loop's plants and flags, median {statistics.median(billed):.2f} s over {len(billed)} "
+            lines.append(f"{box}: the loop's plants and flags, median {duration_text(statistics.median(billed))} over {len(billed)} "
                          f"complete loop(s) - counted in the median and the TR line")
         slow = sorted(((statistics.median(v[0]), k_, v[1]) for k_, v in per_scope.items()), reverse=True)
         if slow:
             lines.append(f"{box}: slowest scopes (median over {len(timed)} complete loops, idle over {len(idle)}): "
-                         + " · ".join(f"{k_} {m:.2f} s" + (f" ({statistics.median(n):.2f} s idle)" if n else "")
+                         + " · ".join(f"{k_} {duration_text(m)}" + (f" ({duration_text(statistics.median(n))} idle)" if n else "")
                                       for m, k_, n in slow[:5]))
         if man.get("budget") and "budget" not in top_errors(man):      # a bad budget: its NOT RUN line above
             lines += budget_lines(man, box, rows)
@@ -11677,9 +13539,9 @@ def cmd_report(man, root, since=None, budget=None):
         if tmed > budget:
             trs.append(box)
             own = statistics.median(loop_total(r) - float(r.get("seconds", 0)) for r, _f in last)
-            lines.append(f"TR: the last {len(last)} counted complete loop(s) on {box} take {tmed:.2f} s at an idle box "
-                         f"(median; raw {statistics.median(loop_total(r) for r, _f in last):.2f} s, the loop's own "
-                         f"{own:.2f} s in it) - over the --budget {budget:g} s: a TR fires (§4 Rule 4)")
+            lines.append(f"TR: the last {len(last)} counted complete loop(s) on {box} take {duration_text(tmed)} at an idle box "
+                         f"(median; raw {duration_text(statistics.median(loop_total(r) for r, _f in last))}, the loop's own "
+                         f"{duration_text(own)} in it) - over the --budget {duration_text(budget)}: a TR fires (§4 Rule 4)")
     kept = [r for r in recs if isinstance(r.get("not_rerun"), dict) and r["not_rerun"]]
     n_kept = sum(len(r["not_rerun"]) for r in kept)
     if kept:
@@ -11697,13 +13559,13 @@ def cmd_report(man, root, since=None, budget=None):
                       "records them") + f" - {len(unbilled)} complete loop(s) read as 0")
     measured = [r for r in recs if r.get("kind") == "measure"]
     if measured:
-        lines.append(f"measure: {len(measured)} run(s), {sum(loop_total(r) for r in measured):.2f} s - a test-time pass's "
+        lines.append(f"measure: {len(measured)} run(s), {duration_text(sum(loop_total(r) for r in measured))} - a test-time pass's "
                      f"own re-runs (`kind: measure`, N-18), {sum(r.get('mode') == 'all' for r in measured)} complete "
                      "loop(s) among them: in the medians, never a redundant loop")
     n_loop = sum(r.get("mode") in ("all", "changed") for r in recs)
     n_read = sum(1 for r in loops if read_of(r)[0])
     tline, tiers = tier_line(recs)
-    lines.append(tline)
+    lines += [tline, aline]
     counts = (f"report: {len(recs)} runs · {foreign} foreign · {len(loops)} complete loops · "
               f"{sum(r.get('mode') == 'changed' for r in recs)} changed · {len(by_task)} task label(s) · loops per "
               f"task {n_loop / (sum(1 for t in looped if any(r.get('mode') in ('all', 'changed') for r in by_task[t])) or 1):.2f} · redundant {len(redundant)} · first-try "
@@ -11711,7 +13573,7 @@ def cmd_report(man, root, since=None, budget=None):
               + (f" · measure {len(measured)}" if measured else "")
               + (f" · read loops {n_read} (not counted)" if n_read else "")
               + f" · median complete loop {' · '.join(medians) or 'n/a'}"
-              + (f" · TR {', '.join(trs) or 'none'} (budget {budget:g} s)" if budget is not None else ""))
+              + (f" · TR {', '.join(trs) or 'none'} (budget {duration_text(budget)})" if budget is not None else ""))
     return result(counts, lines=lines, redundant=len(redundant), loops=len(loops), first_try=sum(first.values()),
                   tasks=len(first), tr=trs, foreign=foreign, measure=len(measured), read_loops=n_read, tiers={k: {"runs": v[0], "seconds": round(v[1], 3)}
                                                                     for k, v in tiers.items()})
@@ -11806,6 +13668,11 @@ if kind == "ls":
 if kind == "deny":
     words, body = open(args[0], encoding="utf-8").read().split(), open(args[1], encoding="utf-8").read()
     kind, tag = ("nogo" if any(w in body for w in words) else "go"), args[1]
+if kind == "pw":                        # MV-31: Playwright's `<file>[:<line>]` - each row of the file one test, a line its row
+    spec, line = (args[0].rsplit(":", 1) + [""])[:2] if ":" in args[0] else (args[0], "")
+    rows = [r for r in open(spec, encoding="utf-8").read().splitlines() if r.strip()]
+    n, tag = (len(rows) if not line else int(1 <= int(line) <= len(rows))), "pw:" + args[0]
+    pw = ("  %d passed (0.1s)" % n, 0) if n else ("Error: No tests found.", 1)
 if kind == "sleep":
     open("sleep.pid", "w").write(str(os.getpid()))
 if kind in ("trace", "sleep"):
@@ -11827,19 +13694,31 @@ if kind == "sigint":                    # what this command was handed for SIGIN
     kind = "nogo" if signal.getsignal(signal.SIGINT) == signal.SIG_IGN else "go"
 if kind == "pbpy":                      # the harness's interpreter and the fault handler reach every command (L-111)
     kind = "go" if os.path.isfile(os.environ.get("PB_PYTHON", "")) and os.environ.get("PYTHONFAULTHANDLER") == "1" else "nogo"
+def same_tree(told, tree):             # an absolute path resolving to `tree`, never a text compare: the runner resolves its
+    return bool(told) and os.path.isabs(told) and \
+        os.path.normcase(os.path.realpath(told)) == os.path.normcase(os.path.realpath(tree))   # root, the caller may name an 8.3 form (MV-11)
 if kind == "srcroot":                   # args: the source tree, then `copy` (this command runs elsewhere), then a file that must not read BUG (L-42)
-    ok = os.environ.get("PB_SRC_ROOT") == args[0]
+    ok = same_tree(os.environ.get("PB_SRC_ROOT"), args[0])
     if len(args) > 1 and args[1] == "copy":
         ok = ok and os.path.realpath(os.getcwd()) != os.path.realpath(args[0])
     if len(args) > 2:
         ok = ok and "BUG" not in open(args[2], encoding="utf-8").read()
     kind = "go" if ok else "nogo"
 if kind == "bugif":                     # a plant's command: BUG in the file only where it is told the source tree (L-42)
-    if os.environ.get("PB_SRC_ROOT") == args[0]:
+    if same_tree(os.environ.get("PB_SRC_ROOT"), args[0]):
         open(args[1], "w", encoding="utf-8").write("BUG")
     kind = "go"
 if kind == "threads":                   # an arm's thread share reaches its commands (census L-47)
     kind = "go" if os.environ.get("OMP_NUM_THREADS") == args[0] and "BUG" not in open(args[1], encoding="utf-8").read() else "nogo"
+if kind == "only":                      # MV-32: files as sections - `--only <f>` a strict filter (a name it lacks is red),
+    cut = next((k for k, a in enumerate(args) if a.startswith("--only")), len(args))      # `--only-lax <f>` a lax one
+    files, flag, picked = args[:cut], (args[cut] if cut < len(args) else ""), args[cut + 1:]
+    if flag == "--only" and any(f not in files for f in picked):
+        kind = "nogo"
+    else:
+        seen = [f for f in files if not flag or f in picked]
+        bad = sum("BUG" in open(f, encoding="utf-8").read() for f in seen)
+        kind, counted = "counted", (len(seen) - bad, bad)
 if kind == "check":
     if len(args) > 1:
         meet()
@@ -11847,10 +13726,15 @@ if kind == "check":
     kind = "nogo" if "BUG" in open(args[0], encoding="utf-8").read() else "go"
 if kind == "exit":
     text, rc = "", int(args[0])
+elif kind == "pw":
+    text, rc = pw
 elif kind == "verdict":
     text, rc = ("\n".join(args[1:]) + "\n=== %s ===" % args[0]), (0 if args[0] == "GO" else 1)
 elif kind == "count":
     text, rc = "checked: %s repositories\n=== GO ===" % args[0], 0
+elif kind == "counted":                 # a counts line, then GO while nothing failed - zero checks included
+    text, rc = ("%d passed, %d failed, 0 skipped\n=== %s ===" % (counted[0], counted[1], "NO-GO: %d check(s) failed"
+                                                                  % counted[1] if counted[1] else "GO")), int(bool(counted[1]))
 else:
     text, rc = {"nogo": ("checks=1 failed=1\nFAIL planted\n=== NO-GO: 1 check(s) failed ===", 1),
                 "lie": ("checks=1 failed=1\n=== GO ===", 1),
@@ -11891,6 +13775,99 @@ def walk_fixture(files, ignored, holds):
     return {k: v for k, v in files.items() if k not in drop}, set(ignored) - drop
 
 
+# MV-8's fixture (M0-D71): a service in a process group of its own (launch.py's way), serving on <argv 1> after writing its
+# pid to <argv 2>; it ends by itself after 60 s, so a broken teardown under a red arm leaves nothing for long.
+D71_SERVE = ('import http.server as h, os, pathlib, sys, threading; pathlib.Path(sys.argv[2]).write_text(str(os.getpid())); '
+             'threading.Timer(60, os._exit, (0,)).start(); '
+             'h.test(HandlerClass=h.SimpleHTTPRequestHandler, port=int(sys.argv[1]), bind="127.0.0.1")')
+# The scope's command: `launch.py start <argv 1>` (which exits once its service is ready), its exit code written to
+# `<argv 1>.booted`, then a hang its timeout ends - the shape of a check that serves the build and never reaches its finally.
+D71_BOOT = ('import subprocess, sys, time\n'
+            't = time.monotonic()\n'
+            'r = subprocess.run([sys.executable, "launch.py", "start", sys.argv[1], "--manifest", "d71.launch.json", '
+            '"--task", "T9"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n'
+            'open(sys.argv[1] + ".booted", "w").write("%d %.2f" % (r.returncode, time.monotonic() - t))\n'
+            'time.sleep(60)\n')
+D71_FILTER = "if args.same_run and entry and entry.get('run') != run:"   # launch.py's own line (M1-T103), planted out below
+
+
+def d71_case(tmp, run_, check, plant_, swap_):
+    """MV-8 (M0-D71) - a scope whose command starts a server through launch.py and hangs: at its timeout the runner kills
+    the command's tree, which the server is not in, then runs the scope's `teardown` (`launch.py stop <svc> --same-run`),
+    which stops the server that command started and leaves alone one another run started. Two plants: launch.py's run
+    filter dropped (a third scope tears down through that copy: the other run's server it names is stopped), in the
+    clean run itself; then the teardown never run (the timed-out command's server still holds its port)."""
+    real = Path(__file__).resolve().with_name("launch.py")
+    if not real.is_file():
+        check("MV-8: launch.py beside the runner, to serve the timed-out scope's fixture", False, str(real))
+        return
+    src = real.read_text(encoding="utf-8")
+    planted = src.replace(D71_FILTER, "if False:")
+    (tmp / "launch.py").write_text(src, encoding="utf-8")
+    (tmp / "launch_planted.py").write_text(planted, encoding="utf-8")
+    (tmp / "d71_boot.py").write_text(D71_BOOT, encoding="utf-8")
+    names, ports = ("own", "other", "spill"), {}
+    for n in names:
+        with socket.socket() as s_:
+            s_.bind(("127.0.0.1", 0))
+            ports[n] = s_.getsockname()[1]
+    (tmp / "d71.launch.json").write_text(json.dumps({"root": str(tmp), "pid_file": "d71.pids.json", "logs_dir": "logs",
+                                                     "services": {n: {"cmd": [sys.executable, "-c", D71_SERVE, str(ports[n]),
+                                                                              str(tmp / f"{n}.pid")],
+                                                                      "port": ports[n], "deadline_s": 20} for n in names}}),
+                                         encoding="utf-8")
+    secs = 6 if os.name == "nt" else 3                   # `launch.py start` is ready well inside it (`.booted` says how fast)
+    scopes = {n: {"cmd": f"{{python}} -S d71_boot.py {n}", "timeout_s": secs,
+                  "teardown": f"{{python}} -S {'launch_planted' if n == 'spill' else 'launch'}.py stop {n} --same-run "
+                              f"--manifest d71.launch.json"} for n in names}
+
+    def launch(*args, run=None):
+        env = {k: v for k, v in os.environ.items() if k != RUN_ENV}
+        if run:
+            env[RUN_ENV] = run
+        return subprocess.run([sys.executable, "launch.py", *args, "--manifest", "d71.launch.json", "--task", "T9"],
+                              cwd=str(tmp), env=env, stdin=subprocess.DEVNULL, capture_output=True, timeout=120)
+
+    def held(port, want, wait=5.0):                      # the port reads `want` (held or free) within `wait` seconds
+        end = time.monotonic() + wait
+        while port_open(port) != want and time.monotonic() < end:
+            time.sleep(0.1)
+        return port_open(port) == want
+
+    def booted():                                        # `start`'s exit code and seconds, as the own scope's command saw them
+        f = tmp / "own.booted"
+        return f.read_text().split() if f.is_file() else ["none", "-"]
+
+    def records():
+        f = tmp / "d71.pids.json"
+        return json.loads(f.read_text(encoding="utf-8") or "{}") if f.is_file() else {}
+
+    try:
+        up = launch("start", "other", "spill", run="another-run")   # another run's two stacks, up before the scopes start
+        rc, out = run_(scopes, "--all", "-j", "3")
+        log = (tmp / "logs" / "T9.own.log").read_text(encoding="utf-8") if (tmp / "logs" / "T9.own.log").is_file() else ""
+        code, took = booted()
+        check(f"MV-8: a scope that serves through launch.py and hangs - its command started the server (`start` exit 0, "
+              f"{took} s), then was killed at its timeout ({secs} s), and its teardown ran (exit 0)",
+              up.returncode == 0 and code == "0" and rc == 1 and f"timed out after {secs} s" in out
+              and "exit=timeout" in log and "own (teardown) · exit=0" in log,
+              f"others up {up.returncode}, own booted {code}, rc {rc}: {out[-300:]} | {log[-400:]}")
+        check("MV-8: ... the port of the server it started reads free after the run, its record dropped",
+              held(ports["own"], False) and "own" not in records())
+        check("MV-8: ... a server another run started is never touched: its port still held, its record kept",
+              held(ports["other"], True, 0) and "other" in records())
+        plant_("MV-8 `same_run_ignored`: launch.py's `--same-run` stops any recorded entry - red, the other run's server "
+               "that scope names is stopped", planted != src and held(ports["spill"], False) and "spill" not in records())
+        launch("stop", *names)
+
+        swap_("teardown", lambda *a, **k: "", lambda: run_({"own": scopes["own"]}, "--all"))
+        code, took = booted()
+        plant_("MV-8 `teardown_dropped`: the scope's teardown never run - red, the timed-out command's server still "
+               "holds its port", code == "0" and held(ports["own"], True, 0), f"own booted {code} in {took} s")
+    finally:
+        launch("stop", *names)
+
+
 def selftest_sections():
     """[(line, title)] of the selftest's `# -- <title>` markers, read from its own source: the units of its line (M1-T68)."""
     try:
@@ -11909,6 +13886,313 @@ def selftest_sections():
     return out
 
 
+SHARD_RE = re.compile(r"(\d+)/(\d+)")
+SHARD = None                                        # "k/n" while a shard of the selftest runs (the counts line names it)
+ONLY = None                                         # (the call, the sections picked, of how many) while `selftest --only` runs
+RUN = None                                          # the sections this run holds, named: None is all of them (M1-T110)
+SECTION_RE = re.compile(r"([A-Z][\w'-]*)(?: ·|:)(?: |$)")    # a section's name: the first word of its title, `G4 · …`, `M1-D22: …`
+
+
+def parse_shard(text):
+    """`--shard k/n` -> (k, n), 1 <= k <= n; raises CallError."""
+    m = SHARD_RE.fullmatch(text or "")
+    if not m or not 1 <= int(m.group(1)) <= int(m.group(2)):
+        raise CallError("--shard is <k>/<n> with 1 <= k <= n, e.g. `selftest --shard 2/4`")
+    return int(m.group(1)), int(m.group(2))
+
+
+def selftest_units(src, first):
+    """[(line, title, root)] of the top-level `# -- <title>` markers of `selftest`, read from its source `src` (its first line
+    is `first`). `root` is the index of the unit a section is dealt with: itself, or - where the next line reads
+    `# shard: joins <start of an earlier title>` - the unit that one is dealt with, for a section that reads the names or the
+    files an earlier one sets (M1-D31). A fourth element is the index of the unit its `joins` names, None where it has none -
+    the edge `selftest --only` follows (M1-T110)."""
+    pad = " " * next(len(ln) - len(ln.lstrip()) for ln in src if ln.lstrip().startswith("# -- A "))
+    units = []
+    for i, ln in enumerate(src):
+        m = re.match(pad + r"# -- (.+?)[\s-]*$", ln)
+        if not m:
+            continue
+        j = re.match(pad + r"# shard: joins (.+?)\s*$", src[i + 1]) if i + 1 < len(src) else None
+        hits = [u for u in units if j and u[1].startswith(j.group(1))]
+        if j and len(hits) != 1:
+            raise ValueError(f"selftest line {first + i}: `joins {j.group(1)}` names {len(hits)} earlier sections, not one")
+        units.append((first + i, m.group(1), hits[0][2] if j else len(units), units.index(hits[0]) if j else None))
+    return units
+
+
+def shard_deal(units, n):
+    """The shard (1..n) each unit is dealt to: the roots in order, root number r to shard r mod n + 1 - each section once."""
+    roots = sorted({u[2] for u in units})
+    return [roots.index(u[2]) % n + 1 for u in units]
+
+
+def shard_sections(units, n, k):
+    """The sections shard k of n holds, named - the ones whose first unit it is dealt: the sections its verdict reads (M1-T110)."""
+    deal = shard_deal(units, n)
+    return [nm for nm, idx, _r in selftest_map(units) if deal[idx[0]] == k]
+
+
+def selftest_body(src, first):
+    """(tree, the statements of the fixture's `with`) of `selftest`'s source, its line numbers the file's."""
+    tree = ast.parse("".join(src))
+    ast.increment_lineno(tree, first - 1)
+    return tree, next(s for s in tree.body[0].body if isinstance(s, ast.Try)).body[0].body
+
+
+def shard_keep(body, units, deal, k):
+    """The statements of `body` shard k runs: the setup before the first section, and the sections `deal` gives it."""
+    return [s for s in body if (lambda u: u == 0 or deal[u - 1] == k)(sum(1 for x in units if x[0] <= s.lineno))]
+
+
+def selftest_shard(progress, shard):
+    """`selftest --shard k/n`: the setup, and the sections dealt to shard k (shard_deal) - the function's own source, its other
+    top-level statements dropped before it is compiled, so each section runs once across the n shards and the line numbers its
+    progress line reads are the file's. Its counts line names the shard."""
+    global SHARD, RUN
+    k, n = shard
+    src, first = inspect.getsourcelines(selftest)
+    tree, body = selftest_body(src, first)
+    units = selftest_units(src, first)
+    body[:] = shard_keep(body, units, shard_deal(units, n), k)
+    ns = {}
+    exec(compile(tree, inspect.getsourcefile(selftest) or __file__, "exec"), globals(), ns)
+    SHARD, RUN = f"{k}/{n}", shard_sections(units, n, k)
+    try:
+        return ns["selftest"](progress)
+    finally:
+        SHARD, RUN = None, None
+
+
+def selftest_map(units):
+    """[(name, [unit indexes], [names it reads])] of the selftest's sections, in order, from its units (`selftest_units`):
+    a unit whose title opens with a name (`SECTION_RE`) starts a section, the unnamed units after it (a `# -- the cases:`
+    marker) belong to it; a name used twice takes a `'` the second time (`G2'`). What a section reads is the sections its
+    units' `joins` name, itself left out - the fixture it needs run before it (M1-T110). A unit before the first name is
+    a section the map lacks: ValueError, so it is the full selftest's NO-GO and never a section no `--only` can pick."""
+    sections, owner = [], []
+    for ln, title, _root, _target in units:
+        m = SECTION_RE.match(title)
+        if m:
+            name = m.group(1)
+            while name in {s[0] for s in sections}:
+                name += "'"
+            sections.append((name, []))
+        elif not sections:
+            raise ValueError(f"selftest line {ln}: `{title[:30]}` comes before the first named section - a section the map lacks")
+        sections[-1][1].append(len(owner))
+        owner.append(len(sections) - 1)
+    return [(name, idx, sorted({sections[owner[units[i][3]]][0] for i in idx if units[i][3] is not None} - {name},
+                               key=lambda n: [s[0] for s in sections].index(n))) for name, idx in sections]
+
+
+def selftest_plan():
+    """(units, the section map) of this runner's own selftest, read from its source."""
+    src, first = inspect.getsourcelines(selftest)
+    units = selftest_units(src, first)
+    return units, selftest_map(units)
+
+
+def selftest_picked(only, units=None, named=None):
+    """`selftest --only <a,b>` (M1-T110): (the sections it runs, in the selftest's order, their unit indexes) - the names
+    given and, followed to the end, the sections whose fixture each reads. A name that is no section, or no name at all, is a
+    wrong call: CallError, never a run of zero checks."""
+    if units is None or named is None:
+        units, named = selftest_plan()
+    reads = {nm: r for nm, _idx, r in named}
+    names = [n.strip() for n in str(only).split(",")]
+    bad = [n for n in names if n not in reads]
+    if bad:
+        raise CallError(f"--only {only}: {', '.join(repr(b) for b in bad)} is no section of the selftest - its sections: "
+                        f"{', '.join(reads)}")
+    todo, picked = list(names), set()
+    while todo:
+        n = todo.pop()
+        if n not in picked:
+            picked.add(n)
+            todo.extend(reads[n])
+    got = [(nm, idx) for nm, idx, _r in named if nm in picked]
+    return [nm for nm, _i in got], sorted(i for _n, idx in got for i in idx)
+
+
+def only_keep(body, units, keep):
+    """The statements of `body` that `selftest --only` runs: the setup before the first section, and the units in `keep`."""
+    return [s for s in body if (lambda u: u == 0 or (u - 1) in keep)(sum(1 for x in units if x[0] <= s.lineno))]
+
+
+def selftest_only(progress, only):
+    """`selftest --only <section>[,<section>]` (M1-T110): the setup, the sections named and the ones whose fixture they read -
+    the function's own source with the other sections dropped before it is compiled, as `--shard` does, so a section runs the
+    code the full selftest runs and its progress line reads the file's line numbers. Its counts line names the sections."""
+    global ONLY, RUN
+    units, named = selftest_plan()
+    names, keep = selftest_picked(only, units, named)
+    src, first = inspect.getsourcelines(selftest)
+    tree, body = selftest_body(src, first)
+    body[:] = only_keep(body, units, set(keep))
+    ns = {}
+    exec(compile(tree, inspect.getsourcefile(selftest) or __file__, "exec"), globals(), ns)
+    ONLY, RUN = (only, names, len(named)), names
+    try:
+        return ns["selftest"](progress)
+    finally:
+        ONLY, RUN = None, None
+
+
+# The pool (v13.1, MV-28, M1-T114; ported as logic from a project's build, never its file - its cut list named that
+# build's sections): `selftest` and `selftest --shard k/n` run the sections they hold as jobs side by side, each job a
+# `selftest --only <its sections> --json` child of this same file, its checks merged back in the selftest's order.
+SELFTEST_WORKERS = 4         # the cap: measured on the canonical's box, the wall's floor is its longest part (the red arms')
+SEQ_ENV = "PB_SELFTEST_SEQ"  # "1": the run's --json carries its checks in order, each with its section - the pool's children
+SHARE_ENV = "PB_SHARE"       # a command's share of the box: CPUs // the run's jobs (`run_share`); a caller's own value wins
+
+
+def run_share(jobs, env_add=None, cpus=None):
+    """`PB_SHARE` for the commands of a run at `jobs`: a red arm's own share (its `THREAD_VARS`, L-47) where it has one, else
+    the box's CPUs over the run's jobs, at least 1 - what a pool inside one of those commands may start at once."""
+    own = (env_add or {}).get(THREAD_VARS[0]) if THREAD_VARS else None
+    return str(own or max(1, (cpus or os.cpu_count() or 1) // max(1, int(jobs or 1))))
+
+
+def selftest_workers(jobs=None, env=None, cpus=None):
+    """How many jobs the pool runs at once: `-j` typed, else the share of the run that started this one (`PB_SHARE`), else
+    the box's CPUs - those two at most SELFTEST_WORKERS. 1 runs the selftest whole, in this process."""
+    env = os.environ if env is None else env
+    if jobs:
+        return max(1, int(jobs))
+    share = str(env.get(SHARE_ENV) or "")
+    return max(1, min(int(share) if share.isdigit() else (cpus or os.cpu_count() or 1), SELFTEST_WORKERS))
+
+
+def selftest_parts(named, held=None):
+    """[[section names]] - the sections a run holds (`held`; None: all) cut where no `joins` crosses: a section and the
+    sections it reads, followed both ways - the map `--only` and `--shard` read (`selftest_map`) - each part in the
+    selftest's order, the parts by their first section. A held section that reads one the run does not hold: ValueError."""
+    names = [nm for nm, _i, _r in named if held is None or nm in held]
+    top = {nm: nm for nm in names}
+
+    def root(x):
+        while top[x] != x:
+            x = top[x]
+        return x
+    for nm, _i, reads in named:
+        for r in reads if nm in top else ():
+            if r not in top:
+                raise ValueError(f"section {nm} reads {r}, which this run does not hold")
+            top[root(nm)] = root(r)
+    parts = {}
+    for nm in names:
+        parts.setdefault(root(nm), []).append(nm)
+    return list(parts.values())
+
+
+def pool_merge(order, rows):
+    """[[section, check]] - the jobs' checks (`rows`: each job's `seq`) in the selftest's order: by section (`order`, the
+    map's), each section's checks as its job ran them. A check with no section (the setup's) stays once, first."""
+    at = {nm: i for i, nm in enumerate(order)}
+    seq = [c for r in rows for c in r["seq"]]
+    head = [c for c in rows[0]["seq"] if c[0] is None] if rows else []
+    return head + sorted((c for c in seq if c[0] is not None), key=lambda c: at.get(c[0], len(at)))
+
+
+def pool_result(rows, held, workers, which="", seq=None):
+    """The pool's result from its jobs' rows: the checks merged (`pool_merge`), the plants summed, the failures in the
+    sections' order, a job with no verdict a failure of its own - its sections then ran no check, NO-GO - and the verdict
+    the serial run reads (`selftest_verdict`) over every section the run holds. `seq` (None: `PB_SELFTEST_SEQ`) puts the
+    merged checks in its data."""
+    _u, named = selftest_plan()
+    order = [nm for nm, _i, _r in named]
+    seq = pool_merge(order, rows)
+    ran = dict.fromkeys(held, 0)
+    for r in rows:
+        ran.update({k: v for k, v in (r.get("held") or {}).items() if k in ran})
+    failed = [f for r in rows for f in r["failures"]]
+    plants = [sum(r["plants"][0] for r in rows), sum(r["plants"][1] for r in rows)]
+    slow = max(rows, key=lambda r: r["seconds"]) if rows else None
+    counts = f"selftest{which}: checks={len(seq)} · failed={len(failed)} · plants={plants[1]}/{plants[0]} red"
+    lines = [f"selftest: {len(rows)} jobs on {workers} workers, the longest « {','.join(slow['names'])[:60]} » "
+             f"{duration_text(slow['seconds'])}"] if slow else []
+    out = result(counts, failures=failed, lines=lines, nogo=selftest_verdict(len(seq), failed, plants, ran))
+    if os.environ.get(SEQ_ENV) == "1" if seq is None else seq:
+        out["data"].update(seq=seq, held=ran)
+    return out
+
+
+def selftest_pool(progress, parts, workers, which="", show=True, keep=False):
+    """The pool: `parts` (`selftest_parts`) as jobs, the longest source first, at most `workers` at once, each `verify.py
+    selftest --only <its sections> --json` on this same file (a red arm's patched copy runs its own patch in each), its
+    share 1; the rows merged by `pool_result` (`keep`: the rows in its data too). A job that prints no verdict is a
+    failure, never a job left out."""
+    units, named = selftest_plan()
+    src, first = inspect.getsourcelines(selftest)
+    ends = [u[0] for u in units[1:]] + [first + len(src)]
+    span = {nm: sum(ends[i] - units[i][0] for i in idx) for nm, idx, _r in named}
+    jobs = sorted(parts, key=lambda p: -sum(span.get(nm, 0) for nm in p))
+    live = Live(len(jobs), {",".join(p): None for p in jobs}, workers, path=progress, head="selftest: ", show=show).begin()
+    procs, lock = [], threading.Lock()
+
+    def run(names):
+        label, t0 = ",".join(names), time.monotonic()
+        live.start(label)
+        with lock:
+            p = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "selftest", "--only", label, "--json"],
+                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, stdin=subprocess.DEVNULL,
+                                 env=dict(os.environ, **{SEQ_ENV: "1", SHARE_ENV: "1"}))
+            procs.append(p)
+        out, err = p.communicate()
+        live.end(label)
+        row = {"names": names, "seconds": time.monotonic() - t0}
+        with contextlib.suppress(ValueError, TypeError, KeyError, IndexError):
+            res = json.loads(next(x for x in reversed(out.decode("utf-8", "replace").splitlines()) if x.startswith("{")))
+            m = re.search(r"plants=(\d+)/(\d+) red", res["counts"])
+            return dict(row, seq=res["data"]["seq"], held=res["data"]["held"], plants=(int(m.group(2)), int(m.group(1))),
+                        failures=list(res["failures"]) or ([res["nogo"]] if res["nogo"] else []))
+        tail = (err.decode("utf-8", "replace").strip().splitlines() or ["no output"])[-1]
+        return dict(row, seq=[], held={}, plants=(0, 0),
+                    failures=[f"selftest job « {label[:60]} »: no verdict (exit {p.returncode}): {tail[-200:]}"])
+
+    try:
+        with ThreadPoolExecutor(max_workers=max(1, min(workers, len(jobs)))) as ex:
+            futs = {",".join(p): ex.submit(run, p) for p in jobs}
+            rows = [futs[",".join(p)].result() for p in parts]           # the rows in the selftest's order
+    finally:
+        live.finish()
+        for p in procs:
+            if p.poll() is None:
+                p.kill()
+    out = pool_result(rows, [nm for p in parts for nm in p], workers, which)
+    if keep:
+        out["data"]["rows"] = rows
+    return out
+
+
+def selftest_call(a):
+    """`selftest [--shard k/n | --only …] [-j N | --serial]`: `--only` runs its sections here, one process (the pool's own
+    child); the whole selftest and a shard run as a pool (`selftest_pool`) when more than one worker is theirs
+    (`selftest_workers`) and their sections hold more than one part - else whole, in this process, as before."""
+    progress = selftest_progress(a)
+    if a.only is not None:
+        return selftest_only(progress, a.only)
+    shard = parse_shard(a.shard) if a.shard else None
+    workers = 1 if a.serial else selftest_workers(a.jobs)
+    if workers > 1:
+        units, named = selftest_plan()
+        with contextlib.suppress(ValueError):
+            parts = selftest_parts(named, shard_sections(units, shard[1], shard[0]) if shard else None)
+            if len(parts) > 1:
+                return selftest_pool(progress, parts, workers, f" {shard[0]}/{shard[1]}" if shard else "")
+    return selftest_shard(progress, shard) if shard else selftest(progress)
+
+
+def selftest_verdict(n_checks, failed, plants, ran):
+    """The selftest's NO-GO reason, or None: zero checks, a failed check, a plant left green, or a section run that ran no
+    check - `ran` is {section: checks} of the sections this run holds; a section whose checks never run proves nothing."""
+    empty = [s for s, n in ran.items() if not n]
+    return ("zero checks ran" if not n_checks else f"{len(failed)} check(s) failed" if failed
+            else f"{plants[0] - plants[1]} plant(s) stayed green" if plants[1] != plants[0]
+            else f"section(s) {', '.join(empty)} ran no check" if empty else None)
+
+
 def selftest(progress=None):
     """A temp root and a fake command per scope: GO clean; every planted violation must redden on its OWN
     reason. Never touches the real logs, the real anchor or the tree it sits in. One line over its sections on a
@@ -11917,6 +14201,10 @@ def selftest(progress=None):
     global PROGRESS, SCRATCH_ROOT
     checks, failed, plants = [], [], [0, 0]           # plants: [planted, red]
     sections, at = selftest_sections(), [-1]
+    sx_units, sx_named = selftest_plan()
+    sx_lines = sorted((sx_units[i][0], nm) for nm, idx, _r in sx_named for i in idx)    # the section each line is in (M1-T110)
+    sx_held = {nm: 0 for nm, _i, _r in sx_named if RUN is None or nm in RUN}
+    sx_seq = [] if os.environ.get(SEQ_ENV) == "1" else None    # [section, check] in order: a pool's child hands it back
     live = Live(len(sections), {t_: None for _l, t_ in sections}, 1, path=progress, head="selftest: ").begin()
     saved_scratch = SCRATCH_ROOT
     saved = {k: os.environ.get(k) for k in ("PB_TASK", "PB_TRACE", "PB_BOX", "GIT_CEILING_DIRECTORIES") + THREAD_VARS}
@@ -11930,8 +14218,13 @@ def selftest(progress=None):
         if not ok:
             failed.append(f"{name}: {detail}" if detail else name)
         f = sys._getframe(1)                          # the section: the last marker above the line that called
-        while f is not None and f.f_code is not selftest.__code__:
+        while f is not None and f.f_code.co_name != "selftest":       # (a shard's is the same function, compiled again)
             f = f.f_back
+        mine = [nm for ln, nm in sx_lines if f is not None and ln <= f.f_lineno]
+        if mine and mine[-1] in sx_held:
+            sx_held[mine[-1]] += 1                        # a check counts to its section: one that ran none is NO-GO
+        if sx_seq is not None:
+            sx_seq.append([mine[-1] if mine else None, name])
         k = max([i for i, (ln, _t) in enumerate(sections) if f is not None and ln <= f.f_lineno] or [-1])
         if k > at[0]:
             if at[0] >= 0:
@@ -12003,6 +14296,8 @@ def selftest(progress=None):
             (tmp / "extra").mkdir()
             (tmp / "extra" / "doc.md").write_text("v1\n", encoding="utf-8")
             py, logs = "{python} -S {emit}", tmp / "logs"
+            have_git = shutil.which("git") is not None       # two names more than one section reads (M1-D31: set in the setup)
+            real_pp = plant_proofs
             base_top = {"logs_dir": "logs", "tree_extra": ["extra"], "vars": {"emit": ["emit.py"]}}
             rx = r"(?P<passed>\d+) passed, (?P<failed>\d+) failed"
             clean = {"a": {"cmd": f"{py} go"},
@@ -12111,6 +14406,7 @@ def selftest(progress=None):
                    not pool_overlap(1))
 
             # -- longest first (census L-32): the order the shared units are submitted in, never the order they are printed in
+            # shard: joins A ·
             with open(logs / "loop_times.jsonl", "a", encoding="utf-8") as fh:        # what this box last measured (injected)
                 fh.write(json.dumps({"ts": stamp(), "task": "LF", "mode": "all", "seconds": 9.1, "verdict": "GO", "tree": None,
                                      "box": "SELFBOX", "scopes": {"lf_short": {"verdict": "GO", "seconds": 0.1},
@@ -12132,6 +14428,72 @@ def selftest(progress=None):
             _rc, _out, order_m = swap_("schedule_order", lambda todo, _est: list(todo), lf_run)
             plant_("`R3_manifest_order`: the units submitted in manifest order again - red, the longest starts second",
                    order_m != ["lf_new", "lf_long", "lf_short"], order_m)
+
+            # -- `holds` (v13.1, MV-34; a project's M0-D27): two scopes holding one outside resource never run at once
+            # shard: joins A ·
+            meets = lambda a, b: a[1] < b[2] and b[1] < a[2]                             # noqa: E731
+
+            def hold_run(scopes, jobs, *extra, parties=2):
+                trace.write_text("", encoding="utf-8")
+                with meeting_held(parties):              # the units that may overlap meet: an overlap, never a sleep
+                    rc_, out_ = run_(scopes, "--all", "--force", "-j", str(jobs), *extra)
+                return rc_, out_, {x[0]: x for x in spans()}
+            hscopes = {"hd1": {"cmd": f"{py} trace hd1 0.1", "holds": "rig"},
+                       "hd2": {"cmd": f"{py} trace hd2 0.1", "holds": "rig"},
+                       "hdf": {"cmd": f"{py} trace hdf 0.1"}}
+            rc_h, out_h, th = hold_run(hscopes, 3)
+            check("`holds`: two scopes holding one resource never run at once, three jobs; the free scope runs beside one "
+                  "of them; GO", rc_h == 0 and set(th) == {"hd1", "hd2", "hdf"} and not meets(th["hd1"], th["hd2"])
+                  and (meets(th["hdf"], th["hd1"]) or meets(th["hdf"], th["hd2"])), (th, out_h[-300:]))
+            _rc, _out, thm = swap_("unit_holds", lambda u: None, lambda: hold_run(hscopes, 3, parties=3))  # all three meet
+            plant_("`holds_ignored`: the pool ignores `holds` - red, the two scopes naming one resource run side by side",
+                   set(thm) >= {"hd1", "hd2"} and meets(thm["hd1"], thm["hd2"]), thm)
+            many = {**{f"hm{k}": {"cmd": f"{py} trace hm{k} 0.02", "holds": "rig"} for k in range(4)},
+                    "hmd": {"cmd": f"{py} trace hmd 0.02", "holds": "dev"}}
+            rc_m, out_m, tm = hold_run(many, 2)
+            rig = [tm[f"hm{k}"] for k in range(4) if f"hm{k}" in tm]
+            check("`holds`: more holders than jobs (four on one resource, one on another, two jobs) - the run ends, every "
+                  "scope run once, no two on one resource at once", rc_m == 0 and len(tm) == 5 and len(rig) == 4
+                  and not any(meets(a, b) for i, a in enumerate(rig) for b in rig[i + 1:]), (tm, out_m[-300:]))
+            seen, live_, peak, lk = [], {}, {}, threading.Lock()
+
+            def held_one(u):
+                with lk:
+                    live_[u[1]] = live_.get(u[1], 0) + 1
+                    peak[u[1]] = max(peak.get(u[1], 0), live_[u[1]])
+                time.sleep(0.01)
+                with lk:
+                    live_[u[1]] -= 1
+                    seen.append(u[0])
+            units_ = [(k, "r") for k in range(5)] + [("f", None)]
+            th_ = threading.Thread(target=side_by_side, args=(units_, 3, held_one), kwargs={"holds": lambda u: u[1]},
+                                   daemon=True)
+            th_.start()
+            th_.join(30)
+            check("side_by_side: five units on one resource and a free one, three workers - every unit run once, never two "
+                  "on the resource at once, the run ends", not th_.is_alive() and sorted(map(str, seen)) == sorted(
+                      map(str, [u[0] for u in units_])) and peak.get("r") == 1, (seen, peak))
+            ex_h = {"hx": {"cmd": f"{py} trace hx 0.02", "holds": "rig", "exclusive": True},
+                    "hd1": hscopes["hd1"], "hdf": hscopes["hdf"]}
+            rc_x, out_x, tx = hold_run(ex_h, 2)
+            check("`holds` beside `exclusive`: the exclusive scope still runs alone after the rest, the pool's holder and "
+                  "free scope side by side before it", rc_x == 0 and len(tx) == 3 and tx["hx"][1] >= max(tx["hd1"][2], tx["hdf"][2])
+                  and meets(tx["hd1"], tx["hdf"]), (tx, out_x[-300:]))
+            with open(logs / "loop_times.jsonl", "a", encoding="utf-8") as fh:        # what this box last measured (injected)
+                fh.write(json.dumps({"ts": stamp(), "task": "HE", "mode": "all", "seconds": 4.0, "verdict": "GO", "tree": None,
+                                     "box": "SELFBOX", "scopes": {n: {"verdict": "GO", "seconds": 2.0}
+                                                                  for n in ("he1", "he2", "hef")}}) + "\n")
+            he = {"he1": {"cmd": f"{py} go", "holds": "rig"}, "he2": {"cmd": f"{py} go", "holds": "rig"},
+                  "hef": {"cmd": f"{py} go"}}
+
+            def he_secs():
+                _rc_, out_ = run_(he, "--all", "--force", "--eta", "--json", "-j", "4")
+                return json.loads(out_)["data"]["eta"]["seconds"]
+            he_s = he_secs()
+            check("--eta: two scopes on one resource at 2 s each, a free one beside - ~4 s, the held pair one after the "
+                  "other, not the pool's 2 s", abs(he_s - 4.0) < 0.05, he_s)
+            plant_("`holds` read as nothing by --eta: the held pair priced side by side - red, 2 s",
+                   abs(swap_("unit_holds", lambda u: None, he_secs) - 4.0) >= 0.05)
 
             # -- B · plants: each beside a clean scope, each NO-GO on its own reason -------------------------
             with socket.socket() as held:
@@ -12175,6 +14537,17 @@ def selftest(progress=None):
             plant_("a command that hangs: killed at its timeout, its log kept",
                    ok and time.monotonic() - t0 < 10 and "exit=timeout" in (logs / "T9.a.log").read_text(encoding="utf-8")
                    and gone(int((tmp / "sleep.pid").read_text())), detail)
+            check("MV-8: a manifest with no `teardown` reads as before - the hung command killed, no teardown block in its log",
+                  "(teardown)" not in (logs / "T9.a.log").read_text(encoding="utf-8"))
+            tk = {"cmd": f"{py} go", "teardown": f"{py} marker"}
+            rc, out = run_({"tk": tk}, "tk", "--force")
+            check("MV-8: a command that ends on its own runs no teardown - GO, no teardown block, its command never started",
+                  rc == 0 and "(teardown)" not in (logs / "T9.tk.log").read_text(encoding="utf-8")
+                  and not (tmp / "ran.marker").exists(), out[-300:])
+            rc, out = run_({"tk": {**tk, "teardown": " "}}, "tk")
+            check("MV-8: a blank `teardown` is refused - `is a command`, the scope NOT RUN",
+                  rc == 1 and "`teardown` is a command" in out, out[-300:])
+            d71_case(tmp, run_, check, plant_, swap_)
             rc, out = run_({"later": clean["later"]}, "--all")
             plant_("nothing but placeholders: zero passed in total", rc == 1 and "zero passed in total" in out, out[-300:])
 
@@ -12398,6 +14771,8 @@ def selftest(progress=None):
                 "v_arms": ({"cmd": tr("v_arms"), "arms_at_once": 0}, "`arms_at_once` is an integer >= 1"),
                 "v_armsb": ({"cmd": tr("v_armsb"), "arms_at_once": True}, "`arms_at_once` is an integer >= 1"),
                 "v_manual": ({"cmd": tr("v_manual"), "manual": " "}, "`manual` names the lane that runs it"),
+                "v_holds": ({"cmd": tr("v_holds"), "holds": ""}, "`holds` names the one outside resource"),
+                "v_holdsn": ({"cmd": tr("v_holdsn"), "holds": 3}, "`holds` names the one outside resource"),
                 "v_pcase": ({"cmd": tr("v_pcase"), "case_cmd": f"{py} go {{case}}",
                              "plants": [{"id": "p", "patch": "p.patch", "case": "x", "cmd": f"{py} go"}]},
                             "never goes with a `case`"),
@@ -12490,6 +14865,7 @@ def selftest(progress=None):
             plant_("list: every scope NOT RUN - zero runnable, NO-GO", rc == 1 and "zero runnable scopes - 1 NOT RUN" in out,
                    out[-300:])
             # -- C-m · a scope run by name only, `manual: "<lane>"` (DEC-8; census L-53, L-83, L-91; M1-T37a) -----------
+            # shard: joins C ·
             lane = {"ok": {"cmd": tr("ok")}, "lane_live": {"cmd": tr("lane_live"), "manual": "jira"}}
             lane_skip = lambda o: re.search(r"^lane_live +SKIP \(manual: jira - run by name only", o, re.M)  # noqa: E731
             trace.write_text("", encoding="utf-8")
@@ -12508,6 +14884,7 @@ def selftest(progress=None):
                   is not None, out[-300:])
 
             # -- C' · the call, the task: refused before anything runs ------------------------------------------
+            # shard: joins A ·
             n_rec = len((logs / "loop_times.jsonl").read_text(encoding="utf-8").splitlines())
             trace.write_text("", encoding="utf-8")
             rc, out = run_(clean, "--all", task=None)
@@ -12755,7 +15132,6 @@ def selftest(progress=None):
                   json.loads((logs / "loop_times.jsonl").read_text(encoding="utf-8").splitlines()[-1]).get("os") == "WINBOX")
 
             # -- D2 · the tree without git: the walk against git's own list, then every mode with no repository --
-            have_git = shutil.which("git") is not None
             wenv = {k: os.environ.get(k) for k in ("HOME", "XDG_CONFIG_HOME", "GIT_CONFIG_NOSYSTEM")}
             whome = tmp / "whome"
             (whome / "git").mkdir(parents=True)
@@ -12862,47 +15238,66 @@ def selftest(progress=None):
                 for j in range(50):
                     (big / f"d{i}" / f"f{j}.txt").write_text(str(j), encoding="utf-8")
             (big / ".gitignore").write_text("ign/\n*.tmp\n", encoding="utf-8")
-            walk_bar_x = 10                 # the CPU bar: the walk against a bare directory listing of the same tree (clean ~3x, a 10x slower ~30x)
-
-            def cpu_best(fn, n=5):          # the least CPU time of n runs: a loaded box moves the clock, not the work done
-                best, got = None, None
-                for _ in range(n):
-                    c0 = time.process_time()
-                    got = fn()
-                    c1 = time.process_time() - c0
-                    best = c1 if best is None else min(best, c1)
-                return best, got
-
             def walk_bar():
-                """(the walk's CPU time within `walk_bar_x` x a bare `os.walk` of the same tree's, the figures) - both in
-                this process's CPU time, never a fixed second and never a wall clock (census L-9, L-24, L-75, L-100, L-107)"""
-                tw, nfiles = cpu_best(lambda: len(walk_tree(big)))
-                tr, _n = cpu_best(lambda: sum(len(fs) for _d, _s, fs in os.walk(str(big))))
-                tick = time.get_clock_info("process_time").resolution
-                return nfiles == 3001 and tw <= walk_bar_x * max(tr, tick), (nfiles, round(tw, 4), round(tr, 4))
+                """(the walk's work within the tree's own: each folder listed at most once and each entry matched at most once,
+                against a bare `os.walk` of the same tree; the figures) - calls counted, never seconds: a CPU-time bar read
+                ~3x a bare listing on Linux but under 1x on Windows, where the listing's system calls dominate both, so a
+                10x slower walk passed it there (MV-9, M0-D70; census L-9, L-24, L-75, L-100, L-107) - and a loaded box
+                moves no count"""
+                dirs = entries = 0
+                for _d, sub, fs in os.walk(str(big)):
+                    dirs, entries = dirs + 1, entries + len(sub) + len(fs)
+                n, real = {"scandir": 0, "ignored": 0}, {"scandir": os.scandir, "ignored": globals()["ignored"]}
+
+                def counted(k):
+                    def call(*a, **kw):
+                        n[k] += 1
+                        return real[k](*a, **kw)
+                    return call
+                os.scandir, globals()["ignored"] = counted("scandir"), counted("ignored")
+                try:
+                    nfiles = len(walk_tree(big))
+                finally:
+                    os.scandir, globals()["ignored"] = real["scandir"], real["ignored"]
+                return (nfiles == 3001 and n["scandir"] <= dirs and n["ignored"] <= entries,
+                        (nfiles, n["scandir"], dirs, n["ignored"], entries))
             ok_bar, fig = walk_bar()
-            check(f"the walk of 3001 files costs CPU time within {walk_bar_x}x a bare directory listing's, both in CPU seconds", ok_bar, fig)
+            check("the walk of 3001 files lists each folder at most once and matches each entry at most once, against a bare "
+                  "directory listing of the same tree (calls counted, not seconds)", ok_bar, fig)
             real_walk = walk_tree
 
             def ten_times_slower(r):
                 return [real_walk(r) for _ in range(10)][-1]
             slow_ok, slow_fig = swap_("walk_tree", ten_times_slower, walk_bar)
-            plant_("a walk 10x slower: red - its CPU time passes the bar", not slow_ok, slow_fig)
+            plant_("a walk 10x slower: red - its work passes the bar", not slow_ok, slow_fig)
 
-            def stats_on_files(fn):         # the `stat` calls that name one of the fixture's files while `fn` runs
-                seen, real_stat = [], os.stat
+            def stats_on_files(fn):
+                """the per-path system queries that name one of the fixture's files while `fn` runs: `os.stat`, `os.lstat` and
+                `os.path`'s isfile, isdir, islink, exists, lexists, each put back after - Windows' `os.path.isfile` (Python
+                3.12+, `nt._path_isfile`) asks the system without `os.stat`, so a counter of `os.stat` alone saw no call
+                there (MV-10, M0-D70, M3-D2)"""
+                seen, real = [], [(os, "stat"), (os, "lstat")] + [(os.path, k) for k in
+                                                                  ("isfile", "isdir", "islink", "exists", "lexists")]
+                real = [(mod, k, getattr(mod, k)) for mod, k in real]
 
-                def counting(path, *a, **k):
-                    seen.append(str(path))
-                    return real_stat(path, *a, **k)
-                os.stat = counting
+                def counting(f):
+                    def call(path, *a, **kw):
+                        seen.append(os.fspath(path) if isinstance(path, (str, bytes, os.PathLike)) else "")
+                        return f(path, *a, **kw)
+                    return call
+                for mod, k, f in real:
+                    setattr(mod, k, counting(f))
                 try:
                     fn()
                 finally:
-                    os.stat = real_stat
-                return sum(1 for x in seen if x.endswith(".txt"))
+                    for mod, k, f in real:
+                        setattr(mod, k, f)
+                return sum(1 for x in seen if isinstance(x, str) and x.endswith(".txt"))
             check("the walk reads each directory entry's own type: not one `stat` of the 3000 files (census L-131)",
                   stats_on_files(lambda: walk_tree(big)) == 0)
+            if os.name != "nt":
+                check("MV-10: the stat counter on Windows' `os.path.isfile` (`nt._path_isfile`, no `os.stat`) - NOT RUN — owed on "
+                      "a Windows box", True)
             plant_("a `stat` per file (`os.path.isfile` on the path): red - the walk stats the 3000 files",
                    swap_("entry_is_file", lambda e: os.path.isfile(e.path), lambda: stats_on_files(lambda: walk_tree(big))) >= 3000)
             for k, v in wenv.items():
@@ -13138,6 +15533,7 @@ def selftest(progress=None):
                   f"(M1-D22: a start is kept while a phase may still read it)",
                   len(kept_) >= BASELINES_KEPT + 2 and "TA.json" in kept_ and f"TX{BASELINES_KEPT + 1}.json" in kept_, kept_)
             # -- M1-D22: 25 starts and no complete loop between them are all kept; the V names the first and reads 25 tasks
+            # shard: joins D3 ·
             ph = tmp / "phase_keep"
             ph.mkdir()
             (ph / "emit.py").write_text(EMIT, encoding="utf-8")
@@ -13651,6 +16047,20 @@ def selftest(progress=None):
             rc2, out2, ran2 = zrun("zr", task="Z3")
             check("`rerun: true`: a pass on its bytes stands for it like any scope (RL-11's first fork)",
                   ran == ["zr"] and ran2 == [] and "already GO on these bytes" in out2, (ran, ran2))
+            tman = {**zman, "scopes": {**zman["scopes"], "zg": {**zman["scopes"]["zg"], "teardown": f"{py} trace td 0.0"}}}
+            rc, out, ran = zrun("zg", man=tman)
+            check("MV-8: `teardown` is no part of the pass key - a scope GO on these bytes, given a teardown, is read, not "
+                  "re-run (a key that only cleans up defines no pass)",
+                  rc == 0 and ran == [] and "already GO on these bytes" in out, (rc, ran, out[-300:]))
+            plant_("MV-8: `teardown` read into the pass key - red, adding a cleanup re-runs a scope GO on these bytes",
+                   swap_("SCHEDULE_KEYS", ("arms_at_once", "holds"), lambda: zrun("zg", man=tman))[2] == ["e/x.txt"])
+            hman = {**zman, "scopes": {**zman["scopes"], "zg": {**zman["scopes"]["zg"], "holds": "rig"}}}
+            rc, out, ran = zrun("zg", man=hman)
+            check("MV-34: `holds` is no part of the pass key - a scope GO on these bytes, given an outside resource, is "
+                  "read, not re-run (it schedules, it defines no pass)",
+                  rc == 0 and ran == [] and "already GO on these bytes" in out, (rc, ran, out[-300:]))
+            plant_("MV-34: `holds` read into the pass key - red, naming a resource re-runs a scope GO on these bytes",
+                   swap_("SCHEDULE_KEYS", ("arms_at_once", "teardown"), lambda: zrun("zg", man=hman))[2] == ["e/x.txt"])
             rc, out, ran = zrun("zg", "--force")
             check("`--force` runs it again, and its record holds it", rc == 0 and ran == ["e/x.txt"]
                   and "zg" in zlast()["scopes"] and "not_rerun" not in zlast(), (ran, zlast()))
@@ -13723,6 +16133,7 @@ def selftest(progress=None):
             check("the runner is in the key: one byte of it moved, the fingerprint moves (no pass read across runners)",
                   fa_ and fa_ != fingerprint(zman, "zg", zroot, vz, tool2))
             # -- the cases: a `--case` pass is one case's; a whole run skips the cases already GO
+            # shard: joins F3 ·
             rc, out, ran = zrun("zf", "--case", "d/a.txt", task="ZC")
             fa = zlast()["scopes"]["zf"]
             rc2, out2, ran2 = zrun("zf", "--case", "d/a.txt", task="ZD")
@@ -13770,6 +16181,7 @@ def selftest(progress=None):
             rc, out, ran = zrun("zf", "--case", "d/a.txt", "--force", task="ZH")
             check("`--force` with `--case` runs it", ran == ["d/a.txt"], ran)
             # -- the loop: --all and --changed read the passes, --all --force runs everything
+            # shard: joins F3 ·
             rc, out, ran = zrun("--all", "-j", "1", task="ZL")
             rc2, out2, ran2 = zrun("--all", "-j", "1", task="ZL2")
             check("`--all` reads the passes; the same call again on the same bytes starts nothing",
@@ -13799,6 +16211,7 @@ def selftest(progress=None):
                   "e/x.txt" not in ran and re.search(r"^zg +GO \(already GO on these bytes at \S+ by ZM, ", out, re.M),
                   (ran, out[-400:]))
             # -- a scope that reads outside the tree, `outside: true`: no pass is read for it (M1-D9) ------------------
+            # shard: joins F3 ·
             (zroot / "o").mkdir()
             for f_, v_ in (("o/a.txt", "a"), ("o/b.txt", "b"), ("o/y.txt", "y")):
                 (zroot / f_).write_text(v_ + "\n", encoding="utf-8")
@@ -13873,6 +16286,7 @@ def selftest(progress=None):
                 (zroot / f_).unlink()
             (zroot / "o").rmdir()
             # -- `tree_extra` in the key (M1-D10): only the files no scope's `paths` and no skip class hold
+            # shard: joins F3 ·
             xman = json.loads(json.dumps(zman))
             xman["tree_extra"] = ["x"]
             xman["skip_classes"][0]["match"].append("x/s/**")
@@ -13915,6 +16329,7 @@ def selftest(progress=None):
             for d_ in ("x/s", "x/g", "x"):
                 (zroot / d_).rmdir()
             # -- the run mode in the key: `adapter_vars` (census_green GM-1)
+            # shard: joins F3 ·
             aman = dict(zman, adapter_vars=["PB_SELF_ADAPTER"])
             os.environ["PB_SELF_ADAPTER"] = "a"
             try:
@@ -13933,6 +16348,7 @@ def selftest(progress=None):
             finally:
                 os.environ.pop("PB_SELF_ADAPTER", None)
             # -- the red arm runs the plants only: its clean copy is the scope's own pass (M1-T36, from M1-D1)
+            # shard: joins F3 ·
             first = "make it first: python3 tools/pb/verify.py zp --task ZR"
             (zroot / "p/z.txt").write_text("z0\n", encoding="utf-8")
             zforget = lambda: forget(zlogs / "loop_times.jsonl")          # noqa: E731 - a plant to arm: no proof stands
@@ -14010,6 +16426,7 @@ def selftest(progress=None):
             plant_("a plant check that does not read the claim's own pass: a clean arm on the same bytes",
                    len(spans()) == 3, spans())
             # -- the mutants: each turns one check above red
+            # shard: joins F3 ·
             real_gs, real_ev, real_fz, real_su, real_gr = green_state, evidence, fingerprint, suite_hash, green_recs
             (zroot / "e/x.txt").write_text("x2\n", encoding="utf-8")
             zrun("zg", task="ZP1")
@@ -14056,6 +16473,7 @@ def selftest(progress=None):
                   "not re-run " in rep["counts"] and any(ln.startswith("not re-run: ") for ln in rep["lines"]),
                   (rep["counts"], rep["lines"][-4:]))
             # -- the audit: every call that starts a test command, two identical calls on unmoved bytes
+            # shard: joins F3 ·
             for d_ in ("e/x.txt", "d/a.txt", "d/b.txt", "w/p.txt", "w/q.txt", "p/z.txt", "deny.txt"):
                 (zroot / d_).write_text("BAD\n" if d_ == "deny.txt" else "fresh\n", encoding="utf-8")
             (zroot / "anchor.json").unlink(missing_ok=True)
@@ -14066,6 +16484,109 @@ def selftest(progress=None):
                       f"(M1-T65: a plant red on these bytes is vouched, never armed twice)",
                       len(a2[2]) == 0 and " · clean · " not in a2[1] and a2[0] == 0, (a1[2], a2[2], a2[1][-300:]))
 
+            # -- F5 · `--case <file>:<line>` (MV-31): one test of a spec file, its pass its own; a case outside the key
+            lroot = tmp / "lines"
+            (lroot / "l").mkdir(parents=True)
+            (lroot / "emit.py").write_text(EMIT, encoding="utf-8")
+            (lroot / "l/s.txt").write_text("t1\nt2\nt3\n", encoding="utf-8")
+            (lroot / "o.txt").write_text("t1\n", encoding="utf-8")                    # a file outside the scope's paths
+            (lroot / "ign.txt").write_text("t1\n", encoding="utf-8")                  # a file the tree does not list
+            (lroot / ".gitignore").write_text("ign.txt\n", encoding="utf-8")
+            pw_rx = r"(?:^ +(?P<failed>\d+) failed\n(?:.*\n)*?)?^ +(?P<passed>\d+) passed \("
+            lman = {"logs_dir": "logs", "vars": {"emit": ["emit.py"]},
+                    "scopes": {"zl": {"cases_cmd": f"{py} ls l", "case_cmd": f"{py} pw {{case}}", "parse": "regex",
+                                      "regex": pw_rx, "paths": ["l/**"]},
+                               "zn": {"cases_cmd": f"{py} ls l", "case_cmd": f"{py} pw {{case}}", "parse": "regex",
+                                      "regex": pw_rx}}}
+
+            def lrun(*args, task="L"):
+                trace.write_text("", encoding="utf-8")
+                (tmp / "lines.json").write_text(json.dumps(lman), encoding="utf-8")
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    rc = main(["--manifest", str(tmp / "lines.json"), "--root", str(lroot), "--no-progress",
+                               "--task", task] + list(args))
+                return rc, out.getvalue(), [s_[0] for s_ in spans() if s_[0].startswith("pw:")]
+
+            def llast():
+                return records_in(lroot / "logs" / "loop_times.jsonl")[1][-1]
+            rc, out, ran = lrun("zl", "--case", "l/s.txt:2")
+            check("`--case <file>:<line>`: the command gets the line - one test, GO 1, PARTIAL; the record keeps the case "
+                  "verbatim under the scope's key", rc == 0 and ran == ["pw:l/s.txt:2"] and re.search(r"^zl +1/0/0", out, re.M)
+                  and "PARTIAL" in out and "l/s.txt:2" in (llast()["scopes"]["zl"].get("case_go") or {})
+                  and llast()["scopes"]["zl"].get("case_fingerprint"), (rc, ran, out[-400:]))
+            rc, out, ran = lrun("zl", "--case", "l/s.txt:2")
+            check("... the same line again on the same bytes: read, not re-run", rc == 0 and ran == [] and "already GO" in out,
+                  (ran, out[-300:]))
+            rc, out, ran = lrun("zl", "--case", "l/s.txt")
+            rc2, out2, ran2 = lrun("zl", "--case", "l/s.txt:3")
+            rc3, out3, ran3 = lrun("zl", "--case", "l/s.txt")
+            check("... a line's pass never stands for its file, nor the file's for a line: the file runs (every test), "
+                  "line 3 runs, the file again is read", rc == 0 and ran == ["pw:l/s.txt"]
+                  and re.search(r"^zl +3/0/0", out, re.M) is not None and rc2 == 0 and ran2 == ["pw:l/s.txt:3"]
+                  and ran3 == [] and "already GO" in out3, (ran, ran2, ran3))
+            (lroot / "l/s.txt").write_text("t1\nt2\nt3\nt4\n", encoding="utf-8")
+            rc, out, ran = lrun("zl", "--case", "l/s.txt:2")
+            check("... an edit anywhere in the file (line 2 not moved) voids the line's pass: it runs",
+                  rc == 0 and ran == ["pw:l/s.txt:2"], (ran, out[-300:]))
+            lrun("zl", "--case", "l/s.txt")                                          # the file GO on these bytes
+            real_gs = green_state
+            rc, out, ran = swap_("green_state", lambda n_, lg_, bx_, fp_, su_, ad_, case=None, *a_, **k_: real_gs(
+                n_, lg_, bx_, fp_, su_, ad_, None if case is None else LINE_RE.sub("", case), *a_, **k_),
+                lambda: lrun("zl", "--case", "l/s.txt:4"))
+            rc2, out2, ran2 = lrun("zl", "--case", "l/s.txt:4")
+            plant_("`line_reads_file`: a key that drops the line - the file's pass read for line 4, nothing run",
+                   ran == [] and "already GO" in out and ran2 == ["pw:l/s.txt:4"], (ran, ran2, out[-300:]))
+            rc, out, ran = lrun("zl", "--case", "l/s.txt:9999")
+            check("a line that matches no test (« No tests found »): NO-GO, never a vacuous GO",
+                  rc == 1 and ran == ["pw:l/s.txt:9999"] and "already GO" not in out, (rc, out[-300:]))
+            for name, c in (("a line that is no number", "l/s.txt:abc"), ("line 0", "l/s.txt:0"),
+                            ("a negative line", "l/s.txt:-1"), ("a path with a space", "l/s x.txt:2"),
+                            ("a Windows drive and backslash", "C:\\l\\s.txt:2"), ("a Windows drive, no line", "C:/l/s.txt"),
+                            ("two lines", "l/s.txt:2:3")):
+                rc, out, ran = lrun("zl", "--case", c)
+                check(f"--case refuses {name} (`{c}`), nothing run", rc == 1 and "is no case" in out and ran == [],
+                      (rc, ran, out[-200:]))
+            olds = ("d/a.txt", "verify.py@1/5", "a+b-c_d", "x", "C", "tests/e2e/a.spec.ts")
+            check("every id the old form took is a case as before - no line read off it (a drive letter `C` alone too)",
+                  all(ID_RE.match(o) and CASE_RE.match(o) and not LINE_RE.search(o) for o in olds)
+                  and not CASE_RE.match("C:\\l\\s.txt") and LINE_RE.sub("", "C:9") == "C", olds)
+            rc, out, ran = lrun("zl", "--case", "o.txt:1")
+            rc2, out2, ran2 = lrun("zl", "--case", "o.txt:1")
+            check("a case whose file is outside the scope's `paths` (its bytes in no key): no pass read or written - it "
+                  "runs each time", rc == 0 and rc2 == 0 and ran == ran2 == ["pw:o.txt:1"]
+                  and not llast()["scopes"]["zl"].get("case_fingerprint"), (ran, ran2, llast()["scopes"].get("zl")))
+            rc, out, ran = lrun("zn", "--case", "l/s.txt:1")
+            rc2, out2, ran2 = lrun("zn", "--case", "l/s.txt:1")
+            rc3, out3, ran3 = lrun("zn", "--case", "ign.txt:1")
+            check("... a scope with no `paths` (keyed on the tree, DEC-5): a case in the tree is keyed - read the second "
+                  "time; one the tree does not list (.gitignore) runs, no pass written", ran == ["pw:l/s.txt:1"] and ran2 == []
+                  and "already GO" in out2 and ran3 == ["pw:ign.txt:1"]
+                  and not llast()["scopes"]["zn"].get("case_fingerprint"), (ran, ran2, ran3, out2[-300:]))
+            rc, out, ran = swap_("case_unkeyed", lambda *a_: False, lambda: lrun("zl", "--case", "o.txt:1"))
+            (lroot / "o.txt").write_text("t1\nt2\n", encoding="utf-8")               # an edit the key does not see
+            rc2, out2, ran2 = swap_("case_unkeyed", lambda *a_: False, lambda: lrun("zl", "--case", "o.txt:1"))
+            plant_("`case_keyed_outside`: a case outside `paths` keyed - a pass read across an edit of its file",
+                   ran == ["pw:o.txt:1"] and ran2 == [] and "already GO" in out2, (ran, ran2))
+            real_argv_src, line_fix = inspect.getsource(argv_of), 'toks.append(tok.replace("{case}", case) if'
+
+            def line_dropped():                          # the line dropped before the command: the whole file runs
+                ns_ = {}
+                exec(real_argv_src.replace(line_fix, 'toks.append(tok.replace("{case}", LINE_RE.sub("", case)) if'),
+                     globals(), ns_)
+                return ns_["argv_of"]
+            rc, out, ran = swap_("argv_of", line_dropped(), lambda: lrun("zl", "--case", "l/s.txt:3", "--force"))
+            plant_("`line_dropped`: `--case <file>:<line>` runs the whole file - the line dropped before the command",
+                   real_argv_src.count(line_fix) == 1 and ran == ["pw:l/s.txt"] and re.search(r"^zl +4/0/0", out, re.M),
+                   (ran, out[-300:]))
+            ok_ = CASE_RE.pattern
+            globals()["CASE_RE"] = re.compile(r"^[\w./@+:\\-]+$")
+            try:
+                rc, out, ran = lrun("zl", "--case", "C:\\l\\s.txt:2")
+            finally:
+                globals()["CASE_RE"] = re.compile(ok_)
+            plant_("`drive_as_line`: a form that takes a colon anywhere - `C:\\l\\s.txt:2` reaches the command, never refused",
+                   "is no case" not in out and re.search(r"^zl ", out, re.M) is not None, (rc, ran, out[-200:]))
             # -- G · --redarm: one scratch copy per plant ------------------------------------------------
             proot = tmp / "proj"
             for d in ("plants", "images", "models", ".venv", "sub/data"):
@@ -14108,7 +16629,72 @@ def selftest(progress=None):
                   arm_threads(4, 2, 2, env={}, cpus=32) == dict.fromkeys(THREAD_VARS, "8")
                   and arm_threads(1, 1, 1, env={}, cpus=1) == dict.fromkeys(THREAD_VARS, "1")
                   and arm_threads(2, 2, 1, env={"OMP_NUM_THREADS": "3"}, cpus=8)["OMP_NUM_THREADS"] == "3")
+            cman = {"logs_dir": "logs", "vars": {"emit": ["emit.py"]},          # cause 1: two cases, one plant, two jobs
+                    "scopes": {"cc": {"cases": ["c1", "c2"], "case_cmd": f"{py} check data.txt 0.2 {{case}}",
+                                      "expected": 2, "plants": [{"id": "cb", "patch": "plants/bug.patch"}]}}}
+
+            def clean_campaign(wait="5"):
+                """a fresh campaign of `cc`, two jobs, two arms, its commands meeting in twos -> (the result, the clean arm's
+                `go` spans, the plant arm's `nogo` spans - the plant's cases read BUG)"""
+                trace.write_text("", encoding="utf-8")
+                with meeting_held(2):
+                    os.environ["PB_MEET_WAIT"] = wait
+                    r_ = redarm(cman, "cc", proot, "T9", 2, box="SELFBOX", record=False, clean="fresh")
+                return r_, [x for x in spans() if x[0] == "go"], [x for x in spans() if x[0] == "nogo"]
+
+            def clean_overlap(wait="5"):
+                """do the clean arm's own two cases overlap? A meeting of two proves it - no plant arm runs beside the
+                clean arm to meet them (MV-6): a clean arm at one job brings its second only after its first has left
+                (L-22: a meeting, never a sleep)"""
+                r_, g_, _b = clean_campaign(wait)
+                return (not r_["failures"] and r_["data"]["clean"] == "GO" and r_["data"]["red"] == 1 and len(g_) == 2
+                        and g_[0][1] < g_[1][2] and g_[1][1] < g_[0][2]), (r_["lines"], r_["failures"], g_)
+
+            def clean_alone():
+                """does the clean arm end before the plant arm starts? Every `go` span of the clean arm ends before the
+                plant arm's first `nogo` span begins; side by side, the plant's first case meets the clean arm's two"""
+                r_, g_, b_ = clean_campaign()
+                return (not r_["failures"] and r_["data"]["clean"] == "GO" and r_["data"]["red"] == 1 and len(g_) == 2
+                        and bool(b_) and max(x[2] for x in g_) < min(x[1] for x in b_)), (r_["lines"], r_["failures"], g_, b_)
+            ok, detail = clean_overlap()
+            check("the clean arm runs its scope's cases at the run's jobs: its two cases at once, the plant RED, GO "
+                  "(cause 1)", ok, detail)
+            ok, detail = swap_("arm_jobs", lambda _c, _j, inner: inner, lambda: clean_overlap("1"))
+            plant_("`clean_at_inner`: the clean arm given the plant arms' share again - red, its cases one after another",
+                   not ok, detail)
+            ok, detail = clean_alone()
+            check("the clean arm runs first and alone: its cases end before the plant arm starts, the plant RED, GO (MV-6)",
+                  ok, detail)
+            ok, detail = swap_("arm_waves", lambda todo: [todo], clean_alone)
+            plant_("`clean_beside_plants`: the clean arm and the plant arms in one wave again (cause 1's schedule) - red, "
+                   "the plant's first case runs inside the clean arm's window", not ok, detail)
+            check("arm_waves: the clean arm alone first, then the plant arms; no clean arm (a clean read from the record, "
+                  "not run), the plants alone, at once; none, no wave",
+                  arm_waves([(0, None), (1, "a"), (2, "b")]) == [[(0, None)], [(1, "a"), (2, "b")]]
+                  and arm_waves([(1, "a")]) == [[(1, "a")]] and arm_waves([(0, None)]) == [[(0, None)]] and arm_waves([]) == [])
+            copies_, real_copy = [], scratch_copy
+            rman = {"logs_dir": "logs", "vars": {"emit": ["emit.py"]},       # MV-6: a clean copy NO-GO, one plant that applies
+                    "scopes": {"cr": {"cmd": f"{py} verdict NO-GO", "plants": [{"id": "cb", "patch": "plants/bug.patch"}]}}}
+
+            def red_clean():
+                """a fresh campaign of `cr` at two jobs -> (the result, the scratch copies it made)"""
+                copies_.clear()
+                r_ = swap_("scratch_copy", lambda src_, dest_, *a_, **k_: (copies_.append(Path(dest_).name),
+                                                                          real_copy(src_, dest_, *a_, **k_))[1],
+                           lambda: redarm(rman, "cr", proot, "T9", 2, box="SELFBOX", record=False, clean="fresh"))
+                ok_ = (r_["data"]["clean"] == "NO-GO" and r_["data"]["red"] == 0 and bool(r_["failures"])
+                       and copies_ == ["arm0"])
+                return ok_, (r_["lines"], r_["failures"], list(copies_))
+            ok, detail = red_clean()
+            check("a clean arm not GO ends the campaign with no plant armed: one scratch copy made, the clean's, NO-GO (MV-6)",
+                  ok, detail)
+            ok, detail = swap_("arm_waves", lambda todo: [todo], red_clean)
+            plant_("`plants_beside_red_clean`: the plant arms in the clean arm's wave again - red, a plant arm's copy made "
+                   "beside a clean copy that is not GO", not ok, detail)
+            check("arm_jobs: the clean arm the run's jobs, a plant arm its share",
+                  arm_jobs(True, 8, 1) == 8 and arm_jobs(False, 8, 1) == 1 and arm_jobs(True, 0, 1) == 1)
             # -- G2 · what a command is told, and how a stopped run stops it (M1-T37i; census L-41, L-42, L-45, L-54, L-111, L-114)
+            # shard: joins G · --redarm
             qp = lambda p_: shlex.quote(str(p_))                                  # noqa: E731
             saved_env = {k: os.environ.pop(k, None) for k in ("PB_PYTHON", "PYTHONFAULTHANDLER", SRC_ENV)}   # a caller's own: none
             try:
@@ -14128,6 +16714,34 @@ def selftest(progress=None):
                 sr_scope = {"sr": {"cmd": f"{py} srcroot {qp(src)}"}}
                 rc, out = run_(sr_scope, "sr", "--force")
                 check("`PB_SRC_ROOT` reaches a scope command: the tree under test, absolute", rc == 0, out[-300:])
+                alias = tmp.parent / (tmp.name + "-alias")      # MV-11: the tree told by another spelling of it - a symlink
+                try:                                             # here, an 8.3 short name on Windows
+                    alias.symlink_to(tmp, target_is_directory=True)
+                except (OSError, NotImplementedError):
+                    alias = None
+                if alias is None or os.name == "nt":
+                    check("MV-11: `PB_SRC_ROOT` against the tree's 8.3 short name (an 8.3 temp root) - NOT RUN — owed on "
+                          "a Windows box", True)
+                else:
+                    try:
+                        al_scope = {"sr": {"cmd": f"{py} srcroot {qp(str(alias))}"}}
+                        rc, out = run_(al_scope, "sr", "--force")
+                        check("MV-11: `PB_SRC_ROOT` compared as a resolved path - a command told the tree through a "
+                              "symlink to it reads it as the same tree: GO", rc == 0, out[-300:])
+                        text_emit = EMIT.replace("return bool(told) and os.path.isabs(told) and \\",
+                                                 "return told == tree\n    return \\")
+                        (tmp / "emit.py").write_text(text_emit, encoding="utf-8")
+                        try:
+                            rc_t, out_t = run_(al_scope, "sr", "--force")
+                        finally:
+                            (tmp / "emit.py").write_text(EMIT, encoding="utf-8")
+                        plant_("MV-11: `PB_SRC_ROOT` compared as text - red, the same tree by another spelling reads "
+                               "another root", text_emit != EMIT and rc_t == 1, out_t[-300:])
+                        plant_("MV-11: an empty `PB_SRC_ROOT` never names the tree - red",
+                               not swap_("src_root", lambda root: "", lambda: run_(al_scope, "sr", "--force"))[0] == 0)
+                    finally:
+                        with contextlib.suppress(OSError):
+                            alias.unlink()
                 sman = {"logs_dir": "logs", "vars": {"emit": ["emit.py"]},
                         "scopes": {"sr": {"cmd": f"{py} srcroot {qp(src_root(proot))} copy data.txt",
                                           "plants": [{"id": "fn", "patch": f"{py} bugif {qp(src_root(proot))} data.txt",
@@ -14223,10 +16837,12 @@ def selftest(progress=None):
                             rc_ = main(["--manifest", str(hpath), "--root", str(proot), "--redarm", "hg", "--with-clean",
                                         "--task", "T9", "-j", "2", "--no-progress"])
                         return rc_, out_.getvalue()
-                    _rc, _out, ok, why = stopped(signal.SIGHUP, arm_stop, 2, proot / "logs")
+                    _rc, _out, ok, why = stopped(signal.SIGHUP, arm_stop, 1, proot / "logs")   # MV-6: the clean arm alone
                     left_ = sorted(x.name for x in Path(SCRATCH_ROOT).glob(SCRATCH_PREFIX + "*"))
-                    check("a red arm campaign stopped by SIGHUP: both arms' commands gone, no later arm, no record, and its "
-                          "scratch copies removed", ok and not left_, why or left_)
+                    n_up = len(hpids("a"))
+                    check("a red arm campaign stopped by SIGHUP while its clean arm runs (alone, MV-6): its command gone, "
+                          "the plant arm never started, no record, and its scratch copies removed",
+                          ok and not left_ and n_up == 1, why or (left_, n_up))
                     check("a run that is not stopped is untouched: the signal handlers are back, a run after a stop runs",
                           signal.getsignal(signal.SIGTERM) in (signal.SIG_DFL, None)
                           and run_({"a": clean["a"]}, "a", "--force")[0] == 0)
@@ -14285,6 +16901,7 @@ def selftest(progress=None):
             plant_("the scratch copy leaves out a `*.part` file - another arm's, gone mid-copy, would fail the copy",
                    (dest / "logs").is_dir() and not list((dest / "logs").glob("*.part")))
             # -- what a red-arm copy holds (M1-T37b): git's set, the root's excludes, no secret, links at any depth --
+            # shard: joins G · --redarm
             cfiles = {"a.txt": "a", ".gitignore": "ignored.txt\ninc.cfg\n", "ignored.txt": "i", "inc.cfg": "c",
                       ".env": "TOKEN=1", ".env.local": "T", "sub/.env": "T", ".secrets/tok": "T", ".env.example": "T=",
                       ".environment": "e", "sub/s.txt": "s", "web/w.txt": "w", "build/x.txt": "b", "tests/build/x.txt": "t",
@@ -14386,13 +17003,16 @@ def selftest(progress=None):
                 plant_(f"--redarm: a `scratch_include` naming {nm} is NO-GO before any copy", want in (r["nogo"] or ""),
                        r["nogo"])
             # -- the copy's own keys, each arm's copy removed, old copies swept (M1-T37c) ----------------
+            # shard: joins what a red-arm copy holds
             croot = tmp / "keys"
             for rp, body in {"emit.py": EMIT, "output/fx.txt": "ok\n", "data.txt": "ok\n",
                              "game/data/sys.json": "ok\n", "game/data/output/gen.txt": "g", "game/data/.env": "T=1",
                              "game/data/x.part": "o", "game/tests/data/t.json": "t", "data/real.csv": "r",
                              "lib/data/real.csv": "r",
-                             "seedbug.py": "open('output/fx.txt', 'w').write('BUG')\n",
-                             "keepbug.py": "open('game/data/sys.json', 'w').write('BUG')\n",
+                             "seedbug.py": "import os\nos.makedirs('output', exist_ok=True)\n"     # lands in any copy (cause 3):
+                                           "open('output/fx.txt', 'w').write('BUG')\n",          # the clean arm reads the copy
+                             "keepbug.py": "import os\nos.makedirs('game/data', exist_ok=True)\n"
+                                           "open('game/data/sys.json', 'w').write('BUG')\n",
                              "bug.py": "open('data.txt', 'w').write('BUG')\n",
                              "seen.py": "import os, sys\nopen(sys.argv[1], 'a').write(' '.join(sorted(os.listdir('..'))) + '\\n')\n"
                                         "bad = 'BUG' in open('data.txt').read()\nprint('checks=1 failed=%d' % bad + "
@@ -14571,6 +17191,7 @@ def selftest(progress=None):
                     plant_(f"the patch applier refuses {name}", want in str(exc), str(exc))
 
             # -- H · the loop: the plants of a changed scope, the flags --------------------------------------
+            # shard: joins G · --redarm
             lc = lambda mch, blk=None, chg=(): loop_checks(pman, proot, "T9", 1, "SELFBOX", proot / "verify.json",  # noqa: E731
                                                           block=blk, changed=list(chg), mchanges=mch)
             forget(proot / "logs" / "loop_times.jsonl")
@@ -14620,7 +17241,6 @@ def selftest(progress=None):
             with open(proot / "data.txt", "ab") as fh:
                 fh.write(b"x")
             plant_("the loop re-arms a plant when one byte of a file it patches changed", fgate()[0] == "ran")
-            real_pp = plant_proofs
             mutant = swap_("plant_proofs", lambda m, n, *a, **k: (lambda v: ({i: ("MUTANT", "0") for i in v[1]} | v[0], {},
                                                                               v[2]))(real_pp(m, n, *a, **k)), fgate)[0]
             plant_("an unconditional vouch (any record, whatever the bytes) is seen by the re-armed case",
@@ -14634,6 +17254,7 @@ def selftest(progress=None):
                                                                                      "SELFBOX", proot / "tool.py"))[0] == {})
 
             # -- G4 · each plant on its own proof (census_green GM-3, M1-T65): re-armed only when what it reaches moved
+            # shard: joins H ·
             rroot = tmp / "reach"
             for d_ in ("plants", "src", "t"):
                 (rroot / d_).mkdir(parents=True)
@@ -14708,7 +17329,7 @@ def selftest(progress=None):
             check("G4: a first campaign arms every plant (no proof yet), each RED; its record keeps each one's reach, the "
                   "scope's tests and where each red failed",
                   not r1["failures"] and r1["data"]["red"] == 3 and set(rec1["reach"]) == {"pa", "pb", "pf"}
-                  and set(rec1["reach"]["pf"]) == {"entry", "src/b.txt"} and set(rec1["tests"]) == {
+                  and set(rec1["reach"]["pf"]) == {"entry", "src/b.txt", "src/b.txt" + PLANTED} and set(rec1["tests"]) == {
                       "t/notes.txt", "t/test_a.py", "t/test_b.py", "t/test_shared.py"}
                   and rec1["failed_in"]["pa"]["cases"] == ["a"] and "t/test_a.py" in rec1["failed_in"]["pa"]["tests"]
                   and all("re-armed: (a) no red proof yet" in x for x in r1["lines"][1:]), (r1["lines"], rec1))
@@ -14776,7 +17397,7 @@ def selftest(progress=None):
             saved_r = rrec.read_bytes()
             forget(rrec)
             v_, w_, _n = rwhy()
-            reach_now = {a["id"]: plant_reach(a, rroot) for a in rman["scopes"]["rt"]["plants"]}
+            reach_now = _n["reach"]                          # a function plant's: its landing's (cause 4)
             fill = lambda r: dict(r, scopes={k: dict(e, reach=reach_now) if isinstance(e, dict) and r.get("mode") == "redarm"  # noqa: E731
                                              and "reach" not in e else e for k, e in (r.get("scopes") or {}).items()})
             mv = swap_("green_recs", lambda logs: [fill(r) for r in real_grs(logs)], lambda: rwhy()[0])
@@ -14796,6 +17417,7 @@ def selftest(progress=None):
                    and r3["data"]["red"] == 1 and len(r3["data"]["vouched"]) == 3 and mv["data"]["red"] == 0,
                    (w_, r3["lines"], mv["lines"]))
             # -- G4b · a function plant with no `targets` (M1-D19; the lead, 2026-11-30: "Runner records them
+            # shard: joins G4 ·
             # (Recommended)"): armed, never refused - its reach is what its command changed in the copy, recorded at its
             # arm and read like a declared one; one that changes no file is an ERROR. It reads `plants/mode.txt` to
             # decide what to plant: `on` src/b.txt, `alt` src/a.txt, anything else nothing.
@@ -14815,12 +17437,13 @@ def selftest(progress=None):
             plant_("G4b: a function plant with no `targets` is armed, RED at its first arm, and its record keeps the files its "
                    "command changed as its reach, recorded and not declared - a runner that keeps no recorded reach: red",
                    d1["data"]["red"] == 1 and not d1["failures"] and rec_d1["plants"] == {"pr": "RED"}
-                   and rec_d1.get("recorded") == {"pr": ["src/b.txt"]} and set(rec_d1["reach"]["pr"]) == {"entry", "src/b.txt"}
+                   and rec_d1.get("recorded") == {"pr": ["src/b.txt"]}
+                   and set(rec_d1["reach"]["pr"]) == {"entry", "src/b.txt", "src/b.txt" + PLANTED}
                    and any("reach recorded, not declared: src/b.txt" in x for x in d1["lines"])
-                   and "pr" not in (mw.get("recorded") or {}) and "pr" not in (mw.get("reach") or {}), (d1["lines"], rec_d1, mw))
+                   and "pr" not in (mw.get("recorded") or {}), (d1["lines"], rec_d1, mw))
             n1 = len(rrec.read_text(encoding="utf-8").splitlines())
             d2 = rarm(mb, task="D2")
-            m2 = swap_("plant_reach", lambda a, r, recorded=None: real_reach(a, r), lambda: rarm(mb, task="D2m", record=False))
+            m2 = swap_("plant_reach", lambda a, r, landed=None: real_reach(a, r), lambda: rarm(mb, task="D2m", record=False))
             plant_("G4b: ... the next campaign on the same bytes reads it vouched - no copy, no arm, no record - the reach "
                    "never recorded (re-armed at every campaign): red", d2["data"]["red"] == 0 and list(d2["data"]["vouched"])
                    == ["pr"] and len(rrec.read_text(encoding="utf-8").splitlines()) == n1 and m2["data"]["red"] == 1,
@@ -14842,15 +17465,16 @@ def selftest(progress=None):
                     u_()
             saved_r = rrec.read_bytes()
             try:
-                m3 = swap_("plant_reach", lambda a, r, recorded=None: real_reach(a, r, recorded=None if recorded is None
-                                                                                  else []), booked_read)
+                m3 = swap_("plant_reach", lambda a, r, landed=None: (lambda x: x and {k_: v for k_, v in x.items()
+                                                                                    if k_ == "entry"})(real_reach(a, r, landed=landed)),
+                           booked_read)
             finally:
                 rrec.write_bytes(saved_r)
             plant_("G4b: ... and is re-armed after an edit of a file it changed - the recorded files dropped from its proof "
                    "(vouched past the edit): red", "src/b.txt moved since its red" in w3.get("pr", "")
                    and d3["data"]["red"] == 1 and "pr" in m3, (w3, d3["lines"], m3))
-            mode_.write_text("off\n", encoding="utf-8")       # what it reads moved, nothing it changed did: it stands
-            v4 = rwhy(mb)[0]                                  # (the price the lead was shown: a file it only reads)
+            mode_.write_text("off\n", encoding="utf-8")       # what it reads moved, nothing it changed did: its landing
+            v4, w4a, _n = rwhy(mb)                            # changes nothing - no reach, never vouched (cause 4)
             e_()
             try:
                 d4 = rarm(mb, task="D4")
@@ -14859,10 +17483,11 @@ def selftest(progress=None):
             finally:
                 u_()
             plant_("G4b: a function plant with no `targets` whose command changes no file (it reads a file to decide, and that "
-                   "file moved) is an ERROR at its next arm, never a red, and not vouched after - a no-op arm read as an arm: red",
-                   "pr" in v4 and d4["data"]["errors"] == 1 and d4["data"]["red"] == 0
+                   "file moved) is read so at its landing, not vouched (cause 4), an ERROR at its next arm, never a red, and not "
+                   "vouched after - a no-op arm read as an arm: red",
+                   "pr" not in v4 and "changed no file" in w4a.get("pr", "") and d4["data"]["errors"] == 1 and d4["data"]["red"] == 0
                    and any("changed no file in the copy" in f for f in d4["failures"]) and "was ERROR" in w4.get("pr", "")
-                   and m4["data"]["errors"] == 0, (v4, d4["lines"], w4, m4["lines"]))
+                   and m4["data"]["errors"] == 0, (v4, w4a, d4["lines"], w4, m4["lines"]))
             mode_.write_text("alt\n", encoding="utf-8")
             d5 = rarm(mb, task="D5")
             rec_d5 = last_rt()
@@ -14975,6 +17600,7 @@ def selftest(progress=None):
                 (rroot / f"plants/g{k}.patch").write_text(f"--- a/src/g{k}.txt\n+++ b/src/g{k}.txt\n@@ -1 +1 @@\n-ok\n+BUG\n",
                                                           encoding="utf-8")
             gman = {"logs_dir": "logs", "scopes": {"gn": {"cmd": f"{{python}} -S -c \"{gsrc}\"", "parse": "gonogo",
+                    "arms_at_once": 1,           # the ten end RED before `never` arms: side by side its GREEN stops them (cause 3)
                     "expected": 1, "paths": ["src/g*"], "plants": [{"id": f"g{k}", "patch": f"plants/g{k}.patch"} for k in range(10)]
                     + [{"id": "never", "patch": "plants/a.patch"}]}}}
             g1, g2 = (redarm(gman, "gn", rroot, t_, 4, box="SELFBOX", tool=rtool) for t_ in ("R8", "R9"))
@@ -14982,6 +17608,161 @@ def selftest(progress=None):
                   "alone, the ten vouched", g1["data"]["red"] == 10 and g1["data"]["green"] == 1 and g2["data"]["red"] == 0
                   and g2["data"]["green"] == 1 and len(g2["data"]["vouched"]) == 10 and list(g2["data"]["rearmed"]) == ["never"],
                   (g1["counts"], g2["counts"], g2["data"].get("rearmed")))
+            # G4c · cause 4: one plant's edit moves that plant alone - the pass keyed without what only defines a plant, a
+            # function plant's reach what it writes at its landing (its bytes before and after), never its script's hash.
+            # Inside G4b's unit (its names: rroot, rlogs, rtool, rrec, ed, rtest, forget): no section marker of its own.
+            fns_ = ("import sys\n\ndef one():\n    open('src/c.txt', 'a').write('BUG')\n\n\n"
+                    "def two():\n    open('src/d.txt', 'a').write('BUG')\n\n\n{'one': one, 'two': two}[sys.argv[1]]()\n")
+            (rroot / "plants/fns.py").write_text(fns_, encoding="utf-8")
+            for x in "cdx":
+                (rroot / f"src/{x}.txt").write_text("ok\n", encoding="utf-8")
+            for x in "cd":
+                (rroot / f"t/test_{x}.py").write_text(rtest(x), encoding="utf-8")
+            (rroot / "plants/x.patch").write_text("--- a/src/x.txt\n+++ b/src/x.txt\n@@ -1 +1 @@\n-ok\n+BUG\n", encoding="utf-8")
+            sman = {"logs_dir": "logs", "scopes": {"rs": {
+                "cases": {"c": "{python} -S test_c.py", "d": "{python} -S test_d.py"}, "cwd": "t", "parse": "gonogo",
+                "expected": 2, "paths": ["src/c.txt", "src/d.txt", "t/test_c.py", "t/test_d.py"],
+                "plants": [{"id": "p1", "patch": "{python} -S plants/fns.py one"},
+                           {"id": "p2", "patch": "{python} -S plants/fns.py two"}]}}}
+            smx = json.loads(json.dumps(sman))                # + a `.patch` plant on a file outside `paths`
+            smx["scopes"]["rs"]["plants"].append({"id": "px", "patch": "plants/x.patch"})
+            real_fp, real_suite = fingerprint, suite_hash
+            sfp = lambda m=None: fingerprint(m or smx, "rs", rroot, visible_files(rroot, m or smx, rlogs), rtool)  # noqa: E731
+            spp = lambda m=None: plant_proofs(m or sman, "rs", rroot, rlogs, "SELFBOX", rtool)                  # noqa: E731
+
+            def sarm(task_, m=None, **k):
+                trace.write_text("", encoding="utf-8")
+                return redarm(m or sman, "rs", rroot, task_, 2, box="SELFBOX", tool=rtool, **k)
+
+            def srun(task_, m=None):                         # the scope on the tree, a pass read where one stands: what ran
+                trace.write_text("", encoding="utf-8")
+                run_scopes(m or smx, ["rs"], rroot, task_, 1, box="SELFBOX", anchor=False, tool=rtool, reuse=True)
+                return sorted(x[0] for x in spans())
+
+            fn2 = ed("plants/fns.py", fns_.replace("write('BUG')\n\n\n{", "write('BUG!')\n\n\n{"))   # `two` writes other bytes
+            fnc = ed("plants/fns.py", fns_.replace("def two", "# a comment, nothing it writes moved\ndef two"))
+            m3_ = json.loads(json.dumps(smx))
+            m3_["scopes"]["rs"]["plants"].append({"id": "p3", "patch": "{python} -S plants/fns.py one"})
+            m4_ = json.loads(json.dumps(smx))
+            m4_["scopes"]["rs"]["plants"][0]["case"] = "c"
+            s0 = srun("S0")
+            fx0 = sfp()
+            same, ran = [], []
+            for e_, u_, m_ in ((*fn2, None), (*fnc, None), (None, None, m3_), (None, None, m4_),
+                               (*ed("plants/x.patch", "--- a/src/x.txt\n+++ b/src/x.txt\n@@ -1 +1 @@\n-ok\n+BUG2\n"), None)):
+                (e_ or (lambda: None))()
+                try:
+                    same.append(sfp(m_) == fx0)
+                    ran.append(srun("S0r", m_))
+                finally:
+                    (u_ or (lambda: None))()
+
+            def booked_then(edit=None, m=None):              # under a mutant: a pass booked, then a plant-only edit: what ran
+                srun("S0b")
+                (edit or (None, None))[0] and edit[0]()
+                try:
+                    return srun("S0c", m)
+                finally:
+                    (edit or (None, None))[1] and edit[1]()
+            mfp = swap_("fingerprint", lambda m, n, r, v, tool=None: (lambda f: f and hashlib.sha256(
+                (f + json.dumps(m["scopes"][n].get("plants"), sort_keys=True) + "".join(
+                    file_sha256(Path(r) / q) or "" for q in ("plants/fns.py", "plants/x.patch"))).encode("utf-8")).hexdigest())(
+                real_fp(m, n, r, v, tool)), lambda: booked_then(fn2))
+            msu = swap_("suite_hash", lambda m, n, r, lg: (lambda h: h and hashlib.sha256((h + json.dumps(
+                m["scopes"][n].get("plants"), sort_keys=True)).encode("utf-8")).hexdigest()[:16])(real_suite(m, n, r, lg)),
+                lambda: booked_then(m=m3_))
+            plant_("cause 4: a plant-only edit keeps the scope's pass - one function of the plants' shared script edited, a "
+                   "comment added to it, a plant added, a plant's entry edited, a `.patch` plant's file edited: the same key, "
+                   "the pass read, nothing run - a key that hashes the plants and their scripts, or a suite that holds the "
+                   "plants: red", s0 == ["test_c", "test_d"] and fx0 is not None and same == [True] * 5
+                   and ran == [[]] * 5 and mfp == ["test_c", "test_d"] and msu == ["test_c", "test_d"], (s0, same, ran, mfp, msu))
+            e_, u_ = ed("src/x.txt", "ok\nmoved\n")
+            mpt0 = swap_("patch_targets", lambda _t: [], sfp)
+            e_()
+            try:
+                fx1 = sfp()
+                rx1 = srun("S0x")
+                mpt1 = swap_("patch_targets", lambda _t: [], sfp)
+            finally:
+                u_()
+            plant_("cause 4: a file a `.patch` plant patches, outside `paths`, moved: the key moves - the scope runs again, no "
+                   "pass read across it - a key that leaves out what a plant patches: red",
+                   fx1 is not None and fx1 != fx0 and rx1 == ["test_c", "test_d"] and mpt0 == mpt1, (fx0, fx1, rx1, mpt0, mpt1))
+            s1 = sarm("S1")
+            rs1 = json.loads(rrec.read_text(encoding="utf-8").splitlines()[-1])["scopes"]["rs"]
+
+            def booked(edit):                                # under a mutant: a red booked, then `edit` read
+                forget(rrec)
+                sarm("S1b")
+                edit[0]()
+                try:
+                    return spp()[0]
+                finally:
+                    edit[1]()
+            fn2[0]()
+            try:
+                v2, w2, _n = spp()
+                s2 = sarm("S2", record=False)
+            finally:
+                fn2[1]()
+            saved_r = rrec.read_bytes()
+            try:
+                m2r = swap_("plant_reach", lambda a, r, landed=None: (lambda x: x and {k_: v for k_, v in x.items()
+                            if not k_.endswith(PLANTED)})(real_reach(a, r, landed=landed)), lambda: booked(fn2))
+            finally:
+                rrec.write_bytes(saved_r)
+            plant_("cause 4: one plant's function edited in the plants' shared script re-arms that plant alone - its reach the "
+                   "bytes it wrote, before and after, never the script's hash - a reach blind to what it writes: red",
+                   s1["data"]["red"] == 2 and not s1["failures"]
+                   and set(rs1["reach"]["p1"]) == {"entry", "src/c.txt", "src/c.txt" + PLANTED}
+                   and not any("plants/fns.py" in r_ for r_ in rs1["reach"].values())
+                   and set(v2) == {"p1"} and "what it writes to src/d.txt moved since its red" in w2.get("p2", "")
+                   and s2["data"]["red"] == 1 and list(s2["data"]["vouched"]) == ["p1"] and "p2" in m2r,
+                   (s1["lines"], rs1.get("reach"), v2, w2, s2["lines"], m2r))
+            fnc[0]()
+            try:
+                v3, w3, _n = spp()
+                s3 = sarm("S3", record=False)
+            finally:
+                fnc[1]()
+            saved_r = rrec.read_bytes()
+            try:
+                m3r = swap_("plant_reach", lambda a, r, landed=None: (lambda x: x and dict(x, **{
+                    "plants/fns.py": short_hash(Path(r) / "plants/fns.py")}) if fn_plant(a) else x)(
+                    real_reach(a, r, landed=landed)), lambda: booked(fnc))
+            finally:
+                rrec.write_bytes(saved_r)
+            plant_("cause 4: an edit of the shared script that leaves what each plant writes the same re-arms none - no copy, "
+                   "no arm - a reach that hashes the plant's script: red",
+                   set(v3) == {"p1", "p2"} and not w3 and s3["data"]["clean"] == "NOT NEEDED" and s3["data"]["red"] == 0
+                   and set(m3r) != {"p1", "p2"}, (v3, w3, s3["lines"], m3r))
+            (rroot / "plants/y.patch").write_text("--- a/src/c.txt\n+++ b/src/c.txt\n@@ -1 +1 @@\n-ok\n+BUG\n", encoding="utf-8")
+            smy = json.loads(json.dumps(sman))                # + a `.patch` plant a test reads: red
+            smy["scopes"]["rs"]["plants"].append({"id": "py", "patch": "plants/y.patch"})
+            sarm("S4", m=smy)                                 # py armed (no proof yet), p1 and p2 vouched
+            saved_r = rrec.read_bytes()
+            rows_ = [json.loads(x) for x in saved_r.decode("utf-8").splitlines() if x.strip()]
+            old_fn = short_hash(rroot / "plants/fns.py")
+            for r_ in rows_:                                  # every record of `rs` as a runner before cause 4 wrote it:
+                e_r = (r_.get("scopes") or {}).get("rs") if r_.get("mode") == "redarm" else None
+                for pid_, rc_ in ((e_r or {}).get("reach") or {}).items():       # a function plant's reach its script's hash
+                    if pid_ in ("p1", "p2"):                                    # and the files it changed, no bytes after
+                        e_r["reach"][pid_] = dict({k_: v for k_, v in rc_.items() if not k_.endswith(PLANTED)},
+                                                  **{"plants/fns.py": old_fn})
+            rrec.write_text("".join(json.dumps(r_) + "\n" for r_ in rows_), encoding="utf-8")
+            try:
+                v5, w5, _n = spp(smy)
+                m5 = swap_("older_reach", lambda *_a: False, lambda: spp(smy)[1])
+                s5 = sarm("S5", m=smy)
+                v6, w6, _n = spp(smy)
+            finally:
+                rrec.write_bytes(saved_r)
+            plant_("cause 4: a proof record from before cause 4 is read as before - a `.patch` plant on it still vouched - and "
+                   "each function plant on it re-armed once, named so, then vouched on what it writes - a reader that names "
+                   "that re-arm a move of the plant's script: red",
+                   set(v5) == {"py"} and all("from before cause 4" in w5.get(i, "") for i in ("p1", "p2"))
+                   and s5["data"]["red"] == 2 and list(s5["data"]["vouched"]) == ["py"] and set(v6) == {"p1", "p2", "py"}
+                   and not all("from before cause 4" in m5.get(i, "") for i in ("p1", "p2")), (v5, w5, s5["lines"], v6, m5))
             # -- G2 · a faster red arm: the arms side by side, a plant's own case, the clean arm proven, the sweep
             qroot = tmp / "arms"
             (qroot / "plants").mkdir(parents=True)
@@ -15037,6 +17818,11 @@ def selftest(progress=None):
                    arm_workers({}, 8, 3), arm_workers({}, 2, 5), arm_workers({"exclusive": True, "arms_at_once": 2}, 8, 4),
                    arm_workers({"arms_at_once": 1}, 8, 4), arm_workers({"arms_at_once": 16}, 4, 9))
                   == (3, 1, 3, 2, 2, 1, 4))
+            check("arm_workers with `holds` (MV-34): one arm at a time - beside `arms_at_once`, beside `exclusive` and "
+                  "`arms_at_once`, alone; a scope with neither, up to the jobs",
+                  (arm_workers({"holds": "rig"}, 8, 3), arm_workers({"holds": "rig", "arms_at_once": 4}, 8, 3),
+                   arm_workers({"holds": "rig", "exclusive": True, "arms_at_once": 2}, 8, 4), arm_workers({}, 8, 3))
+                  == (1, 1, 1, 3))
             r, sp = qarm("ex", "Q2")
             check("--redarm: an `exclusive` scope's arms one at a time", not r["failures"] and r["data"]["workers"] == 1
                   and len(sp) == 3 and not overlap(sp), sp)
@@ -15044,6 +17830,7 @@ def selftest(progress=None):
             plant_("arms of an `exclusive` scope side by side: red - the serial case sees them overlap",
                    overlap(msp) and not overlap(qarm("ex", "Q2b", record=False)[1]), msp)
             # -- G2-f · the manifest forms DEC-8 takes in, in a campaign (census L-27/L-113, L-38/L-80, L-139, L-53; M1-T37a)
+            # shard: joins G2 · a faster
             aw, fq = arm_workers, qcopy()
             fq["scopes"]["exa"] = dict(qman["scopes"]["ex"], arms_at_once=2)
             fq["scopes"]["bx"] = {"cmd": f"{py} check data.txt 0.15", "box": "SELFBOX", "plants": three}
@@ -15055,6 +17842,13 @@ def selftest(progress=None):
             _r, msp = swap("arm_workers", lambda s, j, n: 1 if s.get("exclusive") or s.get("box") or s.get("free_ports")
                            else max(1, min(int(j), n)), lambda: qarm("exa", "QF1m", m=fq, record=False))
             plant_("`arms_at_once` read as nothing (v12.3's rule): the arms one at a time - red", not overlap(msp), msp)
+            fq["scopes"]["hs"] = dict(qman["scopes"]["par"], holds="rig", arms_at_once=3)
+            r, sp = qarm("hs", "QF4", m=fq)
+            check("--redarm: a scope that `holds` an outside resource, `arms_at_once: 3` - its arms one at a time, GO",
+                  not r["failures"] and r["data"]["workers"] == 1 and len(sp) >= 3 and not overlap(sp), (r["lines"], sp))
+            _r, msp = swap("arm_workers", lambda s, j, n: aw({k: v for k, v in s.items() if k != "holds"}, j, n),
+                           lambda: qarm("hs", "QF4m", m=fq, record=False, meet=True))
+            plant_("`holds` read as nothing by `arm_workers`: the arms of a holding scope side by side - red", overlap(msp), msp)
             r, sp = qarm("bx", "QF2", m=fq, meet=True)
             check("--redarm: a scope bound to this `box` - its arms side by side: a box names the machine, never a device",
                   not r["failures"] and r["data"]["workers"] == 4 and overlap(sp), (r["lines"], sp))
@@ -15126,7 +17920,117 @@ def selftest(progress=None):
                    and clean_proof("par", leg, "SELFBOX", "g", "s", {}) is None
                    and clean_proof("par", leg, "SELFBOX", "f", "s2", {}) is None
                    and clean_proof("par", leg, "SELFBOX", "f", "s", {"V": "x"}) is None)
+            # -- G6 · a plant's `args` (MV-32): its arm runs its case's command narrowed, red only while that command's own clean is GO
+            nroot = tmp / "narrow"
+            (nroot / "plants").mkdir(parents=True)
+            (nroot / "emit.py").write_text(EMIT, encoding="utf-8")
+            for f in ("a", "b"):
+                (nroot / f"{f}.txt").write_text("ok\n", encoding="utf-8")
+                (nroot / f"plants/{f}.patch").write_text(f"--- a/{f}.txt\n+++ b/{f}.txt\n@@ -1 +1 @@\n-ok\n+BUG\n", encoding="utf-8")
+            narm = lambda pid, args, case="w": {"id": pid, "patch": "plants/a.patch", "case": case, "args": args}  # noqa: E731
+            nsc = lambda *ps: {"cases": {"w": f"{py} only a.txt b.txt", "v": f"{py} go"}, "expected": 2,  # noqa: E731
+                               "plants": list(ps)}
+            nman = {"logs_dir": "logs", "vars": {"emit": ["emit.py"]}, "scopes": {
+                "na": nsc(narm("hit", "--only a.txt"), narm("hit2", "--only a.txt"),
+                          {"id": "whole", "patch": "plants/a.patch", "case": "w"}),
+                "nb": nsc(narm("nothing", "--only z.txt")),
+                "nc": nsc(narm("lax", "--only-lax z.txt")),
+                "nd": nsc(narm("skips", "--only b.txt")),
+                "ne": {"cases": ["a", "b"], "case_cmd": f"{py} only {{case}}.txt", "expected": 2,
+                       "plants": [narm("cc", "--only a.txt", case="a")]}}}
+
+            def narm_run(scope, task, m=None):
+                r_ = redarm(m or nman, scope, nroot, task, 4, box="SELFBOX", record=False, clean="fresh")
+                lg = nroot / "logs" / f"{task}.{scope}.redarm.log"
+                return r_, lg.read_text(encoding="utf-8") if lg.is_file() else ""
+
+            def nswap(fn_name, mutant, call):                # one mutant of this runner, put back whatever happens
+                real = globals()[fn_name]
+                globals()[fn_name] = mutant
+                try:
+                    return call()
+                finally:
+                    globals()[fn_name] = real
+
+            r, nlog = narm_run("na", "N1")
+            arms = r["data"]["arms"]
+            check("a plant's `args`: its arm runs its case's command with them added, and goes RED; a plant with a `case` "
+                  "and no `args` runs that case whole, as before - the campaign GO",
+                  not r["failures"] and arms == {"hit": "RED", "hit2": "RED", "whole": "RED"}
+                  and "only a.txt b.txt --only a.txt" in nlog
+                  and any(x.startswith("na · plant hit (case w --only a.txt) · RED") for x in r["lines"])
+                  and any(x.startswith("na · plant whole (case w) · RED") for x in r["lines"]), (arms, r["lines"], r["failures"]))
+            check("... two plants with one `args`: their narrowed command's own clean runs once, with no plant, in its own copy, "
+                  "its line after the scope's clean - GO with its passes named",
+                  nlog.count("na · clean (case w --only a.txt) · a fresh scratch copy") == 1
+                  and [x.split(" · ")[1] for x in r["lines"]][:2] == ["clean", "clean (case w --only a.txt)"]
+                  and any(x.startswith("na · clean (case w --only a.txt) · GO (1 passed") for x in r["lines"])
+                  and r["data"]["narrowed"] == {"clean (case w --only a.txt)": None}, (nlog[-1500:], r["lines"]))
+            r, _l = narm_run("nb", "N2")
+            check("... a strict filter on nothing (a name it lacks): its own clean is NO-GO with no plant - the plant an "
+                  "ERROR, never a red, the campaign NO-GO and ended there",
+                  r["data"]["arms"].get("nothing") in ("ERROR", "NOT RUN", "STOPPED") and r["data"]["red"] == 0
+                  and any(f.startswith("clean (case w --only z.txt): its narrowed command") for f in r["failures"])
+                  and r["data"]["ended"] == "clean (case w --only z.txt)", (r["lines"], r["failures"], r["data"]["arms"]))
+            r, _l = narm_run("nc", "N3")
+            check("... a lax filter that selects nothing: its clean is GO by its own word over zero checks - read as zero "
+                  "passed, so NO-GO: a narrowed clean counts only GO with at least one check",
+                  r["data"]["red"] == 0 and any("--only-lax z.txt" in f and "zero passed" in f for f in r["failures"]),
+                  (r["lines"], r["failures"]))
+            check("narrow_why: GO with no pass, a crash, an arm that errored or never ran - each a reason; GO with a pass - none",
+                  narrow_why(None, {"verdict": "GO", "passed": 0, "reasons": []}, "x") is not None
+                  and narrow_why(None, {"verdict": "GO", "passed": 2, "reasons": [], "crashed": "exit 0xC0000005"}, "x")
+                  and narrow_why("its case ...", None, "x") and narrow_why(None, None, "x")
+                  and narrow_why(None, {"verdict": "GO", "passed": 1, "reasons": []}, "x") is None)
+            for sc_, task_ in (("nb", "N2m"), ("nc", "N3m")):
+                rm, _l = nswap("narrow_cmds", lambda _armed: [], lambda: narm_run(sc_, task_))
+                plant_(f"narrow_clean_unread ({sc_}): a narrowed red read without its own clean - the filter on nothing "
+                       f"reads RED under it", rm["data"]["red"] == 1 and not rm["failures"], (rm["lines"], rm["failures"]))
+            r, _l = narm_run("nd", "N4")
+            check("... a filter that skips the planted check: GREEN, so NO-GO - never a red",
+                  r["data"]["arms"].get("skips") == "GREEN" and any("plant skips" in f and "stayed GO" in f
+                                                                     for f in r["failures"]), (r["lines"], r["failures"]))
+            r, nlog = narm_run("ne", "N5")
+            check("... on a scope whose cases share a `case_cmd`: `args` added to it, `{case}` filled - RED, its clean GO",
+                  not r["failures"] and r["data"]["arms"] == {"cc": "RED"} and "only {case}.txt --only a.txt" in nlog
+                  and nlog.count("ne[a] · exit=0") == 2 and "ne[b] · exit=0" in nlog, (r["lines"], nlog[-800:]))
+            check("with_args: a `cases` entry, else the `case_cmd`; no `args` - the entry itself",
+                  with_args({"cases": {"w": "x"}}, "w", "--only F")["cases"] == {"w": "x --only F"}
+                  and with_args({"cases": ["w"], "case_cmd": "y {case}"}, "w", "--only F")["case_cmd"] == "y {case} --only F"
+                  and with_args(nman["scopes"]["na"], "w", None) is nman["scopes"]["na"])
+            check("arm_waves: each narrowed command's clean submitted first in the plant wave; arm_stops: a narrowed clean "
+                  "not GO ends the campaign, GO goes on",
+                  arm_waves([(0, None), (1, {"id": "a"}), (3, {"clean_of": ("w", "x")})])
+                  == [[(0, None)], [(3, {"clean_of": ("w", "x")}), (1, {"id": "a"})]]
+                  and arm_stops(3, (None, {"verdict": "NO-GO", "reasons": []}), True)
+                  and not arm_stops(3, (None, {"verdict": "GO", "reasons": []}), True))
+            bad_ = lambda p: blocked({"scopes": {"s": {"cases": ["c"], "case_cmd": "x {case}", "plants": [p]}}}).get("s", "")  # noqa: E731
+            check("`args` with no `case`, empty, or beside a plant's own `cmd`: its scope blocked, named",
+                  all("`args` is a non-empty string" in bad_(p) for p in (
+                      {"id": "p", "patch": "q.patch", "args": "--only A"}, {"id": "p", "patch": "q.patch", "case": "c", "args": " "},
+                      {"id": "p", "patch": "q.patch", "cmd": "y", "args": "--only A"}))
+                  and not bad_({"id": "p", "patch": "q.patch", "case": "c", "args": "--only A"}), bad_({"id": "p", "patch": "q.patch"}))
+            moved_ = json.loads(json.dumps(nman))
+            moved_["scopes"]["na"]["plants"][0]["args"] = "--only b.txt"
+            check("`args` defines a plant, never the scope's pass (M1-T77's rule): the pass key, the suite, the check and the "
+                  "copy key unmoved when it moves - the plant's own reach entry moved",
+                  all(f(moved_) == f(nman) for f in (
+                      lambda m: fingerprint(m, "na", nroot, visible_files(nroot, m, nroot / "logs")),
+                      lambda m: suite_hash(m, "na", nroot, nroot / "logs"), lambda m: check_key(m, "na"),
+                      lambda m: copy_key(m["scopes"]["na"])))
+                  and reach_entry(moved_["scopes"]["na"]["plants"][0]) != reach_entry(nman["scopes"]["na"]["plants"][0]))
+            check("list shows a plant's `args` beside its case",
+                  any("hit: case w --only a.txt" in x for x in cmd_list(nman)["lines"]), cmd_list(nman)["lines"])
+            ce = campaign_eta(nman, "na", nroot, 4, "SELFBOX", nroot / "logs", "fresh")
+            check("--eta: the narrowed command's clean priced once beside the plants it serves",
+                  ce["run"] == 5 and "1 narrowed clean(s) + 3 plant(s)" in ce["line"], ce)
+            r, nlog = narm_run("na", "N6", m={"logs_dir": "logs", "vars": {"emit": ["emit.py"]},
+                                              "scopes": {"na": nsc({"id": "whole", "patch": "plants/a.patch", "case": "w"})}})
+            check("a manifest with no `args`, read as before: no narrowed clean, the clean and the plant alone",
+                  not r["failures"] and r["data"]["narrowed"] == {} and "clean (case" not in nlog
+                  and [x.split(" · ")[1] for x in r["lines"]] == ["clean", "plant whole (case w)"], r["lines"])
             # -- G3 · the copy record (M1-D8, the lead at M1-V6: « One clean copy, once »): a check's first red arm runs
+            # shard: joins G2 · a faster
             # one clean copy and records it; a later one the plants only, until the entry or the copy rules change
             droot = tmp / "copyrec"
             for d_ in ("plants", "data"):
@@ -15151,7 +18055,7 @@ def selftest(progress=None):
             check("the copy record: the first red arm of a scope runs one clean copy and records it under its entry and the "
                   "copy rules; the second runs the plants only, and says which copy it stands on",
                   r1["lines"][0] == "dc · clean · GO" and r1["data"]["red"] == 1 and not r1["failures"]
-                  and rec1.get("copy") == {"entry": entry_key(dman["scopes"]["dc"]), "rules": copy_rules(), "case": None}
+                  and rec1.get("copy") == {"entry": copy_key(dman["scopes"]["dc"]), "rules": copy_rules(), "case": None}
                   and r2["data"]["clean"] == "PROVEN" and "a copy passed for D1 " in r2["lines"][0]
                   and r2["data"]["red"] == 1 and not r2["failures"], (r1["lines"], rec1, r2["lines"]))
             rm = swap("copy_proof", lambda *_a, **_k: None, lambda: darm("dc", "D2m", record=False))
@@ -15168,6 +18072,56 @@ def selftest(progress=None):
             rm = swap("copy_rules", lambda keep=(): "0" * 16, lambda: darm("dc", "D2r", record=False))
             plant_("the copy rules changed: every copy record stands aside, one clean copy runs", rm["lines"][0] == "dc · clean · GO",
                    rm["lines"])
+            # cause 2 · the copy record keyed on what a clean copy runs: a plant added, `paths` or `expected` moved
+            # keep it; a command, a case or the copy rules changed lose it (the last is the plant above)
+            real_ck = copy_key
+
+            def recut(edit, task, key=None):             # a campaign of the edited entry, its pass on these bytes first;
+                dv, saved_v = json.loads(json.dumps(dman)), drecs.read_bytes()   # under `key`, the record it stands on is seeded by that key
+                edit(dv["scopes"]["dc"])
+                try:
+                    def go():
+                        if key:
+                            darm("dc", task + "s")
+                        run_scopes(dv, ["dc"], droot, task + "p", 1, box="SELFBOX", anchor=False, tool=dtool)
+                        return darm("dc", task, m=dv, record=False)
+                    return swap("copy_key", key, go) if key else go()
+                finally:
+                    drecs.write_bytes(saved_v)
+
+            def grown(sc):                               # a plant added, a path given, `expected` stated
+                sc["plants"] = sc["plants"] + [{"id": "bug2", "patch": "plants/ok.patch"}]
+                sc["paths"], sc["expected"] = sc["paths"] + ["emit.py"], 1
+            rk = recut(grown, "D2k")
+            check("the copy key (cause 2): a plant added, a path given and `expected` stated keep the copy record - the "
+                  "plants only, both red", rk["data"]["clean"] == "PROVEN" and rk["data"]["red"] == 2 and not rk["failures"],
+                  rk["lines"])
+            rm = recut(grown, "D2km", key=entry_key)
+            plant_("a copy record keyed on the whole entry (`entry_key`): a plant added loses it, one clean copy runs again",
+                   rm["lines"][0] == "dc · clean · GO", rm["lines"])
+            rc_ = recut(lambda sc: sc.update(cmd=sc["cmd"] + " 0"), "D2c")
+            check("... a command changed loses it: one clean copy runs", rc_["lines"][0] == "dc · clean · GO"
+                  and not rc_["failures"], rc_["lines"])
+            rm = recut(lambda sc: sc.update(cmd=sc["cmd"] + " 0"), "D2cm",
+                       key=lambda s: real_ck({k: v for k, v in s.items() if k not in ("cmd", "case_cmd", "cases_cmd")}))
+            plant_("a copy key that drops the commands: a command changed reads the copy record of another check",
+                   rm["data"]["clean"] == "PROVEN", rm["lines"])
+            ks = {"cmd": "c", "cases": ["x"], "case_cmd": "c {case}", "scratch_include": ["a"], "seed": ["b"], "cwd": ".",
+                  "timeout_s": 9, "plants": [{"id": "p"}], "paths": ["p"], "expected": 1, "note": "n", "arms_at_once": 1}
+            moved = [k for k in ks if k not in COPY_ASIDE + ("note", "arms_at_once")]
+            alt = {"cmd": "d", "cases": ["x", "y"], "case_cmd": "d {case}", "scratch_include": ["z"], "seed": ["z"],
+                   "cwd": "t", "timeout_s": 10}
+
+            def keys_hold(fn):                           # what moves the key, what does not
+                return (all(fn(ks) == fn(dict(ks, **{k: v})) for k, v in
+                            (("plants", []), ("paths", ["q"]), ("expected", 2), ("note", "m"), ("arms_at_once", 3)))
+                        and all(fn(ks) != fn(dict(ks, **{k: alt[k]})) for k in moved))
+            check("... each command, `cases`, `scratch_include`, `seed`, `cwd` and `timeout_s` moves the key; the plants, "
+                  "`paths`, `expected`, a note and the schedule do not", keys_hold(copy_key))
+            plant_("a copy key that drops `cases`: a case changed would keep the copy record",
+                   not keys_hold(lambda s: real_ck({k: v for k, v in s.items() if k != "cases"})))
+            plant_("a copy key that drops `scratch_include`: what the copy carries changed would keep the record",
+                   not keys_hold(lambda s: real_ck({k: v for k, v in s.items() if k != "scratch_include"})))
             # F-1 of M1-V6: a scope GO on the tree and red in a copy - its no-op plant must never read RED
             t0_ = run_scopes(dman, ["blind"], droot, "D3", 1, box="SELFBOX", anchor=False, tool=dtool)
             rm = swap("copy_proof", lambda *_a, **_k: ("MUTANT", "0"), lambda: darm("blind", "D4m", record=False))
@@ -15190,7 +18144,7 @@ def selftest(progress=None):
             dk = qcopy(dman)
             dk["scopes"]["dk"] = dict(dman["scopes"]["dc"])
             run_scopes(dk, ["dk"], droot, "D7", 1, box="SELFBOX", anchor=False, tool=dtool)      # a pass of the tree to stand on
-            ek, saved_d = entry_key(dk["scopes"]["dk"]), drecs.read_bytes()
+            ek, saved_d = copy_key(dk["scopes"]["dk"]), drecs.read_bytes()
 
             def wide(box_, ent, case_, rules_, clean_="GO"):
                 with open(drecs, "a", encoding="utf-8") as fh:
@@ -15214,6 +18168,12 @@ def selftest(progress=None):
                        r["lines"][0] == "dk · clean · GO" and not r["failures"], r["lines"])
             r = wide("SELFBOX", ek, None, copy_rules(), "NO-GO")
             plant_("the newest copy NO-GO voids an older GO: the clean copy runs", r["lines"][0] == "dk · clean · GO", r["lines"])
+            old_k = entry_key(dk["scopes"]["dk"])          # a record written before cause 2: keyed on the whole entry
+            check("... a copy record written under the older key (`entry_key`, the entry as it reads now) reads as before: "
+                  "the plants only", old_k != ek and wide("SELFBOX", old_k, None, copy_rules())["data"]["clean"] == "PROVEN")
+            r = swap("copy_keys", lambda s: (copy_key(s),), lambda: wide("SELFBOX", old_k, None, copy_rules()))
+            plant_("a reader of the new key alone: a copy record written under the older key is lost, one clean copy runs again",
+                   r["lines"][0] == "dk · clean · GO", r["lines"])
 
             r, sp = qarm("cs", "Q7")
             check("a plant's `case`: its arm runs that case alone and goes red - the clean arm runs the whole scope",
@@ -15245,6 +18205,7 @@ def selftest(progress=None):
                   any("yb: case y)" in x for x in cmd_list(qman)["lines"])
                   and any("yb: case z - not one of its cases" in x for x in cmd_list(qz)["lines"]))
             # -- G5 · planted bugs checked before they are armed (N-12), a crash is no red (census L-69, L-86), PB_PLANT
+            # shard: joins G2 · a faster
             # (L-140), a plant's `case` on a `case_cmd`-only scope (L-147, L-85) - M1-T37d
             (qroot / "dup.txt").write_text("ok\nok\n", encoding="utf-8")
             for nm, body in (("dup", "--- a/dup.txt\n+++ b/dup.txt\n@@ -1 +1 @@\n-ok\n+BUG\n"),
@@ -15311,13 +18272,82 @@ def selftest(progress=None):
                                                                           for rc, o in out5.values())
                    and rec5["task"] == "Q21" and rec5["scopes"]["st"]["verdict"] == "GO", out5)
             r5, _sp = qarm("seq", "Q22", m=g5, record=False)
-            m5, _sp = swap("arm_stops", lambda i, res: False, lambda: qarm("seq", "Q22m", m=g5, record=False))
+            m5, _sp = swap("arm_stops", lambda i, res, *_c: False, lambda: qarm("seq", "Q22m", m=g5, record=False))
             plant_("N-12: the arm ends at the first plant that stays GREEN, naming it - the plants after it never armed; an "
                    "arm that goes on past it: red", r5["data"]["green"] == 1 and r5["data"]["red"] == 0
                    and r5["data"]["unarmed"] == 2 and r5["data"]["ended"] == "blind"
                    and any("the campaign ended here, 2 plant(s) not armed" in f for f in r5["failures"])
                    and sum("not armed: the campaign ended at plant blind" in x for x in r5["lines"]) == 2
                    and m5["data"]["red"] == 2 and not m5["data"]["unarmed"], (r5["lines"], r5["failures"], m5["lines"]))
+            # -- G5b · cause 3: every armed function plant lands in a throwaway copy before any arm - one that cannot land
+            # shard: joins G5 · planted bugs
+            # refuses the campaign, named with its command's output, nothing armed or recorded (an anchor found twice lands,
+            # as `swap` lands it); a campaign that ends stops the arms still running, each named `stopped`, never a verdict
+            g5b = qcopy(g5)
+            g5b["scopes"]["lf"] = {"cmd": f"{py} check data.txt 0.5", "plants": [
+                {"id": "lands", "patch": "{python} -S -c \"open('data.txt', 'a').write('BUG')\""},
+                {"id": "twice", "patch": "{python} -S -c \"t = open('dup.txt').read(); "
+                                         "open('dup.txt', 'w').write(t.replace('ok', 'BUG', 1))\""},
+                {"id": "lost", "patch": "{python} -S -c \"import sys; sys.exit('plant cannot land: ANCHOR is not in data.txt')\""}]}
+            n0b = qrecs.read_bytes() if qrecs.exists() else b""
+            rl, spl = qarm("lf", "Q22l", m=g5b)
+            logl = (qroot / "logs" / "Q22l.lf.redarm.log").read_text(encoding="utf-8")
+            ml, _sp = swap("land_plants", lambda *_a, **_k: ({}, 0), lambda: qarm("lf", "Q22lm", m=g5b, record=False))
+            plant_("cause 3: a function plant that cannot land refuses the campaign NO-GO before any arm - named with its "
+                   "command's output, no arm, no record, the landing's line in the log; an anchor found twice lands; a runner "
+                   "that lands nothing first arms it: red",
+                   rl["failures"] and rl["data"]["unlanded"] == ["lost"] and rl["data"]["landed"] == 3
+                   and any(f.startswith("plant lost cannot land: the plant's command exited 1") and
+                           "plant cannot land: ANCHOR is not in data.txt" in f for f in rl["failures"])
+                   and not spl and "a fresh scratch copy" not in logl and "landing: 3 function plant(s)" in logl
+                   and "2 land, 1 cannot" in logl and (qrecs.read_bytes() if qrecs.exists() else b"") == n0b
+                   and ml["data"].get("errors") == 1, (rl["lines"], rl["failures"], spl, logl[-600:], ml["lines"]))
+            hang = (qroot.parent / "hang").as_posix()            # outside every copy: an arm that runs to its end writes it
+            slow_cmd = f"{py} hang {hang}.pid {hang}.done 4"      # MV-6: the clean arm ends before any plant arm starts,
+            g5b["scopes"]["hs"] = {"cmd": f"{py} check data.txt", "plants": [   # so two slow plants are what the end stops
+                {"id": "blind", "patch": "plants/x.patch",   # GREEN once both slow arms' commands are up: it stops live groups
+                 "cmd": "{python} -S -c \"import glob, time; e = time.time() + 20; [time.sleep(0.02) for _ in iter(lambda: "
+                        f"len(glob.glob('{hang}.pid.*')) < 2 and time.time() < e, False)]; print('checks=1 failed=0'); "
+                        "print('=== GO ===')\""},
+                {"id": "slow", "patch": "plants/data.patch", "cmd": slow_cmd},
+                {"id": "slow2", "patch": "plants/data.patch", "cmd": slow_cmd}]}
+            rh, _sp = qarm("hs", "Q22h", m=g5b, record=False)
+            ran_on = Path(hang + ".done").exists()
+            pids = [int(p.name.rsplit(".", 1)[1]) for p in qroot.parent.glob("hang.pid.*")]
+            Path(hang + ".done").unlink(missing_ok=True)
+            for p_ in qroot.parent.glob("hang.pid.*"):
+                p_.unlink()
+            mh, _sp = swap("cut_arms", lambda _p: None, lambda: qarm("hs", "Q22hm", m=g5b, record=False))
+            plant_("cause 3: a campaign that ends stops the arms still running - their groups gone, the two slow plants "
+                   "each named `stopped: the campaign ended at plant blind`, no red, the clean arm GO before them (MV-6); "
+                   "a runner that lets them run on: red",
+                   rh["data"]["green"] == 1 and rh["data"]["red"] == 0 and rh["data"]["clean"] == "GO"
+                   and rh["data"]["stopped"] == ["slow", "slow2"] and not ran_on and len(pids) == 2 and all(map(gone, pids))
+                   and all(any(x.startswith(f"hs · plant {k} · stopped: the campaign ended at plant blind") for x in rh["lines"])
+                           for k in ("slow", "slow2"))
+                   and any("the campaign ended here, 2 arm(s) stopped" in f for f in rh["failures"])
+                   and Path(hang + ".done").exists(), (rh["lines"], rh["failures"], ran_on, pids, mh["lines"]))
+            def cut_one():                               # three sleepers in their own groups: an arm of copy A, an arm of
+                cmd_ = [sys.executable, "-S", "-c", "import time; time.sleep(30)"]      # copy B, one this run did not start
+                ps_ = [subprocess.Popen(cmd_, stdin=subprocess.DEVNULL, **new_group()) for _k in range(3)]
+                try:
+                    tagged = [live_add(started_in(ps_[0], qroot.parent / "cutA")), live_add(started_in(ps_[1], qroot.parent / "cutB"))]
+                    cut_arms([qroot.parent / "cutA"])
+                    late = subprocess.Popen(cmd_, stdin=subprocess.DEVNULL, **new_group())
+                    took = live_add(started_in(late, qroot.parent / "cutA"))
+                    stop_tree(late)
+                    return tagged, [x.poll() is None for x in ps_], took
+                finally:
+                    for x in ps_:
+                        stop_tree(x)
+                        live_drop(x)
+                    with LIVE_LOCK:
+                        CUT.difference_update({arm_key(qroot.parent / "cutA"), arm_key(qroot.parent / "cutB"), "x"})
+            ct = cut_one()
+            mc = swap("arm_key", lambda _p: "x", cut_one)
+            plant_("cause 3: the stop reaches only the arms its campaign ended - the arm of copy A stopped, the arm of another "
+                   "copy and a process this run did not start still running, no command starts in A after it; a stop keyed "
+                   "on no copy: red", ct == ([True, True], [False, True, True], False) and mc[1][1] is False, (ct, mc))
             want5 = "exit 0xC0000005" if os.name == "nt" else "signal 9 SIGKILL"
             r5, _sp = qarm("dies", "Q23", m=g5, record=False)
             m5, _sp = swap("crash_of", lambda rc: None, lambda: qarm("dies", "Q23m", m=g5, record=False))
@@ -15327,7 +18357,9 @@ def selftest(progress=None):
                    and m5["data"]["red"] == 1, (r5["failures"], m5["lines"]))
             (qroot / "crash.now").write_text("", encoding="utf-8")
             try:
-                r5, _sp = qarm("dies", "Q24", m=g5, record=False)
+                d1 = json.loads(json.dumps(g5))           # one arm at a time: the clean arm crashes first and ends the
+                d1["scopes"]["dies"]["arms_at_once"] = 1  # campaign - side by side, the plant's crash may stop it (cause 3)
+                r5, _sp = qarm("dies", "Q24", m=d1, record=False)
                 rs5 = run_scopes(g5, ["dies"], qroot, "Q25", 1, box="SELFBOX", anchor=False, tool=qtool)
                 rs6 = run_scopes(g5, ["dies"], qroot, "Q26", 1, box="SELFBOX", anchor=False, tool=qtool, reuse=True)
             finally:
@@ -15405,7 +18437,6 @@ def selftest(progress=None):
             rc, out = run_(clean, "--redarm", "--moved")
             check("--redarm --moved through the CLI: the fixture arms no scope - NO-GO, nothing to sweep",
                   rc == 1 and "nothing to sweep" in out, out[-300:])
-            (proot / "tool.py").unlink()
             bman ={"scopes": {"u": {"cmd": "python3 tests/run.py --fast"},
                                "l": {"cmd": "python3 tools/pb/lint.py --plan milestones/m1/m1_implementation_plan.md"}}}
             build = {"type": "BUILD", "deliver": "src/x.py, the new parser, run by hand", "plan": "p"}
@@ -15444,6 +18475,7 @@ def selftest(progress=None):
                   and b9 is None, (b2, b3, b9))
 
             # -- G3 · what a claim prints: the type flag, the retry hint, a plan below the root, `anchor`, uncommitted work
+            # shard: joins E ·
             real_outside, real_anchor_read = outside_type, anchor_read
             gman = {"scopes": {"g": {"cmd": py, "paths": ["game/**", "SConstruct", "milestones/**"]},
                                "w": {"placeholder": "M9-T9", "paths": ["held/**"]}}}
@@ -15619,8 +18651,8 @@ def selftest(progress=None):
             rep = cmd_report(rman, tmp / "rep", budget=50)
             check("report: first-try passes per task (T2's scoped red before its claim no miss, M1-D21), medians per box, "
                   "loops per task",
-                  rep["data"]["first_try"] == 4 and rep["data"]["tasks"] == 4 and "BOXA 11.00 s" in rep["counts"]
-                  and "BOXB 95.00 s" in rep["counts"] and "loops per task 1.67" in rep["counts"], rep["counts"])
+                  rep["data"]["first_try"] == 4 and rep["data"]["tasks"] == 4 and "BOXA 11 s" in rep["counts"]
+                  and "BOXB 2 min" in rep["counts"] and "loops per task 1.67" in rep["counts"], rep["counts"])
             plant_("report: a second GO loop of one kind on one tree is redundant; two case runs are no loop",
                    rep["data"]["redundant"] == 1, rep["lines"])
             plant_("report: the TR line only over --budget, on its box", rep["data"]["tr"] == ["BOXB"]
@@ -15668,7 +18700,7 @@ def selftest(progress=None):
                 ("2999-03-03T00:00:00", {"seconds": 10, "loop_seconds": 5}))), encoding="utf-8")
             rep = cmd_report(rman, tmp / "rep", budget=12)
             check("report: the median counts the scopes and the loop, each second once (10 + 5, never 20)",
-                  "BOXC 15.00 s" in rep["counts"], rep["counts"])
+                  "BOXC 15 s" in rep["counts"], rep["counts"])
             check("report: a complete loop without the field read as 0 and named",
                   any(ln == "loop seconds unknown before 2999-03-02 - 1 complete loop(s) read as 0" for ln in rep["lines"]),
                   rep["lines"][-4:])
@@ -15719,7 +18751,7 @@ def selftest(progress=None):
                         "scopes": {n: {"passed": cases if n == "s" else 0, "failed": 0, "seconds": secs} for n in ("s", "x")[:scopes]}}
             for name, rows, want in (("fits a loop on the line", [bl(104.0, 400, 4.0)], "+0.0%"),
                                      ("flags over band", [bl(150.0, 400, 4.0)], "OVER BAND"),
-                                     ("prices the per-case term", [bl(110.0, 420, 0.0)], "110.0   110.0   +0.0%"),
+                                     ("prices the per-case term", [bl(110.0, 420, 0.0)], "2 min     2 min   +0.0%"),
                                      ("refuses an oversubscribed box", [bl(400.0, 400, 50.0)], "OUT OF RANGE"),
                                      ("names a missing load sample", [bl(999.0, 420, None)], "NO LOAD SAMPLE"),
                                      ("skips a different scope set", [bl(999.0, 400, 4.0, scopes=2)], "SCOPE SET DIFFERS")):
@@ -15727,7 +18759,7 @@ def selftest(progress=None):
             check("budget: inside the band is not flagged", "OVER BAND" not in "\n".join(budget_lines(bman2, "B", [bl(112.0, 400, 4.0)])))
             check("budget: an unmeasured box says so", "no budget measured" in budget_lines(bman2, "OTHER", [bl(1.0, 1, 1.0)])[0])
             check("budget: the normalised seconds beside the raw (104 s at load 4 of 8, k 0.08: 100.0)",
-                  "   104.0   100.0   100.0   +0.0%" in "\n".join(budget_lines(bman2, "B", [bl(104.0, 400, 4.0)])))
+                  "     2 min     2 min     2 min   +0.0%" in "\n".join(budget_lines(bman2, "B", [bl(104.0, 400, 4.0)])))
             # the loop the budget grades (census L-44, L-93, L-149): by name, the manifest's smoke counted, its verdict GO
             sman = dict(bman2, smoke="run-smoke")
             sent = lambda n, v="GO": {"passed": 400 if n == "s" else 1, "failed": 0, "seconds": 104.0, "verdict": v}  # noqa: E731
@@ -15779,6 +18811,7 @@ def selftest(progress=None):
                       and rep["data"]["foreign"] == 0, rep["counts"])
 
             # -- I2 · report at an idle box (M0-T64d): the median beside the raw, the TR line on the normalised only
+            # shard: joins I ·
             def idle_rep(loops, budget):              # loops: (seconds, load); box BOXN, 8 CPUs, the default k
                 (rlogs / "loop_times.jsonl").write_text("".join(json.dumps(dict(
                     own, box="BOXN", ts=f"2999-05-{i + 1:02d}T00:00:00", seconds=s, load=ld,
@@ -15788,21 +18821,52 @@ def selftest(progress=None):
             busy = [(10.0, 8.0)] * 3                  # 10 s at load 8 of 8 CPUs: 10 / 1.15 = 8.70 s at an idle box
             rep = idle_rep(busy, 9.5)
             check("report: the complete loop's median raw and at an idle box, per box; the slowest scopes both ways",
-                  "BOXN 10.00 s (8.70 s idle)" in rep["counts"] and any("a 10.00 s (8.70 s idle)" in ln for ln in rep["lines"])
+                  "BOXN 10 s (8.70 s idle)" in rep["counts"] and any("a 10 s (8.70 s idle)" in ln for ln in rep["lines"])
                   and any(ln.startswith("BOXN: at an idle box") and "k 0.15 (default" in ln for ln in rep["lines"]),
                   (rep["counts"], rep["lines"]))
             check("report: a loop over the budget raw, under it at an idle box - no TR", rep["data"]["tr"] == [], rep["lines"])
             raw_tr = swap_("norm_factor", lambda r, man, box=None: 1.0, lambda: idle_rep(busy, 9.5))["data"]["tr"]
             plant_("the TR line reading the raw seconds: red - a loaded 10 s loop fires a 9.5 s budget", raw_tr == ["BOXN"], raw_tr)
 
+            # item 3 (M1-T79): one formatter for every duration a person reads; the records and `--json` keep seconds
+            dgrid = [(0.0, "0.00 s"), (2.39, "2.39 s"), (45.4, "45 s"), (59.0, "59 s"), (59.6, "1 min"), (60.0, "1 min"),
+                     (89.0, "1 min"), (960.0, "16 min"), (3599.0, "1 h 00 min"), (3600.0, "1 h 00 min"),
+                     (3900.0, "1 h 05 min"), (float("nan"), "n/a")]
+            check("durations: 59 s, 60 s, 89 s, 3,599 s and 3,600 s (and the rest of the grid) in seconds under a minute, "
+                  "minutes, hours and minutes - rounded half up",
+                  [duration_text(s_) for s_, _w in dgrid] == [w_ for _s, w_ in dgrid], [duration_text(s_) for s_, _w in dgrid])
+            plant_("a duration over a minute printed in seconds: red - the formatter's grid reads 60 s as `60.00 s`",
+                   swap_("duration_text", lambda s_: f"{float(s_):.2f} s",
+                         lambda: [duration_text(s_) for s_, _w in dgrid] != [w_ for _s, w_ in dgrid]))
+            raw_min = re.compile(r"(?<![\d.])(\d+(?:\.\d+)?) s\b(?!/)")        # a figure in seconds that is a minute or more
+
+            def over_minute(rep_):
+                return [m_.group(0) for ln in [rep_["counts"]] + list(rep_["lines"]) for m_ in raw_min.finditer(ln)
+                        if float(m_.group(1)) >= 60]
+            long_rep = idle_rep([(95.0, 0.0)] * 3, 50)
+            check("durations: the report's counts line and every line beside it - a 95 s loop read in minutes, a budget "
+                  "table likewise; no figure of a minute or more left in seconds",
+                  "BOXN 2 min (2 min idle)" in long_rep["counts"] and over_minute(long_rep) == []
+                  and "budget 50 s" in "\n".join(long_rep["lines"])
+                  and over_minute({"counts": "", "lines": budget_lines(bman2, "B", [bl(104.0, 400, 4.0)])}) == [],
+                  (long_rep["counts"], over_minute(long_rep)))
+            plant_("the report printing a 95 s loop in raw seconds: red - the scan finds it",
+                   over_minute(swap_("duration_text", lambda s_: f"{float(s_):.2f} s", lambda: idle_rep([(95.0, 0.0)] * 3, 50)))
+                   != [])
+            same_txt = idle_rep([(10.0, 0.0)] * 3, 9.996)           # 10 s and a 9.996 s budget both print `10 s`
+            check("durations: a budget compared on the seconds, never on the rounded text - a 10 s loop over a 9.996 s budget "
+                  "still fires the TR line though both read `10 s`",
+                  same_txt["data"]["tr"] == ["BOXN"] and "against the --budget 10 s: raw OVER" in "\n".join(same_txt["lines"]),
+                  (same_txt["data"], same_txt["lines"]))
+
             def against(rep_, budget):               # N-17: each complete loop on a line of its own, against the budget
-                return [ln for ln in rep_["lines"] if ln.startswith("BOXN: T1 ") and " s raw · " in ln
-                        and f" s idle · budget {budget:g} s - " in ln]
+                return [ln for ln in rep_["lines"] if ln.startswith("BOXN: T1 ") and " raw · " in ln
+                        and f" idle · budget {duration_text(budget)} - " in ln]
             check("report --budget: each complete loop printed against it, raw and normalised, its verdict on the "
                   "normalised (10 s at load 8 of 8: 8.70 s idle, under 9.5 s); the median line too",
-                  len(against(rep, 9.5)) == 3 and all(ln.endswith("10.00 s raw · 8.70 s idle · budget 9.5 s - under")
+                  len(against(rep, 9.5)) == 3 and all(ln.endswith("10 s raw · 8.70 s idle · budget 9.50 s - under")
                                                       for ln in against(rep, 9.5))
-                  and any("against the --budget 9.5 s: raw OVER, idle under" in ln for ln in rep["lines"]), rep["lines"])
+                  and any("against the --budget 9.50 s: raw OVER, idle under" in ln for ln in rep["lines"]), rep["lines"])
             plant_("a run printed with no budget beside it - red, the loops' lines miss the budget",
                    len(against(swap_("run_line", lambda box, r, f, man, b: f"{box}: {r.get('task')} · {loop_total(r):.2f} s raw",
                                      lambda: idle_rep(busy, 9.5)), 9.5)) != 3)
@@ -15810,8 +18874,8 @@ def selftest(progress=None):
                 " · budget " in ln for ln in idle_rep(busy, None)["lines"]))
             rep_o = idle_rep([(9.0, 0.0), (40.0, 20.0)], 9.5)
             check("report --budget: a loop the TR line does not count says why on its line",
-                  any(ln.endswith("budget 9.5 s - not counted: load 20.0 > 8 cpus") for ln in rep_o["lines"])
-                  and any(ln.endswith("9.00 s raw · 9.00 s idle · budget 9.5 s - under") for ln in rep_o["lines"]), rep_o["lines"])
+                  any(ln.endswith("budget 9.50 s - not counted: load 20.0 > 8 cpus") for ln in rep_o["lines"])
+                  and any(ln.endswith("9.00 s raw · 9.00 s idle · budget 9.50 s - under") for ln in rep_o["lines"]), rep_o["lines"])
             rep = idle_rep([(9.0, 0.0), (12.0, 0.0), (12.0, 0.0)], 9.5)
             check("report: a tree that got slower at load 0 still fires the TR line - no load to hide behind",
                   rep["data"]["tr"] == ["BOXN"] and any(ln.startswith("TR: the last 3 counted") for ln in rep["lines"]),
@@ -15827,16 +18891,17 @@ def selftest(progress=None):
             plant_("an oversubscribed loop counted: red - it fires the TR line", oor_tr == ["BOXN"], oor_tr)
             rep = idle_rep([(50.0, None)] * 2, 9.5)
             check("report: a box with no load sample is named - the TR line cannot read it, never the raw in its place",
-                  rep["data"]["tr"] == [] and "BOXN 50.00 s (idle n/a)" in rep["counts"]
+                  rep["data"]["tr"] == [] and "BOXN 50 s (idle n/a)" in rep["counts"]
                   and any("TR: BOXN - no complete loop with a load sample" in ln for ln in rep["lines"]), rep["lines"])
             (rlogs / "loop_times.jsonl").write_text(json.dumps(dict(own, box="BOXN", seconds=10.0, load=8.0, seconds_norm=5.0))
                                                     + "\n" + json.dumps(dict(own, box="BOXN", seconds=10.0, load=8.0,
                                                                              seconds_norm=None)) + "\n", encoding="utf-8")
             rep = cmd_report(rman, tmp / "rep", budget=9.5)
             check("report: a record's own `seconds_norm` is read; a null one is not counted",
-                  "BOXN 10.00 s (5.00 s idle)" in rep["counts"] and rep["data"]["tr"] == [], rep["counts"])
+                  "BOXN 10 s (5.00 s idle)" in rep["counts"] and rep["data"]["tr"] == [], rep["counts"])
 
             # -- I3 · the two numbers v13 steers by (M1-D21): first-try on the claim run, a loop that read passes uncounted
+            # shard: joins I ·
             def d21_rep(rows_, budget=None):
                 (rlogs / "loop_times.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows_), encoding="utf-8")
                 return cmd_report(rman, tmp / "rep", budget=budget)
@@ -15862,14 +18927,14 @@ def selftest(progress=None):
             rep0 = d21_rep(three, budget=1)
             mixed = three + [readl(i) for i in (4, 5, 6)]
             rep = d21_rep(mixed, budget=1)
-            bl_r = [ln for ln in rep["lines"] if ln.startswith("BOXR: V1 ") and " budget 1 s - " in ln]
+            bl_r = [ln for ln in rep["lines"] if ln.startswith("BOXR: V1 ") and " budget 1.00 s - " in ln]
             check("report: three forced loops over the budget fire the TR line; three loops that read passes after them "
                   "leave it firing, out of the median, each printed `not counted: read 1 of 1 scopes`; the forced loops "
                   "counted, graded OVER",
                   rep0["data"]["tr"] == ["BOXR"] and rep["data"]["tr"] == ["BOXR"]
                   and "BOXR 2.20 s (2.20 s idle)" in rep["counts"] and "read loops 3 (not counted)" in rep["counts"]
-                  and len(bl_r) == 6 and sum(ln.endswith("budget 1 s - OVER") for ln in bl_r) == 3
-                  and sum(ln.endswith("budget 1 s - not counted: read 1 of 1 scopes") for ln in bl_r) == 3
+                  and len(bl_r) == 6 and sum(ln.endswith("budget 1.00 s - OVER") for ln in bl_r) == 3
+                  and sum(ln.endswith("budget 1.00 s - not counted: read 1 of 1 scopes") for ln in bl_r) == 3
                   and any(ln.startswith("TR: the last 3 counted complete loop(s) on BOXR take 2.20 s") for ln in rep["lines"]),
                   (rep["counts"], rep["lines"]))
             check("report: a loop that read passes is never a redundant loop - the three forced loops' two repeats only",
@@ -16024,6 +19089,386 @@ def selftest(progress=None):
             plant_("a claim recorded under the V's tier: red - the report cannot tell the tiers apart",
                    trecs()[-1]["tier"] != "smoke", trecs()[-1].get("tier"))
 
+            # -- L2 · the arm owed (item 10, m1_contrat.md §14.5): a changed check landed at the claim, armed by the V's sweep
+            ow_ = tmp / "owed"
+            ow_.mkdir()
+            (ow_ / "emit.py").write_text(EMIT, encoding="utf-8")
+            (ow_ / "plant.py").write_text("import sys\nopen(sys.argv[1], 'w').write('BUG')\n", encoding="utf-8")
+            (ow_ / "noop.py").write_text("pass\n", encoding="utf-8")
+            (ow_ / "oa.py").write_text("ok\n", encoding="utf-8")
+            fnp = lambda pid, s_="plant.py oa.py": {"id": pid, "patch": f"{{python}} -S {s_}", "targets": ["oa.py"]}  # noqa: E731
+            ow_man = {"logs_dir": "logs", "anchor": "anchor.json", "vars": {"emit": ["emit.py"]},
+                      "skip_classes": [{"match": ["emit.py", "plant.py", "noop.py", "verify.json"], "reason": "fixture"}],
+                      "scopes": {"oa": {"cmd": f"{py} check oa.py", "paths": ["oa.py"], "plants": [fnp("p1")]}}}
+            ow_mf = ow_ / "verify.json"
+
+            def ocli(*args, m=None):
+                ow_mf.write_text(json.dumps(m or ow_man), encoding="utf-8")
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    rc = main(["--manifest", str(ow_mf), "--root", str(ow_), "--no-progress"] + list(args))
+                return rc, out.getvalue()
+            orecs = lambda: [json.loads(x) for x in (ow_ / "logs" / "loop_times.jsonl").read_text(  # noqa: E731
+                encoding="utf-8").splitlines() if x.strip()]
+
+            def oguard(fn):                                   # a mutant's run: its records put back
+                saved_o = (ow_ / "logs" / "loop_times.jsonl").read_bytes()
+                try:
+                    return fn()
+                finally:
+                    (ow_ / "logs" / "loop_times.jsonl").write_bytes(saved_o)
+            ocli("oa", "--task", "T0")
+            ocli("--redarm", "oa", "--task", "T0")                      # p1 RED: its own last arm on record
+            ocli("start", "--task", "TA")                               # TA: the scope's check and p1 changed, p2 added
+            ow_man["scopes"]["oa"].update(timeout_s=120, plants=[fnp("p1", "plant.py oa.py x"), fnp("p2")])
+            real_cs = claim_split
+            rc_ce, out_ce = ocli("oa", "--claim", "--task", "TA", "--eta")
+            check("a claim's --eta prices the added plant and leaves the owed one unpriced, named",
+                  rc_ce == 0 and "1 plant(s)" in out_ce and "1 arm(s) owed to the phase-closing V" in out_ce, out_ce[-400:])
+            _rc, out_cem = swap_("claim_split", lambda *a_: ([], [], {}), lambda: ocli("oa", "--claim", "--task", "TA", "--eta"))
+            plant_("`eta_owed_priced`: an estimate blind to the split - red, no owed arm named", "owed to the phase-closing V"
+                   not in out_cem, out_cem[-300:])
+            ra_m = oguard(lambda: swap_("claim_split", lambda s_, h_, *a_: (lambda r_: ([], r_[0] + r_[1], r_[2]))(
+                real_cs(s_, h_, *a_)), lambda: (ocli("oa", "--claim", "--task", "TA9"), orecs()[-1])[1]))
+            rc_oa, out_oa = ocli("oa", "--claim", "--task", "TA")
+            ra = orecs()
+            camp = next((r for r in ra[::-1] if r["mode"] == "redarm" and r["task"] == "TA"), {})
+            check("a claim lands a changed check's plant and does not arm it: its line, ` · 0 owed · 1 arms owed` - two "
+                  "numbers, never one - the record's `arm_owed`, no scope verdict OWED; GO (§14.5 (1), (2))",
+                  rc_oa == 0 and "oa · arm owed: 1 plant(s) landed, not armed — the phase-closing V arms them (§8)" in out_oa
+                  and " · 0 owed · 1 arms owed · " in out_oa and ra[-1].get("arm_owed") == {"oa": ["p1"]}
+                  and ra[-1]["scopes"]["oa"]["verdict"] == "GO", out_oa[-600:])
+            check("... and the plant it added in that same changed scope is armed in the task, RED, its campaign marked "
+                  "`split` - an added plant is never owed", camp.get("claim") and camp.get("split")
+                  and camp["scopes"]["oa"]["plants"] == {"p2": "RED"}, camp)
+            _rc, out_v13 = oguard(lambda: swap_("claim_split", lambda s_, h_, *a_: (lambda r_: (r_[0] + r_[1], [], r_[2]))(
+                real_cs(s_, h_, *a_)), lambda: ocli("oa", "--claim", "--task", "TA9")))
+            plant_("`changed_armed`: v13's per-claim arm of a changed check - red, no arm owed line", "arm owed:" not in out_v13,
+                   out_v13[-300:])
+            plant_("`added_owed`: a claim that owes the plant it added - red, p2 in its `arm_owed`",
+                   ra_m.get("arm_owed") != {"oa": ["p1"]}, ra_m.get("arm_owed"))
+            got_add = real_cs({"plants": [fnp("p1"), fnp("p2")]}, Change.of({"plants": [fnp("p1"), fnp("p2")]},
+                              {"plants": [fnp("p1", "plant.py oa.py x")]}), {}, {}, {}, {"bad": {}})
+            check("claim_split: a scope that changed one plant and gained another arms the new one, owes the changed one",
+                  got_add == (["p2"], ["p1"], {}), got_add)
+            check("a plant that cannot land is the claim's NO-GO at once, never an arm owed",
+                  real_cs({"plants": [fnp("p1")]}, Change.of({"plants": [fnp("p1")]}, {"plants": [fnp("p1", "x.py")]}),
+                          {}, {}, {}, {"bad": {"p1": "it exited 2"}}) == ([], [], {"p1": "it exited 2"}))
+            rc_v, out_v = ocli("--all", "--task", "TV")
+            check("a complete-tier claim refuses while an arm is owed: the contract's line, each owed plant named, nothing "
+                  "run (§14.5 (4))", rc_v == 1 and "=== NO-GO: 1 arms owed — python3 tools/pb/verify.py --redarm --moved "
+                  "--task TV ===" in out_v and "oa · plant p1 · arm owed by TA" in out_v
+                  and not any(r["task"] == "TV" for r in orecs()), out_v[-400:])
+            _rc, out_vm = oguard(lambda: swap_("refuse_owed", lambda *a_, **k_: None, lambda: ocli("--all", "--task", "TV9")))
+            plant_("`refusal_off`: a complete tier that ignores an owed arm - red, no refusal", "arms owed —" not in out_vm,
+                   out_vm[-300:])
+            rc_e, out_e = ocli("--redarm", "--moved", "--eta", "--task", "TV")
+            check("--redarm --moved --eta prices the owed arms from each plant's own last arm, in §14.3's format",
+                  rc_e == 0 and re.search(r"^arm owed: 1 plant\(s\) · ~[\d.]+ s — (basis: each plant's last arm|thin basis: "
+                                          r"the scope's mean plant arm) on ", out_e, re.M) is not None, out_e[-400:])
+            _rc, out_em = swap_("owed_arms", lambda *a_, **k_: {}, lambda: ocli("--redarm", "--moved", "--eta", "--task", "TV"))
+            plant_("`sweep_blind`: a sweep that reads no owed arm - red, nothing priced", "arm owed: 1 plant" not in out_em,
+                   out_em[-300:])
+            rc_s, out_s = ocli("--redarm", "--moved", "--task", "TV")
+            check("the V's sweep arms the owed plant with the moved ones, one line per owed plant, ` · 0 arms owed`; GO "
+                  "(§14.5 (3))", rc_s == 0 and "oa · arm owed by TA: RED" in out_s
+                  and re.search(r"^moved: .* · 0 arms owed$", out_s, re.M) is not None, out_s[-500:])
+            rc_v2, out_v2 = ocli("--all", "--task", "TV")
+            check("... after which the complete tier runs, ` · 0 arms owed`", rc_v2 == 0 and " · 0 arms owed · " in out_v2,
+                  out_v2[-300:])
+            ocli("start", "--task", "TB")                               # TB: p2's planting changed - it plants nothing now
+            ow_man["scopes"]["oa"]["plants"][1] = fnp("p2", "noop.py")
+            rc_b, out_b = ocli("oa", "--claim", "--task", "TB")
+            rc_g, out_g = ocli("--redarm", "--moved", "--task", "TV2")
+            sw = next(r for r in orecs()[::-1] if r["mode"] == "redarm" and r["task"] == "TV2")
+            check("an owed plant the sweep reads GREEN: the sweep NO-GO, its line, the campaign's record charging the task "
+                  "that left it owed (§14.5 (4), (6))", rc_b == 0 and rc_g == 1 and "oa · arm owed by TB: GREEN" in out_g
+                  and sw["scopes"]["oa"].get("charged") == {"p2": "TB"}, out_g[-500:])
+            orep = cmd_report(load_manifest(ow_mf), ow_)
+            real_al = arms_line
+            orep_m = swap_("arms_line", lambda *a_: (real_al(*a_)[0], set()), lambda: cmd_report(load_manifest(ow_mf), ow_))
+            check("report: the `arms:` line - added, owed and deferred, swept, GREEN charged - and the charged task's first "
+                  "try a miss (§14.5 (6), (7))", re.search(r"^arms: added 1 · owed 2 \(deferred ~[\d.]+ s\) · swept 2 · GREEN "
+                                                            r"charged 1$", "\n".join(orep["lines"]), re.M) is not None
+                  and orep["data"]["first_try"] < orep_m["data"]["first_try"], (orep["lines"][-3:], orep["data"]["first_try"]))
+            plant_("`charge_dropped`: a report that ignores the charge - red, TB's first try counted a pass",
+                   orep_m["data"]["first_try"] != orep["data"]["first_try"])
+            ocli("start", "--task", "TC")                               # TC: a file the GREEN plant reaches moved
+            (ow_ / "oa.py").write_text("ok\nC\n", encoding="utf-8")
+            rc_c, out_c = ocli("oa", "--claim", "--task", "TC")
+            check("a plant last read GREEN is armed by the next claim that touches it, never owed twice: NO-GO on it",
+                  rc_c == 1 and "redarm oa:" in out_c and "arm owed:" not in out_c and not orecs()[-1].get("arm_owed"),
+                  out_c[-500:])
+            _rc, out_cm = oguard(lambda: swap_("plant_states", lambda *a_: {}, lambda: ocli("oa", "--claim", "--task", "TC")))
+            plant_("`green_deferred`: a claim blind to a GREEN plant - red, the claim GO", "redarm oa:" not in out_cm,
+                   out_cm[-300:])
+            om = json.loads(json.dumps(ow_man))
+            om["scopes"]["om"] = {"cmd": f"{py} check oa.py", "manual": "lane", "plants": [fnp("q")]}
+            with open(ow_ / "logs" / "loop_times.jsonl", "a", encoding="utf-8") as fh_:
+                fh_.write(json.dumps({"ts": stamp(), "task": "TX", "mode": "claim", "box": this_box(),
+                                      "arm_owed": {"om": ["q"]}}) + "\n")
+            sw_m = moved_sweep(om, ow_, "TV3", 1, box=this_box(), logs=ow_ / "logs")
+            try:
+                refuse_owed(om, ow_, "TV3")
+                refused_ = ""
+            except Refused as exc:
+                refused_ = str(exc)
+            check("a sweep that cannot arm an owed plant (a manual scope) names it, NO-GO, and the complete tier still "
+                  "refuses - never a silent GO", any("om · arm owed by TX: cannot be armed here" in f for f in sw_m["failures"])
+                  and sw_m["counts"].endswith(" · 1 arms owed") and refused_.startswith("1 arms owed — "),
+                  (sw_m["failures"], sw_m["counts"], refused_))
+            synth = [{"box": "B", "task": "T1", "mode": "claim", "arm_owed": {"oa": ["p1"]}},
+                     {"box": "C", "task": "T2", "mode": "redarm", "scopes": {"oa": {"plants": {"p1": "RED"}}}}]
+            check("owed_arms: another box's arm settles nothing here; a later RED on this box does",
+                  swap_("green_recs", lambda _l: synth[::-1], lambda: owed_arms(ow_man, ow_, "B")) == {"oa": {"p1": "T1"}}
+                  and swap_("green_recs", lambda _l: (synth + [dict(synth[1], box="B")])[::-1],
+                            lambda: owed_arms(ow_man, ow_, "B")) == {})
+
+            # -- L2c · a planting script many plants share, edited (M1-D45): owed unlanded at the claim, landed by the sweep
+            sh_ = tmp / "shared"
+            sh_.mkdir()
+            (sh_ / "emit.py").write_text(EMIT, encoding="utf-8")
+            pl_ = "import sys\nopen(sys.argv[1], 'w').write('BUG' + sys.argv[2])\n"
+            (sh_ / "pl.py").write_text(pl_, encoding="utf-8")
+            (sh_ / "own.py").write_text("import sys\nopen(sys.argv[1], 'w').write('BUG')\n", encoding="utf-8")
+            for f_ in ("a", "c", "d"):
+                (sh_ / f"{f_}.txt").write_text("ok\n", encoding="utf-8")
+            spl = lambda pid, f_, s_, w_="": {"id": pid, "patch": f"{{python}} -S {s_} {f_}.txt {w_}".rstrip(),  # noqa: E731
+                                              "targets": [f"{f_}.txt"]}
+            sh_man = {"logs_dir": "logs", "anchor": "anchor.json", "vars": {"emit": ["emit.py"]},
+                      "skip_classes": [{"match": ["emit.py", "pl.py", "own.py", "verify.json"], "reason": "fixture"}],
+                      "scopes": {"sa": {"cmd": f"{py} check a.txt", "paths": ["a.txt"],
+                                        "plants": [spl("p1", "a", "pl.py", "1"), spl("p2", "a", "pl.py", "2")]},
+                                 "sb": {"cmd": f"{py} check c.txt", "paths": ["c.txt"], "plants": [spl("p3", "c", "pl.py", "3")]},
+                                 "sc": {"cmd": f"{py} check d.txt", "paths": ["d.txt"], "plants": [spl("p4", "d", "own.py")]}}}
+            sh_mf = sh_ / "verify.json"
+            sh_mf.write_text(json.dumps(sh_man), encoding="utf-8")
+
+            def scli(*args):
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    rc = main(["--manifest", str(sh_mf), "--root", str(sh_), "--no-progress"] + list(args))
+                return rc, out.getvalue()
+            srecs = lambda: [json.loads(x) for x in (sh_ / "logs" / "loop_times.jsonl").read_text(  # noqa: E731
+                encoding="utf-8").splitlines() if x.strip()]
+
+            def sguard(fn):                                   # a mutant's run: its records put back
+                saved_s = (sh_ / "logs" / "loop_times.jsonl").read_bytes()
+                try:
+                    return fn()
+                finally:
+                    (sh_ / "logs" / "loop_times.jsonl").write_bytes(saved_s)
+            real_lp, lands = land_plants, []
+
+            def counted(fn):                                  # how many plants the call lands
+                lands.clear()
+                return swap_("land_plants", lambda arms, *a_, **k_: (lands.extend(x["id"] for x in arms if fn_plant(x)),
+                                                                     real_lp(arms, *a_, **k_))[1], fn)
+            scli("sa", "sb", "sc", "--task", "S0")
+            for sc_ in ("sa", "sb", "sc"):
+                scli("--redarm", sc_, "--task", "S0")                   # each plant RED, its reach what it writes
+            scli("start", "--task", "TD")                               # TD: one plant's line of the shared script edited
+            (sh_ / "pl.py").write_text(pl_.replace("sys.argv[2]", "('X' if sys.argv[2] == '1' else sys.argv[2])"),
+                                       encoding="utf-8")
+            check("touched_plants: a function plant reached only through a script other plants run too is `shared`; one "
+                  "whose own script moved is `own` (M1-D45)",
+                  touched_plants(sh_man, sh_, ["pl.py"], {}) == {"sa": {"p1": "shared", "p2": "shared"}, "sb": {"p3": "shared"}}
+                  and touched_plants(sh_man, sh_, ["own.py"], {}) == {"sc": {"p4": "own"}})
+            rc_se, out_se = counted(lambda: scli("sa", "--claim", "--eta", "--task", "TD"))
+            check("a claim's --eta names each scope the shared script reaches, owed, not landed, nothing priced for it - and "
+                  "lands nothing itself", rc_se == 0 and "plants: sa · 0 arm(s) to run · 2 arm(s) owed to the phase-closing V, "
+                  "not landed" in out_se and "plants: sb · 0 arm(s) to run · 1 arm(s) owed" in out_se and not lands,
+                  (out_se[-500:], lands))
+            _rc, out_sem = swap_("touched_plants", lambda *a_: {}, lambda: scli("sa", "--claim", "--eta", "--task", "TD"))
+            plant_("`eta_touched_blind`: an estimate that reads only the manifest's changes - red, no owed scope named",
+                   "plants: sa ·" not in out_sem, out_sem[-300:])
+            real_tp = touched_plants
+            sr_m = sguard(lambda: counted(lambda: swap_(
+                "touched_plants", lambda *a_: {n: {i: "own" for i in d} for n, d in real_tp(*a_).items()},
+                lambda: (scli("sa", "--claim", "--task", "TD9"), list(lands))[1])))
+            plant_("`shared_landed`: a claim that lands every plant a shared script reaches - red, plants landed", sr_m != [],
+                   sr_m)
+            rc_sd, out_sd = counted(lambda: scli("sa", "--claim", "--task", "TD"))
+            rs_ = srecs()[-1]
+            check("a claim after an edit to a shared planting script lands nothing, names its plants `arm owed`, not landed, "
+                  "per scope, the script named, ` · 0 owed · 3 arms owed`; the record's `arm_owed` and "
+                  "`arm_owed_unlanded`; GO (M1-D45)",
+                  rc_sd == 0 and not lands and "sa · arm owed: 2 plant(s) not landed — a planting script other plants share "
+                  "moved (pl.py); the phase-closing V lands and arms them (§8)" in out_sd
+                  and "sb · arm owed: 1 plant(s) not landed" in out_sd and " · 0 owed · 3 arms owed · " in out_sd
+                  and rs_.get("arm_owed") == {"sa": ["p1", "p2"], "sb": ["p3"]} == rs_.get("arm_owed_unlanded")
+                  and "landings" not in rs_, (out_sd[-700:], lands, rs_.get("arm_owed")))
+            check("owed_unlanded: the sweep reads those plants as landed by it, never forced",
+                  owed_unlanded(sh_man, sh_ / "logs", this_box()) == {"sa": {"p1", "p2"}, "sb": {"p3"}})
+            rc_sf, out_sf = sguard(lambda: swap_("owed_unlanded", lambda *a_: {},
+                                                 lambda: scli("--redarm", "--moved", "--task", "TV9")))
+            plant_("`unlanded_forced`: a sweep that arms by force what no claim landed - red, p2 re-armed though its "
+                   "landing reads the same", "sa · arm owed by TD: RED" in out_sf and "sa · arm owed by TD: VOUCHED" not in out_sf
+                   and "sb · arm owed by TD: RED" in out_sf, out_sf[-500:])
+            real_ra = redarm
+            rc_sn, out_sn = sguard(lambda: swap_("redarm", lambda *a_, **k_: real_ra(*a_, **dict(k_, settle=())),
+                                                 lambda: scli("--redarm", "--moved", "--task", "TV9")))
+            plant_("`settle_dropped`: a sweep whose vouched owed plant writes no word - red, an arm still owed",
+                   rc_sn == 1 and " · 1 arms owed" in out_sn, out_sn[-300:])
+            rc_sw, out_sw = scli("--redarm", "--moved", "--task", "TV")
+            check("the V's sweep lands the owed plants: the one whose writes moved re-armed RED, the others vouched by their "
+                  "landing and settled - a scope with nothing to arm writes that word alone; ` · 0 arms owed`, GO",
+                  rc_sw == 0 and "sa · arm owed by TD: RED" in out_sw and "sa · arm owed by TD: VOUCHED" in out_sw
+                  and "sb · arm owed by TD: VOUCHED" in out_sw and re.search(r"^moved: .* · 0 arms owed$", out_sw, re.M)
+                  and any(r.get("settled") and r["scopes"]["sb"]["plants"] == {"p3": "VOUCHED"} for r in srecs()),
+                  out_sw[-700:])
+            scli("start", "--task", "TE")                               # TE: p4's own script, which no other plant runs
+            (sh_ / "own.py").write_text("import sys\nopen(sys.argv[1], 'w').write('BUG!')\n", encoding="utf-8")
+            rc_te, out_te = scli("sa", "--claim", "--eta", "--task", "TE")
+            check("a claim's --eta prices the landing it will run, on the scope's last landing here - never ~0.00 s on a call "
+                  "that lands", rc_te == 0 and re.search(r"^plants: sc · landing: 1 function plant\(s\) \(~[\d.]+ s — basis: "
+                                                         r"last landing of sc on ", out_te, re.M) is not None, out_te[-500:])
+            _rc, out_tem = swap_("landing_est", lambda *a_: Est(0.0, "bound", "x", "y"),
+                                 lambda: scli("sa", "--claim", "--eta", "--task", "TE"))
+            plant_("`landing_unpriced`: an estimate that prices no landing - red, no landing basis",
+                   "basis: last landing of sc" not in out_tem, out_tem[-300:])
+            LANDINGS.clear()                                  # the estimate's own landing is this process's: a claim runs apart
+            rc_tc, out_tc = scli("sa", "--claim", "--task", "TE")
+            check("... and the claim lands it, owed landed, its landing kept for the next estimate",
+                  rc_tc == 0 and "sc · arm owed: 1 plant(s) landed, not armed" in out_tc
+                  and (srecs()[-1].get("landings") or {}).get("sc", {}).get("plants") == 1, out_tc[-500:])
+            rc_tj, out_tj = scli("--redarm", "sc", "--eta", "--json", "--task", "TE")
+            ld_sc = ((srecs()[-1].get("landings") or {}).get("sc") or {}).get("seconds")
+            eta_tj = ((json.loads(out_tj).get("data") or {}).get("eta") or {}) if out_tj.lstrip().startswith("{") else {}
+            check("a campaign's --eta (`--redarm <scope>`, `--redarm --moved`) prices the landing it will run, from the "
+                  "scope's recorded landing, named in its line and its basis - never ~0 s on a call that lands (M1-D52, X-57)",
+                  rc_tj == 0 and ld_sc and re.search(r"landing: 1 function plant\(s\) \(~[\d.]+ s — basis: last landing of sc on ",
+                                                    out_tj) and (eta_tj.get("seconds") or 0) >= ld_sc * 0.9, (out_tj[-600:], ld_sc))
+            rc_tk, out_tk = scli("--redarm", "--moved", "--eta", "--task", "TE")
+            check("... and `--redarm --moved --eta` prices each moved scope's landing the same way (M1-D52)",
+                  re.search(r"^sc · landing: 1 function plant\(s\) \(~[\d.]+ s — basis: last landing of sc on ", out_tk, re.M)
+                  is not None, out_tk[-600:])
+            _rc, out_tjm = swap_("landing_est", lambda *a_: Est(0.0, "bound", "x", "y"),
+                                 lambda: scli("--redarm", "sc", "--eta", "--task", "TE"))
+            plant_("`campaign_landing_unpriced`: a campaign's --eta that drops the landing from its sum - red, no landing basis",
+                   "basis: last landing of sc" not in out_tjm, out_tjm[-300:])
+
+            # -- L2b · a plant held by `only` is no arm (M1-D35, item 10): no copy, no arm, no worker, never the arm a campaign ends at
+            hroot = tmp / "held"
+            (hroot / "plants").mkdir(parents=True)
+            (hroot / "emit.py").write_text(EMIT, encoding="utf-8")
+            for f in ("a", "b"):
+                (hroot / f"{f}.txt").write_text("ok\n", encoding="utf-8")
+                (hroot / f"plants/{f}.patch").write_text(f"--- a/{f}.txt\n+++ b/{f}.txt\n@@ -1 +1 @@\n-ok\n+BUG\n",
+                                                         encoding="utf-8")
+            hman = {"logs_dir": "logs", "vars": {"emit": ["emit.py"]}, "scopes": {
+                "hs": {"cmd": f"{py} check a.txt", "arms_at_once": 1,
+                       "plants": [{"id": "held_green", "patch": "plants/b.patch"}, {"id": "mine", "patch": "plants/a.patch"}]},
+                "hn": {"cases": {"w": f"{py} only a.txt b.txt"}, "expected": 2,
+                       "plants": [{"id": "hit", "patch": "plants/a.patch", "case": "w", "args": "--only a.txt"},
+                                  {"id": "mine", "patch": "plants/a.patch", "case": "w"}]}}}
+
+            def held_run(scope, task, **kw):
+                r_ = redarm(hman, scope, hroot, task, 1, box="SELFBOX", record=False, **kw)
+                lg = hroot / "logs" / f"{task}.{scope}.redarm.log"
+                return r_, lg.read_text(encoding="utf-8") if lg.is_file() else ""
+
+            real_redarm_src = inspect.getsource(redarm)
+            held_fix = ' and arm["id"] not in held)]'
+
+            def held_mutant():                               # the fix taken out: `todo` filters on `vouch` alone, as at M1-T100
+                ns_ = {}
+                exec(real_redarm_src.replace(held_fix, ")]"), globals(), ns_)
+                return ns_["redarm"]
+            r, hlog = held_run("hs", "H1", only={"mine"})
+            check("a plant held by `only` is never armed: its line says so, no copy of its own, the plant it leaves "
+                  "(GREEN, a patch the scope cannot see) never the arm the campaign ends at - `mine` RED, the claim GO",
+                  not r["failures"] and r["data"]["red"] == 1 and r["data"]["arms"] == {"mine": "RED"}
+                  and "hs · plant held_green · not armed by this claim" in "\n".join(r["lines"])
+                  and "plant held_green · a fresh scratch copy" not in hlog and "plant mine · a fresh scratch copy" in hlog,
+                  (r["lines"], r["failures"], hlog[-600:]))
+            r_m, hlog_m = swap_("redarm", held_mutant(), lambda: held_run("hs", "H2", only={"mine"}))
+            plant_("`held_armed`: a held plant armed anyway - red, its GREEN ends the campaign before `mine` arms",
+                   r_m["data"]["red"] == 0 and r_m["data"]["arms"].get("mine") != "RED"
+                   and "plant held_green · a fresh scratch copy" in hlog_m,
+                   (r_m["lines"], r_m["failures"], hlog_m[-400:]))
+            r, hlog = held_run("hs", "H3", only=None)
+            check("the phase-closing V's sweep (`only` None) still arms every owed plant: `held_green` copied and read "
+                  "GREEN, the campaign NO-GO on it, as before", r["data"]["arms"].get("held_green") == "GREEN"
+                  and real_redarm_src.count(held_fix) == 1 and "plant held_green · a fresh scratch copy" in hlog and bool(r["failures"]), (r["data"]["arms"], r["failures"]))
+            r, hlog = held_run("hn", "H4", only={"mine"}, clean="fresh")
+            check("a held plant that is a narrowed command's only user: its narrowed clean is not run either - no "
+                  "`clean (case w --only a.txt)` arm, no copy, `mine` RED, the campaign GO",
+                  not r["failures"] and r["data"]["arms"] == {"mine": "RED"} and not r["data"].get("narrowed")
+                  and "--only a.txt" not in hlog and "plant hit" not in hlog.replace("plant hit · not armed", ""),
+                  (r["data"]["arms"], r["failures"], hlog[-600:]))
+            r, hlog = held_run("hn", "H5", only=None, clean="fresh")
+            check("... and the sweep (`only` None) arms it again, its narrowed clean run", r["data"]["arms"].get("hit") == "RED"
+                  and "clean (case w --only a.txt) · a fresh scratch copy" in hlog, (r["data"]["arms"], hlog[-600:]))
+
+            # -- L2c · a scratch copy's records go to the main checkout's logs (M1-D41, X-4): `--logs-root`
+            lm, lc = tmp / "logs_main", tmp / "logs_copy"           # the main checkout and its scratch copy, two roots
+            for r_ in (lm, lc):
+                r_.mkdir()
+                (r_ / "emit.py").write_text(EMIT, encoding="utf-8")
+                (r_ / "plant.py").write_text("import sys\nopen(sys.argv[1], 'w').write('BUG')\n", encoding="utf-8")
+                (r_ / "ca.py").write_text("ok\n", encoding="utf-8")
+                (r_ / "verify.json").write_text(json.dumps({
+                    "logs_dir": "logs", "anchor": "anchor.json", "vars": {"emit": ["emit.py"]},
+                    "skip_classes": [{"match": ["emit.py", "plant.py", "verify.json"], "reason": "fixture"}],
+                    "scopes": {"ca": {"cmd": f"{py} check ca.py", "paths": ["ca.py"],
+                                      "plants": [{"id": "p", "patch": "{python} -S plant.py ca.py", "targets": ["ca.py"]}]}}}),
+                    encoding="utf-8")
+
+            def lcli(root, *args, logs_root=None):
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    rc = main(["--manifest", str(root / "verify.json"), "--root", str(root), "--no-progress"]
+                              + (["--logs-root", str(logs_root)] if logs_root else []) + list(args))
+                return rc, out.getvalue()
+            lc_tree = lambda: sorted(str(x.relative_to(lc)) for x in lc.rglob("*") if "logs" in x.parts)  # noqa: E731
+            lm_recs = lambda: [json.loads(x) for x in (lm / "logs" / "loop_times.jsonl").read_text(  # noqa: E731
+                encoding="utf-8").splitlines() if x.strip()] if (lm / "logs" / "loop_times.jsonl").is_file() else []
+            rc_s, out_s = lcli(lc, "start", "--task", "C1", logs_root=lm)
+            (lc / "ca.py").write_text("ok\nedited in the copy\n", encoding="utf-8")
+            rc_r, out_r = lcli(lc, "ca", "--task", "C1", logs_root=lm)
+            rc_k, out_k = lcli(lc, "ca", "--claim", "--task", "C1", logs_root=lm)
+            check("`--logs-root`: a copy's start, run and claim write into the main checkout's logs - its baseline, its `ca` log "
+                  "and the pass record - and the copy's own logs folder holds nothing",
+                  rc_s == 0 and rc_r == 0 and rc_k == 0 and (lm / "logs" / ".baseline" / "C1.json").is_file()
+                  and (lm / "logs" / "C1.ca.log").is_file() and [r_["task"] for r_ in lm_recs()][:1] == ["C1"]
+                  and all(r_["scopes"]["ca"]["verdict"] == "GO" for r_ in lm_recs() if r_.get("mode") == "scope")
+                  and not lc_tree() and not (lc / "logs").exists(), (out_s[-200:], out_r[-300:], out_k[-300:], lc_tree()))
+            lcl = lm / "logs"
+            (lm / "ca.py").write_text("ok\n", encoding="utf-8")
+            lcli(lm, "start", "--task", "CV")
+            rc_v, out_v = lcli(lm, "--all", "--phase", "C1", "--task", "CV")
+            rec_v = lm_recs()[-1]
+            check("... and the V in the main checkout reads the copy's start there: `--all --phase C1` names C1 among the "
+                  "phase's tasks, and the claim read the copy's own tree - the edit it made was the task's, not the tree's id held back",
+                  rec_v.get("mode") == "all" and "C1" in json.dumps(rec_v.get("phase")) and "no start of C1" not in out_v
+                  and json.loads((lcl / ".baseline" / "C1.json").read_text(encoding="utf-8"))["files"].get("ca.py"),
+                  (out_v[-400:], rec_v.get("phase")))
+            rc_p, out_p = lcli(lc, "--redarm", "ca", "--task", "C1", "--with-clean", logs_root=lm)
+            check("... a red arm from the copy: its campaign log and record in the main checkout's logs too, the plant RED, "
+                  "the copy's own logs folder still untouched",
+                  rc_p == 0 and (lcl / "C1.ca.redarm.log").is_file() and any(r_.get("mode") == "redarm" for r_ in lm_recs())
+                  and not (lc / "logs").exists(), (out_p[-400:], lc_tree()))
+            rc_n, out_n = lcli(lc, "--task", "C3", "ca", logs_root=tmp / "no_such_checkout")
+            rc_e, out_e = lcli(lc, "selftest", logs_root=lm)
+            check("a `--logs-root` that names no folder is a wrong call (nothing run, nothing created), and `selftest` takes none",
+                  rc_n == 1 and "names no folder" in out_n and not (tmp / "no_such_checkout").exists()
+                  and rc_e == 1 and "--logs-root goes with" in out_e, (out_n[-200:], out_e[-200:]))
+            real_logs_of = logs_of
+            swap_("logs_of", lambda man_, root_: Path(root_) / man_.get("logs_dir", "logs"),
+                  lambda: lcli(lc, "ca", "--force", "--task", "C2", logs_root=lm))
+            plant_("`records_in_copy`: the option read and dropped - red, the run's records back in the copy's logs, none in the main checkout's",
+                   (lc / "logs" / "C2.ca.log").is_file() and not any(r_["task"] == "C2" for r_ in lm_recs()), lc_tree())
+            shutil.rmtree(lc / "logs", ignore_errors=True)
+            check("... the plant's copy folder removed, the real `logs_of` restored", logs_of is real_logs_of and not (lc / "logs").exists())
+            lman = load_manifest(lc / "verify.json")
+            tid_a = tree_id(lc, lman, lm / "logs")
+            (lc / "logs").mkdir()
+            (lc / "logs" / "x.txt").write_text("a file the copy holds in its own logs folder", encoding="utf-8")
+            check("the tree's walk holds out the copy's own `logs` folder, whatever `--logs-root` names: a file there moves no "
+                  "tree id and no `snapshot`", tid_a is not None and tid_a == tree_id(lc, lman, lm / "logs")
+                  and not any(p_.startswith("logs/") for p_ in (snapshot(lc, lman, lm / "logs") or {})), tid_a)
+
             # -- J2 · the live line: one overwritten line on a terminal, nothing on a pipe (M1-T56, N-21) ------------
             class Tty(io.StringIO):
                 def isatty(self):
@@ -16053,12 +19498,12 @@ def selftest(progress=None):
             wrote = tty_s.getvalue()
             check("live line, a terminal: one line overwritten in place - carriage returns, never a newline, the case "
                   "running, done of total, an ETA", "\n" not in wrote and wrote.count("\r") >= 6 and "[0/3] x" in first
-                  and "ETA ~0:07" in first and "[1/3] y" in second and "ETA ~0:05" in second, repr(wrote[-160:]) + repr(first) + repr(second))
+                  and "ETA ~7.00 s" in first and "[1/3] y" in second and "ETA ~5.00 s" in second, repr(wrote[-160:]) + repr(first) + repr(second))
             check("live line, a terminal: cleared at the end - the last write blanks the line and returns to column 0",
                   wrote.endswith("\r") and wrote.split("\r")[-2].strip() == "" and not wrote.rstrip(" \r").endswith("]"),
                   repr(wrote[-80:]))
-            check("live line, a pipe (tee, a log): nothing written - no carriage return, no heartbeat",
-                  pipe_s.getvalue() == "" and not lp.on, repr(pipe_s.getvalue()))
+            check("live line, a pipe (tee, a log): the Live writes nothing there - no carriage return (the plain lines are "
+                  "the call's `Pipe`, M1-T80)", pipe_s.getvalue() == "" and not lp.on, repr(pipe_s.getvalue()))
             PROGRESS = False
             off_s = Tty()
             lo = Live(2, {"x": None, "y": None}, 1, stream=off_s)
@@ -16070,8 +19515,45 @@ def selftest(progress=None):
             PROGRESS = True
             lunk = Live(2, {"x": None, "y": None}, 1, stream=Tty(), clock=fake_clock)
             PROGRESS = False
-            check("live line: an ETA with no record and nothing done is `?`, never a guess", "ETA ?" in lunk.text(),
-                  lunk.text())
+            check("live line: an ETA with no record and nothing done is a number with its thin basis - the time so far over "
+                  "the units left - never `?`", "ETA ?" not in lunk.text() and "ETA ~0.00 s — thin basis: the time so far "
+                  in lunk.text(), lunk.text())
+
+            class FlooredLive(Live):                       # the plant: the estimate less the time so far, floored at zero
+                def over(self):
+                    return []
+
+                def eta(self):
+                    now = self.clock()
+                    left = [label for label in self.est if label not in self.done_s]
+                    return sum(max(0.0, self.est[label] - (now - self.running[label] if label in self.running else 0.0))
+                               for label in left) / min(self.jobs, max(1, len(left)))
+
+            def past_estimate(cls):                        # a unit 5 s into a 2 s figure, one not started (3 s), one alone
+                ticks[0] = 0.0
+                two, one = cls(2, {"x": 2.0, "y": 3.0}, 1, stream=Tty(), clock=fake_clock), cls(1, {"x": 2.0}, 1, stream=Tty(),
+                                                                                              clock=fake_clock)
+                two.start("x")
+                one.start("x")
+                ticks[0] = 5.0
+                got = (two.eta_phrase(), one.eta_phrase())
+                one.end("x")
+                return got + (one.eta_phrase(),)
+
+            def past_ok(texts):
+                return (texts[0].startswith("~8.00 s — thin basis: as long again as the time so far for the 1 unit(s) running "
+                                            "past their estimate") and texts[1].startswith("~5.00 s — thin basis: as long again"))
+
+            PROGRESS = True
+            over_t, old_t = past_estimate(Live), past_estimate(FlooredLive)
+            PROGRESS = False
+            check("live ETA past the estimate (M1-D48, X-59): a running unit over its figure is priced as long again as the time "
+                  "so far (5 s), the unit not started at its own (3 s) - never `~0.00 s` while a unit is left, the basis named",
+                  past_ok(over_t), over_t)
+            check("live ETA at the run's end (M1-D48): nothing left reads `~0.00 s — basis: nothing to run on <box>`",
+                  over_t[2] == f"~0.00 s — basis: nothing to run on {this_box()}", over_t[2])
+            plant_("`eta_floored`: the estimate less the time so far, floored at zero - red, `ETA ~0.00 s` with a unit still "
+                   "running past its figure", not past_ok(old_t) and old_t[1].startswith("~0.00 s"), old_t)
             (tmp / "elogs").mkdir()
             rec_ok = {"ts": "t", "task": "T", "mode": "scope", "seconds": 9.0, "verdict": "GO", "tree": None, "box": "SELFBOX",
                       "scopes": {"s1": {"passed": 3, "failed": 0, "skipped": 0, "seconds": 9.0, "verdict": "GO",
@@ -16082,8 +19564,55 @@ def selftest(progress=None):
                                                            + "\n", encoding="utf-8")
             sr1, sr2 = ScopeRun("s1", {}, 0, tmp / "x.log"), ScopeRun("s2", {}, 0, tmp / "y.log")
             est = unit_estimates(tmp / "elogs", "SELFBOX", [(sr1, "s1[c1]", "x", None), (sr2, "s2", "x", None)])
-            check("live estimate: this box's last record of the scope, seconds over its cases; no record -> None",
-                  est == {"s1[c1]": 3.0, "s2": None}, str(est))
+            check("live estimate: this box's last record of the scope, seconds over its cases, its basis naming box and day; "
+                  "no record of the scope: the mean case time here, a thin basis",
+                  est["s1[c1]"].secs == 3.0 and est["s1[c1]"].kind == "own" and "SELFBOX" in est["s1[c1]"].detail
+                  and est["s2"].kind == "mean" and est["s2"].secs == 3.0, str(est))
+            # item 5 (M1-T81, inside J2, no section of its own): an estimate is a number, its basis named in one line - a case per basis
+            (tmp / "blogs").mkdir()
+            rb = lambda ts, box, scope, secs, n=3: {"ts": ts, "task": "T", "mode": "scope", "seconds": secs, "verdict": "GO",   # noqa: E731
+                                                  "tree": None, "box": box, "scopes": {scope: {
+                                                      "seconds": secs, "verdict": "GO", "passed": n, "failed": 0, "skipped": 0,
+                                                      "case_go": {f"c{i}": [1, 0, 0] for i in range(n)}}}}
+            (tmp / "blogs" / "loop_times.jsonl").write_text("\n".join(json.dumps(r) for r in (
+                rb("2026-12-01T10:00:00+00:00", "OLDBOX", "b_alike", 40.0, 4), rb("2026-12-02T10:00:00+00:00", "HOMEBOX", "b_here", 6.0),
+                rb("2026-12-03T10:00:00+00:00", "OTHERBOX", "b_away", 30.0))) + "\n", encoding="utf-8")
+            bl, bsp = tmp / "blogs", {"cmd": "x", "timeout_s": 60}
+
+            def best(box, name, n=1):
+                u = unit_estimates(bl, box, [(ScopeRun(name, bsp, 0, tmp / "b.log"), name, "x", None)] * n)[name]
+                return u, basis_phrase([u], box)
+            e_own, p_own = best("HOMEBOX", "b_here")
+            e_oth, p_oth = best("HOMEBOX", "b_away")
+            e_mean, p_mean = best("HOMEBOX", "b_new")
+            e_sim, p_sim = best("NEWBOX", "b_alike2")
+            e_bnd, p_bnd = best("NEWBOX", "zz", 2)
+            real_scope_est = scope_est
+            check("an estimate's basis, first that holds - this box's own last run: `basis:`, the scope's seconds over its cases, "
+                  "the box and the day named", e_own.kind == "own" and e_own.secs == 2.0
+                  and p_own == "basis: last run of b_here on HOMEBOX (2026-12-02)", (e_own, p_own))
+            check("... the scope's run on another box, named and said not to be this box: `basis:`",
+                  e_oth.kind == "other" and e_oth.secs == 10.0
+                  and p_oth == "basis: last run of b_away on OTHERBOX (2026-12-03), not this box", (e_oth, p_oth))
+            check("... a scope with no record anywhere: the case count x the mean case time on this box, `thin basis:`",
+                  e_mean.kind == "mean" and e_mean.secs == 2.0 and p_mean.startswith("thin basis: the mean case time 2.00 s of 1 "
+                  "scope(s)' last runs on HOMEBOX (no record of b_new on any box)"), (e_mean, p_mean))
+            check("... a box with no record at all: the scope nearest by name, the box and day named, `thin basis:`",
+                  e_sim.kind == "similar" and e_sim.secs == 10.0 and p_sim.startswith("thin basis: b_alike's last run on OLDBOX "
+                  "(2026-12-01), the scope nearest b_alike2 by name"), (e_sim, p_sim))
+            check("... nothing on record on any box: the scope's `timeout_s` as its whole over its units, `thin basis:` - a number, "
+                  "never `first run`, never `?`", e_bnd.kind == "bound" and e_bnd.secs == 30.0 and p_bnd.startswith(
+                      "thin basis: zz's timeout of 1 min as its whole, over 2 unit(s)") and "first run" not in p_bnd
+                  and eta_phrase(60.0, [e_bnd, e_bnd], "NEWBOX").startswith("~1 min — thin basis: "), (e_bnd, p_bnd))
+            check("a mixed estimate is thin and names each basis; more than two records are counted with their dates' range",
+                  basis_phrase([e_own, e_mean], "HOMEBOX").startswith("thin basis: last run of b_here on HOMEBOX (2026-12-02); the mean case")
+                  and "2 units from 2 last-run records on" not in basis_phrase([e_own], "HOMEBOX")
+                  and "3 units from 3 last-run records on HOMEBOX (2026-12-01 to 2026-12-03)" in basis_phrase(
+                      [e_own._replace(detail=f"d{i}", date=f"2026-12-0{i + 1}") for i in range(3)], "HOMEBOX"), p_mean)
+            plant_("`est_first_run`: a scope with no record anywhere priced `first run` again - red, the line names no basis",
+                   "first run" in swap_("scope_est", lambda runs, box, name, spec, n=1: (
+                       Est(0.0, "own", "first run", "", box) if not runs.get(name) else real_scope_est(runs, box, name, spec, n)),
+                       lambda: best("NEWBOX", "zz", 2)[1]), "first run")
 
             lscopes = {"live_a": {"cmd": f"{py} go"}}
             lmf = tmp / "live.json"
@@ -16104,20 +19633,22 @@ def selftest(progress=None):
             rc2, out2, err2 = live_run("L2")
             rc3, out3, err3 = live_run("L3", "--no-progress")
             PROGRESS = False
-            check("live run, a terminal: the line on stderr, its first run an unknown ETA, its next run an ETA from the record",
-                  rc1 == 0 and rc2 == 0 and "ETA ?" in err1 and "ETA ~" in err2 and "live_a" in err2,
+            check("live run, a terminal: the line on stderr, its first run an ETA with a thin basis, its next run an ETA read "
+                  "from the record - a number each time, never `?`",
+                  rc1 == 0 and rc2 == 0 and "ETA ?" not in err1 and "ETA ~" in err1 and "ETA ~" in err2
+                  and "last run of live_a on SELFBOX" in err2 and "last run of live_a on" not in err1,
                   repr(err1[-120:]) + repr(err2[-120:]))
             check("live run: the verdict lines are the same bytes as a run without the line - no carriage return on stdout, "
                   "the counts line and the verdict where a caller reads them",
                   "\r" not in out2 and out2.splitlines()[-1] == "=== GO ===" and out2.splitlines()[-2].startswith("verify: ")
                   and re.sub(r"\d+\.\d\d s", "S", out2).splitlines()[0] == re.sub(r"\d+\.\d\d s", "S", out3).splitlines()[0]
                   and out3.splitlines()[-1] == "=== GO ===" and err3 == "", repr(out2[-200:]) + repr(err3))
-            mut_est = lambda logs, box, todo: {label: None for _sr, label, _c, _v in todo}   # noqa: E731
+            mut_est = lambda logs, box, todo: {label: Est(0.0, "bound", "x", "y") for _sr, label, _c, _v in todo}   # noqa: E731
             PROGRESS = True
             _rc, _o, err_m = swap_("unit_estimates", mut_est, lambda: live_run("L4"))
             PROGRESS = False
-            plant_("the estimates dropped, a record on file: red - the ETA reads `?` where a record gives one",
-                   "ETA ?" not in err2 and "ETA ?" in err_m, repr(err_m[-100:]))
+            plant_("the estimates dropped, a record on file: red - the ETA is priced from no record where a record gives one",
+                   "last run of live_a" in err2 and "last run of live_a" not in err_m, repr(err_m[-100:]))
 
             class PipeLive(Live):                               # the plant: the line forced onto a stream that is no terminal
                 def __init__(self, *a, **k):
@@ -16138,7 +19669,105 @@ def selftest(progress=None):
             plant_("the line forced onto a pipe: red - a piped run must hold no carriage return", "\r" in sp.getvalue(),
                    repr(sp.getvalue()[-80:]))
 
+            # item 4 (M1-T80, R2): a piped call is never silent - the heartbeat, on a clock this case holds (no 30 s sleep)
+            tk = [0.0]
+            ps_ = io.StringIO()
+            pp = Pipe(ps_, "claim", clock=lambda: tk[0], every=30)         # no thread: each look is called here
+            tk[0] = 29.0
+            b29 = pp.beat()
+            tk[0] = 31.0
+            b31 = pp.beat()
+            pp.say("scope x GO 1.00 s · 1/2 scopes · elapsed 31 s · ETA ~1.00 s")
+            tk[0] = 60.0
+            b60 = pp.beat()
+            ticks[0] = 0.0
+            lvp = Live(2, {"u1": 4.0, "u2": 4.0}, 1, stream=io.StringIO(), clock=fake_clock)
+            lvp.pipe = pp
+            lvp.begin()
+            lvp.start("u1")
+            ticks[0], tk[0] = 1.0, 62.0
+            b62 = pp.beat()
+            lvp.end("u1")
+            lvp.finish()
+            pp.stop()
+            tk[0] = 200.0
+            b200, s200, text_ = pp.beat(), pp.say("after the verdict"), ps_.getvalue()
+            check("the heartbeat: none before 30 s of silence, one at 31 s naming the call; a line printed resets it; then it "
+                  "names the Live open, its unit and its ETA - whole lines, no carriage return",
+                  not b29 and b31 and not b60 and b62 and "\r" not in text_
+                  and text_.splitlines()[0].startswith("progress: still running claim · elapsed 31 s · ETA ~31 s — thin basis: ")
+                  and "ETA ?" not in text_
+                  and text_.splitlines()[2].startswith("progress: still running u1 · elapsed 1 min · ETA ~7.00 s — basis: "), text_)
+            check("the heartbeat stops with the run: after `stop` no line is written - no heartbeat, no scope's line",
+                  not b200 and not s200 and "after the verdict" not in text_ and pp.lives == [] and len(text_.splitlines()) == 3,
+                  text_)
+
+            class LongPipe(Pipe):                               # the plant: a stop that ends the thread, the pipe left on
+                def stop(self):
+                    self.halt.set()
+
+            lp_s, tk[0] = io.StringIO(), 0.0
+            lpp = LongPipe(lp_s, "claim", clock=lambda: tk[0], every=30)
+            lpp.stop()
+            tk[0] = 40.0
+            lpp.beat()
+            plant_("`heartbeat_outlives`: a stop that leaves the pipe on - red, a heartbeat written after the verdict",
+                   lp_s.getvalue() != "", repr(lp_s.getvalue()))
+
+            # a piped run, whole: a line per scope, the heartbeat, the counts line and the verdict last; `--json` none
+            (tmp / "pdata.txt").write_text("ok\n", encoding="utf-8")
+            pmf = tmp / "piped.json"
+            pmf.write_text(json.dumps({**base_top, "scopes": {"pipe_a": {"cmd": f"{py} check pdata.txt 0.3"},
+                                                              "pipe_b": {"cmd": f"{py} go"}}}), encoding="utf-8")
+            jumps = [0.0]
+
+            def jump_clock():                                   # the heartbeat's clock: 31 s on at each look
+                jumps[0] += 31.0
+                return jumps[0]
+
+            def piped_run(task, *flags):
+                out, err, real_err = io.StringIO(), io.StringIO(), sys.stderr
+                sys.stderr = err
+                try:
+                    with contextlib.redirect_stdout(out):
+                        rc_ = swap_("PIPE_POLL_S", 0.005, lambda: swap_("PIPE_CLOCK", jump_clock, lambda: main(
+                            ["--manifest", str(pmf), "--root", str(tmp), "pipe_a", "pipe_b", "--task", task, "--force"]
+                            + list(flags))))
+                finally:
+                    sys.stderr = real_err
+                return rc_, out.getvalue(), err.getvalue()
+
+            def piped_ok(rc_, out, err):
+                pl = err.splitlines()
+                return (rc_ == 0 and "\r" not in err + out and bool(pl) and all(x.startswith("progress: ") for x in pl)
+                        and any(re.match(r"progress: scope pipe_a GO \S+ s wall · [12]/2 scopes · elapsed .+ · ETA [~?]", x)
+                                for x in pl)
+                        and any(x.startswith("progress: scope pipe_b GO ") for x in pl) and any(" · 2/2 scopes · " in x for x in pl)
+                        and any(re.match(r"progress: still running .+ · elapsed .+ · ETA [~?]", x) for x in pl)
+                        and out.splitlines()[-1] == "=== GO ===" and out.splitlines()[-2].startswith("verify: "))
+
+            outer_pipe, beats_before = PIPE, set(threading.enumerate())
+            PROGRESS = True
+            try:
+                got_p = piped_run("P1")
+                beats_left = [t_ for t_ in threading.enumerate() if t_.name == "pb-heartbeat" and t_ not in beats_before]
+                got_j = piped_run("P2", "--json")
+                got_m = swap_("pipe_for", lambda *_a: None, lambda: piped_run("P3"))
+            finally:
+                PROGRESS = False
+            check("a piped run: a `progress: scope` line as each scope ends, a heartbeat, whole lines on stderr, no carriage "
+                  "return - the counts line and the verdict last on stdout", piped_ok(*got_p),
+                  repr(got_p[2][-400:]) + repr(got_p[1][-160:]))
+            check("a piped run: its heartbeat stops with it - no heartbeat thread left, the call's pipe closed after the verdict",
+                  not beats_left and PIPE is outer_pipe, (beats_left, PIPE))
+            check("a piped run with --json: no `progress:` line - one JSON object, nothing else for a parser",
+                  got_j[0] == 0 and "progress:" not in got_j[2] + got_j[1] and json.loads(got_j[1]).get("counts", "").startswith("verify: "),
+                  repr(got_j[2][-200:]))
+            plant_("`pipe_silent`: no pipe opened - red, a piped run prints nothing before its verdict",
+                   not piped_ok(*got_m) and "progress:" not in got_m[2], repr(got_m[2][-200:]))
+
             # -- J3 · --eta, the progress file, one line per campaign (M1-T68, N-19, DEC-10) ---------------------
+            # shard: joins J2 ·
             eroot = tmp / "etar"
             (eroot / "plants").mkdir(parents=True)
             (eroot / "emit.py").write_text(EMIT, encoding="utf-8")
@@ -16177,13 +19806,17 @@ def selftest(progress=None):
 
             rc, res, still = quiet("ea", "eb", "--task", "E0")
             check("--eta before any record: nothing started (no command, not even `cases_cmd`, no logs folder), each unit "
-                  "`first run`, the counts line, GO",
-                  rc == 0 and still and not (eroot / "logs").exists() and res["counts"].startswith(
-                      "eta: 2 unit(s) to run, 0 read and not run, first run on SELFBOX")
+                  "a number with its thin basis - the scope's timeout - never `first run`, the counts line, GO",
+                  rc == 0 and still and not (eroot / "logs").exists() and re.match(
+                      r"eta: 2 unit\(s\) to run, 0 read and not run, ~\d+ min — thin basis: ea's timeout of 15 min as its whole",
+                      res["counts"]) and "first run" not in res["counts"] and "ETA ?" not in res["counts"]
                   and any("listed when it runs" in x for x in res["lines"]), (res["counts"], res["lines"]))
             rc, res, still = quiet("--redarm", "ea", "--with-clean", "--task", "E0")
-            check("--redarm <scope> --eta before any campaign: the clean copy and the plant, `first run`, nothing started",
-                  rc == 0 and still and res["data"]["eta"] == {"run": 2, "read": 0, "seconds": 0.0, "unknown": 2},
+            check("--redarm <scope> --eta before any campaign: the clean copy and the plant, each a number on a thin basis, "
+                  "nothing started",
+                  rc == 0 and still and res["data"]["eta"]["run"] == 2 and res["data"]["eta"]["thin"] == 2
+                  and res["data"]["eta"]["seconds"] > 0 and res["data"]["eta"]["basis"].startswith("thin basis: ")
+                  and "first run" not in res["counts"],
                   (res["data"], res["lines"]))
             real_rs = run_scopes
             plant_("`eta_dropped`: --eta lost on its way to the runner - red, a command starts and a record is written",
@@ -16194,9 +19827,14 @@ def selftest(progress=None):
             e_rec = [json.loads(x) for x in erecs.read_text(encoding="utf-8").splitlines()][-1]
             rc, res, still = quiet("ea", "eb", "--force", "--task", "E1")
             sa, sb = e_rec["scopes"]["ea"]["seconds"], e_rec["scopes"]["eb"]["seconds"]
+            check("durations: the run's record keeps seconds - `seconds` and each scope's a number, never the printed text - and "
+                  "`--json` carries the estimate in seconds beside its `~<duration>` line",
+                  is_num(e_rec["seconds"]) and is_num(e_rec["scopes"]["ea"]["seconds"]) and is_num(res["data"]["eta"]["seconds"])
+                  and re.search(r"^eta: .* ~(\d+\.\d\d s|\d+ s|\d+ min|\d+ h \d\d min) — basis: .* on SELFBOX", res["counts"]),
+                  (e_rec["seconds"], res["data"], res["counts"]))
             check("--eta after a run: each unit at its recorded seconds on this box - `ea`'s own, `eb`'s over the two cases "
                   "its last run listed - the pool's bound at -j 2, nothing started",
-                  rc1 == 0 and rc == 0 and still and res["data"]["eta"]["run"] == 3 and res["data"]["eta"]["unknown"] == 0
+                  rc1 == 0 and rc == 0 and still and res["data"]["eta"]["run"] == 3 and res["data"]["eta"]["thin"] == 0
                   and abs(res["data"]["eta"]["seconds"] - max(sa, sb / 2, (sa + sb) / 2)) < 0.01
                   and any("as its last run on this box listed them" in x for x in res["lines"]), (res["data"], e_rec["scopes"]))
             t0_ = time.monotonic()
@@ -16207,8 +19845,9 @@ def selftest(progress=None):
                   "it estimates takes about that (0.3 s asleep)", 0.25 <= r_ea["data"]["eta"]["seconds"] <= took + 0.05,
                   (r_ea["data"], took))
             rc, res, still = quiet("ea", "eb", "--task", "E2")
-            check("--eta on bytes the record holds GO: 0 units to run, ~0:00, each scope named `read, not run` apart",
-                  rc == 0 and still and res["data"]["eta"] == {"run": 0, "read": 2, "seconds": 0.0, "unknown": 0}
+            check("--eta on bytes the record holds GO: 0 units to run, ~0.00 s, each scope named `read, not run` apart",
+                  rc == 0 and still and {k: res["data"]["eta"][k] for k in ("run", "read", "seconds", "thin")} == {"run": 0, "read": 2, "seconds": 0.0, "thin": 0}
+                  and res["data"]["eta"]["basis"] == "basis: nothing to run on SELFBOX"
                   and sum("read, not run: GO on these bytes" in x for x in res["lines"]) == 2, (res["data"], res["lines"]))
             plant_("`eta_counts_read`: the passes not read - red, the ETA counts a unit the record holds GO on these bytes",
                    swap_("green_state", lambda *a_, **k_: None,
@@ -16263,10 +19902,87 @@ def selftest(progress=None):
                    or any(not x.startswith("redarm ea:") for x in RecLive.said), RecLive.said[:4])
             rc, res, still = quiet("--redarm", "ea", "--with-clean", "--task", "E6")
             camp = [json.loads(x) for x in erecs.read_text(encoding="utf-8").splitlines()][-1]
-            wave = camp["seconds"] / -(-2 // camp["arms_at_once"])
-            check("--redarm --eta after a campaign: the ETA from this box's last campaign of the scope, nothing started",
-                  rc == 0 and still and res["data"]["eta"]["unknown"] == 0
-                  and abs(res["data"]["eta"]["seconds"] - wave * -(-2 // 2)) < 0.01, (res["data"], camp["seconds"]))
+            whole = next(r_["scopes"]["ea"]["seconds"] for r_ in reversed(                  # the scope's last whole run here
+                [json.loads(x) for x in erecs.read_text(encoding="utf-8").splitlines()])
+                if r_.get("mode") != "redarm" and "case" not in r_ and "ea" in r_["scopes"])
+            check("--redarm --eta after a campaign (cause 5): the clean copy at the scope's last whole run on this box, the "
+                  "plant its arm kept no seconds for priced at one case of the scope, a thin basis - not the campaign's "
+                  "seconds spread over its arms, nothing started",
+                  rc == 0 and still and res["data"]["eta"]["thin"] == 1 and res["data"]["eta"]["run"] == 2
+                  and res["data"]["eta"]["seconds"] >= whole - 0.01 and "first run" not in res["counts"]
+                  and "thin basis: last whole run of ea on SELFBOX (" in res["counts"],
+                  (res["data"], whole, camp["seconds"], res["counts"]))
+            # J3b (inside J3, no section of its own) · the campaign's estimate: one long clean arm, many short plants, each priced apart (cause 5)
+            ploc = tmp / "etap" / "logs"
+            ploc.mkdir(parents=True)
+
+            def prec(mode, scopes, **extra):
+                return json.dumps({"ts": "2026-12-08T10:00:00-05:00", "task": "P", "mode": mode, "box": "SELFBOX",
+                                   "verdict": "GO", "tree": "t", "seconds": 1.0, "scopes": scopes, **extra}) + "\n"
+
+            cases4 = {f"c{k}": [1, 0, 0] for k in range(4)}
+            plants_in = {f"p{k}": "RED" for k in range(20)} | {"g": "GREEN", "n": "RED"}
+            seen_in = {f"p{k}": {"cases": ["c0"], "seconds": {"c0": 5.0}} for k in range(18)}
+            seen_in["p18"] = {"cases": ["c0", "c1"], "seconds": {"c0": 9.0, "c1": 40.0}}    # two cases: its arm runs the cheapest first
+            seen_in["p19"] = {"cases": ["c1"], "seconds": {"c1": 40.0}}
+            (ploc / "loop_times.jsonl").write_text(
+                prec("scope", {"sx": {"verdict": "GO", "seconds": 800.0, "case_go": cases4, "case_red": []},
+                               "sy": {"verdict": "GO", "seconds": 90.0, "case_go": cases4, "case_red": [],
+                                      "reused": {"c0": "a", "c1": "b"}}})
+                + prec("redarm", {"sx": {"plants": plants_in, "verdict": "GO", "clean": "GO", "failed_in": seen_in}},
+                       seconds=999.0, arms_at_once=8), encoding="utf-8")
+            armed_p = [f"p{k}" for k in range(20)] + ["g", "n", "new"]
+            px = campaign_price(ploc, "SELFBOX", "sx", 8, 8, True, armed_p)
+            plants_px = [px["est"][f"plant {i}"] for i in armed_p]
+            want_mean = (18 * 5.0 + 9.0 + 40.0) / 20            # `g`, `n` and `new`, no seconds kept: the scope's mean plant arm
+            check("the estimate prices the clean arm from its scope's own whole run (800 s summed over 4 cases, at 8 jobs: its "
+                  "longest case, 200 s) and each plant from its own last arm - the cheapest failing case - apart",
+                  px["est"]["clean"] == 200.0 and px["est"]["plant p0"] == 5.0 and px["est"]["plant p18"] == 9.0
+                  and px["est"]["plant p19"] == 40.0 and abs(px["est"]["plant g"] - want_mean) < 1e-9
+                  and abs(px["est"]["plant n"] - want_mean) < 1e-9, px["est"])
+            check("the campaign is the clean arm and then the plants pooled at its workers - the clean arm alone first "
+                  "(MV-6), their sum; a plant no arm of this box ever ran is priced the scope's mean plant arm - counted `thin`, "
+                  "never `first run`",
+                  px["thin"] == 3 and abs(plants_px[-1] - want_mean) < 1e-9 and px["ests"]["plant new"].kind == "mean"
+                  and px["est"]["clean"] == 200.0 and px["ests"]["plant p0"].kind == "own"
+                  and abs(px["secs"] - (200.0 + pool_seconds(plants_px, 8))) < 1e-9
+                  and px["secs"] == 240.0
+                  and abs(campaign_price(ploc, "SELFBOX", "sx", 8, 1, True, armed_p[:3])["secs"] - (200.0 + 15.0)) < 1e-9
+                  and abs(campaign_price(ploc, "SELFBOX", "sx", 8, 8, False, armed_p[:3])["secs"] - 5.0) < 1e-9,
+                  (px, campaign_price(ploc, "SELFBOX", "sx", 8, 1, True, armed_p[:3])))
+            pn = campaign_price(ploc, "OTHERBOX", "sx", 8, 8, True, armed_p[:2])
+            py_ = campaign_price(ploc, "SELFBOX", "sy", 8, 8, True, ["p0"])
+            check("no record on this box: the clean copy at the other box's whole run and each plant at its arm there, both named "
+                  "`not this box`, none thin, the campaign their sum (200 s + 5 s, MV-6); a whole run that reused two of its four cases (90 s over the 2 it ran) is priced "
+                  "for all four (180 s, pooled at 8: 45 s each, 4 at once); a scope with no arm of its own: one case of it, thin",
+                  pn["thin"] == 0 and pn["secs"] == 205.0 and pn["ests"]["clean"].kind == "other"
+                  and pn["ests"]["plant p0"].kind == "other" and "not this box" in pn["ests"]["plant p0"].detail
+                  and py_["est"]["clean"] == 45.0 and py_["thin"] == 1 and py_["est"]["plant p0"] == 45.0,
+                  (pn, py_))
+
+            def even_waves(logs_, box_, name_, jobs_, workers_, with_clean_, armed_):
+                """the old pricing: the newest campaign's seconds over its waves, times the waves to come"""
+                r_ = next(r for r in green_recs(logs_) if r.get("mode") == "redarm")
+                ran_ = len(r_["scopes"][name_]["plants"])
+                wave_ = r_["seconds"] / -(-ran_ // r_["arms_at_once"])
+                return {"secs": wave_ * -(-(len(armed_) + with_clean_) // workers_), "unknown": 0, "est": {}}
+
+            plant_("`eta_even_waves`: a campaign's seconds spread evenly over its waves - red, one long clean arm and 20 short "
+                   "plants read as nine waves of the same length",
+                   abs(swap_("campaign_price", even_waves, lambda: campaign_price(
+                       ploc, "SELFBOX", "sx", 8, 8, True, armed_p))["secs"] - 240.0) > 1.0)
+            plant_("`eta_clean_unpriced`: the clean arm read as free - red, a campaign of one long clean arm reads as its plants",
+                   swap_("clean_seconds", lambda *a_, **k_: 0.0, lambda: campaign_price(
+                       ploc, "SELFBOX", "sx", 8, 8, True, armed_p))["secs"] < 100.0)
+            plant_("`eta_plants_one_mean`: every plant priced at the scope's mean arm - red, a 5 s plant and a 40 s one read alike",
+                   swap_("plant_arms", lambda *a_: ({i: want_mean for i in seen_in}, set(plants_in)), lambda: campaign_price(
+                       ploc, "SELFBOX", "sx", 8, 8, True, armed_p))["est"]["plant p0"] != 5.0)
+            plant_("`eta_pool_serial`: the pool read as the plain sum - red, the clean arm's four cases at 8 jobs cost all four",
+                   swap_("pool_seconds", lambda vals, jobs: sum(vals), lambda: campaign_price(
+                       ploc, "SELFBOX", "sx", 8, 8, True, armed_p))["est"]["clean"] != 200.0)
+            plant_("`eta_thin_unnamed`: a plant priced from no arm of its own read as its own - red, the `thin` count is lost",
+                   swap_("plant_est", lambda *a_: Est(5.0, "own", "x"), lambda: campaign_price(
+                       ploc, "SELFBOX", "sx", 8, 8, True, armed_p))["thin"] == 0)
             rc, res, still = quiet("--redarm", "ea", "--task", "E6")
             rcm, resm, stillm = quiet("--redarm", "--moved", "--task", "E6")
             check("--redarm <scope> --eta and --redarm --moved --eta: a plant vouched by its red read and not run, 0 arms",
@@ -16277,6 +19993,21 @@ def selftest(progress=None):
             (eroot / "data.txt").write_text("ok\n\n", encoding="utf-8")       # its plant's proof moves: the sweep re-arms it
             swap_("Live", RecLive, lambda: ecli("--redarm", "--moved", "--task", "E7"))
             (eroot / "data.txt").write_text("ok\n", encoding="utf-8")
+            PROGRESS = True                                     # item 4 (M1-T80): a campaign on a pipe ends in its line
+            cp_err, cp_out, real_err = io.StringIO(), io.StringIO(), sys.stderr
+            sys.stderr = cp_err
+            try:
+                with contextlib.redirect_stdout(cp_out):
+                    rc_cp = main(["--manifest", str(emf), "--root", str(eroot), "-j", "2", "--redarm", "ea", "--with-clean",
+                                  "--task", "E8"])
+            finally:
+                sys.stderr = real_err
+                PROGRESS = False
+            check("a red-arm campaign on a pipe: one `progress: campaign` line as it ends - the plants armed of its total, RED, "
+                  "GREEN, ERROR, its duration - the counts line and the verdict after it, on stdout",
+                  rc_cp == 0 and re.search(r"^progress: campaign ea 1/1 plants · RED 1 · GREEN 0 · ERROR 0 · \S+ s$",
+                                           cp_err.getvalue(), re.M) is not None and "\r" not in cp_err.getvalue()
+                  and cp_out.getvalue().splitlines()[-1] == "=== GO ===", repr(cp_err.getvalue()[-300:]))
             check("the sweep: one line over its campaigns, no campaign's own", bool(RecLive.said)
                   and all(x.startswith("redarm --moved: [") for x in RecLive.said) and not prog("E7").exists(),
                   RecLive.said[:4])
@@ -16287,7 +20018,7 @@ def selftest(progress=None):
             erecs_text = erecs.read_text(encoding="utf-8")
             eplog = (eroot / "logs" / "EP.ep.log").read_text(encoding="utf-8")
             check("the progress file while a run lasts: present (the scope's own command reads it), gone after, never in "
-                  "its log or the record; a pipe gets nothing - no carriage return (DEC-10)",
+                  "its log or the record; a --json call's pipe gets nothing - no `progress:` line, no carriage return",
                   rcp == 0 and not prog("EP").exists() and pipe_e.getvalue() == "" and "ETA" not in eplog
                   and "ETA" not in erecs_text, (rp["counts"], rp["failures"], pipe_e.getvalue()[-80:]))
 
@@ -16307,7 +20038,9 @@ def selftest(progress=None):
             second_f = (eroot / "lf.progress").read_text(encoding="utf-8")
             lf.finish()
             check("the progress file holds the terminal's one line, rewritten at each unit's start and end, removed at the end",
-                  first_f == "h: [0/2] x · 0:00 · ETA ?\n" and second_f == "h: [1/2] ... · 0:01 · ETA ~0:01\n"
+                  first_f.startswith("h: [0/2] x · 0.00 s · ETA ~0.00 s — thin basis: the time so far x the 2 unit(s) left")
+                  and second_f == "h: [1/2] ... · 1.00 s · ETA ~1.00 s — thin basis: the mean of the 1 unit(s) done for 1 with "
+                  "no record\n"
                   and not (eroot / "lf.progress").exists() and not lf.on, (first_f, second_f))
             here_ = next((i for i, (_l, t_) in enumerate(sections) if t_.startswith("J3 ")), None)
             check("selftest: one line over its sections, read from its own `# -- ` markers - this one is J3",
@@ -16320,6 +20053,101 @@ def selftest(progress=None):
                   .endswith("logs/ST.progress"))
             rc, out = run_(clean, "list", "--eta", task=None)
             check("--eta with list: a wrong call, the calls printed", rc == 1 and "--eta goes with a run call" in out, out[-200:])
+
+            # -- S · the shards (M1-D31): each section dealt to one shard - none to two, none to none -------------
+            src_s, first_s = inspect.getsourcelines(selftest)
+            units_s = selftest_units(src_s, first_s)
+            _tree_s, body_s = selftest_body(src_s, first_s)
+            sections_s = sorted(st.lineno for st in body_s if st.lineno >= units_s[0][0])
+
+            def dealt(deal, n_):
+                return sorted(st.lineno for k_ in range(1, n_ + 1) for st in shard_keep(body_s, units_s, deal, k_)
+                              if st.lineno >= units_s[0][0])
+
+            check("selftest --shard: a section is a unit of a root, the setup comes first, and a `joins` names one earlier section",
+                  len(units_s) >= 40 and len({u[2] for u in units_s}) >= 12 and units_s[0][1].startswith("A · ")
+                  and all(u[2] <= i for i, u in enumerate(units_s)), (len(units_s), len({u[2] for u in units_s})))
+            for n_ in (1, 2, 3, 4, 7):
+                check(f"selftest --shard k/{n_}: the sections of the {n_} shards, summed, are every section once",
+                      dealt(shard_deal(units_s, n_), n_) == sections_s and
+                      all(shard_keep(body_s, units_s, shard_deal(units_s, n_), k_)[0] is body_s[0] for k_ in range(1, n_ + 1)),
+                      n_)
+            drop_s = shard_deal(units_s, 4)
+            drop_s[len(drop_s) // 2] = 0                                  # one section dealt to no shard
+            plant_("a section dealt to no shard: the sections summed over the shards fall short of the whole",
+                   dealt(drop_s, 4) != sections_s)
+            twice_s = shard_deal(units_s, 4)
+            mid_s = next(i for i, u in enumerate(units_s) if u[2] != i)   # a joined section (one more section moved the middle)
+            twice_s[mid_s] = 5 - twice_s[mid_s]                           # a section moved off its root's shard
+            plant_("a joined section dealt away from the section it joins: not the same shard",
+                   any(twice_s[i] != twice_s[u[2]] for i, u in enumerate(units_s)) and
+                   not any(shard_deal(units_s, 4)[i] != shard_deal(units_s, 4)[u[2]] for i, u in enumerate(units_s)))
+            for bad_s in ("0/4", "5/4", "2", "a/b", "1/0", ""):
+                try:
+                    parse_shard(bad_s)
+                    ok_s = False
+                except CallError:
+                    ok_s = True
+                check(f"--shard {bad_s!r} is a wrong call", ok_s)
+            check("... `--shard` with any other call is a wrong call, and `2/4` reads as 2 of 4",
+                  parse_shard("2/4") == (2, 4) and run_(clean, "--shard", "1/2")[0] == 1
+                  and "--shard goes with `selftest`" in run_(clean, "--shard", "1/2")[1])
+            try:
+                selftest_units(["            # -- A · x\n", "            # shard: joins nothing here\n"], 1)
+                ok_s = False
+            except ValueError:
+                ok_s = True
+            plant_("a `joins` that names no section: refused, never dealt to a shard of its own", ok_s)
+
+            # M1-T110 (census_v13_1 MV-33): `selftest --only <section>[,<section>]`, the sections and the ones they read
+            units_o, named_o = selftest_plan()
+            check("selftest --only: every unit in one named section, each name once, the setup before the first",
+                  len(named_o) >= 30 and len({n_[0] for n_ in named_o}) == len(named_o) and named_o[0][0] == "A"
+                  and sorted(i_ for _n, idx_, _r in named_o for i_ in idx_) == list(range(len(units_o))), len(named_o))
+            picks_o = {k_: selftest_picked(k_, units_o, named_o)[0] for k_ in ("A", "C-m", "G4", "C-m, A")}
+            check("selftest --only: the sections named and those they read, to the end, in the selftest's order",
+                  picks_o == {"A": ["A"], "C-m": ["C", "C-m"], "G4": ["G", "H", "G4"], "C-m, A": ["A", "C", "C-m"]}, picks_o)
+            check("selftest --only: the shards' sections, summed, are every section once (a shard's verdict reads its own)",
+                  sorted(nm_ for k_ in range(1, 4) for nm_ in shard_sections(units_o, 3, k_)) == sorted(n_[0] for n_ in named_o))
+            fixtureless_o = [u_[:3] + (None,) for u_ in units_o]
+            plant_("a map that forgets what a section reads: C-m picked alone runs without the C it needs",
+                   selftest_picked("C-m", fixtureless_o, selftest_map(fixtureless_o))[0] != picks_o["C-m"])
+            try:
+                selftest_map([(1, "the cases: x", 0, None), (2, "A · y", 1, None)])
+                ok_o = False
+            except ValueError:
+                ok_o = True
+            plant_("a unit before the first named section is a section the map lacks: refused, so the full selftest is NO-GO", ok_o)
+            for bad_o in ("ZZ", "", "A,,B", " ", "a"):
+                try:
+                    selftest_picked(bad_o, units_o, named_o)
+                    ok_o = False
+                except CallError as exc_o:
+                    ok_o = "is no section of the selftest" in str(exc_o)
+                plant_(f"selftest --only {bad_o!r}: a name that is no section is a wrong call, never a run", ok_o)
+            for nm_o, args_o, want_o in (("a name that is no section", ("selftest", "--only", "ZZ"), "'ZZ' is no section"),
+                                         ("--only without selftest", ("--all", "--only", "A"), "--only goes with `selftest`"),
+                                         ("--only beside --shard", ("selftest", "--only", "A", "--shard", "1/2"), "name one")):
+                rc_o, out_o = run_(clean, *args_o)
+                plant_(f"selftest --only, {nm_o}: a wrong call, refused before anything runs",
+                       rc_o == 1 and want_o in out_o and "the calls:" in out_o, out_o[-300:])
+            verdicts_o = lambda: (selftest_verdict(0, [], [0, 0], {}), selftest_verdict(3, [], [1, 1], {"A": 3, "J": 0}),
+                                  selftest_verdict(3, [], [1, 1], {"A": 3}))
+            want_v = ("zero checks ran", "section(s) J ran no check", None)
+            check("the selftest's verdict: zero checks, or a section run that ran no check, is NO-GO; else GO",
+                  verdicts_o() == want_v, verdicts_o())
+            real_sv = selftest_verdict
+            plant_("selftest_zero_checks_go: a verdict that reads zero checks as GO",
+                   swap_("selftest_verdict", lambda n_, f_, p_, r_: None if not n_ else real_sv(n_, f_, p_, r_),
+                         verdicts_o) != want_v)
+            plant_("selftest_empty_section_go: a verdict that never reads a section's own count",
+                   swap_("selftest_verdict", lambda n_, f_, p_, r_: real_sv(n_, f_, p_, {}), verdicts_o) != want_v)
+            for pick_o, shows_o in (("A", "--only A (of "), ("C-m", "--only C,C-m (of ")):          # a real run, a process of its own
+                done_o = subprocess.run([sys.executable, str(Path(__file__).resolve()), "selftest", "--only", pick_o],
+                                        capture_output=True, text=True, timeout=120)
+                check(f"selftest --only {pick_o}: GO, its counts line naming the sections it ran",
+                      done_o.returncode == 0 and shows_o in done_o.stdout and "=== GO ===" in done_o.stdout
+                      and re.search(r"checks=[1-9]\d* ", done_o.stdout), (done_o.stdout[-300:], done_o.stderr[-200:]))
 
             # -- K · the console, the list ------------------------------------------------------------------
             (tmp / "u.json").write_text(json.dumps({"scopes": {"a": {"cmd": "x", "note": "≤ 5 s"}}}), encoding="utf-8")
@@ -16369,6 +20197,233 @@ def selftest(progress=None):
                   rc == 0 and len(re.findall(r"^tree_extra ", out, re.M)) == 2
                   and re.search(r"^tree_extra +10 file\(s\) - in the key of p1 alone: .* - e\.g\. xm/f00\.txt$", out, re.M)
                   and re.search(r"^tree_extra +5 file\(s\) - in every scope's key", out, re.M), out[-600:])
+
+            # -- CP · copies (item 6): each annex file against its root's own marker, an open proposal, the swap owed ----
+            cp_body = {"ok.py": "ok\n", "crlf.py": "crlf\nline\n", "prop.py": "prop\n", "drift.py": "drift\n",
+                       "late.py": "late\n", "closed.py": "closed\n", "gone.py": "gone\n"}
+            cp_disk = {"ok.py": b"ok\n", "crlf.py": b"crlf\r\nline\r\n", "prop.py": b"prop\nfix\n", "drift.py": b"drift\nedit\n",
+                       "late.py": b"late\nedit 2\n", "closed.py": b"closed\nfix\n"}            # gone.py: the root lacks it
+
+            def cp_md5(b):
+                return hashlib.md5(b).hexdigest()[:12]
+            cp_k = {n: cp_md5(b.encode()) for n, b in cp_body.items()}               # the markers
+            cp_m = {n: cp_md5(b) for n, b in cp_disk.items()}                         # the copies, as hashed raw
+            cp_late = cp_md5(b"late\nedit 1\n")                                          # the row written before the last edit
+
+            def cp_root(name, version="13", plan=None, rows=True):
+                """a root: PLAYBOOK.md v<version> with one marked block per file, tools/pb/ as `cp_disk`, the proposals file"""
+                r_ = tmp / name
+                (r_ / "tools" / "pb").mkdir(parents=True)
+                marks_ = "".join(f"<!-- pb:file tools/pb/{n} md5:{cp_md5(b.encode())} -->\n~~~~python\n{b}~~~~\n\n"
+                                 for n, b in cp_body.items())
+                (r_ / "PLAYBOOK.md").write_text(f"# P\n\n**Version: {version} — 2026-12-09.**\n\n{marks_}", encoding="utf-8")
+                for n, b in cp_disk.items():
+                    (r_ / "tools" / "pb" / n).write_bytes(b)
+                if rows:
+                    (r_ / "tools" / "pb" / "proposals.md").write_text(
+                        "| Block | Tool | md5 | Red shown | What it fixes | Approval | State |\n|---|---|---|---|---|---|---|\n"
+                        f"| M2-D7 | tools/pb/prop.py | {cp_m['prop.py']} | p red @ t1 | a fix | asked | open |\n"
+                        f"| M2-D8 | `tools/pb/late.py` | {cp_late} | p red @ t2 | edited after | asked | open |\n"
+                        f"| M2-D9 | tools/pb/closed.py | {cp_m['closed.py']} | p red @ t3 | carried | approved | carried v13.1 |\n",
+                        encoding="utf-8")
+                if plan is not None:
+                    (r_ / "milestones" / "m2").mkdir(parents=True)
+                    (r_ / "milestones" / "m2" / "m2_implementation_plan.md").write_text(plan, encoding="utf-8")
+                return r_
+
+            def cp_call(r_, *extra):
+                out_ = io.StringIO()
+                with contextlib.redirect_stdout(out_):
+                    rc_ = main(["--root", str(r_), "--no-progress", "copies"] + list(extra))
+                return rc_, out_.getvalue()
+
+            def cp_tree(r_):
+                return {str(p_.relative_to(r_)): p_.read_bytes() for p_ in sorted(r_.rglob("*")) if p_.is_file()}
+
+            cpr = cp_root("copies")
+            cp_want = [f"copy ok.py OK · md5 {cp_m['ok.py']} · marker {cp_k['ok.py']}",
+                       f"copy crlf.py OK · md5 {cp_k['crlf.py']} · marker {cp_k['crlf.py']}",
+                       f"copy prop.py PROPOSED M2-D7 · md5 {cp_m['prop.py']} · marker {cp_k['prop.py']}",
+                       f"copy drift.py DRIFT · md5 {cp_m['drift.py']} · marker {cp_k['drift.py']}",
+                       f"copy late.py DRIFT · md5 {cp_m['late.py']} · marker {cp_k['late.py']}",
+                       f"copy closed.py DRIFT · md5 {cp_m['closed.py']} · marker {cp_k['closed.py']}",
+                       f"copy gone.py ABSENT · md5 - · marker {cp_k['gone.py']}"]
+
+            def copies_ok():
+                """the fixture root read: each state as built, the counts line, NO-GO naming the drift, nothing written"""
+                before_ = cp_tree(cpr)
+                rc_, out_ = cp_call(cpr)
+                got_ = out_.splitlines()
+                bad = [w for w in cp_want if w not in got_]
+                if "copies: 7 files · OK 2 · PROPOSED 1 · DRIFT 3 · ADOPTION OWED 0 · ABSENT 1" not in got_:
+                    bad.append("the counts line")
+                if rc_ != 1 or got_[-1:] != ["=== NO-GO: 3 drifted ==="]:
+                    bad.append(f"rc {rc_}, the verdict")
+                if cp_tree(cpr) != before_:
+                    bad.append("a file written or changed")
+                return not bad, "; ".join(bad) + " | " + out_[-500:]
+            ok, why = copies_ok()
+            check("copies: OK (CRLF read as LF), PROPOSED <block> by an open row's md5, DRIFT with no row, with a row edited "
+                  "after (its md5 no longer the copy's) and with a row not `open`, ABSENT - the counts line, NO-GO on 3 "
+                  "drifted, and the tree byte for byte what it was (read-only)", ok, why)
+            plant_("`copy_drift_read_ok`: a copy that differs with no open row read OK - red",
+                   not swap_("copy_state", lambda got, marker, block, owed: "OK" if got else "ABSENT", copies_ok)[0])
+            plant_("`copy_open_row_ignored`: proposals.md never read - red, the proposed copy reads DRIFT",
+                   not swap_("open_proposals", lambda root: {}, copies_ok)[0])
+            plant_("`copy_crlf_drift`: the copy's bytes hashed as they are - red, a CRLF checkout reads DRIFT",
+                   not swap_("copy_md5", lambda p: hashlib.md5(Path(p).read_bytes()).hexdigest()[:12], copies_ok)[0])
+            live_plan = ("# M2\n\n## M2-T1 · open\n- Status: TODO\n\n```markdown\n## M2-TE-V13 · a fenced example\n"
+                         "- Status: TODO\n```\n\n## M2-TE-V13.1 · PLAYBOOK v13.1 adoption · **PLAN**\n- Status: {st}\n")
+            rc, out = cp_call(cp_root("copies_owed", version="13.1", plan=live_plan.format(st="TODO")))
+            check("copies: a live plan's TE-V<N> of the copy's version TODO - every file it holds ADOPTION OWED, never DRIFT or "
+                  "OK, the absent one ABSENT, GO", rc == 0 and "copy drift.py ADOPTION OWED · md5 " in out
+                  and "copy ok.py ADOPTION OWED · md5 " in out and "copy gone.py ABSENT · md5 - " in out
+                  and "copies: 7 files · OK 0 · PROPOSED 0 · DRIFT 0 · ADOPTION OWED 6 · ABSENT 1" in out
+                  and out.rstrip().endswith("=== GO ==="), out[-500:])
+            rc, out = cp_call(cp_root("copies_done", version="13.1", plan=live_plan.format(st="DONE (2026-12-09 10:00)")))
+            check("... the same plan, its TE-V13.1 DONE: read as any root - OK, PROPOSED, DRIFT", rc == 1
+                  and "copies: 7 files · OK 2 · PROPOSED 1 · DRIFT 3 · ADOPTION OWED 0 · ABSENT 1" in out, out[-300:])
+            rc, out = cp_call(cp_root("copies_other", version="13", plan=live_plan.format(st="DONE (2026-12-09)")))
+            check("... a copy on v13: the fenced TE-V13 TODO is text, TE-V13.1 another version - nothing owed, the drift read",
+                  rc == 1 and "ADOPTION OWED 0" in out and "DRIFT 3" in out, out[-300:])
+            rc, out = cp_call(cp_root("copies_norows", rows=False))
+            check("... no proposals file: the proposed copy reads DRIFT", rc == 1 and "copy prop.py DRIFT · " in out
+                  and "DRIFT 4" in out, out[-300:])
+            # (M1-D44, X-51) a parked plan's TE-V<N> TODO owes nothing once any plan's TE-V<N> or its swap is DONE;
+            # (X-63) a shared toolkit's root reads the plans of the tracks it serves, tools/pb/tracks/<t>/ -> <root>/<t>
+            te_ = "## M{m}-TE-V13.1 · PLAYBOOK v13.1 adoption · **PLAN**\n- Status: {st}\n\n"
+            sw_ = "## M{m}-TH-adopt-b · Adopt the toolkit — the tools v{v} changed · **BUILD** · (AFTER M{m}-TE-V13.1)\n- Status: {st}\n\n"
+            open_ = "## M{m}-T1 · open\n- Status: TODO\n\n"
+
+            def cp_plans(r_, **plans):
+                for m_, body_ in plans.items():
+                    (r_ / "milestones" / m_).mkdir(parents=True)
+                    (r_ / "milestones" / m_ / f"{m_}_implementation_plan.md").write_text(f"# {m_}\n\n{body_}", encoding="utf-8")
+                return r_
+            cp_drift = "copies: 7 files · OK 2 · PROPOSED 1 · DRIFT 3 · ADOPTION OWED 0 · ABSENT 1"
+            cp_owed = "copies: 7 files · OK 0 · PROPOSED 0 · DRIFT 0 · ADOPTION OWED 6 · ABSENT 1"
+            cp_park = cp_plans(cp_root("copies_parked", version="13.1"),
+                               m4=open_.format(m=4) + te_.format(m=4, st="TODO"),
+                               m5="## M5-T1 · closed\n- Status: DONE (2026-12-01)\n\n" + te_.format(m=5, st="DONE (2026-12-10)"))
+            cp_swap = cp_plans(cp_root("copies_swapped", version="13.1"),
+                               m5=open_.format(m=5) + te_.format(m=5, st="TODO") + sw_.format(m=5, v="13.1", st="TODO"),
+                               m9=te_.format(m=9, st="IN PROGRESS") + sw_.format(m=9, v="13", st="DONE (2026-12-01)")
+                               + sw_.format(m=9, v="13.1", st="DONE (2026-12-10)"))
+            cp_old = cp_plans(cp_root("copies_old_swap", version="13.1"), m5=open_.format(m=5) + te_.format(m=5, st="TODO")
+                              + "## M5-TE-V13 · PLAYBOOK v13 adoption\n- Status: DONE (2026-11-30)\n\n"
+                              + sw_.format(m=5, v="13", st="DONE (2026-11-30)") + sw_.format(m=5, v="13.10", st="DONE (2026-12-10)"))
+
+            def cp_ran():
+                """the parked root and the swapped one read their drift; an older version's TE-V and swap owe and end nothing"""
+                got_ = {n_: cp_call(r_) for n_, r_ in (("parked", cp_park), ("swapped", cp_swap), ("old", cp_old))}
+                bad = [n_ for n_ in ("parked", "swapped") if got_[n_][0] != 1 or cp_drift not in got_[n_][1]]
+                bad += [] if got_["old"][0] == 0 and cp_owed in got_["old"][1] else ["old"]
+                return not bad, "; ".join(f"{n_}: {got_[n_][1][-200:]}" for n_ in bad)
+            ok, why = cp_ran()
+            check("copies: a parked plan's TE-V13.1 TODO beside a closed plan's TE-V13.1 DONE, or beside a TE-V13.1 IN PROGRESS "
+                  "whose plan's v13.1 swap is DONE - nothing owed, the drift read, NO-GO; v13's TE-V and swap DONE and a "
+                  "v13.10 swap DONE end nothing for v13.1 - still owed (M1-D44, X-51)", ok, why)
+            real_reads = adoption_reads
+            plant_("`copy_owed_parked`: a DONE TE-V<N> or swap never ends the owing - red, the parked root's drift hidden",
+                   not swap_("adoption_reads", lambda p, v: (lambda r_: (r_[0], [s_ for s_ in r_[1] if s_ != "DONE"], []))(
+                       real_reads(p, v)), cp_ran)[0])
+            plant_("`copy_swap_unread`: the version's tool swap not read - red, the swapped root's drift hidden",
+                   not swap_("adoption_reads", lambda p, v: real_reads(p, v)[:2] + ([],), cp_ran)[0])
+            plant_("`copy_swap_prefix`: the swap's version read by its prefix - red, v13.10's swap ends v13.1's owing",
+                   not swap_("COPY_SWAP_RE", re.compile(r"^## [0-9]*M[0-9.]+[a-z]?-TH-adopt-[A-Za-z0-9]+ · Adopt the toolkit — "
+                                                        r"the tools v([0-9]+(?:\.[0-9])?)"), cp_ran)[0])
+            cp_kit = cp_root("copies_kit", version="13.1")                      # notebooks/: the copy, tools/pb/, no milestones/
+            (cp_kit / "tools" / "pb" / "tracks" / "trk").mkdir(parents=True)
+            (cp_kit / "tools" / "pb" / "tracks" / "gone").mkdir()               # a track folder with no track: nothing read
+            cp_plans(cp_kit / "trk", m2=open_.format(m=2) + te_.format(m=2, st="TODO"))
+            cp_plans(cp_kit / "other", m2=te_.format(m=2, st="DONE (2026-12-10)"))   # not a served track: never read
+
+            def cp_kit_read():
+                rc_, out_ = cp_call(cp_kit)
+                return rc_ == 0 and cp_owed in out_ and out_.rstrip().endswith("=== GO ==="), out_[-300:]
+            ok, why = cp_kit_read()
+            check("copies: a shared toolkit's root (no milestones/ of its own) reads its track's plan through tools/pb/tracks/trk/ "
+                  "- TE-V13.1 TODO there, every file ADOPTION OWED, GO; a folder that is no served track never read (M1-D44, X-63)",
+                  ok, why)
+            plant_("`copy_tracks_unread`: the toolkit's own milestones/ alone - red, its never-swapped copies read DRIFT",
+                   not swap_("copy_roots", lambda root: [Path(root)], cp_kit_read)[0])
+            (tmp / "copies_none").mkdir()
+            rc, out = cp_call(tmp / "copies_none")
+            check("copies at a root with no PLAYBOOK.md: refused, NO-GO", rc == 1 and "no PLAYBOOK.md at the root" in out
+                  and "refused - nothing run" in out, out[-300:])
+            rc, out = cp_call(cpr, "--all")
+            check("`copies` takes no scope and no run flag: a wrong call prints the right one", rc == 1
+                  and "the calls:" in out and f"{PROG} copies" in out, out[-300:])
+            # -- P · the pool (v13.1, MV-28, M1-T114): the sections as jobs side by side, merged in the serial order ----
+            units_p, named_p = selftest_plan()
+            order_p, reads_p = [nm_ for nm_, _i, _r in named_p], {nm_: r_ for nm_, _i, r_ in named_p}
+            parts_p, idx_p = selftest_parts(named_p), {nm_: i_ for nm_, i_, _r in named_p}
+            closed_p = lambda ps: (sorted(n_ for p_ in ps for n_ in p_) == sorted(order_p)      # noqa: E731
+                                   and all(set(reads_p[n_]) <= set(p_) for p_ in ps for n_ in p_))
+            check("the pool's parts: every section once, each part holding every section its sections read - no `joins` cut",
+                  len(parts_p) > 1 and closed_p(parts_p), parts_p)
+            plant_("pool_cut_joins: a part per section, `joins` ignored - a job runs a section without the fixture it reads",
+                   not closed_p([[n_] for n_ in order_p]))
+            check("... one map read by both: a shard's parts hold its units, unit for unit, as `--shard` keeps them (k/5)",
+                  all(sorted(i_ for p_ in selftest_parts(named_p, shard_sections(units_p, 5, k_)) for n_ in p_
+                             for i_ in idx_p[n_]) == [i_ for i_, d_ in enumerate(shard_deal(units_p, 5)) if d_ == k_]
+                      for k_ in range(1, 6)))
+            check("... and each part is what `selftest --only <its sections>` picks - the job's own call",
+                  all(selftest_picked(",".join(p_), units_p, named_p)[0] == p_ for p_ in parts_p))
+            try:
+                selftest_parts(named_p, ["C-m"])
+                ok_p = False
+            except ValueError as exc_p:
+                ok_p = "reads C" in str(exc_p)
+            check("... a held section that reads one the run does not hold: refused (the run is then whole, in one process)", ok_p)
+            work_p = lambda: [selftest_workers(None, {}, 32), selftest_workers(None, {SHARE_ENV: "1"}, 32),   # noqa: E731
+                              selftest_workers(None, {SHARE_ENV: "2"}, 32), selftest_workers(6, {SHARE_ENV: "1"}, 32),
+                              selftest_workers(None, {}, 2)]
+            check("the pool's workers: -j typed, else the run's share, else the box's CPUs - those two at most the cap",
+                  work_p() == [SELFTEST_WORKERS, 1, 2, 6, 2], work_p())
+            real_sw = selftest_workers
+            plant_("pool_share_ignored: a pool that reads the box's CPUs, not its run's share - eight jobs, each the box",
+                   swap_("selftest_workers", lambda j_=None, e_=None, c_=None: real_sw(j_, {}, c_), work_p)
+                   != [SELFTEST_WORKERS, 1, 2, 6, 2])
+            check("... the share a run gives its commands: CPUs over its jobs, a red arm's own thread share where it has one",
+                  [run_share(8, None, 32), run_share(64, None, 32), run_share(4, {THREAD_VARS[0]: "3"}, 32),
+                   run_share(None, None, 4)] == ["4", "1", "3", "4"])
+            (tmp / "share.py").write_text("import os\nopen(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'share.out'), "
+                                          "'w').write(os.environ.get('PB_SHARE', '-'))\nprint('=== GO ===')\n", encoding="utf-8")
+            cpus_p, was_p = os.cpu_count() or 1, os.environ.pop(SHARE_ENV, None)      # the outer run's share: not this run's
+            try:
+                share_p = lambda: (run_({"sh": {"cmd": "{python} -S share.py", "parse": "gonogo"}}, "sh", "--force",   # noqa: E731
+                                        "-j", str(cpus_p), task="TP"), (tmp / "share.out").read_text(encoding="utf-8"))[1]
+                check("... a case of a run at -j <the box's CPUs> reads a share of 1 (`PB_SHARE`)", share_p() == run_share(cpus_p))
+                real_rs = run_share
+                plant_("pool_share_unset: the run hands its commands the box's whole share, not its own",
+                       cpus_p == 1 or swap_("run_share", lambda j_, e_=None, c_=None: real_rs(1, e_, c_), share_p) != "1")
+            finally:
+                if was_p is not None:
+                    os.environ[SHARE_ENV] = was_p
+            pick_p = [p_ for p_ in parts_p if p_ in (["F2"], ["L"])]
+            done_p = subprocess.run([sys.executable, str(Path(__file__).resolve()), "selftest", "--only", "F2,L", "--json"],
+                                    capture_output=True, text=True, timeout=120,
+                                    env=dict(os.environ, **{SEQ_ENV: "1", SHARE_ENV: "1"}))
+            serial_p = json.loads(([x for x in done_p.stdout.splitlines() if x.startswith("{")] or ["{}"])[-1])
+            seq_s = (serial_p.get("data") or {}).get("seq") or []
+            pooled_p = selftest_pool(None, pick_p, 2, show=False, keep=True)
+            rows_p = pooled_p["data"]["rows"]
+            nums_p = lambda r_: re.findall(r"=(\d+)", r_.get("counts", ""))                      # noqa: E731
+            check("a real pool (F2, L on two workers): GO, its checks the serial run's, the same in the same order",
+                  len(pick_p) == 2 and serial_p.get("verdict") == "GO" and not pooled_p["nogo"] and len(seq_s) > 10
+                  and pool_merge(order_p, rows_p) == seq_s and nums_p(pooled_p) == nums_p(serial_p),
+                  (pooled_p["counts"], serial_p.get("counts"), done_p.stderr[-200:]))
+            real_pm = pool_merge
+            plant_("pool_drops_job: a merge that leaves one job's checks out - the sequence against the serial run's",
+                   swap_("pool_merge", lambda o_, r_: real_pm(o_, r_[:-1]),
+                         lambda: pool_result(rows_p, ["F2", "L"], 2, seq=True))["data"]["seq"] != seq_s)
+            lost_p = [rows_p[0], dict(rows_p[1], seq=[], held={}, plants=(0, 0), failures=["selftest job « L »: no verdict"])]
+            lost_r = pool_result(lost_p, ["F2", "L"], 2)
+            check("... a job with no verdict: a failure of its own and NO-GO; its rows gone, its sections ran no check",
+                  lost_r["nogo"] == "1 check(s) failed" and "no verdict" in lost_r["failures"][0]
+                  and pool_result([rows_p[0], dict(lost_p[1], failures=[])], ["F2", "L"], 2)["nogo"]
+                  == "section(s) L ran no check", lost_r["nogo"])
     except Exception as exc:                   # a crash is a failed check, never a traceback in place of the verdict
         failed.append(f"crashed after {len(checks)} checks: {type(exc).__name__}: {exc} "
                       f"({traceback.format_exc().strip().splitlines()[-3].strip()})")
@@ -16382,10 +20437,10 @@ def selftest(progress=None):
                 os.environ.pop(k, None)
             else:
                 os.environ[k] = v
-    counts = f"selftest: checks={len(checks)} · failed={len(failed)} · plants={plants[1]}/{plants[0]} red"
-    nogo = ("zero checks ran" if not checks else f"{len(failed)} check(s) failed" if failed
-            else f"{plants[0] - plants[1]} plant(s) stayed green" if plants[1] != plants[0] else None)
-    return result(counts, failures=failed, nogo=nogo)
+    which = ONLY and f" --only {','.join(ONLY[1])} (of {ONLY[2]} sections)" or SHARD and ' ' + SHARD or ''
+    counts = f"selftest{which}: checks={len(checks)} · failed={len(failed)} · plants={plants[1]}/{plants[0]} red"
+    return result(counts, failures=failed, nogo=selftest_verdict(len(checks), failed, plants, sx_held),
+                  **({"seq": sx_seq, "held": sx_held} if sx_seq is not None else {}))
 
 
 # ----------------------------------------------------------------------------------------------------- CLI
@@ -16419,7 +20474,7 @@ class Parser(argparse.ArgumentParser):
 def build_parser():
     ap = Parser(prog="verify.py", description="PLAYBOOK annex §A.2 - the one runner. The calls: "
                 + " · ".join(CALLS) + ". Guide: docs/agent/testing.md")
-    ap.add_argument("scopes", nargs="*", metavar="scope", help="scope name(s), or one of: list, report, selftest")
+    ap.add_argument("scopes", nargs="*", metavar="scope", help="scope name(s), or one of: anchor, copies, list, report, selftest, start, touched")
     ap.add_argument("--all", action="store_true", help="the complete loop: every scope, then the smoke")
     ap.add_argument("--case", help="one case of the one scope named, through its `case_cmd` or `cases` entry")
     ap.add_argument("--changed", action="store_true", help="every scope a changed path touches, from the coverage anchor")
@@ -16436,22 +20491,31 @@ def build_parser():
     ap.add_argument("--fresh", action="store_true", help="start: write the task's baseline again (default: keep the first)")
     ap.add_argument("--path", help="touched: the paths matching this glob, each with every task that touched it")
     ap.add_argument("--redarm", metavar="SCOPE", nargs="?", const=True,
-                    help="the scope's plants, one scratch copy each, side by side, each NO-GO - the clean copy is the "
+                    help="the scope's plants, one scratch copy each, side by side once the clean copy is GO, each NO-GO - "
+                         "the clean copy is the "
                          "scope's own pass on these bytes (run the scope first)")
     ap.add_argument("--with-clean", action="store_true",
                     help="with --redarm <scope>: a fresh campaign - the clean arm and every plant, whatever the record says")
     ap.add_argument("--moved", action="store_true",
                     help="with --redarm alone: every armed scope with a plant whose proof no longer holds, one campaign each")
     ap.add_argument("--task", help="names the logs; required for a run (else $PB_TASK)")
-    ap.add_argument("-j", "--jobs", type=int, help="parallel commands (default: min(CPUs, jobs_cap))")
-    ap.add_argument("--serial", action="store_true", help="one command at a time")
+    ap.add_argument("-j", "--jobs", type=int, help="parallel commands (default: min(CPUs, jobs_cap)); selftest: its pool's "
+                    "workers (default: the run's share, else the CPUs, at most 4)")
+    ap.add_argument("--serial", action="store_true", help="one command at a time; selftest: whole, in one process")
     ap.add_argument("--since", help="report: records from this date (YYYY-MM-DD)")
     ap.add_argument("--budget", type=float, help="report: the complete loop's budget in plain seconds - each complete loop "
                     "printed against it, raw and normalised, and the TR line over it")
     ap.add_argument("--json", action="store_true", help="one JSON object instead of the lines, for agents")
     ap.add_argument("--manifest", help="default: tools/pb/verify.json")
     ap.add_argument("--root", help="the folder commands run from (default: the repository root)")
-    ap.add_argument("--no-progress", dest="progress", action="store_false", help="no live progress on stderr")
+    ap.add_argument("--logs-root", metavar="DIR", help="a scratch copy's call (M1-D41): the checkout whose <logs_dir> holds the "
+                    "records - the start, the claim, `arm owed` and pass lines, each scope's log, the progress file; the tree "
+                    "under test stays --root's (default: --root's own <logs_dir>)")
+    ap.add_argument("--no-progress", dest="progress", action="store_false", help="no progress on stderr: no live line, no piped `progress:` lines")
+    ap.add_argument("--shard", metavar="K/N", help="selftest only: the sections whose index mod N is K-1 (each once across the N "
+                    "shards; the unsharded `selftest` runs them all)")
+    ap.add_argument("--only", metavar="SECTIONS", help="selftest only: the named sections (`A`, `G4`, `J3`, …) and the ones whose "
+                    "fixture they read; a name that is no section is a wrong call (M1-T110)")
     ap.add_argument("--eta", action="store_true", help="with any run call: what it would run and read, and how long on this "
                     "box from the records - nothing started, no log, no record (M1-T68)")
     return ap
@@ -16467,6 +20531,16 @@ def check_call(a):
     cmd = a.scopes[0] if a.scopes[:1] and a.scopes[0] in COMMANDS else None
     run_flags = [f for f, on in (("--all", a.all), ("--case", a.case is not None), ("--changed", a.changed),
                                  ("--redarm", a.redarm), ("--claim", a.claim)) if on]
+    if a.shard is not None and cmd != "selftest":
+        raise CallError("--shard goes with `selftest`: selftest --shard <k>/<n>")
+    if a.shard is not None:
+        parse_shard(a.shard)
+    if a.only is not None and cmd != "selftest":
+        raise CallError("--only goes with `selftest`: selftest --only <section>[,<section>]")
+    if a.only is not None and a.shard is not None:
+        raise CallError("--only and --shard are two cuts of the selftest: name one")
+    if a.only is not None:
+        selftest_picked(a.only)                  # a name that is no section: refused before anything runs
     if cmd and (len(a.scopes) > 1 or run_flags):
         raise CallError(f"`{cmd}` takes no scope and no {', '.join(run_flags) or 'other name'}")
     if a.base and not a.changed:
@@ -16502,6 +20576,10 @@ def check_call(a):
         raise CallError("--redarm names its scope: --redarm <scope>, or --redarm --moved for the sweep")
     if not (cmd or run_flags or a.scopes):
         raise CallError("name a scope, or --all, --changed, --redarm, list, report or selftest")
+    if a.logs_root is not None and cmd in ("selftest", "copies"):
+        raise CallError(f"`{cmd}` writes no record: --logs-root goes with a run, `start`, `touched`, `report`, `list` or `anchor`")
+    if a.logs_root is not None and not os.path.isdir(a.logs_root):
+        raise CallError(f"--logs-root names no folder: {shown(a.logs_root)} - the main checkout whose <logs_dir> holds the records")
     if a.eta and cmd:
         raise CallError("--eta goes with a run call (a scope, --case, --claim, --changed, --all, --redarm): it estimates "
                         "that call, nothing started")
@@ -16509,7 +20587,7 @@ def check_call(a):
 
 
 def main(argv=None):
-    global PROGRESS
+    global PROGRESS, PIPE, LOGS_ROOT
     for stream in (sys.stdout, sys.stderr):      # a cp1252 pipe must not eat the verdict
         with contextlib.suppress(AttributeError, ValueError, OSError, io.UnsupportedOperation):
             stream.reconfigure(encoding="utf-8", errors="backslashreplace")
@@ -16523,11 +20601,17 @@ def main(argv=None):
     PROGRESS = PROGRESS and a.progress
     what = cmd or ("redarm" if a.redarm else "changed" if a.changed else "all" if a.all else "claim" if a.claim else "verify")
     sigint_default()                             # an inherited ignored SIGINT never reaches a command (census L-54, L-114)
+    outer, PIPE = PIPE, (None if a.eta else pipe_for(what, as_json))   # a piped call is never silent (item 4)
+    outer_logs, LOGS_ROOT = LOGS_ROOT, (Path(a.logs_root).resolve() if a.logs_root else None)
     try:
         with (contextlib.nullcontext() if cmd == "selftest" else stop_path()):
             res = run_main(a, cmd, what)
     except Interrupted as exc:                   # one stop path (census L-41, L-45): the commands stopped, no record
         res = result(f"{what}: stopped by {exc.name}", nogo=f"stopped by {exc.name}")
+    finally:
+        if PIPE is not None:                     # stopped before the counts line: nothing written after the verdict
+            PIPE.stop()
+        PIPE, LOGS_ROOT = outer, outer_logs
     return emit(res, as_json)
 
 
@@ -16545,7 +20629,9 @@ def selftest_progress(a):
 def run_main(a, cmd, what):
     try:
         if cmd == "selftest":
-            res = selftest(selftest_progress(a))
+            res = selftest_call(a)                      # a pool of jobs where more than one worker is its (MV-28)
+        elif cmd == "copies":                    # the root's own PLAYBOOK.md and tools/pb/ alone: no manifest read
+            res = cmd_copies(Path(a.root).resolve() if a.root else ROOT)
         else:
             root = Path(a.root).resolve() if a.root else ROOT
             manifest = Path(a.manifest).resolve() if a.manifest else MANIFEST
@@ -16585,9 +20671,16 @@ URL) or the deadline passes — a `ready_forbid` line in the service's own outpu
 NO-GO at once, not a wait to the deadline. `stop`: only pids named in the pid file **whose recorded start time
 still matches the live process**; terminate the group, wait 5 s only if that polite stop was delivered
 (`terminate` says so — on Windows taskkill's exit code, never its words; a windowless process refuses
-it), then kill while still ours; remove the entry. Every pid-file write re-reads the file under
+it), then kill while still ours; remove the entry. **A run's own stack:** `start` records `$PB_RUN` (the
+runner hands each command one token) as the entry's `run`; `stop <service…> --same-run` stops only an
+entry whose `run` is the caller's — a scope's teardown after the runner killed a command at its
+timeout, whose service outlives the command's tree — and says `not started under this run - left alone`
+of the others (an entry with no `run`, an older record, among them); with no `$PB_RUN` it refuses and
+stops nothing; `stop` without the flag stops every entry it names, as before. Every pid-file write re-reads the file under
 `<pid_file>.lock` (flock / msvcrt; held over 30 s → refuse, naming it) and changes only the entries
-this run set, changed or dropped — two runs at once keep each other's records. `status`:
+this run set, changed or dropped — two runs at once keep each other's records. The lock stays, empty,
+beside the pid file, and the `.gitignore` teaches its line, `tools/pb/.launch.pid.json.lock`, so no walk
+lists it as a file a task touched and no `git add -A` carries it. `status`:
 one line per service. `smoke [--deadline <s>]`: start → ready → stop → counts line (services ready
 / total) → verdict; it leaves no child behind and prints the log path. The double-click launchers
 §8 requires are two-line wrappers (`start.sh` / `start.bat`: `launch.py start --task <id>` then
@@ -16599,13 +20692,20 @@ listening → refused at once; with `port_next`, start, status, stop and smoke o
 the holder the same process after each; no `logs_dir` → the runner's, none → refused; eight starts
 and eight stops at once on one pid file, held at a barrier until all eight are loaded → every record
 kept, then none left; `end()` with its polite stop delivered (waited on), refused (killed at once,
-no grace) and refused with the pid gone (neither) — the Windows case of a real refused `taskkill`
-owed on a Windows box. Its source plants (`silent_logs_fallback`, `bound_port_waited`,
+no grace) and refused with the pid gone (neither) — on Windows a refused stop graded by the time `end()`
+spends outside its signals (a `taskkill` run is slow), and a bound port's refusal against a 5 s
+deadline, POSIX end to end against 1 s; `start` under two `$PB_RUN` tokens and none, then `stop
+--same-run` → only its own run's entry stopped, the others left alone and said, no `$PB_RUN` refused,
+`stop` without the flag stopping all; a failed check names its failed term (the crowd's conditions per
+run, the url case's measure); a smoke on the default pid file leaves its lock at
+`tools/pb/.launch.pid.json.lock`, which a `.gitignore` carrying that line has `git check-ignore` read
+ignored (and not without it) — the Windows case of a real refused `taskkill` and the Windows arms of the
+grace and the bind probe owed on a Windows box. Its source plants (`silent_logs_fallback`, `bound_port_waited`,
 `forbid_read_late`, `forbid_reads_echo`, `launch_next_port_off`, `merge_as_last_read`,
-`stop_grace_always`) each turn a check red on a copy of the tool.
+`stop_grace_always`, `lock_name_moved`, `same_run_ignored`) each turn a check red on a copy of the tool.
 
 #### `tools/pb/launch.py`
-<!-- pb:file tools/pb/launch.py md5:8c316af46d0a -->
+<!-- pb:file tools/pb/launch.py md5:008a4d71d1e2 -->
 ~~~~python
 #!/usr/bin/env python3
 """launch.py — start, stop, status, smoke, without ever touching someone else's process.
@@ -16614,6 +20714,7 @@ PLAYBOOK annex §A.3. Python 3.9+, standard library only, Windows and POSIX.
 
     launch.py start [service...] [--asked]  spawn, record {pid, start_time, cmd}, wait for ready
     launch.py stop  [service...]            signal ONLY pids recorded here whose start time still matches
+    launch.py stop  [service...] --same-run only the entries `start` recorded under this $PB_RUN
     launch.py status                        one line per service
     launch.py smoke [--deadline <s>]        start -> ready -> stop -> counts line -> verdict
     launch.py list | selftest
@@ -16638,6 +20739,14 @@ refusal, and that instance is left running and recorded — a smoke never stops 
 Two runs at once never drop each other's records: every write re-reads the pid file under its lock
 (`<pid_file>.lock`, flock on POSIX, msvcrt on Windows; held over LOCK_WAIT_S, a refusal naming it)
 and changes only the entries this run set, changed or dropped since it last read them.
+The lock stays, empty, beside the pid file: the annex's `.gitignore` teaches its line, `tools/pb/.launch.pid.json.lock`.
+A RUN'S OWN STACK. `start` records `$PB_RUN` (the runner sets it, one token per command it starts) as
+the entry's `run`; `stop --same-run` stops only an entry whose `run` is the caller's `$PB_RUN` — a
+scope's teardown, run after the runner killed a command at its timeout: the service, in its own process
+group, outlives the command's tree (on Windows its parent `launch.py start` has exited, so `taskkill /T`
+never reaches it). A stack another run or the lead started is left alone, an entry recorded with no
+`run` (an older record) included, and `--same-run` with no `$PB_RUN` is refused. `stop` without the
+flag stops every entry it names, as before.
 `stop` waits its 5 s grace only for a process the polite stop REACHED: `terminate` says whether it
 was delivered (on Windows taskkill's exit code, never its words), and a refused one — a windowless
 process has no window to close — is killed at once if it is still ours, never waited on.
@@ -16695,6 +20804,7 @@ MANIFEST = Path(__file__).resolve().with_name('launch.json')
 RUNNER = 'tools/pb/verify.json'  # under the root: the `logs_dir` a manifest naming none takes
 ENVVAR = re.compile(r'\$\{([A-Za-z_][A-Za-z0-9_]*)(?::-([^}]*))?\}')
 REPLACE_TRIES, REPLACE_WAIT_S = 6, 0.05  # a held pid file: the wait doubles 0.05 -> 0.8 s, 1.55 s in all (plan.py's)
+RUN_ENV = 'PB_RUN'  # the run token the runner hands each command: `start` records it, `stop --same-run` matches it
 GRACE_S = 5  # `stop`'s wait on a process the polite stop reached, before the kill
 LOCK_WAIT_S = 30  # the records' lock, held by another launch.py for one read and one write: a bounded wait, then a verdict
 PROC = Path('/proc/self/stat').is_file()  # Linux; a box without it (macOS, BSD) reads ps
@@ -17241,6 +21351,8 @@ def start_one(ctx, name, asked, deadline=None):
         entry['xvfb'] = {'pid': xproc.pid, 'start_time': start_time(xproc.pid), 'display': display}
     if port:
         entry['port'] = port
+    if os.environ.get(RUN_ENV):
+        entry['run'] = os.environ[RUN_ENV]
     ctx.pids[name] = entry
     recorded = False
     try:
@@ -17373,9 +21485,17 @@ def cmd_start(args):
 
 def cmd_stop(args):
     ctx = Context(args)
+    run = os.environ.get(RUN_ENV)
+    if args.same_run and not run:
+        return finish(args, {'services': 0, 'stopped': 0},
+                      reason='--same-run with no $%s: whose stack is unknown, so nothing is stopped' % RUN_ENV)
     names, unknown = ctx.names(args.services)
     lines, failures = [], ['unknown service %r' % n for n in unknown]
     for name in names:
+        entry = ctx.pids.get(name)
+        if args.same_run and entry and entry.get('run') != run:
+            lines.append('%s: pid %s not started under this run - left alone' % (name, entry.get('pid')))
+            continue
         ok, message = stop_one(ctx, name)
         lines.append(message)
         if not ok:
@@ -17503,7 +21623,8 @@ sys.exit(tool.main(sys.argv[5:]))
 # The stop's grace (L-69, L-70): end() of the tool at <argv 1> on a fresh sleeper of its own, its polite
 # stop answered four ways — the real one, delivered (the sleeper then ends on its own, as a window
 # closing would), refused with the pid still ours, refused with the pid gone in between. The grace is
-# scaled to 2 s here; the cases count the calls and read the seconds against it. Prints one JSON object.
+# scaled to 2 s here; the cases count the calls and read the seconds against it, and `signalled`, the seconds
+# spent inside the real signals (a taskkill run on Windows). Prints one JSON object.
 STOPS = '''import importlib.util, json, os, subprocess, sys, time
 sys.dont_write_bytecode = True
 spec = importlib.util.spec_from_file_location("pb_launch_stops", sys.argv[1])
@@ -17513,11 +21634,15 @@ tool.GRACE_S, real = 2, tool.terminate
 def ends(how, lasts=60):
     proc = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(%s)" % lasts], stdin=subprocess.DEVNULL,
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=os.name == "posix")
-    entry, calls = {"pid": proc.pid, "start_time": tool.start_time(proc.pid)}, []
+    entry, calls, spent = {"pid": proc.pid, "start_time": tool.start_time(proc.pid)}, [], []
     def answer(pid, hard=False):
         calls.append(hard)
         if hard or how == "real":
-            return real(pid, hard)
+            at = time.monotonic()
+            try:
+                return real(pid, hard)
+            finally:
+                spent.append(time.monotonic() - at)
         if how == "gone":
             proc.kill()
             proc.wait()
@@ -17530,7 +21655,7 @@ def ends(how, lasts=60):
         if proc.poll() is None:
             proc.kill()
         proc.wait()
-    return {"still": still, "hard": hard, "took": took, "calls": calls}
+    return {"still": still, "hard": hard, "took": took, "calls": calls, "signalled": sum(spent)}
 print(json.dumps({how: ends(how, 0.5 if how == "delivered" else 60) for how in ("real", "delivered", "refused", "gone")}))
 '''
 
@@ -17540,10 +21665,11 @@ def selftest(args):
     checks, failures, skips = [], [], []
     strays, kin, held = [], [], {}  # kin: plants' own children, no Popen here holds them; held: reserved ports
 
-    def check(name, ok):
+    def check(name, ok, why=None):
+        """`why` (a callable, read only on a failure) says which term failed, so a red under load is measured."""
         checks.append(name)
         if not ok:
-            failures.append(name)
+            failures.append(name + (' - ' + why() if why else ''))
 
     # Read a result the way a BROKEN tool might have left it. A selftest that indexes its way into
     # a missing key dies with a traceback and no verdict line - which is exactly what happened on
@@ -17658,11 +21784,11 @@ def selftest(args):
             except (ValueError, IndexError):
                 return code, {'counts': {}, 'failures': [text[-300:]], 'reason': 'no json'}
 
-        # --- six features, each a probe run twice: on this file, where its every check must pass, and
+        # --- eight features, each a probe run twice: on this file, where its every check must pass, and
         # on a copy carrying a SOURCE PLANT (below), where one at least must fail — a plant that stays
         # green is a check that cannot fail. Every port is bound by the process that holds it, so its
         # number never passes through a hand-off window. Each run has a fixture folder of its own (its
-        # manifest, pid file, logs and runner's manifest), so the thirteen runs go side by side: the planted
+        # manifest, pid file, logs and runner's manifest), so the seventeen runs go side by side: the planted
         # waits (`bound_port_waited`, `forbid_read_late`, `stop_grace_always`) are each one wait, not their sum.
         seq = itertools.count(1)  # one `next` is atomic across the threads
 
@@ -17716,6 +21842,26 @@ def selftest(args):
                      code == 1 and str(runner) in text and 'Traceback' not in text
                      and not list(root.rglob('RUN2.*')) and 'lone' not in read_pids(root / pid_file))]
 
+        def probe_lock(tool, root):
+            """QW-1: the lock left beside the pid file is the file the annex's `.gitignore` line names, and
+            with that line git reads it ignored — never a file a task touched, never one `git add -A` carries."""
+            line = 'tools/pb/.launch.pid.json.lock'  # the line §A.3 and the TH template teach
+            (root / 'launch.json').write_text(json.dumps({'services': {'boot': echoed}, 'logs_dir': 'logs',
+                                                          'root': str(root)}))  # no pid_file: the tool's default
+            code, text = cli(root / 'launch.json', 'smoke', tool=tool)
+            result = [('QW-1 a smoke with the default pid file leaves its lock at `%s`, the line the annex ignores' % line,
+                       code == 0 and (root / line).is_file())]
+            if shutil.which('git'):
+                def ignored(rules):
+                    (root / '.gitignore').write_text(rules, encoding='utf-8')
+                    return subprocess.run(['git', 'check-ignore', '-q', line], cwd=str(root),
+                                          capture_output=True).returncode == 0
+                subprocess.run(['git', 'init', '-q'], cwd=str(root), capture_output=True)
+                result += [('QW-1 with that line in the .gitignore, git reads the lock ignored', ignored(line + '\n')),
+                           ('PLANT QW-1 a .gitignore without the line: git reads the lock NOT ignored',
+                            not ignored('# no lock line\n'))]
+            return result
+
         # a server that cannot open its port and keeps running, as one that retries: a tool that spawns it
         # on a bound port waits for it to the deadline
         retries = ('import socket, sys, time\ns = socket.socket()\ntry:\n    s.bind(("127.0.0.1", int(sys.argv[1])))'
@@ -17724,12 +21870,18 @@ def selftest(args):
         def probe_bound(tool, root):
             """L-64: a port bound and not listening — no connect answers there — is refused before a spawn."""
             bound, bport, born = holder(listen=False)
+            # « At once » is « before the deadline a spawned service would be waited to » — the planted
+            # `bound_port_waited` waits it whole. On Windows a connect to a port nobody listens on is not
+            # reset at once: `port_busy` runs its 0.5 s timeout out, and the CLI alone takes 0.74-0.82 s,
+            # past 1 s under this selftest's parallel probes [measured on a Windows box] — so the deadline
+            # there is 5 s. POSIX unchanged.
+            deadline = 1 if os.name == 'posix' else 5
             began = time.monotonic()
             code, out = run({'web': {'cmd': [sys.executable, '-c', retries, str(bport or 1)],
-                                     'port': bport or 1, 'deadline_s': 1}}, 'start', tool=tool, root=root)
+                                     'port': bport or 1, 'deadline_s': deadline}}, 'start', tool=tool, root=root)
             result = [('PLANT bound, not listening: start REFUSES at once, naming the port, nothing started or recorded',
                        bport is not None and code == 1 and 'cannot be bound' in failed(out)
-                       and 'port %d ' % bport in failed(out) and time.monotonic() - began < 1
+                       and 'port %d ' % bport in failed(out) and time.monotonic() - began < deadline
                        and read_pids(root / pid_file) == {}),
                       ('PLANT bound, not listening: the holder is STILL ALIVE, the same process', still(bound, born))]
             bound.kill()
@@ -17802,36 +21954,102 @@ def selftest(args):
             path = manifest({n: served(ports[n], root) for n in crowd}, root)
 
             def at_once(verb):
+                """-> ({run: exit code, None past 60 s}, {run: what it printed}, the seconds until all ended)."""
                 gate = root / ('gate.%s' % verb)
                 gate.mkdir()
-                procs = [subprocess.Popen([sys.executable, '-c', CROWD, str(tool), str(gate), n, str(len(crowd)),
-                                           '--manifest', str(path), '--task', 'ST', verb, n],
-                                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                                          stderr=subprocess.DEVNULL) for n in crowd]
+                procs, began = [], time.monotonic()
+                for n in crowd:  # its output kept, so a red check names what the run itself said
+                    with open(root / ('crowd.%s.%s.out' % (verb, n)), 'wb') as sink:
+                        procs.append(subprocess.Popen([sys.executable, '-c', CROWD, str(tool), str(gate), n,
+                                                       str(len(crowd)), '--manifest', str(path), '--task', 'ST',
+                                                       verb, n], stdin=subprocess.DEVNULL, stdout=sink,
+                                                      stderr=subprocess.STDOUT))
                 strays.extend(procs)
-                codes = []
-                for proc in procs:
+                codes = {}
+                for n, proc in zip(crowd, procs):
                     try:
-                        codes.append(proc.wait(timeout=60))
+                        codes[n] = proc.wait(timeout=60)
                     except subprocess.TimeoutExpired:
-                        codes.append(None)
-                return codes
+                        codes[n] = None
+                said = {}
+                for n in crowd:
+                    with contextlib.suppress(OSError):
+                        said[n] = (root / ('crowd.%s.%s.out' % (verb, n))).read_text(encoding='utf-8', errors='replace')
+                return codes, said, time.monotonic() - began
 
-            codes = at_once('start')
+            def why(codes, said, took, more):
+                """A red check's own measure: each condition that failed, for which run — never one folded
+                boolean. Empty when every condition held, so a green label is unchanged."""
+                bad = {n: c for n, c in codes.items() if c != 0}
+                parts = (['exit codes %s (3: no barrier in 20 s, None: past 60 s)' % bad] if bad else []) + more
+                for n in sorted(bad):
+                    lines = [s.strip() for s in said.get(n, '').splitlines() if s.strip()]
+                    told = [s for s in lines if s.startswith(('FAIL ', '=== NO-GO'))] or lines[-1:]
+                    parts.append('%s said %r' % (n, ' | '.join(told)[:240]))
+                return (' - RED: %s; all ended in %.1f s' % ('; '.join(parts), took)) if parts else ''
+
+            codes, said, took = at_once('start')
             pids = read_pids(root / pid_file)
             servers = {n: server_pid(ports[n], root) for n in crowd}
             alive_at = [{'pid': p, 'start_time': start_time(p)} for p in servers.values() if p]
+            missing, extra = sorted(set(crowd) - set(pids)), sorted(set(pids) - set(crowd))
+            unlike = ['%s recorded pid %s (ours: %s), its server wrote %s' % (
+                n, pids[n].get('pid'), is_ours(pids[n]), servers[n]) for n in crowd
+                if n in pids and not (is_ours(pids[n]) and pids[n].get('pid') == servers[n])]
+            more = ((['records missing %s' % missing] if missing else []) + (['records extra %s' % extra] if extra else [])
+                    + (['%d not its server\'s: %s' % (len(unlike), ', '.join(unlike))] if unlike else []))
             res = [('8 starts at once on one pid file, held at a barrier: each GO, every record kept, each the pid '
-                    'its own server wrote', codes == [0] * len(crowd) and sorted(pids) == crowd
-                    and all(is_ours(pids[n]) and pids[n].get('pid') == servers[n] for n in crowd))]
-            codes = at_once('stop')
-            res.append(('8 stops at once on one pid file: each GO, no record left, every server ended',
-                        codes == [0] * len(crowd) and read_pids(root / pid_file) == {}
-                        and len(alive_at) == len(crowd) and all(ended(rec['pid']) for rec in alive_at)))
+                    'its own server wrote' + why(codes, said, took, more),
+                    list(codes.values()) == [0] * len(crowd) and not missing and not extra and not unlike)]
+            codes, said, took = at_once('stop')
+            left, gone = read_pids(root / pid_file), lambda rec: start_time(rec['pid']) is None
+            # one 2 s wait for them all (ended()'s), never 2 s each: a planted run leaves all eight alive
+            lived = [] if waited(lambda: True if all(gone(r) for r in alive_at) else None, 2) else \
+                [rec['pid'] for rec in alive_at if not gone(rec)]
+            more = ((['records left %s' % sorted(left)] if left else [])
+                    + (['%d server(s) alive at the start' % len(alive_at)] if len(alive_at) != len(crowd) else [])
+                    + (['servers still alive %s' % lived] if lived else []))
+            res.append(('8 stops at once on one pid file: each GO, no record left, every server ended'
+                        + why(codes, said, took, more),
+                        list(codes.values()) == [0] * len(crowd) and not left
+                        and len(alive_at) == len(crowd) and not lived))
             for rec in alive_at:  # a planted run's unrecorded servers: started by this probe, still the same process
                 if is_ours(rec):
                     terminate(rec['pid'], hard=True)
             return res
+
+        def probe_same_run(tool, root):
+            """A run's own stack: `start` records `$PB_RUN` as the entry's `run`; `stop --same-run` stops only
+            the caller's run's entries, leaves another run's and an older record (no `run`) alone, and is
+            refused with no `$PB_RUN`; `stop` without the flag stops every entry, as before."""
+            bare = {k: v for k, v in os.environ.items() if k != RUN_ENV}
+            under = lambda token: dict(bare, **{RUN_ENV: token})
+            trio = ('mine', 'theirs', 'older')
+            path = manifest({n: served(release(reserve()), root) for n in trio}, root)
+            codes = [cli(path, 'start', n, env=env, tool=tool)[0]
+                     for n, env in zip(trio, (under('run-1'), under('run-2'), bare))]
+            recs = read_pids(root / pid_file)
+            rec = lambda n: recs.get(n) or {}
+            result = [("start records $PB_RUN as the entry's run; with none, no run - an older record's shape",
+                       codes == [0, 0, 0] and rec('mine').get('run') == 'run-1' and rec('theirs').get('run') == 'run-2'
+                       and 'run' not in rec('older') and all(is_ours(rec(n)) for n in trio))]
+            code, text = cli(path, 'stop', *trio, '--same-run', env=bare, tool=tool)
+            result.append(('PLANT stop --same-run with no $PB_RUN: REFUSED naming it, nothing stopped or dropped',
+                           code == 1 and '--same-run with no $PB_RUN' in text and 'Traceback' not in text
+                           and all(is_ours(rec(n)) for n in trio) and sorted(read_pids(root / pid_file)) == sorted(trio)))
+            code, text = cli(path, 'stop', *trio, '--same-run', env=under('run-1'), tool=tool)
+            left = read_pids(root / pid_file)
+            result.append(("stop --same-run stops only its own run's entry; another run's and an older record are "
+                           "left alone, said, alive and recorded",
+                           code == 0 and ended(rec('mine').get('pid')) and 'mine' not in left
+                           and all(is_ours(rec(n)) and n in left
+                                   and '%s: pid %s not started under this run - left alone' % (n, rec(n).get('pid')) in text
+                                   for n in ('theirs', 'older'))))
+            code, text = cli(path, 'stop', 'theirs', 'older', env=under('run-1'), tool=tool)
+            result.append(('CONTROL stop without --same-run stops every entry named, as before, an older record included',
+                           code == 0 and ended(rec('theirs').get('pid')) and ended(rec('older').get('pid'))
+                           and read_pids(root / pid_file) == {}))
+            return result
 
         def probe_stop(tool, root):
             """L-69, L-70: the stop's grace is for a process the polite stop reached; one it never reached
@@ -17844,9 +22062,15 @@ def selftest(args):
                 got = {}
             case = lambda how: got.get(how) or {'still': True, 'hard': None, 'took': 99, 'calls': None}
             real, sent, refused, gone = case('real'), case('delivered'), case('refused'), case('gone')
+            # On Windows a real signal is a taskkill run — 0.36-1 s each, a tree walk, slower under this
+            # selftest's own parallel probes [measured on a Windows box: `real` 1.09-2.32 s end to end for
+            # two runs] — so what grades the grace there is the time end() spent OUTSIDE its signals: ~0 when
+            # it is skipped, the whole grace (STOPS' GRACE_S, 2 s) when it is waited. POSIX signals cost
+            # nothing, and its bounds stay end to end.
+            idle = lambda c: c['took'] - (c.get('signalled') or 0) if os.name == 'nt' else c['took']
             if os.name == 'nt':
                 first = ('a windowless sleeper: its soft taskkill refused, end() skips the grace - killed at once',
-                         not real['still'] and real['hard'] and real['took'] < 1.5 and real['calls'] == [False, True])
+                         not real['still'] and real['hard'] and idle(real) < 1.5 and real['calls'] == [False, True])
             else:
                 first = ('a sleeper: SIGTERM honoured, end() returns at once, no kill',
                          not real['still'] and not real['hard'] and real['took'] < 1.5 and real['calls'] == [False])
@@ -17855,7 +22079,7 @@ def selftest(args):
                      'no kill', not sent['still'] and not sent['hard'] and 0.3 < sent['took'] < 2
                      and sent['calls'] == [False]),
                     ('PLANT a soft stop refused, the pid still ours: killed at once, never the grace',
-                     not refused['still'] and refused['hard'] and refused['took'] < 1.5
+                     not refused['still'] and refused['hard'] and idle(refused) < 1.5
                      and refused['calls'] == [False, True]),
                     ('PLANT a soft stop refused and the pid gone in between: end() never kills it, never waits',
                      not gone['still'] and not gone['hard'] and gone['took'] < 1.5 and gone['calls'] == [False])]
@@ -17874,6 +22098,8 @@ def selftest(args):
              probe_crowd),
             ('stop_grace_always', "GRACE_S if terminate(entry['pid']) else 0", "(terminate(entry['pid']), GRACE_S)[1]",
              probe_stop),
+            ('lock_name_moved', "path.with_name(path.name + '.lock')", "path.with_name(path.name + '.lck')", probe_lock),
+            ('same_run_ignored', "if args.same_run and entry and entry.get('run') != run:", 'if False:', probe_same_run),
         )
         source = Path(__file__).read_text(encoding='utf-8')
         cut = re.search(r'^# -+ selftest$', source, re.M)
@@ -17897,7 +22123,8 @@ def selftest(args):
                 scrub(root)
 
         lone = {'lone': dict(echoed, cmd=say('lone ran'))}
-        probes = (probe_crowd, probe_stop, probe_logs, probe_bound, probe_forbid, probe_next)  # the longest first
+        probes = (probe_crowd, probe_stop, probe_same_run, probe_logs, probe_bound, probe_forbid, probe_next,
+                  probe_lock)  # the longest first
         pool = concurrent.futures.ThreadPoolExecutor(len(probes) + len(plants))  # shut down in the `finally`
         clean = [pool.submit(probed, p) for p in probes]
         armed = [(name, pool.submit(probed, probe, name, old, new)) for name, old, new, probe in plants]
@@ -18008,16 +22235,33 @@ def selftest(args):
                            ('list.json', ['ready'])):
             (www / page).write_text(json.dumps(body), encoding='utf-8')
         wport = release(reserve())
-        spawn(SERVE, wport, tmp / 'www.pid', cwd=str(www))
+        began = time.monotonic()
+        wwwd = spawn(SERVE, wport, tmp / 'www.pid', cwd=str(www))
         up = waited(lambda: port_busy(wport) or None)
+        up_s = time.monotonic() - began
 
         def url_service(page, **over):
             return dict({'cmd': [sys.executable, '-c', sleep % 60], 'deadline_s': 20, 'ready_key': 'status',
                          'ready_url': 'http://127.0.0.1:%d/%s' % (wport, page), 'ready_values': ['ready']}, **over)
 
+        def answered(page):
+            """What the ready URL says now, read once: the server's answer, or why there is none."""
+            import urllib.request
+            try:
+                with urllib.request.urlopen('http://127.0.0.1:%d/%s' % (wport, page), timeout=2) as response:
+                    return '%s %r' % (response.status, response.read(80))
+            except Exception as exc:
+                return '%s: %s' % (type(exc).__name__, str(exc)[:80])
+
+        began = time.monotonic()
         code, out = run({'web': url_service('ok.json')}, 'smoke')
+        smoke_s = time.monotonic() - began
         check('url kind: the ready key carries an accepted value -> smoke GO',
-              up and code == 0 and counts(out) == {'services': 1, 'ready': 1, 'failures': 0})
+              up and code == 0 and counts(out) == {'services': 1, 'ready': 1, 'failures': 0},
+              lambda: 'up=%s after %.1fs (server pid %s %s, port %d); smoke exit %s after %.1fs, counts %s, '
+                      'failures [%s]; ok.json now answers %s' % (
+                          up, up_s, wwwd.pid, 'alive' if wwwd.poll() is None else 'exited %s' % wwwd.returncode,
+                          wport, code, smoke_s, counts(out), failed(out)[:300], answered('ok.json')))
         for page, why in (('wrong.json', 'another value'), ('list.json', 'a body that is no object')):
             code, out = run({'web': url_service(page, deadline_s=0.15)}, 'smoke')
             check('PLANT url kind, %s: not ready, NO-GO for that reason, nothing left recorded' % why,
@@ -18079,13 +22323,17 @@ def selftest(args):
         check('$PB_TASK names the log when --task is absent',
               code == 0 and (tmp / 'logs' / 'ENV1.launch.lone.log').is_file())
 
-        # --- the six features' probes and their source plants, submitted at the top, read here
+        # --- the eight features' probes and their source plants, submitted at the top, read here
         for job in clean:
             for label, ok in job.result()[1]:
                 check(label, ok)
+        if not shutil.which('git'):
+            skips.append('QW-1 the lock read ignored by git: no git on this box - NOT RUN (git)')
         if os.name != 'nt':
             skips.append('a windowless sleeper whose soft taskkill is refused: Windows only - NOT RUN, owed on a '
                          'Windows box')
+            skips.append('the Windows arms of the stop grace (the time outside the signals) and of the bind probe '
+                         '(the 5 s deadline): Windows only - NOT RUN, owed on a Windows box')
         for name, job in armed:
             runs, results = job.result()
             check('SOURCE PLANT %s: its anchor once, the copy runs, and its checks go red' % name,
@@ -18279,6 +22527,8 @@ def build_parser():
                         help='the lead has given the go for this windowed or irreversible start')
     parser.add_argument('--deadline', type=float, help='seconds to wait for ready (overrides the manifest)')
     parser.add_argument('--task', help='names the log files; required by start and smoke (else $PB_TASK)')
+    parser.add_argument('--same-run', action='store_true',
+                        help='stop: only an entry `start` recorded under this $PB_RUN (a scope\'s teardown)')
     parser.add_argument('--manifest', default=str(MANIFEST))
     parser.add_argument('--logs-dir')
     parser.add_argument('--json', action='store_true')
@@ -18324,7 +22574,7 @@ unread (`refuse_unread`), a drain with no byte bound or no time bound (`drain_no
 `drain_no_time`: a body that never ends, a body that stalls).
 
 #### `tools/pb/review_page.py`
-<!-- pb:file tools/pb/review_page.py md5:63ce7adc0a2b -->
+<!-- pb:file tools/pb/review_page.py md5:8e5944a8e57b -->
 ~~~~python
 #!/usr/bin/env python3
 """review_page.py — the lead's eye, one page (PLAYBOOK annex §A.4).
@@ -19222,8 +23472,9 @@ def check_shown(check):
 
 def talk(port, path, declared, chunks, wait, headers="", hold=0):
     """A POST over a raw socket: the head (Content-Length: declared), then `chunks` sent without reading a byte, then everything the
-    server sends until it closes, then holds the socket open `hold` s. → (reply bytes, sent bytes, reset: the send or the read failed, timed_out: `wait` s with no close)."""
-    sent, data, reset, timed_out = 0, b"", False, False
+    server sends until it closes, then holds the socket open `hold` s. → (reply bytes, sent bytes, reset: "" or where the send or the
+    read failed and how, timed_out: `wait` s with no close)."""
+    sent, data, reset, timed_out = 0, b"", "", False
     s = socket.create_connection(("127.0.0.1", port), timeout=10)
     try:
         s.sendall((f"POST {path} HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Type: application/json\r\n{headers}"
@@ -19231,8 +23482,8 @@ def talk(port, path, declared, chunks, wait, headers="", hold=0):
         for c in chunks:
             s.sendall(c)
             sent += len(c)
-    except OSError:
-        reset = True  # the server closed with our bytes unread: a reset
+    except OSError as e:
+        reset = f"send at byte {sent}: {type(e).__name__}"  # the server closed with our bytes unread: a reset
     s.settimeout(wait)
     try:
         while True:
@@ -19242,8 +23493,8 @@ def talk(port, path, declared, chunks, wait, headers="", hold=0):
             data += c
     except socket.timeout:
         timed_out = True
-    except OSError:
-        reset = True
+    except OSError as e:
+        reset = (reset + " · " if reset else "") + f"read after {len(data)} reply bytes: {type(e).__name__}"
     time.sleep(hold)  # the client's socket stays open this long after the server's FIN: a body that stalls
     s.close()
     return data, sent, reset, timed_out
@@ -19459,10 +23710,22 @@ def suite(check, bugs, node=True):
               and fetch("GET", f"http://127.0.0.1:{p3}/health")[0] == 200 and ports_for(7)[1] == 0)
         big = 3 << 20  # over MAX_BODY, under DRAIN_BYTES
         sent_all = lambda n: (b"x" * 65536 for _ in range(n // 65536))  # noqa: E731
+        DRAIN_S = drain_s  # the shipped bound (M0-D68): under 0.4 s a client paused mid-body (a loaded loop) is cut off, and the
+        # close with bytes unread is a reset on Windows that loses the answer: the tool's bound is what this case grades
         runs = [talk(port, "/remark", big, sent_all(big), 5), talk(port, "/other", big, sent_all(big), 5),
                 talk(port, "/remark", big, sent_all(big), 5, "Origin: http://evil.example\r\n")]
-        check(C_DRAIN, all(not rs and not to and sent == big and reply.split(b" ", 2)[1:2] == [code] and reply.rstrip().endswith(b"}")
-                           for (reply, sent, rs, to), code in zip(runs, (b"413", b"404", b"403"))))
+        ok = [not rs and not to and sent == big and reply.split(b" ", 2)[1:2] == [code] and reply.rstrip().endswith(b"}")
+              for (reply, sent, rs, to), code in zip(runs, (b"413", b"404", b"403"))]
+        check(C_DRAIN, all(ok))
+        if not all(ok):  # which run, and how: the client's side, then the server's drains (bytes read, seconds)
+            end = time.monotonic() + 2
+            while len(st["drains"]) < st["refused"] and time.monotonic() < end:
+                time.sleep(0.01)
+            ev["drain"] = " · ".join(f"{code} {'ok' if k else 'FAIL'}: sent {sent}/{big}, reply {len(reply)} B "
+                                     f"{reply[:12]!r}, reset {rs or 'none'}, timeout {to}"
+                                     for k, (reply, sent, rs, to), code in zip(ok, runs, ("413", "404", "403")))
+            ev["drain"] += f" · drains {[(n, round(t, 3)) for n, t in st['drains'][-3:]]} (time bound {DRAIN_S} s)"
+        DRAIN_S = 0.4  # back to the short bound: the stall case below waits it out three times
 
 
         def drained(send):  # the next drain the server finishes after `send()`: (bytes read, seconds), None if it never ends
@@ -19540,6 +23803,7 @@ def cmd_selftest(a):
         f"  unknown capture id POST: HTTP {code}, remarks.json + report {'unchanged' if same else 'CHANGED'}; "
         f"the unflagged capture's POST: HTTP {ev.get('unflagged', (None,))[0]}",
         "  red arms: " + " · ".join(arms)]
+    lines += [f"  the refused POSTs: {ev['drain']}"] if ev.get("drain") else []  # a red C_DRAIN, plant or not: which run, and how
     skips = ["static Download remarks = server markdown: node not on PATH — NOT PROVEN (source only)"] if ev.get("node") else []
     reason = (f"{len(failed)} check(s) failed" + (f" under INJECT {', '.join(a.inject)}" if a.inject else "")) if failed else None
     return verdict_out([("checks", len(checks) + len(skips)), ("passed", len(checks) - len(failed)), ("failed", len(failed)),
@@ -19585,7 +23849,11 @@ navigate, wait for the network to go quiet (no request in flight for 100 ms, cou
 counted); at the narrowest viewport record `document.scrollWidth > window.innerWidth` as the
 overflow flag; write `captions.json` for the review page; counts line (captured / declared) and
 verdict — NO-GO on any route that never reached ready, and on overflow only with
-`--fail-on-overflow`. `--lanes <n>` walks up to n (viewport × language) groups at once, the
+`--fail-on-overflow`. **Never silent on a pipe** (M1-D34): stderr no terminal and no `--json`, whole lines on
+stderr — `progress: shot <stem> <ok|FAIL> <duration> · <done>/<total> shots · elapsed <duration> · ETA
+~<duration>` as each shot ends, `progress: still running <shot | phase> · elapsed <duration> · ETA ~<duration>`
+after 30 s with no line, the ETA always a number — stopped before the counts line; there the stdout line per shot
+gives way; on a terminal, as before. `--lanes <n>` walks up to n (viewport × language) groups at once, the
 captions and failures in the plan's order at any n. `--base` repeats: `<url>` is the default, `<name>=<url>` a
 named stack a route picks with its `"base": "<name>"` (a second default, a name twice, a name off the id rule, a
 value that is no URL, a route naming a base none gives, a named base that does not answer: refused, nothing
@@ -19598,7 +23866,7 @@ driver, the same flags and the same `captions.json`. **Check:** `node --check` p
 against the smoke stack.
 
 #### `tools/pb/capture_web.mjs`
-<!-- pb:file tools/pb/capture_web.mjs md5:83d9cb4b8ba1 -->
+<!-- pb:file tools/pb/capture_web.mjs md5:98467184bb6e -->
 ~~~~javascript
 #!/usr/bin/env node
 /* capture_web.mjs - deterministic captures for web stacks (PLAYBOOK annex §A.5).
@@ -19618,7 +23886,11 @@ against the smoke stack.
  * then `captions.json` for review_page.py (§A.4): a list of {id, file, route, path, state, lang,
  * viewport, overflow, overflow_doc, overflow_px, overflow_at, caption} - the TV adds flag and note.
  * Every command prints one counts line, failures only when non-zero, then `=== GO ===` /
- * `=== NO-GO: <reason> ===` (exit 0 / 1); `--json` for agents.
+ * `=== NO-GO: <reason> ===` (exit 0 / 1); `--json` for agents. A capture whose stderr is no terminal (an agent's
+ * call, a log) is never silent (m1_contrat.md §14.3, item 4): on stderr, whole lines, `progress: shot <stem> <ok|FAIL>
+ * <duration> · <done>/<total> shots · elapsed <duration> · ETA ~<duration>` as each shot ends and `progress: still
+ * running <shot | phase> · elapsed <duration> · ETA ~<duration>` after 30 s with no line, stopped before the counts
+ * line; there the stdout line per shot gives way (the start line stays). On a terminal, or with --json, as before.
  *
  * Over §A.5, declared:
  * - routes.json is §A.5's LIST, or an object carrying it as "routes" beside the project's values:
@@ -19694,6 +23966,7 @@ const QUIET_MS = 100;                            // no request in flight this lo
 const READY_MS = 5000;                           // the first ready wait, on a page already loaded and quiet
 const NO_FRAME = /Unable to capture screenshot/; // the one screenshot error taken again, once
 const TUNE = { rename: fs.renameSync, tries: 6, delayMs: 50, pollMs: 100, graceMs: 10000, quietMs: QUIET_MS };   // the selftest's seams
+const PROGRESS = { clock: () => performance.now() / 1000, pollMs: 1000, everyS: 30, stream: null };   // a piped run's clock, looks, silence, stream (null: stderr): the selftest's seams
 
 const VALUE_FLAGS = ['routes', 'base', 'out', 'viewports', 'only', 'langs', 'task', 'timeout-ms', 'lanes', 'browser', 'channel', 'playwright'];
 const BOOL_FLAGS = ['json', 'fail-on-overflow', 'boot-seed', 'live', 'verbose', 'help'];
@@ -19738,6 +24011,96 @@ function verdict(a, cmd, counts, fails = [], notes = [], reason = null) {
 }
 
 function sleepMs(ms) { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); }
+
+/** A duration a person reads (m1_contrat.md §14.3, item 3): `<s> s` under a minute (`2.39 s` under ten, `45 s` from ten),
+ *  `<m> min` from a minute (rounded half up), `<h> h <mm> min` from an hour - verify.py's `duration_text`. */
+function durationText(secs) {
+  const s = Math.max(0, Number(secs) || 0);
+  if (s < 59.5) return s < 9.995 ? `${s.toFixed(2)} s` : `${Math.round(s)} s`;
+  const m = Math.floor(s / 60 + 0.5);
+  return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min`;
+}
+
+/**
+ * A capture whose stderr is no terminal is never silent (m1_contrat.md §14.3, item 4): whole plain lines on stderr,
+ * never a carriage return - `progress: shot <stem> <ok|FAIL> <duration> · <done>/<total> shots · elapsed <duration> ·
+ * ETA ~<duration>` as each shot ends, and `progress: still running <what> · elapsed <duration> · ETA ~<duration>` when
+ * nothing was printed for PROGRESS.everyS, <what> the oldest shot in flight (`+n` the others), else the run's phase.
+ * The ETA is always a number (item 5): the mean wall time per ended shot x the shots left; before any ended, the time
+ * spent so far x the shots left / lanes. `main` stops it before the counts line - nothing is written after `stop`.
+ * On a terminal, or with --json, QUIET stands in: no line, and the stdout line per shot as before.
+ */
+class Progress {
+  constructor(stream, clock = PROGRESS.clock) {
+    this.stream = stream;
+    this.clock = clock;
+    this.piped = true;
+    this.on = true;
+    this.timer = null;
+    this.t0 = this.last = clock();
+    this.total = 0;
+    this.done = 0;
+    this.lanes = 1;
+    this.running = new Map();                    // stem -> when it began, oldest first
+    this.phase = 'capture';
+  }
+
+  say(text) {
+    if (!this.on) return false;
+    try { this.stream.write(`progress: ${text}\n`); } catch { /* a closed stream: the capture goes on */ }
+    this.last = this.clock();
+    return true;
+  }
+
+  tail() {
+    const e = this.clock() - this.t0;
+    const left = this.total - this.done;
+    const eta = this.done ? (e / this.done) * left : (e * left) / this.lanes;
+    return `elapsed ${durationText(e)} · ETA ~${durationText(eta)}`;
+  }
+
+  start(total, lanes) {
+    this.total = total;
+    this.lanes = lanes;
+    this.timer = setInterval(() => this.beat(), PROGRESS.pollMs);
+    if (this.timer.unref) this.timer.unref();
+    return this;
+  }
+
+  begin(stem) { this.running.set(stem, this.clock()); }
+
+  end(stem, ok) {
+    const t = this.running.get(stem);
+    this.running.delete(stem);
+    this.done += 1;
+    const took = t === undefined ? 0 : this.clock() - t;   // a story's shots after a failure never began
+    return this.say(`shot ${stem} ${ok ? 'ok' : 'FAIL'} ${durationText(took)} · ${this.done}/${this.total} shots · ${this.tail()}`);
+  }
+
+  doing() {
+    const k = [...this.running.keys()];
+    return k.length ? k[0] + (k.length > 1 ? ` +${k.length - 1}` : '') : this.phase;
+  }
+
+  /** One look: the heartbeat when nothing was printed for PROGRESS.everyS -> true if it printed. */
+  beat() {
+    if (!this.on || this.clock() - this.last < PROGRESS.everyS) return false;
+    return this.say(`still running ${this.doing()} · ${this.tail()}`);
+  }
+
+  stop() {
+    this.on = false;
+    if (this.timer) clearInterval(this.timer);
+    this.timer = null;
+  }
+}
+
+const QUIET = Object.freeze({ piped: false, on: false, start() { return this; }, begin() {}, end() { return false; }, beat() { return false; }, stop() {}, set phase(_v) {} });
+
+/** The capture's progress: a Progress on stderr when stderr is no terminal and --json is not given, else QUIET. */
+function progressFor(a, stream = PROGRESS.stream || process.stderr) {
+  return a.json || stream.isTTY ? QUIET : new Progress(stream);
+}
 
 /** Temp file, then replace - retried while another process still holds the target; the temp is ours to remove. */
 function writeAtomic(file, data) {
@@ -20191,7 +24554,7 @@ function runCmd(argv, env, ms) {
 }
 
 /** --boot-seed: start the manifest's stack, run fn against it, stop it in every case, prove it quiet. */
-async function ownedStack(boot, task, fn) {
+async function ownedStack(boot, task, fn, prog = QUIET) {
   const env = { ...process.env, PB_TASK: task };
   const ms = (boot.deadline_s || DEFAULTS.deadlineS) * 1000;
   const start = argvOf(boot.start, '"boot.start"');
@@ -20199,11 +24562,13 @@ async function ownedStack(boot, task, fn) {
   const fails = [];
   let crash = null;
   try {
+    prog.phase = 'the stack\'s start';
     const s = await runCmd(start, env, ms);
     if (s.status !== 0) fails.push(`--boot-seed: the start command ${s.why} - nothing captured${s.tail ? `: ${s.tail}` : ''}`);
     else if (!(await settle(boot.base, true, ms))) fails.push(`--boot-seed: ${boot.base} never answered after the start command (${ms / 1000} s)`);
     else await fn();
   } catch (e) { crash = e; }
+  prog.phase = 'the stack\'s stop';
   const t = await runCmd(stop, env, ms);        // every case: a start that failed may have left half a stack
   if (t.status !== 0) fails.push(`--boot-seed: the stop command ${t.why}${t.tail ? `: ${t.tail}` : ''}`);
   if (!(await settle(boot.base, false, TUNE.graceMs))) fails.push(`a stack this run started still answers after the stop command: ${boot.base}`);
@@ -20275,9 +24640,10 @@ async function snap(page, shot, outDir, r) {
 /** One story - the shots of a route x state x language x viewport - in one page: navigate, settle, the ready selector,
  *  then its actions in order, a `shot` snapping where the page stands and the story's one shot with none at its end.
  *  A failure is a line in r.fails naming the first shot not taken, never a half-written PNG. */
-async function shoot(ctx, story, base, outDir, timeout, r) {
+async function shoot(ctx, story, base, outDir, timeout, r, prog = QUIET) {
   const first = story[0];
   const left = [...story];
+  prog.begin(first.stem);
   const page = await ctx.newPage();
   const net = watchNetwork(page);
   try {
@@ -20287,23 +24653,28 @@ async function shoot(ctx, story, base, outDir, timeout, r) {
     if (!(await net.settled(TUNE.quietMs, timeout))) r.notes.push(`${first.stem}: the network never went quiet - captured after load`);
     await page.waitForSelector(first.ready, { timeout: Math.min(timeout, READY_MS), state: 'attached' });
     for (const act of first.actions) {
-      if ('shot' in act) { await snap(page, left[0], outDir, r); left.shift(); }
+      if ('shot' in act) {
+        await snap(page, left[0], outDir, r);
+        prog.end(left.shift().stem, true);
+        if (left.length) prog.begin(left[0].stem);
+      }
       else if ('click' in act) await page.click(act.click, { timeout });
       else if ('fill' in act) await page.fill(act.fill[0], act.fill[1], { timeout });
       else if ('press' in act) await page.press(Array.isArray(act.press) ? act.press[0] : 'body', Array.isArray(act.press) ? act.press[1] : act.press, { timeout });
       else if ('wait' in act) await page.waitForSelector(act.wait, { timeout });
       else if ('waitMs' in act) await page.waitForTimeout(act.waitMs);
     }
-    if (left.length) { await snap(page, left[0], outDir, r); left.shift(); }
+    if (left.length) { await snap(page, left[0], outDir, r); prog.end(left.shift().stem, true); }
   } catch (e) {
     r.fails.push(`${(left[0] || first).stem} at ${first.path}: ${String(e.message || e).split('\n')[0]}`);
+    for (const s of left) prog.end(s.stem, false);
   } finally {
     net.stop();
     await page.close().catch(() => {});
   }
 }
 
-async function capture(a, doc, shots, outDir, bases, browser, log = () => {}) {
+async function capture(a, doc, shots, outDir, bases, browser, log = () => {}, prog = QUIET) {
   fs.mkdirSync(outDir, { recursive: true });
   const caps = [];
   const fails = [];
@@ -20338,8 +24709,8 @@ async function capture(a, doc, shots, outDir, bases, browser, log = () => {}) {
       try {
         if (lang) await ctx.addInitScript(langScript(doc.lang_key, lang));
         for (const story of group) {
-          await shoot(ctx, story, bases.get(story[0].base), outDir, a.timeoutMs, r);
-          for (const shot of story) log(`  ${r.caps.some((c) => c.id === shot.stem) ? 'ok  ' : 'FAIL'} ${shot.stem}`);
+          await shoot(ctx, story, bases.get(story[0].base), outDir, a.timeoutMs, r, prog);
+          if (!prog.piped) for (const shot of story) log(`  ${r.caps.some((c) => c.id === shot.stem) ? 'ok  ' : 'FAIL'} ${shot.stem}`);
         }
       } finally { await ctx.close().catch(() => {}); }
     }
@@ -20363,7 +24734,7 @@ async function capture(a, doc, shots, outDir, bases, browser, log = () => {}) {
 }
 
 /** The capture command, up to its verdict: {counts, reason, fails, notes}; a refusal throws, having written nothing. */
-async function runCapture(a, log = () => {}) {
+async function runCapture(a, log = () => {}, prog = QUIET) {
   const doc = loadManifest(a.routes ? path.resolve(a.routes) : path.join(HERE, 'routes.json'));
   if (a.bootSeed && a.bases.length) throw new Refuse('--base and --boot-seed name two different stacks - pass one (--boot-seed starts and stops its own)');
   if (!a.out) throw new Refuse('--out <dir> is required');
@@ -20396,13 +24767,16 @@ async function runCapture(a, log = () => {}) {
   const { pw, from } = loadPlaywright(a.playwright ? path.resolve(a.playwright) : path.resolve(ROOT, doc.playwright || '.'));
   if (!pw) throw new Refuse(`Playwright is not on disk (${PW_PACKAGES.join(', ')}, resolved from ${shown(from)}) - the install is the lead's`);
   log(`capture ${shots.length} shot(s) at ${[...bases.values()].join(' ')}${task ? ` · ${task}` : ''}`);
+  prog.start(shots.length, lanes);
+  prog.phase = 'the browser\'s launch';
   const { browser, how } = await openBrowser(a, pw);
   const notes = [`browser: ${how}`];
   const fails = [];
   let caps = [];
   let retried = 0;
   const run = async () => {
-    const r = await capture({ ...a, timeoutMs, lanes }, doc, shots, path.resolve(a.out), bases, browser, log);
+    prog.phase = 'capture';
+    const r = await capture({ ...a, timeoutMs, lanes }, doc, shots, path.resolve(a.out), bases, browser, log, prog);
     caps = r.caps;
     retried = r.retried.length;
     fails.push(...r.fails);
@@ -20410,7 +24784,7 @@ async function runCapture(a, log = () => {}) {
   };
   try {
     if (a.bootSeed) {
-      const s = await ownedStack(doc.boot, task, run);
+      const s = await ownedStack(doc.boot, task, run, prog);
       fails.push(...s.fails);
       notes.push(...s.notes);
     } else {
@@ -20649,9 +25023,20 @@ function childRun(args, env, cwd) {
   return new Promise((done) => {
     const k = spawn(process.execPath, [SELF, ...args], { cwd, env: { ...process.env, ...env }, windowsHide: true });
     let out = '';
-    k.stdout.on('data', (b) => { out += b; });
+    let so = '';                                 // stdout alone: two pipes read together keep no order between them
+    k.stdout.on('data', (b) => { out += b; so += b; });
     k.stderr.on('data', (b) => { out += b; });
-    k.on('close', (code) => done({ code, out }));
+    k.on('close', (code) => done({ code, out, so }));
+  });
+}
+
+/** The tool as a child, its stdout and stderr one file - `2>&1 > log`, in the order written: {code, out}. */
+function childFile(args, file, cwd) {
+  return new Promise((done) => {
+    const fd = fs.openSync(file, 'w');
+    const k = spawn(process.execPath, [SELF, ...args], { cwd, stdio: ['ignore', fd, fd], windowsHide: true });
+    fs.closeSync(fd);
+    k.on('close', (code) => done({ code, out: fs.readFileSync(file, 'utf8') }));
   });
 }
 
@@ -20670,6 +25055,7 @@ async function selftest(a) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pb-capture-selftest-'));
   const stackFiles = [];
   const saved = { ...TUNE };
+  const savedProgress = { ...PROGRESS };
   const savedEnv = { PB_TASK: process.env.PB_TASK, PB_CAPTURE_BROWSER: process.env.PB_CAPTURE_BROWSER };
   let seq = 0;
   const put = (name, obj) => {
@@ -21028,6 +25414,83 @@ async function selftest(a) {
     const nodef = await refusalOf(() => cap6(man([named[0]]), { out: path.join(tmp, 'unwritten'), bases: [`adm=${second.base}`] }));
     check('PLANT only a named base given and a route on the default: refused, --base <url> required', /--base <url> is required/.test(nodef || ''), nodef);
 
+    // 6c · a piped run is never silent (m1_contrat.md §14.3, item 4): a line per shot, a heartbeat, nothing after the stop
+    const rec = () => ({ lines: [], write(s) { this.lines.push(s); } });
+    const clk = { now: 0 };
+    const hs = rec();
+    const hp = new Progress(hs, () => clk.now);
+    hp.total = 4;
+    hp.lanes = 2;
+    clk.now = 29.9;
+    const quiet0 = hp.beat();
+    clk.now = 31;
+    const beat1 = hp.beat();
+    hp.begin('a__390x844');
+    hp.begin('b__390x844');
+    clk.now = 40;
+    hp.end('a__390x844', true);
+    clk.now = 69.9;
+    const quiet1 = hp.beat();
+    hp.begin('c__390x844');
+    clk.now = 71;
+    hp.beat();
+    hp.end('b__390x844', false);
+    check('on a held clock: no heartbeat before 30 s of silence, one after; a line per shot that ends, ok or FAIL, its time, the count, elapsed and a numeric ETA',
+      !quiet0 && beat1 && !quiet1 && hs.lines.join('') === [
+        'progress: still running capture · elapsed 31 s · ETA ~1 min\n',             // nothing ended: 31 s x 4 left / 2 lanes
+        'progress: shot a__390x844 ok 9.00 s · 1/4 shots · elapsed 40 s · ETA ~2 min\n',  // 40 s per shot x 3 left
+        'progress: still running b__390x844 +1 · elapsed 1 min · ETA ~4 min\n',      // the oldest in flight, +1 the other; 71 s x 3 left
+        'progress: shot b__390x844 FAIL 40 s · 2/4 shots · elapsed 1 min · ETA ~1 min\n',
+      ].join(''), hs.lines);
+    hp.stop();
+    clk.now = 500;
+    const after = [hp.beat(), hp.end('c__390x844', true), hp.say('x')];
+    check('PLANT a line after the stop: none is written - the heartbeat, a shot, a bare line', after.every((x) => x === false) && hs.lines.length === 4, hs.lines.slice(4));
+    PROGRESS.clock = () => performance.now();    // a millisecond read as a second: 30 s of silence in 30 ms
+    PROGRESS.pollMs = 5;
+    const loud = (lines, stems) => stems.every((s) => lines.filter((l) => l.startsWith(`progress: shot ${s} ok `)).length === 1)
+      && lines.some((l) => /^progress: still running slow__390x844 · elapsed \d[^·]* · ETA ~\d/.test(l))
+      && lines.every((l) => /^progress: [^\r\n]+\n$/.test(l));
+    const pipedRun = async (P, id) => {
+      const s = rec();
+      const said = [];
+      const pr = new P(s);
+      const r = await runCapture({ routes: man([{ id: 'slow', path: '/ok?pb_slow=390', ready: '#app' }]), bases: [base], timeoutMs: 400, out: path.join(tmp, id) }, (x) => said.push(x), pr);
+      pr.stop();
+      const n = s.lines.length;
+      await new Promise((ok) => setTimeout(ok, 80));
+      return { r, lines: s.lines, said, after: s.lines.length - n };
+    };
+    const pr1 = await pipedRun(Progress, 'piped');
+    check('a piped capture: a line as each shot ends and a heartbeat naming the shot in flight, whole lines; the stdout line per shot gives way, the start line stays',
+      !pr1.r.reason && loud(pr1.lines, ['slow__1280x800', 'slow__390x844']) && pr1.said.length === 1 && /^capture 2 shot\(s\) at /.test(pr1.said[0]), [pr1.lines, pr1.said]);
+    check('the heartbeat stops with the run: no line 80 ms (80 s on its clock) after the stop', pr1.after === 0, pr1.after);
+    const pr2 = await pipedRun(class extends Progress { say() { return false; } }, 'piped-mute');
+    check('PLANT the run silent again (every progress line dropped): read silent', !loud(pr2.lines, ['slow__1280x800', 'slow__390x844']) && pr2.said.length === 1, pr2.lines);
+    const pr3 = await pipedRun(class extends Progress { stop() {} }, 'piped-outlives');
+    check('PLANT a heartbeat that outlives the capture (stop does nothing): a line after the stop, read', pr3.after > 0, pr3.after);
+    const mainRun = async (id) => {             // main itself, its stdout and its progress in one list, in order
+      const all = { lines: [], write(s) { this.lines.push(s); } };
+      const log0 = console.log;
+      PROGRESS.stream = all;
+      console.log = (...x) => all.write(`${x.join(' ')}\n`);
+      let code;
+      try {
+        code = await main(['--routes', man([{ id: 'slow', path: '/ok?pb_slow=390', ready: '#app' }]), '--base', base, '--out', path.join(tmp, id), '--timeout-ms', '400']);
+        await new Promise((ok) => setTimeout(ok, 80));
+      } finally {
+        console.log = log0;
+        PROGRESS.stream = null;
+      }
+      return { code, lines: all.lines };
+    };
+    const mr = await mainRun('piped-main');
+    const mc = mr.lines.findIndex((l) => l.startsWith('capture: declared=2'));
+    check('main stops the progress before the counts line: lines per shot and a heartbeat before it, the verdict last, nothing after it 80 ms on',
+      mr.code === 0 && mc > 0 && loud(mr.lines.slice(0, mc).filter((l) => l.startsWith('progress')), ['slow__1280x800', 'slow__390x844'])
+      && mr.lines.slice(mc).every((l) => !l.startsWith('progress: ')) && mr.lines[mr.lines.length - 1] === '=== GO ===\n', mr.lines);
+    Object.assign(PROGRESS, savedProgress);
+
     // 7 · --boot-seed: the stack this run owns, through a synthetic launcher
     put('pages.json', PAGES);
     put('serve.cjs', `'use strict';\nconst answer = ${answer};\n(${serveMain})(require, process, answer);\n`);
@@ -21099,7 +25562,7 @@ async function selftest(a) {
       childRun(['-h'], {}, tmp),
       childRun(['--routes', cliMan, '--base', base, '--out', path.join(tmp, 'cli7'), '--only', 'ok', '--json'], {}, tmp),
     ]);
-    const last = (r) => r.out.trim().split('\n').pop();
+    const last = (r) => r.so.trim().split('\n').pop();
     check("§A.5's literal call: --routes --base --out --viewports -> GO, captions.json beside the PNGs; the four counts first as before, retried last",
       c1r.code === 0 && last(c1r) === '=== GO ===' && /^capture: declared=4 · captured=4 · failed=0 · overflow=1 · retried=0$/m.test(c1r.out)
       && JSON.parse(fs.readFileSync(path.join(cliOut, 'captions.json'), 'utf8')).length === 4, c1r.out);
@@ -21111,7 +25574,15 @@ async function selftest(a) {
     check('-h: the usage, exit 0', c6r.code === 0 && ['--routes', '--base', '--out', '--viewports', '--fail-on-overflow', '--boot-seed', '--only', '--langs'].every((f) => c6r.out.includes(f)), c6r.out);
     let j = null;
     try { j = JSON.parse(c7r.out.trim()); } catch { /* checked below */ }
-    check('--json: one JSON object, its verdict and counts', c7r.code === 0 && j && j.verdict === 'GO' && j.counts.captured === 2, c7r.out);
+    check('--json: one JSON object, its verdict and counts - no progress line on either stream', c7r.code === 0 && j && j.verdict === 'GO' && j.counts.captured === 2, c7r.out);
+    const pf = await childFile(['--routes', cliMan, '--base', base, '--out', path.join(tmp, 'cli8'), '--viewports', '1280x800,390x844'], path.join(tmp, 'cli8.log'), tmp);
+    const pl = pf.out.split('\n').filter(Boolean);
+    const shotAt = pl.map((l, i) => (/^progress: shot \S+ ok \d[^·]* · \d\/4 shots · elapsed \d[^·]* · ETA ~\d/.test(l) ? i : -1)).filter((i) => i >= 0);
+    const countsAt = pl.findIndex((l) => l.startsWith('capture: declared=4'));
+    check('the command line piped, both streams in one file: the start line, a progress line per shot, no stdout line per shot, the counts line and the verdict last',
+      pf.code === 0 && /^capture 4 shot\(s\) at /.test(pl[0]) && shotAt.length === 4 && countsAt > Math.max(...shotAt)
+      && !pl.some((l) => /^ {2}(ok {2}|FAIL) /.test(l)) && pl[pl.length - 1] === '=== GO ===' && !pf.out.includes('\r')
+      && pl.slice(countsAt).every((l) => !l.startsWith('progress: ')), pf.out);
 
     // 9 · the consumer, when it sits beside this file: review_page.py reads the capture set as written
     const consumer = path.join(HERE, 'review_page.py');
@@ -21139,6 +25610,7 @@ async function selftest(a) {
     fails.push(`the selftest itself crashed: ${e && e.stack ? e.stack.split('\n').slice(0, 3).join(' | ') : e}`);
   } finally {
     Object.assign(TUNE, saved);
+    Object.assign(PROGRESS, savedProgress);
     for (const [k, v] of Object.entries(savedEnv)) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
     for (const f of stackFiles) {
       let st = null;
@@ -21230,7 +25702,13 @@ async function main(argv) {
   try {
     if (a.cmd === 'selftest') return await selftest(a);
     if (a.cmd === 'browsers') return cmdBrowsers(a);
-    const r = await runCapture(a, a.json ? () => {} : (s) => console.log(shown(s)));
+    const prog = progressFor(a);
+    let r;
+    try {
+      r = await runCapture(a, a.json ? () => {} : (s) => console.log(shown(s)), prog);
+    } finally {
+      prog.stop();                               // before the counts line: no progress line after it, a crash included
+    }
     return verdict(a, 'capture', r.counts, r.fails, r.notes, r.reason);
   } catch (e) {
     if (e instanceof Refuse) return verdict(a, a.cmd, { declared: 0, captured: 0, failed: 0 }, [], [], e.message);
@@ -21270,7 +25748,7 @@ apart. Red arms, in memory: the five of v12 plus `oversize_post_not_drained`, `r
 `read_refusal_hidden`, `poll_sleeps_to_deadline`, `poll_ignores_wait`.
 
 #### `tools/pb/status_page.py`
-<!-- pb:file tools/pb/status_page.py md5:1f1b0776fe6e -->
+<!-- pb:file tools/pb/status_page.py md5:4cae912f8fd0 -->
 ~~~~python
 #!/usr/bin/env python3
 """status_page.py — the orchestrator's two-way page (PLAYBOOK annex §A.6, §7 O8).
@@ -22300,19 +26778,26 @@ def suite(check, bugs, lint, full=True):
         # poll --wait: the page answers q3 at poll's first hold; graded on the holds and on poll coming back, not on a timer
         if poll_case:
             call(["ask", "Delete the old build folder?", "--critical"] + s)
-            holds, answered_at, window = [], [], 1.0
+            holds, answered_at, posted, window = [], [], [], 1.0
 
             def poll_hook(ids):
                 holds.append(ids)
                 if not answered_at:
-                    fetch("POST", base + "answer", json.dumps({"id": "q3", "text": "No"}).encode(),
-                          {"Content-Type": "application/json"})
+                    t_post = time.monotonic()
+                    st, _, _ = fetch("POST", base + "answer", json.dumps({"id": "q3", "text": "No"}).encode(),
+                                     {"Content-Type": "application/json"})
                     answered_at.append(time.monotonic())
+                    posted.append((st, answered_at[0] - t_post))
             POLL_HOOK = poll_hook
             code, out = call(["poll", "--wait", str(window)] + s)
             back = time.monotonic() - (answered_at[0] if answered_at else time.monotonic())
             POLL_HOOK = None
-            check(C_POLL, code == 0 and '"q3"' in out and holds == [["q3"]] and 0 <= back < window / 2)
+            # the arms, printed when the check is red, so a failure names which one
+            q3_out = '"q3"' in out
+            ev["poll"] = (f"exit {code} · q3 in out {'yes' if q3_out else 'no'} · holds {holds} · "
+                          f"answer POST {posted[0][0] if posted else '—'} in {posted[0][1] if posted else 0:.3f} s · "
+                          f"back {back:.3f} s (< {window / 2} s)")
+            check(C_POLL, code == 0 and q3_out and holds == [["q3"]] and 0 <= back < window / 2)
         if arm("read_not_retried", "read_refusal_hidden"):
             # the replace's window: one open refused is retried; a file refused every time stays a state problem
             READ_REFUSE = 1
@@ -22477,6 +26962,8 @@ def cmd_selftest(a):
         f"{'GO' if lint_ok else 'NO-GO'}, blocks {n_blocks}, Flow rows {n_rows}",
         f"  round trip: {len(ev.get('roundtrip', []))} answered question(s) read back by poll after a served POST",
         "  red arms: " + " · ".join(arms)]
+    if C_POLL in failed and "poll" in ev:
+        lines.append(f"  poll --wait arms: {ev['poll']}")
     reason = (f"{len(failed)} check(s) failed" + (f" under INJECT {', '.join(a.inject)}" if a.inject else "")) if failed else None
     return verdict_out([("checks", len(checks)), ("passed", len(checks) - len(failed)), ("failed", len(failed))],
                        reason, a.json, lines, failed)
@@ -22548,7 +27035,9 @@ none — the exact file list of each copy, the git-ignored files, the secrets an
 read from a shim's log — each with its plant (the list back to the whole tree, the secret exclusion and its guard
 dropped, the root-only anchor removed, a destination not resolved through a symlinked folder, a git call that writes,
 `images/` at any depth) turned red. On a Windows-only project the same shape is a PowerShell script over `robocopy
-/XD`.
+/XD`. It still serves where a copy is made to plant a bug or run a mutant (a red arm, §A.2); the
+copy of a task run in parallel (§6) is not its output but a git worktree, made and removed by the
+agent's own git (§10).
 
 #### `tools/pb/scratch_copy.sh`
 <!-- pb:file tools/pb/scratch_copy.sh md5:27b99750e6bf -->
@@ -23373,7 +27862,7 @@ parent's folder, their own records their main loop; a block a sub-agent's launch
 cost from that transcript, the spawning session's main loop — dispatch and plan edits, though a prompt there names
 the block — left out of it; a sub-agent that names no block joins none, by stamps or otherwise. **Its claim run** is its first `claim` record — a task's first `--claim` call; a red while
 a scope iterates is never it (M1-D21) — and in a block with none (a v12.3 plan, a V) its first `changed` or `all`
-record, else its first run of any mode, flagged. **Its rung** is the model and level most of the main-loop requests (`isSidechain`
+record, else its first run of any mode, flagged. **A charged block** (item 10) — a campaign's `redarm` record whose scope entry carries `"charged": {"<plant>": "<task>"}`, the task whose claim left a changed check's plant `arm owed` that the campaign then read GREEN — is a miss in the first-try rate whatever its claim run read: one miss however many plants charge it, and read by the exact id (another milestone's record charges its own prefix's blocks, never this plan's); `data.blocks[].charged` says it. **Its rung** is the model and level most of the main-loop requests (`isSidechain`
 false) ran on in the session that holds its claim run — the record's time inside that session's
 requests, a couple of minutes' slack after the last — in the ladder's words (`claude-sonnet-5-5` at
 `high` is `Sonnet 5.5, high`, a dated id loses its date), `mixed` beside it when another rung ran ≥10
@@ -23403,13 +27892,13 @@ blocks priced from tokens, those priced from list prices and the D blocks naming
 rule (4) prices that block by list prices, never a guessed number; a report that prices **no** DONE
 block it lists is `=== NO-GO: <n> DONE blocks, none with a session file readable — pass --sessions
 <dir> ===`, one that prices some stays GO and names the rest. **The rubric it serves:** §0's rule (4) — per class (type and `E`)
-and rung: blocks, first-try rate on the claim run, cost per DONE block, and against `(usual)` the
+and rung: blocks, first-try rate on the claim run (a charged block a miss), cost per DONE block, and against `(usual)` the
 verdict `cheaper on <rung>`, `costs more on <rung>` (the class moves), `n<10`, or why there is
 none; the comparison is the same class on `(usual)` when it has ≥10 blocks there, else the plan's
-`(usual)` BUILD blocks of every class. `--json`: `data.blocks[]` = `{id, type, e, rung, claim,
+`(usual)` BUILD blocks of every class. `--json`: `data.blocks[]` = `{id, type, e, rung, claim, charged,
 cost_usd, cost_basis, rung_basis, escalated, sessions, traced_d, …}`, `data.classes[]` = `{class, rung, n, first_try, cost_per_done,
 verdict, …}`, `data.d_unjoined` the D blocks that joined none, `data.folders` the folders read, `data.claimed_twice` the sessions two plans claim, the output nothing else. The selftest builds a temp plan, loop records and session
-files, goes GO clean, and shows twenty-two plants red for `report`: one message counted twice, a sidechain's tokens on
+files, goes GO clean, and shows twenty-five plants red for `report`: a campaign's charge ignored, a charge matched by the id's tail (another milestone's block), a block charged two GREEN plants counted as two misses, one message counted twice, a sidechain's tokens on
 the main block, a scoped first run read as the claim, a D joined to the block its order clause names,
 a two-block session charged whole to one block, a cost read from tokens where `totalCostUSD` exists,
 an escalated block counted on the rung most of its requests ran on, a session with no cost line
@@ -23428,8 +27917,9 @@ plugin=<state>` — and nothing else, so the chat shows it. The model and level 
 folder (another project's scope counts as missing) and the installed copy is not older than the
 `VERSION` of the `switch.mjs` beside the tool; `stale` when the newest such install is older, or is at
 that very version and its hook, `<installPath>/hooks/switch.mjs`, differs from the `switch.mjs` beside the
-tool byte for byte (a rebuild at the same version, a `RUNGS` re-add; a newer install than the project's copy
-is `installed`: versions compared, not bytes), `missing` when none counts or there is no record, `unknown`
+tool byte for byte once CRLF line endings are read as LF (a rebuild at the same version, a `RUNGS` re-add; a CRLF
+copy of the same hook is `installed`, a stray CR not before a LF still differs; a newer install than the project's
+copy is `installed`: versions compared, not bytes), `missing` when none counts or there is no record, `unknown`
 when the record is unreadable or of another shape, a counting install shows no readable version, or its
 hook does not read at its `installPath` — a failed read never hides the model and level. On
 `missing` and `stale`, a second line, `install: <command>`, which runs as printed: the build first —
@@ -23456,11 +27946,11 @@ that counts here read as missing, another project's install counted here, an unr
 read as missing, the install line's paths unquoted, the POSIX line on Windows, the PATH's `claude`
 named when `$CLAUDE_CODE_EXECPATH` is unset, an install line without its build, its folder inside
 the checkout, a stale copy read as installed, a newer install read as stale, a stale line that ends in
-`plugin install`, POSIX and PowerShell, a same-version rebuild read as installed (versions only), a hook byte-equal to the built one read as stale, the install-line checks pinned to the wrong platform, POSIX and Windows; a sub-agent's `now` read from the orchestrator's main loop, the sub-agent written last read as the caller (a time, not its call), a finished sub-agent's unanswered call read as running, `now` reading before its own call's record lands.
+`plugin install`, POSIX and PowerShell, a same-version rebuild read as installed (versions only), a hook byte-equal to the built one read as stale, a CRLF copy of the hook read as stale (raw bytes compared), a stray CR set aside with the CRLFs (every CR dropped), the install-line checks pinned to the wrong platform, POSIX and Windows; a sub-agent's `now` read from the orchestrator's main loop, the sub-agent written last read as the caller (a time, not its call), a finished sub-agent's unanswered call read as running, `now` reading before its own call's record lands.
 The install-line checks (`missing`, another project's scope, `stale`, no `$CLAUDE_CODE_EXECPATH`) run with `windows()` pinned in the case, to POSIX and to Windows, whatever host the selftest runs on, the expected line built apart from the tool — joined with `posixpath` or `ntpath`, escaped as that shell does — so a Windows box grades the POSIX line it does not print and a POSIX box the PowerShell one (L-1 to L-10).
 
 #### `tools/pb/rung_record.py`
-<!-- pb:file tools/pb/rung_record.py md5:62b01fb330c8 -->
+<!-- pb:file tools/pb/rung_record.py md5:a5155fe61a68 -->
 ~~~~python
 #!/usr/bin/env python3
 """rung_record.py — each DONE block's rung, claim run and cost, by class and rung (PLAYBOOK annex §A.9).
@@ -23471,7 +27961,7 @@ nothing and runs no git. `report [--plan <plan>] [--since <YYYY-MM-DD>] [--sessi
 reads, per DONE block of the plan and its archives: its type (§0's id table, `Kind kept:` read) and `E`; its
 sessions in Claude Code's own files (a launch prompt "do task <id>" with the plan opened, or "execute M<N>-<id>"
 — else the requests inside its Status's start–end stamps); its claim run in <logs_dir>/loop_times.jsonl (the first
-`claim` record; with none, the first `changed` or `all` record, else the first run of any mode, flagged); its rung, the model and level most of the
+`claim` record; with none, the first `changed` or `all` record, else the first run of any mode, flagged — a block a campaign's `redarm` record charges a GREEN plant, `"charged": {plant: task}`, a miss whatever it read, item 10); its rung, the model and level most of the
 main-loop requests ran on in the session holding that claim run (its first session when no claim record or no session
 holds the claim's time, flagged; `mixed` when another rung ran >=10% there), a later session on another rung marking
 the block `escalated` — its cost and the claim's verdict stay with the first rung's class; its cost, each session's last
@@ -23982,6 +28472,26 @@ def read_loops(plan_path):
     return by
 
 
+def charged_tasks(plan_path):
+    """The ids a campaign's record charges a GREEN plant (item 10, §14.5 (6)): a `redarm` record's scope entry
+    `"charged": {"<plant>": "<task>"}` names the task whose claim left that plant `arm owed` - one id however many plants
+    it is charged, the exact id only (another milestone's record charges its own prefix's blocks, never this plan's)."""
+    out = set()
+    with contextlib.suppress(OSError):
+        with open(os.path.join(os.path.dirname(plan_path) or ".", "logs", "loop_times.jsonl"), encoding="utf-8") as f:
+            for line in f:
+                try:
+                    r = json.loads(line)
+                except ValueError:
+                    continue
+                scopes = r.get("scopes") if isinstance(r, dict) and r.get("mode") == "redarm" else None
+                for e in scopes.values() if isinstance(scopes, dict) else ():
+                    ch = e.get("charged") if isinstance(e, dict) else None
+                    if isinstance(ch, dict):
+                        out.update(t for t in ch.values() if isinstance(t, str))
+    return out
+
+
 def trace_targets(b, own):
     """The ids a D block's `Caused by:` line names — the block whose work it repairs: those of the clause the line opens with
     (before a `(`, a `;` or a ` — `). A line opening `unknown` names none, whatever its explanation mentions; the order clause,
@@ -24132,7 +28642,7 @@ def build(plan_path, since, sess_dirs, stats=None, moved=()):
     att = attribute(sessions, own)
     rates = folder_rates(sessions)
     priced = {sid: block_costs(s, groups, rates=rates.get(s["dir"], {})) for sid, (s, groups, free) in att.items()}
-    loops = read_loops(plan_path)
+    loops, charged = read_loops(plan_path), charged_tasks(plan_path)
     ids = [i for i, b in blocks.items() if b["state"] == "DONE" and (not since or (DATE_RE.search(b["status"]) or [""])[0] >= since)
            and block_type(i, kept, b["heading"])]
     rows = {}
@@ -24161,7 +28671,7 @@ def build(plan_path, since, sess_dirs, stats=None, moved=()):
         e = bool(re.search(r"^- Sizing: E\b", b["text"], re.M))
         rows[bid] = {"id": bid, "type": block_type(bid, kept, b["heading"]), "e": e, "rung": rung, "mixed": mixed,
                      "rung_basis": why, "escalated": later,
-                     "claim": (rec.get("verdict") if rec else None), "claim_mode": rec.get("mode") if rec else None,
+                     "claim": (rec.get("verdict") if rec else None), "charged": bid in charged, "claim_mode": rec.get("mode") if rec else None,
                      "claim_fallback": fallback, "cost_usd": (round(cost, 4) if parts and cost is not None else None),
                      "cost_basis": max((p["basis"] for p in parts if p["basis"]), key=BASIS.index, default=None),
                      "client_usd": sum(p["usd"] for p in parts if p["basis"] == BASIS[0]),
@@ -24191,7 +28701,7 @@ def classes_of(rows, rungs, usual):
     mean = lambda v: round(sum(v) / len(v), 4) if v else None
     out = []
     for (cls, rung), rs in sorted(grp.items()):
-        tries = [x["claim"] == "GO" for x in rs if x["claim"]]
+        tries = [x["claim"] == "GO" and not x.get("charged") for x in rs if x["claim"] or x.get("charged")]   # item 10: a charged block missed
         out.append({"class": cls, "rung": rung, "n": len(rs), "first_try": round(sum(tries) / len(tries), 3) if tries else None,
                     "tries": "%d/%d" % (sum(tries), len(tries)) if tries else "n/a", "cost_per_done": mean([x["total_usd"] for x in rs if x["total_usd"] is not None])})
     usual_build = mean([x["total_usd"] for x in rows if x["type"] == "BUILD" and x["rung"] == usual and x["total_usd"] is not None])
@@ -24242,7 +28752,7 @@ def cmd_report(a):
     if a.blocks:
         lines += ["%s %s%s%s: %s · claim %s%s · %s%s · D %s" % (
             r["id"], r["rung"], " (mixed)" if r["mixed"] else "", " (escalated to %s)" % ", ".join(r["escalated"]) if r["escalated"] else "",
-            r["via"], r["claim"], " (%s)" % r["claim_mode"] if r["claim_fallback"] else "",
+            r["via"], r["claim"], (" (%s)" % r["claim_mode"] if r["claim_fallback"] else "") + (" · charged a GREEN plant" if r["charged"] else ""),
             "$%.2f" % r["cost_usd"] if r["cost_usd"] is not None else "no cost",
             " (%s)" % r["cost_basis"] if r["cost_basis"] not in (None, BASIS[0]) else "",
             ",".join(r["traced_d"]) or "-") for r in rows]
@@ -24305,18 +28815,19 @@ def beside_version(tdir):
 
 
 def hook_current(entry, tdir):
-    """Whether an install's hook module (`<installPath>/hooks/switch.mjs`) is the switch.mjs in `tdir`, byte for byte;
-    None when the record names no `installPath`. An unreadable hook raises OSError."""
+    """Whether an install's hook module (`<installPath>/hooks/switch.mjs`) is the switch.mjs in `tdir`, byte for byte once
+    CRLF line endings are read as LF (a Windows copy of the same hook; a CR before a LF is the only byte set aside, a stray
+    CR still differs); None when the record names no `installPath`. An unreadable hook raises OSError."""
     p = entry.get("installPath")
     if not isinstance(p, str) or not p:
         return None
     with open(os.path.join(p, "hooks", "switch.mjs"), "rb") as f, open(os.path.join(tdir, "switch.mjs"), "rb") as g:
-        return f.read() == g.read()
+        return f.read().replace(b"\r\n", b"\n") == g.read().replace(b"\r\n", b"\n")
 
 
 def plugin_state(cfg, root, nt, want=None, tdir=None):
     """`installed` · `stale` (the newest install that counts here is older than `want`, the VERSION of the switch.mjs
-    beside the tool; or, at that very version, its hook differs from that switch.mjs, byte for byte: a rebuild at the
+    beside the tool; or, at that very version, its hook differs from that switch.mjs, byte for byte, CRLF read as LF: a rebuild at the
     same version, a `RUNGS` re-add; a newer one is installed, versions compared, not bytes) · `missing` (no record, or no
     install that counts here) · `unknown` (the record unreadable, a counting install with no readable version when `want`
     is set, or its hook unreadable at its `installPath`). With no `tdir`, versions only."""
@@ -24567,6 +29078,37 @@ PARKED = """## M9b-T4 · An archived stub · **BUILD** · Sonnet 5.5, high
 - Status: DONE (2026-10-05 13:30)
 - Handoff: Ran on model=claude-fable-5-2 level=high, on the box. Exists: a.py.
 """
+
+
+CHARGES = (   # item 10's fixtures: a V's campaign records - T1 charged two GREEN plants, another milestone's M8-T3 one
+    {"ts": "c1", "task": "M9-T7", "mode": "redarm", "verdict": "NO-GO", "scopes": {
+        "s_a": {"plants": {"p1": "GREEN", "p2": "GREEN"}, "charged": {"p1": "M9-T1", "p2": "M9-T1"}}, "s_b": {"plants": {"p3": "RED"}}}},
+    {"ts": "c2", "task": "M8-T9", "mode": "redarm", "verdict": "NO-GO", "scopes": {"s_a": {"charged": {"p1": "M8-T3"}}}},
+    {"ts": "c3", "task": "M9-T3", "mode": "claim", "verdict": "GO", "scopes": {"s_a": {"charged": {"p1": "M9-T2"}}}})
+
+
+def _charged_rows(tmp, plan, sdir, tag="ch"):
+    """The fixture plan's rows with CHARGES appended to its loop records (the plan copied under `tmp/<tag>`)."""
+    mdir = os.path.join(tmp, tag, "milestones", "m9")
+    with open(os.path.join(os.path.dirname(plan), "logs", "loop_times.jsonl"), encoding="utf-8") as f:
+        old = f.read()
+    _wr(os.path.join(mdir, "m9_implementation_plan.md"), P.read_text(plan)[0])
+    _wr(os.path.join(mdir, "logs", "loop_times.jsonl"), old + "\n".join(json.dumps(r) for r in CHARGES) + "\n")
+    return {r["id"]: r for r in build(os.path.join(mdir, "m9_implementation_plan.md"), None, [sdir])}
+
+
+def _charge_ignored(plan_path):
+    return set()
+
+
+def _tail_charged(plan_path, real=charged_tasks):
+    """The bug: a charge matched by the id's tail - another milestone's M8-T3 read against this plan's M9-T3."""
+    return {"M9-" + t.split("-", 1)[1] for t in real(plan_path)}
+
+
+def _charge_per_plant(rows, rungs, usual, real=classes_of):
+    """The bug: a charge a miss each time - a block charged twice counted as two misses."""
+    return real([dict(r) for r in rows] + [dict(r, claim="NO-GO") for r in rows if r.get("charged")], rungs, usual)
 
 
 def _handoff_fixture(tmp):
@@ -24835,10 +29377,24 @@ WIN_TOOLS = WIN_ROOT + r"\tools\pb"
 WIN_CFG = r"C:\Users\Jane Doe\.claude"
 
 
+def _hook_bytes(entry, tdir, norm):
+    with open(os.path.join(entry["installPath"], "hooks", "switch.mjs"), "rb") as f, open(os.path.join(tdir, "switch.mjs"), "rb") as g:
+        return norm(f.read()) == norm(g.read())
+
+
+def _raw_hook_current(entry, tdir):
+    return _hook_bytes(entry, tdir, lambda b: b)
+
+
+def _any_cr_hook_current(entry, tdir):
+    return _hook_bytes(entry, tdir, lambda b: b.replace(b"\r", b""))
+
+
 def _plugin_cfgs(tmp):
     """Config folders, one per install record: user (the switch.mjs beside the tool's version, its hook that file) · none ·
     another project's scope · this folder's · malformed · wrong shape · user, older than that version · user, newer · user,
-    no version · user, that version over an older hook (a rebuild at the same version) · user, that version, no hook."""
+    no version · user, that version over an older hook (a rebuild at the same version) · user, that version, no hook ·
+    user, that version, its hook the same file with CRLF line endings · user, that version, its hook with one stray CR."""
     here = os.getcwd()
     rec = lambda *es: json.dumps({"version": 2, "plugins": {"%s@%s" % (PLUGIN, MARKET): list(es)}})
     cur = ".".join(str(n) for n in beside_version(_tools()))
@@ -24846,6 +29402,8 @@ def _plugin_cfgs(tmp):
         src = f.read()
     cache = lambda name, text: _wr(os.path.join(tmp, "cache_" + name, "hooks", "switch.mjs"), text) or os.path.join(tmp, "cache_" + name)
     built, older = cache("built", src), cache("older", src.replace("const RUNGS = {", "const RUNGS = {  // before the re-add", 1))
+    lf = src.replace("\r\n", "\n")
+    crlf, stray = cache("crlf", lf.replace("\n", "\r\n")), cache("stray", lf.replace("const VERSION", "\rconst VERSION", 1))
     out = {}
     for name, text in [("user", rec({"scope": "user", "installPath": built, "version": cur})), ("none", None),
                        ("other", rec({"scope": "project", "projectPath": "/elsewhere/app", "version": cur})),
@@ -24854,6 +29412,8 @@ def _plugin_cfgs(tmp):
                        ("noversion", rec({"scope": "user"})),
                        ("rebuilt", rec({"scope": "user", "installPath": older, "version": cur})),
                        ("gone", rec({"scope": "user", "installPath": os.path.join(tmp, "cache_gone"), "version": cur})),
+                       ("crlf", rec({"scope": "user", "installPath": crlf, "version": cur})),
+                       ("stray", rec({"scope": "user", "installPath": stray, "version": cur})),
                        ("bad", '{"version": 2, "plugins": {'), ("shape", '{"plugins": ["pb-switch@pb"]}')]:
         out[name] = os.path.join(tmp, "cfg_" + name)
         os.makedirs(os.path.join(out[name], "plugins"))
@@ -25132,6 +29692,18 @@ def cmd_selftest(a):
         check("clean: the first-try rate counts a NO-GO claim as a miss",
               next(c for c in classes_of(list(rows.values()), ["Opus 5.5, high", "Sonnet 5.5, high", "Sonnet 5.5, medium"], "Opus 5.5, high")
                    if c["rung"] == "Sonnet 5.5, high")["tries"] == "3/5")
+        lad9 = ["Opus 5.5, high", "Sonnet 5.5, high", "Sonnet 5.5, medium"]
+        tries9 = lambda rs: next(c for c in classes_of(list(rs.values()), lad9, lad9[0]) if c["rung"] == "Sonnet 5.5, high")["tries"]
+        crows = _charged_rows(tmp, plan, sdir)
+        check("charge: a block a campaign's record charges a GREEN plant reads a miss, its claim GO - T1 (the first-try rate 2/5 against 3/5)",
+              crows["M9-T1"]["charged"] and crows["M9-T1"]["claim"] == "GO" and tries9(crows) == "2/5" and tries9(rows) == "3/5")
+        check("charge: a block charged two GREEN plants is one miss, not two - T1's two plants, 2/5 and not 1/5",
+              tries9(crows) == "2/5" and sum(r["charged"] for r in crows.values()) == 1)
+        check("charge: a record of another milestone charging a block of the same tail (M8-T3) is read against no block here, "
+              "nor a `claim` record's `charged` field (T2)",
+              not crows["M9-T3"]["charged"] and not crows["M9-T2"]["charged"])
+        check("charge: an uncharged block unchanged - the fixture's rows without the records read as before",
+              not any(r["charged"] for r in rows.values()) and tries9(rows) == "3/5")
         check("clean: mixed when another rung ran >=10% of the main-loop requests",
               build_mixed(sdir) is True)
         lad = ["Opus 5.5, high", "Sonnet 5.5, high", "Sonnet 5.5, medium"]
@@ -25158,6 +29730,12 @@ def cmd_selftest(a):
         check("ladder: one on line 81 of the header, past a fenced `Models:` line, reads whole, its (usual) named",
               ladder_of(deep) == (["Opus 5.5, high", "Sonnet 5.5, high", "Sonnet 5.5, medium"], "Opus 5.5, high"))
         plant("a ladder read from the first 60 lines of the plan only", "ladder_of", _windowed_ladder, lambda: ladder_of(deep)[1] == "Opus 5.5, high")
+        plant("a campaign's charge ignored (item 10: a GREEN plant's task read as a first try)", "charged_tasks", _charge_ignored,
+              lambda: _charged_rows(tmp, plan, sdir, "p1")["M9-T1"]["charged"])
+        plant("a charge matched by the id's tail - another milestone's block of the same tail charged here", "charged_tasks", _tail_charged,
+              lambda: not _charged_rows(tmp, plan, sdir, "p2")["M9-T3"]["charged"])
+        plant("a block charged two GREEN plants counted as two misses", "classes_of", _charge_per_plant,
+              lambda: tries9(_charged_rows(tmp, plan, sdir, "p3")) == "2/5")
         plant("a sidechain's tokens on the main block", "is_main", lambda q: True, lambda: not _rows(plan, sdir)["M9-T1"]["mixed"])
         plant("a scoped first run read as the claim", "claim_of", _scoped_first, lambda: _rows(plan, sdir)["M9-T1"]["claim"] == "GO")
         plant("the first record of any mode taken as a v13 task's claim (M1-D21)", "claim_of", _scoped_first, _v13_tries_ok)
@@ -25261,6 +29839,10 @@ def cmd_selftest(a):
         check("now: a rebuilt switch.mjs over an older installed hook at the same version → plugin=stale and the `plugin update` line (bytes compared when versions tie)", rebuilt())
         check("now: a counting install whose hook does not read at its installPath → unknown, no install line", lines("gone") == [head + "unknown"])
         check("now: a hook byte-equal to the switch.mjs beside the tool, at its version → installed, never stale", installed())
+        crlf = lambda: lines("crlf") == [head + "installed"]
+        check("now: a hook that differs from the switch.mjs beside the tool only by CRLF line endings, at its version → installed, no install line (M3-D7)", crlf())
+        stray = lambda: lines("stray") == [head + "stale", posix("stray", verb="update")]
+        check("now: a hook that differs by one real byte, a CR not before a LF, at the same version → still stale, the `plugin update` line", stray())
         newer = lambda: lines("new") == [head + "installed"]
         check("now: an install newer than the switch.mjs beside the tool is installed (versions compared, not bytes)", newer())
         check("now: a counting install with no readable version → unknown, no install line", lines("noversion") == [head + "unknown"])
@@ -25297,6 +29879,8 @@ def cmd_selftest(a):
               lambda c, r, nt, want=None, tdir=None, f=plugin_state: f(c, r, nt, None, tdir), stale)
         plant("a same-version rebuild read as installed (versions only)", "hook_current", lambda e, tdir: True, rebuilt)
         plant("a hook byte-equal to the built one read as stale", "hook_current", lambda e, tdir: False, installed)
+        plant("a CRLF copy of the hook read as stale (raw bytes compared)", "hook_current", _raw_hook_current, crlf)
+        plant("a stray CR set aside with the CRLFs (every CR dropped)", "hook_current", _any_cr_hook_current, stray)
         plant("a newer install read as stale (bytes, not versions)", "plugin_state",
               lambda c, r, nt, want=None, tdir=None, f=plugin_state: "stale" if f(c, r, nt) == "installed" and "99.0.0" in open(os.path.join(c, "plugins", "installed_plugins.json")).read() else f(c, r, nt, want, tdir), newer)
         plant("another project's install counted here", "scope_here", lambda e, r, nt: e.get("scope") in ("user", "project", "local"), other)
@@ -26119,6 +30703,7 @@ whole or not at all and taken again once on `Unable to capture screenshot`, up t
 manifest's `boot.base` probed (one that answers is `NOT RUN (a stack this run did not start)`, never reused,
 never stopped), `boot.start` run from the project root with `PB_TASK` set, wait until the base answers,
 the capture, `boot.stop` in every case (a failed start and a crash included), then the base must go quiet.
+**Never silent on a pipe** (M1-D34): §A.5's progress lines, the same words, on stderr, stopped before the counts line.
 **Three things the second project's build adds, which both drivers read the same way** (M1-D12 gave them to
 `capture_web.mjs`, §A.5): `--base` repeated, `<url>`
 the default and `<name>=<url>` a named stack a route picks with its `"base": "<name>"` (a route naming a
@@ -26139,13 +30724,15 @@ half-way, a stop that stops nothing, a capture that crashes, a driver that never
 stack proven stopped) — and the capture itself on
 a synthetic Playwright written into the temp folder (real HTTP to a fixture server, a fake page that fills
 in late): the ready wait, the settle, a fresh context per shot, the four NO-GO shots, the screenshot taken
-again once, a PNG whole or not there, `--lanes 4` against `--lanes 1`, each with a plant that must go red.
-The synthetic run proves no real browser: `selftest --live` runs six checks in one, and without a Python
+again once, a PNG whole or not there, `--lanes 4` against `--lanes 1`, each with a plant that must go red —
+and the piped progress, on a held clock and on one that reads a millisecond as a second (a line per shot, a
+heartbeat, the verdict last; plants: a line after the stop, the run silent again, a heartbeat that outlives the
+capture). The synthetic run proves no real browser: `selftest --live` runs six checks in one, and without a Python
 Playwright they are `NOT RUN (playwright missing)`, counted. **Check:**
 `python3 tools/pb/capture_web.py selftest`.
 
 #### `tools/pb/capture_web.py`
-<!-- pb:file tools/pb/capture_web.py md5:1eb0c4429595 -->
+<!-- pb:file tools/pb/capture_web.py md5:070c85305409 -->
 ~~~~python
 #!/usr/bin/env python3
 """capture_web.py - deterministic captures for web stacks, in Python (PLAYBOOK annex §A.11).
@@ -26165,7 +30752,11 @@ captures and write the same `captions.json`; the selftest runs both on one fixtu
 
 Standard library only here; the browser half imports the Python Playwright the project already has,
 never installed. Every command prints one counts line, failures only when non-zero, then `=== GO ===` /
-`=== NO-GO: <reason> ===` (exit 0 / 1); `--json` for agents.
+`=== NO-GO: <reason> ===` (exit 0 / 1); `--json` for agents. A capture whose stderr is no terminal (an agent's call, a
+log) is never silent (m1_contrat.md §14.3, item 4): on stderr, whole lines, `progress: shot <stem> <ok|FAIL> <duration>
+· <done>/<total> shots · elapsed <duration> · ETA ~<duration>` as each shot ends and `progress: still running <shot |
+phase> · elapsed <duration> · ETA ~<duration>` after 30 s with no line, stopped before the counts line. On a terminal,
+or with --json, nothing more than before.
 
 What this build holds: the flags (parsed strictly - an unknown option or a value flag with no value is
 refused by name, never guessed), `routes.json` read into the list of captures (route x state x language x
@@ -26242,6 +30833,7 @@ NO_FRAME = re.compile(r"Unable to capture screenshot")     # the one screenshot 
 LIVE_CHECKS = 6                       # the checks of `selftest --live`, which need a real browser
 FREEZE = ("*,*::before,*::after{animation:none!important;transition:none!important;"
           "caret-color:transparent!important;scroll-behavior:auto!important}")
+PROGRESS = {"clock": time.monotonic, "poll_s": 1.0, "every_s": 30.0, "stream": None}   # a piped run's clock, looks, silence, stream (None: stderr): the selftest's seams
 TUNE = {"replace": os.replace, "tries": 6, "delay_s": 0.05, "quiet_s": 0.1, "grace_s": 3.0, "poll_s": 0.05}   # the selftest's seams: the replace, retried; the quiet window; the stack's grace and poll
 USAGE = "\n".join([
     "usage: python3 tools/pb/capture_web.py --routes tools/pb/routes.json --base <url> [--base <name>=<url> ...] --out <dir>",
@@ -26290,6 +30882,121 @@ def verdict(a, cmd, counts, fails=(), notes=(), reason=None) -> int:
             print(shown(f"FAIL {f}"))
         print("=== GO ===" if ok else shown(f"=== NO-GO: {why} ==="))
     return 0 if ok else 1
+
+
+def duration_text(s) -> str:
+    """A duration a person reads (m1_contrat.md §14.3, item 3): `<s> s` under a minute (`2.39 s` under ten, `45 s` from
+    ten), `<m> min` from a minute (rounded half up), `<h> h <mm> min` from an hour - verify.py's own formatter."""
+    s = max(0.0, float(s or 0))
+    if s < 59.5:
+        return f"{s:.2f} s" if s < 9.995 else f"{s:.0f} s"
+    m = int(s / 60 + 0.5)
+    return f"{m} min" if m < 60 else f"{m // 60} h {m % 60:02d} min"
+
+
+class Progress:
+    """A capture whose stderr is no terminal is never silent (m1_contrat.md §14.3, item 4): whole plain lines on stderr,
+    never a carriage return - `progress: shot <stem> <ok|FAIL> <duration> · <done>/<total> shots · elapsed <duration> ·
+    ETA ~<duration>` as each shot ends, and `progress: still running <what> · elapsed <duration> · ETA ~<duration>` when
+    nothing was printed for PROGRESS["every_s"], <what> the oldest shot in flight (`+n` the others), else the run's
+    phase; a daemon thread looks every PROGRESS["poll_s"]. The ETA is always a number (item 5): the mean wall time per
+    ended shot x the shots left; before any ended, the time spent so far x the shots left / lanes. `main` stops it
+    before the counts line: `stop` turns it off under its lock, then joins the thread - nothing is written after it.
+    On a terminal, or with --json, QUIET stands in."""
+    piped = True
+
+    def __init__(self, stream, clock=None):
+        self.stream, self.clock = stream, clock or PROGRESS["clock"]
+        self.t0 = self.last = self.clock()
+        self.total, self.done, self.lanes, self.phase = 0, 0, 1, "capture"
+        self.running = {}                                    # stem -> when it began, oldest first
+        self.lock, self.halt, self.thread, self.on = threading.Lock(), threading.Event(), None, True
+
+    def say(self, text) -> bool:
+        with self.lock:
+            if not self.on:
+                return False
+            with contextlib.suppress(OSError, ValueError):
+                self.stream.write(f"progress: {text}\n")
+                self.stream.flush()
+            self.last = self.clock()
+            return True
+
+    def tail(self) -> str:
+        e, left = self.clock() - self.t0, self.total - self.done
+        eta = e / self.done * left if self.done else e * left / self.lanes
+        return f"elapsed {duration_text(e)} · ETA ~{duration_text(eta)}"
+
+    def start(self, total, lanes):
+        self.total, self.lanes = total, lanes
+
+        def look():
+            while not self.halt.wait(PROGRESS["poll_s"]):
+                self.beat()
+        self.thread = threading.Thread(target=look, name="pb-capture-heartbeat", daemon=True)
+        self.thread.start()
+        return self
+
+    def begin(self, stem):
+        with self.lock:
+            self.running[stem] = self.clock()
+
+    def end(self, stem, ok) -> bool:
+        with self.lock:
+            t = self.running.pop(stem, None)
+            self.done += 1
+            took = 0.0 if t is None else self.clock() - t        # a story's shots after a failure never began
+            text = f"shot {stem} {'ok' if ok else 'FAIL'} {duration_text(took)} · {self.done}/{self.total} shots · {self.tail()}"
+        return self.say(text)
+
+    def doing(self) -> str:
+        k = list(self.running)
+        return k[0] + (f" +{len(k) - 1}" if len(k) > 1 else "") if k else self.phase
+
+    def beat(self) -> bool:
+        """One look: the heartbeat when nothing was printed for PROGRESS["every_s"] -> True if it printed."""
+        with self.lock:
+            if not self.on or self.clock() - self.last < PROGRESS["every_s"]:
+                return False
+            text = f"still running {self.doing()} · {self.tail()}"
+        return self.say(text)
+
+    def stop(self):
+        with self.lock:
+            self.on = False
+        self.halt.set()
+        if self.thread is not None and self.thread is not threading.current_thread():
+            self.thread.join(5)
+
+
+class Quiet:
+    """No progress: a terminal, or --json."""
+    piped = on = False
+    phase = ""
+
+    def start(self, total, lanes):
+        return self
+
+    def begin(self, stem):
+        pass
+
+    def end(self, stem, ok):
+        return False
+
+    def beat(self):
+        return False
+
+    def stop(self):
+        pass
+
+
+QUIET = Quiet()
+
+
+def progress_for(a, stream=None):
+    """The capture's progress: a Progress on stderr when stderr is no terminal and --json is not given, else QUIET."""
+    stream = stream or PROGRESS["stream"] or sys.stderr
+    return QUIET if a.json or getattr(stream, "isatty", lambda: False)() else Progress(stream)
 
 
 def write_atomic(path, data: bytes) -> None:
@@ -26702,7 +31409,7 @@ def wait_base(base, want, secs) -> bool:
         time.sleep(TUNE["poll_s"])
 
 
-def owned_stack(boot, task, fn):
+def owned_stack(boot, task, fn, prog=QUIET):
     """--boot-seed: start the manifest's stack, run fn against it, stop it in every case (a failed start and a crash
     included), then the base must go quiet. -> (fn's result or None, failures, notes)."""
     env = dict(os.environ, PB_TASK=task)
@@ -26710,6 +31417,7 @@ def owned_stack(boot, task, fn):
     start, stop = argv_of(boot["start"], "\"boot.start\""), argv_of(boot["stop"], "\"boot.stop\"")
     fails, crash, got = [], None, None
     try:
+        prog.phase = "the stack's start"
         code, why, tail = run_cmd(start, env, secs)
         if code != 0:
             fails.append(f"--boot-seed: the start command {why} - nothing captured" + (f": {tail}" if tail else ""))
@@ -26719,6 +31427,7 @@ def owned_stack(boot, task, fn):
             got = fn()
     except BaseException as e:          # the stop below runs for a refusal, a crash and an interrupt alike
         crash = e
+    prog.phase = "the stack's stop"
     code, why, tail = run_cmd(stop, env, secs)           # every case: a start that failed may have left half a stack
     if code != 0:
         fails.append(f"--boot-seed: the stop command {why}" + (f": {tail}" if tail else ""))
@@ -26935,11 +31644,12 @@ async def snap(page, shot, r, out_dir):
     r["caps"].append(caption_of(shot, m))
 
 
-async def shoot(browser, doc, story, base, out_dir, timeout_ms, r):
+async def shoot(browser, doc, story, base, out_dir, timeout_ms, r, prog=QUIET):
     """One story - the shots of a route x state x language x viewport - in its own context: navigate, settle, the ready
     selector, then its actions in order, a `shot` snapping where it stands and the story's one shot with none at its
     end. A failure is a line in r["fails"] naming the first shot not taken, never a half-written PNG."""
     first, left = story[0], list(story)
+    prog.begin(first["stem"])
     ctx = await open_context(browser, doc, first)
     try:
         if first["lang"]:
@@ -26956,26 +31666,32 @@ async def shoot(browser, doc, story, base, out_dir, timeout_ms, r):
             for act in first["actions"]:
                 if is_shot(act):
                     await snap(page, left[0], r, out_dir)
-                    left.pop(0)
+                    prog.end(left.pop(0)["stem"], True)
+                    if left:
+                        prog.begin(left[0]["stem"])
                 else:
                     await do_action(page, act, timeout_ms)
             if left:
                 await snap(page, left[0], r, out_dir)
-                left.pop(0)
+                prog.end(left.pop(0)["stem"], True)
         finally:
             net.stop()
     except Exception as e:
         r["fails"].append(f"{(left or story)[0]['stem']} at {first['path']}: {(str(e).strip().splitlines() or [type(e).__name__])[0]}")
+        for s in left:
+            prog.end(s["stem"], False)
     finally:
         with contextlib.suppress(Exception):
             await ctx.close()
 
 
-async def capture(a, api, doc, shots, out_dir, bases, timeout_ms, lanes):
+async def capture(a, api, doc, shots, out_dir, bases, timeout_ms, lanes, prog=QUIET):
     """Every story, up to `lanes` (viewport x language) groups at once, each group's stories in order; each group
     keeps its own lists, joined in the groups' order, so captions, failures and notes read the same at any n."""
     async with api.async_playwright() as p:
+        prog.phase = "the browser's launch"
         browser, how = await open_browser(a, p)
+        prog.phase = "capture"
         try:
             out_dir.mkdir(parents=True, exist_ok=True)
             stories, groups = {}, {}
@@ -26989,7 +31705,7 @@ async def capture(a, api, doc, shots, out_dir, bases, timeout_ms, lanes):
             async def lane(group, r):
                 async with gate:
                     for story in group:
-                        await shoot(browser, doc, story, base_for(bases, story[0]), out_dir, timeout_ms, r)
+                        await shoot(browser, doc, story, base_for(bases, story[0]), out_dir, timeout_ms, r, prog)
             await asyncio.gather(*(lane(g, r) for g, r in zip(groups.values(), mine)))
         finally:
             await browser.close()
@@ -27000,8 +31716,9 @@ async def capture(a, api, doc, shots, out_dir, bases, timeout_ms, lanes):
 
 
 # ------------------------------------------------------------------ the capture command
-def run_capture(a) -> int:
-    """The capture command: a refusal raises having written nothing; past its checks a browser opens."""
+def run_capture(a, prog=QUIET) -> int:
+    """The capture command: a refusal raises having written nothing; past its checks a browser opens. `prog` is stopped
+    before the counts line (and by `main` when this raises)."""
     routes = Path(a.routes).resolve() if a.routes else HERE / "routes.json"
     doc = load_manifest(routes)
     if a.boot_seed and a.bases:
@@ -27045,18 +31762,20 @@ def run_capture(a) -> int:
     if api is None:
         raise Refuse(f"{NOT_RUN_PW} - {why}", counts=counts)
     out_dir = Path(a.out).resolve()
+    prog.start(len(shots), int(raw_l))
 
     def run():
-        caps, fails, notes, retried = asyncio.run(capture(a, api, doc, shots, out_dir, bases, int(raw_t), int(raw_l)))
+        caps, fails, notes, retried = asyncio.run(capture(a, api, doc, shots, out_dir, bases, int(raw_t), int(raw_l), prog))
         return caps, fails, notes + write_captions(out_dir, caps), retried
     if a.boot_seed:
-        got, more, note = owned_stack(doc["boot"], task, run)
+        got, more, note = owned_stack(doc["boot"], task, run, prog)
         caps, fails, notes, retried = got or ([], [], [], 0)
         fails, notes = fails + more, notes + note
     else:
         caps, fails, notes, retried = run()
     counts, reason = tally(shots, caps, fails, a.fail_on_overflow)
     counts["retried"] = retried          # last: the four counts before it read as before
+    prog.stop()                          # before the counts line: no progress line after it
     return verdict(a, "capture", counts, fails, notes, reason)
 
 
@@ -27340,7 +32059,7 @@ def selftest_capture(t, tmp, nopw):
     exe = tmp / "chrome-fake"
     exe.write_text("x", encoding="utf-8")
     srv, base = serve({"/": (200, {"has": ["#app", "#menu"], "busy": 0.02}),
-                       "/late": (200, {"has": [], "late": {"#list": 0.06}, "slow": 0.05}), "/about": (200, {"has": ["main"], "wide": True}),
+                       "/late": (200, {"has": [], "late": {"#list": 0.4}, "slow": 0.05}), "/about": (200, {"has": ["main"], "wide": True}),
                        "/blank": (200, {"has": ["#app"], "draw": False}), "/gone": (404, {}), "/none": (200, {"has": []}),
                        "/frame": (200, {"has": ["#app"], "noframe": 1}), "/frame2": (200, {"has": ["#app"], "noframe": 2}),
                        "/closed": (200, {"has": ["#app"], "shotfail": True}),
@@ -27387,6 +32106,7 @@ def selftest_capture(t, tmp, nopw):
         t.check("--lanes 4 against --lanes 1: the same captions.json bytes, the shots really in flight together, and one at a time at 1",
                 code4 == 0 and (o4 / "captions.json").read_bytes() == (o / "captions.json").read_bytes() and api.STATE["max_open"] > 1
                 and (go(man, ["--langs", "fr"])[0], api.STATE["max_open"]) == (0, 1), api.STATE["max_open"])
+        selftest_progress(t, tmp, api, pwdir, exe, base)
         bad = {"routes": [{"id": "ok", "path": "/", "ready": "#app"}, {"id": "gone", "path": "/gone"}, {"id": "none", "path": "/none", "ready": "#nowhere"},
                           {"id": "blank", "path": "/blank", "ready": "#app"}, {"id": "act", "path": "/", "ready": "#app", "actions": [{"click": "#nope"}]}]}
         small = ["--viewports", "800x600", "--timeout-ms", "150"]
@@ -27496,12 +32216,15 @@ def selftest_capture(t, tmp, nopw):
             Path(path).write_bytes(data[:5])
             raise OSError("disk full")
         open_ctx, late = open_context, {"routes": [r for r in man["routes"] if r["id"] == "late"]}
+        clean = go(late, ["--viewports", "390x844"])
+        t.check("the late route's clean run at the default timeout captures at least one PNG, filled in and frozen (zero PNGs never reads as a pass)",
+                clean[0] == 0 and bool(png_marks(clean[2])) and all(m["late"] and m["frozen"] for m in png_marks(clean[2]).values()), clean[1][-200:])
         for name, patch, doc, extra, bug in (
                 ("a capture with no wait on its ready selector: the PNG is taken before the page filled in", dict(ready_wait=gap), late,
                  ["--viewports", "390x844"], lambda r: not all(m["late"] for m in png_marks(r[2]).values())),
                 ("a capture with no settle: a request still in flight when the PNG is taken", dict(settle=gap), plain, small,
                  lambda r: any(m["busy"] for m in png_marks(r[2]).values())),
-                ("a capture that never freezes animations: not frozen in the PNG", dict(freeze=gap), late, small,
+                ("a capture that never freezes animations: not frozen in the PNG", dict(freeze=gap), late, ["--viewports", "390x844"],
                  lambda r: not all(m["frozen"] for m in png_marks(r[2]).values())),
                 ("an overflow never measured: the narrow viewport reads clean", dict(measure=lambda p, s: asyncio.sleep(0, zero)), man,
                  ["--langs", "fr"], lambda r: not any(c["overflow"] for c in r[3])),
@@ -27519,6 +32242,122 @@ def selftest_capture(t, tmp, nopw):
     finally:
         srv.shutdown()
         TUNE["quiet_s"] = 0.1
+
+
+class Rec:
+    """A stream that keeps what it is given, in order, from any thread; never a terminal."""
+
+    def __init__(self):
+        self.text, self.lock = "", threading.Lock()
+
+    def write(self, s):
+        with self.lock:
+            self.text += s
+        return len(s)
+
+    def flush(self):
+        pass
+
+    def isatty(self):
+        return False
+
+    def lines(self):
+        with self.lock:
+            return self.text.splitlines(keepends=True)
+
+
+def selftest_progress(t, tmp, api, pwdir, exe, base):
+    """A piped run is never silent (m1_contrat.md §14.3, item 4): on a held clock, the lines and their numbers; on a fast
+    clock (a millisecond read as a second), whole runs through main - a line per shot, a heartbeat, the verdict last,
+    nothing after it, none with --json; and the plants: a line after the stop, the run silent again, a heartbeat that
+    outlives the capture."""
+    clk = [0.0]
+    hs = Rec()
+    hp = Progress(hs, lambda: clk[0])
+    hp.total, hp.lanes = 4, 2
+    clk[0] = 29.9
+    quiet0 = hp.beat()
+    clk[0] = 31.0
+    beat1 = hp.beat()
+    hp.begin("a__390x844")
+    hp.begin("b__390x844")
+    clk[0] = 40.0
+    hp.end("a__390x844", True)
+    clk[0] = 69.9
+    quiet1 = hp.beat()
+    hp.begin("c__390x844")
+    clk[0] = 71.0
+    hp.beat()
+    hp.end("b__390x844", False)
+    t.check("on a held clock: no heartbeat before 30 s of silence, one after; a line per shot that ends, ok or FAIL, its time, "
+            "the count, elapsed and a numeric ETA",
+            not quiet0 and beat1 and not quiet1 and hs.lines() == [
+                "progress: still running capture · elapsed 31 s · ETA ~1 min\n",              # nothing ended: 31 s x 4 left / 2 lanes
+                "progress: shot a__390x844 ok 9.00 s · 1/4 shots · elapsed 40 s · ETA ~2 min\n",   # 40 s per shot x 3 left
+                "progress: still running b__390x844 +1 · elapsed 1 min · ETA ~4 min\n",       # the oldest in flight, +1; 71 s x 3 left
+                "progress: shot b__390x844 FAIL 40 s · 2/4 shots · elapsed 1 min · ETA ~1 min\n"], hs.lines())
+    hp.stop()
+    clk[0] = 500.0
+    t.plant("a line after the stop: none is written - the heartbeat, a shot, a bare line",
+            [hp.beat(), hp.end("c__390x844", True), hp.say("x")] == [False] * 3 and len(hs.lines()) == 4, hs.lines()[4:])
+
+    man = tmp / "progress.json"
+    man.write_text(json.dumps({"routes": [{"id": "slow", "path": "/late", "ready": "#list"}]}), encoding="utf-8")
+    stems = ("slow__1280x800", "slow__390x844")
+
+    def loud(lines):
+        lines = [x for x in lines if x.startswith("progress")]
+        return (all(sum(x.startswith(f"progress: shot {s} ok ") for x in lines) == 1 for s in stems)
+                and any(re.match(r"progress: still running slow__\d+x\d+ · elapsed \d[^·]* · ETA ~\d", x) for x in lines)
+                and all(re.fullmatch(r"progress: [^\r\n]+\n", x) for x in lines))
+
+    def run(cls, out, extra=()):
+        rec, made, live, real = Rec(), [], [], verdict
+
+        def seen(*args, **kw):                                   # the progress, still on as the verdict prints?
+            live.append(any(m.on for m in made))
+            return real(*args, **kw)
+
+        class Kept(cls):
+            def __init__(self, *args, **kw):
+                super().__init__(*args, **kw)
+                made.append(self)
+        saved = dict(PROGRESS)
+        PROGRESS.update(clock=lambda: time.monotonic() * 1000, poll_s=0.005, stream=rec)
+        api.reset(exes=[str(exe)])
+        try:
+            with patched(Progress=Kept, verdict=seen), contextlib.redirect_stdout(rec):
+                code = main(["--routes", str(man), "--base", base, "--out", str(tmp / out), "--playwright", str(pwdir),
+                             "--browser", str(exe), "--viewports", "1280x800,390x844", *extra])
+            n = len(rec.lines())
+            time.sleep(0.08)
+            return code, rec.lines(), len(rec.lines()) - n, live
+        finally:
+            PROGRESS.update(saved)
+            for m in made:
+                m.on = False
+                m.halt.set()
+
+    code, lines, after, live = run(Progress, "piped")
+    ci = next((i for i, x in enumerate(lines) if x.startswith("capture: declared=2")), -1)
+    t.check("a piped capture through main: a line as each shot ends and a heartbeat naming the shot in flight, whole lines; "
+            "the progress stopped before the verdict prints, the counts line and the verdict last, nothing after them 80 ms (80 s on its clock) on",
+            code == 0 and ci > 0 and loud(lines[:ci]) and not any(x.startswith("progress") for x in lines[ci:])
+            and lines[-1] == "=== GO ===\n" and after == 0 and live == [False], (live, lines))
+    code, lines, _, _ = run(Progress, "piped-json", ["--json"])
+    t.check("--json: one JSON object, no progress line", code == 0 and len(lines) == 1 and json.loads(lines[0])["verdict"] == "GO", lines)
+
+    class Mute(Progress):
+        def say(self, text):
+            return False
+
+    class Outlives(Progress):
+        def stop(self):
+            pass
+    t.plant("the run silent again (every progress line dropped): read silent", not loud(run(Mute, "piped-mute")[1]))
+    code, lines, after, _ = run(Outlives, "piped-outlives")
+    t.plant("a heartbeat that outlives the capture (stop does nothing): a line after the verdict, read",
+            after > 0 or lines[-1].startswith("progress"), lines[-3:])
 
 
 def selftest_stack(t, tmp, api, pwdir, exe):
@@ -27699,13 +32538,14 @@ def flags_differ(mine, theirs) -> list:
 
 
 def call(argv, env=None):
-    """main() in this process: (exit code, what it printed). `env` entries are set for the call, then restored."""
+    """main() in this process: (exit code, what it printed on stdout). `env` entries are set for the call, then
+    restored; its stderr - a piped capture's progress lines, a crash's trace - is its own, never the selftest's."""
     old = {k: os.environ.get(k) for k in (env or {})}
     for k, v in (env or {}).items():
         os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
     buf = io.StringIO()
     try:
-        with contextlib.redirect_stdout(buf):
+        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(io.StringIO()):
             code = main(argv)
     finally:
         for k, v in old.items():
@@ -28045,7 +32885,7 @@ def selftest_body(a, t, tmp, base, dead):
             shown(outside))
     code, text = call(["-h"])
     t.check("-h prints the usage and exits 0", code == 0 and text.startswith("usage: python3 tools/pb/capture_web.py"))
-    child = subprocess.run([sys.executable, str(Path(__file__).resolve()), "--nope", "--json"], capture_output=True, text=True, timeout=60)
+    child = subprocess.run([sys.executable, str(Path(__file__).resolve()), "--nope", "--json"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
     cj = json.loads(child.stdout.strip().splitlines()[-1]) if child.stdout.strip() else {}
     t.check("the command line as a child: an unknown option, --json, exit 1, a NO-GO object naming it",
             child.returncode == 1 and cj.get("verdict") == "NO-GO" and "unknown option --nope" in cj.get("reason", ""), child.stdout)
@@ -28065,7 +32905,7 @@ def selftest_body(a, t, tmp, base, dead):
     for n, (label, extra) in enumerate(FLAG_SETS):
         jout = tmp / f"js{n}"
         p = subprocess.run([node, str(mjs), "--routes", routes, "--base", base, "--out", str(jout), "--playwright", str(tmp)] + extra,
-                           capture_output=True, text=True, timeout=120, cwd=str(tmp))
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120, cwd=str(tmp))
         ran = p.returncode == 0 and (jout / "captions.json").is_file()
         t.check(f"the Node driver ran on the fixture, {label}", ran, (p.stdout + p.stderr)[-300:])
         if not ran:
@@ -28182,7 +33022,7 @@ def selftest_extensions(t, tmp, node, mjs, base, dead):
         flags = ["--base", url_a, "--base", f"adm={url_b}"]
         jout = tmp / "ext-js"
         q = subprocess.run([node, str(mjs), "--routes", str(doc), "--out", str(jout), "--playwright", str(tmp)] + flags,
-                           capture_output=True, text=True, timeout=120, cwd=str(tmp))
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120, cwd=str(tmp))
         t.check("the Node driver ran on the fixture with the three extensions: 8 captures, GO",
                 q.returncode == 0 and "declared=8 · captured=8 · failed=0" in q.stdout, (q.stdout + q.stderr)[-300:])
 
@@ -28215,7 +33055,7 @@ def selftest_extensions(t, tmp, node, mjs, base, dead):
             f.write_text(raw, encoding="utf-8")
             jo, po = tmp / "ext-refused-js", tmp / "ext-refused-py"
             q = subprocess.run([node, str(mjs), "--routes", str(f), "--out", str(jo), "--playwright", str(tmp)] + args,
-                               capture_output=True, text=True, timeout=120, cwd=str(tmp))
+                               capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120, cwd=str(tmp))
             code, text = call(["--routes", str(f), "--out", str(po)] + args, {"PB_TASK": None})
             t.check(f"{what}: both drivers refuse it by name, nothing written",
                     q.returncode == 1 and word in q.stdout and code == 1 and word in text and not jo.exists() and not po.exists(),
@@ -28241,7 +33081,11 @@ def main(argv=None) -> int:
             return selftest(a)
         if a.cmd == "browsers":
             return cmd_browsers(a)
-        return run_capture(a)
+        prog = progress_for(a)
+        try:
+            return run_capture(a, prog)
+        finally:
+            prog.stop()                  # a refusal or a crash: stopped before main prints its verdict
     except Refuse as e:
         return verdict(a, a.cmd, e.counts or {"declared": 0, "captured": 0, "failed": 0}, [], [], str(e))
     except Exception as e:  # a crash is a verdict, with its place, never a trace over the counts line
@@ -28747,16 +33591,16 @@ the one tool of this annex that is no « runnable on every box » (§A.0).
 
 **The selftest** runs a fake binary that speaks stream-json (init, `initialize` answered, a prompt echoed as a result,
 a prompt raising a permission request and waiting for its answer, its own registry entry), each suite in its own temp
-root, socket and registry: 17 checks — a call that is no chat runs unchanged · an agent started in tmux with the
+root, socket and registry: 18 checks — a call that is no chat runs unchanged · an agent started in tmux with the
 caller's pipes relayed · the agent alive after its caller is killed at a pending permission · a rejoin that starts no
 second process · the pending question re-sent to the joiner and answered · a newer caller taking over · a refusal
 naming a live holder · the lock race · `status` · the reaper keeping the agent at a question · `stop` · nothing left
 behind · an agent left before any prompt ended within 10 s · a joiner keeping the agent it found under the lock · a
-caller killed mid-turn leaving the agent held · tmux absent reading `NOT RUN`, never GO — and 10 plants, each a one-text cut of a copy of the tool, each red at
-its own check and only there (≈25 s). **Check:** `python3 tools/pb/reconnect.py selftest`.
+caller killed mid-turn leaving the agent held · tmux absent reading `NOT RUN`, never GO · on Windows (`os.name` set to `nt` in a child, no tmux on its PATH) a named skip, `SKIPPED (nt: …)` then the runner's waiver line `=== NOT RUN (waived on nt: …) ===`, exit 1, counted waived, never a pass, never `tmux missing` (the real `nt` run is owed on the Windows box) — and 11 plants, each a one-text cut of a copy of the tool, each red at
+its own check and only there (≈13 s). **Check:** `python3 tools/pb/reconnect.py selftest`.
 
 #### `tools/pb/reconnect.py`
-<!-- pb:file tools/pb/reconnect.py md5:b3a070c090f0 -->
+<!-- pb:file tools/pb/reconnect.py md5:bc63d8ed45b1 -->
 ~~~~python
 #!/usr/bin/env python3
 """reconnect.py - the editor panel's agent held in tmux, found again after a lost connection.
@@ -28769,6 +33613,7 @@ its own check and only there (≈25 s). **Check:** `python3 tools/pb/reconnect.p
   reconnect.py reap [--idle <s>] [--json] each agent with no caller, idle past <s> ($PB_RECONNECT_IDLE_S, 4 h) and
                                           not mid-turn, ended - an agent at a pending question is kept
   reconnect.py selftest [--json]          a fake binary that speaks stream-json, in a temp folder, its own socket
+                                          (on Windows: a named skip, `NOT RUN (waived on nt: …)`, exit 1 - never GO)
 
 A call that is no chat session (no `--input-format stream-json`) runs the binary unchanged. A chat session starts
 it in tmux on this tool's own socket (`<state>/tmux.sock`, never the default server), its input a FIFO the pane
@@ -29143,6 +33988,16 @@ def verdict(lines, counts, reason=None, as_json=False, data=None):
           "\n".join(lines + [" · ".join(f"{k}: {v}" for k, v in counts.items()), f"=== {word} ==="]))
     return 0 if reason is None else 1
 
+NT_SKIP = "nt: no tmux, flock or /proc; owed on a Windows box"   # Windows has none of the three (M0-D75)
+
+def skipped(why, as_json):
+    """A named skip, never GO and never a failure: the runner's waiver line, exit 1 (the lead, 2026-12-05: « on
+    windows it skips the tmux check »). A POSIX box with no tmux is a box to fix: NOT RUN (tmux missing), NO-GO."""
+    word = f"NOT RUN (waived on {why} - the lead, 2026-12-05)"
+    print(json.dumps({"lines": [f"SKIPPED ({why})"], "counts": {"checks": 0, "skipped": 1}, "verdict": word})
+          if as_json else f"SKIPPED ({why})\nchecks: 0 · skipped: 1\n=== {word} ===")
+    return 1
+
 def row(h, reg):
     pid, c, p = agent(h)[0], read(h / "caller"), pending(h)
     return {"session": (ids(h) or ["?"])[0], "tmux": meta(h).get("tmux"), "pid": pid,
@@ -29173,7 +34028,7 @@ def main(argv):
         os._exit(rc & 0xFF)                # never a shutdown that waits on the pump's stdin (a daemon thread)
     as_json, cmd, rest = "--json" in argv, argv[:1], [a for a in argv[1:] if a != "--json"]
     if cmd == ["selftest"] and not rest:
-        return selftest(as_json)
+        return skipped(NT_SKIP, as_json) if os.name == "nt" else selftest(as_json)
     if cmd == ["status"] and not rest:
         return cmd_status(as_json)
     if cmd == ["stop"] and len(rest) == 1:
@@ -29235,6 +34090,7 @@ PLANTS = [   # (name, the guard's text in the tool, the bug, its own check) - th
     ("unprompted_kept", "if left_early(h) and end_early(h, p):", "if False:", "before any prompt"),
     ("leave_unlocked", "locks.enter_context(session_lock(rid))", "None", "while a newer one joins"),
     ("prompt_unmarked", 'marked = write(h / "prompted", me) or True', "marked = True", "mid-turn"),
+    ("nt_not_skipped", 'skipped(NT_SKIP, as_json) if os.name == "nt" else ', "", "named skip on nt"),
 ]
 
 
@@ -29304,6 +34160,14 @@ def suite(tool, root, strict):
         return [h for h in holds(home) if all(read(h / k) == v for k, v in want.items())]
 
     try:
+        nt = ("import os, runpy, sys; m = runpy.run_path(sys.argv[1]); os.name = 'nt'; "
+              "sys.exit(m['main'](['selftest']))")          # Windows' os.name on this box, its PATH holding no tmux
+        r = subprocess.run([sys.executable, "-c", nt, tool], capture_output=True, text=True, timeout=30,
+                           env={**env, "PATH": str(root)}, stdin=subprocess.DEVNULL)
+        check("on Windows the selftest is a named skip on nt: the runner's waiver line, exit 1 - never GO, never "
+              "NOT RUN (tmux missing)",
+              r.returncode == 1 and f"SKIPPED ({NT_SKIP})" in r.stdout and "=== GO ===" not in r.stdout
+              and re.search(r"^=== NOT RUN \(waived on nt: [^\n]*\) ===$", r.stdout, re.M) and "tmux missing" not in r.stdout)
         r = run(str(fake), "--version")
         check("a call that is no chat session runs the binary unchanged, nothing held",
               r.returncode == 0 and r.stdout.strip() == "fake 1.0" and not home.exists())
@@ -29320,8 +34184,8 @@ def suite(tool, root, strict):
         asked = a.says(lambda m: m.get("request_id") == "perm-1")
         a.p.kill()
         a.p.wait()
-        time.sleep(0.5)
-        check("the agent alive after its caller is killed at a pending permission", asked and live(pid0))
+        gone = until(lambda: not live(pid0), 0.25)    # the agent's end on its input's EOF shows in 0.05 s (measured)
+        check("the agent alive after its caller is killed at a pending permission", asked and not gone and live(pid0))
         b = call(f"--resume={sid}")
         resent = b.says(lambda m: m.get("request_id") == "perm-1")
         check("a rejoin starts no second process: the agent's pid the same before and after",
@@ -29345,7 +34209,8 @@ def suite(tool, root, strict):
         (reg / "other.json").unlink()
         race = {**env, "PB_RECONNECT_RACE_S": "1.5"}
         x, y = call("--resume=raced", e=race), call("--resume=raced", e=race)
-        time.sleep(3.0)
+        until(lambda: any(k.p.poll() is not None for k in (x, y)) and len(held(session="raced")) == 1
+              and len(agents("raced")) == 1)           # the loser out at the window's end, the winner's agent up
         lost = [k for k in (x, y) if k.p.poll() is not None]
         check("the lock race: exactly one of two callers loses, refused naming the holder, one agent started",
               len(lost) == 1 and lost[0].p.returncode == 1 and b"being joined or started by pid" in lost[0].p.stderr.read()
@@ -29397,15 +34262,15 @@ def suite(tool, root, strict):
         g.send(user("SLOW turn"))
         ginit, gsid = g.says(lambda m: m.get("type") == "control_response"), g.sid()
         gpids = agents(gsid)
-        time.sleep(0.5)
+        marked = until(lambda: any((h / "prompted").exists() for h in held() if agent(h)[0] in gpids), 0.5)   # the prompt relayed
         g.p.kill()
         g.p.wait()
-        time.sleep(1.5)                             # the pane's ticks pass while the agent has written nothing
-        mid = bool(gpids) and live(gpids[0])
+        ended = until(lambda: bool(gpids) and not live(gpids[0]), 0.8)   # a pane tick (0.5 s) ends it; shown in 0.45 s
+        mid = bool(gpids) and not ended
         done = until(lambda: any(m.get("result") == "SLOW turn" for h in held() for _, m in events(h)), 5)
-        time.sleep(1.0)
+        ended = until(lambda: bool(gpids) and not live(gpids[0]), 0.6)   # one more tick after the turn
         check("a caller killed mid-turn, before the agent wrote a line of it: the agent held through the turn and after",
-              ginit and mid and done and live(gpids[0]) and f"pid {gpids[0]}" in run("status").stdout)
+              ginit and marked and mid and done and not ended and live(gpids[0]) and f"pid {gpids[0]}" in run("status").stdout)
         run("stop", gsid)
     except Red:
         pass
@@ -29433,18 +34298,19 @@ def selftest(as_json):
     t0 = time.time()
     head, mark, tail = Path(SELF).read_text(encoding="utf-8").partition(SELFTEST_MARK)
     with tempfile.TemporaryDirectory(prefix="rc_") as tmp:
-        real = suite(SELF, Path(tmp) / "clean", strict=False)
         r = subprocess.run([sys.executable, SELF, "selftest"], env={**os.environ, "PATH": tmp},
                            capture_output=True, text=True, timeout=30)
-        real.append(("tmux absent: the selftest reads NOT RUN (tmux missing), never GO",
-                     r.returncode == 1 and "NOT RUN (tmux missing)" in r.stdout))
         cut = {n: head.replace(old, new) for n, old, new, _ in PLANTS if head.count(old) == 1}
 
         def arm(name):                         # each guard cut in a copy of the tool: its suite must go red
             (Path(tmp) / f"{name}.py").write_text(cut[name] + mark + tail, encoding="utf-8")
             return next((n for n, ok in suite(str(Path(tmp) / f"{name}.py"), Path(tmp) / name, True) if not ok), None)
-        with concurrent.futures.ThreadPoolExecutor(max(len(cut), 1)) as pool:   # own root, socket, registry each
+        with concurrent.futures.ThreadPoolExecutor(len(cut) + 1) as pool:   # own root, socket, registry each - the clean run too
+            clean = pool.submit(suite, SELF, Path(tmp) / "clean", False)
             plants = {n: "stale" for n, *_ in PLANTS} | dict(zip(cut, pool.map(arm, cut)))
+            real = clean.result()
+        real.append(("tmux absent: the selftest reads NOT RUN (tmux missing), never GO",
+                     r.returncode == 1 and "NOT RUN (tmux missing)" in r.stdout))
     bad = [n for n, ok in real if not ok]
     own = {n: c is not None and own in c for n, *_, own in PLANTS for c in [plants[n]]}
     lines = [f"FAIL {n}" for n in bad] + [f"PLANT {p} " + ("stayed GREEN: no check saw it" if c is None else "stale: "
@@ -29471,10 +34337,48 @@ if __name__ == "__main__":
   The drift check reads the list of roots of that repository, `tools/adopters.txt` — one absolute
   root per line, a project's root added by the lead from the bootstrap's closing line (§B.2) — and
   its discovery reports a copy under the fleet's folders that no listed root owns.
-  The toolkit is extracted from annex §A and is then the project's own to fix or extend; a fix is
-  written as one ledger row with its planted bug shown red, and travels to the next bump's merge
-  list — a swap re-adds nothing by hand; the census harvests the rows, never copied sideways. Editing a project's copy of this
-  file is a defect whatever the edit says; a rule that lives in one repo is drift, not law.
+  Editing a project's copy of this file is a defect whatever the edit says; a rule that lives in
+  one repo is drift, not law.
+- **A project's copy of an annex tool stays identical — a change to it is a proposal, approved
+  once, carried, checked.** The toolkit is extracted from annex §A (§B.4); a copy under `tools/pb/`
+  equals its `<!-- pb:file … md5:<12> -->` marker in the root's own `PLAYBOOK.md`, CRLF-stripped. It
+  is no longer the project's own to fix or extend, a fix one ledger row re-added by no hand: that
+  reading, and the ledger row that carried a fix to the census, are replaced by this path.
+  (1) **Proposed — by the block that makes the change.** A block that must change an annex tool
+  in its project (a D, a `TR<n>`, any BUILD whose `Deliver:` names the tool) makes the change in
+  the copy, its planted bug shown red as for any change, and in the same edit writes the proposal:
+  the diff `tools/pb/proposals/<block id>.diff` (`git diff` of the tool against its state at the
+  block's start, `diff -u` where no repository exists) and one row in `tools/pb/proposals.md`,
+  under the header `| Block | Tool | md5 | Red shown | What it fixes | Approval | State |`:
+  `| <block id> | tools/pb/<tool> | <md5, 12 characters, CRLF-stripped, of the copy after the change> | <plant> red @ <tree id> | <one line> | asked | open |`.
+  The block asks the lead nothing about the annex: « does the annex move? » has this one answer.
+  (2) **Approved once — at the phase-closing V.** The V puts every `asked` row of its phase to the
+  lead in question calls of up to four (§12), one question per proposal, the options « Carry it into the
+  playbook (Recommended) » and « Revert the copy »; the answer is written into the row's `Approval`
+  cell as `approved <YYYY-MM-DD> « <picked label> » (<V id>)` or `reverted <YYYY-MM-DD> (<V id>)`,
+  the second with a D the V files above itself that restores the copy from the root's marker
+  block and finds another way. A later block never re-asks a row.
+  (3) **Carried — by the next point version's harvest.** The next point version (`<N>.<k+1>`), which
+  the lead opens — the same day where a second project needs the fix (below) — starts with a census
+  of every root's tool copies against the annex each was extracted from: it reads each root's
+  `tools/pb/proposals.md`, each `approved` row a row of its merge list that is never asked again,
+  each row still `asked` put to the lead at the block that rules the list. Its annex blocks port
+  each carried row as logic, never as the file; the roll-out's swap re-syncs every copy; and each
+  project's `TE-V<new>` closes each carried row, its `State` `carried v<new>`. The census's own
+  merge list is the backlog's one approval: a row it rules to carry is approved; one it rules
+  `project-only` stays in its project as an open proposal, written by that project's adoption
+  (§14.3's swap) with an `Approval` of `asked`, its next V asking it.
+  (4) **Checked — in each project and fleet-wide**, against the root's own markers, CRLF-stripped.
+  Per annex file: equal to its marker → `OK`; equal to the `md5` of a row whose `State` is `open` →
+  `PROPOSED <block id>`; else → `DRIFT`; a root whose live plans hold its version's `TE-V` not DONE
+  (the swap not run yet) → `ADOPTION OWED` for every file, never `DRIFT`, until any of its plans,
+  live or closed — a shared toolkit's are its tracks' — holds that `TE-V` or its swap DONE; an annex file the root
+  lacks → `ABSENT`, no NO-GO (a project extracts the tools it uses). In a project:
+  `python3 tools/pb/verify.py copies`, read-only, one line per annex file and a counts line,
+  ending `=== GO ===` or `=== NO-GO: <d> drifted ===`; fleet-wide: `bash tools/check_drift.sh`,
+  under each root's copy row a `tools:` line of the same five counts and one `tool drift` line per
+  `DRIFT`. A copy that differs from its marker with no open proposal is drift — a NO-GO, fixed by
+  restoring the marker's file, never by a quiet edit.
 - **Project law has one home — the plan** (§1): `## Rules` + `m<N>_rules.md` and `## Repo facts`.
   A rule the lead finds themself carrying by hand from one repo's plan into another's is a bump
   signal, and so is a fix to an annex tool that a second project needs: open the bump the same
@@ -29535,7 +34439,7 @@ and is re-sent (above); a cheaper rating or rule
   plan born on the version before (no `TE-V` block: its toolkit came from that version's annex) —
   one block in its place in every live plan of that project that swaps only
   the annex tools the version's §16 entry names as changed (§14.3's tool swap), the project's other tools and their
-  local fixes kept; a project whose tools never ran the pair gets the pair as above; plans in snapshot folders are never touched → a dated tracker delta → `git add -A`,
+  open proposals kept; a project whose tools never ran the pair gets the pair as above; plans in snapshot folders are never touched → a dated tracker delta → `git add -A`,
   one commit, and the push the lead said yes to. **A root with no repository** is written on the
   go, without git, like any other — no pull, commit or push — after each file it will overwrite is
   copied to `<root>/.pb-backup/<date>/` (never deleted by the tool); the run log's git record
@@ -29546,6 +34450,247 @@ and is re-sent (above); a cheaper rating or rule
   the worklist names.
 
 ## §16 Changelog
+
+- **v13.1 — 2026-12-10 — A project's change to an annex tool has one path; the runner's five
+  test-time fixes and the census's merge list in the annex; durations and estimates as people read
+  them; a gate rung per project; a changed check's red arm owed to the phase's V; a workflow inside
+  a task while ultracode is on.**
+  Authored from the lead's rulings of 2026-12-09 (twenty-two answers by the question tool in six
+  calls, then four on the census's merge list), a census of every root's tool copies against the
+  annex each was extracted from, and one project's measured test-time pass. A patch release: its
+  scope is the eleven items below, four quick wins and those rulings, nothing else — anything else
+  that looked like it belonged was filed as a flag for v14, never added (the lead: *"If you find
+  something else that looks like it belongs, file it as a flag for me, do not add it."*).
+  **Ask (verbatim), the lead, 2026-12-09 — items 1 to 7, the request:** *"Create the task that generates the v13.1 upgrade tasks, and write that task so it sits before the TZ task in the queue. ¶ v13.1 is a patch release of this playbook. Its contents are the six items below, nothing else. Do not widen the scope. If you find something else that looks like it belongs, file it as a flag for me, do not add it. ¶ 1. Parallel scratch-copy method. Codify the method for running parallel agent tasks without fast mode: each agent works on a scratch copy of the code, merges back through git, then deletes the scratch copy. It was worked out after v13 froze and never made it in. 2. The "brush it off" rung. An explicit escalation threshold. Below the threshold, an agent, or an orchestrator relaying a sub-agent's question, adapts and moves on instead of escalating. Escalating a non-issue is itself the violation. 3. Human durations. All durations in reports, ETAs and summaries are stated in hours and minutes, seconds if under a minute. Raw seconds for anything above a minute are not a reporting unit. 4. No silent runners. A run that can outlast a few minutes must emit progress as it goes. A runner that prints nothing until a final GO / NO-GO does not ship. 5. Estimates are numbers. An estimate is a point value with its basis stated: what was measured, on what box. If the basis is thin, say so in one line and give the number anyway. No ranges spanning most of a day. 6. Runner/annex drift. Projects carry copies of the §A runner (tools/pb/verify.py) that are supposed to stay verbatim from the annex. [a project]'s M1-TR1a to M1-TR1e (2026-12-08) showed the failure mode: five blocks each stopped to ask me whether the annex moves, I approved "change project copy" five times, and the diffs are now mine to hand-carry back to the annex. Give this a sanctioned path: a defined way for a project-copy runner change to be proposed, approved once, and carried back into the annex, plus a check that no project copy has silently diverged, so blocks stop re-asking the same question and I stop being the merge tool. The full record is in [a project]'s M1-TR1 and M1-TR1a to M1-TR1e task files; read them. 7. The test-time fixes land in the annex. [a project]'s M1-TR1 pass (2026-12-08) measured a claim's red-arm at 16 to 54 minutes and confirmed five causes in the §A runner: the clean arm runs a scope's cases serially; the clean arm re-runs a scope GO on the same bytes because the copy record's key and the pass key disagree; a plant that cannot land is found only after the clean arm finishes; one plants file sits in every scope's key, so one plant's edit invalidates every scope; and --eta prices a red-arm from the wrong basis. M1-TR1a to M1-TR1e fixed all five in [that project]'s copy. v13.1 adopts those fixes into the annex runner itself, so every project gets them, and the upgrade tasks verify each project on the fixed runner. ¶ What I want from you: in this project's usual form, create the task (or task set) whose execution will generate the tasks needed to (a) make these six changes in the playbook itself, producing v13.1, and (b) upgrade and deploy every project currently on v13 to v13.1, including re-syncing project copies of the runner and any other verbatim annex files, and reconciling drift already present. [a project]'s TR1 diffs are the known case; the generated tasks must look for other drift the same way. Every generated task must be runnable by a fresh session without this conversation. ¶ Stop and tell me if any of the six items contradicts v13 as written, if a project's current state makes its upgrade path ambiguous, or if the task set would need a generated section edited by hand."*
+  **The line endings, the second message, and the third, which makes them the eighth item and asks for the quick wins:** *"oh and I almost forgot, we need to fix the problem with the difference between windows and linux, the mangled stuff, you know like \n\r vs \n only in text stuff? Look at the projects to find some occurence of that and report back with the finding before continuing your task"* · *"yes, it said 6 items, I added a 7th one and now add the crlf issue as the 8th. And do a quick look at the projects to see if theres any low hanging fruit that would fit into a .1 update."*
+  **Item 9, three messages, 2026-12-09, a later session:** *"read this. Can you add something to TJ2, id like to be able to choose, for a project, to either use the fable at high agent for gates or the opus at xhigh agent. Depending on the difficulty we could be saving a lot of tokens."* · *"the agent running the bootstrap could propose a recommendation based on the project itself"* · *"and the rating tasks too"*
+  **Item 10, 2026-12-09, a message while the ruling block ran:** *"New item for the playbook, your design to work out: minimize red-arming inside a milestone by deferring it to the end of the milestone. ¶ The problem. A claim's red-arm is the expensive part of verification: M1-TR1 measured 16 to 54 minutes per claim in [a project], and mid-milestone red-arm proofs are fragile evidence, since the next edit to a scope or the runner voids them. We currently pay that cost per claim, all milestone long, for proof that mostly expires. ¶ My starting position, improve it if you can beat it: - Per task, keep the cheap parts: the clean scope runs and the plant landing check (measured: 248 plants land in about 45 s). A plant that cannot land is still caught immediately. - Defer the arms. A task's claim closes as clean-passed with the red-arm recorded as OWED, a first-class state, not a note. - At milestone close, run one consolidated red-arm campaign over every scope whose bytes changed since the last full campaign, on the final tree. The milestone cannot close with any red-arm still owed. - If the end campaign finds a GREEN plant or another failure, file the defect as a D in the usual way; after the fix, re-arm only the affected scopes, using the per-plant invalidation from M1-TR1d. - Price the saving with the runner's own numbers where you can: claims per milestone times the per-claim red-arm cost, against one end campaign. ¶ The risk I already see: a test hole found at the end can span many tasks, so the rework lands late. If your design needs a mid-milestone safety valve (for example, arming only scopes whose plants changed, or a sampled campaign), build it in and say why. ¶ What I want: the mechanism written as a playbook change (states, when a campaign is owed, what blocks a close, what re-arms after a fix), in this project's usual form, as a task I can run. Tell me whether it belongs in v13.1 or the next version and why, but do not add it to the v13.1 task set without my word. ¶ Stop and tell me if deferring breaks an assumption elsewhere in the playbook, for example if any gate other than a milestone close consumes red-arm proof."* — the lead's own *"do not add it to the v13.1 task set without my word"* was given at the ruling below (« v13.1, after M1-T78 »).
+  **Item 11, 2026-12-09, typed after a defect block closed:** *"Can you add a task somewhere so that when ultracode is enabled in claude code the agents can use it if they think itll make their task more efficient, less costly, and or faster in wall clock time. A task that will add that in the playbook update we're doing. Find the best place to put it in the todo tasks."*
+  **The rulings, each a picked label, the recommended option except the four marked (26 answers: 22
+  at the ruling block, 4 on the census's merge list).** At the ruling block — (1) item 6, a
+  project's copy of an annex tool: « Copies stay identical (Recommended) » · (2) item 4, a piped
+  run: « Plain lines on a pipe (Recommended) » · (3) item 5, no record on the box: « Always a number
+  (Recommended) » · (4) item 1, who merges: « Agent merges, never pushes (Recommended) » · (5) the
+  replay of §15: « Skip it, as v13 did (Recommended) » · (6) one root with no repository: « Add it
+  as a root (Recommended) » · (7) the quick wins, all four picked in one answer: « Launcher lock
+  file ignored » · « Swap's backup folder ignored » · « Swap re-reads the docs pages » · « Dry run
+  names 'behind and dirty' » · (8) item 3's reach: « Item 3 everywhere (Recommended) » · (9) item 1,
+  how a parallel agent's fast mode is replaced: « Instead of /fast (Recommended) » · (10) item 1,
+  where the copy lives: « Git worktree beside it (Recommended) » · (11) item 1, which tasks: «
+  Marked sets, disjoint files (Recommended) » · (12) item 1, a merge conflict — **not the
+  recommended option:** « The agent resolves it » · (13) item 9, the recommendation's basis: «
+  Project, then record (Recommended) » · (14) item 9, a `LEAD go` block: « Always Fable 5.2 high
+  (Recommended) » · (15) item 9, when it is re-read: « At every rating task (Recommended) » · (16)
+  item 9, how a flip lands: « A rating pass on your word (Recommended) » · (17) the canonical
+  repository's own gate rung for the phases that built v13.1 — **not the recommended option:** «
+  Opus 5.5 xhigh » (that repository's pick, no rule for a project) · (18) one project's release
+  instruction file — **typed:** *"an agent does it, asking me before doing it so that no one is
+  working on that project"* (a one-off write into one project, no rule for any other) · (19) item
+  10, which version — **not the recommended option:** « v13.1, after M1-T78 » · (20) item 10, a
+  check a task adds: « Still red in its task (Recommended) » · (21) item 10, when the owed arms run:
+  « Each phase-closing V (Recommended) » · (22) item 10, a GREEN plant: « Charge the block
+  (Recommended) ». On the census's merge list (37 rows, each fate ruled) — (23) the eleven Windows
+  fixes, one fix per fault: « Carry in, one fix each (Recommended) » · (24) four diagnostics: «
+  Carry them in (Recommended) » · (25) six runner features: « All six now (Recommended) » · (26)
+  eight rows only a project needs: « Keep all 8 there (Recommended) ». Items 7 and 8 entered on the
+  lead's words, not by a ruling.
+  **Reversals, named (each replaces the passage it names).** (1) Item 6's ruling replaces §15's «
+  then the project's own to fix or extend » and the ledger row that carried a fix to the next major
+  bump's census: a copy stays identical, a change is a proposal, approved once, carried, checked
+  (§15, §C, §B.4, §14.3). (2) Item 4's ruling reverses v13's reading of a pipe (« no line, no
+  carriage return, no heartbeat », DEC-10 (2) of v13's rulings): a piped run prints plain progress
+  lines and a heartbeat (§4 Rule 4, §A.2). (3) Item 5's ruling replaces « `first run` where there is
+  none — never a guess »: an estimate is always a number, its basis named in one line, a thin basis
+  said as such (§4 Rule 4, §A.2). (4) Item 10 narrows two earlier rulings, for a **changed** check
+  alone: v12.3's « Per check, sweep at phase end (Recommended) » (the lead, 2026-10-10) and v13's «
+  the bug proof of a check it added or changed » (the smoke tier): the proof of a check a task
+  **adds** is still shown red in that task; the proof of a check it **changes** is owed to the
+  phase-closing V.
+  **What changed, by item (the passages, in this text):**
+  **1 · the parallel scratch copy (§6, §7, §10, §C, annex §A.7):** several agents at once without
+  fast mode — each in a git worktree beside the project's root, `scratch_<project folder>_<task
+  id>`, branch `scratch/<task id>`, the regenerable folders linked as `scratch_copy.sh` links them;
+  the agent commits on its branch and merges it into the main checkout, resolves a conflict itself
+  and re-runs its claim on the merged tree before it commits the merge (« The agent resolves it »),
+  then removes the worktree and the branch; the push stays the lead's; only a plan-marked `∥ set`
+  with no file in common, started right after a commit gate; a root with no repository cannot use
+  it. The text sets no rule about `/fast`.
+  **2 · the « brush it off » rung (§12, §C):** a test an agent applies alone, after the classes that
+  are always asked (billing, pricing, client-facing and legal or safety calls, an unsettled product
+  fork, a change outside the milestone's scope, persisted data, a deletion, a push, anything
+  destructive or paid, a run over 10 minutes): a cheap-to-reverse default settles it · a fact the
+  disk holds settles it · no answer would change what the block delivers — a yes to one and the
+  agent, or an orchestrator relaying a sub-agent's question, adapts, declares the default in the
+  handoff and carries on; escalating a non-issue is itself the violation.
+  **3 · durations (§4 Rule 4, §14.3, annex §A.2):** every duration a person reads — a report, a
+  handoff, an ETA, a runner's summary or progress line, a budget line — in hours and minutes,
+  seconds under a minute, an ETA with `~`; « plain » keeps v13's sense (not normalized for load);
+  the runner's records stay in seconds. **4 · no silent runner (§4 Rule 4, annex §A.2):** a run
+  whose output is no terminal prints plain `progress:` lines as each scope and each red-arm campaign
+  ends and a `progress: still running` line after 30 s with nothing printed; the counts line and the
+  verdict stay last; a terminal keeps v13's one overwritten line. **5 · an estimate is a number (§4
+  Rule 4, annex §A.2):** `~<duration> — basis: <what was measured> on <box>`, a thin basis
+  `~<duration> — thin basis: <what it is read from> (<why thin>)`, never `first run`, never `ETA ?`,
+  never a range spanning most of a day.
+  **6 · a project's copy of an annex tool (§15, §C, §B.4, §14.3):** proposed by the block that
+  changes it (the diff `tools/pb/proposals/<block id>.diff`, a row in `tools/pb/proposals.md`),
+  approved once by the lead at the phase-closing V (« Carry it into the playbook (Recommended) » · «
+  Revert the copy »), carried by the next point version's census and swap, closed by each project's
+  `TE-V<new>` (`State` `carried v<new>`), checked by `verify.py copies` in a project and
+  `check_drift.sh` fleet-wide (`OK` · `PROPOSED <block id>` · `DRIFT` · `ADOPTION OWED` · `ABSENT`);
+  the census of this version is the backlog's one approval — a row ruled to carry is approved, a row
+  a project alone needs stays there as an open proposal its `TE-V13.1` writes, its next V asking it.
+  A bump's swap never overwrites a proposed build.
+  **7 · the runner's five test-time fixes (annex §A.2):** one project measured a claim's red arm at
+  16 to 54 minutes and five causes in this runner; v13.1 ports their fixes as logic, none of that
+  project's file — a plant that cannot land is found before any arm, and a campaign that ends stops
+  its running arms · the clean copy's record keyed as the pass key is, so a scope's green is not run
+  twice on the same bytes · the clean arm runs the scope's cases at the run's jobs · one plant's
+  edit moves that plant alone, the plants file no longer in every scope's key · `--eta` prices a red
+  arm from its scope's own run and each plant from its own arm. Every project is verified on the
+  fixed runner: the swap's and the pair's Verify quote the 'before' durations — the last complete
+  loop and the slowest `plants` scope's last red arm — from the project's records, and the 'after'
+  ones are the next phase-closing V's forced loop and sweep (§14.3).
+  **8 · line endings (§B.2, §4 Rule 4, §A.0, §A.9):** the standard `.gitattributes` — `* text=auto
+  eol=lf` · `*.cmd text eol=crlf` · `*.bat text eol=crlf` · `*.ps1 text eol=crlf` — written by the
+  bootstrap where a repository exists and added by the swap and the pair, an existing file never
+  rewritten, its missing lines named to the lead; `rung_record.py now` compares the hook's bytes
+  CRLF-stripped; one rule for a project's code that matches text: it reads on a CRLF checkout as on
+  an LF one, its tests on both endings.
+  **9 · the gate rung (§0, §2.1, §11, §B.2, §14.3):** a pick per project between `Fable 5.2, high`
+  and `Opus 5.5, xhigh` for CHECK and PLAN blocks — the `Models:` line keeps one `(gate)` mark; the
+  bootstrap recommends one from the project, one line of basis; every rating task (TB, `TB-V<N>`,
+  `TM<n>`, a `TE-V<N>`'s ladder re-read) reads the record and says `keep` or `flip` with its
+  numbers; a flip only on the lead's word, a `TM<n>` and no new `plan.py` call; a `LEAD go` block
+  rates `Fable 5.2, high` whatever the pick; « never under-power a judgment or honesty gate » read
+  for both rungs.
+  **10 · the arm owed (§C, §0, §2.3, §4 Rule 4, §8, §14.3, annex §A.2, §A.9):** a plant's states,
+  read from the record — `armed` · `moved` · `arm owed` · `GREEN`; a claim lands a changed check's
+  plants and arms none of them, naming them (`arm owed: <n> plant(s) landed, not armed`); each
+  phase-closing V runs `verify.py --redarm --moved` before its commit gate and hands the gate only
+  on a GO sweep and ` · 0 arms owed`, so no push from that gate carries an owed arm, and a gate outside a
+  phase-closing V names the arms owed above its line (read-only); a complete-tier claim refuses
+  while one is owed; a GREEN plant that was owed is charged to the task whose claim left it owed
+  (`"charged"` in the record), that task's first try a miss in `rung_record.py`, its D filed as
+  usual; a plant a task adds is armed in that task as before.
+  **11 · ultracode (§C, §4 Rule 0, Rule 8, §7):** while the harness confirms ultracode on, in a
+  message of its own, an agent may run a workflow inside its one task where it judges the task more
+  efficient, less costly or faster in wall clock, and names which before it starts; solo stays the
+  default; one task, one thread; the type's write lane, the one routine (no sub-agent runs the claim
+  or a red arm), the plan and git, « Run what's yours » and the rung bind every sub-agent; the
+  lead's launch words « you are an orchestrator » stay the only way to run several plan tasks in one
+  session; the handoff carries one `workflow:` line while it is on.
+  **The quick wins (the lead's picks):** QW-1 the launcher's lock file ignored
+  (`tools/pb/.launch.pid.json.lock`, the runner's walk reading it ignored) · QW-2 the swap's backup
+  folder ignored (`.pb-backup/`) · QW-3 the swap's last step re-reads each `docs/agent/` page that
+  teaches a swapped tool and names a passage that contradicts its annex section · QW-4 the dry run of a
+  dirty tree behind its remote reads `pull: behind <n>, dirty <m> — the go will refuse it` on an overlap
+  with the last fetch, `feasible, the dirty paths carried` or `the go may refuse it`, never `feasible`
+  alone. **The census's merge list, as ruled (annex §A):** the launcher's and the runner's teardown of a
+  timed-out command's stack and `stop --same-run`, the Windows selftest fixes (the walk bar counted in
+  calls, the `stat` counter, `PB_SRC_ROOT` as a resolved path, the capture driver's fixtures and output
+  read as UTF-8, the reconnect tool's Windows selftest a named waiver) and the diagnostics a red check
+  now prints (the refused-POST checks, `poll --wait`) · the red arm's clean copy first and alone
+  (`arm_waves`) · `selftest --only <section>[,<section>]` · a plant's `args` · `--case <file>:<line>` ·
+  a scope's `holds` (two scopes on one outside resource never run at once) · the selftest's sections run
+  as a pool of jobs, merged in the serial order — twelve annex blocks, one tool each; the eight rows a
+  project alone needs stay there as open proposals (§15 (3)). **Two edits to the annex made after v13's
+  roll-out, carried with no dated line of their own** (the lead's ruling made this version carry them):
+  the runner's `selftest --shard <k>/<n>` and the annex round trip's reading of a shard set, and the
+  reconnect tool's selftest, its waits read from the event and its clean suite beside its plants.
+  **The tools v13.1 changed (§14.3's tool swap), in this order:** `plan.py`, `verify.py`,
+  `launch.py`, `review_page.py`, `capture_web.mjs`, `status_page.py`, `rung_record.py`,
+  `capture_web.py` and `reconnect.py` — the swap's list, the markers read against the v13 copies'
+  text (`plan.py`'s moved after the list was first written, with the scratch copy's `show --logs-root`);
+  every other annex file is as v13 left it (`scratch_copy.sh`, `content_gate.py`, `switch.mjs`,
+  `plants.py`).
+  **The `13.1` chain (§15 (3), §14.3):** a plan's adoption block is `## <pfx>-TE-V13.1 · PLAYBOOK
+  v13.1 adoption · **PLAN** · <rung> · switch · (AFTER <anchor>)`; a superseded chain's line reads
+  `N/A — superseded by <pfx>-TE-V13.1 (<date> · the lead, 2026-12-09: "v13.1 is a patch release of
+  this playbook")`; a swap block's plan line ends `(tool swap: <the nine tools above>)`; the
+  tracker delta reads `PLAYBOOK v13.1 propagated`; a `TE-V13` not yet run is retargeted in place, a
+  plan on v13 gets `TE-V13.1` and the swap, a plan whose tools never ran v13's pair gets the chain
+  as v13 words it. A `TE-V13.1` also closes each carried row of `tools/pb/proposals.md` and writes
+  each census row ruled project-only as an open proposal.
+  **Loosenings recorded per §15, each on the lead's words above.** (a) **The parallel scratch copy:
+  agents write git for that method alone** — *"Agent merges, never pushes (Recommended)"*,
+  2026-12-09: an agent commits on its branch and merges into the main checkout, never pushes; v13
+  made every git write the lead's. Price named: a merge commit with a wrong conflict resolution
+  lands in the main checkout; the agent's claim is re-run on the merged tree before it commits the
+  merge, and the push, the lead's, is where it is read. (b) **A changed check's red arm is owed to
+  the phase-closing V** — *"v13.1, after M1-T78"*, *"Still red in its task (Recommended)"*, *"Each
+  phase-closing V (Recommended)"*, *"Charge the block (Recommended)"*, 2026-12-09: §8's « red-armed
+  in the same task » now binds a check a task **adds**; a check it **changes** is landed in the task
+  and armed at the V (the rulings it narrows: « Per check, sweep at phase end (Recommended) »,
+  v12.3, and « the bug proof of a check it added or changed », v13). Price named: a changed check's
+  blind spot can live up to a phase before the V's sweep finds it, a D naming the task; priced from
+  one project's record — 24 h 32 min of red arms in a milestone, 14 h 52 min of them in BUILD blocks
+  — the saving is bounded, never measured: the record did not split a check added from one changed.
+  (c) **A workflow inside a task while ultracode is on** — the lead's typed words above, 2026-12-09:
+  §C's and §4 Rule 0's « no sub-agents, no orchestrating » gives way, inside one task, to a workflow
+  the agent judges better. Price named: a workflow's agents spend tokens no claim counts, and
+  whether `rung_record.py`'s cost per block counts them was read from source only (NOT PROVEN), a
+  flag for v14. Item 11's limits leave a trace in the handoff's `workflow:` line (rung and acts, read
+  from the transcripts), not in a runner's record. Where a tool must read them — annex L-21 reads a
+  sub-agent whose prompt names a block as that block's session, « the spawning session's main loop
+  left out », which misreads a workflow inside a task: the task's own rung and cost would be
+  replaced by its sub-agent's, and a sub-agent naming no block joins none — that is a tool D for
+  M1-TA3b to measure; the annex is not edited by this entry.
+  **The replay of §15 is waived** — *"Skip it, as v13 did (Recommended)"*, 2026-12-09 — and items 2
+  to 5, which change what agents do per task and have no measured effect yet, enter as trials, each
+  with a keep test read at v14. Declared here, cheap to reverse: the lead's rows give no keep test
+  for them, they are written with this entry.
+  **Trials — each kept at v14 only if its keep test holds:**
+  - the « brush it off » rung (item 2) — over the blocks run under it, the questions to the lead and
+    the BLOCKED turns per task are no higher than under v13, and no D block names an
+    adapted-and-moved-on non-issue as its cause.
+  - durations in hours and minutes (item 3) — the window's handoffs and reports hold no duration
+    above a minute written in raw seconds, read by a search of them.
+  - no silent runner (item 4) — the log of each complete loop run on a pipe in the window holds its
+    `progress:` lines, and no handoff names a run that printed nothing for more than a minute.
+  - an estimate is a number (item 5) — of the estimate lines handed in the window, at least 70 %
+    fall within a factor of two of the run's recorded duration, and none reads `first run` or `ETA
+    ?`.
+  - the arm owed (item 10) — kept if, over the phases run under it, (a) the claim arm time deferred
+    (each owed plant priced at its own last arm) exceeds the time the phase-closing Vs spent arming
+    owed plants plus the wall time of the D blocks GREEN owed plants caused, and (b) no owed arm
+    reached a push from a phase-closing V's gate, and every other commit gate named the arms owed above its line; falsified otherwise, reverted to v13's per-claim arm. `verify.py report` prints
+    the numbers on one line: `arms: added <a> · owed <o> (deferred ~<duration>) · swept <s> · GREEN
+    charged <g>`.
+  - the workflow inside a task (item 11) — kept if, over the blocks that ran a workflow, (a) D
+    blocks per block `Caused by:` them are no more than for the blocks run solo, and (b) of the
+    blocks that named a gain, at least half show it in the record — wall clock from the task's start
+    and close stamps, cost from `rung_record.py`, and (c) no `workflow:` line shows a limit broken
+    — a suite, the claim or a red arm, a plan edit or a git write by a sub-agent, a rung costlier
+    than the task's; falsified otherwise, reverted to v13's « no sub-agents ». Read from the
+    `workflow:` lines of the handoffs, their `rung` and `ran` fields.
+  **The trials carried from v13 are unchanged** (the smoke tier, the bootstrap's root list, the
+  handoff's session name, a plan written to its next gate, the test floor read and not typed, the
+  killing test first, the budget stated in plain hours and minutes — v13 said seconds, item 3 now
+  says hours and minutes —, the marked measuring re-runs, `NOT RUN` with its fix, one block filing
+  the remarks, the ignore lines from the folder's first day, and the replay before adopting, carried
+  again into v14).
+  **Ratified for every project at the bump — a project's `TE-V13.1` applies these, never asks
+  again:** all of the `v13` entry's list below — the smoke tier and the forced complete loop at the
+  V, or at the last task of a plan with no V · the one record of passes and the whole-tree key · the
+  one-line commit gate and the shell rule · a blocking defect filed above its finder · the model
+  check once · the rating pass without a flag count and the 20-block class move · the 4,000-line
+  close · one adoption block per plan · a function plant with no `targets` armed, its reach recorded
+  at its first arm — and v13.1's, on the lead's asks and answers above, 2026-12-09: a project's copy
+  of an annex tool kept identical and its proposal path · the threshold below which an agent adapts
+  and moves on · durations in hours and minutes · no silent runner on a pipe · an estimate a number
+  with its basis · the standard `.gitattributes` and the four quick wins · the gate rung a
+  per-project pick, `LEAD go` blocks on `Fable 5.2, high` whatever the pick, the rung re-read at
+  every rating task · the arm owed, with the loosening recorded above · the parallel scratch copy
+  and its one git grant · the workflow inside a task while ultracode is on. The `13` entry's ledger
+  row for a tool fix is replaced by item 6's path and is not applied.
+  **The adoption's and the swap's Verify, on the fixed runner (item 7, §14.3):** an adoption quotes the
+  'before' durations — its last complete loop and its slowest `plants` scope's last red arm — from its own
+  records, each with its date, and closes DONE; the 'after' ones are its next phase-closing V's forced
+  loop and sweep (the lead's ruling at M1-V8), so nothing runs twice.
+  **A fix after this roll-out keeps this version:** one line here, `v13.1 · <date> · text <hash> —
+  <what changed>`, the hash that of the text the fix replaces, as the drift check read it before the
+  fix (§15), and a re-send the same day.
 
 - **v13 — 2026-11-27 — Nothing green runs twice: a smoke test per task, the complete testing at the V; one command line per block; the fleet's own tool fixes harvested.**
   Authored from one evidence note per unit active since 2026-09-25, a fleet metrics table, a census of

@@ -536,6 +536,8 @@ physics forks and the dependency table at M0-TC (m0_contrat.md §0.2, reports/co
 | M0-D254 | BUILD | After its white-dwarf ending the Sun-like's readout steps back to «Supergiant: iron core · failed star · 53.6 billion years» as the remnant splits in two | AFTER M0-D253 | DONE (2026-12-11 12:27, started 12:03) |
 | M0-D255 | BUILD | Edits while paused show nothing and keep at most 8 frames — apply them at once, time frozen | AFTER M0-D254 | DONE (2026-12-11 12:47, started 12:28) |
 | M0-D256 | BUILD | A pollutant sinking into the centre ages the star — iron painted beside a Sun-like leapt its age 467 million → 6.38 billion years — the clock counts burned fuel | AFTER M0-D255 | DONE (2026-12-11 13:33) |
+| M0-TE-V13.1 | PLAN | PLAYBOOK v13.1 adoption | AFTER M0-D256 | TODO |
+| M0-TH-adopt-c | BUILD | Adopt the toolkit — the tools v13.1 changed | AFTER M0-TE-V13.1 | TODO |
 | M0-D258 | BUILD | `desktop`'s plant `world-not-drawn` no longer applies — M0-D251's world border sits right after `painter.image(…)`, the line its hunk replaces — so the manifest refuses it and `verify.py list` reads NO-GO | AFTER M0-D256 | TODO |
 | M0-D257 | BUILD | The readout's kelvins: «the Sun's centre» pinned to T_H, not to the Sun-like's core, and a scale that grows to 1.29 trillion K above T_Si — re-anchor at X_H,c = 0.35, cap above T_Si | AFTER M0-D256 | TODO |
 | M0-TW | LEAD walk + CHECK | The user gate: the lead walks a star's life | AFTER the push that follows M0-V17 and M0-TD | BLOCKED |
@@ -543,7 +545,7 @@ physics forks and the dependency table at M0-TC (m0_contrat.md §0.2, reports/co
 | M0-TZ | PLAN | The next plan, M1 | LAST | TODO |
 
 ## Rules
-PLAYBOOK.md v13 + the instruction file bind every agent. The Rules paragraph (header budget, full-loop budget, OPT modules, grants, derogations, sizing bar, E blocks, gates to builds, what a capture cannot show) moved byte for byte to m0_rules.md § The Rules paragraph (M0-TC13). Header budget: 600 / 60.
+PLAYBOOK.md v13.1 + the instruction file bind every agent. The Rules paragraph (header budget, full-loop budget, OPT modules, grants, derogations, sizing bar, E blocks, gates to builds, what a capture cannot show) moved byte for byte to m0_rules.md § The Rules paragraph (M0-TC13). Header budget: 600 / 60.
 
 | # | Rule (one line — the annex carries the text) |
 |---|---|
@@ -3457,6 +3459,174 @@ Ordering note (the lead, 2026-11-25, at M0-D210: «perfect lets do that, you hav
   3. `python3 tools/pb/verify.py --redarm age_clock --task M0-D256` [NOT RUN — for the task] · Pass: the new plant RED · Fail: green
 - Done when: Verify 1–3 and the claim; walk 2 drops iron into a Sun-like and reads its age
 - Handoff: The clock counts burned fuel: a fuel stage's Δφ per frame is the fall of X_f,c (floored at 10⁻³) bounded by the reactions' spending of it at c × Δt (the larger of the frame's two ends); the tracker gains Object::spend_c (Σ_r share ω_r, no ladder gate, ÷ the burn clock k); the dump carries x_last/spend_last, an old one reads them off φ. Contract §0.5 [M0-D256] (the design «fall bounded by the reactions' spending» declared), §1.10.4 and §5.4 in place, Superseded mirror. G-AGE: an iron case (scenes/age_iron.json, Sun-like, 7,000 steps; age 3 → 4 cases) and plant age-burn-unbounded (also on age_clock); phi-unclamped and age-unclamped-unit re-cut (both clamps), since Δφ < 0 can't arise now; objects' centre-burning-* re-cut (my lines); age_clock 17 → 20, objects 33. Measured on laserax-ai's RTX 5090: iron case PASS (X_H,c −0.204, worst 5.4 × the visit's median, 363 s), RED by hand under the plant (1,340 ×); age_clock, objects, build, classify GO; --redarm age_clock 2/2, objects 12/12 RED. NOT RUN, owed to the lead's terminal: the full age scope (Sun-like ≈ 65 min here; its MS share can only fall, window margin ≈ 0.13e10) and the claim, which red-arms age's 3 plants over whole lives (stopped at 600 s, nothing left applied: logs/M0-D256.claim.log). Findings: the Sun-like's pre-ignition collapsing visit read 10.2 × its median at step 288 under one-step chunks — not filed (§5.4 grades no Sun-like jump; the iron case grades from main_sequence); desktop plant world-not-drawn stale since M0-D251 → filed M0-D258. Detail: tasks/M0-D256.md. model=claude-opus-5-5 level=high. Next: M0-D258.
+
+## M0-TE-V13.1 · PLAYBOOK v13.1 adoption · **PLAN** · Fable 5.2, high · switch · (AFTER M0-D256)
+- Status: TODO
+- Ask (verbatim): "v13.1 is a patch release of this playbook. Its contents are the six items below, nothing else. Do not widen the scope." · "yes, it said 6 items, I added a 7th one and now add the crlf issue as the 8th. And do a quick look at the projects to see if theres any low hanging fruit that would fit into a .1 update." · "id like to be able to choose, for a project, to either use the fable at high agent for gates or the opus at xhigh agent" · "minimize red-arming inside a milestone by deferring it to the end of the milestone" · "when ultracode is enabled in claude code the agents can use it if they think itll make their task more efficient, less costly, and or faster in wall clock time" — the lead, 2026-12-09 · "Copies stay identical (Recommended)" · "Plain lines on a pipe (Recommended)" · "Always a number (Recommended)" · "Agent merges, never pushes (Recommended)" · "Item 3 everywhere (Recommended)" · "Skip it, as v13 did (Recommended)" · "Add it as a root (Recommended)" · "v13.1, after M1-T78" — the lead, 2026-12-09, on how a project's copy of an annex tool is changed, a piped run, an estimate with no record, the parallel scratch copy, durations, the replay, the one root with no repository and where the arm owed goes (M1-TJ2 in the canonical repository)
+- Read: this file (whole — the one sanctioned end-to-end read) + PLAYBOOK.md §16's entries this
+  block applies (its STRUCTURAL Deliver, first line) and the sections they name + tasks/local_law_extract_v13.1.md (when the bump moved law) + milestones.md (this
+  milestone's row and the bump's delta line) + annex §A's section texts (the source is the
+  TH-adopt pair's read)
+- Deliver — STRUCTURAL, self-applied, for every §16 entry newer than the version of the plan's
+  last DONE `TE-V<k>`, in the plan or its archives — never the Rules' version line, which the
+  bump renamed before this block runs (§15 (3)); a plan whose other `TE-V` blocks are none DONE
+  applies every entry from the oldest one's version on (that chain never ran); a plan with no
+  other `TE-V` block, the entries newer than the version its Rules named before the bump (a
+  Rules line reading v13.1 named the version before it) — oldest first (a plan on v11 adopting v12.1
+  applies v12's entry, then v12.1's): local
+  law filed into Repo facts / Hazards / Rules + annex
+  (nothing dropped; a line the playbook now states becomes "now PLAYBOOK §x") · the
+  Changes-by-asking line in the header · no live file claims the old version as its law —
+  history lines keep theirs (§15 (3)): the Rules' version line and every live reference renamed,
+  archives, closed blocks, Superseded and handoffs left as written → Verify 1 · every open block's
+  Status in §3.3's shapes, its first line `- Status:` → Verify 2 · the header's `Models:` line
+  the ladder (§0) — the agent probed (§B.3), its model pages read on the day, the lead's rungs as
+  this block's `Ask` or `Carried flags:` carry them, else one question in the call below, the
+  probe's reading recommended — and every open block rated by §0's rubric, a role word (§3.2)
+  converted, the register's `Model ratings:` line written and the Counters' `TM=0` beside it
+  where the line has no `TM=` (a rating pass's `append` refuses without it); past ~15 open blocks, a rating pass
+  (§0) filed to run next does the rating instead · the gate rung re-read against the record (§0),
+  its `Gate rung: keep | flip to … — basis: …` line (§0's form) in this block's record, a flip
+  put to the lead in the call below, never applied silently → Verify 2 · where the ladder's agent is Claude
+  Code, the switch wired (§B.3): its hook line in `.claude/settings.json`, every other key kept,
+  an older switch's hook line replaced and its `.claude/skills/pb-*` deleted — the bump's roll-out
+  writes them first where the lead's go covers the folder, this block writes what is missing; the
+  file itself is the TH-adopt pair's (an annex tool); any ladder rung its `RUNGS` lacks and the
+  machine's install, when `rung_record.py now` reads `plugin=missing`, named to the lead in the
+  handoff, both read from `now` once the swap has extracted it, else `NOT RUN (before the swap)`
+  (the roll-out's chain headings already carry ` · switch` where the plan's own ladder is on
+  Claude Code) — and on the adoption that first brings the switch ` · switch` after every open block's
+  rating, a later one keeping each segment as it finds it (§3.2) → none — no check reads them yet
+  · an open block whose id
+  v13.1's letters type otherwise keeps its kind: a Repo facts line in §0's `Kind kept:` form,
+  that type in its tag beside the old word (closed blocks untouched, E8) · Pipeline state a
+  register of pointers · closed blocks stubbed · `logs/ reports/ tasks/ images/` exist → Verify 2
+  · the `M0-TB-V13.1` filed when the version changed the sizing rules (§2.1), its re-run that
+  block's · the toolkit left to the TH-adopt pair after this block, when the chain holds one — a
+  PLAN block writes no tool · each row of `tools/pb/proposals.md` whose fix the applied §16 entry
+  carries into the annex closed, its `State` `carried v13.1` (§15 (3)) → none — `verify.py copies`
+  reads it (§15 (4)) · this block's record, `tasks/M0-TE-V13.1.md`: each §16 entry
+  applied and what it moved, the counts, written last → Verify 1.
+- Deliver — BEHAVIOUR-CHANGING, put to the lead in blocks of ≤4, never silently applied: each
+  rule of v13.1 — and of v13, v12.3, v12.2, v12.1 and v12 first, where the STRUCTURAL Deliver above applies their
+  entries too (this plan's last DONE adoption older than `TE-V13`), never read from the Rules' version line —
+  that widens or narrows a grant, adds a task type to a live pipeline, or changes a block's type or
+  model, read from §16's entries — one line each, recommendation first; never the items of their
+  "Ratified for every project" lines — the block types (BUILD · CHECK · PLAN · MOVE, the old words
+  read as aliases), the rating and its rubric, the rating pass without a flag count and the 20-block
+  class move, a D's filer rating it, point versions and the tool swap, the cheapest rung that fits, the
+  escalation, the record, no step up on a guess, the compaction's margin, the heading grepped first and
+  the switch, the task's own start, the claim record, the red-arm proof, the smoke tier and the complete
+  loop at the V, the one record of passes and the whole-tree key, the one-line commit gate and the shell
+  rule, a blocking defect filed above its finder, the model check once, the 4,000-line close, one
+  adoption block per plan; v13's ledger row for a tool fix is replaced at v13.1 by item 6's path and is not
+  applied; at v13.1 the project's copy of an annex tool kept identical and its proposal path, the
+  threshold below which an agent adapts and moves on, durations in hours and minutes, no silent runner,
+  an estimate a number with its basis, the standard `.gitattributes`, the four quick wins, the gate
+  rung's pick and the arm owed, the parallel scratch copy with its one git grant, and the workflow inside
+  a task while ultracode is on: the lead ratified them for every project at each bump
+  (v12: 2026-09-26, M0-TJ1; v12.1: 2026-10-01, M0-TJ2; v12.2: 2026-10-05, M0-TJ3; v12.3: 2026-10-10, M0-TJ4
+  and M0-R7; v13: 2026-11-27, M1-TJ1; v13.1: 2026-12-09, M1-TJ2 — in the canonical repository). A change any applied §16 entry
+  records as ratified for every project at the bump is applied, never asked again.
+- Verify:
+  1. the copy's version line and this plan's Rules, both v13.1, and this block's own record
+     ~~~bash
+     python3 -c "import os,re,sys;V=sys.argv[2];R=sys.argv[3];c=[p for p in ('PLAYBOOK.md','../PLAYBOOK.md','../../PLAYBOOK.md','../../../PLAYBOOK.md') if os.path.isfile(p)][:1];v=re.findall(r'^\*\*Version: (\d+(?:\.\d+)*)',open(c[0],encoding='utf-8').read(),re.M)[:1] if c else [];m=re.search(r'^## Rules(.*?)^##? ',open(sys.argv[1],encoding='utf-8').read(),re.M|re.S);r=re.findall(r'PLAYBOOK(?:\.md)?[^\n]{0,40}?\bv(\d+(?:\.\d+)*)\b',m.group(1) if m else '')[:1];k=os.path.isfile(R) and os.path.getsize(R)>0;ok=v==[V]==r and k;print('copy:',*c or ['none'],'- its version:',*v or '?','- the Rules name:',*r or ['?' if m else 'no ## Rules section'],'- its record:',R,'present' if k else 'missing or empty');print('=== GO ===' if ok else '=== NO-GO: the copy and the Rules must both say v'+V+', and the record '+R+' must exist ===');sys.exit(0 if ok else 1)" milestones/m0/m0_implementation_plan.md 13.1 milestones/m0/tasks/M0-TE-V13.1.md
+     ~~~
+     Pass: GO — the copy (here or up to three folders up) and the Rules' first version, both v13.1,
+     and `tasks/M0-TE-V13.1.md`, the record the Handoff line names, present and not empty.
+     Fail: NO-GO — either names another version (`12` is not `12.1`), or none (the Rules' line:
+     §14.1's first), or the record is missing or empty. The roll-out writes the copy and renames the
+     Rules' line itself (§15 (3)), so a check of those two alone reads GO before the block has run;
+     the record is what only the block writes, so write it last.
+  2. the project's own plan lint — the statuses and the Flow with it
+     ~~~bash
+     python3 tools/pb/plan.py lint --plan milestones/m0/m0_implementation_plan.md
+     ~~~
+     Pass: GO (a build that takes `--plan` first answers a usage error: `plan.py --plan … lint`);
+     `NOT RUN (no plan.py before TH-adopt)` where no `tools/pb/plan.py` sits here or up to three
+     folders up — the pair brings the annex's.
+     Fail: NO-GO — each finding on an open block fixed, the run repeated.
+  Drift is the canonical repository's check (§15 (4)), never run here.
+- Adversarial: a structural pass that changes a Deliver's meaning or drops a fact — diff every
+  moved block byte-for-byte, report the count.
+- Handoff: ≤8 lines inline, the `workflow:` line (§4 Rule 0) among them while ultracode is on · full record → tasks/M0-TE-V13.1.md · Next: M0-TH-adopt-c
+
+## M0-TH-adopt-c · Adopt the toolkit — the tools v13.1 changed · **BUILD** · Opus 5.5, high · switch · (AFTER M0-TE-V13.1)
+- Status: TODO
+- Read: this file (rules + this task) + PLAYBOOK.md §16's v13.1 entry + annex §A's sections of the
+  tools it names + those tools in the project's tools/pb/ + tools/pb/proposals.md + the
+  `docs/agent/` pages that teach those tools
+- Deliver: annex §A extracted into a temp folder and each changed tool's selftest run there →
+  Verify 1, 2 · before the swap, `python3 tools/pb/verify.py list` over every manifest the
+  project runs, with its own build — its `tools/pb/verify.json` and each track's `verify.json`
+  under `tools/pb/tracks/`, with the `--manifest` and `--root` its Repo facts use — each counts
+  line kept in tasks/M0-TH-adopt-c.md → Verify 3 · also before the swap, no run: the two 'before'
+  durations read from the project's own records, as `python3 tools/pb/verify.py report` prints them
+  — its last complete loop, and the last red arm of its slowest `plants` scope (the scope its
+  complete loop's record shows slowest among those that hold plants) — each in §4 Rule 4's form with
+  its record's date, `none in the records` named where there is none, kept in
+  tasks/M0-TH-adopt-c.md → Verify 7 · each changed tool replaced by its annex
+  build — the project's build, where it differs from the annex's, copied to
+  `<root>/.pb-backup/<date>/` first and the difference kept in tasks/M0-TH-adopt-c.md; a
+  tool whose census row (§15 (3)) is ruled `project-only`, or whose copy already matches an
+  `open` row of `tools/pb/proposals.md`, is not replaced: its build stays in the copy as its
+  open proposal, written here when the row is not yet there — the diff in
+  `tools/pb/proposals/M0-TH-adopt-c.diff` and its row in `tools/pb/proposals.md`, `Approval`
+  `asked`, `State` `open` — never overwritten by the annex's file → Verify 2 · each scope newly
+  `NOT RUN` under the swapped runner: a key its own line names under another spelling renamed in
+  the manifest, any other refused form — a key, a plant form, a `parse` kind, an `expected`
+  shape — named in tasks/M0-TH-adopt-c.md and one D (§5) right after this block, its scopes
+  listed in it, the manifest rewrite the project's and never this block's, and the
+  plants gone stale on a replaced tool together one more D → Verify 3 · a tool new to the
+  project given its `tools_selftest` case in the project's `verify.json` → Verify 2 · the
+  manifest re-read, each line the swapped `verify.py list` prints answered in
+  tasks/M0-TH-adopt-c.md: the function plants with no recorded reach (each arms once,
+  nothing to write), each `rerun: true` scope marked `outside: true` where it reads outside the
+  tree and else left with its reason, each `tree_extra` file some scopes hold and others load
+  named in those scopes' `paths` and else left with its reason → Verify 3 · every other tool, its
+  open proposals and every other manifest line kept, byte for byte → none — nothing else is
+  written · the standard `.gitattributes` where a repository exists and none is there —
+  `* text=auto eol=lf` · `*.cmd text eol=crlf` · `*.bat text eol=crlf` · `*.ps1 text eol=crlf`
+  (§B.2's step 3) — an existing `.gitattributes` never rewritten, its missing lines named to
+  the lead; what `git ls-files --eol` lists with `i/crlf` or `i/mixed` in its index
+  column (read-only), the files a next checkout would re-end, named in tasks/M0-TH-adopt-c.md and the re-adding left to the project's agent,
+  asked, never run by this block → Verify 5 · the `.gitignore` lines `.pb-backup/` and
+  `tools/pb/.launch.pid.json.lock` where a repository exists and the line is missing, none
+  with no repository → Verify 5 · this plan GO under the swapped lint → Verify 4 · the last
+  step, after every other: each `docs/agent/` page that teaches a tool this block swapped,
+  re-read against that tool's annex section, and any passage that contradicts it named in
+  tasks/M0-TH-adopt-c.md with its page and line — a page the project's, never rewritten by
+  this block → Verify 6.
+- Verify:
+  1. §B.4's one line, the project's copy of PLAYBOOK.md first, the temp folder second ·
+     Pass: GO, `refused: 0` · Fail: NO-GO.
+  2. each swapped tool's `selftest`, the swapped file in place (`python3 tools/pb/plan.py
+     selftest` for the plan tool) · Pass: GO each · Fail: a NO-GO.
+  3. the same `python3 tools/pb/verify.py list` calls as before the swap, the swapped build ·
+     Pass: each manifest's `runnable` count as before the swap, every scope newly `NOT RUN`
+     renamed or holding its D (the counts before and after in the handoff), and each `rerun`
+     and `tree_extra` line answered in tasks/M0-TH-adopt-c.md · Fail: a scope newly
+     `NOT RUN`, renamed by no spelling the runner's line names and holding no D, or a line
+     unanswered — the counts compared, never `list`'s verdict (GO while one scope runs); a scope
+     `NOT RUN` before the swap for its own reason (bound to another box) counts as before.
+  4. `python3 tools/pb/plan.py lint --plan milestones/m0/m0_implementation_plan.md` ·
+     Pass: GO · Fail: NO-GO — each finding on an open block fixed, the run repeated.
+  5. Where a repository exists, `git check-ignore .pb-backup/x tools/pb/.launch.pid.json.lock`
+     · Pass: both paths printed, and the four `.gitattributes` lines each read in the file, or the lines an
+     existing file lacks named to the lead in the handoff; with no repository, `NOT RUN (no
+     repository)`, named in the handoff · Fail: a path not printed, or a line neither present nor named.
+  6. the `docs/agent/` pages re-read · Pass: each page that teaches a swapped tool listed in
+     tasks/M0-TH-adopt-c.md, `no contradiction` or each passage named with its line ·
+     Fail: a page not read.
+  7. `python3 tools/pb/verify.py report` (read-only, no run) · Pass: GO, the two 'before'
+     durations — the last complete loop and the slowest `plants` scope's last red arm — quoted in the
+     handoff in §4 Rule 4's form, each with its record's date (`none in the records`, or `NOT RUN
+     (no scope holds a plant)` for the red arm, named where there is none), and the two 'after'
+     durations named owed to the project's next phase-closing V, its forced loop and its sweep (item 7
+     of v13.1: every project verified on the fixed runner, §14.3), the task closing DONE with them
+     owed · Fail: a 'before' duration quoted with no record date, or a timed run left in this task.
+- Handoff: <placeholder>
 
 ## M0-D258 · `desktop`'s plant `world-not-drawn` no longer applies — M0-D251's world border sits right after `painter.image(…)`, the line its hunk replaces — so the manifest refuses it and `verify.py list` reads NO-GO · **BUILD** · Sonnet 5.5, medium · switch · (AFTER M0-D256; filed by M0-D256)
 - Status: TODO
