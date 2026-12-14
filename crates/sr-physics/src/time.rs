@@ -5,6 +5,8 @@
 
 use std::collections::VecDeque;
 
+use crate::observe::{Object, GROUP_N};
+
 /// §1.8.2's ladder, each rung with its label as written (§4.12).
 pub const LADDER: [(f64, &str); 9] = [
     (0.1, "0.1"),
@@ -407,6 +409,44 @@ impl TimeControl {
     }
 }
 
+/// The id a cut no object claims is booked under: the Tracker's ids start at 1 and are never reused (§1.9.2).
+const UNCLAIMED: u32 = u32::MAX;
+
+/// The latch's iron cuts, booked once per star (§0.5 [M0-D265]; the lead, 2026-12-13: «Once per star (Recommended)»). The
+/// GPU's flag names no cell, so a cut belongs to the objects the Tracker saw absorb power into N_Fe over the cut frame
+/// (L_N < 0, §1.9.2 — P6 books N_Fe's heat where it sets the flag) — else, for the sink P3 formed, to the objects holding a
+/// sink — else to no object, booked once as one more star's. A cut slows the game only when it belongs to an object no
+/// earlier cut did; a core collapse and a supernova are the Tracker's own events and never pass through here.
+#[derive(Clone, Debug, Default)]
+pub struct IronCuts {
+    cut: Vec<u32>,
+}
+
+impl IronCuts {
+    pub fn new() -> IronCuts {
+        IronCuts::default()
+    }
+
+    /// Whether the cut of a frame after which the Tracker reads `objects` slows the game; books every object it belongs to.
+    pub fn book(&mut self, objects: &[Object]) -> bool {
+        let mut owners: Vec<u32> = objects.iter().filter(|o| o.l_group[GROUP_N] < 0.0).map(|o| o.id).collect();
+        if owners.is_empty() {
+            owners = objects.iter().filter(|o| o.sinks > 0).map(|o| o.id).collect();
+        }
+        if owners.is_empty() {
+            owners.push(UNCLAIMED);
+        }
+        let mut fresh = false;
+        for id in owners {
+            if !self.cut.contains(&id) {
+                self.cut.push(id);
+                fresh = true;
+            }
+        }
+        fresh
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -769,5 +809,40 @@ mod tests {
         tc.select(4);
         tc.toggle_pause();
         assert_eq!(tc.speed_text(), SpeedText { rung: "10".into(), running: None, paused: true });
+    }
+
+    /// An object `id` after a frame: N_Fe's power `l_n` (≤ 0) and `sinks` inside.
+    fn object(id: u32, l_n: f64, sinks: usize) -> Object {
+        let mut o = Object { id, sinks, ..Object::default() };
+        o.l_group[GROUP_N] = l_n;
+        o
+    }
+
+    #[test]
+    fn an_iron_cut_slows_once_per_object_that_absorbs_into_n_fe() {
+        let mut cuts = IronCuts::new();
+        // The Sun-like's nine cuts at its 10-K iron core (M0-D265): the first slows, the eight after it on the same star do not.
+        let star = [object(1, -3.0e-4, 0), object(2, 0.0, 0)];
+        assert!(cuts.book(&star));
+        for _ in 0..8 {
+            assert!(!cuts.book(&star));
+        }
+        // A second star's first cut is its own; a cut both stars claim slows only while one of them was never cut.
+        assert!(cuts.book(&[object(1, 0.0, 0), object(2, -1.0e-6, 0)]));
+        assert!(!cuts.book(&[object(1, -1.0, 0), object(2, -1.0, 0)]));
+        assert!(cuts.book(&[object(1, -1.0, 0), object(3, -1.0, 0)]));
+    }
+
+    #[test]
+    fn a_cut_no_n_fe_power_claims_goes_to_the_sink_holders_else_once_to_no_object() {
+        let mut cuts = IronCuts::new();
+        // P3's sink formed: the object holding a sink owns the cut, once; one absorbing into N_Fe would own it before them.
+        assert!(cuts.book(&[object(4, 0.0, 1), object(5, 0.0, 0)]));
+        assert!(!cuts.book(&[object(4, 0.0, 1), object(5, 0.0, 0)]));
+        assert!(cuts.book(&[object(4, 0.0, 1), object(5, -2.0, 0)]));
+        // A cut no object claims slows once, and never again.
+        assert!(cuts.book(&[object(6, 0.0, 0)]));
+        assert!(!cuts.book(&[]));
+        assert!(!cuts.book(&[object(6, 0.0, 0)]));
     }
 }

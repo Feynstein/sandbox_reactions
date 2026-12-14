@@ -18,7 +18,8 @@ use std::time::Instant;
 use serde_json::json;
 use sr_physics::calibration::{self, Calibration};
 use sr_physics::registry::{Elements, Reactions};
-use sr_physics::time::{Estimates, Event, Report, TimeControl};
+use sr_physics::observe::Object;
+use sr_physics::time::{Estimates, Event, IronCuts, Report, TimeControl};
 
 use crate::dump::{dump_state, load_dump, Dump};
 use crate::gpu::Gpu;
@@ -197,15 +198,18 @@ impl Run {
 }
 
 /// The slow-down's two sources booked once per event (the app's `Feed`, ui::banner, which this crate cannot reach): the latch's
-/// cut is an iron breakup, ×0.1 (§0.5 [M0-D252]), and the observers' events are their own.
+/// cut is an iron breakup, ×0.1 (§0.5 [M0-D252]), once per star (§0.5 [M0-D265]), and the observers' events are their own.
 #[derive(Default)]
 struct Feed {
     fired: Vec<(u32, Event)>,
+    cuts: IronCuts,
 }
 
 impl Feed {
-    fn latch(&mut self, time: &mut TimeControl) {
-        time.on_event(Event::IronBreakup);
+    fn cut(&mut self, time: &mut TimeControl, objects: &[Object]) {
+        if self.cuts.book(objects) {
+            time.on_event(Event::IronBreakup);
+        }
     }
 
     fn event(&mut self, time: &mut TimeControl, object: u32, kind: &str) {
@@ -438,10 +442,10 @@ pub fn execute_traced_pinned(args: &Args, steps: Option<u64>, step_ms: Option<f6
             });
             (sim_time, last_steps_begun) = (r.sim_time, r.steps);
             steps_run += u64::from(r.steps_run);
-            if r.latch_fired.is_some() {
-                feed.latch(&mut time);
-            }
             let fresh = watch.update(&frame.summary, At { step: r.steps, sim_time: r.sim_time });
+            if r.latch_fired.is_some() {
+                feed.cut(&mut time, watch.objects());
+            }
             for event in &fresh {
                 feed.event(&mut time, event.object, event.kind);
             }

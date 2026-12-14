@@ -1,0 +1,12 @@
+--- a/crates/sr-app/src/ui/right.rs
++++ b/crates/sr-app/src/ui/right.rs
+@@ -219,7 +219,7 @@
+     fn keep_peaks(&mut self, objects: &[Object]) {
+         self.peak_mass.retain(|id, _| objects.iter().any(|o| o.id == *id));
+         for o in objects {
+-            let peak = self.peak_mass.entry(o.id).or_insert(o.mass);
+-            *peak = peak.max(o.mass);
++            // Planted: the share read against the id's first M, a gain never the new peak (M0-D268's plant).
++            self.peak_mass.entry(o.id).or_insert(o.mass);
+         }
+     }

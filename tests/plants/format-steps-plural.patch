@@ -1,0 +1,12 @@
+--- a/crates/sr-app/src/format.rs
++++ b/crates/sr-app/src/format.rs
+@@ -242,7 +242,8 @@
+ pub fn status_line(adapter: &str, fps: f64, steps: f64, width: u32, height: u32) -> String {
+     let steps = integer(steps);
+     fill(
+-        if steps == "1" { "status.line_one_step" } else { "status.line" },
++        // Planted (M0-D264's plant format-steps-plural): never the singular.
++        "status.line",
+         &[
+             ("adapter", adapter),
+             ("fps", &integer(fps)),

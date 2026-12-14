@@ -1992,11 +1992,11 @@
       ]
     },
     "time_control": {
-      "desc": "time control, no GPU (contract §1.8, §3.2, §4.3, §4.12): the ladder below TOP / 1.5 then Max [M0-TJ2], the game at ×1 running, select/faster/slower at the ends, N = min(N_max, ⌈owed/Δt_est⌉) with owed booked from read-back frames and bounded to [−Δt_est, one frame], N_max from the 16-frame c_step average and R_reserve, the cap readout at 30 of the last 60 frames, 10,000 capped frames then ×0.1 with no backlog, Max planning N_max at 30 frames from its first frame and owing nothing over 10,000 frames, its readout always the running speed, the slow-down from Max landing on ×1 or ×0.1, pause and one step per press, the slow-down only ever slower with no auto-return, the latch's stopped steps never owed, the empty world's Δt survived, speed text at two significant digits (M0-T24)",
+      "desc": "time control, no GPU (contract §1.8, §3.2, §4.3, §4.12): the ladder below TOP / 1.5 then Max [M0-TJ2], the game at ×1 running, select/faster/slower at the ends, N = min(N_max, ⌈owed/Δt_est⌉) with owed booked from read-back frames and bounded to [−Δt_est, one frame], N_max from the 16-frame c_step average and R_reserve, the cap readout at 30 of the last 60 frames, 10,000 capped frames then ×0.1 with no backlog, Max planning N_max at 30 frames from its first frame and owing nothing over 10,000 frames, its readout always the running speed, the slow-down from Max landing on ×1 or ×0.1, pause and one step per press, the slow-down only ever slower with no auto-return, the latch's stopped steps never owed, the empty world's Δt survived, speed text at two significant digits, the latch's iron cuts booked once per star by the objects absorbing into N_Fe, else the sink holders, else once to no object (`IronCuts`, §0.5 [M0-D265]) (M0-T24)",
       "cmd": "bash tests/cpu.sh sr-physics time",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
-      "expected": 24,
+      "expected": 26,
       "timeout_s": 900,
       "arms_at_once": 1,
       "paths": [
@@ -2056,11 +2056,11 @@
       ]
     },
     "formats": {
-      "desc": "number formats (contract §4.12, M0-T75): crates/sr-app/src/format.rs — mass (3 significant digits, units.suns), temperature (grouping below 10^6 K, then million, then billion), age and rate (the largest unit whose value is >= 1, 365.25 days a year), speeds (rungs as written, the actual at 2 significant digits, Max as time.rung_max), inspector numbers (3 significant digits, scientific below 0.001 and from 100,000), mix percentages, integers for fps and steps, each through the string table's templates; every example §4.12 gives byte-identical and each boundary judged after rounding (999,999 K is 1.00 million K). The bin's own unit tests, `format::` (sr-app is bin-only, so cpu.sh's --bin mode). Plant format-grouping (no thousands separator). [M0-D257] A reading (the star's surface and core, the inspector) above T_Si's 3.3e9 K is units.kelvin_over, «over 3.3 billion K»; at the cap and under it the temperature; a setting never capped. Plant reading-uncapped: the cap removed.",
+      "desc": "number formats (contract §4.12, M0-T75): crates/sr-app/src/format.rs — mass (3 significant digits, units.suns), temperature (grouping below 10^6 K, then million, then billion), age and rate (the largest unit whose value is >= 1, 365.25 days a year), speeds (rungs as written, the actual at 2 significant digits, Max as time.rung_max), inspector numbers (3 significant digits, scientific below 0.001 and from 100,000), mix percentages, integers for fps and steps, each through the string table's templates; every example §4.12 gives byte-identical and each boundary judged after rounding (999,999 K is 1.00 million K). The bin's own unit tests, `format::` (sr-app is bin-only, so cpu.sh's --bin mode). Plant format-grouping (no thousands separator). [M0-D257] A reading (the star's surface and core, the inspector) above T_Si's 3.3e9 K is units.kelvin_over, «over 3.3 billion K»; at the cap and under it the temperature; a setting never capped. Plant reading-uncapped: the cap removed. [M0-D264] The legend's cursor label is the inspector's capped reading (plant format-legend-uncapped: back on the uncapped temperature); steps per frame that read 1 take status.line_one_step, «1 step per frame» (plant format-steps-plural: never the singular); hours and minutes sit between days and seconds, «7.20 hours» (plant format-age-no-hours: the two rows removed).",
       "cmd": "bash tests/cpu.sh sr-app --bin format",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
-      "expected": 18,
+      "expected": 21,
       "timeout_s": 900,
       "arms_at_once": 1,
       "paths": [
@@ -2084,6 +2084,18 @@
         {
           "id": "reading-uncapped",
           "patch": "tests/plants/reading-uncapped.patch"
+        },
+        {
+          "id": "format-legend-uncapped",
+          "patch": "tests/plants/format-legend-uncapped.patch"
+        },
+        {
+          "id": "format-steps-plural",
+          "patch": "tests/plants/format-steps-plural.patch"
+        },
+        {
+          "id": "format-age-no-hours",
+          "patch": "tests/plants/format-age-no-hours.patch"
         }
       ]
     },
@@ -3176,11 +3188,11 @@
       ]
     },
     "readouts": {
-      "desc": "G-READ, the real-equivalent translations (contract §1.10.1–§1.10.3, §5.4; M0-T69), no GPU: mass → Suns and temperature → kelvins, piecewise log-linear (ln y straight in ln x) through the contract's anchors on the test calibration and the shipped physics.json — both maps strictly increasing over their whole range (temperature from T_floor up, 10 K at and below it), each anchor exact to 10⁻⁹ relative and its inverse exact, a midpoint case per segment (the geometric mean of the real ends, not the linear mean), the end segments extended (mass below M_ign and above M_BH, the O–Si segment above T_Si), the presets 1, 15 and 40 Suns read 1.00, 15.0 and 40.0 as the inverse translation of them and the Sun by hand, the Sun-like surface at t_eff_sun_sb through L = 2πRσT⁴ (σ = a_r c_sb / 4) reading 5,772 K within 1 %, a non-monotonic or non-positive anchor set refused; assets/calibration.json (once M0-V9 writes it) read for its presets and T_eff — NOT PROVEN against a real calibration until then. Plant anchor-reverse: the 8 and 25 Suns anchors swapped (the map refused, the cases that build it red). [M0-D257] The eight temperature anchors take the Sun-like core at X_H,c = 0.35 (`t_core_sun_sb`) for «the Sun's centre» in T_H's place: it reads 1.571e7 K and inverts there, T_H reads cooler on the T_eff–core segment by hand, a core at T_He refused; T_Si reads the readouts' cap 3.3e9 K exactly, just over it above, just under it below (the cap's text is scope formats); the real file's core reads 1.571e7 K. Plant core-anchor-t-h: the anchor back on T_H.",
+      "desc": "G-READ, the real-equivalent translations (contract §1.10.1–§1.10.3, §5.4; M0-T69), no GPU: mass → Suns and temperature → kelvins, piecewise log-linear (ln y straight in ln x) through the contract's anchors on the test calibration and the shipped physics.json — both maps strictly increasing over their whole range (temperature from T_floor up, 10 K at and below it), each anchor exact to 10⁻⁹ relative and its inverse exact, a midpoint case per segment (the geometric mean of the real ends, not the linear mean), the end segments extended (mass below M_ign and above M_BH, the O–Si segment above T_Si), the presets 1, 15 and 40 Suns read 1.00, 15.0 and 40.0 as the inverse translation of them and the Sun by hand, the Sun-like surface at t_eff_sun_sb through L = 2πRσT⁴ (σ = a_r c_sb / 4) reading 5,772 K within 1 %, a non-monotonic or non-positive anchor set refused; assets/calibration.json (once M0-V9 writes it) read for its presets and T_eff — NOT PROVEN against a real calibration until then. Plant anchor-reverse: the 8 and 25 Suns anchors swapped (the map refused, the cases that build it red). [M0-D257] The eight temperature anchors take the Sun-like core at X_H,c = 0.35 (`t_core_sun_sb`) for «the Sun's centre» in T_H's place: it reads 1.571e7 K and inverts there, T_H reads cooler on the T_eff–core segment by hand, a core at T_He refused; T_Si reads the readouts' cap 3.3e9 K exactly, just over it above, just under it below (the cap's text is scope formats); the real file's core reads 1.571e7 K. Plant core-anchor-t-h: the anchor back on T_H. [M0-D268] The surface reads on its own scale, 5,772 K × T_eff / t_eff_sun_sb: the anchor 5,772 K, 2× 11,544 K, ½ 2,886 K, each to 10⁻⁹, the T_eff–core segment over ten times hotter at 2×, the real file's main sequence T_eff_sb 9.82 → 16.99 reading 4,750 → 8,220 K, under 10 K the floor.",
       "cmd": "bash tests/gpu.sh readouts",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
-      "expected": 11,
+      "expected": 12,
       "timeout_s": 900,
       "arms_at_once": 1,
       "paths": [
@@ -3379,11 +3391,11 @@
       ]
     },
     "ui_banner": {
-      "desc": "the banner's view model (contract §1.8.5, §1.9.4, §4.2, §4.3, §4.11; M0-T86): crates/sr-app/src/ui/banner.rs - the text and rung each automatic slow-down shows (ignition ×1 `banner.ignition`, the latch's iron breakup `banner.iron_breakup` and the supernova ×0.1, the latch never wording a collapse (M0-D252: a 1-Sun star's latch fires and never collapses), the Tracker's core collapse taking the iron-breakup banner over at the same rung and slowing a clock the player sped up, never faster), the banner kept until the player changes the rung, the setting off meaning no slow-down and no banner, only ever slower, each event once per object. The bin's own unit tests, `ui::banner::` (cpu.sh's --bin mode). The plan spells the scope `ui-banner`; R17 makes it `ui_banner`. Since M0-D120 `banner::views` builds the bar and the banner of a pass from one clock state after the read-back (the case `the_pass_that_reads_an_event_...`). Since M0-D122 `banner::Frames` routes the frames read back: a frame submitted before a Clear still reports to the clock but never reaches the new world's observers or Feed (the cases `a_main_sequence_frame_of_the_current_world_ignites`, its control, and `a_frame_submitted_before_a_clear_books_nothing_after_it`). Plants banner-latch-says-collapse (the latch's cut worded as a core collapse, M0-D252), banner-wrong-event (supernova shown for core collapse), banner-bar-before-poll (the bar read before the pass books an event), banner-clear-in-flight (every frame read back taken for the current world's). Since M0-D139 `banner::views_at` puts the ignition notice (`banner.ignition_notice`, §0.5 [M0-D139]) in the banner's slot when a star lights and the slow-down's banner does not say so, for NOTICE_SECONDS, the speed unchanged, ended by a Clear (the cases `with_the_setting_off_an_ignition_shows_the_notice_...`, `with_the_setting_on_the_slow_down_banner_is_unchanged_...` and `a_clear_ends_the_notice`); plant banner-notice-tied-to-setting (the notice shown only with the setting on).",
+      "desc": "the banner's view model (contract §1.8.5, §1.9.4, §4.2, §4.3, §4.11; M0-T86): crates/sr-app/src/ui/banner.rs - the text and rung each automatic slow-down shows (ignition ×1 `banner.ignition`, the latch's iron breakup `banner.iron_breakup` and the supernova ×0.1, the latch never wording a collapse (M0-D252: a 1-Sun star's latch fires and never collapses), the Tracker's core collapse taking the iron-breakup banner over at the same rung and slowing a clock the player sped up, never faster), the banner kept until the player changes the rung, the setting off meaning no slow-down and no banner, only ever slower, each event once per object. The bin's own unit tests, `ui::banner::` (cpu.sh's --bin mode). The plan spells the scope `ui-banner`; R17 makes it `ui_banner`. Since M0-D120 `banner::views` builds the bar and the banner of a pass from one clock state after the read-back (the case `the_pass_that_reads_an_event_...`). Since M0-D122 `banner::Frames` routes the frames read back: a frame submitted before a Clear still reports to the clock but never reaches the new world's observers or Feed (the cases `a_main_sequence_frame_of_the_current_world_ignites`, its control, and `a_frame_submitted_before_a_clear_books_nothing_after_it`). Plants banner-latch-says-collapse (the latch's cut worded as a core collapse, M0-D252), banner-wrong-event (supernova shown for core collapse), banner-bar-before-poll (the bar read before the pass books an event), banner-clear-in-flight (every frame read back taken for the current world's). Since M0-D139 `banner::views_at` puts the ignition notice (`banner.ignition_notice`, §0.5 [M0-D139]) in the banner's slot when a star lights and the slow-down's banner does not say so, for NOTICE_SECONDS, the speed unchanged, ended by a Clear (the cases `with_the_setting_off_an_ignition_shows_the_notice_...`, `with_the_setting_on_the_slow_down_banner_is_unchanged_...` and `a_clear_ends_the_notice`); plant banner-notice-tied-to-setting (the notice shown only with the setting on). Since M0-D265 the latch's iron slow-down comes once per star (§0.5 [M0-D265]): `Feed::cut` books each cut by the objects it belongs to (`sr_physics::time::IronCuts` — L_N < 0, else a sink holder, else once to no object), a later cut on the same star neither slows nor shows, a second star gets its own, a core collapse and a supernova after it still slow (the cases `a_run_of_cuts_on_one_star_slows_and_shows_once`, `a_second_star_gets_its_own_iron_slow_down`, `a_core_collapse_and_a_supernova_after_the_iron_cut_still_slow`, and `the_frames_read_back_book_the_iron_slow_down_once_for_the_star_whose_cut_it_is` through `Frames::read_back`, which replace `a_second_latch_slows_the_clock_again`); plant banner-iron-every-cut (every cut slows again, M0-D265's fault).",
       "cmd": "bash tests/cpu.sh sr-app --bin ui::banner",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
-      "expected": 19,
+      "expected": 22,
       "timeout_s": 900,
       "arms_at_once": 1,
       "paths": [
@@ -3422,6 +3434,10 @@
         {
           "id": "banner-latch-says-collapse",
           "patch": "tests/plants/banner-latch-says-collapse.patch"
+        },
+        {
+          "id": "banner-iron-every-cut",
+          "patch": "tests/plants/banner-iron-every-cut.patch"
         }
       ]
     },
@@ -3594,11 +3610,11 @@
       ]
     },
     "ui_star": {
-      "desc": "the right panel's star readout and the selection (contract §1.9.5, §1.9.6, §4.1, §4.2, §4.6, §4.10, §4.12; M0-T92): crates/sr-app/src/ui/right.rs - the stage label (the Supergiant rows at M >= M_up, the other rows unchanged), star.mass, star.fate or star.ending once a remnant holds (the ending replacing the fate, a close call naming both), star.age, star.rate (hidden while paused), star.surface and star.core, each line byte-exact on synthetic objects; star.none with no object and star.select_hint with several; the selection kept by the tracker's id (the heaviest by default, the object under a right click, empty space leaving it, a list that shifts under it, a new world emptying it) on synthetic block summaries through the real Tracker, stages and age clock. The bin's own unit tests, `ui::right::star_tests` (cpu.sh's --bin mode). The right click on the window and the panel drawn are `capture`'s `actions` (the select action). The plan spells the scope `ui-star`; R17 makes it `ui_star`. Plant star-rate-while-paused (the rate shown while paused). M0-D261: the paused clock's edits frame with no step through ui::banner::Frames — a drop reads its stage, mass and fate in that frame as the next step would, at age 0; frames of edits interleaved with steps leave the stage hold, the age and the powers a twin fed the steps alone has, a paint moving the mass alone; a Clear reads star.none and its edits frame keeps it, no sim time passed. Plant star-paused-edit-unread (the edits frame read by no observer)",
+      "desc": "the right panel's star readout and the selection (contract §1.9.5, §1.9.6, §4.1, §4.2, §4.6, §4.10, §4.12; M0-T92): crates/sr-app/src/ui/right.rs - the stage label (the Supergiant rows at M >= M_up, the other rows unchanged), star.mass, star.fate or star.ending once a remnant holds (the ending replacing the fate, a close call naming both), star.age, star.rate (hidden while paused), star.surface and star.core, each line byte-exact on synthetic objects; star.none with no object and star.select_hint with several; the selection kept by the tracker's id (the heaviest by default, the object under a right click, empty space leaving it, a list that shifts under it, a new world emptying it) on synthetic block summaries through the real Tracker, stages and age clock. The bin's own unit tests, `ui::right::star_tests` (cpu.sh's --bin mode). The right click on the window and the panel drawn are `capture`'s `actions` (the select action). The plan spells the scope `ui-star`; R17 makes it `ui_star`. Plant star-rate-while-paused (the rate shown while paused). M0-D261: the paused clock's edits frame with no step through ui::banner::Frames — a drop reads its stage, mass and fate in that frame as the next step would, at age 0; frames of edits interleaved with steps leave the stage hold, the age and the powers a twin fed the steps alone has, a paint moving the mass alone; a Clear reads star.none and its edits frame keeps it, no sim time passed. Plant star-paused-edit-unread (the edits frame read by no observer). M0-D268: star.mass adds «· {share}% of its cloud», M over the most M the id has held — 100 at its peak, the share kept after a loss, a gain the new peak, a fresh id (a second object, a cloud where a gone id stood) at its own M. Plant star-share-first-mass (the share read against the id's first M)",
       "cmd": "bash tests/cpu.sh sr-app --bin ui::right::star_tests",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
-      "expected": 17,
+      "expected": 18,
       "timeout_s": 900,
       "arms_at_once": 1,
       "paths": [
@@ -3626,6 +3642,10 @@
         {
           "id": "star-paused-edit-unread",
           "patch": "tests/plants/star-paused-edit-unread.patch"
+        },
+        {
+          "id": "star-share-first-mass",
+          "patch": "tests/plants/star-share-first-mass.patch"
         }
       ]
     },
@@ -3749,11 +3769,11 @@
       ]
     },
     "ui_inspect": {
-      "desc": "the right panel's cell inspector (contract §3.1, §4.1, §4.6, §4.12; M0-T93b): crates/sr-app/src/ui/right.rs - the engine's reply for the hovered cell read as the panel shows it: the mix (up to three species of at least 0.5 % by mass, the largest share first, equal shares in species order), inspect.temperature (translated to kelvins as the star readout does), inspect.density, inspect.speed with Mach = |u| / sqrt(2 Pi / Sigma) (a hand value in thin gas, the pressure law's), inspect.vacuum below sigma_vac, inspect.empty outside the world (D6), each line byte-exact with §4.12's inspector numbers (scientific below 0.001 and from 100,000, three significant digits); and the Asker that keeps one request in flight while the cursor hovers every frame (120 frames, the frame time printed), the latest cell asked after each reply, nothing asked off the world. The bin's own unit tests, `ui::right::inspect_tests` (cpu.sh's --bin mode); the panel drawn and the hover on the window are `capture`'s `actions` (the hover action). The plan spells the scope `ui-inspect`; R17 makes it `ui_inspect`. Plant inspect-mix-four (a fourth species listed).",
+      "desc": "the right panel's cell inspector (contract §3.1, §4.1, §4.6, §4.12; M0-T93b): crates/sr-app/src/ui/right.rs - the engine's reply for the hovered cell read as the panel shows it: the mix (up to three species of at least 0.5 % by mass, the largest share first, equal shares in species order), inspect.temperature (translated to kelvins as the star readout does), inspect.density, inspect.speed with Mach = |u| / sqrt(2 Pi / Sigma) (a hand value in thin gas, the pressure law's), inspect.vacuum below sigma_vac, inspect.empty outside the world (D6), each line byte-exact with §4.12's inspector numbers (scientific below 0.001 and from 100,000, three significant digits); and the Asker that keeps one request in flight while the cursor hovers every frame (120 frames, the frame time printed), the latest cell asked after each reply, nothing asked off the world. The bin's own unit tests, `ui::right::inspect_tests` (cpu.sh's --bin mode); the panel drawn and the hover on the window are `capture`'s `actions` (the hover action). The plan spells the scope `ui-inspect`; R17 makes it `ui_inspect`. Plant inspect-mix-four (a fourth species listed). [M0-D264] A line drawn at the panel's widths in egui's real 14 px font wraps between its readings only (after the mix's ·, before a parenthesised reading; right::drawn_line draws every other space U+00A0). Plant inspect-reading-split: every space breakable.",
       "cmd": "bash tests/cpu.sh sr-app --bin ui::right::inspect_tests",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
-      "expected": 9,
+      "expected": 10,
       "timeout_s": 900,
       "arms_at_once": 1,
       "paths": [
@@ -3777,6 +3797,10 @@
         {
           "id": "inspect-mix-four",
           "patch": "tests/plants/inspect-mix-four.patch"
+        },
+        {
+          "id": "inspect-reading-split",
+          "patch": "tests/plants/inspect-reading-split.patch"
         }
       ]
     }

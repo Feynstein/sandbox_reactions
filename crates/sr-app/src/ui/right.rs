@@ -41,6 +41,8 @@ pub struct Facts {
     /// M ≥ M_up: the red-giant rows read "Supergiant" (§1.9.3).
     pub supergiant: bool,
     pub mass_suns: f64,
+    /// M as a percentage of the most M the object has held since its id was given (`star.mass`'s share, §0.5 [M0-D268]).
+    pub cloud_share: f64,
     /// The prediction, or the ending once a remnant has held (§1.9.5); none when the mass is not a number.
     pub readout: Option<Readout>,
     pub age_years: f64,
@@ -92,7 +94,7 @@ pub fn view(star: Option<&Facts>, objects: usize, paused: bool) -> StarPanel {
     let Some(star) = star else {
         return StarPanel { heading, lines: Vec::new(), note: Some(strings::get("star.none").to_string()) };
     };
-    let mut lines = vec![strings::get(&stage_key(star.stage, star.supergiant)).to_string(), fill("star.mass", &[("mass", &format::mass(star.mass_suns))])];
+    let mut lines = vec![strings::get(&stage_key(star.stage, star.supergiant)).to_string(), fill("star.mass", &[("mass", &format::mass(star.mass_suns)), ("share", &format::percent(star.cloud_share))])];
     match star.readout {
         Some(Readout::Predicted(prediction)) => lines.push(fill("star.fate", &[("fate", &fate_text(prediction))])),
         Some(Readout::Ended(ending)) => lines.push(fill("star.ending", &[("ending", strings::get(ending.key()))])),
@@ -128,6 +130,8 @@ pub struct Stars {
     /// Each object's mass when it first showed core collapse or a stage after it: the supernova's line names the ending it pointed
     /// to (§0.5 [M0-D253]).
     collapse_mass: BTreeMap<u32, f64>,
+    /// The most M each object has held since its id was given — `star.mass`'s «of its cloud» (§0.5 [M0-D268]).
+    peak_mass: BTreeMap<u32, f64>,
     /// The tracker's id of the object last right-clicked (§1.9.6); none: the heaviest.
     selected: Option<u32>,
 }
@@ -148,6 +152,7 @@ impl Stars {
             last_sim: start_sim_time,
             remnants: BTreeMap::new(),
             collapse_mass: BTreeMap::new(),
+            peak_mass: BTreeMap::new(),
             selected: None,
         })
     }
@@ -167,6 +172,7 @@ impl Stars {
         // The clock banks the shown stage, or the burning one the ladder holds the display above (§0.5 [M0-D228]).
         let banked = |id: u32| self.stages.stage(id).and_then(|s| s.burning());
         self.ages.update(at.sim_time, wall, &objects, banked);
+        self.keep_peaks(&objects);
         let shown = |id: u32| self.stages.stage(id).and_then(|s| s.shown);
         self.remnants.retain(|id, _| objects.iter().any(|o| o.id == *id));
         self.collapse_mass.retain(|id, _| objects.iter().any(|o| o.id == *id));
@@ -202,8 +208,19 @@ impl Stars {
         let objects = self.tracker.refresh(&report(summary, self.world_width, 0.0)).to_vec();
         self.remnants.retain(|id, _| objects.iter().any(|o| o.id == *id));
         self.collapse_mass.retain(|id, _| objects.iter().any(|o| o.id == *id));
+        self.keep_peaks(&objects);
         if self.selected.is_some_and(|id| !objects.iter().any(|o| o.id == id)) {
             self.selected = None;
+        }
+    }
+
+    /// Each object's peak M, raised by this frame's M (an edit's included): a gone id's peak goes with it, a new id starts
+    /// at its own M (§0.5 [M0-D268]).
+    fn keep_peaks(&mut self, objects: &[Object]) {
+        self.peak_mass.retain(|id, _| objects.iter().any(|o| o.id == *id));
+        for o in objects {
+            let peak = self.peak_mass.entry(o.id).or_insert(o.mass);
+            *peak = peak.max(o.mass);
         }
     }
 
@@ -266,6 +283,7 @@ impl Stars {
             stage: shown.unwrap_or(Stage::Cloud),
             supergiant: o.mass >= self.cal.m_up_sb,
             mass_suns: self.translations.mass.to_suns(o.mass),
+            cloud_share: self.peak_mass.get(&o.id).filter(|&&peak| peak > 0.0).map_or(100.0, |&peak| 100.0 * o.mass / peak),
             readout: self.predictor.shown_readout(o.mass, display),
             age_years: self.ages.age(o.id).unwrap_or(0.0),
             rate: self.ages.rate(o.id, wall),
@@ -333,6 +351,16 @@ pub fn inspect_view(cell: Option<&Cell>) -> CellPanel {
         }
     };
     CellPanel { heading, lines }
+}
+
+/// An inspector line as drawn (§4.6 [M0-D264]): every space inside a reading non-breaking (U+00A0, which egui never wraps at),
+/// so the panel's edge wraps a line between its readings only — after the mix's `·` and before a parenthesised reading
+/// («(Mach …)», «(sandbox units)») — never a label from its number («Carbon» / «0.920%», walk 2's TW2-W27). The view model's
+/// `lines` keep the table's plain spaces.
+pub fn drawn_line(line: &str) -> String {
+    let chars: Vec<char> = line.chars().collect();
+    let breaks = |i: usize| (i > 0 && chars[i - 1] == '·') || chars.get(i + 1) == Some(&'(');
+    chars.iter().enumerate().map(|(i, &c)| if c == ' ' && !breaks(i) { '\u{a0}' } else { c }).collect()
 }
 
 /// Turns the engine's reply for one cell into what the inspector shows: the species names and the composition's μ and Y_e,
@@ -421,6 +449,7 @@ mod star_tests {
             stage: Stage::MainSequence,
             supergiant: false,
             mass_suns: 1.0,
+            cloud_share: 97.8,
             readout: Some(Readout::Predicted(Prediction::Sure(Fate::WhiteDwarf))),
             age_years: 4.57e9,
             rate: Some(12_300.0),
@@ -441,7 +470,7 @@ mod star_tests {
             panel.lines,
             [
                 "Main sequence: burning hydrogen",
-                "Mass: 1.00 Suns",
+                "Mass: 1.00 Suns · 97.8% of its cloud",
                 "Fate: white dwarf",
                 "Age: 4.57 billion years",
                 "1 s ≈ 12.3 thousand years",
@@ -683,6 +712,40 @@ mod star_tests {
         assert_eq!(stars.remnant_centres(), Vec::<[f64; 2]>::new(), "a main-sequence star has no ring (ui::remnant)");
     }
 
+    /// §0.5 [M0-D268] — «Mass» adds the share of its cloud the star still holds: M over the most M its id has held. At its
+    /// peak it reads 100 %, after a loss the share kept, after a gain the new peak; a new id starts at its own M, whatever
+    /// another object or a gone id held (M0-D266: the Sun-like read 0.044 Suns while it kept 81 % of its drop).
+    #[test]
+    fn the_share_of_its_cloud_is_m_over_the_most_m_its_id_has_held() {
+        let mut stars = stars();
+        let share = |stars: &Stars| stars.facts(0.0).unwrap().cloud_share;
+        for n in 1..=3 {
+            frame(&mut stars, n, &[(0, 0, 3000.0)]);
+        }
+        let id = stars.selected().unwrap();
+        assert_eq!(share(&stars), 100.0, "at its peak");
+        assert!(stars.panel(0.0, false).lines[1].ends_with(" Suns · 100% of its cloud"), "{:?}", stars.panel(0.0, false));
+        frame(&mut stars, 4, &[(0, 0, 2700.0)]);
+        assert_eq!(stars.selected(), Some(id), "the loss keeps the id");
+        assert!((share(&stars) - 90.0).abs() < 1e-9, "after a loss: {}", share(&stars));
+        assert!(stars.panel(0.0, false).lines[1].ends_with(" Suns · 90.0% of its cloud"), "{:?}", stars.panel(0.0, false));
+        frame(&mut stars, 5, &[(0, 0, 3300.0)]);
+        assert_eq!(share(&stars), 100.0, "a gain is the new peak");
+        frame(&mut stars, 6, &[(0, 0, 2970.0)]);
+        assert!((share(&stars) - 90.0).abs() < 1e-9, "a loss read against the new peak: {}", share(&stars));
+        // A second object is a fresh id: its own M is its peak.
+        frame(&mut stars, 7, &[(0, 0, 2970.0), (6, 1, 1000.0)]);
+        stars.select_at([26, 6]);
+        assert_ne!(stars.selected(), Some(id));
+        assert_eq!(share(&stars), 100.0, "a fresh id");
+        // The first object gone, a cloud where it stood is a fresh id too: the gone id's peak went with it.
+        frame(&mut stars, 8, &[(6, 1, 1000.0)]);
+        frame(&mut stars, 9, &[(0, 0, 2700.0), (6, 1, 1000.0)]);
+        stars.select_at([2, 2]);
+        assert_ne!(stars.selected(), Some(id), "a new id where the old one stood");
+        assert_eq!(share(&stars), 100.0, "a fresh id after a gone one");
+    }
+
     // M0-D261 (§0.5 [M0-D261]) — paused, the edits' frame with no step reaches the star readout through ui::banner::Frames:
     // walk 2 dropped a Sun-like while paused and read «No star yet» beside the cloud until a Step (reports/walk2.md TW2-W3).
 
@@ -770,6 +833,7 @@ mod star_tests {
 #[cfg(test)]
 mod inspect_tests {
     use super::*;
+    use eframe::egui;
     use sr_physics::calibration;
 
     fn shipped() -> Calibration {
@@ -890,6 +954,41 @@ mod inspect_tests {
         assert_eq!(c.kelvin, want);
         assert!((5000.0..6500.0).contains(&c.kelvin), "the Sun's surface anchor reads {} K", c.kelvin);
         assert_eq!(c.density, 1.0);
+    }
+
+    /// [M0-D264] Drawn at the panel's widths in the real 14 px font (egui's default, as desktop.rs draws), walk 2's lines wrap
+    /// between readings only: each row ends at the mix's `·` or before a «(…)», never inside a reading (TW2-W27's «Carbon» /
+    /// «0.920%», «(Mach» / «1.86e-6)», «Neutron matter» / «9.74%»); each line does wrap somewhere in the sweep.
+    #[test]
+    fn a_line_wraps_between_readings_only() {
+        let ctx = egui::Context::default();
+        let _ = ctx.run_ui(Default::default(), |_| {});
+        let lines = [
+            format::inspect_mix(&[("Hydrogen", 73.5), ("Helium", 24.8), ("Carbon", 0.92)]),
+            format::inspect_mix(&[("Carbon", 45.1), ("Oxygen", 45.1), ("Neutron matter", 9.74)]),
+            format::inspect_speed(1.32e-5, 1.86e-6),
+            format::inspect_density(1.234e-5),
+            format::inspect_temperature(1.29e12),
+        ];
+        let font = egui::FontId::proportional(14.0);
+        let width_of = |text: &str| ctx.fonts_mut(|f| f.layout_no_wrap(text.to_string(), font.clone(), egui::Color32::WHITE).size().x);
+        let mut wrapped = [false; 5];
+        for (n, line) in lines.iter().enumerate() {
+            // A reading wider than the row is cut where egui must: the sweep starts at the line's widest unbreakable run.
+            let widest = drawn_line(line).split(' ').map(|r| width_of(r).ceil() as usize + 8).max().unwrap();
+            assert!(widest < 284, "«{line}»: a reading of {widest} px is wider than the panel's 284 px");
+            for width in (widest..=300).step_by(2) {
+                let galley = ctx.fonts_mut(|f| f.layout(drawn_line(line), font.clone(), egui::Color32::WHITE, width as f32));
+                let rows: Vec<String> = galley.rows.iter().map(|r| r.glyphs.iter().map(|g| g.chr).collect()).collect();
+                for pair in rows.windows(2) {
+                    let (end, next) = (pair[0].trim_end(), pair[1].trim_start());
+                    assert!(end.ends_with('·') || next.starts_with('('), "«{line}» at {width} px breaks inside a reading: {rows:?}");
+                }
+                wrapped[n] |= rows.len() > 1;
+            }
+        }
+        assert_eq!(wrapped, [true, true, true, true, false], "the three long lines and the density wrap in the sweep; the temperature is one reading");
+        assert_eq!(drawn_line("Speed: 3.00 cells per time unit (Mach 1.00e-4)").replace('\u{a0}', " "), "Speed: 3.00 cells per time unit (Mach 1.00e-4)");
     }
 
     #[test]

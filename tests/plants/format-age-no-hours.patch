@@ -1,0 +1,20 @@
+--- a/crates/sr-app/src/format.rs
++++ b/crates/sr-app/src/format.rs
+@@ -17,15 +17,14 @@
+ const SECONDS_PER_MINUTE: f64 = 60.0;
+ 
+ /// Age and rate units, largest first: the string key and the unit's length in years (§4.12; hours and minutes [M0-D264]).
+-const AGE_UNITS: [(&str, f64); 10] = [
++// Planted (M0-D264's plant format-age-no-hours): no hours or minutes in the ladder.
++const AGE_UNITS: [(&str, f64); 8] = [
+     ("units.years_trillion", 1e12),
+     ("units.years_billion", 1e9),
+     ("units.years_million", 1e6),
+     ("units.years_thousand", 1e3),
+     ("units.years", 1.0),
+     ("units.days", 1.0 / DAYS_PER_YEAR),
+-    ("units.hours", SECONDS_PER_HOUR / (DAYS_PER_YEAR * SECONDS_PER_DAY)),
+-    ("units.minutes", SECONDS_PER_MINUTE / (DAYS_PER_YEAR * SECONDS_PER_DAY)),
+     ("units.seconds", 1.0 / (DAYS_PER_YEAR * SECONDS_PER_DAY)),
+     ("units.milliseconds", 1.0 / (DAYS_PER_YEAR * SECONDS_PER_DAY * 1000.0)),
+ ];

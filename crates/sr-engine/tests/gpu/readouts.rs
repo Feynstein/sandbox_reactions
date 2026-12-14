@@ -198,6 +198,39 @@ fn the_sun_like_surface_reads_5772_kelvin() {
     assert_eq!(t.surface_kelvin(l, 0.0), 10.0);
 }
 
+/// §0.5 [M0-D268]: the surface is on its own scale, `5,772 K × T_eff / t_eff_sun_sb` — Stefan-proportional through the Sun
+/// anchor, not §1.10.2's T_eff–core segment (slope 5.38 in log-log, M0-D266): the anchor reads 5,772 K exactly, twice its
+/// T_eff 11,544 K, half 2,886 K; the main sequence's T_eff_sb 9.82 → 16.99 (M0-D266) reads 4,750 → 8,220 K on the shipped
+/// calibration's anchor 11.94, not 4,600 → 38,500 K; while the temperature map itself (inspector, colours, «Core») keeps §1.10.2.
+#[test]
+fn the_surface_is_stefan_proportional_through_the_sun_anchor() {
+    let p = physics();
+    let c = calibration();
+    let t = translations();
+    let (a_r, c_sb) = (p.get("a_r").unwrap(), p.get("c_sb").unwrap());
+    let sigma = a_r * c_sb / 4.0;
+    let r = 15.0;
+    let at = |t_eff: f64| t.surface_kelvin(2.0 * std::f64::consts::PI * r * sigma * t_eff.powi(4), r);
+    for (factor, want) in [(1.0, 5772.0), (2.0, 11_544.0), (0.5, 2886.0)] {
+        let k = at(factor * c.t_eff_sun_sb);
+        assert!(rel(k, want) < 1e-9, "T_eff at {factor}× the anchor reads {k} K, not {want}");
+    }
+    // The shipped calibration: M0-D266's main sequence, T_eff_sb 9.82 → 16.99.
+    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../assets/calibration.json");
+    let cal = Calibration::parse(&std::fs::read_to_string(path).expect("assets/calibration.json")).expect("it parses");
+    let shipped = Translations::new(&cal, &p).unwrap();
+    let ms = |t_eff: f64| shipped.surface_kelvin(2.0 * std::f64::consts::PI * r * sigma * t_eff.powi(4), r);
+    for (t_eff, want) in [(9.82, 5772.0 * 9.82 / cal.t_eff_sun_sb), (16.99, 5772.0 * 16.99 / cal.t_eff_sun_sb)] {
+        assert!(rel(ms(t_eff), want) < 1e-9, "T_eff_sb {t_eff} reads {} K, not {want}", ms(t_eff));
+    }
+    // The real file's T_eff–core segment would read twice the anchor's T_eff some 2^5.38 hotter: the surface is not on it.
+    let segment = shipped.temp.to_kelvin(2.0 * cal.t_eff_sun_sb);
+    assert!(segment > 10.0 * 11_544.0, "the T_eff–core segment reads {segment} K at twice the anchor");
+    assert!((4_700.0..4_800.0).contains(&ms(9.82)) && (8_150.0..8_300.0).contains(&ms(16.99)), "{} → {}", ms(9.82), ms(16.99));
+    // Under the floor reads 10 K, as §1.10.2 below T_floor.
+    assert_eq!(at(1e-6 * c.t_eff_sun_sb), 10.0);
+}
+
 #[test]
 fn a_translation_that_would_not_be_monotonic_is_refused() {
     let c = calibration();

@@ -1,0 +1,12 @@
+--- a/crates/sr-app/src/ui/right.rs
++++ b/crates/sr-app/src/ui/right.rs
+@@ -342,7 +342,8 @@
+ pub fn drawn_line(line: &str) -> String {
+     let chars: Vec<char> = line.chars().collect();
+     let breaks = |i: usize| (i > 0 && chars[i - 1] == '·') || chars.get(i + 1) == Some(&'(');
+-    chars.iter().enumerate().map(|(i, &c)| if c == ' ' && !breaks(i) { '\u{a0}' } else { c }).collect()
++    // Planted (M0-D264's plant inspect-reading-split): every space breakable, as before.
++    chars.iter().enumerate().map(|(i, &c)| if c == ' ' && !breaks(i) { ' ' } else { c }).collect()
+ }
+ 
+ /// Turns the engine's reply for one cell into what the inspector shows: the species names and the composition's μ and Y_e,

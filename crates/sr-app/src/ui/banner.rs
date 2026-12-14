@@ -17,7 +17,8 @@ use sr_engine::summary::Frame;
 use sr_engine::watch::Watch;
 use sr_physics::calibration::Calibration;
 use sr_physics::registry::Physics;
-use sr_physics::time::{Event, Report, TimeControl};
+use sr_physics::observe::Object;
+use sr_physics::time::{Event, IronCuts, Report, TimeControl};
 
 use crate::strings;
 use crate::ui::right::Stars;
@@ -87,6 +88,8 @@ pub struct Feed {
     fired: Vec<(u32, Event)>,
     /// The egui time (s) the ignition notice stops showing at.
     notice_until: Option<f64>,
+    /// The latch's cuts, by the star each belongs to: the iron slow-down comes once per star (§0.5 [M0-D265]).
+    cuts: IronCuts,
 }
 
 impl Feed {
@@ -110,6 +113,14 @@ impl Feed {
         time.on_event(event);
         if event == Event::Ignition && time.banner() != Some(Event::Ignition) {
             self.notice_until = Some(wall + NOTICE_SECONDS);
+        }
+    }
+
+    /// A frame the latch cut, after which the Tracker reads `objects`: the iron slow-down (`latch`) when the cut belongs to a
+    /// star no earlier cut did, else nothing — the frame's stopped steps are the clock's alone (§0.5 [M0-D265]).
+    pub fn cut(&mut self, time: &mut TimeControl, objects: &[Object]) {
+        if self.cuts.book(objects) {
+            self.latch(time);
         }
     }
 
@@ -235,12 +246,14 @@ impl Frames {
             self.stars.refresh(&frame.summary);
             return;
         }
-        // A forced frame runs with the slow-down off (`frame`), so the latch never cut it.
-        if !forced && r.latch_fired.is_some() {
-            self.events.latch(time);
-        }
         let at = At { step: r.steps, sim_time: r.sim_time };
-        for event in self.watch.update(&frame.summary, at) {
+        let fresh = self.watch.update(&frame.summary, at);
+        // A forced frame runs with the slow-down off (`frame`), so the latch never cut it. The cut goes to the clock before
+        // the frame's events, as it reached the app first; the objects it belongs to are the frame's (§0.5 [M0-D265]).
+        if !forced && r.latch_fired.is_some() {
+            self.events.cut(time, self.watch.objects());
+        }
+        for event in fresh {
             self.events.event(time, event.object, event.kind, wall);
         }
         self.stars.update(&frame.summary, at, wall);
@@ -315,7 +328,7 @@ mod tests {
         feed.latch(&mut time);
         assert_eq!(value(&time), 0.1);
         assert_eq!(text(&time).as_deref(), Some("Slowed down: iron is breaking up in the core — press + to speed up again"));
-        // A 1-Sun star's latch fires again and again and never collapses: every cut says the same, none says collapse (M0-D252).
+        // A 1-Sun star's latch fires and never collapses: every iron slow-down says the same, none says collapse (M0-D252).
         topbar::apply(&mut time, Command::Select(5));
         feed.latch(&mut time);
         assert_eq!((value(&time), text(&time).as_deref()), (0.1, Some(strings::get("banner.iron_breakup"))));
@@ -423,14 +436,59 @@ mod tests {
         assert_eq!(text(&time).as_deref(), Some("Slowed down: core collapse — press + to speed up again"));
     }
 
+    /// The objects after a cut frame: `absorbing` take power into N_Fe (L_N < 0), `quiet` do not.
+    fn cut_objects(absorbing: &[u32], quiet: &[u32]) -> Vec<Object> {
+        let mut objects = Vec::new();
+        for (&id, l_n) in absorbing.iter().map(|id| (id, -1.0e-3)).chain(quiet.iter().map(|id| (id, 0.0))) {
+            let mut o = Object { id, ..Object::default() };
+            o.l_group[sr_physics::observe::GROUP_N] = l_n;
+            objects.push(o);
+        }
+        objects
+    }
+
     #[test]
-    fn a_second_latch_slows_the_clock_again() {
-        // The latch re-arms by its own rule and a later cut is a later slow-down (§1.8.5).
+    fn a_run_of_cuts_on_one_star_slows_and_shows_once() {
+        // The clean Sun-like's nine cuts at its 10-K iron core (M0-D265): the latch re-arms by its own rule (§1.8.5), the
+        // first cut slows and shows the banner, the eight after it on the same star neither slow nor show.
         let (mut time, mut feed) = (clock(5), Feed::new());
-        feed.latch(&mut time);
+        feed.cut(&mut time, &cut_objects(&[1], &[]));
+        assert_eq!((value(&time), text(&time).as_deref()), (0.1, Some(strings::get("banner.iron_breakup"))));
+        topbar::apply(&mut time, Command::Select(8));
+        for _ in 0..8 {
+            feed.cut(&mut time, &cut_objects(&[1], &[]));
+            assert_eq!((time.rung(), view(&time)), (8, None), "a later cut on the same star passes silently");
+        }
+    }
+
+    #[test]
+    fn a_second_star_gets_its_own_iron_slow_down() {
+        let (mut time, mut feed) = (clock(5), Feed::new());
+        feed.cut(&mut time, &cut_objects(&[1], &[2]));
         topbar::apply(&mut time, Command::Select(5));
-        feed.latch(&mut time);
-        assert_eq!((value(&time), text(&time).is_some()), (0.1, true));
+        feed.cut(&mut time, &cut_objects(&[1], &[2]));
+        assert_eq!((value(&time), view(&time)), (30.0, None));
+        feed.cut(&mut time, &cut_objects(&[2], &[1]));
+        assert_eq!((value(&time), text(&time).as_deref()), (0.1, Some(strings::get("banner.iron_breakup"))), "the second star's first cut");
+        topbar::apply(&mut time, Command::Select(5));
+        feed.cut(&mut time, &cut_objects(&[1, 2], &[]));
+        assert_eq!((value(&time), view(&time)), (30.0, None), "both stars cut before: silent");
+    }
+
+    #[test]
+    fn a_core_collapse_and_a_supernova_after_the_iron_cut_still_slow() {
+        let (mut time, mut feed) = (clock(5), Feed::new());
+        feed.cut(&mut time, &cut_objects(&[1], &[]));
+        topbar::apply(&mut time, Command::Select(5));
+        feed.cut(&mut time, &cut_objects(&[1], &[]));
+        assert_eq!((value(&time), view(&time)), (30.0, None));
+        feed.event(&mut time, 1, "core_collapse", 0.0);
+        assert_eq!((value(&time), text(&time).as_deref()), (0.1, Some(strings::get("banner.core_collapse"))));
+        topbar::apply(&mut time, Command::Select(8));
+        feed.cut(&mut time, &cut_objects(&[1], &[]));
+        assert_eq!((time.rung(), view(&time)), (8, None), "the iron cut under the supernova and the neutron star passes");
+        feed.event(&mut time, 1, "supernova", 0.0);
+        assert_eq!((value(&time), text(&time).as_deref()), (0.1, Some(strings::get("banner.supernova"))));
     }
 
     /// A frame read back as `poll_frames` gives it: one main-sequence star in one block, its hydrogen burning all its light
@@ -520,6 +578,27 @@ mod tests {
         frames.submitted(false);
         frames.read_back(&mut time, &star_frame(16, 0.4, None), 0.0);
         assert_eq!((value(&time), text(&time).is_some()), (1.0, true), "the new world's own ignition slows the clock");
+    }
+
+    #[test]
+    fn the_frames_read_back_book_the_iron_slow_down_once_for_the_star_whose_cut_it_is() {
+        // The latch's cut frames of one star, its block absorbing into N_Fe (L_N < 0): the first slows, the later ones pass.
+        let (mut time, mut frames) = (clock(5), Frames::new(&physics(), &calibration(), 600).unwrap());
+        frames.submitted(false);
+        frames.read_back(&mut time, &star_frame(4, 0.1, None), 0.0);
+        assert_eq!(value(&time), 1.0, "ignition → ×1");
+        for (k, frame) in (1..=9u64).map(|k| (k, star_frame(4 + 4 * k, 0.1 + 0.1 * k as f64, Some(2)))).collect::<Vec<_>>() {
+            let mut frame = frame;
+            frame.summary.blocks[0].nuclear[6] = -0.01;
+            topbar::apply(&mut time, Command::Select(5));
+            frames.submitted(false);
+            frames.read_back(&mut time, &frame, 0.0);
+            if k == 1 {
+                assert_eq!((value(&time), text(&time).as_deref()), (0.1, Some(strings::get("banner.iron_breakup"))), "the first cut");
+            } else {
+                assert_eq!((value(&time), view(&time)), (30.0, None), "cut {k} on the same star");
+            }
+        }
     }
 
     #[test]

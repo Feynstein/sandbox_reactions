@@ -1,0 +1,59 @@
+== 2026-12-14T15:48:46-05:00 readouts · task M0-D268 · box laserax-ai :: bash tests/gpu.sh readouts
+-- readouts · exit=101 · 10.25 s
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 10.18s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 12 tests
+test readouts::a_translation_that_would_not_be_monotonic_is_refused ... ok
+test readouts::between_anchors_the_map_is_log_linear_not_linear ... ok
+test readouts::every_anchor_maps_exactly_and_the_inverse_returns_it ... ok
+test readouts::mass_increases_strictly_over_its_whole_range ... ok
+test readouts::temperature_increases_strictly_from_its_floor_up ... ok
+test readouts::the_end_segments_are_extended ... ok
+test readouts::the_presets_read_one_fifteen_and_forty_suns ... ok
+test readouts::the_readouts_cap_at_t_si ... ok
+test readouts::the_real_calibration_reads_the_presets_and_the_sun ... ok
+test readouts::the_sun_like_surface_reads_5772_kelvin ... ok
+test readouts::the_suns_centre_is_the_sun_likes_core_at_x_h_0_35 ... ok
+test readouts::the_surface_is_stefan_proportional_through_the_sun_anchor ... 
+thread 'readouts::the_surface_is_stefan_proportional_through_the_sun_anchor' (871661) panicked at crates/sr-engine/tests/gpu/readouts.rs:220:5:
+the T_eff–core segment reads 16243.783472597735 K at twice the anchor
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    readouts::the_surface_is_stefan_proportional_through_the_sun_anchor
+
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 583 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+== 2026-12-14T15:49:08-05:00 readouts · task M0-D268 · box laserax-ai :: bash tests/gpu.sh readouts
+-- readouts · exit=0 · 7.38 s
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 7.31s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 12 tests
+test readouts::a_translation_that_would_not_be_monotonic_is_refused ... ok
+test readouts::between_anchors_the_map_is_log_linear_not_linear ... ok
+test readouts::every_anchor_maps_exactly_and_the_inverse_returns_it ... ok
+test readouts::mass_increases_strictly_over_its_whole_range ... ok
+test readouts::temperature_increases_strictly_from_its_floor_up ... ok
+test readouts::the_end_segments_are_extended ... ok
+test readouts::the_presets_read_one_fifteen_and_forty_suns ... ok
+test readouts::the_readouts_cap_at_t_si ... ok
+test readouts::the_real_calibration_reads_the_presets_and_the_sun ... ok
+test readouts::the_sun_like_surface_reads_5772_kelvin ... ok
+test readouts::the_suns_centre_is_the_sun_likes_core_at_x_h_0_35 ... ok
+test readouts::the_surface_is_stefan_proportional_through_the_sun_anchor ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 583 filtered out; finished in 0.01s
+
+

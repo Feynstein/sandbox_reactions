@@ -1,0 +1,12 @@
+--- a/crates/sr-app/src/format.rs
++++ b/crates/sr-app/src/format.rs
+@@ -217,7 +217,8 @@
+ 
+ /// `legend.cursor` over a hovered cell's temperature, as the inspector reads it: a [`reading`], capped above T_Si [M0-D264].
+ pub fn legend_cursor_temperature(kelvin: f64) -> String {
+-    fill("legend.cursor", &[("value", &reading(kelvin))])
++    // Planted (M0-D264's plant format-legend-uncapped): the cursor on the uncapped temperature.
++    fill("legend.cursor", &[("value", &temperature(kelvin))])
+ }
+ 
+ /// `legend.cursor` over a hovered cell's density, as the inspector reads it.

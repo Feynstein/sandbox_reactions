@@ -1,0 +1,49 @@
+== 2026-12-14T14:06:09-05:00 strings · task M0-D264 · box laserax-ai :: bash tests/cpu.sh sr-app --test strings
+-- strings · exit=101 · 4.73 s
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+   Compiling sr-app v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 4.59s
+     Running tests/strings.rs (build/target/release/deps/strings-f6bcd5ba14b57751)
+
+running 3 tests
+test web_texts_verbatim_in_index_html ... ok
+test texts_byte_identical ... ok
+test same_keys_both_ways ... FAILED
+
+failures:
+
+---- same_keys_both_ways stdout ----
+
+thread 'same_keys_both_ways' (811441) panicked at crates/sr-app/tests/strings.rs:69:5:
+keys in STRINGS and not in §4.1: ["status.line_one_step", "units.hours", "units.minutes"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    same_keys_both_ways
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-app --test strings`
+
+== 2026-12-14T14:07:33-05:00 strings · task M0-D264 · box laserax-ai :: bash tests/cpu.sh sr-app --test strings
+-- strings · exit=0 · 1.57 s
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling sr-app v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 1.52s
+     Running tests/strings.rs (build/target/release/deps/strings-f6bcd5ba14b57751)
+
+running 3 tests
+test texts_byte_identical ... ok
+test web_texts_verbatim_in_index_html ... ok
+test same_keys_both_ways ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+

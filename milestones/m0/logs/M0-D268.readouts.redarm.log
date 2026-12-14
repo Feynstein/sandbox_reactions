@@ -1,0 +1,125 @@
+==== 2026-12-14T15:50:43-05:00 readouts · clean: proven by M0-D268 2026-12-14T15:49:16-05:00 (fingerprint fe2facc2ec23) · a copy passed for M0-D257 2026-12-13T20:22:39-05:00
+==== 2026-12-14T15:50:19-05:00 readouts · plant anchor-reverse · a fresh scratch copy of the tree
+planted anchor-reverse: tests/plants/anchor-reverse.patch -> crates/sr-physics/src/observe/translate.rs
+== 2026-12-14T15:50:20-05:00 readouts · task M0-D268 · box laserax-ai :: bash tests/gpu.sh readouts
+-- readouts · exit=101 · 11.01 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-clfvcdbe/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-clfvcdbe/arm1/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 10.94s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 12 tests
+test readouts::a_translation_that_would_not_be_monotonic_is_refused ... ok
+test readouts::between_anchors_the_map_is_log_linear_not_linear ... 
+thread 'readouts::between_anchors_the_map_is_log_linear_not_linear' (873420) panicked at crates/sr-engine/tests/gpu/readouts.rs:24:51:
+the test calibration translates: NotIncreasing { side: "real", index: 3, prev: 25.0, value: 8.0 }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test readouts::every_anchor_maps_exactly_and_the_inverse_returns_it ... 
+thread 'readouts::every_anchor_maps_exactly_and_the_inverse_returns_it' (873421) panicked at crates/sr-engine/tests/gpu/readouts.rs:24:51:
+the test calibration translates: NotIncreasing { side: "real", index: 3, prev: 25.0, value: 8.0 }
+FAILED
+test readouts::mass_increases_strictly_over_its_whole_range ... 
+thread 'readouts::mass_increases_strictly_over_its_whole_range' (873422) panicked at crates/sr-engine/tests/gpu/readouts.rs:24:51:
+the test calibration translates: NotIncreasing { side: "real", index: 3, prev: 25.0, value: 8.0 }
+FAILED
+test readouts::temperature_increases_strictly_from_its_floor_up ... 
+thread 'readouts::temperature_increases_strictly_from_its_floor_up' (873423) panicked at crates/sr-engine/tests/gpu/readouts.rs:24:51:
+the test calibration translates: NotIncreasing { side: "real", index: 3, prev: 25.0, value: 8.0 }
+FAILED
+test readouts::the_end_segments_are_extended ... 
+thread 'readouts::the_end_segments_are_extended' (873424) panicked at crates/sr-engine/tests/gpu/readouts.rs:24:51:
+the test calibration translates: NotIncreasing { side: "real", index: 3, prev: 25.0, value: 8.0 }
+FAILED
+test readouts::the_presets_read_one_fifteen_and_forty_suns ... 
+thread 'readouts::the_presets_read_one_fifteen_and_forty_suns' (873425) panicked at crates/sr-engine/tests/gpu/readouts.rs:24:51:
+the test calibration translates: NotIncreasing { side: "real", index: 3, prev: 25.0, value: 8.0 }
+FAILED
+test readouts::the_readouts_cap_at_t_si ... 
+thread 'readouts::the_readouts_cap_at_t_si' (873426) panicked at crates/sr-engine/tests/gpu/readouts.rs:24:51:
+the test calibration translates: NotIncreasing { side: "real", index: 3, prev: 25.0, value: 8.0 }
+FAILED
+test readouts::the_real_calibration_reads_the_presets_and_the_sun ... 
+thread 'readouts::the_real_calibration_reads_the_presets_and_the_sun' (873427) panicked at crates/sr-engine/tests/gpu/readouts.rs:273:49:
+the real calibration translates: NotIncreasing { side: "real", index: 3, prev: 25.0, value: 8.0 }
+FAILED
+test readouts::the_sun_like_surface_reads_5772_kelvin ... 
+thread 'readouts::the_sun_like_surface_reads_5772_kelvin' (873428) panicked at crates/sr-engine/tests/gpu/readouts.rs:24:51:
+the test calibration translates: NotIncreasing { side: "real", index: 3, prev: 25.0, value: 8.0 }
+FAILED
+test readouts::the_suns_centre_is_the_sun_likes_core_at_x_h_0_35 ... 
+thread 'readouts::the_suns_centre_is_the_sun_likes_core_at_x_h_0_35' (873429) panicked at crates/sr-engine/tests/gpu/readouts.rs:24:51:
+the test calibration translates: NotIncreasing { side: "real", index: 3, prev: 25.0, value: 8.0 }
+FAILED
+test readouts::the_surface_is_stefan_proportional_through_the_sun_anchor ... 
+thread 'readouts::the_surface_is_stefan_proportional_through_the_sun_anchor' (873430) panicked at crates/sr-engine/tests/gpu/readouts.rs:24:51:
+the test calibration translates: NotIncreasing { side: "real", index: 3, prev: 25.0, value: 8.0 }
+FAILED
+
+failures:
+
+failures:
+    readouts::between_anchors_the_map_is_log_linear_not_linear
+    readouts::every_anchor_maps_exactly_and_the_inverse_returns_it
+    readouts::mass_increases_strictly_over_its_whole_range
+    readouts::temperature_increases_strictly_from_its_floor_up
+    readouts::the_end_segments_are_extended
+    readouts::the_presets_read_one_fifteen_and_forty_suns
+    readouts::the_readouts_cap_at_t_si
+    readouts::the_real_calibration_reads_the_presets_and_the_sun
+    readouts::the_sun_like_surface_reads_5772_kelvin
+    readouts::the_suns_centre_is_the_sun_likes_core_at_x_h_0_35
+    readouts::the_surface_is_stefan_proportional_through_the_sun_anchor
+
+test result: FAILED. 1 passed; 11 failed; 0 ignored; 0 measured; 583 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-14T15:50:31-05:00 readouts · plant core-anchor-t-h · a fresh scratch copy of the tree
+planted core-anchor-t-h: tests/plants/core-anchor-t-h.patch -> crates/sr-physics/src/observe/translate.rs
+== 2026-12-14T15:50:32-05:00 readouts · task M0-D268 · box laserax-ai :: bash tests/gpu.sh readouts
+-- readouts · exit=101 · 10.70 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-clfvcdbe/arm2/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-clfvcdbe/arm2/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 10.62s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 12 tests
+test readouts::a_translation_that_would_not_be_monotonic_is_refused ... ok
+test readouts::between_anchors_the_map_is_log_linear_not_linear ... 
+thread 'readouts::between_anchors_the_map_is_log_linear_not_linear' (873666) panicked at crates/sr-engine/tests/gpu/readouts.rs:128:9:
+temperature segment 1: midpoint reads 317256.1333953601, log-linear says 301128.0790627138
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test readouts::every_anchor_maps_exactly_and_the_inverse_returns_it ... 
+thread 'readouts::every_anchor_maps_exactly_and_the_inverse_returns_it' (873667) panicked at crates/sr-engine/tests/gpu/readouts.rs:99:9:
+temperature anchor 2: 60 reads 20998996.783964507, not 15710000
+FAILED
+test readouts::mass_increases_strictly_over_its_whole_range ... ok
+test readouts::temperature_increases_strictly_from_its_floor_up ... ok
+test readouts::the_end_segments_are_extended ... ok
+test readouts::the_presets_read_one_fifteen_and_forty_suns ... ok
+test readouts::the_readouts_cap_at_t_si ... ok
+test readouts::the_real_calibration_reads_the_presets_and_the_sun ... 
+thread 'readouts::the_real_calibration_reads_the_presets_and_the_sun' (873673) panicked at crates/sr-engine/tests/gpu/readouts.rs:281:5:
+t_core_sun_sb reads 10650773.081965925
+FAILED
+test readouts::the_sun_like_surface_reads_5772_kelvin ... ok
+test readouts::the_suns_centre_is_the_sun_likes_core_at_x_h_0_35 ... 
+thread 'readouts::the_suns_centre_is_the_sun_likes_core_at_x_h_0_35' (873675) panicked at crates/sr-engine/tests/gpu/readouts.rs:295:5:
+the Sun-like's core at X_H,c 0.35 reads 20998996.783964507 K, not the Sun's centre
+FAILED
+test readouts::the_surface_is_stefan_proportional_through_the_sun_anchor ... ok
+
+failures:
+
+failures:
+    readouts::between_anchors_the_map_is_log_linear_not_linear
+    readouts::every_anchor_maps_exactly_and_the_inverse_returns_it
+    readouts::the_real_calibration_reads_the_presets_and_the_sun
+    readouts::the_suns_centre_is_the_sun_likes_core_at_x_h_0_35
+
+test result: FAILED. 8 passed; 4 failed; 0 ignored; 0 measured; 583 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

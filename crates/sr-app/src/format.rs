@@ -13,15 +13,19 @@ use crate::strings;
 /// 1 year = 365.25 days (§4.12).
 const DAYS_PER_YEAR: f64 = 365.25;
 const SECONDS_PER_DAY: f64 = 86_400.0;
+const SECONDS_PER_HOUR: f64 = 3_600.0;
+const SECONDS_PER_MINUTE: f64 = 60.0;
 
-/// Age and rate units, largest first: the string key and the unit's length in years (§4.12).
-const AGE_UNITS: [(&str, f64); 8] = [
+/// Age and rate units, largest first: the string key and the unit's length in years (§4.12; hours and minutes [M0-D264]).
+const AGE_UNITS: [(&str, f64); 10] = [
     ("units.years_trillion", 1e12),
     ("units.years_billion", 1e9),
     ("units.years_million", 1e6),
     ("units.years_thousand", 1e3),
     ("units.years", 1.0),
     ("units.days", 1.0 / DAYS_PER_YEAR),
+    ("units.hours", SECONDS_PER_HOUR / (DAYS_PER_YEAR * SECONDS_PER_DAY)),
+    ("units.minutes", SECONDS_PER_MINUTE / (DAYS_PER_YEAR * SECONDS_PER_DAY)),
     ("units.seconds", 1.0 / (DAYS_PER_YEAR * SECONDS_PER_DAY)),
     ("units.milliseconds", 1.0 / (DAYS_PER_YEAR * SECONDS_PER_DAY * 1000.0)),
 ];
@@ -115,8 +119,8 @@ pub fn temperature(kelvin: f64) -> String {
 }
 
 /// An age in years: the largest unit whose value is ≥ 1 — trillion, billion, million, thousand years, years, days,
-/// seconds, milliseconds — at 3 significant digits ("4.57 billion years", "18.0 days", "3.00 milliseconds"). The unit
-/// is chosen after rounding: 999.6 milliseconds is "1.00 seconds".
+/// hours, minutes [M0-D264], seconds, milliseconds — at 3 significant digits ("4.57 billion years", "18.0 days",
+/// "7.20 hours", "3.00 milliseconds"). The unit is chosen after rounding: 999.6 milliseconds is "1.00 seconds".
 pub fn age(years: f64) -> String {
     let (key, size) = AGE_UNITS
         .iter()
@@ -211,9 +215,9 @@ pub fn legend_white(kelvin: f64) -> String {
     fill("legend.white", &[("temperature", &temperature(kelvin))])
 }
 
-/// `legend.cursor` over a hovered cell's temperature, as the inspector reads it.
+/// `legend.cursor` over a hovered cell's temperature, as the inspector reads it: a [`reading`], capped above T_Si [M0-D264].
 pub fn legend_cursor_temperature(kelvin: f64) -> String {
-    fill("legend.cursor", &[("value", &temperature(kelvin))])
+    fill("legend.cursor", &[("value", &reading(kelvin))])
 }
 
 /// `legend.cursor` over a hovered cell's density, as the inspector reads it.
@@ -233,14 +237,16 @@ pub fn inspect_mix(mix: &[(&str, f64)]) -> String {
     items.join(strings::get("inspect.mix_sep"))
 }
 
-/// `status.line`: fps and steps per frame are integers.
+/// `status.line`: fps and steps per frame are integers; one step a frame, as it reads, is `status.line_one_step` («1 step
+/// per frame», M0-D264).
 pub fn status_line(adapter: &str, fps: f64, steps: f64, width: u32, height: u32) -> String {
+    let steps = integer(steps);
     fill(
-        "status.line",
+        if steps == "1" { "status.line_one_step" } else { "status.line" },
         &[
             ("adapter", adapter),
             ("fps", &integer(fps)),
-            ("steps", &integer(steps)),
+            ("steps", &steps),
             ("width", &integer(f64::from(width))),
             ("height", &integer(f64::from(height))),
         ],
@@ -292,6 +298,16 @@ mod tests {
         assert_eq!(temperature(1e10), "10.0 billion K");
     }
 
+    /// [M0-D264] The legend's cursor reads the inspector's capped temperature (walk 2's «Cursor: 81.3 billion K» beside «over
+    /// 3.3 billion K»); under the cap the temperature, as before.
+    #[test]
+    fn the_legend_cursor_reads_the_inspectors_capped_temperature() {
+        assert_eq!(legend_cursor_temperature(8.13e10), "Cursor: over 3.3 billion K");
+        assert_eq!(legend_cursor_temperature(8.13e10), format!("Cursor: {}", reading(8.13e10)));
+        assert_eq!(legend_cursor_temperature(3.3e9), "Cursor: 3.30 billion K");
+        assert_eq!(legend_cursor_temperature(5770.0), "Cursor: 5,770 K");
+    }
+
     #[test]
     fn temperature_boundaries_pick_the_unit_after_rounding() {
         assert_eq!(temperature(999_999.0), "1.00 million K");
@@ -333,6 +349,23 @@ mod tests {
         assert_eq!(age(86_399.9 / YEAR_S), "1.00 days");
         assert_eq!(age(999.6e-3 / YEAR_S), "1.00 seconds");
         assert_eq!(age(999.4e-3 / YEAR_S), "999 milliseconds");
+    }
+
+    /// [M0-D264] Hours and minutes sit between days and seconds (walk 2's «1 s ≈ 26,000 seconds»): 7.2 hours reads «7.20
+    /// hours», each unit picked after rounding as the others are.
+    #[test]
+    fn hours_and_minutes_sit_between_days_and_seconds() {
+        assert_eq!(rate(7.2 * 3600.0 / YEAR_S), "7.20 hours");
+        assert_eq!(rate(26_000.0 / YEAR_S), "7.22 hours");
+        assert_eq!(age(1.0 * 3600.0 / YEAR_S), "1.00 hours");
+        assert_eq!(age(23.9 * 3600.0 / YEAR_S), "23.9 hours");
+        assert_eq!(age(23.996 * 3600.0 / YEAR_S), "1.00 days");
+        assert_eq!(age(90.0 / YEAR_S), "1.50 minutes");
+        assert_eq!(age(59.98 * 60.0 / YEAR_S), "1.00 hours");
+        assert_eq!(age(59.4 * 60.0 / YEAR_S), "59.4 minutes");
+        assert_eq!(age(59.996 / YEAR_S), "1.00 minutes");
+        assert_eq!(age(59.9 / YEAR_S), "59.9 seconds");
+        assert_eq!(age(3.66 / DAYS_PER_YEAR), "3.66 days");
     }
 
     #[test]
@@ -403,6 +436,15 @@ mod tests {
             status_line("NVIDIA GeForce RTX 5090", 59.6, 12.0, 600, 400),
             "NVIDIA GeForce RTX 5090 · 60 fps · 12 steps per frame · 600 × 400 cells"
         );
+    }
+
+    /// [M0-D264] One step a frame, as it reads, is singular (walk 2's «1 steps per frame» at ×1); 0 and 2 stay plural.
+    #[test]
+    fn one_step_per_frame_is_singular() {
+        assert_eq!(status_line("RTX", 60.0, 1.0, 800, 800), "RTX · 60 fps · 1 step per frame · 800 × 800 cells");
+        assert_eq!(status_line("RTX", 60.0, 1.4, 800, 800), "RTX · 60 fps · 1 step per frame · 800 × 800 cells");
+        assert_eq!(status_line("RTX", 60.0, 0.0, 800, 800), "RTX · 60 fps · 0 steps per frame · 800 × 800 cells");
+        assert_eq!(status_line("RTX", 60.0, 1.6, 800, 800), "RTX · 60 fps · 2 steps per frame · 800 × 800 cells");
     }
 
     #[test]

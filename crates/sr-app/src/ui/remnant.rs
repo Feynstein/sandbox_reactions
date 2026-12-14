@@ -123,6 +123,7 @@ mod remnant_tests {
             stage,
             supergiant: true,
             mass_suns: 15.0,
+            cloud_share: 100.0,
             readout,
             age_years: 1.2e7,
             rate: Some(1.0e5),

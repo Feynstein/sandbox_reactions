@@ -195,6 +195,8 @@ pub struct Translations {
     /// `σ = a_r c_sb / 4` for [`Translations::surface_kelvin`].
     pub a_r: f64,
     pub c_sb: f64,
+    /// The Sun-like preset's T_eff at X_H,c = 0.35, the surface scale's one anchor (§0.5 [M0-D268]).
+    pub t_eff_sun_sb: f64,
 }
 
 impl Translations {
@@ -202,11 +204,14 @@ impl Translations {
         let get = |key: &'static str| physics.get(key).ok_or(TranslateError::MissingConstant(key));
         let mass = MassScale::new(cal.m_ign_sb, cal.m_ch_sb, cal.m_up_sb, cal.m_bh_sb)?;
         let temp = TempScale::new(temp_anchors(cal.t_eff_sun_sb, cal.t_core_sun_sb, physics)?)?;
-        Ok(Translations { mass, temp, a_r: get("a_r")?, c_sb: get("c_sb")? })
+        Ok(Translations { mass, temp, a_r: get("a_r")?, c_sb: get("c_sb")?, t_eff_sun_sb: cal.t_eff_sun_sb })
     }
 
-    /// An object's surface temperature in kelvins: T_eff from its luminosity and radius, translated (§1.10.3).
+    /// An object's surface temperature in kelvins: T_eff from its luminosity and radius (§1.10.3), on its own scale —
+    /// `5,772 K × T_eff / t_eff_sun_sb`, Stefan-proportional through the Sun anchor, not §1.10.2's T_eff–core segment
+    /// (§0.5 [M0-D268]); under 10 K, no light or no radius included, 10 K (§1.10.2's floor).
     pub fn surface_kelvin(&self, l: f64, r: f64) -> f64 {
-        self.temp.to_kelvin(surface_temperature_sb(l, r, self.a_r, self.c_sb))
+        let t_eff = surface_temperature_sb(l, r, self.a_r, self.c_sb);
+        (TEMP_KELVIN[1] * t_eff / self.t_eff_sun_sb).max(TEMP_KELVIN[0])
     }
 }

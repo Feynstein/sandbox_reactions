@@ -1,0 +1,103 @@
+==== 2026-12-14T14:08:35-05:00 ui_inspect · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai - one clean copy runs, and is recorded
+==== 2026-12-14T14:08:15-05:00 ui_inspect · clean · a fresh scratch copy of the tree
+== 2026-12-14T14:08:16-05:00 ui_inspect · task M0-D264 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::right::inspect_tests
+-- ui_inspect · exit=0 · 5.48 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-57yl6xcp/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-57yl6xcp/arm0/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-57yl6xcp/arm0/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 5.38s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 10 tests
+test ui::right::inspect_tests::a_gas_cell_reads_each_line_in_the_contracts_numbers ... ok
+test ui::right::inspect_tests::hovering_every_frame_keeps_one_request_in_flight ... ok
+test ui::right::inspect_tests::nothing_is_asked_off_the_world_and_a_refusal_frees_the_slot ... ok
+test ui::right::inspect_tests::outside_the_world_the_panel_asks_for_a_hover ... ok
+test ui::right::inspect_tests::a_cell_below_sigma_vac_is_empty_space ... ok
+test ui::right::inspect_tests::the_temperature_is_translated_to_kelvins_as_the_star_readout_does ... ok
+test ui::right::inspect_tests::the_mix_is_never_more_than_three_species ... ok
+test ui::right::inspect_tests::the_mix_lists_the_largest_shares_first_and_cuts_at_half_a_percent ... ok
+test ui::right::inspect_tests::the_mach_number_is_the_speed_over_the_wave_speed ... ok
+test ui::right::inspect_tests::a_line_wraps_between_readings_only ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 173 filtered out; finished in 0.01s
+
+
+==== 2026-12-14T14:08:22-05:00 ui_inspect · plant inspect-mix-four · a fresh scratch copy of the tree
+planted inspect-mix-four: tests/plants/inspect-mix-four.patch -> crates/sr-app/src/ui/right.rs
+== 2026-12-14T14:08:23-05:00 ui_inspect · task M0-D264 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::right::inspect_tests
+-- ui_inspect · exit=101 · 5.38 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-57yl6xcp/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-57yl6xcp/arm1/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-57yl6xcp/arm1/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 5.30s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 10 tests
+test ui::right::inspect_tests::a_gas_cell_reads_each_line_in_the_contracts_numbers ... ok
+test ui::right::inspect_tests::nothing_is_asked_off_the_world_and_a_refusal_frees_the_slot ... ok
+test ui::right::inspect_tests::hovering_every_frame_keeps_one_request_in_flight ... ok
+test ui::right::inspect_tests::outside_the_world_the_panel_asks_for_a_hover ... ok
+test ui::right::inspect_tests::a_cell_below_sigma_vac_is_empty_space ... ok
+test ui::right::inspect_tests::the_mix_is_never_more_than_three_species ... FAILED
+test ui::right::inspect_tests::the_temperature_is_translated_to_kelvins_as_the_star_readout_does ... ok
+test ui::right::inspect_tests::the_mix_lists_the_largest_shares_first_and_cuts_at_half_a_percent ... ok
+test ui::right::inspect_tests::the_mach_number_is_the_speed_over_the_wave_speed ... ok
+test ui::right::inspect_tests::a_line_wraps_between_readings_only ... ok
+
+failures:
+
+---- ui::right::inspect_tests::the_mix_is_never_more_than_three_species stdout ----
+
+thread 'ui::right::inspect_tests::the_mix_is_never_more_than_three_species' (816408) panicked at crates/sr-app/src/ui/right.rs:830:9:
+assertion `left == right` failed: [("Hydrogen", 40.0), ("Helium", 30.0), ("Carbon", 20.0), ("Oxygen", 10.0)]
+  left: 4
+ right: 3
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    ui::right::inspect_tests::the_mix_is_never_more_than_three_species
+
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 173 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-14T14:08:28-05:00 ui_inspect · plant inspect-reading-split · a fresh scratch copy of the tree
+planted inspect-reading-split: tests/plants/inspect-reading-split.patch -> crates/sr-app/src/ui/right.rs
+== 2026-12-14T14:08:29-05:00 ui_inspect · task M0-D264 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::right::inspect_tests
+-- ui_inspect · exit=101 · 5.33 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-57yl6xcp/arm2/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-57yl6xcp/arm2/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-57yl6xcp/arm2/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 5.26s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 10 tests
+test ui::right::inspect_tests::a_gas_cell_reads_each_line_in_the_contracts_numbers ... ok
+test ui::right::inspect_tests::hovering_every_frame_keeps_one_request_in_flight ... ok
+test ui::right::inspect_tests::nothing_is_asked_off_the_world_and_a_refusal_frees_the_slot ... ok
+test ui::right::inspect_tests::outside_the_world_the_panel_asks_for_a_hover ... ok
+test ui::right::inspect_tests::a_line_wraps_between_readings_only ... FAILED
+test ui::right::inspect_tests::a_cell_below_sigma_vac_is_empty_space ... ok
+test ui::right::inspect_tests::the_mix_is_never_more_than_three_species ... ok
+test ui::right::inspect_tests::the_temperature_is_translated_to_kelvins_as_the_star_readout_does ... ok
+test ui::right::inspect_tests::the_mix_lists_the_largest_shares_first_and_cuts_at_half_a_percent ... ok
+test ui::right::inspect_tests::the_mach_number_is_the_speed_over_the_wave_speed ... ok
+
+failures:
+
+---- ui::right::inspect_tests::a_line_wraps_between_readings_only stdout ----
+
+thread 'ui::right::inspect_tests::a_line_wraps_between_readings_only' (816691) panicked at crates/sr-app/src/ui/right.rs:933:21:
+«Hydrogen 73.5% · Helium 24.8% · Carbon 0.920%» at 70 px breaks inside a reading: ["Hydrogen ", "73.5% · ", "Helium ", "24.8% · ", "Carbon ", "0.920%"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    ui::right::inspect_tests::a_line_wraps_between_readings_only
+
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 173 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+

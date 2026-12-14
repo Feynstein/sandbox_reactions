@@ -1792,6 +1792,56 @@ access date; "my arithmetic" and "opinion" keep the research reports' meaning.
     lead at M0-TW, 2026-12-13: «Fixed places (Recommended)», shown as «The title stays put on the left, each label has a
     fixed slot (for example the cursor's at the right end), and only the triangles move.»; the builder's slot for S's label
     is after the title, not the scribe's «just left of» the cursor's (both fixed; S's text then reads with the title it sets).
+  - [M0-D264] §4.1's strings block (`status.line` alone, no `units.hours` or `units.minutes`), §4.12's «days (1 year =
+    365.25 days), seconds, milliseconds» and «**fps** and **steps per frame:** integers», §4.2's `legend.cursor` «with the
+    inspector's temperature» as format.rs built it (on `temperature`, not M0-D257's `reading`) and §4.6's cell lines with no
+    wrap rule · **`status.line_one_step` = "{adapter} · {fps} fps · {steps} step per frame · {width} × {height} cells" when the
+    steps per frame read 1 («1 step per frame»; 0 and 2 stay plural); the age ladder gains hours and minutes between days and
+    seconds, `units.hours` = "{value} hours", `units.minutes` = "{value} minutes", picked after rounding as the others («7.20
+    hours»); the legend's cursor label is the inspector's capped reading («Cursor: over 3.3 billion K»); an inspector line
+    wraps between its readings only — after the mix's `·`, before a parenthesised reading — every other space drawn U+00A0
+    (`right::drawn_line`), the view model's texts unchanged. `formats` 18 → 21 cases, `ui_inspect` 9 → 10; plants
+    `format-legend-uncapped`, `format-steps-plural`, `format-age-no-hours` and `inspect-reading-split`** — amended in place in
+    §4.1's strings block, §4.2, §4.6 and §4.12 · measured at M0-TW's walk 2 (reports/walk2.md TW2-W8, W10, W11, W27):
+    «1 steps per frame» at ×1; «Cursor: 81.3 billion K» beside «Temperature: over 3.3 billion K» over the Giant's silicon core
+    (step 7,510); «1 s ≈ 26,000 seconds» on the Giant's late stages; «… · Carbon» / «0.920%» and «(Mach» / «1.86e-6)» at the
+    panel's edge — the lead at M0-TW, 2026-12-13: «All four in one D (Recommended)», shown as «One text block: the legend
+    cursor capped like the inspector, «1 step per frame», minutes and hours in the rate line, and a label never split from
+    its number.»
+  - [M0-D265] §1.8.5's «core collapse (the latch) → ×0.1» as [M0-D252] reads it (every cut sets ×0.1 and shows
+    `banner.iron_breakup`) and §0.5 [M0-D92]'s «the game's slow-down still fires on any N_Fe rate» · **the latch's iron
+    slow-down comes once per star: a cut belongs to the objects the Tracker reads absorbing power into N_Fe over the cut
+    frame (L_N < 0, §1.9.2 — P6 books N_Fe's heat where it sets the flag), else, for the sink P3 formed, to the objects
+    holding a sink, else to no object, booked once as one more star's; it sets ×0.1 and shows `banner.iron_breakup` only
+    when it belongs to an object no earlier cut of the world did (`sr_physics::time::IronCuts`, ui/banner.rs `Feed::cut`,
+    bench.rs's `Feed` alike); a later cut on the same star neither slows nor shows; a new object gets its own once; a Clear
+    starts the book again; the latch itself unchanged — its flag, arming, re-arming and the frame it stops (the stopped
+    steps never owed, §1.8.3) — and the Tracker's core collapse and supernova still slow as §1.8.5 and [M0-D252] give
+    them. `ui_banner` 19 → 22 cases, `time_control` 24 → 26; plant `banner-iron-every-cut`** · measured at M0-TW's walk
+    2 (reports/walk2.md TW2-W28, W19): the clean Sun-like at Max cut nine times at its 10-K iron core (steps 173,817 …
+    177,033, sim 1,858.9 → 1,878.1) and became a white dwarf with no collapse; the Massive cut under «Supernova» (23,992)
+    and «Neutron star» (26,820) — the lead at M0-TW, 2026-12-13: «Once per star (Recommended)», shown as «The iron
+    slow-down hits a star once; later iron cuts on the same star pass silently. Core collapse and supernova still slow the
+    game.»
+  - [M0-D268] §1.10.2's «Every displayed temperature uses it (readouts, inspector, colours)», §1.10.3's «then translated»
+    and §4.6's `star.mass` = "Mass: {mass}" · **«Mass» adds the share of its cloud the star still holds: `star.mass` =
+    "Mass: {mass} · {share}% of its cloud", {share} = 100 × M ÷ the most M the selected object has held since its id was
+    given (§1.9.2's M, kept per id from the first frame that read it, an edit's frame included; a gone id's peak goes
+    with it; a new id starts at its own M), at §4.12's mix-percentage digits («97.8% of its cloud»); §1.10.1's ladder, the
+    fate and the presets unchanged. The surface reads on its own scale: `star.surface` = 5,772 K × T_eff ÷
+    `t_eff_sun_sb`, Stefan-proportional through the Sun anchor, not §1.10.2's T_eff–core segment, under 10 K 10 K
+    (`Translations::surface_kelvin`); the inspector, the colours and `star.core` keep §1.10.2. `readouts` 11 → 12 cases,
+    `ui_star` 17 → 18; plant `star-share-first-mass`, `star-paused-edit-unread` re-cut on banner.rs as it reads** ·
+    measured by M0-D266 (linux-pc, RTX 5090; tasks/M0-D266.md § Verdict): the clean Sun-like's «Mass» 0.950 → 0.693 Suns
+    over its main sequence while it kept 97.8 % of its mass (§1.10.1's M_ign–M_Ch slope 14.5 in log-log), 0.050 Suns as a
+    white dwarf at 81.3 %; «Surface» 4,600 → 38,500 K at a flat R as L rose ×9.2 (the T_eff–core segment's slope 5.38),
+    46,000 → 329,000 K as a «Red giant» — the lead at M0-D266, 2026-12-14: «Add «% of its cloud» (Recommended)», shown as
+    «Keep §1.10.1's ladder (the fate and the 15/40-Sun presets unchanged) and add the share of the drop the star still
+    holds, e.g. «Mass: 0.69 Suns · 98 % of its cloud». Display only, cheap to reverse.»; «T_eff on its own scale
+    (Recommended)», shown as «Translate T_eff as K = 5,772 × (T_eff_sb / t_eff_sun_sb), Stefan-proportional through the
+    Sun anchor, not through the core's segment. […] Display only.» — the share written «97.8%» as the inspector's mix
+    writes its percentages (§4.1's `inspect.mix_item`), and the main sequence's T_eff_sb 9.82 reads 4,750 K by that
+    formula (the ruling's «4,450» is T_eff_sb 9.20's).
 - **0.6 Arithmetic corrections:** none.
 - **0.7 Words.** *cell* — one square of the ~~600 × 400~~ [M0-D203] 800 × 800 world (§2.8); *step* — one pass sequence P0–P9
   (§1.3.2); *rung* — a speed setting (§1.8); *object* — a connected body of gas (§1.9.2); *star* —
@@ -2050,7 +2100,7 @@ the last 60 frames ÷ their wall time. [M0-TJ2] At Max the readout always shows 
 
 **1.8.5 Pause, step, the slow-down and its latch.** Pause stops stepping. Step: while paused, exactly
 one step; while running, it pauses. The automatic slow-down (B11), setting "Slow down for big
-events", on by default: ignition (§1.9.4) → ×1; core collapse (the latch) → ×0.1 [M0-D252: its banner names the iron breaking up; «core collapse» is the stage's]; supernova
+events", on by default: ignition (§1.9.4) → ×1; core collapse (the latch) → ×0.1 [M0-D252: its banner names the iron breaking up; «core collapse» is the stage's] [M0-D265: once per star]; supernova
 (§1.9.4) → ×0.1 — only ever slower, never faster; the rung stays where the slow-down put it until
 the player changes it (no auto-return, D8), and the banner (§4.3) shows until then. The latch (a
 u32 flag): set in P6 when any cell's N_Fe rate is > 0, and in P3 when a sink forms; armed when
@@ -2157,10 +2207,11 @@ the Sun-like preset's T_eff at X_H,c = 0.35 (calibration `t_eff_sun_sb`) ↔ 5,7
 1.571 × 10⁷ K (SP-E9, the Sun's centre; T_H is the rates' constant, no anchor) · T_He ↔ 1.8 × 10⁸ K · T_C ↔ 8.3 × 10⁸ K · T_Ne ↔
 1.6 × 10⁹ K · T_O ↔ 1.9 × 10⁹ K · T_Si ↔ 3.3 × 10⁹ K (SP-E3 Table 12.1, 15 Suns); above T_Si the
 O–Si segment extended ([M0-D257] the readouts and the inspector cap the text there: «over 3.3 billion K», §4.12); below
-T_floor, 10 K. Every displayed temperature uses it (readouts, inspector, colours). The sandbox side must increase strictly (calibration fails otherwise).
+T_floor, 10 K. Every displayed temperature uses it (readouts, inspector, colours) [M0-D268] but `star.surface`, on its own scale (§1.10.3). The sandbox side must increase strictly (calibration fails otherwise).
 
 **1.10.3 Surface temperature** (D7): T_eff from L = 2πR σ T_eff⁴ with σ = a_r c_sb / 4 (SM M4),
-then translated.
+then ~~translated~~ [M0-D268] read on its own scale: 5,772 K × T_eff ÷ `t_eff_sun_sb` (Stefan-proportional through the Sun
+anchor), under 10 K 10 K.
 
 **1.10.4 Age → years: a stage clock** (TW-R7; D8). Each summary: age += max(Δφ, 0) · τ_s(M_suns),
 where φ is the current stage's progress ([M0-D228]: the shown stage's, save the burning stage the ladder holds the
@@ -2825,7 +2876,7 @@ legend.cursor = "Cursor: {value}"
 star.heading = "Star"
 star.none = "No star yet. Paint gas or drop a star."
 star.select_hint = "Right-click a star to select it."
-star.mass = "Mass: {mass}"
+star.mass = "Mass: {mass} · {share}% of its cloud"
 star.fate = "Fate: {fate}"
 star.ending = "Ending: {ending}"
 star.remnant = "Remnant: ringed in the world"
@@ -2878,6 +2929,8 @@ units.kelvin_billion = "{value} billion K"
 units.kelvin_over = "over {temperature}"
 units.milliseconds = "{value} milliseconds"
 units.seconds = "{value} seconds"
+units.minutes = "{value} minutes"
+units.hours = "{value} hours"
 units.days = "{value} days"
 units.years = "{value} years"
 units.years_thousand = "{value} thousand years"
@@ -2885,6 +2938,7 @@ units.years_million = "{value} million years"
 units.years_billion = "{value} billion years"
 units.years_trillion = "{value} trillion years"
 status.line = "{adapter} · {fps} fps · {steps} steps per frame · {width} × {height} cells"
+status.line_one_step = "{adapter} · {fps} fps · {steps} step per frame · {width} × {height} cells"
 error.no_adapter = "No compatible graphics card found. Sandbox Reactions needs a graphics card with Vulkan, Metal or DirectX 12 support."
 error.device_lost = "The graphics card stopped responding. Please restart Sandbox Reactions."
 error.calibration = "This build's star calibration is out of date, so Sandbox Reactions cannot start. The build needs recalibrating (sandbox-reactions calibrate)."
@@ -2926,7 +2980,7 @@ colour and brightness"`, `legend.heat = "Temperature"`, `legend.density = "Densi
   billion K, logarithmic, as the cell image draws a Σ = 1 cell at the current S (the glow not added); Heat and Density: the map
   over the view's range; Element: the ten species' swatches with their `element.*` names — then the marks: the Glow setting (a
   `accent` triangle and line, `legend.white`) and the hovered cell's value (`text.primary`, `legend.cursor` with the inspector's
-  temperature or density; none over vacuum, outside the world or in the Element view). [M0-D263] Fixed places: the title and
+  temperature — [M0-D264] a reading, capped as the inspector caps it (§4.12) — or density; none over vacuum, outside the world or in the Element view). [M0-D263] Fixed places: the title and
   the two labels on the strip's text row, the title at its left edge, `legend.white`'s label 16 px after the title,
   `legend.cursor`'s in a slot at the row's right end sized for the widest the view reads; the triangles in a mark row of their
   own under the text, the only thing that moves. [M0-T132] In the Glow view the bar
@@ -2939,7 +2993,7 @@ colour and brightness"`, `legend.heat = "Temperature"`, `legend.density = "Densi
   cell inspector (§4.6).
 - **Banner:** over the top centre of the world, after an automatic slow-down (§1.8.5), until the
   player changes the rung.
-- **Status bar** (24 px): `status.line`.
+- **Status bar** (24 px): `status.line`; [M0-D264] `status.line_one_step` when the steps per frame read 1.
 - Selected tool, rung and view use `accent`; disabled items `text.secondary`.
 
 ### 4.3 Time controls
@@ -2962,12 +3016,15 @@ each preset reaches (B3, RT17 — guaranteed by G-END).
 
 ### 4.6 The star readout and the inspector
 - **Star** (the selected object, §1.9.6), one line each: the stage label (`stage.*`; "Supergiant"
-  rows when M ≥ M_up) · `star.mass` · `star.fate` with `fate.*`, or `star.ending` with `ending.*`
+  rows when M ≥ M_up) · `star.mass` ([M0-D268] with the share of its cloud: M ÷ the most M the object has held since its
+  id was given) · `star.fate` with `fate.*`, or `star.ending` with `ending.*`
   once a remnant holds (§1.9.5) · `star.age` · `star.rate` (hidden while paused) · `star.surface` ·
   `star.core`. No object: `star.none`; several objects: `star.select_hint` under the readout.
 - **Cell** (the cell under the cursor): the mix — up to three species of ≥ 0.5 % by mass, joined by
   `inspect.mix_sep` — then `inspect.temperature`, `inspect.density`, `inspect.speed` (Mach =
-  |u| / √(2Π/Σ)). Vacuum: `inspect.vacuum`. Cursor outside the world: `inspect.empty` (D6).
+  |u| / √(2Π/Σ)). Vacuum: `inspect.vacuum`. Cursor outside the world: `inspect.empty` (D6). [M0-D264] A line wider
+  than the panel wraps between its readings only — after the mix's `·`, before a parenthesised reading («(Mach …)»,
+  «(sandbox units)») — never inside one: every other space is drawn non-breaking (U+00A0); the texts stay the table's.
 
 ### 4.7 World actions
 `world.clear` opens a dialog with `world.clear_confirm`, `world.clear_yes` and `world.clear_no`.
@@ -3029,13 +3086,13 @@ Maps interpolate linearly in linear RGB between stops and clamp outside.
   above, `units.kelvin_billion`. [M0-D257] A reading — the star's surface and core, the inspector — above T_Si's 3.3 × 10⁹ K
   is `units.kelvin_over` with the cap as a legend tick reads it ("over 3.3 billion K"); a setting is never capped.
 - **Age and rate:** the largest unit whose value is ≥ 1 — trillion, billion, million, thousand
-  years, years, days (1 year = 365.25 days), seconds, milliseconds — at 3 significant digits
-  ("4.57 billion years", "18.0 days", "3.00 milliseconds").
+  years, years, days (1 year = 365.25 days), [M0-D264] hours, minutes, seconds, milliseconds — at 3 significant digits
+  ("4.57 billion years", "18.0 days", "7.20 hours", "3.00 milliseconds").
 - **Speeds:** ladder rungs as written (×0.1 … ×1000); `{actual}` at 2 significant digits ("×42",
   "×0.83"); Max as `time.rung_max` [M0-TJ2 — TOP is no longer a rung, so never shown].
 - **Inspector numbers:** 3 significant digits; scientific notation (1.23e-5) below 0.001 or at
   100,000 and above. **Mix percentages:** 3 significant digits ("73.5", "0.770").
-- **fps** and **steps per frame:** integers.
+- **fps** and **steps per frame:** integers; [M0-D264] steps per frame that read 1 take `status.line_one_step` ("1 step per frame").
 - [M0-R12] **Legend ticks:** at every power of ten inside the shown range (both ends when fewer than two fall inside), with no
   trailing zeros — temperatures in the units above ("10 K", "100,000 K", "1 million K", "10 billion K"), densities by the
   inspector's rule ("1e-6", "0.001", "1", "1,000"); a label that would overlap its left neighbour is left out.

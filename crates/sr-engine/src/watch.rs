@@ -437,6 +437,11 @@ impl Watch {
         &self.events
     }
 
+    /// The objects after the last frame (`Tracker::objects`): the ones a latch cut belongs to (§0.5 [M0-D265]).
+    pub fn objects(&self) -> &[sr_physics::observe::Object] {
+        self.tracker.objects()
+    }
+
     /// summary.json's `max_gas_speed`: the fastest block rms gas speed of the run.
     pub fn max_gas_speed(&self) -> f64 {
         self.max_gas_speed

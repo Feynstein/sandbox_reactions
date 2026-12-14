@@ -1,0 +1,336 @@
+==== 2026-12-14T14:08:14-05:00 formats · clean: proven by M0-D264 2026-12-14T14:07:35-05:00 (fingerprint 3aa3f01e234b) · a copy passed for M0-D257 2026-12-13T20:04:17-05:00
+==== 2026-12-14T14:07:39-05:00 formats · plant format-grouping · a fresh scratch copy of the tree
+planted format-grouping: tests/plants/format-grouping.patch -> crates/sr-app/src/format.rs
+== 2026-12-14T14:07:41-05:00 formats · task M0-D264 · box laserax-ai :: bash tests/cpu.sh sr-app --bin format
+-- formats · exit=101 · 6.23 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-9c01lkxu/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-9c01lkxu/arm1/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-9c01lkxu/arm1/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 6.15s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 21 tests
+test format::tests::age_boundaries_pick_the_unit_after_rounding ... ok
+test format::tests::a_reading_caps_above_t_si ... FAILED
+test format::tests::age_takes_the_largest_unit_at_or_above_one ... ok
+test format::tests::age_examples ... ok
+test format::tests::fps_and_steps_are_integers ... FAILED
+test format::tests::grouping_is_by_thousands_in_the_integer_part_only ... FAILED
+test format::tests::inspector_boundaries_are_judged_after_rounding ... FAILED
+test format::tests::inspector_lines_go_through_the_templates ... ok
+test format::tests::hours_and_minutes_sit_between_days_and_seconds ... ok
+test format::tests::inspector_numbers_three_digits ... FAILED
+test format::tests::inspector_scientific_below_a_thousandth_and_from_a_hundred_thousand ... ok
+test format::tests::mass_boundaries ... FAILED
+test format::tests::mass_examples ... ok
+test format::tests::max_is_the_table_text_and_top_is_never_shown ... ok
+test format::tests::mix_percentages ... ok
+test format::tests::non_finite_values_are_shown_as_they_are ... ok
+test format::tests::one_step_per_frame_is_singular ... ok
+test format::tests::rate_reads_as_an_age ... ok
+test format::tests::temperature_boundaries_pick_the_unit_after_rounding ... FAILED
+test format::tests::temperature_examples ... FAILED
+test format::tests::the_legend_cursor_reads_the_inspectors_capped_temperature ... FAILED
+
+failures:
+
+---- format::tests::a_reading_caps_above_t_si stdout ----
+
+thread 'format::tests::a_reading_caps_above_t_si' (814378) panicked at crates/sr-app/src/format.rs:299:9:
+assertion `left == right` failed
+  left: "5770 K"
+ right: "5,770 K"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- format::tests::fps_and_steps_are_integers stdout ----
+
+thread 'format::tests::fps_and_steps_are_integers' (814382) panicked at crates/sr-app/src/format.rs:436:9:
+assertion `left == right` failed
+  left: "12345"
+ right: "12,345"
+
+---- format::tests::grouping_is_by_thousands_in_the_integer_part_only stdout ----
+
+thread 'format::tests::grouping_is_by_thousands_in_the_integer_part_only' (814383) panicked at crates/sr-app/src/format.rs:456:9:
+assertion `left == right` failed
+  left: "1000"
+ right: "1,000"
+
+---- format::tests::inspector_boundaries_are_judged_after_rounding stdout ----
+
+thread 'format::tests::inspector_boundaries_are_judged_after_rounding' (814385) panicked at crates/sr-app/src/format.rs:409:9:
+assertion `left == right` failed
+  left: "99900"
+ right: "99,900"
+
+---- format::tests::inspector_numbers_three_digits stdout ----
+
+thread 'format::tests::inspector_numbers_three_digits' (814387) panicked at crates/sr-app/src/format.rs:390:9:
+assertion `left == right` failed
+  left: "12300"
+ right: "12,300"
+
+---- format::tests::mass_boundaries stdout ----
+
+thread 'format::tests::mass_boundaries' (814389) panicked at crates/sr-app/src/format.rs:278:9:
+assertion `left == right` failed
+  left: "1000 Suns"
+ right: "1,000 Suns"
+
+---- format::tests::temperature_boundaries_pick_the_unit_after_rounding stdout ----
+
+thread 'format::tests::temperature_boundaries_pick_the_unit_after_rounding' (814396) panicked at crates/sr-app/src/format.rs:316:9:
+assertion `left == right` failed
+  left: "999000 K"
+ right: "999,000 K"
+
+---- format::tests::temperature_examples stdout ----
+
+thread 'format::tests::temperature_examples' (814397) panicked at crates/sr-app/src/format.rs:284:9:
+assertion `left == right` failed
+  left: "5770 K"
+ right: "5,770 K"
+
+---- format::tests::the_legend_cursor_reads_the_inspectors_capped_temperature stdout ----
+
+thread 'format::tests::the_legend_cursor_reads_the_inspectors_capped_temperature' (814398) panicked at crates/sr-app/src/format.rs:310:9:
+assertion `left == right` failed
+  left: "Cursor: 5770 K"
+ right: "Cursor: 5,770 K"
+
+
+failures:
+    format::tests::a_reading_caps_above_t_si
+    format::tests::fps_and_steps_are_integers
+    format::tests::grouping_is_by_thousands_in_the_integer_part_only
+    format::tests::inspector_boundaries_are_judged_after_rounding
+    format::tests::inspector_numbers_three_digits
+    format::tests::mass_boundaries
+    format::tests::temperature_boundaries_pick_the_unit_after_rounding
+    format::tests::temperature_examples
+    format::tests::the_legend_cursor_reads_the_inspectors_capped_temperature
+
+test result: FAILED. 12 passed; 9 failed; 0 ignored; 0 measured; 162 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-14T14:07:48-05:00 formats · plant reading-uncapped · a fresh scratch copy of the tree
+planted reading-uncapped: tests/plants/reading-uncapped.patch -> crates/sr-app/src/format.rs
+== 2026-12-14T14:07:49-05:00 formats · task M0-D264 · box laserax-ai :: bash tests/cpu.sh sr-app --bin format
+-- formats · exit=101 · 5.43 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-9c01lkxu/arm2/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-9c01lkxu/arm2/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-9c01lkxu/arm2/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 5.35s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 21 tests
+test format::tests::age_boundaries_pick_the_unit_after_rounding ... ok
+test format::tests::a_reading_caps_above_t_si ... FAILED
+test format::tests::age_takes_the_largest_unit_at_or_above_one ... ok
+test format::tests::grouping_is_by_thousands_in_the_integer_part_only ... ok
+test format::tests::age_examples ... ok
+test format::tests::hours_and_minutes_sit_between_days_and_seconds ... ok
+test format::tests::inspector_boundaries_are_judged_after_rounding ... ok
+test format::tests::fps_and_steps_are_integers ... ok
+test format::tests::inspector_lines_go_through_the_templates ... FAILED
+test format::tests::inspector_numbers_three_digits ... ok
+test format::tests::inspector_scientific_below_a_thousandth_and_from_a_hundred_thousand ... ok
+test format::tests::mass_boundaries ... ok
+test format::tests::mass_examples ... ok
+test format::tests::max_is_the_table_text_and_top_is_never_shown ... ok
+test format::tests::mix_percentages ... ok
+test format::tests::non_finite_values_are_shown_as_they_are ... ok
+test format::tests::one_step_per_frame_is_singular ... ok
+test format::tests::rate_reads_as_an_age ... ok
+test format::tests::temperature_boundaries_pick_the_unit_after_rounding ... ok
+test format::tests::temperature_examples ... ok
+test format::tests::the_legend_cursor_reads_the_inspectors_capped_temperature ... FAILED
+
+failures:
+
+---- format::tests::a_reading_caps_above_t_si stdout ----
+
+thread 'format::tests::a_reading_caps_above_t_si' (814686) panicked at crates/sr-app/src/format.rs:294:9:
+assertion `left == right` failed
+  left: "49.5 billion K"
+ right: "over 3.3 billion K"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- format::tests::inspector_lines_go_through_the_templates stdout ----
+
+thread 'format::tests::inspector_lines_go_through_the_templates' (814694) panicked at crates/sr-app/src/format.rs:424:9:
+assertion `left == right` failed
+  left: "Temperature: 1,290 billion K"
+ right: "Temperature: over 3.3 billion K"
+
+---- format::tests::the_legend_cursor_reads_the_inspectors_capped_temperature stdout ----
+
+thread 'format::tests::the_legend_cursor_reads_the_inspectors_capped_temperature' (814706) panicked at crates/sr-app/src/format.rs:306:9:
+assertion `left == right` failed
+  left: "Cursor: 81.3 billion K"
+ right: "Cursor: over 3.3 billion K"
+
+
+failures:
+    format::tests::a_reading_caps_above_t_si
+    format::tests::inspector_lines_go_through_the_templates
+    format::tests::the_legend_cursor_reads_the_inspectors_capped_temperature
+
+test result: FAILED. 18 passed; 3 failed; 0 ignored; 0 measured; 162 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-14T14:07:54-05:00 formats · plant format-legend-uncapped · a fresh scratch copy of the tree
+planted format-legend-uncapped: tests/plants/format-legend-uncapped.patch -> crates/sr-app/src/format.rs
+== 2026-12-14T14:07:55-05:00 formats · task M0-D264 · box laserax-ai :: bash tests/cpu.sh sr-app --bin format
+-- formats · exit=101 · 5.33 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-9c01lkxu/arm3/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-9c01lkxu/arm3/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-9c01lkxu/arm3/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 5.24s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 21 tests
+test format::tests::a_reading_caps_above_t_si ... ok
+test format::tests::age_examples ... ok
+test format::tests::age_boundaries_pick_the_unit_after_rounding ... ok
+test format::tests::age_takes_the_largest_unit_at_or_above_one ... ok
+test format::tests::fps_and_steps_are_integers ... ok
+test format::tests::grouping_is_by_thousands_in_the_integer_part_only ... ok
+test format::tests::hours_and_minutes_sit_between_days_and_seconds ... ok
+test format::tests::inspector_boundaries_are_judged_after_rounding ... ok
+test format::tests::inspector_lines_go_through_the_templates ... ok
+test format::tests::inspector_numbers_three_digits ... ok
+test format::tests::inspector_scientific_below_a_thousandth_and_from_a_hundred_thousand ... ok
+test format::tests::mass_boundaries ... ok
+test format::tests::mass_examples ... ok
+test format::tests::max_is_the_table_text_and_top_is_never_shown ... ok
+test format::tests::mix_percentages ... ok
+test format::tests::non_finite_values_are_shown_as_they_are ... ok
+test format::tests::one_step_per_frame_is_singular ... ok
+test format::tests::rate_reads_as_an_age ... ok
+test format::tests::temperature_boundaries_pick_the_unit_after_rounding ... ok
+test format::tests::temperature_examples ... ok
+test format::tests::the_legend_cursor_reads_the_inspectors_capped_temperature ... FAILED
+
+failures:
+
+---- format::tests::the_legend_cursor_reads_the_inspectors_capped_temperature stdout ----
+
+thread 'format::tests::the_legend_cursor_reads_the_inspectors_capped_temperature' (815073) panicked at crates/sr-app/src/format.rs:306:9:
+assertion `left == right` failed
+  left: "Cursor: 81.3 billion K"
+ right: "Cursor: over 3.3 billion K"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    format::tests::the_legend_cursor_reads_the_inspectors_capped_temperature
+
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 162 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-14T14:08:01-05:00 formats · plant format-steps-plural · a fresh scratch copy of the tree
+planted format-steps-plural: tests/plants/format-steps-plural.patch -> crates/sr-app/src/format.rs
+== 2026-12-14T14:08:02-05:00 formats · task M0-D264 · box laserax-ai :: bash tests/cpu.sh sr-app --bin format
+-- formats · exit=101 · 5.43 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-9c01lkxu/arm4/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-9c01lkxu/arm4/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-9c01lkxu/arm4/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 5.37s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 21 tests
+test format::tests::a_reading_caps_above_t_si ... ok
+test format::tests::age_boundaries_pick_the_unit_after_rounding ... ok
+test format::tests::age_examples ... ok
+test format::tests::fps_and_steps_are_integers ... ok
+test format::tests::age_takes_the_largest_unit_at_or_above_one ... ok
+test format::tests::grouping_is_by_thousands_in_the_integer_part_only ... ok
+test format::tests::hours_and_minutes_sit_between_days_and_seconds ... ok
+test format::tests::inspector_boundaries_are_judged_after_rounding ... ok
+test format::tests::inspector_lines_go_through_the_templates ... ok
+test format::tests::inspector_numbers_three_digits ... ok
+test format::tests::inspector_scientific_below_a_thousandth_and_from_a_hundred_thousand ... ok
+test format::tests::mass_boundaries ... ok
+test format::tests::mass_examples ... ok
+test format::tests::max_is_the_table_text_and_top_is_never_shown ... ok
+test format::tests::mix_percentages ... ok
+test format::tests::non_finite_values_are_shown_as_they_are ... ok
+test format::tests::rate_reads_as_an_age ... ok
+test format::tests::temperature_boundaries_pick_the_unit_after_rounding ... ok
+test format::tests::one_step_per_frame_is_singular ... FAILED
+test format::tests::temperature_examples ... ok
+test format::tests::the_legend_cursor_reads_the_inspectors_capped_temperature ... ok
+
+failures:
+
+---- format::tests::one_step_per_frame_is_singular stdout ----
+
+thread 'format::tests::one_step_per_frame_is_singular' (815398) panicked at crates/sr-app/src/format.rs:445:9:
+assertion `left == right` failed
+  left: "RTX · 60 fps · 1 steps per frame · 800 × 800 cells"
+ right: "RTX · 60 fps · 1 step per frame · 800 × 800 cells"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    format::tests::one_step_per_frame_is_singular
+
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 162 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-14T14:08:08-05:00 formats · plant format-age-no-hours · a fresh scratch copy of the tree
+planted format-age-no-hours: tests/plants/format-age-no-hours.patch -> crates/sr-app/src/format.rs
+== 2026-12-14T14:08:09-05:00 formats · task M0-D264 · box laserax-ai :: bash tests/cpu.sh sr-app --bin format
+-- formats · exit=101 · 5.33 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-9c01lkxu/arm5/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-9c01lkxu/arm5/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-9c01lkxu/arm5/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 5.27s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 21 tests
+test format::tests::a_reading_caps_above_t_si ... ok
+test format::tests::age_boundaries_pick_the_unit_after_rounding ... ok
+test format::tests::age_takes_the_largest_unit_at_or_above_one ... ok
+test format::tests::fps_and_steps_are_integers ... ok
+test format::tests::grouping_is_by_thousands_in_the_integer_part_only ... ok
+test format::tests::age_examples ... ok
+test format::tests::inspector_boundaries_are_judged_after_rounding ... ok
+test format::tests::hours_and_minutes_sit_between_days_and_seconds ... FAILED
+test format::tests::inspector_lines_go_through_the_templates ... ok
+test format::tests::inspector_numbers_three_digits ... ok
+test format::tests::inspector_scientific_below_a_thousandth_and_from_a_hundred_thousand ... ok
+test format::tests::mass_boundaries ... ok
+test format::tests::mass_examples ... ok
+test format::tests::max_is_the_table_text_and_top_is_never_shown ... ok
+test format::tests::mix_percentages ... ok
+test format::tests::non_finite_values_are_shown_as_they_are ... ok
+test format::tests::one_step_per_frame_is_singular ... ok
+test format::tests::rate_reads_as_an_age ... ok
+test format::tests::temperature_boundaries_pick_the_unit_after_rounding ... ok
+test format::tests::temperature_examples ... ok
+test format::tests::the_legend_cursor_reads_the_inspectors_capped_temperature ... ok
+
+failures:
+
+---- format::tests::hours_and_minutes_sit_between_days_and_seconds stdout ----
+
+thread 'format::tests::hours_and_minutes_sit_between_days_and_seconds' (815685) panicked at crates/sr-app/src/format.rs:357:9:
+assertion `left == right` failed
+  left: "25,900 seconds"
+ right: "7.20 hours"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    format::tests::hours_and_minutes_sit_between_days_and_seconds
+
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 162 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+

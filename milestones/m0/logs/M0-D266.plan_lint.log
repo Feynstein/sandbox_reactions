@@ -1,0 +1,5 @@
+== 2026-12-14T15:37:15-05:00 plan_lint · task M0-D266 · box laserax-ai :: {python} tools/pb/plan.py lint --plan milestones/m0/m0_implementation_plan.md
+-- plan_lint · exit=0 · 0.11 s
+lint: checks=1062 failed=0 warnings=0 · blocks=521 · flow_rows=521 · verify_fences=2 · history=0 · flow=per-task · header=648/600 · pipeline=9/60 · budgets=Rules · plan=3916/4000 · ladder=8 rungs
+=== GO ===
+

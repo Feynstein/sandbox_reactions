@@ -1,0 +1,129 @@
+== 2026-12-14T14:06:09-05:00 verify formats strings ui_inspect ui_legend
+progress: scope ui_legend NO-GO 2.02 s wall · 1/4 scopes · elapsed 2.55 s · ETA ~10 s — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: scope ui_inspect NO-GO 2.62 s wall · 2/4 scopes · elapsed 3.15 s · ETA ~14 s — basis: 4 units from 4 last-run records on laserax-ai (2026-12-10 to 2026-12-14)
+progress: scope formats NO-GO 3.23 s wall · 3/4 scopes · elapsed 3.75 s · ETA ~14 s — basis: 4 units from 4 last-run records on laserax-ai (2026-12-10 to 2026-12-14)
+progress: scope strings NO-GO 4.73 s wall · 4/4 scopes · elapsed 5.25 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+formats     0/0/0        3.23 s  NO-GO
+strings     2/1/0        4.73 s  NO-GO
+ui_inspect  0/0/0        2.62 s  NO-GO
+ui_legend   0/0/0        2.02 s  NO-GO
+logs: milestones/m0/logs/M0-D264.<scope>.log · record: loop_times.jsonl · tree 2a8dda6f50bb+73000ca4bbc0
+anchor: 319 path×scope entries moved by this run
+anchor: 355 paths checked · 568 skipped (4 classes) · 163 never checked · 7 stale · 1 unclassified · 0 owed · 525 covered of 1094 visible
+FAILED:
+  formats: `regex` matched nothing; 0 case(s) < expected 18 · log milestones/m0/logs/M0-D264.formats.log
+  strings: 1 failed · log milestones/m0/logs/M0-D264.strings.log
+  ui_inspect: `regex` matched nothing; 0 case(s) < expected 9 · log milestones/m0/logs/M0-D264.ui_inspect.log
+  ui_legend: `regex` matched nothing; 0 case(s) < expected 28 · log milestones/m0/logs/M0-D264.ui_legend.log
+verify: 2 passed, 1 failed, 0 skipped · 0/4 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 4.83 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 0.7->0.73
+=== NO-GO: formats: `regex` matched nothing; 0 case(s) < expected 18 · log milestones/m0/logs/M0-D264.formats.log; strings: 1 failed · log milestones/m0/logs/M0-D264.strings.log; ui_inspect: `regex` matched nothing; 0 case(s) < expected 9 · log milestones/m0/logs/M0-D264.ui_inspect.log; ui_legend: `regex` matched nothing; 0 case(s) < expected 28 · log milestones/m0/logs/M0-D264.ui_legend.log ===
+== 2026-12-14T14:06:22-05:00 verify formats ui_inspect ui_legend
+progress: scope ui_inspect NO-GO 1.82 s wall · 1/2 scopes · elapsed 2.21 s · ETA ~0.20 s — basis: last run of ui_inspect on laserax-ai (2026-12-14); last run of ui_legend on laserax-ai (2026-12-14)
+progress: scope ui_legend GO 2.32 s wall · 2/2 scopes · elapsed 2.71 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+formats     NO-GO (still failing since 2026-12-14T14:06:14-05:00 by M0-D264, fingerprint 1865168f5ad7 — not re-run: a file it stands on changed, or `--force`, runs it)
+ui_inspect  9/1/0        1.82 s  NO-GO
+ui_legend   28/0/0       2.32 s  GO
+logs: milestones/m0/logs/M0-D264.<scope>.log · record: loop_times.jsonl · tree 2a8dda6f50bb+6947fbf4249c
+anchor: 151 path×scope entries moved by this run
+anchor: 362 paths checked · 568 skipped (4 classes) · 155 never checked · 8 stale · 1 unclassified · 0 owed · 525 covered of 1094 visible
+FAILED:
+  ui_inspect: 1 failed · log milestones/m0/logs/M0-D264.ui_inspect.log
+  formats: still failing since 2026-12-14T14:06:14-05:00 by M0-D264 - not re-run (a file it stands on changed, or `--force`, runs it) · log milestones/m0/logs/M0-D264.formats.log
+verify: 37 passed, 2 failed, 0 skipped · 1/3 scopes GO · 0 skipped · 0 owed · 1 still failing · 0 NOT RUN · 0 not impacted · 2.42 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 0.67->0.7
+=== NO-GO: ui_inspect: 1 failed · log milestones/m0/logs/M0-D264.ui_inspect.log; formats: still failing since 2026-12-14T14:06:14-05:00 by M0-D264 - not re-run (a file it stands on changed, or `--force`, runs it) · log milestones/m0/logs/M0-D264.formats.log ===
+== 2026-12-14T14:06:34-05:00 verify formats ui_inspect --force
+progress: scope ui_inspect GO 1.72 s wall · 1/1 scopes · elapsed 2.09 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+formats     NO-GO (still failing since 2026-12-14T14:06:14-05:00 by M0-D264, fingerprint 1865168f5ad7 — not re-run: a file it stands on changed, or `--force`, runs it)
+ui_inspect  10/0/0       1.72 s  GO
+logs: milestones/m0/logs/M0-D264.<scope>.log · record: loop_times.jsonl · tree 2a8dda6f50bb+700369a579be
+anchor: 146 path×scope entries moved by this run
+anchor: 471 paths checked · 568 skipped (4 classes) · 18 never checked · 36 stale · 1 unclassified · 0 owed · 525 covered of 1094 visible
+FAILED:
+  formats: still failing since 2026-12-14T14:06:14-05:00 by M0-D264 - not re-run (a file it stands on changed, or `--force`, runs it) · log milestones/m0/logs/M0-D264.formats.log
+verify: 10 passed, 1 failed, 0 skipped · 1/2 scopes GO · 0 skipped · 0 owed · 1 still failing · 0 NOT RUN · 0 not impacted · 1.82 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 0.66->0.66
+=== NO-GO: formats: still failing since 2026-12-14T14:06:14-05:00 by M0-D264 - not re-run (a file it stands on changed, or `--force`, runs it) · log milestones/m0/logs/M0-D264.formats.log ===
+== 2026-12-14T14:06:40-05:00 verify formats --force
+progress: scope formats GO 0.12 s wall · 1/1 scopes · elapsed 0.44 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+formats   21/0/0       0.11 s  GO
+logs: milestones/m0/logs/M0-D264.<scope>.log · record: loop_times.jsonl · tree 2a8dda6f50bb+700369a579be
+anchor: 11 path×scope entries moved by this run
+anchor: 474 paths checked · 568 skipped (4 classes) · 14 never checked · 37 stale · 1 unclassified · 0 owed · 525 covered of 1094 visible
+verify: 21 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 0.21 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 0.77->0.77
+=== GO ===
+== 2026-12-14T14:07:32-05:00 verify formats strings ui_inspect ui_legend
+progress: scope strings GO 1.57 s wall · 1/4 scopes · elapsed 1.97 s · ETA ~0.82 s — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: scope ui_inspect GO 1.62 s wall · 2/4 scopes · elapsed 2.02 s · ETA ~1.16 s — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: scope formats GO 1.62 s wall · 3/4 scopes · elapsed 2.02 s · ETA ~0.70 s — basis: 4 units from 4 last-run records on laserax-ai (2026-12-14 to 2026-12-14)
+progress: scope ui_legend GO 2.12 s wall · 4/4 scopes · elapsed 2.53 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+formats     21/0/0       1.62 s  GO
+strings     3/0/0        1.57 s  GO
+ui_inspect  10/0/0       1.62 s  GO
+ui_legend   28/0/0       2.12 s  GO
+logs: milestones/m0/logs/M0-D264.<scope>.log · record: loop_times.jsonl · tree 2a8dda6f50bb+7832d735cc17
+anchor: 173 path×scope entries moved by this run
+anchor: 487 paths checked · 568 skipped (4 classes) · 3 never checked · 39 stale · 1 unclassified · 0 owed · 529 covered of 1098 visible
+verify: 62 passed, 0 failed, 0 skipped · 4/4 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 2.22 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 0.53->0.65
+=== GO ===
+== 2026-12-14T14:07:38-05:00 redarm formats
+progress: still running redarm formats: plant format-age-no-hours · elapsed 30 s · ETA ~0.74 s — thin basis: one case of formats: last run of formats on laserax-ai (2026-12-14) (no arm of plant format-age-no-hours with seconds on record; no arm of plant format-grouping with seconds on record; no arm of plant format-legend-uncapped with seconds on record; no arm of plant format-steps-plural with seconds on record; no arm of plant reading-uncapped with seconds on record)
+progress: campaign formats 5/5 plants · RED 5 · GREEN 0 · ERROR 0 · 36 s
+formats · clean: proven by M0-D264 2026-12-14T14:07:35-05:00 (fingerprint 3aa3f01e234b) · a copy passed for M0-D257 2026-12-13T20:04:17-05:00
+formats · plant format-grouping · RED (proven: 9 failed) · re-armed: (b) crates/sr-app/src/format.rs moved since its red
+formats · plant reading-uncapped · RED (proven: 3 failed) · re-armed: (b) crates/sr-app/src/format.rs moved since its red
+formats · plant format-legend-uncapped · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+formats · plant format-steps-plural · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+formats · plant format-age-no-hours · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+redarm: 5 plants · 5 red · 0 vouched · 0 green · 0 errors · scope formats · 36 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-D264.formats.redarm.log
+=== GO ===
+== 2026-12-14T14:08:14-05:00 redarm ui_inspect
+progress: campaign ui_inspect 2/2 plants · RED 2 · GREEN 0 · ERROR 0 · 20 s
+ui_inspect · clean · GO
+ui_inspect · plant inspect-mix-four · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/right.rs moved since its red
+ui_inspect · plant inspect-reading-split · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+redarm: 2 plants · 2 red · 0 vouched · 0 green · 0 errors · scope ui_inspect · 20 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-D264.ui_inspect.redarm.log
+=== GO ===
+== 2026-12-14T14:09:03-05:00 cargo build --release -p sr-app
+    Finished `release` profile [optimized] target(s) in 0.06s
+== 2026-12-14T14:09:07-05:00 capture d264.json (xvfb-run, own card)
+exit 0
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-CAPTURE-STATUS start NVIDIA GeForce RTX 5090 · 6 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE-STATUS dropped NVIDIA GeForce RTX 5090 · 11 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE-STATUS hover NVIDIA GeForce RTX 5090 · 43 fps · 1 step per frame · 800 × 800 cells
+== 2026-12-14T14:09:18-05:00 claim formats strings ui_inspect ui_legend
+formats     GO (already GO on these bytes at 2026-12-14T14:07:35-05:00 by M0-D264, fingerprint 3aa3f01e234b — not re-run)
+strings     GO (already GO on these bytes at 2026-12-14T14:07:35-05:00 by M0-D264, fingerprint 205a07d9bfaa — not re-run)
+ui_inspect  GO (already GO on these bytes at 2026-12-14T14:07:35-05:00 by M0-D264, fingerprint 31e5cb441080 — not re-run)
+ui_legend   GO (already GO on these bytes at 2026-12-14T14:07:35-05:00 by M0-D264, fingerprint f4ce4a4ba667 — not re-run)
+formats · red-arm proven by M0-D264 2026-12-14T14:08:14-05:00 (format-age-no-hours, format-grouping, format-legend-uncapped, format-steps-plural, reading-uncapped) - not re-run
+ui_inspect · red-arm proven by M0-D264 2026-12-14T14:08:35-05:00 (inspect-mix-four, inspect-reading-split) - not re-run
+FLAG oracle: tests/plants/format-age-no-hours.patch changed since M0-D264's start - a test, case or check M0-D264's Deliver: does not name
+FLAG oracle: tests/plants/format-legend-uncapped.patch changed since M0-D264's start - a test, case or check M0-D264's Deliver: does not name
+FLAG oracle: tests/plants/format-steps-plural.patch changed since M0-D264's start - a test, case or check M0-D264's Deliver: does not name
+FLAG oracle: tests/plants/inspect-reading-split.patch changed since M0-D264's start - a test, case or check M0-D264's Deliver: does not name
+FLAG oracle: tools/pb/verify.json changed since M0-D264's start - a test, case or check M0-D264's Deliver: does not name
+FLAG oracle: scope `formats` changed in tools/pb/verify.json - M0-D264's Deliver: names neither it nor the manifest
+FLAG oracle: scope `ui_inspect` changed in tools/pb/verify.json - M0-D264's Deliver: names neither it nor the manifest
+logs: milestones/m0/logs/M0-D264.<scope>.log · record: loop_times.jsonl · tree 2a8dda6f50bb+7832d735cc17
+anchor: 0 path×scope entries moved by this run
+anchor: 487 paths checked · 568 skipped (4 classes) · 3 never checked · 39 stale · 1 unclassified · 0 owed · 529 covered of 1098 visible
+uncommitted: 11 path(s) not committed (7 changed, 4 untracked)
+left to the V: boot (4 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: build (4 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: capture (4 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: desktop (4 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: measure_ui (4 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_banner (4 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_display (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_presets (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_remnant (4 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_star (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_theme (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_tools (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_topbar (4 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_world (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_zoom (4 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: watch_only (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: web (4 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+verify: 62 passed, 0 failed, 0 skipped · 4/4 scopes GO · 0 skipped · 0 owed · 0 arms owed · 4 not re-run · 0 NOT RUN · 0 not impacted · 0.09 s + loop 0.36 s · mode claim · jobs 8 · box laserax-ai · python 3.12.3 · load 1.44->1.4 · base: M0-D264's start 2026-12-14T14:03:16-05:00
+=== GO ===

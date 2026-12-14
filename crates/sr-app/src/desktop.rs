@@ -795,7 +795,8 @@ fn draw_cell_panel(ui: &mut egui::Ui, panel: &CellPanel) {
     ui.spacing_mut().item_spacing = egui::vec2(8.0, 6.0);
     ui.label(egui::RichText::new(&panel.heading).size(HEADING_FONT).color(TEXT_PRIMARY));
     for line in &panel.lines {
-        ui.label(egui::RichText::new(line).size(BAR_FONT).color(TEXT_PRIMARY));
+        // A reading's words never split at the panel's edge (§4.6 [M0-D264]).
+        ui.label(egui::RichText::new(crate::ui::right::drawn_line(line)).size(BAR_FONT).color(TEXT_PRIMARY));
     }
 }
 

@@ -1,0 +1,12 @@
+--- a/crates/sr-app/src/ui/banner.rs
++++ b/crates/sr-app/src/ui/banner.rs
+@@ -119,7 +119,8 @@
+     /// A frame the latch cut, after which the Tracker reads `objects`: the iron slow-down (`latch`) when the cut belongs to a
+     /// star no earlier cut did, else nothing — the frame's stopped steps are the clock's alone (§0.5 [M0-D265]).
+     pub fn cut(&mut self, time: &mut TimeControl, objects: &[Object]) {
+-        if self.cuts.book(objects) {
++        // Planted: every cut slows again, whichever star it belongs to (M0-D265's fault).
++        if self.cuts.book(objects) || objects.len() < usize::MAX {
+             self.latch(time);
+         }
+     }
