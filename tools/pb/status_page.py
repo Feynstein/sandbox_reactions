@@ -1026,19 +1026,26 @@ def suite(check, bugs, lint, full=True):
         # poll --wait: the page answers q3 at poll's first hold; graded on the holds and on poll coming back, not on a timer
         if poll_case:
             call(["ask", "Delete the old build folder?", "--critical"] + s)
-            holds, answered_at, window = [], [], 1.0
+            holds, answered_at, posted, window = [], [], [], 1.0
 
             def poll_hook(ids):
                 holds.append(ids)
                 if not answered_at:
-                    fetch("POST", base + "answer", json.dumps({"id": "q3", "text": "No"}).encode(),
-                          {"Content-Type": "application/json"})
+                    t_post = time.monotonic()
+                    st, _, _ = fetch("POST", base + "answer", json.dumps({"id": "q3", "text": "No"}).encode(),
+                                     {"Content-Type": "application/json"})
                     answered_at.append(time.monotonic())
+                    posted.append((st, answered_at[0] - t_post))
             POLL_HOOK = poll_hook
             code, out = call(["poll", "--wait", str(window)] + s)
             back = time.monotonic() - (answered_at[0] if answered_at else time.monotonic())
             POLL_HOOK = None
-            check(C_POLL, code == 0 and '"q3"' in out and holds == [["q3"]] and 0 <= back < window / 2)
+            # the arms, printed when the check is red, so a failure names which one
+            q3_out = '"q3"' in out
+            ev["poll"] = (f"exit {code} · q3 in out {'yes' if q3_out else 'no'} · holds {holds} · "
+                          f"answer POST {posted[0][0] if posted else '—'} in {posted[0][1] if posted else 0:.3f} s · "
+                          f"back {back:.3f} s (< {window / 2} s)")
+            check(C_POLL, code == 0 and q3_out and holds == [["q3"]] and 0 <= back < window / 2)
         if arm("read_not_retried", "read_refusal_hidden"):
             # the replace's window: one open refused is retried; a file refused every time stays a state problem
             READ_REFUSE = 1
@@ -1203,6 +1210,8 @@ def cmd_selftest(a):
         f"{'GO' if lint_ok else 'NO-GO'}, blocks {n_blocks}, Flow rows {n_rows}",
         f"  round trip: {len(ev.get('roundtrip', []))} answered question(s) read back by poll after a served POST",
         "  red arms: " + " · ".join(arms)]
+    if C_POLL in failed and "poll" in ev:
+        lines.append(f"  poll --wait arms: {ev['poll']}")
     reason = (f"{len(failed)} check(s) failed" + (f" under INJECT {', '.join(a.inject)}" if a.inject else "")) if failed else None
     return verdict_out([("checks", len(checks)), ("passed", len(checks) - len(failed)), ("failed", len(failed))],
                        reason, a.json, lines, failed)

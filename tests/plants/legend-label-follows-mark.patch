@@ -1,0 +1,11 @@
+--- a/crates/sr-app/src/ui/legend.rs
++++ b/crates/sr-app/src/ui/legend.rs
+@@ -212,7 +212,7 @@
+ /// slot (a value past the widest sized for) ends at the strip's right end.
+ pub fn top_row(legend: &Legend, width: f32, text_width: &dyn Fn(&str) -> f32) -> (f32, Vec<f32>) {
+     let [title, white, cursor] = text_places(text_width(&legend.title), legend.slots, width);
+-    let lefts = legend.white.iter().map(|_| white).chain(legend.cursor.iter().map(|m| cursor.min(width - text_width(&m.label)).max(0.0))).collect();
++    let lefts = legend.white.iter().map(|_| white).chain(legend.cursor.iter().map(|m| { let _ = cursor; /* Planted: the label right of its triangle (M0-D250's place) */ (width * m.position as f32 + MARK_HALF_WIDTH + 1.0).min(width - text_width(&m.label)).max(0.0) })).collect();
+     (title, lefts)
+ }
+ 

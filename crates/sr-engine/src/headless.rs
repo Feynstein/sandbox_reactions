@@ -48,6 +48,7 @@ use std::time::Instant;
 use serde_json::json;
 use sr_physics::calibration::{self, Calibration};
 use sr_physics::observe::tracker::{exact, read_exact, read_whole};
+use sr_physics::observe::translate::temp_anchors;
 use sr_physics::reference::hydro::Edge;
 use sr_physics::reference::{Switches as TwinSwitches, Twin, GUARD_EVERY};
 use sr_physics::registry::{Elements, Physics, Reactions};
@@ -1007,13 +1008,13 @@ fn execute(args: Args, given: Option<Scene>, mut progress: Option<Progress>) -> 
             return code;
         }
     };
-    // `--frames-every`: the Glow view's colours are translated temperatures (§1.10.2), whose Sun-like anchor is calibration's,
-    // so a run with frames needs a calibration as a preset does (exit 6 otherwise).
-    let t_eff_sun_sb = match (&args.frames, &calibrated) {
-        (None, _) => 0.0,
-        (Some(_), Some(cal)) => cal.t_eff_sun_sb,
+    // `--frames-every`: the Glow view's colours are translated temperatures (§1.10.2), whose two Sun-like anchors are
+    // calibration's [M0-D257], so a run with frames needs a calibration as a preset does (exit 6 otherwise).
+    let sun_anchors = match (&args.frames, &calibrated) {
+        (None, _) => (0.0, 0.0),
+        (Some(_), Some(cal)) => (cal.t_eff_sun_sb, cal.t_core_sun_sb),
         (Some(_), None) => match calibration::resolve(calibration::EMBEDDED, true) {
-            Ok(Some(cal)) => cal.t_eff_sun_sb,
+            Ok(Some(cal)) => (cal.t_eff_sun_sb, cal.t_core_sun_sb),
             Ok(None) => unreachable!("a run that needs a calibration gets one or an error"),
             Err(e) => {
                 say(&e.line());
@@ -1123,17 +1124,7 @@ fn execute(args: Args, given: Option<Scene>, mut progress: Option<Progress>) -> 
     };
     // The frames' renderer (M0-T82): the state drawn as it stands (α = 1), so the previous state it blends with is the state.
     let frames = args.frames.map(|f| {
-        let anchors = |k: &str| physics.get(k).expect("physics.json holds the temperature anchors");
-        let anchors = [
-            anchors("t_floor"),
-            t_eff_sun_sb,
-            anchors("t_h"),
-            anchors("t_he"),
-            anchors("t_c"),
-            anchors("t_ne"),
-            anchors("t_o"),
-            anchors("t_si"),
-        ];
+        let anchors = temp_anchors(sun_anchors.0, sun_anchors.1, &physics).expect("physics.json holds the temperature anchors");
         (f, FrameOut::new(&gpu.device, Renderer::new(&gpu.device, &state, &state, &eos, anchors, &elements), f.view, world))
     });
     let timing = if args.timing { Timing::Auto } else { Timing::Off };

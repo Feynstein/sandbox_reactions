@@ -78,6 +78,8 @@ pub struct SandboxApp {
     zoom: Zoom,
     /// The wheel's notches until they make a step of z.
     wheel: zoom::Wheel,
+    /// The held left button's clock: each frame's edit counts its wall-clock share of 1/60 s (§0.5 [M0-D262]).
+    hold: left::Hold,
     #[cfg(not(target_arch = "wasm32"))]
     status: Option<std::sync::Arc<crate::status::Status>>,
     /// `--capture`'s driver (capture.rs): the app waits on it before it advances.
@@ -146,6 +148,7 @@ impl SandboxApp {
             adapter: render.adapter.get_info().name,
             zoom: Zoom::home(sim.world()),
             wheel: zoom::Wheel::default(),
+            hold: left::Hold::default(),
             sim,
             legend_bars: legend::Bars::default(),
             #[cfg(not(target_arch = "wasm32"))]
@@ -275,10 +278,11 @@ impl SandboxApp {
                 }
                 self.zoom.centre_on(*z, *at, world);
             }
-            // One frame of the held button per cell, with the tool and the element the panel holds.
+            // One 60-Hz frame of the held button per cell, with the tool and the element the panel holds: a script counts
+            // frames, never the wall clock (M0-D262).
             Action::Paint(cells) => {
                 for cell in cells {
-                    self.sim.edit(Some(*cell)).map_err(|e| format!("paint {cell:?}: {e}"))?;
+                    self.sim.edit(Some(*cell), 1.0).map_err(|e| format!("paint {cell:?}: {e}"))?;
                 }
             }
         }
@@ -485,7 +489,8 @@ impl eframe::App for SandboxApp {
                 draw_cell_panel(ui, &cell);
             });
 
-        // The tools act while the left button is held on the world, once per frame (§1.12) — never under the Clear dialog, and
+        // The tools act while the left button is held on the world, once per frame, each frame its wall-clock share of the
+        // hold (§1.12, §0.5 [M0-D262]) — never under the Clear dialog, and
         // never while a preset is armed: the next left click is the preset's alone (§4.5), a click reaches the brush or the
         // preset, never both.
         let modal = bar.dialog.is_some();
@@ -626,8 +631,13 @@ impl eframe::App for SandboxApp {
             // A refused drop is shown by the presets themselves; any other refusal (the step's queue full) asks for another click.
             let _ = self.sim.place(cell, now);
         }
-        // A refused edit (the step's queue holds MAX_EDITS already) is asked again next frame, as the button is still held.
-        let _ = self.sim.edit(held);
+        // A refused edit (the step's queue holds MAX_EDITS already) is asked again next frame, as the button is still held, its
+        // share owed to that frame (M0-D262).
+        if let Some(share) = self.hold.frame(now, held.is_some()) {
+            if self.sim.edit(held, share).is_err() {
+                self.hold.refused(share);
+            }
+        }
         // A capture's `frames` count the frames the loop ran: a pass held by the frames in flight is not one (M0-D218).
         #[cfg(not(target_arch = "wasm32"))]
         if let Some(driver) = self.capture.as_mut().filter(|_| ran) {
@@ -940,13 +950,14 @@ fn draw_banner(painter: &egui::Painter, world: egui::Rect, banner: &Banner) {
 /// The legend's text size (§4.11: small, 12 px).
 const LEGEND_FONT: f32 = 12.0;
 
-/// The legend strip in `strip` (§4.2, §4.11): the title and the marks' labels on the top row, the 12 px bar under them, the ticks and
-/// their labels under the bar; a mark is a 10 px triangle over a 2 px line through the bar. The Glow setting is `accent`, the cursor
+/// The legend strip in `strip` (§4.2, §4.11): the title and the marks' labels on the text row, each at a fixed place, the marks'
+/// triangles in the row under it, the 12 px bar under them, the ticks and their labels under the bar; a mark is a 10 px triangle
+/// over a 2 px line through the bar (M0-D263). The Glow setting is `accent`, the cursor
 /// `text.primary`.
 fn draw_legend(painter: &egui::Painter, strip: egui::Rect, legend: &Legend, text_width: &dyn Fn(&str) -> f32) {
     let font = egui::FontId::proportional(LEGEND_FONT);
     let bar = legend::bar_rect(strip);
-    // The top row: the title and the marks' labels step aside of the triangles that hang in it (`legend::top_row`, M0-D250).
+    // The text row: the title, S's label and the cursor's at their fixed places (`legend::top_row`, M0-D263).
     let (title_left, lefts) = legend::top_row(legend, strip.width(), text_width);
     painter.text(egui::pos2(strip.left() + title_left, strip.top()), egui::Align2::LEFT_TOP, &legend.title, font.clone(), TEXT_SECONDARY);
     let slices = match &legend.bar {
@@ -969,8 +980,7 @@ fn draw_legend(painter: &egui::Painter, strip: egui::Rect, legend: &Legend, text
             painter.text(egui::pos2(left, bar.bottom() + legend::TICK_LENGTH), egui::Align2::LEFT_TOP, label, font.clone(), TEXT_SECONDARY);
         }
     }
-    // The marks' labels sit on the top row to the right of their triangle, to its left at the strip's right edge or where the
-    // cursor's would cover the Glow setting's, and right of the title or of a triangle where either would meet it.
+    // The marks: the triangle in the mark row over the bar, its line through the bar, its label at its fixed place on the text row.
     let marks: Vec<(&legend::Mark, egui::Color32)> =
         legend.white.iter().map(|m| (m, ACCENT)).chain(legend.cursor.iter().map(|m| (m, TEXT_PRIMARY))).collect();
     for ((mark, colour), left) in marks.into_iter().zip(lefts) {
@@ -1092,7 +1102,8 @@ mod sim {
         /// (time, steps) of the frames of the last second.
         recent: VecDeque<(f64, u32)>,
         submitted: u64,
-        /// Frames with steps submitted, and of those the ones read back ([`FRAMES_IN_FLIGHT`]).
+        /// Frames submitted — with steps, ending a carried step, or the paused edits' with none (§0.5 [M0-D261]) — and of
+        /// those the ones read back ([`FRAMES_IN_FLIGHT`]).
         frames_sent: u64,
         frames_read: u64,
         sim_time: f64,
@@ -1229,17 +1240,9 @@ mod sim {
             // §1.8.3: c_step is the cost per step the frames read back; GPU timestamps where the device has them.
             step.set_timing(device, queue, Timing::Auto);
 
-            let anchor = |k: &str| physics.get(k).ok_or_else(|| format!("physics.json holds no {k}"));
-            let anchors = [
-                anchor("t_floor")?,
-                cal.t_eff_sun_sb,
-                anchor("t_h")?,
-                anchor("t_he")?,
-                anchor("t_c")?,
-                anchor("t_ne")?,
-                anchor("t_o")?,
-                anchor("t_si")?,
-            ];
+            // §1.10.2's eight, the two Sun-like ones calibration's [M0-D257].
+            let anchors = sr_physics::observe::translate::temp_anchors(cal.t_eff_sun_sb, cal.t_core_sun_sb, &physics)
+                .map_err(|e| e.to_string())?;
             let renderer = Renderer::new(device, &state, &previous, &eos, anchors, &elements);
             let image = device.create_texture(&wgpu::TextureDescriptor {
                 label: Some("world.image"),
@@ -1387,12 +1390,13 @@ mod sim {
             self.tools.species_of(&self.elements, key)
         }
 
-        /// One frame of the left button held on `cell` (none: not held), as the tool and the brush size stand (§1.12): the
-        /// edit for the next step's P0 — paused, for the next frame's ([`Sim::frame`], §0.5 [M0-D255]). A full queue
-        /// (MAX_EDITS in one step) refuses it, and the held button asks again.
-        pub fn edit(&mut self, cell: Option<[u32; 2]>) -> Result<(), sr_engine::step::edit::EditError> {
+        /// One frame of the left button held on `cell` (none: not held), as the tool and the brush size stand (§1.12), standing
+        /// for `share` 1/60-s frames of the hold (§0.5 [M0-D262], `left::Hold`): the edit for the next step's P0 — paused, for
+        /// the next frame's ([`Sim::frame`], §0.5 [M0-D255]). A full queue (MAX_EDITS in one step) refuses it, and the held
+        /// button asks again.
+        pub fn edit(&mut self, cell: Option<[u32; 2]>, share: f32) -> Result<(), sr_engine::step::edit::EditError> {
             match left::frame_edit(&self.tools, cell) {
-                Some(edit) => self.step.queue_edit(&self.queue, &edit),
+                Some(edit) => self.step.queue_held(&self.queue, &edit, share),
                 None => Ok(()),
             }
         }
@@ -1534,12 +1538,19 @@ mod sim {
                 self.frames.submitted(forced);
                 self.submitted += u64::from(steps);
                 self.frames_sent += 1;
-            } else if self.time.paused() && !self.step.apply_edits(&mut encoder) && self.step.end_carried_step(slow_down, &mut encoder) {
+            } else if self.time.paused() {
                 // Paused: the edits queued since the last frame land now, P0 alone, no step (§0.5 [M0-D255]) — drawn below,
-                // read by the next inspector. A step begun before the pause whose P5 carried over is ended first, as a frame
-                // with no new step (its Δt already in sim time); the edits land once its report is read.
-                self.frames.submitted(false);
-                self.frames_sent += 1;
+                // read by the next inspector — and the state they left is summarised for the star readout in a frame with
+                // no step, which moves no clock (§0.5 [M0-D261]). A step begun before the pause whose P5 carried over is
+                // ended first, as a frame with no new step (its Δt already in sim time); the edits land once its report is read.
+                if self.step.apply_edits(&mut encoder) {
+                    self.step.encode_edit_frame(&mut encoder);
+                    self.frames.submitted_edits();
+                    self.frames_sent += 1;
+                } else if self.step.end_carried_step(slow_down, &mut encoder) {
+                    self.frames.submitted(false);
+                    self.frames_sent += 1;
+                }
             }
             self.renderer.render(self.views.active(), self.alpha, &self.target, &mut encoder);
             self.queue.submit([encoder.finish()]);

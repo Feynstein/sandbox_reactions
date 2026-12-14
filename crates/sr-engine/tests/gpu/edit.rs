@@ -988,6 +988,42 @@ fn a_paused_held_tool_lands_every_frame_past_the_queues_eight() {
     assert_eq!(run.clock(), clock, "sim time and steps begun (bits) unchanged by the edits");
 }
 
+/// M0-D262 (walk 2, TW2-W4: Heat held 0.25 s at 390 fps read «over 3.3 billion K»): a tool's strength follows the time held,
+/// not the frames drawn. Paused, Heat and the Brush held 1 s at 60 fps (60 records of one 1/60-s share) and at 390 fps (390 of
+/// 60/390, as `left::Hold` gives them) leave the same cell: ε_th × heat_factor⁶⁰ and Σ + 60 × paint_sigma on both, within
+/// 1e-3. A share that is not a held time is refused.
+#[test]
+fn a_held_tool_acts_per_second_held_at_60_and_390_fps() {
+    let c = constants();
+    let held = |fps: u32| -> (f64, f64) {
+        let mut run = Whole::new(&scene_128(PAUSED_DISK), false);
+        run.step();
+        let before = run.state.readback(&run.gpu.device, &run.gpu.queue);
+        let share = 60.0 / fps as f32;
+        for frame in 0..fps {
+            for edit in [Edit::Heat { cell: [32, 32], radius: 4 }, Edit::Paint { cell: [96, 96], radius: 4, species: SP_H }] {
+                run.step.queue_held(&run.gpu.queue, &edit, share).unwrap_or_else(|e| panic!("{fps} fps, frame {frame}: {e}"));
+            }
+            assert!(run.apply(), "{fps} fps, frame {frame}: applied with no step");
+        }
+        let after = run.state.readback(&run.gpu.device, &run.gpu.queue);
+        let heat = eps_th(&c, &read(&after, run.world, 32, 32)) / eps_th(&c, &read(&before, run.world, 32, 32));
+        let painted = read(&after, run.world, 96, 96).sigma - read(&before, run.world, 96, 96).sigma;
+        assert_eq!(
+            run.step.queue_held(&run.gpu.queue, &Edit::Heat { cell: [32, 32], radius: 4 }, f32::NAN),
+            Err(EditError::Invalid("share NaN is not a held time".to_string()))
+        );
+        (heat, painted)
+    };
+    let (want_heat, want_paint) = (c.get("heat_factor").powi(60), 60.0 * c.get("paint_sigma"));
+    for fps in [60, 390] {
+        let (heat, painted) = held(fps);
+        println!("held 1 s at {fps} fps: ε_th × {heat:.6} against × {want_heat:.6}, Σ + {painted:.6} against + {want_paint:.6}");
+        assert!(close(heat, want_heat, 1e-3), "{fps} fps: ε_th × {heat} after 1 s held, against heat_factor^60 = {want_heat}");
+        assert!(close(painted, want_paint, 1e-3), "{fps} fps: Σ + {painted} after 1 s held, against 60 × paint_sigma = {want_paint}");
+    }
+}
+
 /// Paused, Clear empties the world at once: every cell the floor state (Σ_floor, at rest), the sinks' count 0, the clock
 /// unchanged — the world no longer draws the star until a step (TW-W14).
 #[test]
@@ -1067,4 +1103,50 @@ fn a_paused_edit_behind_a_carried_step_ends_that_step_then_lands() {
     assert!(ended > 0, "the edit landed without ending the carried step");
     assert!(sigma > run.physics.get("paint_sigma").unwrap() * 0.99, "the paint landed: Σ {sigma}");
     assert_eq!(run.clock(), clock, "sim time and steps begun (bits) unchanged: the carried step had begun");
+}
+
+// M0-D261 (§0.5 [M0-D261]) — paused, the state the edits left reaches the observers in a frame with no step
+// (`Step::encode_edit_frame`): walk 2 dropped a Sun-like while paused and the star readout said «No star yet» beside the
+// cloud until a Step (reports/walk2.md TW2-W3).
+
+/// The block summary's mass.
+fn summary_mass(s: &sr_engine::summary::BlockSummary) -> f64 {
+    s.blocks.iter().map(|b| f64::from(b.mass)).sum()
+}
+
+/// Paused, a Sun-like drop and its frame with no step in one encoder: the frame reads back as no step — none run, nothing
+/// advanced, no cut, nothing carried, the sim time and the steps begun the last step's, as bits — with the summary of the
+/// dropped state (the cloud's mass in it; every block's mass the state's own summary's, bit for bit). An edit after it
+/// lands before its readback: a frame with no step leaves no step unended, so nothing waits for it.
+#[test]
+fn a_paused_drop_reads_back_in_a_frame_with_no_step() {
+    let mut run = Whole::new(
+        r#"{"version": 1, "world": {"width": 256, "height": 256, "edge": "bounce"},
+            "objects": [{"kind": "disk", "x": 48, "y": 48, "a": 10, "sigma_c": 0.5, "t": 1.0, "composition": {"H": 1.0}}]}"#,
+        false,
+    );
+    run.step();
+    let clock = run.clock();
+    let before = summary_mass(&run.step.summarise(&run.gpu.device, &run.gpu.queue));
+    let drop = Edit::drop_preset("sun", UNIT_MASS, [176, 176], run.world, &run.physics, &run.elements).unwrap();
+    run.step.queue_edit(&run.gpu.queue, &drop).unwrap();
+    let mut encoder = run.gpu.device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("frame") });
+    assert!(run.step.apply_edits(&mut encoder), "the drop applied with no step");
+    run.step.encode_edit_frame(&mut encoder);
+    run.gpu.queue.submit([encoder.finish()]);
+    run.step.queue_edit(&run.gpu.queue, &Edit::Heat { cell: [48, 48], radius: 4 }).unwrap();
+    assert!(run.apply(), "an edit after the frame with no step lands before its readback");
+    let frames = run.step.poll_frames(&run.gpu.device);
+    assert_eq!(frames.len(), 1, "the frame with no step read back");
+    let r = &frames[0].report;
+    assert_eq!((r.steps_run, r.advanced, r.latch_fired, r.carried), (0, 0.0, None, false), "no step: {r:?}");
+    assert_eq!([r.sim_time.to_bits(), r.steps], clock, "the sim time and the steps begun (bits): the last step's");
+    assert_eq!(run.clock(), clock, "and the Δt record's, unchanged");
+    let after = summary_mass(&frames[0].summary);
+    let state = run.step.summarise(&run.gpu.device, &run.gpu.queue);
+    println!("paused drop: summary mass {before:.6e} → {after:.6e} (+{:.6e}, the cloud {UNIT_MASS:.6e})", after - before);
+    assert!(close(after - before, UNIT_MASS, 1e-3), "the summary holds the cloud: +{} against {UNIT_MASS}", after - before);
+    let masses = |s: &sr_engine::summary::BlockSummary| s.blocks.iter().map(|b| b.mass.to_bits()).collect::<Vec<_>>();
+    assert_eq!((frames[0].summary.origin, frames[0].summary.columns), (state.origin, state.columns), "the edited state's box");
+    assert!(masses(&frames[0].summary) == masses(&state), "every block's mass the edited state's own, bit for bit");
 }

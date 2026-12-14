@@ -1,0 +1,447 @@
+==== 2026-12-14T05:18:51-05:00 ui_legend · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai - one clean copy runs, and is recorded
+==== 2026-12-14T05:17:59-05:00 ui_legend · clean · a fresh scratch copy of the tree
+== 2026-12-14T05:18:00-05:00 ui_legend · task M0-D263 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::legend::legend_tests
+-- ui_legend · exit=0 · 6.63 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-tbd3mqs6/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-tbd3mqs6/arm0/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-tbd3mqs6/arm0/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 6.02s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 28 tests
+test ui::legend::legend_tests::a_label_that_would_overlap_its_left_neighbour_is_left_out_and_its_tick_kept ... ok
+test ui::legend::legend_tests::a_pick_is_the_bars_own_scale_inverted ... ok
+test ui::legend::legend_tests::a_pick_off_the_bar_clamps_to_its_ends_and_a_non_number_picks_nothing ... ok
+test ui::legend::legend_tests::a_tick_label_has_no_trailing_zeros ... ok
+test ui::legend::legend_tests::a_narrow_range_ticks_only_the_powers_inside_or_both_ends ... ok
+test ui::legend::legend_tests::density_ticks_follow_the_inspectors_rule ... ok
+test ui::legend::legend_tests::element_is_the_ten_swatches_with_their_names ... ok
+test ui::legend::legend_tests::the_first_and_last_labels_stay_inside_the_bar ... ok
+test ui::legend::legend_tests::the_glow_ticks_are_ten_powers_of_ten_in_the_units ... ok
+test ui::legend::legend_tests::the_hint_and_the_refusal_together_stay_clear_of_the_legend_and_inside_the_slot ... ok
+test ui::legend::legend_tests::no_cursor_mark_over_vacuum_off_the_world_or_in_element ... ok
+test ui::legend::legend_tests::the_heat_and_density_bars_are_the_maps_and_the_ranges_move_the_ticks_only ... ok
+test ui::legend::legend_tests::the_scale_gives_way_when_the_strip_would_not_fit ... ok
+test ui::legend::legend_tests::the_pick_area_is_the_bar_and_the_mark_row_above_it ... ok
+test ui::legend::legend_tests::the_world_the_legend_and_the_hint_fit_the_centre_of_the_default_window ... ok
+test ui::legend::legend_tests::ticks_stand_at_each_decade_not_linearly_in_t ... ok
+test ui::legend::legend_tests::the_places_follow_the_title_and_the_slots_and_give_way_on_a_narrow_strip ... ok
+test ui::legend::legend_tests::the_title_is_the_views_and_the_strings_are_the_tables ... ok
+test ui::legend::legend_tests::the_text_row_holds_its_glyphs_and_the_mark_row_none ... ok
+test ui::legend::legend_tests::the_cursor_mark_stands_at_the_cells_value_on_the_shown_range ... ok
+test ui::legend::legend_tests::the_glow_bar_dims_with_the_setting ... ok
+test ui::legend::legend_tests::the_glow_setting_is_marked_in_glow_only_at_its_place_on_the_bar ... ok
+test ui::legend::legend_tests::the_glow_bar_is_the_cpu_formula_at_three_settings ... ok
+test ui::legend::legend_tests::the_bars_cache_follows_the_setting ... ok
+test ui::legend::legend_tests::a_pick_round_trips_with_the_s_mark_the_legend_stands ... ok
+test ui::legend::legend_tests::a_marks_label_never_meets_the_title_or_the_other_label_wherever_the_cursor_stands ... ok
+test ui::legend::legend_tests::no_triangle_covers_the_title_or_a_label_wherever_the_cursor_and_s_stand ... ok
+test ui::legend::legend_tests::the_text_row_keeps_its_places_wherever_the_cursor_and_s_stand ... ok
+
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 151 filtered out; finished in 0.52s
+
+
+==== 2026-12-14T05:18:07-05:00 ui_legend · plant legend-ticks-linear · a fresh scratch copy of the tree
+planted legend-ticks-linear: tests/plants/legend-ticks-linear.patch -> crates/sr-app/src/ui/legend.rs
+== 2026-12-14T05:18:08-05:00 ui_legend · task M0-D263 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::legend::legend_tests
+-- ui_legend · exit=101 · 6.58 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-tbd3mqs6/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-tbd3mqs6/arm1/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-tbd3mqs6/arm1/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 5.98s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 28 tests
+test ui::legend::legend_tests::a_label_that_would_overlap_its_left_neighbour_is_left_out_and_its_tick_kept ... FAILED
+test ui::legend::legend_tests::a_narrow_range_ticks_only_the_powers_inside_or_both_ends ... FAILED
+test ui::legend::legend_tests::a_pick_off_the_bar_clamps_to_its_ends_and_a_non_number_picks_nothing ... ok
+test ui::legend::legend_tests::a_pick_is_the_bars_own_scale_inverted ... FAILED
+test ui::legend::legend_tests::a_tick_label_has_no_trailing_zeros ... ok
+test ui::legend::legend_tests::density_ticks_follow_the_inspectors_rule ... FAILED
+test ui::legend::legend_tests::element_is_the_ten_swatches_with_their_names ... ok
+test ui::legend::legend_tests::the_first_and_last_labels_stay_inside_the_bar ... ok
+test ui::legend::legend_tests::no_cursor_mark_over_vacuum_off_the_world_or_in_element ... ok
+test ui::legend::legend_tests::the_glow_ticks_are_ten_powers_of_ten_in_the_units ... FAILED
+test ui::legend::legend_tests::the_hint_and_the_refusal_together_stay_clear_of_the_legend_and_inside_the_slot ... ok
+test ui::legend::legend_tests::the_scale_gives_way_when_the_strip_would_not_fit ... ok
+test ui::legend::legend_tests::the_pick_area_is_the_bar_and_the_mark_row_above_it ... ok
+test ui::legend::legend_tests::the_places_follow_the_title_and_the_slots_and_give_way_on_a_narrow_strip ... ok
+test ui::legend::legend_tests::the_heat_and_density_bars_are_the_maps_and_the_ranges_move_the_ticks_only ... ok
+test ui::legend::legend_tests::the_world_the_legend_and_the_hint_fit_the_centre_of_the_default_window ... ok
+test ui::legend::legend_tests::ticks_stand_at_each_decade_not_linearly_in_t ... FAILED
+test ui::legend::legend_tests::the_title_is_the_views_and_the_strings_are_the_tables ... ok
+test ui::legend::legend_tests::the_text_row_holds_its_glyphs_and_the_mark_row_none ... ok
+test ui::legend::legend_tests::the_cursor_mark_stands_at_the_cells_value_on_the_shown_range ... ok
+test ui::legend::legend_tests::the_glow_bar_dims_with_the_setting ... ok
+test ui::legend::legend_tests::the_glow_setting_is_marked_in_glow_only_at_its_place_on_the_bar ... ok
+test ui::legend::legend_tests::the_glow_bar_is_the_cpu_formula_at_three_settings ... ok
+test ui::legend::legend_tests::the_bars_cache_follows_the_setting ... ok
+test ui::legend::legend_tests::a_pick_round_trips_with_the_s_mark_the_legend_stands ... ok
+test ui::legend::legend_tests::a_marks_label_never_meets_the_title_or_the_other_label_wherever_the_cursor_stands ... ok
+test ui::legend::legend_tests::no_triangle_covers_the_title_or_a_label_wherever_the_cursor_and_s_stand ... ok
+test ui::legend::legend_tests::the_text_row_keeps_its_places_wherever_the_cursor_and_s_stand ... ok
+
+failures:
+
+---- ui::legend::legend_tests::a_label_that_would_overlap_its_left_neighbour_is_left_out_and_its_tick_kept stdout ----
+
+thread 'ui::legend::legend_tests::a_label_that_would_overlap_its_left_neighbour_is_left_out_and_its_tick_kept' (976422) panicked at crates/sr-app/src/ui/legend.rs:444:9:
+assertion `left == right` failed
+  left: 3
+ right: 10
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- ui::legend::legend_tests::a_narrow_range_ticks_only_the_powers_inside_or_both_ends stdout ----
+
+thread 'ui::legend::legend_tests::a_narrow_range_ticks_only_the_powers_inside_or_both_ends' (976424) panicked at crates/sr-app/src/ui/legend.rs:410:9:
+assertion `left == right` failed
+  left: ["10,000 K", "100 million K", "1 billion K"]
+ right: ["10,000 K", "100,000 K", "1 million K", "10 million K", "100 million K", "1 billion K"]
+
+---- ui::legend::legend_tests::a_pick_is_the_bars_own_scale_inverted stdout ----
+
+thread 'ui::legend::legend_tests::a_pick_is_the_bars_own_scale_inverted' (976425) panicked at crates/sr-app/src/ui/legend.rs:561:46:
+called `Option::unwrap()` on a `None` value
+
+---- ui::legend::legend_tests::density_ticks_follow_the_inspectors_rule stdout ----
+
+thread 'ui::legend::legend_tests::density_ticks_follow_the_inspectors_rule' (976429) panicked at crates/sr-app/src/ui/legend.rs:424:9:
+assertion `left == right` failed
+  left: ["1e-6", "1,000", "10,000"]
+ right: ["1e-6", "1e-5", "1e-4", "0.001", "0.01", "0.1", "1", "10", "100", "1,000", "10,000"]
+
+---- ui::legend::legend_tests::the_glow_ticks_are_ten_powers_of_ten_in_the_units stdout ----
+
+thread 'ui::legend::legend_tests::the_glow_ticks_are_ten_powers_of_ten_in_the_units' (976439) panicked at crates/sr-app/src/ui/legend.rs:389:9:
+assertion `left == right` failed
+  left: ["10 K", "1 billion K", "10 billion K"]
+ right: ["10 K", "100 K", "1,000 K", "10,000 K", "100,000 K", "1 million K", "10 million K", "100 million K", "1 billion K", "10 billion K"]
+
+---- ui::legend::legend_tests::ticks_stand_at_each_decade_not_linearly_in_t stdout ----
+
+thread 'ui::legend::legend_tests::ticks_stand_at_each_decade_not_linearly_in_t' (976449) panicked at crates/sr-app/src/ui/legend.rs:400:13:
+tick 1 at 0.000000009000000009
+
+
+failures:
+    ui::legend::legend_tests::a_label_that_would_overlap_its_left_neighbour_is_left_out_and_its_tick_kept
+    ui::legend::legend_tests::a_narrow_range_ticks_only_the_powers_inside_or_both_ends
+    ui::legend::legend_tests::a_pick_is_the_bars_own_scale_inverted
+    ui::legend::legend_tests::density_ticks_follow_the_inspectors_rule
+    ui::legend::legend_tests::the_glow_ticks_are_ten_powers_of_ten_in_the_units
+    ui::legend::legend_tests::ticks_stand_at_each_decade_not_linearly_in_t
+
+test result: FAILED. 22 passed; 6 failed; 0 ignored; 0 measured; 151 filtered out; finished in 0.52s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-14T05:18:15-05:00 ui_legend · plant legend-label-over-title · a fresh scratch copy of the tree
+planted legend-label-over-title: tests/plants/legend-label-over-title.patch -> crates/sr-app/src/ui/legend.rs
+== 2026-12-14T05:18:16-05:00 ui_legend · task M0-D263 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::legend::legend_tests
+-- ui_legend · exit=101 · 6.43 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-tbd3mqs6/arm2/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-tbd3mqs6/arm2/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-tbd3mqs6/arm2/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 5.82s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 28 tests
+test ui::legend::legend_tests::a_label_that_would_overlap_its_left_neighbour_is_left_out_and_its_tick_kept ... ok
+test ui::legend::legend_tests::a_narrow_range_ticks_only_the_powers_inside_or_both_ends ... ok
+test ui::legend::legend_tests::a_pick_off_the_bar_clamps_to_its_ends_and_a_non_number_picks_nothing ... ok
+test ui::legend::legend_tests::a_pick_is_the_bars_own_scale_inverted ... ok
+test ui::legend::legend_tests::a_tick_label_has_no_trailing_zeros ... ok
+test ui::legend::legend_tests::density_ticks_follow_the_inspectors_rule ... ok
+test ui::legend::legend_tests::element_is_the_ten_swatches_with_their_names ... ok
+test ui::legend::legend_tests::the_first_and_last_labels_stay_inside_the_bar ... ok
+test ui::legend::legend_tests::no_cursor_mark_over_vacuum_off_the_world_or_in_element ... ok
+test ui::legend::legend_tests::the_glow_ticks_are_ten_powers_of_ten_in_the_units ... ok
+test ui::legend::legend_tests::the_pick_area_is_the_bar_and_the_mark_row_above_it ... ok
+test ui::legend::legend_tests::the_hint_and_the_refusal_together_stay_clear_of_the_legend_and_inside_the_slot ... ok
+test ui::legend::legend_tests::the_scale_gives_way_when_the_strip_would_not_fit ... ok
+test ui::legend::legend_tests::the_places_follow_the_title_and_the_slots_and_give_way_on_a_narrow_strip ... FAILED
+test ui::legend::legend_tests::the_heat_and_density_bars_are_the_maps_and_the_ranges_move_the_ticks_only ... ok
+test ui::legend::legend_tests::the_world_the_legend_and_the_hint_fit_the_centre_of_the_default_window ... ok
+test ui::legend::legend_tests::ticks_stand_at_each_decade_not_linearly_in_t ... ok
+test ui::legend::legend_tests::the_title_is_the_views_and_the_strings_are_the_tables ... ok
+test ui::legend::legend_tests::a_marks_label_never_meets_the_title_or_the_other_label_wherever_the_cursor_stands ... FAILED
+test ui::legend::legend_tests::the_text_row_holds_its_glyphs_and_the_mark_row_none ... ok
+test ui::legend::legend_tests::the_cursor_mark_stands_at_the_cells_value_on_the_shown_range ... ok
+test ui::legend::legend_tests::the_glow_bar_dims_with_the_setting ... ok
+test ui::legend::legend_tests::the_glow_setting_is_marked_in_glow_only_at_its_place_on_the_bar ... ok
+test ui::legend::legend_tests::the_glow_bar_is_the_cpu_formula_at_three_settings ... ok
+test ui::legend::legend_tests::the_bars_cache_follows_the_setting ... ok
+test ui::legend::legend_tests::a_pick_round_trips_with_the_s_mark_the_legend_stands ... ok
+test ui::legend::legend_tests::no_triangle_covers_the_title_or_a_label_wherever_the_cursor_and_s_stand ... ok
+test ui::legend::legend_tests::the_text_row_keeps_its_places_wherever_the_cursor_and_s_stand ... ok
+
+failures:
+
+---- ui::legend::legend_tests::the_places_follow_the_title_and_the_slots_and_give_way_on_a_narrow_strip stdout ----
+
+thread 'ui::legend::legend_tests::the_places_follow_the_title_and_the_slots_and_give_way_on_a_narrow_strip' (977244) panicked at crates/sr-app/src/ui/legend.rs:802:9:
+assertion `left == right` failed
+  left: [0.0, 16.0, 1046.0]
+ right: [0.0, 261.0, 1046.0]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- ui::legend::legend_tests::a_marks_label_never_meets_the_title_or_the_other_label_wherever_the_cursor_stands stdout ----
+
+thread 'ui::legend::legend_tests::a_marks_label_never_meets_the_title_or_the_other_label_wherever_the_cursor_stands' (977224) panicked at crates/sr-app/src/ui/legend.rs:722:21:
+T = 10, S = 100: label 0 meets the title (16 … 184 against (0.0, 245.0))
+
+
+failures:
+    ui::legend::legend_tests::a_marks_label_never_meets_the_title_or_the_other_label_wherever_the_cursor_stands
+    ui::legend::legend_tests::the_places_follow_the_title_and_the_slots_and_give_way_on_a_narrow_strip
+
+test result: FAILED. 26 passed; 2 failed; 0 ignored; 0 measured; 151 filtered out; finished in 0.51s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-14T05:18:23-05:00 ui_legend · plant legend-notices-stack · a fresh scratch copy of the tree
+planted legend-notices-stack: tests/plants/legend-notices-stack.patch -> crates/sr-app/src/ui/legend.rs
+== 2026-12-14T05:18:24-05:00 ui_legend · task M0-D263 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::legend::legend_tests
+-- ui_legend · exit=101 · 5.88 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-tbd3mqs6/arm3/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-tbd3mqs6/arm3/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-tbd3mqs6/arm3/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 5.30s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 28 tests
+test ui::legend::legend_tests::a_label_that_would_overlap_its_left_neighbour_is_left_out_and_its_tick_kept ... ok
+test ui::legend::legend_tests::a_pick_off_the_bar_clamps_to_its_ends_and_a_non_number_picks_nothing ... ok
+test ui::legend::legend_tests::a_narrow_range_ticks_only_the_powers_inside_or_both_ends ... ok
+test ui::legend::legend_tests::a_tick_label_has_no_trailing_zeros ... ok
+test ui::legend::legend_tests::density_ticks_follow_the_inspectors_rule ... ok
+test ui::legend::legend_tests::element_is_the_ten_swatches_with_their_names ... ok
+test ui::legend::legend_tests::a_pick_is_the_bars_own_scale_inverted ... ok
+test ui::legend::legend_tests::the_first_and_last_labels_stay_inside_the_bar ... ok
+test ui::legend::legend_tests::no_cursor_mark_over_vacuum_off_the_world_or_in_element ... ok
+test ui::legend::legend_tests::the_glow_ticks_are_ten_powers_of_ten_in_the_units ... ok
+test ui::legend::legend_tests::the_hint_and_the_refusal_together_stay_clear_of_the_legend_and_inside_the_slot ... FAILED
+test ui::legend::legend_tests::the_heat_and_density_bars_are_the_maps_and_the_ranges_move_the_ticks_only ... ok
+test ui::legend::legend_tests::the_pick_area_is_the_bar_and_the_mark_row_above_it ... ok
+test ui::legend::legend_tests::the_scale_gives_way_when_the_strip_would_not_fit ... ok
+test ui::legend::legend_tests::the_places_follow_the_title_and_the_slots_and_give_way_on_a_narrow_strip ... ok
+test ui::legend::legend_tests::the_world_the_legend_and_the_hint_fit_the_centre_of_the_default_window ... ok
+test ui::legend::legend_tests::ticks_stand_at_each_decade_not_linearly_in_t ... ok
+test ui::legend::legend_tests::the_title_is_the_views_and_the_strings_are_the_tables ... ok
+test ui::legend::legend_tests::the_text_row_holds_its_glyphs_and_the_mark_row_none ... ok
+test ui::legend::legend_tests::the_cursor_mark_stands_at_the_cells_value_on_the_shown_range ... ok
+test ui::legend::legend_tests::the_glow_setting_is_marked_in_glow_only_at_its_place_on_the_bar ... ok
+test ui::legend::legend_tests::the_glow_bar_dims_with_the_setting ... ok
+test ui::legend::legend_tests::the_glow_bar_is_the_cpu_formula_at_three_settings ... ok
+test ui::legend::legend_tests::the_bars_cache_follows_the_setting ... ok
+test ui::legend::legend_tests::a_pick_round_trips_with_the_s_mark_the_legend_stands ... ok
+test ui::legend::legend_tests::a_marks_label_never_meets_the_title_or_the_other_label_wherever_the_cursor_stands ... ok
+test ui::legend::legend_tests::no_triangle_covers_the_title_or_a_label_wherever_the_cursor_and_s_stand ... ok
+test ui::legend::legend_tests::the_text_row_keeps_its_places_wherever_the_cursor_and_s_stand ... ok
+
+failures:
+
+---- ui::legend::legend_tests::the_hint_and_the_refusal_together_stay_clear_of_the_legend_and_inside_the_slot stdout ----
+
+thread 'ui::legend::legend_tests::the_hint_and_the_refusal_together_stay_clear_of_the_legend_and_inside_the_slot' (977656) panicked at crates/sr-app/src/ui/legend.rs:679:13:
+["Click in the world to drop the star. Esc cancels.", "Not enough room here for this star."]: the slot holds one line, got [(898.0, 0), (914.0, 1)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    ui::legend::legend_tests::the_hint_and_the_refusal_together_stay_clear_of_the_legend_and_inside_the_slot
+
+test result: FAILED. 27 passed; 1 failed; 0 ignored; 0 measured; 151 filtered out; finished in 0.53s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-14T05:18:30-05:00 ui_legend · plant legend-pick-linear · a fresh scratch copy of the tree
+planted legend-pick-linear: tests/plants/legend-pick-linear.patch -> crates/sr-app/src/ui/legend.rs
+== 2026-12-14T05:18:31-05:00 ui_legend · task M0-D263 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::legend::legend_tests
+-- ui_legend · exit=101 · 5.83 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-tbd3mqs6/arm4/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-tbd3mqs6/arm4/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-tbd3mqs6/arm4/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 5.26s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 28 tests
+test ui::legend::legend_tests::a_label_that_would_overlap_its_left_neighbour_is_left_out_and_its_tick_kept ... ok
+test ui::legend::legend_tests::a_narrow_range_ticks_only_the_powers_inside_or_both_ends ... ok
+test ui::legend::legend_tests::a_pick_off_the_bar_clamps_to_its_ends_and_a_non_number_picks_nothing ... ok
+test ui::legend::legend_tests::a_pick_is_the_bars_own_scale_inverted ... FAILED
+test ui::legend::legend_tests::density_ticks_follow_the_inspectors_rule ... ok
+test ui::legend::legend_tests::a_tick_label_has_no_trailing_zeros ... ok
+test ui::legend::legend_tests::element_is_the_ten_swatches_with_their_names ... ok
+test ui::legend::legend_tests::the_first_and_last_labels_stay_inside_the_bar ... ok
+test ui::legend::legend_tests::the_hint_and_the_refusal_together_stay_clear_of_the_legend_and_inside_the_slot ... ok
+test ui::legend::legend_tests::the_glow_ticks_are_ten_powers_of_ten_in_the_units ... ok
+test ui::legend::legend_tests::the_pick_area_is_the_bar_and_the_mark_row_above_it ... ok
+test ui::legend::legend_tests::the_scale_gives_way_when_the_strip_would_not_fit ... ok
+test ui::legend::legend_tests::no_cursor_mark_over_vacuum_off_the_world_or_in_element ... ok
+test ui::legend::legend_tests::the_world_the_legend_and_the_hint_fit_the_centre_of_the_default_window ... ok
+test ui::legend::legend_tests::the_heat_and_density_bars_are_the_maps_and_the_ranges_move_the_ticks_only ... ok
+test ui::legend::legend_tests::ticks_stand_at_each_decade_not_linearly_in_t ... ok
+test ui::legend::legend_tests::the_places_follow_the_title_and_the_slots_and_give_way_on_a_narrow_strip ... ok
+test ui::legend::legend_tests::the_title_is_the_views_and_the_strings_are_the_tables ... ok
+test ui::legend::legend_tests::the_cursor_mark_stands_at_the_cells_value_on_the_shown_range ... ok
+test ui::legend::legend_tests::the_text_row_holds_its_glyphs_and_the_mark_row_none ... ok
+test ui::legend::legend_tests::the_glow_setting_is_marked_in_glow_only_at_its_place_on_the_bar ... ok
+test ui::legend::legend_tests::a_pick_round_trips_with_the_s_mark_the_legend_stands ... FAILED
+test ui::legend::legend_tests::the_glow_bar_dims_with_the_setting ... ok
+test ui::legend::legend_tests::the_glow_bar_is_the_cpu_formula_at_three_settings ... ok
+test ui::legend::legend_tests::the_bars_cache_follows_the_setting ... ok
+test ui::legend::legend_tests::a_marks_label_never_meets_the_title_or_the_other_label_wherever_the_cursor_stands ... ok
+test ui::legend::legend_tests::no_triangle_covers_the_title_or_a_label_wherever_the_cursor_and_s_stand ... ok
+test ui::legend::legend_tests::the_text_row_keeps_its_places_wherever_the_cursor_and_s_stand ... ok
+
+failures:
+
+---- ui::legend::legend_tests::a_pick_is_the_bars_own_scale_inverted stdout ----
+
+thread 'ui::legend::legend_tests::a_pick_is_the_bars_own_scale_inverted' (978194) panicked at crates/sr-app/src/ui/legend.rs:556:9:
+2222222230
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- ui::legend::legend_tests::a_pick_round_trips_with_the_s_mark_the_legend_stands stdout ----
+
+thread 'ui::legend::legend_tests::a_pick_round_trips_with_the_s_mark_the_legend_stands' (978196) panicked at crates/sr-app/src/ui/legend.rs:574:13:
+S = 57.3: the mark at 0.08423940244082112 picks 842394033.5658172
+
+
+failures:
+    ui::legend::legend_tests::a_pick_is_the_bars_own_scale_inverted
+    ui::legend::legend_tests::a_pick_round_trips_with_the_s_mark_the_legend_stands
+
+test result: FAILED. 26 passed; 2 failed; 0 ignored; 0 measured; 151 filtered out; finished in 0.51s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-14T05:18:37-05:00 ui_legend · plant legend-title-under-triangle · a fresh scratch copy of the tree
+planted legend-title-under-triangle: tests/plants/legend-title-under-triangle.patch -> crates/sr-app/src/ui/legend.rs
+== 2026-12-14T05:18:38-05:00 ui_legend · task M0-D263 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::legend::legend_tests
+-- ui_legend · exit=101 · 6.18 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-tbd3mqs6/arm5/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-tbd3mqs6/arm5/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-tbd3mqs6/arm5/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 5.54s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 28 tests
+test ui::legend::legend_tests::a_label_that_would_overlap_its_left_neighbour_is_left_out_and_its_tick_kept ... ok
+test ui::legend::legend_tests::a_narrow_range_ticks_only_the_powers_inside_or_both_ends ... ok
+test ui::legend::legend_tests::a_pick_off_the_bar_clamps_to_its_ends_and_a_non_number_picks_nothing ... ok
+test ui::legend::legend_tests::a_pick_is_the_bars_own_scale_inverted ... ok
+test ui::legend::legend_tests::a_tick_label_has_no_trailing_zeros ... ok
+test ui::legend::legend_tests::density_ticks_follow_the_inspectors_rule ... ok
+test ui::legend::legend_tests::element_is_the_ten_swatches_with_their_names ... ok
+test ui::legend::legend_tests::the_first_and_last_labels_stay_inside_the_bar ... ok
+test ui::legend::legend_tests::no_triangle_covers_the_title_or_a_label_wherever_the_cursor_and_s_stand ... FAILED
+test ui::legend::legend_tests::no_cursor_mark_over_vacuum_off_the_world_or_in_element ... ok
+test ui::legend::legend_tests::the_glow_ticks_are_ten_powers_of_ten_in_the_units ... ok
+test ui::legend::legend_tests::the_hint_and_the_refusal_together_stay_clear_of_the_legend_and_inside_the_slot ... ok
+test ui::legend::legend_tests::the_pick_area_is_the_bar_and_the_mark_row_above_it ... ok
+test ui::legend::legend_tests::the_heat_and_density_bars_are_the_maps_and_the_ranges_move_the_ticks_only ... ok
+test ui::legend::legend_tests::the_scale_gives_way_when_the_strip_would_not_fit ... ok
+test ui::legend::legend_tests::the_places_follow_the_title_and_the_slots_and_give_way_on_a_narrow_strip ... ok
+test ui::legend::legend_tests::the_world_the_legend_and_the_hint_fit_the_centre_of_the_default_window ... ok
+test ui::legend::legend_tests::ticks_stand_at_each_decade_not_linearly_in_t ... ok
+test ui::legend::legend_tests::the_title_is_the_views_and_the_strings_are_the_tables ... ok
+test ui::legend::legend_tests::the_text_row_holds_its_glyphs_and_the_mark_row_none ... FAILED
+test ui::legend::legend_tests::the_cursor_mark_stands_at_the_cells_value_on_the_shown_range ... ok
+test ui::legend::legend_tests::the_glow_bar_dims_with_the_setting ... ok
+test ui::legend::legend_tests::the_glow_setting_is_marked_in_glow_only_at_its_place_on_the_bar ... ok
+test ui::legend::legend_tests::the_bars_cache_follows_the_setting ... ok
+test ui::legend::legend_tests::the_glow_bar_is_the_cpu_formula_at_three_settings ... ok
+test ui::legend::legend_tests::a_pick_round_trips_with_the_s_mark_the_legend_stands ... ok
+test ui::legend::legend_tests::a_marks_label_never_meets_the_title_or_the_other_label_wherever_the_cursor_stands ... ok
+test ui::legend::legend_tests::the_text_row_keeps_its_places_wherever_the_cursor_and_s_stand ... ok
+
+failures:
+
+---- ui::legend::legend_tests::no_triangle_covers_the_title_or_a_label_wherever_the_cursor_and_s_stand stdout ----
+
+thread 'ui::legend::legend_tests::no_triangle_covers_the_title_or_a_label_wherever_the_cursor_and_s_stand' (979050) panicked at crates/sr-app/src/ui/legend.rs:788:25:
+T = 10, S = 10, strip 1200: triangle 0 (-5.0, 5.0) covers the title (0.0, 245.0)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- ui::legend::legend_tests::the_text_row_holds_its_glyphs_and_the_mark_row_none stdout ----
+
+thread 'ui::legend::legend_tests::the_text_row_holds_its_glyphs_and_the_mark_row_none' (979063) panicked at crates/sr-app/src/ui/legend.rs:835:9:
+assertion `left == right` failed: the mark row right under the text row
+  left: 852.0
+ right: 860.0
+
+
+failures:
+    ui::legend::legend_tests::no_triangle_covers_the_title_or_a_label_wherever_the_cursor_and_s_stand
+    ui::legend::legend_tests::the_text_row_holds_its_glyphs_and_the_mark_row_none
+
+test result: FAILED. 26 passed; 2 failed; 0 ignored; 0 measured; 151 filtered out; finished in 0.54s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-14T05:18:44-05:00 ui_legend · plant legend-label-follows-mark · a fresh scratch copy of the tree
+planted legend-label-follows-mark: tests/plants/legend-label-follows-mark.patch -> crates/sr-app/src/ui/legend.rs
+== 2026-12-14T05:18:45-05:00 ui_legend · task M0-D263 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::legend::legend_tests
+-- ui_legend · exit=101 · 5.98 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-tbd3mqs6/arm6/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-tbd3mqs6/arm6/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-tbd3mqs6/arm6/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 5.41s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 28 tests
+test ui::legend::legend_tests::a_label_that_would_overlap_its_left_neighbour_is_left_out_and_its_tick_kept ... ok
+test ui::legend::legend_tests::a_narrow_range_ticks_only_the_powers_inside_or_both_ends ... ok
+test ui::legend::legend_tests::a_pick_off_the_bar_clamps_to_its_ends_and_a_non_number_picks_nothing ... ok
+test ui::legend::legend_tests::a_pick_is_the_bars_own_scale_inverted ... ok
+test ui::legend::legend_tests::a_tick_label_has_no_trailing_zeros ... ok
+test ui::legend::legend_tests::density_ticks_follow_the_inspectors_rule ... ok
+test ui::legend::legend_tests::element_is_the_ten_swatches_with_their_names ... ok
+test ui::legend::legend_tests::the_first_and_last_labels_stay_inside_the_bar ... ok
+test ui::legend::legend_tests::the_glow_ticks_are_ten_powers_of_ten_in_the_units ... ok
+test ui::legend::legend_tests::the_hint_and_the_refusal_together_stay_clear_of_the_legend_and_inside_the_slot ... ok
+test ui::legend::legend_tests::no_cursor_mark_over_vacuum_off_the_world_or_in_element ... ok
+test ui::legend::legend_tests::the_pick_area_is_the_bar_and_the_mark_row_above_it ... ok
+test ui::legend::legend_tests::the_scale_gives_way_when_the_strip_would_not_fit ... ok
+test ui::legend::legend_tests::the_heat_and_density_bars_are_the_maps_and_the_ranges_move_the_ticks_only ... ok
+test ui::legend::legend_tests::the_places_follow_the_title_and_the_slots_and_give_way_on_a_narrow_strip ... ok
+test ui::legend::legend_tests::the_world_the_legend_and_the_hint_fit_the_centre_of_the_default_window ... ok
+test ui::legend::legend_tests::ticks_stand_at_each_decade_not_linearly_in_t ... ok
+test ui::legend::legend_tests::the_title_is_the_views_and_the_strings_are_the_tables ... ok
+test ui::legend::legend_tests::the_text_row_keeps_its_places_wherever_the_cursor_and_s_stand ... FAILED
+test ui::legend::legend_tests::a_marks_label_never_meets_the_title_or_the_other_label_wherever_the_cursor_stands ... FAILED
+test ui::legend::legend_tests::the_cursor_mark_stands_at_the_cells_value_on_the_shown_range ... ok
+test ui::legend::legend_tests::the_text_row_holds_its_glyphs_and_the_mark_row_none ... ok
+test ui::legend::legend_tests::the_glow_bar_dims_with_the_setting ... ok
+test ui::legend::legend_tests::the_glow_setting_is_marked_in_glow_only_at_its_place_on_the_bar ... ok
+test ui::legend::legend_tests::the_glow_bar_is_the_cpu_formula_at_three_settings ... ok
+test ui::legend::legend_tests::the_bars_cache_follows_the_setting ... ok
+test ui::legend::legend_tests::a_pick_round_trips_with_the_s_mark_the_legend_stands ... ok
+test ui::legend::legend_tests::no_triangle_covers_the_title_or_a_label_wherever_the_cursor_and_s_stand ... ok
+
+failures:
+
+---- ui::legend::legend_tests::the_text_row_keeps_its_places_wherever_the_cursor_and_s_stand stdout ----
+
+thread 'ui::legend::legend_tests::the_text_row_keeps_its_places_wherever_the_cursor_and_s_stand' (979460) panicked at crates/sr-app/src/ui/legend.rs:745:21:
+assertion `left == right` failed: T = 10.901844923851279, S = 10, strip 1200: the text row moved (title, S's, cursor's left edges)
+  left: (0.0, 261.0, 11.0)
+ right: (0.0, 261.0, 6.0)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- ui::legend::legend_tests::a_marks_label_never_meets_the_title_or_the_other_label_wherever_the_cursor_stands stdout ----
+
+thread 'ui::legend::legend_tests::a_marks_label_never_meets_the_title_or_the_other_label_wherever_the_cursor_stands' (979437) panicked at crates/sr-app/src/ui/legend.rs:721:21:
+T = 10, S = 100: label 1 meets the title (6 … 104 against (0.0, 245.0))
+
+
+failures:
+    ui::legend::legend_tests::a_marks_label_never_meets_the_title_or_the_other_label_wherever_the_cursor_stands
+    ui::legend::legend_tests::the_text_row_keeps_its_places_wherever_the_cursor_and_s_stand
+
+test result: FAILED. 26 passed; 2 failed; 0 ignored; 0 measured; 151 filtered out; finished in 0.48s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+

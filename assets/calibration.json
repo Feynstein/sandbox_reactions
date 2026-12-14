@@ -7,10 +7,10 @@
   "m_up_sb": 6252.315514536083,
   "max_gas_speed": 145.3343624283931,
   "measured": {
-    "adapter": "NVIDIA GeForce RTX 4090",
-    "box": "laserax-ai-server",
-    "date": "2026-11-26T01:25:07Z",
-    "git": "255ec37-dirty",
+    "adapter": "NVIDIA GeForce RTX 5090",
+    "box": "laserax-ai",
+    "date": "2026-12-14T01:21:03Z",
+    "git": "82635cd9-dirty",
     "world": "800x800"
   },
   "ns_sigma_max_sb": 4853.169981814195,
@@ -130,6 +130,7 @@
       ]
     ]
   },
+  "t_core_sun_sb": 51.903717041015625,
   "t_eff_sun_sb": 11.936462932495477,
   "top_rung": 180.0,
   "version": 1

@@ -894,8 +894,9 @@ def check_shown(check):
 
 def talk(port, path, declared, chunks, wait, headers="", hold=0):
     """A POST over a raw socket: the head (Content-Length: declared), then `chunks` sent without reading a byte, then everything the
-    server sends until it closes, then holds the socket open `hold` s. → (reply bytes, sent bytes, reset: the send or the read failed, timed_out: `wait` s with no close)."""
-    sent, data, reset, timed_out = 0, b"", False, False
+    server sends until it closes, then holds the socket open `hold` s. → (reply bytes, sent bytes, reset: "" or where the send or the
+    read failed and how, timed_out: `wait` s with no close)."""
+    sent, data, reset, timed_out = 0, b"", "", False
     s = socket.create_connection(("127.0.0.1", port), timeout=10)
     try:
         s.sendall((f"POST {path} HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Type: application/json\r\n{headers}"
@@ -903,8 +904,8 @@ def talk(port, path, declared, chunks, wait, headers="", hold=0):
         for c in chunks:
             s.sendall(c)
             sent += len(c)
-    except OSError:
-        reset = True  # the server closed with our bytes unread: a reset
+    except OSError as e:
+        reset = f"send at byte {sent}: {type(e).__name__}"  # the server closed with our bytes unread: a reset
     s.settimeout(wait)
     try:
         while True:
@@ -914,8 +915,8 @@ def talk(port, path, declared, chunks, wait, headers="", hold=0):
             data += c
     except socket.timeout:
         timed_out = True
-    except OSError:
-        reset = True
+    except OSError as e:
+        reset = (reset + " · " if reset else "") + f"read after {len(data)} reply bytes: {type(e).__name__}"
     time.sleep(hold)  # the client's socket stays open this long after the server's FIN: a body that stalls
     s.close()
     return data, sent, reset, timed_out
@@ -1131,10 +1132,22 @@ def suite(check, bugs, node=True):
               and fetch("GET", f"http://127.0.0.1:{p3}/health")[0] == 200 and ports_for(7)[1] == 0)
         big = 3 << 20  # over MAX_BODY, under DRAIN_BYTES
         sent_all = lambda n: (b"x" * 65536 for _ in range(n // 65536))  # noqa: E731
+        DRAIN_S = drain_s  # the shipped bound (M0-D68): under 0.4 s a client paused mid-body (a loaded loop) is cut off, and the
+        # close with bytes unread is a reset on Windows that loses the answer: the tool's bound is what this case grades
         runs = [talk(port, "/remark", big, sent_all(big), 5), talk(port, "/other", big, sent_all(big), 5),
                 talk(port, "/remark", big, sent_all(big), 5, "Origin: http://evil.example\r\n")]
-        check(C_DRAIN, all(not rs and not to and sent == big and reply.split(b" ", 2)[1:2] == [code] and reply.rstrip().endswith(b"}")
-                           for (reply, sent, rs, to), code in zip(runs, (b"413", b"404", b"403"))))
+        ok = [not rs and not to and sent == big and reply.split(b" ", 2)[1:2] == [code] and reply.rstrip().endswith(b"}")
+              for (reply, sent, rs, to), code in zip(runs, (b"413", b"404", b"403"))]
+        check(C_DRAIN, all(ok))
+        if not all(ok):  # which run, and how: the client's side, then the server's drains (bytes read, seconds)
+            end = time.monotonic() + 2
+            while len(st["drains"]) < st["refused"] and time.monotonic() < end:
+                time.sleep(0.01)
+            ev["drain"] = " · ".join(f"{code} {'ok' if k else 'FAIL'}: sent {sent}/{big}, reply {len(reply)} B "
+                                     f"{reply[:12]!r}, reset {rs or 'none'}, timeout {to}"
+                                     for k, (reply, sent, rs, to), code in zip(ok, runs, ("413", "404", "403")))
+            ev["drain"] += f" · drains {[(n, round(t, 3)) for n, t in st['drains'][-3:]]} (time bound {DRAIN_S} s)"
+        DRAIN_S = 0.4  # back to the short bound: the stall case below waits it out three times
 
 
         def drained(send):  # the next drain the server finishes after `send()`: (bytes read, seconds), None if it never ends
@@ -1212,6 +1225,7 @@ def cmd_selftest(a):
         f"  unknown capture id POST: HTTP {code}, remarks.json + report {'unchanged' if same else 'CHANGED'}; "
         f"the unflagged capture's POST: HTTP {ev.get('unflagged', (None,))[0]}",
         "  red arms: " + " · ".join(arms)]
+    lines += [f"  the refused POSTs: {ev['drain']}"] if ev.get("drain") else []  # a red C_DRAIN, plant or not: which run, and how
     skips = ["static Download remarks = server markdown: node not on PATH — NOT PROVEN (source only)"] if ev.get("node") else []
     reason = (f"{len(failed)} check(s) failed" + (f" under INJECT {', '.join(a.inject)}" if a.inject else "")) if failed else None
     return verdict_out([("checks", len(checks) + len(skips)), ("passed", len(checks) - len(failed)), ("failed", len(failed)),

@@ -134,7 +134,7 @@ fn the_schema_is_parsed_and_every_refusal_names_its_key() {
     keys.sort_unstable();
     let mut want = vec![
         "version", "physics_hash", "measured", "m_ch_sb", "m_tov_sb", "ns_sigma_max_sb", "m_ign_sb", "m_up_sb", "m_bh_sb",
-        "preset_mass_sb", "t_eff_sun_sb", "life_sun_sb", "top_rung", "stage_durations_sb", "render_reserve_ms", "max_gas_speed",
+        "preset_mass_sb", "t_eff_sun_sb", "t_core_sun_sb", "life_sun_sb", "top_rung", "stage_durations_sb", "render_reserve_ms", "max_gas_speed",
     ];
     want.sort_unstable();
     assert_eq!(keys, want);

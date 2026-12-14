@@ -1,0 +1,14 @@
+2026-12-14T00:24:15-05:00 Xvfb :97 pid 487529
+2026-12-14T00:24:16-05:00 game pid 487563
+2026-12-14T00:24:19-05:00 window 2097154
+2026-12-14T00:24:20-05:00 paused? {"adapter":"NVIDIA GeForce RTX 5090","fps":209.0,"frame":699,"sim_time":8.49704971909523,"status":"ready","step":19}
+2026-12-14T00:24:22-05:00 c0_before:  | status {"adapter":"NVIDIA GeForce RTX 5090","fps":181.0,"frame":954,"sim_time":8.49704971909523,"status":"ready","step":19}
+2026-12-14T00:24:23-05:00 brush held 1.011 s
+2026-12-14T00:24:24-05:00 c1_brush: Temperature: 725 K | status {"adapter":"NVIDIA GeForce RTX 5090","fps":174.0,"frame":1313,"sim_time":8.49704971909523,"status":"ready","step":19}
+2026-12-14T00:24:25-05:00 heat held 1.009 s
+2026-12-14T00:24:26-05:00 c2_heat: Temperature: 3.57 million K | status {"adapter":"NVIDIA GeForce RTX 5090","fps":191.0,"frame":1705,"sim_time":8.49704971909523,"status":"ready","step":19}
+2026-12-14T00:24:27-05:00 cool held 1.009 s
+2026-12-14T00:24:28-05:00 c3_cool: Temperature: 611K | status {"adapter":"NVIDIA GeForce RTX 5090","fps":219.0,"frame":2132,"sim_time":8.49704971909523,"status":"ready","step":19}
+2026-12-14T00:24:28-05:00 heat held 0.259 s
+2026-12-14T00:24:29-05:00 c4_heat_quarter: Temperature: 1,520 K | status {"adapter":"NVIDIA GeForce RTX 5090","fps":236.0,"frame":2425,"sim_time":8.49704971909523,"status":"ready","step":19}
+2026-12-14T00:24:30-05:00 stopped game 487563 and Xvfb 487529

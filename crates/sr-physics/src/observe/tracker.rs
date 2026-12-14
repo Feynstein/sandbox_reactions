@@ -278,6 +278,30 @@ impl Tracker {
         &self.objects
     }
 
+    /// A frame with no step in (§0.5 [M0-D261], the paused clock's edit frame): the objects of the edited state, their ids
+    /// inherited by §1.9.2's rule as on any frame, the sim time it covers taken as none whatever `report` says. Its powers
+    /// are no frame's, so each object keeps the ones its id had — L and its own part, L_g, L_nuc, L_ν and the dominant
+    /// burning group's core and envelope — and a new object has none.
+    pub fn refresh(&mut self, report: &Report) -> &[Object] {
+        // The last frame's objects stay in place: the identity reads them (`holds_centre`).
+        let last = self.objects.clone();
+        self.update(&Report { sim_dt: 0.0, ..report.clone() });
+        for o in &mut self.objects {
+            if let Some(was) = last.iter().find(|w| w.id == o.id) {
+                o.luminosity = was.luminosity;
+                o.luminosity_own = was.luminosity_own;
+                o.l_group = was.l_group;
+                o.l_nuc = was.l_nuc;
+                o.l_nu = was.l_nu;
+                o.l_nu_deposited = was.l_nu_deposited;
+                o.core_group = was.core_group;
+                o.r_core = was.r_core;
+                o.envelope_mass = was.envelope_mass;
+            }
+        }
+        &self.objects
+    }
+
     /// For each previous object, each of its sinks' successor in `report` (an index into its sinks): the sink nearest the
     /// previous one carried on by its velocity over the frame, within the larger of the two accretion radii.
     fn sink_successors(&self, report: &Report) -> Vec<Vec<Option<usize>>> {

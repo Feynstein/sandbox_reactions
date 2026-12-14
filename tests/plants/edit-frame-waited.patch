@@ -1,0 +1,12 @@
+--- a/crates/sr-engine/src/step/latch.rs
++++ b/crates/sr-engine/src/step/latch.rs
+@@ -422,7 +422,8 @@
+     }
+ 
+     fn all_read(&self) -> bool {
+-        self.latch.readbacks.borrow().slots.iter().all(|(_, busy)| busy.as_ref().is_none_or(|(_, _, stepless)| *stepless))
++        // Planted: a frame with no step is waited for like any other (M0-D261's plant).
++        self.latch.readbacks.borrow().slots.iter().all(|(_, busy)| busy.is_none())
+     }
+ 
+     /// The latch record: its first word is the flag a pass sets with atomicOr (P6, P3 — §1.8.5).

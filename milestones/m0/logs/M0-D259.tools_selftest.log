@@ -1,0 +1,78 @@
+== 2026-12-13T19:34:23-05:00 tools_selftest[verify] · task M0-D259 · box laserax-ai :: {python} tools/pb/verify.py selftest
+== 2026-12-13T19:34:23-05:00 tools_selftest[plan] · task M0-D259 · box laserax-ai :: {python} tools/pb/plan.py selftest
+== 2026-12-13T19:34:23-05:00 tools_selftest[review_page] · task M0-D259 · box laserax-ai :: {python} tools/pb/review_page.py selftest
+== 2026-12-13T19:34:23-05:00 tools_selftest[status_page] · task M0-D259 · box laserax-ai :: {python} tools/pb/status_page.py selftest
+== 2026-12-13T19:34:23-05:00 tools_selftest[content_gate] · task M0-D259 · box laserax-ai :: {python} tools/pb/content_gate.py selftest
+== 2026-12-13T19:34:23-05:00 tools_selftest[rung_record] · task M0-D259 · box laserax-ai :: {python} tools/pb/rung_record.py selftest
+== 2026-12-13T19:34:23-05:00 tools_selftest[capture_web] · task M0-D259 · box laserax-ai :: node tools/pb/capture_web.mjs selftest
+== 2026-12-13T19:34:23-05:00 tools_selftest[switch] · task M0-D259 · box laserax-ai :: node tools/pb/switch.mjs selftest
+-- tools_selftest[switch] · exit=0 · 0.06 s
+selftest: checks=64 passed=64 failed=0 · plants red 22/22
+=== GO ===
+
+== 2026-12-13T19:34:23-05:00 tools_selftest[scratch_copy] · task M0-D259 · box laserax-ai :: bash tools/pb/scratch_copy.sh --selftest
+-- tools_selftest[content_gate] · exit=0 · 0.26 s
+checks: 87 · passed: 87 · failed: 0
+=== GO ===
+
+== 2026-12-13T19:34:23-05:00 tools_selftest[capture_web_py] · task M0-D259 · box laserax-ai :: {python} tools/pb/capture_web.py selftest
+-- tools_selftest[scratch_copy] · exit=0 · 1.82 s
+checks=53 · passed=53 · failed=0
+=== GO ===
+
+== 2026-12-13T19:34:25-05:00 tools_selftest[plants] · task M0-D259 · box laserax-ai :: {python} tools/pb/plants.py selftest
+-- tools_selftest[plants] · exit=0 · 0.16 s
+checks: 45 · failed: 0 · not run: 0 · plants: 8 · red: 8 · 0.12 s
+=== GO ===
+
+== 2026-12-13T19:34:25-05:00 tools_selftest[reconnect] · task M0-D259 · box laserax-ai :: {python} tools/pb/reconnect.py selftest
+-- tools_selftest[rung_record] · exit=0 · 2.82 s
+selftest: checks=138 passed=138 failed=0 · plants red 56/56
+prices: 64 cells, 64 checked
+=== GO ===
+
+== 2026-12-13T19:34:26-05:00 tools_selftest[launch] · task M0-D259 · box laserax-ai :: {python} tools/pb/launch.py selftest
+-- tools_selftest[status_page] · exit=0 · 3.52 s
+  block lists: the page's == the fixture's 6 · plan.py lint GO, blocks 6, Flow rows 6
+  round trip: 1 answered question(s) read back by poll after a served POST
+  red arms: own_parser → red · critical_ignored → red · rewrite_state → red · accept_unknown → red · no_lock → red · oversize_post_not_drained → red · read_not_retried → red · read_refusal_hidden → red · poll_sleeps_to_deadline → red · poll_ignores_wait → red
+checks 53 · passed 53 · failed 0
+=== GO ===
+
+-- tools_selftest[plan] · exit=0 · 3.57 s
+selftest: checks=364 failed=0 warnings=0 · plants=105
+=== GO ===
+
+-- tools_selftest[capture_web] · exit=0 · 3.62 s
+NOTE no tools/pb/routes.json beside the tool: nothing of the project's to validate
+NOTE live tier NOT RUN (--live: a real browser, through the project's Playwright)
+selftest: checks=139 · failed=0 · plants=71 · live=0 · seconds=3.55
+=== GO ===
+
+-- tools_selftest[review_page] · exit=0 · 6.02 s
+  read back verbatim from the report on disk after a served POST: 2/2 (JSON + text/plain beacon shape)
+  unknown capture id POST: HTTP 422, remarks.json + report unchanged; the unflagged capture's POST: HTTP 422
+  red arms: accept_unknown → red · memory_only → red · drop_outside → red · show_unflagged → red · raw_paths → red · scan_off → red · refuse_unread → red · drain_no_bytes → red · drain_no_time → red
+checks 54 · passed 54 · failed 0 · skipped 0
+=== GO ===
+
+-- tools_selftest[launch] · exit=0 · 4.42 s
+checks: 89, failures: 0
+SKIP a windowless sleeper whose soft taskkill is refused: Windows only - NOT RUN, owed on a Windows box
+SKIP the Windows arms of the stop grace (the time outside the signals) and of the bind probe (the 5 s deadline): Windows only - NOT RUN, owed on a Windows box
+=== GO ===
+
+-- tools_selftest[reconnect] · exit=0 · 13.04 s
+checks: 18 · failed: 0 · plants: 11 · red: 11 · s: 13.0
+=== GO ===
+
+-- tools_selftest[capture_web_py] · exit=0 · 15.25 s
+NOTE NOT RUN (playwright missing): the live tier - 6 checks in a real browser, none run; the capture loop above ran on a synthetic Playwright: NOT PROVEN in a browser
+selftest: passed=216 · failed=0 · not_run=6 · plants_red=125/125
+=== GO ===
+
+-- tools_selftest[verify] · exit=0 · 29.07 s
+selftest: 30 jobs on 4 workers, the longest « G2',G2-f,G3,G5,G5b » 29 s
+selftest: checks=961 · failed=0 · plants=392/392 red
+=== GO ===
+

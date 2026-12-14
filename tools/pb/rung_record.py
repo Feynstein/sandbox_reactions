@@ -7,7 +7,7 @@ nothing and runs no git. `report [--plan <plan>] [--since <YYYY-MM-DD>] [--sessi
 reads, per DONE block of the plan and its archives: its type (§0's id table, `Kind kept:` read) and `E`; its
 sessions in Claude Code's own files (a launch prompt "do task <id>" with the plan opened, or "execute M<N>-<id>"
 — else the requests inside its Status's start–end stamps); its claim run in <logs_dir>/loop_times.jsonl (the first
-`claim` record; with none, the first `changed` or `all` record, else the first run of any mode, flagged); its rung, the model and level most of the
+`claim` record; with none, the first `changed` or `all` record, else the first run of any mode, flagged — a block a campaign's `redarm` record charges a GREEN plant, `"charged": {plant: task}`, a miss whatever it read, item 10); its rung, the model and level most of the
 main-loop requests ran on in the session holding that claim run (its first session when no claim record or no session
 holds the claim's time, flagged; `mixed` when another rung ran >=10% there), a later session on another rung marking
 the block `escalated` — its cost and the claim's verdict stay with the first rung's class; its cost, each session's last
@@ -518,6 +518,26 @@ def read_loops(plan_path):
     return by
 
 
+def charged_tasks(plan_path):
+    """The ids a campaign's record charges a GREEN plant (item 10, §14.5 (6)): a `redarm` record's scope entry
+    `"charged": {"<plant>": "<task>"}` names the task whose claim left that plant `arm owed` - one id however many plants
+    it is charged, the exact id only (another milestone's record charges its own prefix's blocks, never this plan's)."""
+    out = set()
+    with contextlib.suppress(OSError):
+        with open(os.path.join(os.path.dirname(plan_path) or ".", "logs", "loop_times.jsonl"), encoding="utf-8") as f:
+            for line in f:
+                try:
+                    r = json.loads(line)
+                except ValueError:
+                    continue
+                scopes = r.get("scopes") if isinstance(r, dict) and r.get("mode") == "redarm" else None
+                for e in scopes.values() if isinstance(scopes, dict) else ():
+                    ch = e.get("charged") if isinstance(e, dict) else None
+                    if isinstance(ch, dict):
+                        out.update(t for t in ch.values() if isinstance(t, str))
+    return out
+
+
 def trace_targets(b, own):
     """The ids a D block's `Caused by:` line names — the block whose work it repairs: those of the clause the line opens with
     (before a `(`, a `;` or a ` — `). A line opening `unknown` names none, whatever its explanation mentions; the order clause,
@@ -668,7 +688,7 @@ def build(plan_path, since, sess_dirs, stats=None, moved=()):
     att = attribute(sessions, own)
     rates = folder_rates(sessions)
     priced = {sid: block_costs(s, groups, rates=rates.get(s["dir"], {})) for sid, (s, groups, free) in att.items()}
-    loops = read_loops(plan_path)
+    loops, charged = read_loops(plan_path), charged_tasks(plan_path)
     ids = [i for i, b in blocks.items() if b["state"] == "DONE" and (not since or (DATE_RE.search(b["status"]) or [""])[0] >= since)
            and block_type(i, kept, b["heading"])]
     rows = {}
@@ -697,7 +717,7 @@ def build(plan_path, since, sess_dirs, stats=None, moved=()):
         e = bool(re.search(r"^- Sizing: E\b", b["text"], re.M))
         rows[bid] = {"id": bid, "type": block_type(bid, kept, b["heading"]), "e": e, "rung": rung, "mixed": mixed,
                      "rung_basis": why, "escalated": later,
-                     "claim": (rec.get("verdict") if rec else None), "claim_mode": rec.get("mode") if rec else None,
+                     "claim": (rec.get("verdict") if rec else None), "charged": bid in charged, "claim_mode": rec.get("mode") if rec else None,
                      "claim_fallback": fallback, "cost_usd": (round(cost, 4) if parts and cost is not None else None),
                      "cost_basis": max((p["basis"] for p in parts if p["basis"]), key=BASIS.index, default=None),
                      "client_usd": sum(p["usd"] for p in parts if p["basis"] == BASIS[0]),
@@ -727,7 +747,7 @@ def classes_of(rows, rungs, usual):
     mean = lambda v: round(sum(v) / len(v), 4) if v else None
     out = []
     for (cls, rung), rs in sorted(grp.items()):
-        tries = [x["claim"] == "GO" for x in rs if x["claim"]]
+        tries = [x["claim"] == "GO" and not x.get("charged") for x in rs if x["claim"] or x.get("charged")]   # item 10: a charged block missed
         out.append({"class": cls, "rung": rung, "n": len(rs), "first_try": round(sum(tries) / len(tries), 3) if tries else None,
                     "tries": "%d/%d" % (sum(tries), len(tries)) if tries else "n/a", "cost_per_done": mean([x["total_usd"] for x in rs if x["total_usd"] is not None])})
     usual_build = mean([x["total_usd"] for x in rows if x["type"] == "BUILD" and x["rung"] == usual and x["total_usd"] is not None])
@@ -778,7 +798,7 @@ def cmd_report(a):
     if a.blocks:
         lines += ["%s %s%s%s: %s · claim %s%s · %s%s · D %s" % (
             r["id"], r["rung"], " (mixed)" if r["mixed"] else "", " (escalated to %s)" % ", ".join(r["escalated"]) if r["escalated"] else "",
-            r["via"], r["claim"], " (%s)" % r["claim_mode"] if r["claim_fallback"] else "",
+            r["via"], r["claim"], (" (%s)" % r["claim_mode"] if r["claim_fallback"] else "") + (" · charged a GREEN plant" if r["charged"] else ""),
             "$%.2f" % r["cost_usd"] if r["cost_usd"] is not None else "no cost",
             " (%s)" % r["cost_basis"] if r["cost_basis"] not in (None, BASIS[0]) else "",
             ",".join(r["traced_d"]) or "-") for r in rows]
@@ -841,18 +861,19 @@ def beside_version(tdir):
 
 
 def hook_current(entry, tdir):
-    """Whether an install's hook module (`<installPath>/hooks/switch.mjs`) is the switch.mjs in `tdir`, byte for byte;
-    None when the record names no `installPath`. An unreadable hook raises OSError."""
+    """Whether an install's hook module (`<installPath>/hooks/switch.mjs`) is the switch.mjs in `tdir`, byte for byte once
+    CRLF line endings are read as LF (a Windows copy of the same hook; a CR before a LF is the only byte set aside, a stray
+    CR still differs); None when the record names no `installPath`. An unreadable hook raises OSError."""
     p = entry.get("installPath")
     if not isinstance(p, str) or not p:
         return None
     with open(os.path.join(p, "hooks", "switch.mjs"), "rb") as f, open(os.path.join(tdir, "switch.mjs"), "rb") as g:
-        return f.read() == g.read()
+        return f.read().replace(b"\r\n", b"\n") == g.read().replace(b"\r\n", b"\n")
 
 
 def plugin_state(cfg, root, nt, want=None, tdir=None):
     """`installed` · `stale` (the newest install that counts here is older than `want`, the VERSION of the switch.mjs
-    beside the tool; or, at that very version, its hook differs from that switch.mjs, byte for byte: a rebuild at the
+    beside the tool; or, at that very version, its hook differs from that switch.mjs, byte for byte, CRLF read as LF: a rebuild at the
     same version, a `RUNGS` re-add; a newer one is installed, versions compared, not bytes) · `missing` (no record, or no
     install that counts here) · `unknown` (the record unreadable, a counting install with no readable version when `want`
     is set, or its hook unreadable at its `installPath`). With no `tdir`, versions only."""
@@ -1103,6 +1124,37 @@ PARKED = """## M9b-T4 · An archived stub · **BUILD** · Sonnet 5.5, high
 - Status: DONE (2026-10-05 13:30)
 - Handoff: Ran on model=claude-fable-5-2 level=high, on the box. Exists: a.py.
 """
+
+
+CHARGES = (   # item 10's fixtures: a V's campaign records - T1 charged two GREEN plants, another milestone's M8-T3 one
+    {"ts": "c1", "task": "M9-T7", "mode": "redarm", "verdict": "NO-GO", "scopes": {
+        "s_a": {"plants": {"p1": "GREEN", "p2": "GREEN"}, "charged": {"p1": "M9-T1", "p2": "M9-T1"}}, "s_b": {"plants": {"p3": "RED"}}}},
+    {"ts": "c2", "task": "M8-T9", "mode": "redarm", "verdict": "NO-GO", "scopes": {"s_a": {"charged": {"p1": "M8-T3"}}}},
+    {"ts": "c3", "task": "M9-T3", "mode": "claim", "verdict": "GO", "scopes": {"s_a": {"charged": {"p1": "M9-T2"}}}})
+
+
+def _charged_rows(tmp, plan, sdir, tag="ch"):
+    """The fixture plan's rows with CHARGES appended to its loop records (the plan copied under `tmp/<tag>`)."""
+    mdir = os.path.join(tmp, tag, "milestones", "m9")
+    with open(os.path.join(os.path.dirname(plan), "logs", "loop_times.jsonl"), encoding="utf-8") as f:
+        old = f.read()
+    _wr(os.path.join(mdir, "m9_implementation_plan.md"), P.read_text(plan)[0])
+    _wr(os.path.join(mdir, "logs", "loop_times.jsonl"), old + "\n".join(json.dumps(r) for r in CHARGES) + "\n")
+    return {r["id"]: r for r in build(os.path.join(mdir, "m9_implementation_plan.md"), None, [sdir])}
+
+
+def _charge_ignored(plan_path):
+    return set()
+
+
+def _tail_charged(plan_path, real=charged_tasks):
+    """The bug: a charge matched by the id's tail - another milestone's M8-T3 read against this plan's M9-T3."""
+    return {"M9-" + t.split("-", 1)[1] for t in real(plan_path)}
+
+
+def _charge_per_plant(rows, rungs, usual, real=classes_of):
+    """The bug: a charge a miss each time - a block charged twice counted as two misses."""
+    return real([dict(r) for r in rows] + [dict(r, claim="NO-GO") for r in rows if r.get("charged")], rungs, usual)
 
 
 def _handoff_fixture(tmp):
@@ -1371,10 +1423,24 @@ WIN_TOOLS = WIN_ROOT + r"\tools\pb"
 WIN_CFG = r"C:\Users\Jane Doe\.claude"
 
 
+def _hook_bytes(entry, tdir, norm):
+    with open(os.path.join(entry["installPath"], "hooks", "switch.mjs"), "rb") as f, open(os.path.join(tdir, "switch.mjs"), "rb") as g:
+        return norm(f.read()) == norm(g.read())
+
+
+def _raw_hook_current(entry, tdir):
+    return _hook_bytes(entry, tdir, lambda b: b)
+
+
+def _any_cr_hook_current(entry, tdir):
+    return _hook_bytes(entry, tdir, lambda b: b.replace(b"\r", b""))
+
+
 def _plugin_cfgs(tmp):
     """Config folders, one per install record: user (the switch.mjs beside the tool's version, its hook that file) · none ·
     another project's scope · this folder's · malformed · wrong shape · user, older than that version · user, newer · user,
-    no version · user, that version over an older hook (a rebuild at the same version) · user, that version, no hook."""
+    no version · user, that version over an older hook (a rebuild at the same version) · user, that version, no hook ·
+    user, that version, its hook the same file with CRLF line endings · user, that version, its hook with one stray CR."""
     here = os.getcwd()
     rec = lambda *es: json.dumps({"version": 2, "plugins": {"%s@%s" % (PLUGIN, MARKET): list(es)}})
     cur = ".".join(str(n) for n in beside_version(_tools()))
@@ -1382,6 +1448,8 @@ def _plugin_cfgs(tmp):
         src = f.read()
     cache = lambda name, text: _wr(os.path.join(tmp, "cache_" + name, "hooks", "switch.mjs"), text) or os.path.join(tmp, "cache_" + name)
     built, older = cache("built", src), cache("older", src.replace("const RUNGS = {", "const RUNGS = {  // before the re-add", 1))
+    lf = src.replace("\r\n", "\n")
+    crlf, stray = cache("crlf", lf.replace("\n", "\r\n")), cache("stray", lf.replace("const VERSION", "\rconst VERSION", 1))
     out = {}
     for name, text in [("user", rec({"scope": "user", "installPath": built, "version": cur})), ("none", None),
                        ("other", rec({"scope": "project", "projectPath": "/elsewhere/app", "version": cur})),
@@ -1390,6 +1458,8 @@ def _plugin_cfgs(tmp):
                        ("noversion", rec({"scope": "user"})),
                        ("rebuilt", rec({"scope": "user", "installPath": older, "version": cur})),
                        ("gone", rec({"scope": "user", "installPath": os.path.join(tmp, "cache_gone"), "version": cur})),
+                       ("crlf", rec({"scope": "user", "installPath": crlf, "version": cur})),
+                       ("stray", rec({"scope": "user", "installPath": stray, "version": cur})),
                        ("bad", '{"version": 2, "plugins": {'), ("shape", '{"plugins": ["pb-switch@pb"]}')]:
         out[name] = os.path.join(tmp, "cfg_" + name)
         os.makedirs(os.path.join(out[name], "plugins"))
@@ -1668,6 +1738,18 @@ def cmd_selftest(a):
         check("clean: the first-try rate counts a NO-GO claim as a miss",
               next(c for c in classes_of(list(rows.values()), ["Opus 5.5, high", "Sonnet 5.5, high", "Sonnet 5.5, medium"], "Opus 5.5, high")
                    if c["rung"] == "Sonnet 5.5, high")["tries"] == "3/5")
+        lad9 = ["Opus 5.5, high", "Sonnet 5.5, high", "Sonnet 5.5, medium"]
+        tries9 = lambda rs: next(c for c in classes_of(list(rs.values()), lad9, lad9[0]) if c["rung"] == "Sonnet 5.5, high")["tries"]
+        crows = _charged_rows(tmp, plan, sdir)
+        check("charge: a block a campaign's record charges a GREEN plant reads a miss, its claim GO - T1 (the first-try rate 2/5 against 3/5)",
+              crows["M9-T1"]["charged"] and crows["M9-T1"]["claim"] == "GO" and tries9(crows) == "2/5" and tries9(rows) == "3/5")
+        check("charge: a block charged two GREEN plants is one miss, not two - T1's two plants, 2/5 and not 1/5",
+              tries9(crows) == "2/5" and sum(r["charged"] for r in crows.values()) == 1)
+        check("charge: a record of another milestone charging a block of the same tail (M8-T3) is read against no block here, "
+              "nor a `claim` record's `charged` field (T2)",
+              not crows["M9-T3"]["charged"] and not crows["M9-T2"]["charged"])
+        check("charge: an uncharged block unchanged - the fixture's rows without the records read as before",
+              not any(r["charged"] for r in rows.values()) and tries9(rows) == "3/5")
         check("clean: mixed when another rung ran >=10% of the main-loop requests",
               build_mixed(sdir) is True)
         lad = ["Opus 5.5, high", "Sonnet 5.5, high", "Sonnet 5.5, medium"]
@@ -1694,6 +1776,12 @@ def cmd_selftest(a):
         check("ladder: one on line 81 of the header, past a fenced `Models:` line, reads whole, its (usual) named",
               ladder_of(deep) == (["Opus 5.5, high", "Sonnet 5.5, high", "Sonnet 5.5, medium"], "Opus 5.5, high"))
         plant("a ladder read from the first 60 lines of the plan only", "ladder_of", _windowed_ladder, lambda: ladder_of(deep)[1] == "Opus 5.5, high")
+        plant("a campaign's charge ignored (item 10: a GREEN plant's task read as a first try)", "charged_tasks", _charge_ignored,
+              lambda: _charged_rows(tmp, plan, sdir, "p1")["M9-T1"]["charged"])
+        plant("a charge matched by the id's tail - another milestone's block of the same tail charged here", "charged_tasks", _tail_charged,
+              lambda: not _charged_rows(tmp, plan, sdir, "p2")["M9-T3"]["charged"])
+        plant("a block charged two GREEN plants counted as two misses", "classes_of", _charge_per_plant,
+              lambda: tries9(_charged_rows(tmp, plan, sdir, "p3")) == "2/5")
         plant("a sidechain's tokens on the main block", "is_main", lambda q: True, lambda: not _rows(plan, sdir)["M9-T1"]["mixed"])
         plant("a scoped first run read as the claim", "claim_of", _scoped_first, lambda: _rows(plan, sdir)["M9-T1"]["claim"] == "GO")
         plant("the first record of any mode taken as a v13 task's claim (M1-D21)", "claim_of", _scoped_first, _v13_tries_ok)
@@ -1797,6 +1885,10 @@ def cmd_selftest(a):
         check("now: a rebuilt switch.mjs over an older installed hook at the same version → plugin=stale and the `plugin update` line (bytes compared when versions tie)", rebuilt())
         check("now: a counting install whose hook does not read at its installPath → unknown, no install line", lines("gone") == [head + "unknown"])
         check("now: a hook byte-equal to the switch.mjs beside the tool, at its version → installed, never stale", installed())
+        crlf = lambda: lines("crlf") == [head + "installed"]
+        check("now: a hook that differs from the switch.mjs beside the tool only by CRLF line endings, at its version → installed, no install line (M3-D7)", crlf())
+        stray = lambda: lines("stray") == [head + "stale", posix("stray", verb="update")]
+        check("now: a hook that differs by one real byte, a CR not before a LF, at the same version → still stale, the `plugin update` line", stray())
         newer = lambda: lines("new") == [head + "installed"]
         check("now: an install newer than the switch.mjs beside the tool is installed (versions compared, not bytes)", newer())
         check("now: a counting install with no readable version → unknown, no install line", lines("noversion") == [head + "unknown"])
@@ -1833,6 +1925,8 @@ def cmd_selftest(a):
               lambda c, r, nt, want=None, tdir=None, f=plugin_state: f(c, r, nt, None, tdir), stale)
         plant("a same-version rebuild read as installed (versions only)", "hook_current", lambda e, tdir: True, rebuilt)
         plant("a hook byte-equal to the built one read as stale", "hook_current", lambda e, tdir: False, installed)
+        plant("a CRLF copy of the hook read as stale (raw bytes compared)", "hook_current", _raw_hook_current, crlf)
+        plant("a stray CR set aside with the CRLFs (every CR dropped)", "hook_current", _any_cr_hook_current, stray)
         plant("a newer install read as stale (bytes, not versions)", "plugin_state",
               lambda c, r, nt, want=None, tdir=None, f=plugin_state: "stale" if f(c, r, nt) == "installed" and "99.0.0" in open(os.path.join(c, "plugins", "installed_plugins.json")).read() else f(c, r, nt, want, tdir), newer)
         plant("another project's install counted here", "scope_here", lambda e, r, nt: e.get("scope") in ("user", "project", "local"), other)

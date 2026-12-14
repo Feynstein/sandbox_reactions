@@ -270,6 +270,8 @@ pub struct Calibration {
     pub m_bh_sb: f64,
     pub preset_mass_sb: PresetMasses,
     pub t_eff_sun_sb: f64,
+    /// [M0-D257] The Sun-like preset's central temperature at X_H,c = 0.35: §1.10.2's «the Sun's centre» anchor (was `T_H`).
+    pub t_core_sun_sb: f64,
     pub life_sun_sb: f64,
     /// A speed (§1.8.2): the numbered rungs below it, then Max.
     pub top_rung: f64,
@@ -281,7 +283,7 @@ pub struct Calibration {
     pub max_gas_speed: f64,
 }
 
-const KEYS: [&str; 16] = [
+const KEYS: [&str; 17] = [
     "version",
     "physics_hash",
     "measured",
@@ -293,6 +295,7 @@ const KEYS: [&str; 16] = [
     "m_bh_sb",
     "preset_mass_sb",
     "t_eff_sun_sb",
+    "t_core_sun_sb",
     "life_sun_sb",
     "top_rung",
     "stage_durations_sb",
@@ -375,6 +378,15 @@ fn read_as_written(root: &mut Value, text: &str) -> Result<(), CalibrationError>
     Ok(())
 }
 
+/// A JSON text parsed with every float the value its literal names — the calibration file's read, shared by
+/// [`Calibration::parse`] and `calibrate`'s base file (M0-D260: a plain `serde_json::from_str` moves a kept number by one
+/// ULP). Refused as `read_as_written` refuses.
+pub fn parse_json_exact(text: &str) -> Result<Value, CalibrationError> {
+    let mut root: Value = serde_json::from_str(text).map_err(|e| CalibrationError::invalid("<json>", e.to_string()))?;
+    read_as_written(&mut root, text)?;
+    Ok(root)
+}
+
 /// The number literals of a JSON text, outside its strings.
 fn number_literals(text: &str) -> Vec<&str> {
     let bytes = text.as_bytes();
@@ -412,8 +424,7 @@ impl Calibration {
     /// the drawing lot's item 7 writes it (M0-D62) — each number finite and > 0 (the render reserve ≥ 0), the hash 64
     /// lowercase hex digits, and the order the procedure's item 5 demands (K9).
     pub fn parse(text: &str) -> Result<Calibration, CalibrationError> {
-        let mut root: Value = serde_json::from_str(text).map_err(|e| CalibrationError::invalid("<json>", e.to_string()))?;
-        read_as_written(&mut root, text)?;
+        let root = parse_json_exact(text)?;
         let top = Fields::new(&root, "", &KEYS)?;
         match top.get("version")?.as_u64() {
             Some(VERSION) => {}
@@ -464,6 +475,7 @@ impl Calibration {
             m_bh_sb: top.number("m_bh_sb", false)?,
             preset_mass_sb,
             t_eff_sun_sb: top.number("t_eff_sun_sb", false)?,
+            t_core_sun_sb: top.number("t_core_sun_sb", false)?,
             life_sun_sb: top.number("life_sun_sb", false)?,
             top_rung: top.number("top_rung", false)?,
             stage_durations_sb,
@@ -538,6 +550,7 @@ impl Calibration {
                 "sun": self.preset_mass_sb.sun, "massive": self.preset_mass_sb.massive, "giant": self.preset_mass_sb.giant,
             },
             "t_eff_sun_sb": self.t_eff_sun_sb,
+            "t_core_sun_sb": self.t_core_sun_sb,
             "life_sun_sb": self.life_sun_sb,
             "top_rung": self.top_rung,
             "stage_durations_sb": Value::Object(stages),
@@ -576,6 +589,7 @@ impl Calibration {
             m_bh_sb: 83800.0,
             preset_mass_sb: PresetMasses { sun: 3351.0, massive: 50265.0, giant: 134040.0 },
             t_eff_sun_sb: 0.3,
+            t_core_sun_sb: 60.0,
             life_sun_sb: 1200.0,
             top_rung: 1000.0,
             stage_durations_sb: BTreeMap::from([("main_sequence".to_string(), vec![(3351.0, 900.0)])]),

@@ -16,7 +16,11 @@
  * then `captions.json` for review_page.py (§A.4): a list of {id, file, route, path, state, lang,
  * viewport, overflow, overflow_doc, overflow_px, overflow_at, caption} - the TV adds flag and note.
  * Every command prints one counts line, failures only when non-zero, then `=== GO ===` /
- * `=== NO-GO: <reason> ===` (exit 0 / 1); `--json` for agents.
+ * `=== NO-GO: <reason> ===` (exit 0 / 1); `--json` for agents. A capture whose stderr is no terminal (an agent's
+ * call, a log) is never silent (m1_contrat.md §14.3, item 4): on stderr, whole lines, `progress: shot <stem> <ok|FAIL>
+ * <duration> · <done>/<total> shots · elapsed <duration> · ETA ~<duration>` as each shot ends and `progress: still
+ * running <shot | phase> · elapsed <duration> · ETA ~<duration>` after 30 s with no line, stopped before the counts
+ * line; there the stdout line per shot gives way (the start line stays). On a terminal, or with --json, as before.
  *
  * Over §A.5, declared:
  * - routes.json is §A.5's LIST, or an object carrying it as "routes" beside the project's values:
@@ -92,6 +96,7 @@ const QUIET_MS = 100;                            // no request in flight this lo
 const READY_MS = 5000;                           // the first ready wait, on a page already loaded and quiet
 const NO_FRAME = /Unable to capture screenshot/; // the one screenshot error taken again, once
 const TUNE = { rename: fs.renameSync, tries: 6, delayMs: 50, pollMs: 100, graceMs: 10000, quietMs: QUIET_MS };   // the selftest's seams
+const PROGRESS = { clock: () => performance.now() / 1000, pollMs: 1000, everyS: 30, stream: null };   // a piped run's clock, looks, silence, stream (null: stderr): the selftest's seams
 
 const VALUE_FLAGS = ['routes', 'base', 'out', 'viewports', 'only', 'langs', 'task', 'timeout-ms', 'lanes', 'browser', 'channel', 'playwright'];
 const BOOL_FLAGS = ['json', 'fail-on-overflow', 'boot-seed', 'live', 'verbose', 'help'];
@@ -136,6 +141,96 @@ function verdict(a, cmd, counts, fails = [], notes = [], reason = null) {
 }
 
 function sleepMs(ms) { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); }
+
+/** A duration a person reads (m1_contrat.md §14.3, item 3): `<s> s` under a minute (`2.39 s` under ten, `45 s` from ten),
+ *  `<m> min` from a minute (rounded half up), `<h> h <mm> min` from an hour - verify.py's `duration_text`. */
+function durationText(secs) {
+  const s = Math.max(0, Number(secs) || 0);
+  if (s < 59.5) return s < 9.995 ? `${s.toFixed(2)} s` : `${Math.round(s)} s`;
+  const m = Math.floor(s / 60 + 0.5);
+  return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min`;
+}
+
+/**
+ * A capture whose stderr is no terminal is never silent (m1_contrat.md §14.3, item 4): whole plain lines on stderr,
+ * never a carriage return - `progress: shot <stem> <ok|FAIL> <duration> · <done>/<total> shots · elapsed <duration> ·
+ * ETA ~<duration>` as each shot ends, and `progress: still running <what> · elapsed <duration> · ETA ~<duration>` when
+ * nothing was printed for PROGRESS.everyS, <what> the oldest shot in flight (`+n` the others), else the run's phase.
+ * The ETA is always a number (item 5): the mean wall time per ended shot x the shots left; before any ended, the time
+ * spent so far x the shots left / lanes. `main` stops it before the counts line - nothing is written after `stop`.
+ * On a terminal, or with --json, QUIET stands in: no line, and the stdout line per shot as before.
+ */
+class Progress {
+  constructor(stream, clock = PROGRESS.clock) {
+    this.stream = stream;
+    this.clock = clock;
+    this.piped = true;
+    this.on = true;
+    this.timer = null;
+    this.t0 = this.last = clock();
+    this.total = 0;
+    this.done = 0;
+    this.lanes = 1;
+    this.running = new Map();                    // stem -> when it began, oldest first
+    this.phase = 'capture';
+  }
+
+  say(text) {
+    if (!this.on) return false;
+    try { this.stream.write(`progress: ${text}\n`); } catch { /* a closed stream: the capture goes on */ }
+    this.last = this.clock();
+    return true;
+  }
+
+  tail() {
+    const e = this.clock() - this.t0;
+    const left = this.total - this.done;
+    const eta = this.done ? (e / this.done) * left : (e * left) / this.lanes;
+    return `elapsed ${durationText(e)} · ETA ~${durationText(eta)}`;
+  }
+
+  start(total, lanes) {
+    this.total = total;
+    this.lanes = lanes;
+    this.timer = setInterval(() => this.beat(), PROGRESS.pollMs);
+    if (this.timer.unref) this.timer.unref();
+    return this;
+  }
+
+  begin(stem) { this.running.set(stem, this.clock()); }
+
+  end(stem, ok) {
+    const t = this.running.get(stem);
+    this.running.delete(stem);
+    this.done += 1;
+    const took = t === undefined ? 0 : this.clock() - t;   // a story's shots after a failure never began
+    return this.say(`shot ${stem} ${ok ? 'ok' : 'FAIL'} ${durationText(took)} · ${this.done}/${this.total} shots · ${this.tail()}`);
+  }
+
+  doing() {
+    const k = [...this.running.keys()];
+    return k.length ? k[0] + (k.length > 1 ? ` +${k.length - 1}` : '') : this.phase;
+  }
+
+  /** One look: the heartbeat when nothing was printed for PROGRESS.everyS -> true if it printed. */
+  beat() {
+    if (!this.on || this.clock() - this.last < PROGRESS.everyS) return false;
+    return this.say(`still running ${this.doing()} · ${this.tail()}`);
+  }
+
+  stop() {
+    this.on = false;
+    if (this.timer) clearInterval(this.timer);
+    this.timer = null;
+  }
+}
+
+const QUIET = Object.freeze({ piped: false, on: false, start() { return this; }, begin() {}, end() { return false; }, beat() { return false; }, stop() {}, set phase(_v) {} });
+
+/** The capture's progress: a Progress on stderr when stderr is no terminal and --json is not given, else QUIET. */
+function progressFor(a, stream = PROGRESS.stream || process.stderr) {
+  return a.json || stream.isTTY ? QUIET : new Progress(stream);
+}
 
 /** Temp file, then replace - retried while another process still holds the target; the temp is ours to remove. */
 function writeAtomic(file, data) {
@@ -589,7 +684,7 @@ function runCmd(argv, env, ms) {
 }
 
 /** --boot-seed: start the manifest's stack, run fn against it, stop it in every case, prove it quiet. */
-async function ownedStack(boot, task, fn) {
+async function ownedStack(boot, task, fn, prog = QUIET) {
   const env = { ...process.env, PB_TASK: task };
   const ms = (boot.deadline_s || DEFAULTS.deadlineS) * 1000;
   const start = argvOf(boot.start, '"boot.start"');
@@ -597,11 +692,13 @@ async function ownedStack(boot, task, fn) {
   const fails = [];
   let crash = null;
   try {
+    prog.phase = 'the stack\'s start';
     const s = await runCmd(start, env, ms);
     if (s.status !== 0) fails.push(`--boot-seed: the start command ${s.why} - nothing captured${s.tail ? `: ${s.tail}` : ''}`);
     else if (!(await settle(boot.base, true, ms))) fails.push(`--boot-seed: ${boot.base} never answered after the start command (${ms / 1000} s)`);
     else await fn();
   } catch (e) { crash = e; }
+  prog.phase = 'the stack\'s stop';
   const t = await runCmd(stop, env, ms);        // every case: a start that failed may have left half a stack
   if (t.status !== 0) fails.push(`--boot-seed: the stop command ${t.why}${t.tail ? `: ${t.tail}` : ''}`);
   if (!(await settle(boot.base, false, TUNE.graceMs))) fails.push(`a stack this run started still answers after the stop command: ${boot.base}`);
@@ -673,9 +770,10 @@ async function snap(page, shot, outDir, r) {
 /** One story - the shots of a route x state x language x viewport - in one page: navigate, settle, the ready selector,
  *  then its actions in order, a `shot` snapping where the page stands and the story's one shot with none at its end.
  *  A failure is a line in r.fails naming the first shot not taken, never a half-written PNG. */
-async function shoot(ctx, story, base, outDir, timeout, r) {
+async function shoot(ctx, story, base, outDir, timeout, r, prog = QUIET) {
   const first = story[0];
   const left = [...story];
+  prog.begin(first.stem);
   const page = await ctx.newPage();
   const net = watchNetwork(page);
   try {
@@ -685,23 +783,28 @@ async function shoot(ctx, story, base, outDir, timeout, r) {
     if (!(await net.settled(TUNE.quietMs, timeout))) r.notes.push(`${first.stem}: the network never went quiet - captured after load`);
     await page.waitForSelector(first.ready, { timeout: Math.min(timeout, READY_MS), state: 'attached' });
     for (const act of first.actions) {
-      if ('shot' in act) { await snap(page, left[0], outDir, r); left.shift(); }
+      if ('shot' in act) {
+        await snap(page, left[0], outDir, r);
+        prog.end(left.shift().stem, true);
+        if (left.length) prog.begin(left[0].stem);
+      }
       else if ('click' in act) await page.click(act.click, { timeout });
       else if ('fill' in act) await page.fill(act.fill[0], act.fill[1], { timeout });
       else if ('press' in act) await page.press(Array.isArray(act.press) ? act.press[0] : 'body', Array.isArray(act.press) ? act.press[1] : act.press, { timeout });
       else if ('wait' in act) await page.waitForSelector(act.wait, { timeout });
       else if ('waitMs' in act) await page.waitForTimeout(act.waitMs);
     }
-    if (left.length) { await snap(page, left[0], outDir, r); left.shift(); }
+    if (left.length) { await snap(page, left[0], outDir, r); prog.end(left.shift().stem, true); }
   } catch (e) {
     r.fails.push(`${(left[0] || first).stem} at ${first.path}: ${String(e.message || e).split('\n')[0]}`);
+    for (const s of left) prog.end(s.stem, false);
   } finally {
     net.stop();
     await page.close().catch(() => {});
   }
 }
 
-async function capture(a, doc, shots, outDir, bases, browser, log = () => {}) {
+async function capture(a, doc, shots, outDir, bases, browser, log = () => {}, prog = QUIET) {
   fs.mkdirSync(outDir, { recursive: true });
   const caps = [];
   const fails = [];
@@ -736,8 +839,8 @@ async function capture(a, doc, shots, outDir, bases, browser, log = () => {}) {
       try {
         if (lang) await ctx.addInitScript(langScript(doc.lang_key, lang));
         for (const story of group) {
-          await shoot(ctx, story, bases.get(story[0].base), outDir, a.timeoutMs, r);
-          for (const shot of story) log(`  ${r.caps.some((c) => c.id === shot.stem) ? 'ok  ' : 'FAIL'} ${shot.stem}`);
+          await shoot(ctx, story, bases.get(story[0].base), outDir, a.timeoutMs, r, prog);
+          if (!prog.piped) for (const shot of story) log(`  ${r.caps.some((c) => c.id === shot.stem) ? 'ok  ' : 'FAIL'} ${shot.stem}`);
         }
       } finally { await ctx.close().catch(() => {}); }
     }
@@ -761,7 +864,7 @@ async function capture(a, doc, shots, outDir, bases, browser, log = () => {}) {
 }
 
 /** The capture command, up to its verdict: {counts, reason, fails, notes}; a refusal throws, having written nothing. */
-async function runCapture(a, log = () => {}) {
+async function runCapture(a, log = () => {}, prog = QUIET) {
   const doc = loadManifest(a.routes ? path.resolve(a.routes) : path.join(HERE, 'routes.json'));
   if (a.bootSeed && a.bases.length) throw new Refuse('--base and --boot-seed name two different stacks - pass one (--boot-seed starts and stops its own)');
   if (!a.out) throw new Refuse('--out <dir> is required');
@@ -794,13 +897,16 @@ async function runCapture(a, log = () => {}) {
   const { pw, from } = loadPlaywright(a.playwright ? path.resolve(a.playwright) : path.resolve(ROOT, doc.playwright || '.'));
   if (!pw) throw new Refuse(`Playwright is not on disk (${PW_PACKAGES.join(', ')}, resolved from ${shown(from)}) - the install is the lead's`);
   log(`capture ${shots.length} shot(s) at ${[...bases.values()].join(' ')}${task ? ` · ${task}` : ''}`);
+  prog.start(shots.length, lanes);
+  prog.phase = 'the browser\'s launch';
   const { browser, how } = await openBrowser(a, pw);
   const notes = [`browser: ${how}`];
   const fails = [];
   let caps = [];
   let retried = 0;
   const run = async () => {
-    const r = await capture({ ...a, timeoutMs, lanes }, doc, shots, path.resolve(a.out), bases, browser, log);
+    prog.phase = 'capture';
+    const r = await capture({ ...a, timeoutMs, lanes }, doc, shots, path.resolve(a.out), bases, browser, log, prog);
     caps = r.caps;
     retried = r.retried.length;
     fails.push(...r.fails);
@@ -808,7 +914,7 @@ async function runCapture(a, log = () => {}) {
   };
   try {
     if (a.bootSeed) {
-      const s = await ownedStack(doc.boot, task, run);
+      const s = await ownedStack(doc.boot, task, run, prog);
       fails.push(...s.fails);
       notes.push(...s.notes);
     } else {
@@ -1047,9 +1153,20 @@ function childRun(args, env, cwd) {
   return new Promise((done) => {
     const k = spawn(process.execPath, [SELF, ...args], { cwd, env: { ...process.env, ...env }, windowsHide: true });
     let out = '';
-    k.stdout.on('data', (b) => { out += b; });
+    let so = '';                                 // stdout alone: two pipes read together keep no order between them
+    k.stdout.on('data', (b) => { out += b; so += b; });
     k.stderr.on('data', (b) => { out += b; });
-    k.on('close', (code) => done({ code, out }));
+    k.on('close', (code) => done({ code, out, so }));
+  });
+}
+
+/** The tool as a child, its stdout and stderr one file - `2>&1 > log`, in the order written: {code, out}. */
+function childFile(args, file, cwd) {
+  return new Promise((done) => {
+    const fd = fs.openSync(file, 'w');
+    const k = spawn(process.execPath, [SELF, ...args], { cwd, stdio: ['ignore', fd, fd], windowsHide: true });
+    fs.closeSync(fd);
+    k.on('close', (code) => done({ code, out: fs.readFileSync(file, 'utf8') }));
   });
 }
 
@@ -1068,6 +1185,7 @@ async function selftest(a) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pb-capture-selftest-'));
   const stackFiles = [];
   const saved = { ...TUNE };
+  const savedProgress = { ...PROGRESS };
   const savedEnv = { PB_TASK: process.env.PB_TASK, PB_CAPTURE_BROWSER: process.env.PB_CAPTURE_BROWSER };
   let seq = 0;
   const put = (name, obj) => {
@@ -1426,6 +1544,83 @@ async function selftest(a) {
     const nodef = await refusalOf(() => cap6(man([named[0]]), { out: path.join(tmp, 'unwritten'), bases: [`adm=${second.base}`] }));
     check('PLANT only a named base given and a route on the default: refused, --base <url> required', /--base <url> is required/.test(nodef || ''), nodef);
 
+    // 6c · a piped run is never silent (m1_contrat.md §14.3, item 4): a line per shot, a heartbeat, nothing after the stop
+    const rec = () => ({ lines: [], write(s) { this.lines.push(s); } });
+    const clk = { now: 0 };
+    const hs = rec();
+    const hp = new Progress(hs, () => clk.now);
+    hp.total = 4;
+    hp.lanes = 2;
+    clk.now = 29.9;
+    const quiet0 = hp.beat();
+    clk.now = 31;
+    const beat1 = hp.beat();
+    hp.begin('a__390x844');
+    hp.begin('b__390x844');
+    clk.now = 40;
+    hp.end('a__390x844', true);
+    clk.now = 69.9;
+    const quiet1 = hp.beat();
+    hp.begin('c__390x844');
+    clk.now = 71;
+    hp.beat();
+    hp.end('b__390x844', false);
+    check('on a held clock: no heartbeat before 30 s of silence, one after; a line per shot that ends, ok or FAIL, its time, the count, elapsed and a numeric ETA',
+      !quiet0 && beat1 && !quiet1 && hs.lines.join('') === [
+        'progress: still running capture · elapsed 31 s · ETA ~1 min\n',             // nothing ended: 31 s x 4 left / 2 lanes
+        'progress: shot a__390x844 ok 9.00 s · 1/4 shots · elapsed 40 s · ETA ~2 min\n',  // 40 s per shot x 3 left
+        'progress: still running b__390x844 +1 · elapsed 1 min · ETA ~4 min\n',      // the oldest in flight, +1 the other; 71 s x 3 left
+        'progress: shot b__390x844 FAIL 40 s · 2/4 shots · elapsed 1 min · ETA ~1 min\n',
+      ].join(''), hs.lines);
+    hp.stop();
+    clk.now = 500;
+    const after = [hp.beat(), hp.end('c__390x844', true), hp.say('x')];
+    check('PLANT a line after the stop: none is written - the heartbeat, a shot, a bare line', after.every((x) => x === false) && hs.lines.length === 4, hs.lines.slice(4));
+    PROGRESS.clock = () => performance.now();    // a millisecond read as a second: 30 s of silence in 30 ms
+    PROGRESS.pollMs = 5;
+    const loud = (lines, stems) => stems.every((s) => lines.filter((l) => l.startsWith(`progress: shot ${s} ok `)).length === 1)
+      && lines.some((l) => /^progress: still running slow__390x844 · elapsed \d[^·]* · ETA ~\d/.test(l))
+      && lines.every((l) => /^progress: [^\r\n]+\n$/.test(l));
+    const pipedRun = async (P, id) => {
+      const s = rec();
+      const said = [];
+      const pr = new P(s);
+      const r = await runCapture({ routes: man([{ id: 'slow', path: '/ok?pb_slow=390', ready: '#app' }]), bases: [base], timeoutMs: 400, out: path.join(tmp, id) }, (x) => said.push(x), pr);
+      pr.stop();
+      const n = s.lines.length;
+      await new Promise((ok) => setTimeout(ok, 80));
+      return { r, lines: s.lines, said, after: s.lines.length - n };
+    };
+    const pr1 = await pipedRun(Progress, 'piped');
+    check('a piped capture: a line as each shot ends and a heartbeat naming the shot in flight, whole lines; the stdout line per shot gives way, the start line stays',
+      !pr1.r.reason && loud(pr1.lines, ['slow__1280x800', 'slow__390x844']) && pr1.said.length === 1 && /^capture 2 shot\(s\) at /.test(pr1.said[0]), [pr1.lines, pr1.said]);
+    check('the heartbeat stops with the run: no line 80 ms (80 s on its clock) after the stop', pr1.after === 0, pr1.after);
+    const pr2 = await pipedRun(class extends Progress { say() { return false; } }, 'piped-mute');
+    check('PLANT the run silent again (every progress line dropped): read silent', !loud(pr2.lines, ['slow__1280x800', 'slow__390x844']) && pr2.said.length === 1, pr2.lines);
+    const pr3 = await pipedRun(class extends Progress { stop() {} }, 'piped-outlives');
+    check('PLANT a heartbeat that outlives the capture (stop does nothing): a line after the stop, read', pr3.after > 0, pr3.after);
+    const mainRun = async (id) => {             // main itself, its stdout and its progress in one list, in order
+      const all = { lines: [], write(s) { this.lines.push(s); } };
+      const log0 = console.log;
+      PROGRESS.stream = all;
+      console.log = (...x) => all.write(`${x.join(' ')}\n`);
+      let code;
+      try {
+        code = await main(['--routes', man([{ id: 'slow', path: '/ok?pb_slow=390', ready: '#app' }]), '--base', base, '--out', path.join(tmp, id), '--timeout-ms', '400']);
+        await new Promise((ok) => setTimeout(ok, 80));
+      } finally {
+        console.log = log0;
+        PROGRESS.stream = null;
+      }
+      return { code, lines: all.lines };
+    };
+    const mr = await mainRun('piped-main');
+    const mc = mr.lines.findIndex((l) => l.startsWith('capture: declared=2'));
+    check('main stops the progress before the counts line: lines per shot and a heartbeat before it, the verdict last, nothing after it 80 ms on',
+      mr.code === 0 && mc > 0 && loud(mr.lines.slice(0, mc).filter((l) => l.startsWith('progress')), ['slow__1280x800', 'slow__390x844'])
+      && mr.lines.slice(mc).every((l) => !l.startsWith('progress: ')) && mr.lines[mr.lines.length - 1] === '=== GO ===\n', mr.lines);
+    Object.assign(PROGRESS, savedProgress);
+
     // 7 · --boot-seed: the stack this run owns, through a synthetic launcher
     put('pages.json', PAGES);
     put('serve.cjs', `'use strict';\nconst answer = ${answer};\n(${serveMain})(require, process, answer);\n`);
@@ -1497,7 +1692,7 @@ async function selftest(a) {
       childRun(['-h'], {}, tmp),
       childRun(['--routes', cliMan, '--base', base, '--out', path.join(tmp, 'cli7'), '--only', 'ok', '--json'], {}, tmp),
     ]);
-    const last = (r) => r.out.trim().split('\n').pop();
+    const last = (r) => r.so.trim().split('\n').pop();
     check("§A.5's literal call: --routes --base --out --viewports -> GO, captions.json beside the PNGs; the four counts first as before, retried last",
       c1r.code === 0 && last(c1r) === '=== GO ===' && /^capture: declared=4 · captured=4 · failed=0 · overflow=1 · retried=0$/m.test(c1r.out)
       && JSON.parse(fs.readFileSync(path.join(cliOut, 'captions.json'), 'utf8')).length === 4, c1r.out);
@@ -1509,7 +1704,15 @@ async function selftest(a) {
     check('-h: the usage, exit 0', c6r.code === 0 && ['--routes', '--base', '--out', '--viewports', '--fail-on-overflow', '--boot-seed', '--only', '--langs'].every((f) => c6r.out.includes(f)), c6r.out);
     let j = null;
     try { j = JSON.parse(c7r.out.trim()); } catch { /* checked below */ }
-    check('--json: one JSON object, its verdict and counts', c7r.code === 0 && j && j.verdict === 'GO' && j.counts.captured === 2, c7r.out);
+    check('--json: one JSON object, its verdict and counts - no progress line on either stream', c7r.code === 0 && j && j.verdict === 'GO' && j.counts.captured === 2, c7r.out);
+    const pf = await childFile(['--routes', cliMan, '--base', base, '--out', path.join(tmp, 'cli8'), '--viewports', '1280x800,390x844'], path.join(tmp, 'cli8.log'), tmp);
+    const pl = pf.out.split('\n').filter(Boolean);
+    const shotAt = pl.map((l, i) => (/^progress: shot \S+ ok \d[^·]* · \d\/4 shots · elapsed \d[^·]* · ETA ~\d/.test(l) ? i : -1)).filter((i) => i >= 0);
+    const countsAt = pl.findIndex((l) => l.startsWith('capture: declared=4'));
+    check('the command line piped, both streams in one file: the start line, a progress line per shot, no stdout line per shot, the counts line and the verdict last',
+      pf.code === 0 && /^capture 4 shot\(s\) at /.test(pl[0]) && shotAt.length === 4 && countsAt > Math.max(...shotAt)
+      && !pl.some((l) => /^ {2}(ok {2}|FAIL) /.test(l)) && pl[pl.length - 1] === '=== GO ===' && !pf.out.includes('\r')
+      && pl.slice(countsAt).every((l) => !l.startsWith('progress: ')), pf.out);
 
     // 9 · the consumer, when it sits beside this file: review_page.py reads the capture set as written
     const consumer = path.join(HERE, 'review_page.py');
@@ -1537,6 +1740,7 @@ async function selftest(a) {
     fails.push(`the selftest itself crashed: ${e && e.stack ? e.stack.split('\n').slice(0, 3).join(' | ') : e}`);
   } finally {
     Object.assign(TUNE, saved);
+    Object.assign(PROGRESS, savedProgress);
     for (const [k, v] of Object.entries(savedEnv)) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
     for (const f of stackFiles) {
       let st = null;
@@ -1628,7 +1832,13 @@ async function main(argv) {
   try {
     if (a.cmd === 'selftest') return await selftest(a);
     if (a.cmd === 'browsers') return cmdBrowsers(a);
-    const r = await runCapture(a, a.json ? () => {} : (s) => console.log(shown(s)));
+    const prog = progressFor(a);
+    let r;
+    try {
+      r = await runCapture(a, a.json ? () => {} : (s) => console.log(shown(s)), prog);
+    } finally {
+      prog.stop();                               // before the counts line: no progress line after it, a crash included
+    }
     return verdict(a, 'capture', r.counts, r.fails, r.notes, r.reason);
   } catch (e) {
     if (e instanceof Refuse) return verdict(a, a.cmd, { declared: 0, captured: 0, failed: 0 }, [], [], e.message);

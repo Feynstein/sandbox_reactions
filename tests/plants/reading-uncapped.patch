@@ -1,0 +1,12 @@
+--- a/crates/sr-app/src/format.rs
++++ b/crates/sr-app/src/format.rs
+@@ -167,7 +167,8 @@
+ /// 3.3 × 10⁹ K (§1.10.2's last anchor) as `units.kelvin_over` with the cap as a tick reads it — «over 3.3 billion K»; at the
+ /// cap and under it, `temperature`. A setting (Glow's S, Heat's range) is not a reading and is never capped.
+ pub fn reading(kelvin: f64) -> String {
+-    if kelvin > TEMP_CAP_KELVIN {
++    // Planted (M0-D257's plant reading-uncapped): the reading never caps.
++    if kelvin > TEMP_CAP_KELVIN && false {
+         fill("units.kelvin_over", &[("temperature", &tick_temperature(TEMP_CAP_KELVIN))])
+     } else {
+         temperature(kelvin)

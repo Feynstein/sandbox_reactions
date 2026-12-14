@@ -1,0 +1,13 @@
+--- a/crates/sr-engine/shaders/edit.wgsl
++++ b/crates/sr-engine/shaders/edit.wgsl
+@@ -116,8 +116,8 @@
+ 
+ // `factor` raised to record k's share; a share of one frame is the factor itself, so an edit of one frame keeps its bits.
+ fn held_factor(factor: f32, k: u32) -> f32 {
+-    let share = bitcast<f32>(word(k, W_SHARE));
+-    return select(pow(factor, share), factor, share == 1.0);
++    // Planted: the share ignored — the factor once per record, whatever time it stands for (M0-D262's plant).
++    return factor;
+ }
+ 
+ fn edit_count() -> u32 {

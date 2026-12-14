@@ -1,0 +1,7 @@
+== 2026-12-13T22:02:06-05:00 plan_lint · task M0-TW-r2 · box laserax-ai :: {python} tools/pb/plan.py lint --plan milestones/m0/m0_implementation_plan.md
+-- plan_lint · exit=0 · 0.11 s
+lint: checks=1062 failed=0 warnings=2 · blocks=519 · flow_rows=519 · verify_fences=2 · history=0 · flow=per-task · header=645/600 · pipeline=9/60 · budgets=Rules · plan=3876/4000 · ladder=8 rungs
+WARN: M0-D263: `Read:` names m0_contrat.md whole (3371 lines > 500) - name a section or a line range
+WARN: `Deliver:` items no Verify step names (write `→ Verify <n>`, a step the block has, or `→ none — <why>`): M0-D261 3 · M0-D262 1 · M0-D263 3 · M0-D264 1 · M0-D265 6 · M0-D266 1 · M0-D267 3
+=== GO ===
+

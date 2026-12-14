@@ -1,0 +1,23 @@
+2026-12-14T05:20:33-05:00 Xvfb :97 pid 987245
+2026-12-14T05:20:34-05:00 game pid 987319
+2026-12-14T05:20:38-05:00 window 2097154 geometry Window 2097154   Position: 0,0 (screen: 0)   Geometry: 1760x940 
+2026-12-14T05:20:38-05:00 status {"adapter":"NVIDIA GeForce RTX 5090","fps":275.0,"frame":739,"sim_time":12.521968007087708,"status":"ready","step":28}
+2026-12-14T05:20:39-05:00 s0_hover_off: Temperature@440 —@512 colour@527 and@564 brightness@587 Full@655 brightness@681 at@740 3,000@754 K@787 
+2026-12-14T05:20:41-05:00 status {"adapter":"NVIDIA GeForce RTX 5090","fps":301.0,"frame":1570,"sim_time":13.416394293308258,"status":"ready","step":30}
+2026-12-14T05:20:42-05:00 s1_hover_cell: Temperature@440 —@512 colour@527 and@564 brightness@587 _‘@649 Full@655 brightness@681 at@740 3,000@754 K@787 Cursor:@1127 1,900@1169 K@1201 
+2026-12-14T05:20:43-05:00 s1b_hover_cell2: Temperature@440 —@512 colour@527 and@564 brightness@587 Full@655 brightness@681 at@740 3,000@754 K@787 
+2026-12-14T05:20:44-05:00 s2_hover_off_again: Temperature@440 —@512 colour@527 and@564 brightness@587 Full@655 brightness@681 at@740 3,000@754 K@787 
+2026-12-14T05:20:45-05:00 s3_S15_cell: Temperature@440 —@512 colour@527 and@564 brightness@587 ‘Full@660 brightness@681 at@740 15.1@754 K@780 Cursor:@1127 1,900@1169 K@1201 
+2026-12-14T05:20:46-05:00 s4_S15_off: Temperature@440 —@512 colour@527 and@564 brightness@587 ‘Full@660 brightness@681 at@740 15.1@754 K@780 
+2026-12-14T05:20:48-05:00 s3_S500_cell: Temperature@440 —@512 colour@527 and@564 brightness__‘@586 Full@660 brightness@681 at@740 SOO@754 K@777 Cursor:@1127 1,900@1169 K@1201 
+2026-12-14T05:20:49-05:00 s4_S500_off: Temperature@440 —@512 colour@527 and@564 brightness@586 _‘@649 Full@660 brightness@681 at@740 S00@754 K@777 
+2026-12-14T05:20:50-05:00 s3_S3000_cell: Temperature@440 —@512 colour@527 and@564 brightness@587 Full@655 brightness@681 at@740 2,990@754 K@787 Cursor:@1127 1,900@1169 K@1201 
+2026-12-14T05:20:51-05:00 s4_S3000_off: Temperature@440 —@512 colour@527 and@564 brightness@587 Full@655 brightness@681 at@740 2,990@754 K@787 
+2026-12-14T05:20:52-05:00 s5_heat_cell: Temperature@440 _@638 Cursor:@1127 1,900@1169 K@1201 
+2026-12-14T05:20:53-05:00 s5_heat_off: Temperature@440 
+2026-12-14T05:20:54-05:00 s6_density_cell: Density@441 (sandbox@484 units)@535 =@915 Cursor:@1152 1.00@1194 
+2026-12-14T05:20:55-05:00 s6_density_off: Density@441 (sandbox@484 units)@535 
+2026-12-14T05:20:55-05:00 status {"adapter":"NVIDIA GeForce RTX 5090","fps":278.0,"frame":5406,"sim_time":13.416394293308258,"status":"ready","step":30}
+2026-12-14T05:20:56-05:00 stopped game 987319 and Xvfb 987245
+done
+pixel check (ImageMagick compare -metric AE, text row y 846..859, against s0_hover_off / s1_hover_cell): title x 440..644 — 0 px differ in all 9 Glow shots; «Full brightness at» x 655..753 — 0 in all 9; «Cursor:» x 1127..1167 — 0 in the 4 Glow hovers and Heat's; Heat's title 0 hovered/off. Density's cursor slot at x 1152 (its own view's widest), fixed hovered/off. Crops: scratchpad v3/*_legend.png (not kept).

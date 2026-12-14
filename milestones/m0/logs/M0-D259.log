@@ -1,0 +1,19 @@
+progress: scope tools_selftest GO 29 s wall · 1/1 scopes · elapsed 29 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+tools_selftest  13/0/0        1 min  GO
+logs: milestones/m0/logs/M0-D259.<scope>.log · record: loop_times.jsonl · tree 82635cd9fe91+a6fcb3bee119
+anchor: 3 path×scope entries moved by this run
+anchor: 488 paths checked · 562 skipped (4 classes) · 3 never checked · 27 stale · 0 unclassified · 0 owed · 518 covered of 1080 visible
+verify: 13 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 29 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 2.9->3.73
+=== GO ===
+progress: still running redarm tools_selftest: plant tools-selftest-arms-at-once +4 · elapsed 30 s · ETA ~15 s — basis: 7 units from 7 last-run records on laserax-ai (2026-11-30 to 2026-11-30)
+progress: campaign tools_selftest 7/7 plants · RED 7 · GREEN 0 · ERROR 0 · 45 s
+tools_selftest · clean: proven by M0-D259 2026-12-13T19:34:52-05:00 (fingerprint 8033bb2244e4) · a copy passed for M0-D234 2026-11-30T20:58:30-05:00
+tools_selftest · plant tools-selftest-scratch · RED (proven: tools_selftest[scratch_copy]: 1 failed; tools_selftest[scratch_copy]: its own verdict NO-GO: 4 check(s) failed) · re-armed: (c) tools/pb/capture_web.mjs edited since its red (no file of tests: any test may load it)
+tools_selftest · plant tools-selftest-arms-at-once (case verify) · RED (proven: tools_selftest[verify]: 1 failed; tools_selftest[verify]: its own verdict NO-GO: 4 check(s) failed) · re-armed: (b) tests/plants/tools-selftest-arms-at-once.patch moved since its red
+tools_selftest · plant tools-selftest-launch-records (case launch) · RED (proven: tools_selftest[launch]: 1 failed; tools_selftest[launch]: its own verdict NO-GO: 3 failure(s)) · re-armed: (b) tools/pb/launch.py moved since its red
+tools_selftest · plant tools-selftest-sigint (case verify) · RED (proven: tools_selftest[verify]: 1 failed; tools_selftest[verify]: its own verdict NO-GO: 1 check(s) failed) · re-armed: (b) tests/plants/tools-selftest-sigint.patch moved since its red
+tools_selftest · plant redarm-runs-clean (case verify) · RED (proven: tools_selftest[verify]: 1 failed; tools_selftest[verify]: its own verdict NO-GO: 9 check(s) failed) · re-armed: (b) tools/pb/verify.py moved since its red
+tools_selftest · plant redarm-stale-record (case verify) · RED (proven: tools_selftest[verify]: 1 failed; tools_selftest[verify]: its own verdict NO-GO: 5 check(s) failed) · re-armed: (b) tools/pb/verify.py moved since its red
+tools_selftest · plant progress-step (case verify) · RED (proven: tools_selftest[verify]: 1 failed; tools_selftest[verify]: its own verdict NO-GO: 3 check(s) failed) · re-armed: (b) tests/plants/tools-selftest-progress.patch moved since its red
+redarm: 7 plants · 7 red · 0 vouched · 0 green · 0 errors · scope tools_selftest · 45 s · 7 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-D259.tools_selftest.redarm.log
+=== GO ===

@@ -1,0 +1,195 @@
+progress: still running redarm calibration: plant calibration-lossy-parse · elapsed 30 s · ETA ~3.43 s — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: campaign calibration 4/4 plants · RED 4 · GREEN 0 · ERROR 0 · 54 s
+calibration · clean: proven by M0-D260 2026-12-13T20:31:38-05:00 (fingerprint 6f7d26f0ab79) · a copy passed for M0-V16-r2 2026-12-09T21:12:04-05:00
+calibration · plant const-drift · RED (proven: 1 failed) · re-armed: (c) the scope's check changed since its red - its entry or the runner
+calibration · plant render-reserve-required · RED (proven: 3 failed) · re-armed: (b) crates/sr-physics/src/calibration.rs moved since its red
+calibration · plant calibration-lossy-parse · RED (proven: 1 failed) · re-armed: (b) crates/sr-physics/src/calibration.rs moved since its red
+calibration · plant calibration-world-ignored · RED (proven: 1 failed) · re-armed: (b) crates/sr-physics/src/calibration.rs moved since its red
+redarm: 4 plants · 4 red · 0 vouched · 0 green · 0 errors · scope calibration · 54 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-D260.calibration.redarm.log
+=== GO ===
+epted_and_written_back_without_it ... ok
+test calibration::a_calibration_written_from_the_embedded_assets_is_accepted ... ok
+test calibration::a_mismatched_calibration_is_refused_with_exit_6 ... ok
+test calibration::a_reformatted_physics_json_keeps_its_hash_and_a_changed_constant_does_not ... ok
+test calibration::every_number_of_the_calibration_is_read_back_as_written ... ok
+test calibration::headless_runs_without_a_calibration_when_the_scene_names_no_preset ... SR-ADAPTER name=cpu-reference backend=cpu driver=sr_physics::reference
+SR-HEADLESS DONE steps=1 sim_time=0.075718 until=none
+ok
+test calibration::sha256_fips_180_4_long_vectors_and_the_padding_edges ... ok
+test calibration::sha256_fips_180_4_short_vectors ... ok
+test calibration::the_binary_embeds_the_calibration_file_whenever_it_exists ... ok
+test calibration::the_calibration_the_binary_embeds_matches_the_assets ... 
+thread 'calibration::the_calibration_the_binary_embeds_matches_the_assets' (4057204) panicked at crates/sr-engine/tests/gpu/calibration.rs:379:13:
+assertion `left == right` failed: calibration.json is out of date: change a constant, calibrate again
+  left: "8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402"
+ right: "e7f9a634063417b34ebc88ca83146eb1b042ecd496c58f39b9680acddb37e378"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test calibration::the_hash_is_over_the_canonical_bytes ... ok
+test calibration::the_order_of_the_ceilings_is_k9 ... ok
+test calibration::the_schema_is_parsed_and_every_refusal_names_its_key ... ok
+
+failures:
+
+failures:
+    calibration::the_calibration_the_binary_embeds_matches_the_assets
+
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 578 filtered out; finished in 0.27s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-13T20:32:33-05:00 calibration · plant render-reserve-required · a fresh scratch copy of the tree
+planted render-reserve-required: tests/plants/render-reserve-required.patch -> crates/sr-physics/src/calibration.rs
+== 2026-12-13T20:32:35-05:00 calibration · task M0-D260 · box laserax-ai :: bash tests/gpu.sh calibration
+-- calibration · exit=101 · 12.00 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-clknw44q/arm2/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-clknw44q/arm2/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.88s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 14 tests
+test calibration::a_calibration_from_another_world_is_refused_with_exit_6 ... ok
+test calibration::a_calibration_without_the_render_reserve_is_accepted_and_written_back_without_it ... 
+thread 'calibration::a_calibration_without_the_render_reserve_is_accepted_and_written_back_without_it' (4057662) panicked at crates/sr-engine/tests/gpu/calibration.rs:194:41:
+a calibration before item 7 is valid: Invalid { key: "render_reserve_ms", message: "missing" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test calibration::a_calibration_written_from_the_embedded_assets_is_accepted ... ok
+test calibration::a_mismatched_calibration_is_refused_with_exit_6 ... ok
+test calibration::a_reformatted_physics_json_keeps_its_hash_and_a_changed_constant_does_not ... ok
+test calibration::every_number_of_the_calibration_is_read_back_as_written ... 
+thread 'calibration::every_number_of_the_calibration_is_read_back_as_written' (4057666) panicked at crates/sr-engine/tests/gpu/calibration.rs:223:41:
+assets/calibration.json is §2.11's: Invalid { key: "render_reserve_ms", message: "missing" }
+FAILED
+test calibration::headless_runs_without_a_calibration_when_the_scene_names_no_preset ... SR-ADAPTER name=cpu-reference backend=cpu driver=sr_physics::reference
+SR-HEADLESS DONE steps=1 sim_time=0.075718 until=none
+ok
+test calibration::sha256_fips_180_4_long_vectors_and_the_padding_edges ... ok
+test calibration::sha256_fips_180_4_short_vectors ... ok
+test calibration::the_binary_embeds_the_calibration_file_whenever_it_exists ... ok
+test calibration::the_calibration_the_binary_embeds_matches_the_assets ... 
+thread 'calibration::the_calibration_the_binary_embeds_matches_the_assets' (4057673) panicked at crates/sr-engine/tests/gpu/calibration.rs:378:49:
+assets/calibration.json is §2.11's: Invalid { key: "render_reserve_ms", message: "missing" }
+FAILED
+test calibration::the_hash_is_over_the_canonical_bytes ... ok
+test calibration::the_order_of_the_ceilings_is_k9 ... ok
+test calibration::the_schema_is_parsed_and_every_refusal_names_its_key ... ok
+
+failures:
+
+failures:
+    calibration::a_calibration_without_the_render_reserve_is_accepted_and_written_back_without_it
+    calibration::every_number_of_the_calibration_is_read_back_as_written
+    calibration::the_calibration_the_binary_embeds_matches_the_assets
+
+test result: FAILED. 11 passed; 3 failed; 0 ignored; 0 measured; 578 filtered out; finished in 0.06s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-13T20:32:47-05:00 calibration · plant calibration-lossy-parse · a fresh scratch copy of the tree
+planted calibration-lossy-parse: tests/plants/calibration-lossy-parse.patch -> crates/sr-physics/src/calibration.rs
+== 2026-12-13T20:32:48-05:00 calibration · task M0-D260 · box laserax-ai :: bash tests/gpu.sh calibration
+-- calibration · exit=101 · 12.30 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-clknw44q/arm3/crates/sr-physics)
+warning: variable does not need to be mutable
+   --> crates/sr-physics/src/calibration.rs:385:9
+    |
+385 |     let mut root: Value = serde_json::from_str(text).map_err(|e| CalibrationError::invalid("<json>", e.to_string()))?;
+    |         ----^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `read_as_written` is never used
+   --> crates/sr-physics/src/calibration.rs:355:4
+    |
+355 | fn read_as_written(root: &mut Value, text: &str) -> Result<(), CalibrationError> {
+    |    ^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `number_literals` is never used
+   --> crates/sr-physics/src/calibration.rs:390:4
+    |
+390 | fn number_literals(text: &str) -> Vec<&str> {
+    |    ^^^^^^^^^^^^^^^
+
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-clknw44q/arm3/crates/sr-engine)
+warning: `sr-physics` (lib) generated 3 warnings (run `cargo fix --lib -p sr-physics` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 12.17s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 14 tests
+test calibration::a_calibration_from_another_world_is_refused_with_exit_6 ... ok
+test calibration::a_calibration_without_the_render_reserve_is_accepted_and_written_back_without_it ... ok
+test calibration::a_calibration_written_from_the_embedded_assets_is_accepted ... ok
+test calibration::a_mismatched_calibration_is_refused_with_exit_6 ... ok
+test calibration::a_reformatted_physics_json_keeps_its_hash_and_a_changed_constant_does_not ... ok
+test calibration::every_number_of_the_calibration_is_read_back_as_written ... 
+thread 'calibration::every_number_of_the_calibration_is_read_back_as_written' (4058141) panicked at crates/sr-engine/tests/gpu/calibration.rs:231:5:
+assertion `left == right` failed: t_eff_sun_sb read as 11.936462932495475
+  left: 4622909249306621945
+ right: 4622909249306621946
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test calibration::headless_runs_without_a_calibration_when_the_scene_names_no_preset ... SR-ADAPTER name=cpu-reference backend=cpu driver=sr_physics::reference
+SR-HEADLESS DONE steps=1 sim_time=0.075718 until=none
+ok
+test calibration::sha256_fips_180_4_long_vectors_and_the_padding_edges ... ok
+test calibration::sha256_fips_180_4_short_vectors ... ok
+test calibration::the_binary_embeds_the_calibration_file_whenever_it_exists ... ok
+test calibration::the_calibration_the_binary_embeds_matches_the_assets ... ok
+test calibration::the_hash_is_over_the_canonical_bytes ... ok
+test calibration::the_order_of_the_ceilings_is_k9 ... ok
+test calibration::the_schema_is_parsed_and_every_refusal_names_its_key ... ok
+
+failures:
+
+failures:
+    calibration::every_number_of_the_calibration_is_read_back_as_written
+
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 578 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-13T20:33:00-05:00 calibration · plant calibration-world-ignored · a fresh scratch copy of the tree
+planted calibration-world-ignored: tests/plants/calibration-world-ignored.patch -> crates/sr-physics/src/calibration.rs
+== 2026-12-13T20:33:01-05:00 calibration · task M0-D260 · box laserax-ai :: bash tests/gpu.sh calibration
+-- calibration · exit=101 · 11.85 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-clknw44q/arm4/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-clknw44q/arm4/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.49s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 14 tests
+test calibration::a_calibration_from_another_world_is_refused_with_exit_6 ... 
+thread 'calibration::a_calibration_from_another_world_is_refused_with_exit_6' (4058496) panicked at crates/sr-engine/tests/gpu/calibration.rs:337:43:
+a calibration from another world is refused: Some(Calibration { physics_hash: "8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402", measured: Measured { date: "1970-01-01T00:00:00Z", git: "test", adapter: "test", machine: "test", world: Some("600x400") }, m_ch_sb: 3970.0, m_tov_sb: 6000.0, ns_sigma_max_sb: 3200.0, m_ign_sb: 270.0, m_up_sb: 26800.0, m_bh_sb: 83800.0, preset_mass_sb: PresetMasses { sun: 3351.0, massive: 50265.0, giant: 134040.0 }, t_eff_sun_sb: 0.3, t_core_sun_sb: 60.0, life_sun_sb: 1200.0, top_rung: 1000.0, stage_durations_sb: {"main_sequence": [(3351.0, 900.0)]}, render_reserve_ms: Some(3.0), max_gas_speed: 20.0 })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test calibration::a_calibration_without_the_render_reserve_is_accepted_and_written_back_without_it ... ok
+test calibration::a_calibration_written_from_the_embedded_assets_is_accepted ... ok
+test calibration::a_mismatched_calibration_is_refused_with_exit_6 ... ok
+test calibration::a_reformatted_physics_json_keeps_its_hash_and_a_changed_constant_does_not ... ok
+test calibration::every_number_of_the_calibration_is_read_back_as_written ... ok
+test calibration::headless_runs_without_a_calibration_when_the_scene_names_no_preset ... SR-ADAPTER name=cpu-reference backend=cpu driver=sr_physics::reference
+SR-HEADLESS DONE steps=1 sim_time=0.075718 until=none
+ok
+test calibration::sha256_fips_180_4_long_vectors_and_the_padding_edges ... ok
+test calibration::sha256_fips_180_4_short_vectors ... ok
+test calibration::the_binary_embeds_the_calibration_file_whenever_it_exists ... ok
+test calibration::the_calibration_the_binary_embeds_matches_the_assets ... ok
+test calibration::the_hash_is_over_the_canonical_bytes ... ok
+test calibration::the_order_of_the_ceilings_is_k9 ... ok
+test calibration::the_schema_is_parsed_and_every_refusal_names_its_key ... ok
+
+failures:
+
+failures:
+    calibration::a_calibration_from_another_world_is_refused_with_exit_6
+
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 578 filtered out; finished in 0.27s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

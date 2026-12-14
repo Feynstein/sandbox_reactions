@@ -1,0 +1,25 @@
+--- start 2026-12-13T22:16:29-05:00
+xvfb_pid=314436
+game_pid=314474
+window 4194306
+{"error": "not found; GET /status"}
+s01_running: {"adapter":"NVIDIA GeForce RTX 5090","fps":358.0,"frame":6047,"sim_time":101.07017034292221,"status":"ready","step":226}
+s01_running panel: Star||No star yet. Paint gas or drop a star.||Cell|Empty space|
+s02_paused: {"adapter":"NVIDIA GeForce RTX 5090","fps":394.0,"frame":6614,"sim_time":103.30623605847359,"status":"ready","step":231}
+s02_paused panel: Star||No star yet. Paint gas or drop a star.||Cell||Hover over a cell to inspect it.|
+s03_drop_paused: {"adapter":"NVIDIA GeForce RTX 5090","fps":393.0,"frame":7167,"sim_time":103.30623605847359,"status":"ready","step":231}
+s03_drop_paused panel: Star||Gas cloud||Mass: 1.00 Suns||Fate: white dwarf|Age: 0.00 milliseconds|Surface: 10.0 K||Core: 1,900 K||Cell||Hover over a cell to inspect it.|
+s04_drop_paused_2s: {"adapter":"NVIDIA GeForce RTX 5090","fps":409.0,"frame":8077,"sim_time":103.30623605847359,"status":"ready","step":231}
+s04_drop_paused_2s panel: Star||Gas cloud||Mass: 1.00 Suns||Fate: white dwarf|Age: 0.00 milliseconds|Surface: 10.0 K||Core: 1,900 K||Cell||Hover over a cell to inspect it.|
+s05_clear_dialog panel: Star||Gas cloud||Mass: 1.00 Suns||Fate: white dwarf|Age: 0.00 milliseconds|Surface: 10.0 K||Core: 1,900 K||Cell||Hover over a cell to inspect it.|
+s06_cleared_paused: {"adapter":"NVIDIA GeForce RTX 5090","fps":381.0,"frame":11832,"sim_time":103.30623605847359,"status":"ready","step":231}
+s06_cleared_paused panel: Star||No star yet. Paint gas or drop a star.||Cell||Hover over a cell to inspect it.|
+s07_cleared_paused_2s: {"adapter":"NVIDIA GeForce RTX 5090","fps":393.0,"frame":12753,"sim_time":103.30623605847359,"status":"ready","step":231}
+s07_cleared_paused_2s panel: Star||No star yet. Paint gas or drop a star.||Cell||Hover over a cell to inspect it.|
+s08_drop_again_paused: {"adapter":"NVIDIA GeForce RTX 5090","fps":373.0,"frame":16159,"sim_time":103.30623605847359,"status":"ready","step":231}
+s08_drop_again_paused panel: Star||Gas cloud||Mass: 1.00 Suns||Fate: white dwarf|Age: 0.00 milliseconds|Surface: 10.0 K||Core: 1,900 K||Cell||Hover over a cell to inspect it.|
+s09_one_step: {"adapter":"NVIDIA GeForce RTX 5090","fps":376.0,"frame":16560,"sim_time":103.33668221533298,"status":"ready","step":232}
+s09_one_step panel: Star||Gas cloud||Mass: 1.00 Suns||Fate: white dwarf|Age: 0.00 milliseconds|Surface: 2,220 K||Core: 1,900 K||Cell||Hover over a cell to inspect it.|
+s10_ran_3s_paused: {"adapter":"NVIDIA GeForce RTX 5090","fps":289.0,"frame":17388,"sim_time":110.38387020677328,"status":"ready","step":777}
+s10_ran_3s_paused panel: Star||Protostar: contracting|Mass: 0.983 Suns|Fate: white dwarf|Age: 7.46 million years|Surface: 3,150 K||Core: 153,000 K||Cell||Hover over a cell to inspect it.|
+--- stopped game 314474 and Xvfb 314436 2026-12-13T22:17:25-05:00

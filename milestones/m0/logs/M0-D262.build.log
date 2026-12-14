@@ -1,0 +1,16 @@
+   Compiling sr-app v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 1.46s
+
+real	0m1.500s
+user	0m6.029s
+sys	0m0.372s
+== 2026-12-14T00:25:02-05:00 build[native] · task M0-D262 · box laserax-ai :: bash tests/cargo.sh build {case}
+== 2026-12-14T00:25:02-05:00 build[wasm] · task M0-D262 · box laserax-ai :: bash tests/cargo.sh build {case}
+-- build[wasm] · exit=0 · 1.27 s
+build wasm: 1.99.0 in 2 s, target /home/ybelanger/private/sandbox_reactions/build/target (7.5G)
+=== GO ===
+
+-- build[native] · exit=0 · 2.12 s
+build native: 1.99.0 in 2 s, target /home/ybelanger/private/sandbox_reactions/build/target (7.5G)
+=== GO ===
+

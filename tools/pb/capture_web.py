@@ -16,7 +16,11 @@ captures and write the same `captions.json`; the selftest runs both on one fixtu
 
 Standard library only here; the browser half imports the Python Playwright the project already has,
 never installed. Every command prints one counts line, failures only when non-zero, then `=== GO ===` /
-`=== NO-GO: <reason> ===` (exit 0 / 1); `--json` for agents.
+`=== NO-GO: <reason> ===` (exit 0 / 1); `--json` for agents. A capture whose stderr is no terminal (an agent's call, a
+log) is never silent (m1_contrat.md §14.3, item 4): on stderr, whole lines, `progress: shot <stem> <ok|FAIL> <duration>
+· <done>/<total> shots · elapsed <duration> · ETA ~<duration>` as each shot ends and `progress: still running <shot |
+phase> · elapsed <duration> · ETA ~<duration>` after 30 s with no line, stopped before the counts line. On a terminal,
+or with --json, nothing more than before.
 
 What this build holds: the flags (parsed strictly - an unknown option or a value flag with no value is
 refused by name, never guessed), `routes.json` read into the list of captures (route x state x language x
@@ -93,6 +97,7 @@ NO_FRAME = re.compile(r"Unable to capture screenshot")     # the one screenshot 
 LIVE_CHECKS = 6                       # the checks of `selftest --live`, which need a real browser
 FREEZE = ("*,*::before,*::after{animation:none!important;transition:none!important;"
           "caret-color:transparent!important;scroll-behavior:auto!important}")
+PROGRESS = {"clock": time.monotonic, "poll_s": 1.0, "every_s": 30.0, "stream": None}   # a piped run's clock, looks, silence, stream (None: stderr): the selftest's seams
 TUNE = {"replace": os.replace, "tries": 6, "delay_s": 0.05, "quiet_s": 0.1, "grace_s": 3.0, "poll_s": 0.05}   # the selftest's seams: the replace, retried; the quiet window; the stack's grace and poll
 USAGE = "\n".join([
     "usage: python3 tools/pb/capture_web.py --routes tools/pb/routes.json --base <url> [--base <name>=<url> ...] --out <dir>",
@@ -141,6 +146,121 @@ def verdict(a, cmd, counts, fails=(), notes=(), reason=None) -> int:
             print(shown(f"FAIL {f}"))
         print("=== GO ===" if ok else shown(f"=== NO-GO: {why} ==="))
     return 0 if ok else 1
+
+
+def duration_text(s) -> str:
+    """A duration a person reads (m1_contrat.md §14.3, item 3): `<s> s` under a minute (`2.39 s` under ten, `45 s` from
+    ten), `<m> min` from a minute (rounded half up), `<h> h <mm> min` from an hour - verify.py's own formatter."""
+    s = max(0.0, float(s or 0))
+    if s < 59.5:
+        return f"{s:.2f} s" if s < 9.995 else f"{s:.0f} s"
+    m = int(s / 60 + 0.5)
+    return f"{m} min" if m < 60 else f"{m // 60} h {m % 60:02d} min"
+
+
+class Progress:
+    """A capture whose stderr is no terminal is never silent (m1_contrat.md §14.3, item 4): whole plain lines on stderr,
+    never a carriage return - `progress: shot <stem> <ok|FAIL> <duration> · <done>/<total> shots · elapsed <duration> ·
+    ETA ~<duration>` as each shot ends, and `progress: still running <what> · elapsed <duration> · ETA ~<duration>` when
+    nothing was printed for PROGRESS["every_s"], <what> the oldest shot in flight (`+n` the others), else the run's
+    phase; a daemon thread looks every PROGRESS["poll_s"]. The ETA is always a number (item 5): the mean wall time per
+    ended shot x the shots left; before any ended, the time spent so far x the shots left / lanes. `main` stops it
+    before the counts line: `stop` turns it off under its lock, then joins the thread - nothing is written after it.
+    On a terminal, or with --json, QUIET stands in."""
+    piped = True
+
+    def __init__(self, stream, clock=None):
+        self.stream, self.clock = stream, clock or PROGRESS["clock"]
+        self.t0 = self.last = self.clock()
+        self.total, self.done, self.lanes, self.phase = 0, 0, 1, "capture"
+        self.running = {}                                    # stem -> when it began, oldest first
+        self.lock, self.halt, self.thread, self.on = threading.Lock(), threading.Event(), None, True
+
+    def say(self, text) -> bool:
+        with self.lock:
+            if not self.on:
+                return False
+            with contextlib.suppress(OSError, ValueError):
+                self.stream.write(f"progress: {text}\n")
+                self.stream.flush()
+            self.last = self.clock()
+            return True
+
+    def tail(self) -> str:
+        e, left = self.clock() - self.t0, self.total - self.done
+        eta = e / self.done * left if self.done else e * left / self.lanes
+        return f"elapsed {duration_text(e)} · ETA ~{duration_text(eta)}"
+
+    def start(self, total, lanes):
+        self.total, self.lanes = total, lanes
+
+        def look():
+            while not self.halt.wait(PROGRESS["poll_s"]):
+                self.beat()
+        self.thread = threading.Thread(target=look, name="pb-capture-heartbeat", daemon=True)
+        self.thread.start()
+        return self
+
+    def begin(self, stem):
+        with self.lock:
+            self.running[stem] = self.clock()
+
+    def end(self, stem, ok) -> bool:
+        with self.lock:
+            t = self.running.pop(stem, None)
+            self.done += 1
+            took = 0.0 if t is None else self.clock() - t        # a story's shots after a failure never began
+            text = f"shot {stem} {'ok' if ok else 'FAIL'} {duration_text(took)} · {self.done}/{self.total} shots · {self.tail()}"
+        return self.say(text)
+
+    def doing(self) -> str:
+        k = list(self.running)
+        return k[0] + (f" +{len(k) - 1}" if len(k) > 1 else "") if k else self.phase
+
+    def beat(self) -> bool:
+        """One look: the heartbeat when nothing was printed for PROGRESS["every_s"] -> True if it printed."""
+        with self.lock:
+            if not self.on or self.clock() - self.last < PROGRESS["every_s"]:
+                return False
+            text = f"still running {self.doing()} · {self.tail()}"
+        return self.say(text)
+
+    def stop(self):
+        with self.lock:
+            self.on = False
+        self.halt.set()
+        if self.thread is not None and self.thread is not threading.current_thread():
+            self.thread.join(5)
+
+
+class Quiet:
+    """No progress: a terminal, or --json."""
+    piped = on = False
+    phase = ""
+
+    def start(self, total, lanes):
+        return self
+
+    def begin(self, stem):
+        pass
+
+    def end(self, stem, ok):
+        return False
+
+    def beat(self):
+        return False
+
+    def stop(self):
+        pass
+
+
+QUIET = Quiet()
+
+
+def progress_for(a, stream=None):
+    """The capture's progress: a Progress on stderr when stderr is no terminal and --json is not given, else QUIET."""
+    stream = stream or PROGRESS["stream"] or sys.stderr
+    return QUIET if a.json or getattr(stream, "isatty", lambda: False)() else Progress(stream)
 
 
 def write_atomic(path, data: bytes) -> None:
@@ -553,7 +673,7 @@ def wait_base(base, want, secs) -> bool:
         time.sleep(TUNE["poll_s"])
 
 
-def owned_stack(boot, task, fn):
+def owned_stack(boot, task, fn, prog=QUIET):
     """--boot-seed: start the manifest's stack, run fn against it, stop it in every case (a failed start and a crash
     included), then the base must go quiet. -> (fn's result or None, failures, notes)."""
     env = dict(os.environ, PB_TASK=task)
@@ -561,6 +681,7 @@ def owned_stack(boot, task, fn):
     start, stop = argv_of(boot["start"], "\"boot.start\""), argv_of(boot["stop"], "\"boot.stop\"")
     fails, crash, got = [], None, None
     try:
+        prog.phase = "the stack's start"
         code, why, tail = run_cmd(start, env, secs)
         if code != 0:
             fails.append(f"--boot-seed: the start command {why} - nothing captured" + (f": {tail}" if tail else ""))
@@ -570,6 +691,7 @@ def owned_stack(boot, task, fn):
             got = fn()
     except BaseException as e:          # the stop below runs for a refusal, a crash and an interrupt alike
         crash = e
+    prog.phase = "the stack's stop"
     code, why, tail = run_cmd(stop, env, secs)           # every case: a start that failed may have left half a stack
     if code != 0:
         fails.append(f"--boot-seed: the stop command {why}" + (f": {tail}" if tail else ""))
@@ -786,11 +908,12 @@ async def snap(page, shot, r, out_dir):
     r["caps"].append(caption_of(shot, m))
 
 
-async def shoot(browser, doc, story, base, out_dir, timeout_ms, r):
+async def shoot(browser, doc, story, base, out_dir, timeout_ms, r, prog=QUIET):
     """One story - the shots of a route x state x language x viewport - in its own context: navigate, settle, the ready
     selector, then its actions in order, a `shot` snapping where it stands and the story's one shot with none at its
     end. A failure is a line in r["fails"] naming the first shot not taken, never a half-written PNG."""
     first, left = story[0], list(story)
+    prog.begin(first["stem"])
     ctx = await open_context(browser, doc, first)
     try:
         if first["lang"]:
@@ -807,26 +930,32 @@ async def shoot(browser, doc, story, base, out_dir, timeout_ms, r):
             for act in first["actions"]:
                 if is_shot(act):
                     await snap(page, left[0], r, out_dir)
-                    left.pop(0)
+                    prog.end(left.pop(0)["stem"], True)
+                    if left:
+                        prog.begin(left[0]["stem"])
                 else:
                     await do_action(page, act, timeout_ms)
             if left:
                 await snap(page, left[0], r, out_dir)
-                left.pop(0)
+                prog.end(left.pop(0)["stem"], True)
         finally:
             net.stop()
     except Exception as e:
         r["fails"].append(f"{(left or story)[0]['stem']} at {first['path']}: {(str(e).strip().splitlines() or [type(e).__name__])[0]}")
+        for s in left:
+            prog.end(s["stem"], False)
     finally:
         with contextlib.suppress(Exception):
             await ctx.close()
 
 
-async def capture(a, api, doc, shots, out_dir, bases, timeout_ms, lanes):
+async def capture(a, api, doc, shots, out_dir, bases, timeout_ms, lanes, prog=QUIET):
     """Every story, up to `lanes` (viewport x language) groups at once, each group's stories in order; each group
     keeps its own lists, joined in the groups' order, so captions, failures and notes read the same at any n."""
     async with api.async_playwright() as p:
+        prog.phase = "the browser's launch"
         browser, how = await open_browser(a, p)
+        prog.phase = "capture"
         try:
             out_dir.mkdir(parents=True, exist_ok=True)
             stories, groups = {}, {}
@@ -840,7 +969,7 @@ async def capture(a, api, doc, shots, out_dir, bases, timeout_ms, lanes):
             async def lane(group, r):
                 async with gate:
                     for story in group:
-                        await shoot(browser, doc, story, base_for(bases, story[0]), out_dir, timeout_ms, r)
+                        await shoot(browser, doc, story, base_for(bases, story[0]), out_dir, timeout_ms, r, prog)
             await asyncio.gather(*(lane(g, r) for g, r in zip(groups.values(), mine)))
         finally:
             await browser.close()
@@ -851,8 +980,9 @@ async def capture(a, api, doc, shots, out_dir, bases, timeout_ms, lanes):
 
 
 # ------------------------------------------------------------------ the capture command
-def run_capture(a) -> int:
-    """The capture command: a refusal raises having written nothing; past its checks a browser opens."""
+def run_capture(a, prog=QUIET) -> int:
+    """The capture command: a refusal raises having written nothing; past its checks a browser opens. `prog` is stopped
+    before the counts line (and by `main` when this raises)."""
     routes = Path(a.routes).resolve() if a.routes else HERE / "routes.json"
     doc = load_manifest(routes)
     if a.boot_seed and a.bases:
@@ -896,18 +1026,20 @@ def run_capture(a) -> int:
     if api is None:
         raise Refuse(f"{NOT_RUN_PW} - {why}", counts=counts)
     out_dir = Path(a.out).resolve()
+    prog.start(len(shots), int(raw_l))
 
     def run():
-        caps, fails, notes, retried = asyncio.run(capture(a, api, doc, shots, out_dir, bases, int(raw_t), int(raw_l)))
+        caps, fails, notes, retried = asyncio.run(capture(a, api, doc, shots, out_dir, bases, int(raw_t), int(raw_l), prog))
         return caps, fails, notes + write_captions(out_dir, caps), retried
     if a.boot_seed:
-        got, more, note = owned_stack(doc["boot"], task, run)
+        got, more, note = owned_stack(doc["boot"], task, run, prog)
         caps, fails, notes, retried = got or ([], [], [], 0)
         fails, notes = fails + more, notes + note
     else:
         caps, fails, notes, retried = run()
     counts, reason = tally(shots, caps, fails, a.fail_on_overflow)
     counts["retried"] = retried          # last: the four counts before it read as before
+    prog.stop()                          # before the counts line: no progress line after it
     return verdict(a, "capture", counts, fails, notes, reason)
 
 
@@ -1191,7 +1323,7 @@ def selftest_capture(t, tmp, nopw):
     exe = tmp / "chrome-fake"
     exe.write_text("x", encoding="utf-8")
     srv, base = serve({"/": (200, {"has": ["#app", "#menu"], "busy": 0.02}),
-                       "/late": (200, {"has": [], "late": {"#list": 0.06}, "slow": 0.05}), "/about": (200, {"has": ["main"], "wide": True}),
+                       "/late": (200, {"has": [], "late": {"#list": 0.4}, "slow": 0.05}), "/about": (200, {"has": ["main"], "wide": True}),
                        "/blank": (200, {"has": ["#app"], "draw": False}), "/gone": (404, {}), "/none": (200, {"has": []}),
                        "/frame": (200, {"has": ["#app"], "noframe": 1}), "/frame2": (200, {"has": ["#app"], "noframe": 2}),
                        "/closed": (200, {"has": ["#app"], "shotfail": True}),
@@ -1238,6 +1370,7 @@ def selftest_capture(t, tmp, nopw):
         t.check("--lanes 4 against --lanes 1: the same captions.json bytes, the shots really in flight together, and one at a time at 1",
                 code4 == 0 and (o4 / "captions.json").read_bytes() == (o / "captions.json").read_bytes() and api.STATE["max_open"] > 1
                 and (go(man, ["--langs", "fr"])[0], api.STATE["max_open"]) == (0, 1), api.STATE["max_open"])
+        selftest_progress(t, tmp, api, pwdir, exe, base)
         bad = {"routes": [{"id": "ok", "path": "/", "ready": "#app"}, {"id": "gone", "path": "/gone"}, {"id": "none", "path": "/none", "ready": "#nowhere"},
                           {"id": "blank", "path": "/blank", "ready": "#app"}, {"id": "act", "path": "/", "ready": "#app", "actions": [{"click": "#nope"}]}]}
         small = ["--viewports", "800x600", "--timeout-ms", "150"]
@@ -1347,12 +1480,15 @@ def selftest_capture(t, tmp, nopw):
             Path(path).write_bytes(data[:5])
             raise OSError("disk full")
         open_ctx, late = open_context, {"routes": [r for r in man["routes"] if r["id"] == "late"]}
+        clean = go(late, ["--viewports", "390x844"])
+        t.check("the late route's clean run at the default timeout captures at least one PNG, filled in and frozen (zero PNGs never reads as a pass)",
+                clean[0] == 0 and bool(png_marks(clean[2])) and all(m["late"] and m["frozen"] for m in png_marks(clean[2]).values()), clean[1][-200:])
         for name, patch, doc, extra, bug in (
                 ("a capture with no wait on its ready selector: the PNG is taken before the page filled in", dict(ready_wait=gap), late,
                  ["--viewports", "390x844"], lambda r: not all(m["late"] for m in png_marks(r[2]).values())),
                 ("a capture with no settle: a request still in flight when the PNG is taken", dict(settle=gap), plain, small,
                  lambda r: any(m["busy"] for m in png_marks(r[2]).values())),
-                ("a capture that never freezes animations: not frozen in the PNG", dict(freeze=gap), late, small,
+                ("a capture that never freezes animations: not frozen in the PNG", dict(freeze=gap), late, ["--viewports", "390x844"],
                  lambda r: not all(m["frozen"] for m in png_marks(r[2]).values())),
                 ("an overflow never measured: the narrow viewport reads clean", dict(measure=lambda p, s: asyncio.sleep(0, zero)), man,
                  ["--langs", "fr"], lambda r: not any(c["overflow"] for c in r[3])),
@@ -1370,6 +1506,122 @@ def selftest_capture(t, tmp, nopw):
     finally:
         srv.shutdown()
         TUNE["quiet_s"] = 0.1
+
+
+class Rec:
+    """A stream that keeps what it is given, in order, from any thread; never a terminal."""
+
+    def __init__(self):
+        self.text, self.lock = "", threading.Lock()
+
+    def write(self, s):
+        with self.lock:
+            self.text += s
+        return len(s)
+
+    def flush(self):
+        pass
+
+    def isatty(self):
+        return False
+
+    def lines(self):
+        with self.lock:
+            return self.text.splitlines(keepends=True)
+
+
+def selftest_progress(t, tmp, api, pwdir, exe, base):
+    """A piped run is never silent (m1_contrat.md §14.3, item 4): on a held clock, the lines and their numbers; on a fast
+    clock (a millisecond read as a second), whole runs through main - a line per shot, a heartbeat, the verdict last,
+    nothing after it, none with --json; and the plants: a line after the stop, the run silent again, a heartbeat that
+    outlives the capture."""
+    clk = [0.0]
+    hs = Rec()
+    hp = Progress(hs, lambda: clk[0])
+    hp.total, hp.lanes = 4, 2
+    clk[0] = 29.9
+    quiet0 = hp.beat()
+    clk[0] = 31.0
+    beat1 = hp.beat()
+    hp.begin("a__390x844")
+    hp.begin("b__390x844")
+    clk[0] = 40.0
+    hp.end("a__390x844", True)
+    clk[0] = 69.9
+    quiet1 = hp.beat()
+    hp.begin("c__390x844")
+    clk[0] = 71.0
+    hp.beat()
+    hp.end("b__390x844", False)
+    t.check("on a held clock: no heartbeat before 30 s of silence, one after; a line per shot that ends, ok or FAIL, its time, "
+            "the count, elapsed and a numeric ETA",
+            not quiet0 and beat1 and not quiet1 and hs.lines() == [
+                "progress: still running capture · elapsed 31 s · ETA ~1 min\n",              # nothing ended: 31 s x 4 left / 2 lanes
+                "progress: shot a__390x844 ok 9.00 s · 1/4 shots · elapsed 40 s · ETA ~2 min\n",   # 40 s per shot x 3 left
+                "progress: still running b__390x844 +1 · elapsed 1 min · ETA ~4 min\n",       # the oldest in flight, +1; 71 s x 3 left
+                "progress: shot b__390x844 FAIL 40 s · 2/4 shots · elapsed 1 min · ETA ~1 min\n"], hs.lines())
+    hp.stop()
+    clk[0] = 500.0
+    t.plant("a line after the stop: none is written - the heartbeat, a shot, a bare line",
+            [hp.beat(), hp.end("c__390x844", True), hp.say("x")] == [False] * 3 and len(hs.lines()) == 4, hs.lines()[4:])
+
+    man = tmp / "progress.json"
+    man.write_text(json.dumps({"routes": [{"id": "slow", "path": "/late", "ready": "#list"}]}), encoding="utf-8")
+    stems = ("slow__1280x800", "slow__390x844")
+
+    def loud(lines):
+        lines = [x for x in lines if x.startswith("progress")]
+        return (all(sum(x.startswith(f"progress: shot {s} ok ") for x in lines) == 1 for s in stems)
+                and any(re.match(r"progress: still running slow__\d+x\d+ · elapsed \d[^·]* · ETA ~\d", x) for x in lines)
+                and all(re.fullmatch(r"progress: [^\r\n]+\n", x) for x in lines))
+
+    def run(cls, out, extra=()):
+        rec, made, live, real = Rec(), [], [], verdict
+
+        def seen(*args, **kw):                                   # the progress, still on as the verdict prints?
+            live.append(any(m.on for m in made))
+            return real(*args, **kw)
+
+        class Kept(cls):
+            def __init__(self, *args, **kw):
+                super().__init__(*args, **kw)
+                made.append(self)
+        saved = dict(PROGRESS)
+        PROGRESS.update(clock=lambda: time.monotonic() * 1000, poll_s=0.005, stream=rec)
+        api.reset(exes=[str(exe)])
+        try:
+            with patched(Progress=Kept, verdict=seen), contextlib.redirect_stdout(rec):
+                code = main(["--routes", str(man), "--base", base, "--out", str(tmp / out), "--playwright", str(pwdir),
+                             "--browser", str(exe), "--viewports", "1280x800,390x844", *extra])
+            n = len(rec.lines())
+            time.sleep(0.08)
+            return code, rec.lines(), len(rec.lines()) - n, live
+        finally:
+            PROGRESS.update(saved)
+            for m in made:
+                m.on = False
+                m.halt.set()
+
+    code, lines, after, live = run(Progress, "piped")
+    ci = next((i for i, x in enumerate(lines) if x.startswith("capture: declared=2")), -1)
+    t.check("a piped capture through main: a line as each shot ends and a heartbeat naming the shot in flight, whole lines; "
+            "the progress stopped before the verdict prints, the counts line and the verdict last, nothing after them 80 ms (80 s on its clock) on",
+            code == 0 and ci > 0 and loud(lines[:ci]) and not any(x.startswith("progress") for x in lines[ci:])
+            and lines[-1] == "=== GO ===\n" and after == 0 and live == [False], (live, lines))
+    code, lines, _, _ = run(Progress, "piped-json", ["--json"])
+    t.check("--json: one JSON object, no progress line", code == 0 and len(lines) == 1 and json.loads(lines[0])["verdict"] == "GO", lines)
+
+    class Mute(Progress):
+        def say(self, text):
+            return False
+
+    class Outlives(Progress):
+        def stop(self):
+            pass
+    t.plant("the run silent again (every progress line dropped): read silent", not loud(run(Mute, "piped-mute")[1]))
+    code, lines, after, _ = run(Outlives, "piped-outlives")
+    t.plant("a heartbeat that outlives the capture (stop does nothing): a line after the verdict, read",
+            after > 0 or lines[-1].startswith("progress"), lines[-3:])
 
 
 def selftest_stack(t, tmp, api, pwdir, exe):
@@ -1550,13 +1802,14 @@ def flags_differ(mine, theirs) -> list:
 
 
 def call(argv, env=None):
-    """main() in this process: (exit code, what it printed). `env` entries are set for the call, then restored."""
+    """main() in this process: (exit code, what it printed on stdout). `env` entries are set for the call, then
+    restored; its stderr - a piped capture's progress lines, a crash's trace - is its own, never the selftest's."""
     old = {k: os.environ.get(k) for k in (env or {})}
     for k, v in (env or {}).items():
         os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
     buf = io.StringIO()
     try:
-        with contextlib.redirect_stdout(buf):
+        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(io.StringIO()):
             code = main(argv)
     finally:
         for k, v in old.items():
@@ -1896,7 +2149,7 @@ def selftest_body(a, t, tmp, base, dead):
             shown(outside))
     code, text = call(["-h"])
     t.check("-h prints the usage and exits 0", code == 0 and text.startswith("usage: python3 tools/pb/capture_web.py"))
-    child = subprocess.run([sys.executable, str(Path(__file__).resolve()), "--nope", "--json"], capture_output=True, text=True, timeout=60)
+    child = subprocess.run([sys.executable, str(Path(__file__).resolve()), "--nope", "--json"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
     cj = json.loads(child.stdout.strip().splitlines()[-1]) if child.stdout.strip() else {}
     t.check("the command line as a child: an unknown option, --json, exit 1, a NO-GO object naming it",
             child.returncode == 1 and cj.get("verdict") == "NO-GO" and "unknown option --nope" in cj.get("reason", ""), child.stdout)
@@ -1916,7 +2169,7 @@ def selftest_body(a, t, tmp, base, dead):
     for n, (label, extra) in enumerate(FLAG_SETS):
         jout = tmp / f"js{n}"
         p = subprocess.run([node, str(mjs), "--routes", routes, "--base", base, "--out", str(jout), "--playwright", str(tmp)] + extra,
-                           capture_output=True, text=True, timeout=120, cwd=str(tmp))
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120, cwd=str(tmp))
         ran = p.returncode == 0 and (jout / "captions.json").is_file()
         t.check(f"the Node driver ran on the fixture, {label}", ran, (p.stdout + p.stderr)[-300:])
         if not ran:
@@ -2033,7 +2286,7 @@ def selftest_extensions(t, tmp, node, mjs, base, dead):
         flags = ["--base", url_a, "--base", f"adm={url_b}"]
         jout = tmp / "ext-js"
         q = subprocess.run([node, str(mjs), "--routes", str(doc), "--out", str(jout), "--playwright", str(tmp)] + flags,
-                           capture_output=True, text=True, timeout=120, cwd=str(tmp))
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120, cwd=str(tmp))
         t.check("the Node driver ran on the fixture with the three extensions: 8 captures, GO",
                 q.returncode == 0 and "declared=8 · captured=8 · failed=0" in q.stdout, (q.stdout + q.stderr)[-300:])
 
@@ -2066,7 +2319,7 @@ def selftest_extensions(t, tmp, node, mjs, base, dead):
             f.write_text(raw, encoding="utf-8")
             jo, po = tmp / "ext-refused-js", tmp / "ext-refused-py"
             q = subprocess.run([node, str(mjs), "--routes", str(f), "--out", str(jo), "--playwright", str(tmp)] + args,
-                               capture_output=True, text=True, timeout=120, cwd=str(tmp))
+                               capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120, cwd=str(tmp))
             code, text = call(["--routes", str(f), "--out", str(po)] + args, {"PB_TASK": None})
             t.check(f"{what}: both drivers refuse it by name, nothing written",
                     q.returncode == 1 and word in q.stdout and code == 1 and word in text and not jo.exists() and not po.exists(),
@@ -2092,7 +2345,11 @@ def main(argv=None) -> int:
             return selftest(a)
         if a.cmd == "browsers":
             return cmd_browsers(a)
-        return run_capture(a)
+        prog = progress_for(a)
+        try:
+            return run_capture(a, prog)
+        finally:
+            prog.stop()                  # a refusal or a crash: stopped before main prints its verdict
     except Refuse as e:
         return verdict(a, a.cmd, e.counts or {"declared": 0, "captured": 0, "failed": 0}, [], [], str(e))
     except Exception as e:  # a crash is a verdict, with its place, never a trace over the counts line

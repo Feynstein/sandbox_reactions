@@ -26,7 +26,8 @@
 //! `energy.edit_potential` on the state the edits left — and empties the queue; the step count, the Δt record's count and
 //! sim time, and every other pass are untouched. Refused while a frame is unread or a step's P5 is carried over, so the
 //! edits never land inside a step; [`Step::end_carried_step`] ends a carried step first — one begun before the pause, its
-//! Δt already in sim time (P1) — with no new step.
+//! Δt already in sim time (P1) — with no new step. The state the edits left reaches the star readout through
+//! [`Step::encode_edit_frame`], a frame with no step recorded after them (§0.5 [M0-D261]).
 //!
 //! Not built by [`Step::new`] and its siblings: [`Step::with_edits`] adds P0's dispatches to a built step, so the steps of
 //! the other scopes keep their pass lists.
@@ -52,7 +53,8 @@ pub const PATCH_CELLS: u32 = 300 * 300;
 /// One player edit (§3.1). Cells are (x, y) in the world (§2.12.4).
 #[derive(Clone, Debug, PartialEq)]
 pub enum Edit {
-    /// ΔΣ = `paint_sigma` of species `species` (§1.5's id) at `paint_t`, at rest, in the disk of `radius` cells.
+    /// ΔΣ = `paint_sigma` of species `species` (§1.5's id) at `paint_t`, at rest, in the disk of `radius` cells — per 1/60 s
+    /// held ([`Step::queue_held`]); Heat and Cool likewise.
     Paint { cell: [u32; 2], radius: u32, species: usize },
     Erase { cell: [u32; 2], radius: u32 },
     Heat { cell: [u32; 2], radius: u32 },
@@ -277,8 +279,19 @@ impl Step {
 
     /// Queues `edit` for the next step's P0 (§3.1). A second edit before that step joins the first and they apply in
     /// order, once; a step recorded since the last call has applied the earlier ones. Clear restarts the caller's ledger
-    /// ([`Edit::restarts_ledger`]).
+    /// ([`Edit::restarts_ledger`]). A Paint, Heat or Cool stands for one 1/60-s frame of the held tool ([`Step::queue_held`]).
     pub fn queue_edit(&self, queue: &wgpu::Queue, edit: &Edit) -> Result<(), EditError> {
+        self.queue_held(queue, edit, 1.0)
+    }
+
+    /// [`Step::queue_edit`] for `share` 1/60-s frames of the held tool (§0.5 [M0-D262]: strength per second held): a Paint
+    /// adds `paint_sigma` × share, a Heat or a Cool multiplies ε_th by `heat_factor` / `cool_factor` raised to share — so a
+    /// hold of the same wall time does the same at any frame rate, the app giving each drawn frame its own wall-clock share.
+    /// The other kinds ignore it. A share that is negative or not finite is [`EditError::Invalid`].
+    pub fn queue_held(&self, queue: &wgpu::Queue, edit: &Edit, share: f32) -> Result<(), EditError> {
+        if !(share.is_finite() && share >= 0.0) {
+            return Err(EditError::Invalid(format!("share {share} is not a held time")));
+        }
         let edits = self.edits.as_ref().ok_or(EditError::NotBuilt)?;
         let world = edits.world;
         let in_world = |c: &[u32; 2]| c[0] < world.width && c[1] < world.height;
@@ -293,7 +306,7 @@ impl Step {
                 return Err(EditError::Invalid(format!("species {species} is not in the registry")));
             }
             let mut r = [0u32; RECORD_WORDS];
-            r[..5].copy_from_slice(&[kind, cell[0], cell[1], radius, species as u32]);
+            r[..6].copy_from_slice(&[kind, cell[0], cell[1], radius, species as u32, share.to_bits()]);
             Ok(r)
         };
         let mut patch_cells = 0;
@@ -348,6 +361,7 @@ impl Step {
     /// edited state — then the queue empties: the next edit starts a new queue of [`MAX_EDITS`]. The step count, the Δt
     /// record's count and sim time, the latch and every other pass are untouched; the next step recomputes φ itself.
     /// Before step 0 P0 and the re-fit alone: step 0 makes Δt and φ from the state it starts on.
+    /// [`Step::encode_edit_frame`] after it, in the same encoder, reads the edited state back for the observers (M0-D261).
     ///
     /// False, nothing recorded and the edits still queued: nothing queued, the step built without edits, a frame not yet
     /// read back ([`Step::poll`]) or the last one read leaving a step's P5 carried over — the state is then not at a step's

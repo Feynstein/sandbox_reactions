@@ -1,0 +1,131 @@
+== 2026-12-13T19:51:21-05:00 linux-pc? laserax-ai RTX 5090: calibrate --only t_core_sun_sb (timeout 580 s)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-CALIBRATE progress item=sun_core mass=3136.718 step=5009 sim_time=58.712 heat_unconverged=0 stage=main_sequence | raw=main_sequence
+  frame  steps          16 dt        0.01115 s/step    0.01260 P5_ceil         0
+  star   M            3126 R           14.35 tau_dyn    0.9721 M_unb           0
+  core   sigma_c     9.573 T_c         34.32 d_c        0.6469 Ye_c       0.8599
+  centre X_Fe            0 X_n             0 v_r      -0.01900 vr/vdyn -0.001287
+  light  L            1622 L_nuc        1366 L_N             0 L_nu            0
+  world  escaped         0 objects         1 sinks           0 sink_M          0
+SR-CALIBRATE progress item=sun_core mass=3136.718 step=10001 sim_time=114.035 heat_unconverged=0 stage=main_sequence | raw=main_sequence
+  frame  steps          16 dt        0.01107 s/step    0.01261 P5_ceil         0
+  star   M            3127 R           14.20 tau_dyn    0.9573 M_unb           0
+  core   sigma_c     9.872 T_c         35.78 d_c        0.6421 Ye_c       0.8512
+  centre X_Fe            0 X_n             0 v_r     -0.008814 vr/vdyn -5.941e-4
+  light  L            1535 L_nuc        1542 L_N             0 L_nu            0
+  world  escaped         0 objects         1 sinks           0 sink_M          0
+SR-CALIBRATE progress item=sun_core mass=3136.718 step=15009 sim_time=169.705 heat_unconverged=0 stage=main_sequence | raw=main_sequence
+  frame  steps          16 dt        0.01116 s/step   0.009483 P5_ceil         0
+  star   M            3128 R           14.35 tau_dyn    0.9718 M_unb           0
+  core   sigma_c     9.700 T_c         37.04 d_c        0.6292 Ye_c       0.8413
+  centre X_Fe            0 X_n             0 v_r     -0.009890 vr/vdyn -6.699e-4
+  light  L            1620 L_nuc        1671 L_N             0 L_nu            0
+  world  escaped         0 objects         1 sinks           0 sink_M          0
+SR-CALIBRATE progress item=sun_core mass=3136.718 step=20001 sim_time=225.622 heat_unconverged=0 stage=main_sequence | raw=main_sequence
+  frame  steps          16 dt        0.01124 s/step   0.005292 P5_ceil         0
+  star   M            3128 R           14.39 tau_dyn    0.9760 M_unb           0
+  core   sigma_c     9.607 T_c         38.22 d_c        0.6183 Ye_c       0.8304
+  centre X_Fe            0 X_n             0 v_r     -0.009026 vr/vdyn -6.122e-4
+  light  L            1724 L_nuc        1766 L_N             0 L_nu            0
+  world  escaped         0 objects         1 sinks           0 sink_M          0
+SR-CALIBRATE progress item=sun_core mass=3136.718 step=25009 sim_time=282.117 heat_unconverged=0 stage=main_sequence | raw=main_sequence
+  frame  steps          16 dt        0.01132 s/step   0.004693 P5_ceil         0
+  star   M            3127 R           14.54 tau_dyn    0.9913 M_unb           0
+  core   sigma_c     9.564 T_c         39.25 d_c        0.6094 Ye_c       0.8189
+  centre X_Fe            0 X_n             0 v_r     -0.009361 vr/vdyn -6.383e-4
+  light  L            1856 L_nuc        1889 L_N             0 L_nu            0
+  world  escaped         0 objects         1 sinks           0 sink_M          0
+SR-CALIBRATE progress item=sun_core mass=3136.718 step=30001 sim_time=338.779 heat_unconverged=0 stage=main_sequence | raw=main_sequence
+  frame  steps          16 dt        0.01138 s/step   0.005103 P5_ceil         0
+  star   M            3126 R           14.62 tau_dyn    0.9995 M_unb           0
+  core   sigma_c     9.599 T_c         40.42 d_c        0.6013 Ye_c       0.8068
+  centre X_Fe            0 X_n             0 v_r     -0.009812 vr/vdyn -6.710e-4
+  light  L            1976 L_nuc        2002 L_N             0 L_nu            0
+  world  escaped         0 objects         1 sinks           0 sink_M          0
+SR-CALIBRATE progress item=sun_core mass=3136.718 step=35009 sim_time=395.881 heat_unconverged=0 stage=main_sequence | raw=main_sequence
+  frame  steps          16 dt        0.01143 s/step   0.006610 P5_ceil         0
+  star   M            3125 R           14.63 tau_dyn     1.001 M_unb           0
+  core   sigma_c     9.718 T_c         41.61 d_c        0.5948 Ye_c       0.7938
+  centre X_Fe            0 X_n             0 v_r     -0.009668 vr/vdyn -6.614e-4
+  light  L            2089 L_nuc        2132 L_N             0 L_nu            0
+  world  escaped         0 objects         1 sinks           0 sink_M          0
+SR-CALIBRATE progress item=sun_core mass=3136.718 step=40001 sim_time=453.060 heat_unconverged=0 stage=main_sequence | raw=main_sequence
+  frame  steps          16 dt        0.01147 s/step    0.01723 P5_ceil         0
+  star   M            3124 R           15.03 tau_dyn     1.043 M_unb           0
+  core   sigma_c     9.860 T_c         42.68 d_c        0.5897 Ye_c       0.7813
+  centre X_Fe            0 X_n             0 v_r      -0.01126 vr/vdyn -7.813e-4
+  light  L            2232 L_nuc        2243 L_N             0 L_nu            0
+  world  escaped         0 objects         1 sinks           0 sink_M          0
+SR-CALIBRATE progress item=sun_core mass=3136.718 step=45009 sim_time=510.599 heat_unconverged=0 stage=main_sequence | raw=main_sequence
+  frame  steps          16 dt        0.01150 s/step   0.006020 P5_ceil         0
+  star   M            3123 R           15.16 tau_dyn     1.057 M_unb           0
+  core   sigma_c     10.10 T_c         43.97 d_c        0.5851 Ye_c       0.7665
+  centre X_Fe            0 X_n             0 v_r      -0.01222 vr/vdyn -8.516e-4
+  light  L            2364 L_nuc        2371 L_N             0 L_nu            0
+  world  escaped         0 objects         1 sinks           0 sink_M          0
+SR-CALIBRATE progress item=sun_core mass=3136.718 step=50001 sim_time=568.096 heat_unconverged=0 stage=main_sequence | raw=main_sequence
+  frame  steps          16 dt        0.01153 s/step   0.006151 P5_ceil         0
+  star   M            3121 R           15.17 tau_dyn     1.058 M_unb           0
+  core   sigma_c     10.38 T_c         45.16 d_c        0.5819 Ye_c       0.7517
+  centre X_Fe            0 X_n             0 v_r      -0.01299 vr/vdyn -9.053e-4
+  light  L            2525 L_nuc        2520 L_N             0 L_nu            0
+  world  escaped         0 objects         1 sinks           0 sink_M          0
+SR-CALIBRATE progress item=sun_core mass=3136.718 step=55009 sim_time=625.855 heat_unconverged=0 stage=main_sequence | raw=main_sequence
+  frame  steps          16 dt        0.01154 s/step   0.005510 P5_ceil         0
+  star   M            3120 R           15.28 tau_dyn     1.069 M_unb           0
+  core   sigma_c     10.75 T_c         45.86 d_c        0.5833 Ye_c       0.7385
+  centre X_Fe            0 X_n             0 v_r      -0.01369 vr/vdyn -9.580e-4
+  light  L            2695 L_nuc        2681 L_N             0 L_nu            0
+  world  escaped         0 objects         1 sinks           0 sink_M          0
+SR-CALIBRATE progress item=sun_core mass=3136.718 step=60001 sim_time=683.379 heat_unconverged=0 stage=main_sequence | raw=main_sequence
+  frame  steps          16 dt        0.01151 s/step   0.006109 P5_ceil         0
+  star   M            3119 R           15.34 tau_dyn     1.075 M_unb           0
+  core   sigma_c     11.23 T_c         45.96 d_c        0.5903 Ye_c       0.7289
+  centre X_Fe            0 X_n             0 v_r      -0.01467 vr/vdyn -0.001029
+  light  L            2882 L_nuc        2856 L_N             0 L_nu            0
+  world  escaped         0 objects         1 sinks           0 sink_M          0
+SR-CALIBRATE progress item=sun_core mass=3136.718 step=65009 sim_time=740.946 heat_unconverged=0 stage=main_sequence | raw=main_sequence
+  frame  steps          16 dt        0.01147 s/step   0.006443 P5_ceil         0
+  star   M            3117 R           15.38 tau_dyn     1.080 M_unb           0
+  core   sigma_c     11.70 T_c         46.62 d_c        0.5935 Ye_c       0.7183
+  centre X_Fe            0 X_n             0 v_r      -0.01491 vr/vdyn -0.001047
+  light  L            3074 L_nuc        3055 L_N             0 L_nu            0
+  world  escaped         0 objects         1 sinks           0 sink_M          0
+SR-CALIBRATE progress item=sun_core mass=3136.718 step=70001 sim_time=798.115 heat_unconverged=0 stage=main_sequence | raw=main_sequence
+  frame  steps          16 dt        0.01143 s/step   0.006324 P5_ceil         0
+  star   M            3116 R           15.40 tau_dyn     1.083 M_unb           0
+  core   sigma_c     12.16 T_c         46.90 d_c        0.5992 Ye_c       0.7128
+  centre X_Fe            0 X_n             0 v_r      -0.01607 vr/vdyn -0.001130
+  light  L            3301 L_nuc        3276 L_N             0 L_nu            0
+  world  escaped         0 objects         1 sinks           0 sink_M          0
+SR-CALIBRATE progress item=sun_core mass=3136.718 step=75009 sim_time=855.265 heat_unconverged=0 stage=main_sequence | raw=main_sequence
+  frame  steps          16 dt        0.01140 s/step   0.006304 P5_ceil         0
+  star   M            3114 R           15.48 tau_dyn     1.092 M_unb           0
+  core   sigma_c     12.65 T_c         46.34 d_c        0.6097 Ye_c       0.7107
+  centre X_Fe            0 X_n             0 v_r      -0.01804 vr/vdyn -0.001272
+  light  L            3570 L_nuc        3532 L_N             0 L_nu            0
+  world  escaped         0 objects         1 sinks           0 sink_M          0
+SR-CALIBRATE progress item=sun_core mass=3136.718 step=80001 sim_time=912.053 heat_unconverged=0 stage=main_sequence | raw=main_sequence
+  frame  steps          16 dt        0.01136 s/step   0.005754 P5_ceil         0
+  star   M            3112 R           15.57 tau_dyn     1.101 M_unb           0
+  core   sigma_c     13.18 T_c         48.64 d_c        0.6040 Ye_c       0.6959
+  centre X_Fe            0 X_n             0 v_r      -0.01915 vr/vdyn -0.001354
+  light  L            3855 L_nuc        3830 L_N             0 L_nu            0
+  world  escaped         0 objects         1 sinks           0 sink_M          0
+exit=124
+== 2026-12-13T20:20:04-05:00 laserax-ai RTX 5090: the lead's word «You run it» — resume from step 80,001 (timeout 585 s)
+SR-CALIBRATE continue item=sun_core mass=3136.718 from step 80001 (build/calibrate_runs/2026-12-14T00-51-21Z/sun_core-01/checkpoint/s_80001.bin)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-CALIBRATE progress item=sun_core mass=3136.718 step=85009 sim_time=968.810 heat_unconverged=0 stage=main_sequence | raw=main_sequence
+  frame  steps          16 dt        0.01130 s/step   0.005604 P5_ceil         0
+  star   M            3110 R           15.57 tau_dyn     1.102 M_unb           0
+  core   sigma_c     13.77 T_c         50.88 d_c        0.5997 Ye_c       0.6807
+  centre X_Fe            0 X_n             0 v_r      -0.02034 vr/vdyn -0.001439
+  light  L            4184 L_nuc        4145 L_N             0 L_nu            0
+  world  escaped         0 objects         1 sinks           0 sink_M          0
+SR-HEADLESS DONE steps=88033 sim_time=1002.901492 until=met
+SR-CALIBRATE run item=sun_core suns=1 mass=3136.718 ignited=true core_collapse=false ending=none steps=88033 sim_time=1002.901 wall_s=631.9 continued from step 80001 record=build/calibrate_runs/2026-12-14T00-51-21Z/sun_core-01
+SR-CALIBRATE item=t_core_sun_sb value=51.90372 t_eff_sun_sb=11.93646 wall_s=59.8
+SR-CALIBRATE item=max_gas_speed value=145.3344
+SR-CALIBRATE DONE out=assets/calibration.json wall_s=59.8
+exit=0

@@ -16,9 +16,11 @@ use crate::format;
 use crate::strings;
 use crate::ui::right::Cell;
 
-/// The strip's height, its gap under the world, the bar's height, a tick mark's length and the hint line's height, logical px (§4.11).
-pub const STRIP_HEIGHT: f32 = 44.0;
-pub const GAP: f32 = 8.0;
+/// The strip's height, its gap under the world, the bar's height, a tick mark's length and the hint line's height, logical px (§4.11;
+/// [M0-D263] the strip 50 px from 2 px under the world, where it was 44 px from 8 px: the mark row of its own takes the 6 px, the
+/// world's place is unchanged — 72 px under it in all).
+pub const STRIP_HEIGHT: f32 = 50.0;
+pub const GAP: f32 = 2.0;
 pub const BAR_HEIGHT: f32 = 12.0;
 pub const TICK_LENGTH: f32 = 3.0;
 pub const HINT_HEIGHT: f32 = 20.0;
@@ -27,6 +29,10 @@ pub const NOTICE_TOP: f32 = 2.0;
 pub const NOTICE_LINE: f32 = 16.0;
 /// A mark: a triangle this tall over a line this wide (§4.11).
 pub const MARK_TRIANGLE: f32 = 10.0;
+/// The strip's text row, logical px (M0-D263): the title and the marks' labels on its top, the 12 px font's line — its glyphs,
+/// descenders included, inside it (`the_text_row_holds_its_glyphs_and_the_mark_row_none`). The mark row is the `MARK_TRIANGLE` under
+/// it, so a triangle never meets a glyph wherever it stands, and no text steps aside of one.
+pub const TEXT_ROW: f32 = 14.0;
 pub const MARK_LINE: f32 = 2.0;
 /// The least space between two tick labels, logical px.
 pub const LABEL_GAP: f32 = 6.0;
@@ -71,6 +77,9 @@ pub struct Legend {
     pub white: Option<Mark>,
     /// The hovered cell's value (`legend.cursor`): none over vacuum, off the world, or in Element.
     pub cursor: Option<Mark>,
+    /// The widths the text row keeps for the Glow setting's label and the cursor's (M0-D263): the widest each reads in this view,
+    /// 0 where the view shows none (`text_places`).
+    pub slots: [f32; 2],
 }
 
 fn hex(s: &str) -> [f64; 3] {
@@ -120,10 +129,9 @@ pub fn glow_pick(position: f64) -> Option<f64> {
     position.is_finite().then(|| 10f64.powf(lo + (hi - lo) * position.clamp(0.0, 1.0)).clamp(GLOW_S_MIN, GLOW_S_MAX))
 }
 
-/// The bar's rectangle in `strip` (the strip's top row holds the title and the marks' labels over it): one place for the drawing and
-/// for the pointer.
+/// The bar's rectangle in `strip`, under the text row and the mark row (M0-D263): one place for the drawing and for the pointer.
 pub fn bar_rect(strip: egui::Rect) -> egui::Rect {
-    egui::Rect::from_min_size(egui::pos2(strip.left(), strip.top() + MARK_TRIANGLE + 6.0), egui::vec2(strip.width(), BAR_HEIGHT))
+    egui::Rect::from_min_size(egui::pos2(strip.left(), strip.top() + TEXT_ROW + MARK_TRIANGLE), egui::vec2(strip.width(), BAR_HEIGHT))
 }
 
 /// Where the Glow view's bar listens for a click or a drag: the bar and the row of mark triangles right above it (M0-T132).
@@ -184,62 +192,33 @@ pub fn label_left(position: f64, label_width: f32, width: f32) -> f32 {
     (position as f32 * width - label_width / 2.0).clamp(0.0, (width - label_width).max(0.0))
 }
 
-/// The least space between the title and a mark's label, or between two marks' labels, logical px.
-pub const MARK_LABEL_GAP: f32 = 4.0;
-/// A mark's triangle is this wide, half each side of its x (§4.11: 10 px), and nothing on the top row comes nearer to it than
-/// `TRIANGLE_CLEAR` (M0-D250: the triangles hang in the title's row, so the text steps aside of them).
+/// A mark's triangle is this wide, half each side of its x (§4.11: 10 px).
 pub const MARK_HALF_WIDTH: f32 = MARK_TRIANGLE / 2.0;
-pub const TRIANGLE_CLEAR: f32 = 0.5;
+/// The space between the title and the Glow setting's slot, and the least between the two labels' slots, logical px.
+pub const SLOT_GAP: f32 = 16.0;
 
-/// The triangles' spans on the strip's top row, from the marks' x on the strip.
-fn triangle_spans(marks: &[(f32, f32)]) -> Vec<(f32, f32)> {
-    marks.iter().map(|&(x, _)| (x - MARK_HALF_WIDTH, x + MARK_HALF_WIDTH)).collect()
-}
-
-/// Whether a box `l … l + w` sits inside `strip_width` and clear by `gap` of every span in `spans`.
-fn box_clear(l: f32, w: f32, strip_width: f32, spans: &[(f32, f32)], gap: f32) -> bool {
-    l >= 0.0 && l + w <= strip_width && spans.iter().all(|&(a, b)| l >= b + gap || l + w + gap <= a)
-}
-
-/// The title's left edge on the strip's top row, px from the strip's left (M0-D250): 0, or the nearest place right of a mark's
-/// triangle where it meets none — the title yields to the triangles, which hang in its row; `marks` are each one's x on the strip
-/// and its label's width.
-pub fn title_left(title_width: f32, marks: &[(f32, f32)], strip_width: f32) -> f32 {
-    let triangles = triangle_spans(marks);
-    let mut candidates: Vec<f32> = triangles.iter().map(|&(_, b)| b + TRIANGLE_CLEAR).collect();
-    candidates.sort_by(f32::total_cmp);
-    std::iter::once(0.0).chain(candidates).find(|&l| box_clear(l, title_width, strip_width, &triangles, TRIANGLE_CLEAR)).unwrap_or(0.0)
-}
-
-/// The left edge of each mark's label on the strip's top row, px from the strip's left, in the marks' order. `marks` are each one's
-/// x on the strip and its label's width; the title fills the row from `title_left` for `title_width`. A label sits to the right of
-/// its triangle, else to its left, else at the nearest free place right of the title, of a label before it or of a triangle: it
-/// stays inside `strip_width`, clear of the title and the labels placed before it by `MARK_LABEL_GAP` and of every triangle by
-/// `TRIANGLE_CLEAR` wherever one of the places allows.
-pub fn mark_label_lefts(title_left: f32, title_width: f32, marks: &[(f32, f32)], strip_width: f32) -> Vec<f32> {
-    let triangles = triangle_spans(marks);
-    let mut spans: Vec<(f32, f32)> = vec![(title_left, title_left + title_width)];
-    marks
-        .iter()
-        .map(|&(x, w)| {
-            let clear = |l: f32| box_clear(l, w, strip_width, &spans, MARK_LABEL_GAP) && box_clear(l, w, strip_width, &triangles, TRIANGLE_CLEAR);
-            let mut after: Vec<f32> = spans.iter().map(|&(_, b)| b + MARK_LABEL_GAP).chain(triangles.iter().map(|&(_, b)| b + TRIANGLE_CLEAR)).collect();
-            after.sort_by(f32::total_cmp);
-            let last = after.last().copied().unwrap_or(0.0);
-            let left = [x + MARK_HALF_WIDTH + 1.0, x - MARK_HALF_WIDTH - 1.0 - w].into_iter().chain(after).find(|&l| clear(l)).unwrap_or(last);
-            spans.push((left, left + w));
-            left
-        })
-        .collect()
+/// The text row's places, px from the strip's left (M0-D263; the lead at M0-TW, 2026-12-13: «Fixed places (Recommended)»): the
+/// title at 0; the Glow setting's label `SLOT_GAP` right of the title; the cursor's in a slot `slots[1]` wide at the row's right
+/// end — sized for the widest the view reads, so «Cursor:» stands still while its value changes — and never nearer the Glow
+/// setting's slot (`slots[0]` wide) than `SLOT_GAP`, on a strip too narrow for both. No place depends on where a mark stands:
+/// the triangles hang in the mark row under the text and only they move.
+pub fn text_places(title_width: f32, slots: [f32; 2], strip_width: f32) -> [f32; 3] {
+    let white = title_width + SLOT_GAP;
+    [0.0, white, (strip_width - slots[1]).max(white + slots[0] + SLOT_GAP)]
 }
 
 /// The strip's top row for `legend` on a bar `width` px wide: the title's left edge, then the labels' of the marks in the order
-/// the Glow setting, the cursor (what desktop.rs draws), px from the strip's left.
+/// the Glow setting, the cursor (what desktop.rs draws), px from the strip's left — `text_places`; a cursor's label wider than its
+/// slot (a value past the widest sized for) ends at the strip's right end.
 pub fn top_row(legend: &Legend, width: f32, text_width: &dyn Fn(&str) -> f32) -> (f32, Vec<f32>) {
-    let xs: Vec<(f32, f32)> = legend.white.iter().chain(legend.cursor.iter()).map(|m| (width * m.position as f32, text_width(&m.label))).collect();
-    let title = text_width(&legend.title);
-    let left = title_left(title, &xs, width);
-    (left, mark_label_lefts(left, title, &xs, width))
+    let [title, white, cursor] = text_places(text_width(&legend.title), legend.slots, width);
+    let lefts = legend.white.iter().map(|_| white).chain(legend.cursor.iter().map(|m| cursor.min(width - text_width(&m.label)).max(0.0))).collect();
+    (title, lefts)
+}
+
+/// The widest of `label` at 8.88 × 10^k for k in `decades` — each form's widest digits (`format::temperature`, `format::number`).
+fn widest(decades: std::ops::RangeInclusive<i32>, label: &dyn Fn(f64) -> String, text_width: &dyn Fn(&str) -> f32) -> f32 {
+    decades.map(|k| text_width(&label(8.88 * 10f64.powi(k)))).fold(0.0, f32::max)
 }
 
 /// Keeps each label whose box (`label_left`) clears the last kept one by `LABEL_GAP`.
@@ -283,7 +262,7 @@ pub fn legend(
             .map(|(i, s)| ((i as f64 + 0.5) / elements.species().len() as f64, strings::get(&format!("element.{}", s.key)).to_string()))
             .collect();
         let swatches = elements.species().iter().map(|s| s.color).collect();
-        return Legend { title, bar: Bar::Swatches(swatches), ticks: spaced(names, width, text_width), white: None, cursor: None };
+        return Legend { title, bar: Bar::Swatches(swatches), ticks: spaced(names, width, text_width), white: None, cursor: None, slots: [0.0; 2] };
     };
     let along = |log10: f64| ((log10 - range[0]) / (range[1] - range[0])).clamp(0.0, 1.0);
     let labelled: &dyn Fn(f64) -> String = if view == View::Density { &format::tick_number } else { &format::tick_temperature };
@@ -298,7 +277,18 @@ pub fn legend(
         }
         _ => None,
     };
-    Legend { title, bar: Bar::Gradient(bar), ticks: ticks(range, width, text_width, labelled), white, cursor }
+    // The slots: S over the bar's span; a cell's temperature from under the bar to past its top, its density over 24 decades.
+    let white_slot = if view == View::Glow {
+        widest(0..=10, &|v: f64| format::legend_white(v.clamp(GLOW_S_MIN, GLOW_S_MAX)), text_width)
+    } else {
+        0.0
+    };
+    let cursor_slot = if view == View::Density {
+        widest(-12..=12, &format::legend_cursor_density, text_width)
+    } else {
+        widest(0..=11, &format::legend_cursor_temperature, text_width)
+    };
+    Legend { title, bar: Bar::Gradient(bar), ticks: ticks(range, width, text_width, labelled), white, cursor, slots: [white_slot, cursor_slot] }
 }
 
 /// The bars, kept while the view and the Glow setting are the same: the Glow bar costs a luminance sum per slice.
@@ -335,7 +325,7 @@ pub struct Layout {
 }
 
 /// The world's image at the integer scale s = max(1, ⌊min(width / W, (height − the strip and hint) / H)⌋) of the screen's pixels
-/// (§1.11) — visible square cells — with the legend 8 px under it, as wide, and the hint line under that, the three centred as one
+/// (§1.11) — visible square cells — with the legend `GAP` under it, as wide, and the hint line under that, the three centred as one
 /// block, the world's corner on a pixel so nearest filtering shows every cell whole.
 pub fn layout(area: egui::Rect, world: (u32, u32), pixels_per_point: f32) -> Layout {
     let (w, h) = (world.0 as f32, world.1 as f32);
@@ -662,8 +652,8 @@ mod legend_tests {
         let l = layout(area, (world.width, world.height), 1.0);
         let whole = egui::vec2(world.width as f32, world.height as f32);
         assert_eq!(l.world.size(), whole, "s = 1: the whole world, one pixel a cell");
-        assert_eq!(l.legend.top(), l.world.bottom() + 8.0);
-        assert_eq!((l.legend.left(), l.legend.width(), l.legend.height()), (l.world.left(), whole.x, 44.0));
+        assert_eq!(l.legend.top(), l.world.bottom() + 2.0, "M0-D263: 2 px under the world");
+        assert_eq!((l.legend.left(), l.legend.width(), l.legend.height()), (l.world.left(), whole.x, 50.0));
         assert_eq!(l.hint.top(), l.legend.bottom());
         assert!(l.hint.bottom() <= area.bottom() + 1e-3 && l.world.top() >= area.top() - 1e-3, "{l:?}");
         assert!(l.world.left() >= area.left() && l.world.right() <= area.right());
@@ -711,6 +701,13 @@ mod legend_tests {
         a.0 < b.1 && b.0 < a.1
     }
 
+    /// The cursor over the bar from 10 K to 10 billion K, and S over its span.
+    fn sweep() -> (Vec<f64>, Vec<f64>) {
+        let kelvins = (0..=240).map(|i| 10f64.powf(1.0 + 9.0 * f64::from(i) / 240.0)).collect();
+        let settings = (0..=36).map(|i| 10f64.powf(1.0 + 9.0 * f64::from(i) / 36.0)).collect();
+        (kelvins, settings)
+    }
+
     #[test]
     fn a_marks_label_never_meets_the_title_or_the_other_label_wherever_the_cursor_stands() {
         for kelvin in [10.0, 12.0, 20.0, 50.0, 193.0, 893.0, 1_690.0, 3_000.0, 5_000.0, 1e5, 1e8, 1e10] {
@@ -721,10 +718,49 @@ mod legend_tests {
                 let (title, spans, _) = row(&l, 1200.0);
                 assert_eq!(spans.len(), 2);
                 for (i, &(a, b)) in spans.iter().enumerate() {
-                    assert!((a >= title.1 + MARK_LABEL_GAP || b + MARK_LABEL_GAP <= title.0) && a >= 0.0 && b <= 1200.0, "T = {kelvin}, S = {s}: label {i} meets the title ({a} … {b} against {title:?})");
+                    assert!((a >= title.1 + SLOT_GAP || b + SLOT_GAP <= title.0) && a >= 0.0 && b <= 1200.0, "T = {kelvin}, S = {s}: label {i} meets the title ({a} … {b} against {title:?})");
                 }
                 let (first, second) = (spans[0], spans[1]);
-                assert!(second.0 >= first.1 + MARK_LABEL_GAP || second.1 + MARK_LABEL_GAP <= first.0, "T = {kelvin}, S = {s}: the labels meet ({first:?}, {second:?})");
+                assert!(second.0 >= first.1 + SLOT_GAP || second.1 + SLOT_GAP <= first.0, "T = {kelvin}, S = {s}: the labels meet ({first:?}, {second:?})");
+            }
+        }
+    }
+
+    #[test]
+    fn the_text_row_keeps_its_places_wherever_the_cursor_and_s_stand() {
+        // M0-D263 (walk 2's TW2-W7): hovering a cell moved the title 226 px, a label sat 200 px from its triangle. The title at the
+        // left edge, S's label after it, the cursor's at the right end — each at one x over a sweep of the cursor and S across the
+        // whole bar, at the strip's widths of the default window and of a wider one, and in Heat and Density for the cursor.
+        let (kelvins, settings) = sweep();
+        for strip in [1200.0_f32, 800.0] {
+            let mut places: Option<(f32, f32, f32)> = None;
+            for &kelvin in &kelvins {
+                for &s in &settings {
+                    let cell = gas(kelvin, 1.0);
+                    let display = Display { glow_s: s, ..Display::default() };
+                    let l = legend(View::Glow, &display, &elements(), Some(&cell), Vec::new(), strip, &width);
+                    let (title, labels, _) = row(&l, strip);
+                    let now = (title.0, labels[0].0, labels[1].0);
+                    let first = *places.get_or_insert(now);
+                    assert_eq!(now, first, "T = {kelvin}, S = {s}, strip {strip}: the text row moved (title, S's, cursor's left edges)");
+                    assert!(labels.iter().all(|&(a, b)| a >= 0.0 && b <= strip), "T = {kelvin}, S = {s}, strip {strip}: a label leaves the strip {labels:?}");
+                }
+            }
+            let (title, _, cursor) = places.unwrap();
+            assert_eq!(title, 0.0, "the title at the strip's left edge");
+            let hover_off = legend(View::Glow, &Display::default(), &elements(), None, glow_bar(3_000.0), strip, &width);
+            assert_eq!(top_row(&hover_off, strip, &width).0, title, "the title keeps its place with no cell hovered");
+            assert!(cursor > strip / 2.0, "the cursor's label at the row's right end, at {cursor} on {strip}");
+            for (view, values) in [(View::Heat, kelvins.clone()), (View::Density, (0..=96).map(|i| 10f64.powf(-6.0 + f64::from(i) / 8.0)).collect())] {
+                let at: Vec<f32> = values
+                    .iter()
+                    .map(|&v| {
+                        let cell = if view == View::Density { gas(1_000.0, v) } else { gas(v, 1.0) };
+                        let l = legend(view, &Display::default(), &elements(), Some(&cell), map_bar(&HEAT_STOPS), strip, &width);
+                        top_row(&l, strip, &width).1[0]
+                    })
+                    .collect();
+                assert!(at.iter().all(|&x| x == at[0]), "{view:?}, strip {strip}: the cursor's label moved ({:?} … {:?})", at.iter().copied().fold(f32::MAX, f32::min), at.iter().copied().fold(f32::MIN, f32::max));
             }
         }
     }
@@ -732,21 +768,26 @@ mod legend_tests {
     #[test]
     fn no_triangle_covers_the_title_or_a_label_wherever_the_cursor_and_s_stand() {
         // M0-D250: the cursor at 1,900 K covered the «s» of the title, S at 500 K its «b», the cursor at 3,790 K the «F» of S's label.
-        // Sweeps the cursor and S over the whole bar, at the strip's widths of the default window and of a narrow one.
-        let kelvins: Vec<f64> = (0..=240).map(|i| 10f64.powf(1.0 + 9.0 * f64::from(i) / 240.0)).collect();
-        let settings: Vec<f64> = (0..=36).map(|i| 10f64.powf(1.0 + 9.0 * f64::from(i) / 36.0)).collect();
+        // M0-D263: the triangles hang in a row of their own under the text row, so no text box meets one wherever it stands —
+        // swept over the whole bar, as boxes in the strip (x and y), at the strip's widths of the default window and of a wider one.
+        let (kelvins, settings) = sweep();
+        let strip_rect = |w: f32| egui::Rect::from_min_size(egui::pos2(0.0, 0.0), egui::vec2(w, STRIP_HEIGHT));
         for strip in [1200.0_f32, 800.0] {
+            let bar = bar_rect(strip_rect(strip));
+            // A text box spans the text row, a triangle the mark row over the bar: they meet only if both spans meet.
+            let rows = (0.0, TEXT_ROW);
+            let marks = (bar.top() - MARK_TRIANGLE, bar.top());
             for &kelvin in &kelvins {
                 for &s in &settings {
                     let cell = gas(kelvin, 1.0);
                     let display = Display { glow_s: s, ..Display::default() };
-                    let l = legend(View::Glow, &display, &elements(), Some(&cell), glow_bar(s), strip, &width);
+                    let l = legend(View::Glow, &display, &elements(), Some(&cell), Vec::new(), strip, &width);
                     let (title, labels, triangles) = row(&l, strip);
                     assert!(title.0 >= 0.0 && title.1 <= strip, "T = {kelvin}, S = {s}, strip {strip}: the title leaves the strip ({title:?})");
-                    for (t, tri) in triangles.iter().enumerate() {
-                        assert!(!meet(title, *tri), "T = {kelvin}, S = {s}, strip {strip}: triangle {t} {tri:?} covers the title {title:?}");
-                        for (i, label) in labels.iter().enumerate() {
-                            assert!(!meet(*label, *tri), "T = {kelvin}, S = {s}, strip {strip}: triangle {t} {tri:?} covers label {i} {label:?}");
+                    for (t, &tri) in triangles.iter().enumerate() {
+                        assert!(!(meet(title, tri) && meet(rows, marks)), "T = {kelvin}, S = {s}, strip {strip}: triangle {t} {tri:?} covers the title {title:?}");
+                        for (i, &label) in labels.iter().enumerate() {
+                            assert!(!(meet(label, tri) && meet(rows, marks)), "T = {kelvin}, S = {s}, strip {strip}: triangle {t} {tri:?} covers label {i} {label:?}");
                         }
                     }
                 }
@@ -755,22 +796,47 @@ mod legend_tests {
     }
 
     #[test]
-    fn the_title_keeps_its_place_when_no_triangle_is_near() {
-        let l = legend(View::Glow, &Display::default(), &elements(), None, glow_bar(3_000.0), 1200.0, &width);
-        assert_eq!(top_row(&l, 1200.0, &width).0, 0.0);
-        assert_eq!(title_left(245.0, &[(600.0, 100.0)], 1200.0), 0.0);
-        assert_eq!(title_left(245.0, &[(240.0, 100.0)], 1200.0), 245.5);
+    fn the_places_follow_the_title_and_the_slots_and_give_way_on_a_narrow_strip() {
+        // The title 245 px, S's slot 231, the cursor's 154: S's label 16 px after the title, the cursor's at the right end.
+        assert_eq!(text_places(245.0, [231.0, 154.0], 1200.0), [0.0, 261.0, 1046.0]);
+        assert_eq!(text_places(245.0, [231.0, 154.0], 800.0), [0.0, 261.0, 646.0]);
+        // Too narrow for both: the cursor's slot keeps 16 px from S's, whatever the pointer — the places still fixed per strip.
+        assert_eq!(text_places(245.0, [231.0, 154.0], 600.0), [0.0, 261.0, 508.0]);
+        // Heat and Density show no S: the cursor's slot at the right end.
+        assert_eq!(text_places(84.0, [0.0, 154.0], 800.0), [0.0, 100.0, 646.0]);
+        // A cursor's label wider than its slot ends at the strip's right end.
+        let mut l = legend(View::Heat, &Display::default(), &elements(), Some(&gas(2e12, 1.0)), map_bar(&HEAT_STOPS), 800.0, &width);
+        l.slots[1] = 10.0;
+        let w = width(&l.cursor.as_ref().unwrap().label);
+        assert_eq!(top_row(&l, 800.0, &width).1, [800.0 - w]);
     }
 
     #[test]
-    fn a_mark_at_the_bars_left_end_puts_its_label_right_of_the_title() {
-        let title = 245.0;
-        // The title yields to the triangle (0 … 5 either side of x = 0), and the label goes right of the title.
-        let left = title_left(title, &[(0.0, 100.0)], 1200.0);
-        assert_eq!(left, MARK_HALF_WIDTH + TRIANGLE_CLEAR);
-        assert_eq!(mark_label_lefts(left, title, &[(0.0, 100.0)], 1200.0), [left + title + MARK_LABEL_GAP]);
-        // Far from the title the label keeps its place right of the triangle; at the right edge it goes left of it.
-        assert_eq!(mark_label_lefts(0.0, title, &[(600.0, 100.0)], 1200.0), [606.0]);
-        assert_eq!(mark_label_lefts(0.0, title, &[(1190.0, 100.0)], 1200.0), [1084.0]);
+    fn the_text_row_holds_its_glyphs_and_the_mark_row_none() {
+        // The real 12 px font (egui's default, as desktop.rs draws): every text of the row — the four titles, S's label over its
+        // span, the cursor's over temperatures and densities — has its ink inside the text row, so the mark row under it holds
+        // none; the title's ink clears the world above, and the tick labels' ink clears the hint line's below (M0-D263).
+        let ctx = egui::Context::default();
+        let _ = ctx.run_ui(Default::default(), |_| {});
+        let ink = |text: &str| ctx.fonts_mut(|f| f.layout_no_wrap(text.to_string(), egui::FontId::proportional(12.0), egui::Color32::WHITE).mesh_bounds);
+        let mut texts: Vec<String> = ["legend.glow", "legend.heat", "legend.density", "legend.element"].iter().map(|k| strings::get(k).to_string()).collect();
+        for k in -12..=12 {
+            let v = 8.88 * 10f64.powi(k);
+            texts.extend([format::legend_white(v.clamp(GLOW_S_MIN, GLOW_S_MAX)), format::legend_cursor_temperature(v.abs()), format::legend_cursor_density(v)]);
+        }
+        for text in &texts {
+            let box_ = ink(text);
+            assert!(box_.min.y >= 0.0 && box_.max.y <= TEXT_ROW, "«{text}»: ink {box_:?} leaves the text row 0 … {TEXT_ROW}");
+        }
+        let (world, _) = default_view();
+        let l = layout(crate::desktop::default_centre(), (world.width, world.height), 1.0);
+        let title_top = texts.iter().map(|t| ink(t).min.y).fold(f32::MAX, f32::min);
+        assert!(l.legend.top() + title_top >= l.world.bottom() + 2.0, "the title's ink {title_top} px into the strip, under the world");
+        assert_eq!(bar_rect(l.legend).top() - MARK_TRIANGLE, l.legend.top() + TEXT_ROW, "the mark row right under the text row");
+        let names: Vec<String> = elements().species().iter().map(|s| strings::get(&format!("element.{}", s.key)).to_string()).collect();
+        let ticks = names.iter().cloned().chain((0..=10).map(|k| format::tick_temperature(10f64.powi(k)))).chain((-6..=6).map(|k| format::tick_number(10f64.powi(k))));
+        let tick_bottom = ticks.map(|t| ink(&t).max.y).fold(0.0, f32::max) + bar_rect(l.legend).bottom() + TICK_LENGTH;
+        let notice_top = l.hint.top() + NOTICE_TOP + ink(strings::get("presets.place_hint")).min.y;
+        assert!(tick_bottom < notice_top, "the tick labels' ink ends at {tick_bottom}, the hint's starts at {notice_top}");
     }
 }

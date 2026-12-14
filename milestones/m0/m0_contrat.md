@@ -1727,6 +1727,71 @@ access date; "my arithmetic" and "opinion" keep the research reports' meaning.
     burned fuel (Recommended)», shown as «The clock advances by what the reactions actually burned, so pollution doesn't age
     the star. G-AGE gains an iron-into-the-core case.» (what «burned» is measured from — the fall bounded by the reactions'
     spending at c — declared by M0-D256).
+  - [M0-D257] §1.10.2's «T_H ↔ 1.571 × 10⁷ K (SP-E9, the Sun's centre)» and «above T_Si the O–Si segment extended» as the
+    readouts show it, §2.11's schema and item 6, §4.12's temperature format and §5.4's G-READ · **«the Sun's centre»
+    1.571 × 10⁷ K is anchored at the Sun-like preset's central temperature at X_H,c = 0.35 — a calibration key `t_core_sun_sb`
+    beside `t_eff_sun_sb`, measured at the same frame of the same life (summary.json's `at_x_h` gains `t_c`); T_H stays the
+    rates' constant and is no longer an anchor (the eight: T_floor, t_eff_sun_sb, t_core_sun_sb, T_He … T_Si, strictly
+    increasing or calibration exits 6); `calibrate --only t_core_sun_sb` runs the Sun-like life at the file's
+    `preset_mass_sb.sun` only to that frame and writes that key alone. The readouts and the inspector cap a translated
+    temperature above T_Si's 3.3 × 10⁹ K as `units.kelvin_over` with the cap as a legend tick reads it — «over 3.3 billion K»;
+    the map stays extended above T_Si for its inverse and the colours, and a setting (Glow's S, the Heat range) is never
+    capped. G-READ gains two cases (the core anchor; the cap at T_Si), `formats` one (the cap's text); plants
+    `core-anchor-t-h` (the anchor back on T_H) and `reading-uncapped` (the cap removed)** — amended in place in §1.10.2, §2.11,
+    §4.1's strings block, §4.12 and §5.4 · measured at M0-TW's walk 1 (reports/walk1.md TW-W8, TW-W20, TW-W30): the Sun-like's
+    core read 1.4–1.5 million K early in its main sequence and 21.3 million K at 6.79 billion years; the Giant's «burning
+    silicon» core 252 and 1,290 billion K — the lead at M0-TW, 2026-12-11: «Re-anchor at 0.35 + cap (Recommended)», shown as
+    «… with the anchor taken at central hydrogen 0.35, and the scale capped above T_Si» (after «Re-anchor and cap
+    (Recommended)», shown as «Calibrate the Sun-like's main-sequence core to 15.7 million K, and stop the scale growing above
+    T_Si (shown as «over 3.3 billion K»)»); the wording «over 3.3 billion K» the lead's example, the template M0-D257's.
+  - [M0-D261] §0.5 [M0-D255]'s «The observers still watch steps (§1.9): the star readout catches up at the next step» and
+    §1.9.1's «after each frame's last step» · **while paused, a frame whose edits land (`Step::apply_edits`) also records a
+    frame with no step (`Step::encode_edit_frame`): the block summary of the edited state, read back as a report that runs
+    no step — `steps_run` 0, nothing advanced, no latch cut, the sim time and the steps begun unchanged — and never waited
+    for by the edits after it (it ends no step). The star readout alone takes it (ui::banner `Frames`, `Stars::refresh`):
+    the objects of the edited state, ids by §1.9.2's rule, each keeping the powers its id had (L, L_g, L_nuc, L_ν and the
+    dominant group's core and envelope — a frame of no sim time has none) — so a drop reads «Gas cloud», its mass and fate,
+    and a Clear «No star yet», in that frame. Nothing that counts time moves: §1.9.3's stages and their 3-result hold, §1.10's
+    ages, §1.9.5's remnant holds, the sim time and the clock; the slow-down's observers (`Watch`, §1.9.4's events) still watch
+    steps alone. `ui_star` gains three cases, `edits` one; plants `star-paused-edit-unread` (the frame read by no observer)
+    and `edit-frame-waited` (the frame with no step waited for)** · measured at M0-TW's walk 2 (reports/walk2.md TW2-W3):
+    paused at step 848, a Sun-like drop read «No star yet. Paint gas or drop a star.» beside the cloud until one Step; after
+    the fix on linux-pc's RTX 5090 (logs/M0-D261.window.log): paused at step 231, the drop read «Gas cloud · Mass: 1.00 Suns ·
+    Fate: white dwarf · Age: 0.00 milliseconds» at once and 2 s later, a Clear «No star yet», the step 231 and the sim time
+    unchanged throughout — the lead at M0-TW, 2026-12-13: «Show it at once (Recommended)», shown as «The paused edit also
+    refreshes the Star panel, so a drop reads «Gas cloud · 1.00 Suns» and a Clear reads «No star yet» right away, with time
+    still frozen.»
+  - [M0-D262] §1.12's «each frame the button is held adds ΔΣ = `paint_sigma`» and «multiplies ε_th by `heat_factor` /
+    `cool_factor` per frame held», and §2.7's «per frame held» for the three · **per 1/60 s held: a held tool's edit stands
+    for a share of the hold, in 1/60-s frames — the Brush adds `paint_sigma` × share, Heat and Cool multiply ε_th by
+    `heat_factor` / `cool_factor` raised to share (a share of 1 keeps the old bits: §2.12.5's `frames` and every script's
+    `paint` stay one 1/60-s frame each, never the wall clock). The window gives each drawn frame its share (`left::Hold`): a
+    press's first frame 1 (a tap is one 60-Hz frame at any rate), each later frame its wall-clock Δ since the last × 60, at
+    most 0.1 s (`HOLD_STALL_S`, a stall), a share the engine's full queue refused owed to the next frame; a release ends the
+    press. The engine: `Step::queue_held(queue, edit, share)` (record word 5, edit.wgsl `W_SHARE`); `queue_edit` is share 1.
+    The Eraser, a drop and Clear ignore it. `ui_tools` gains two cases, `edits` one; plants `tools-hold-per-frame` (one share
+    per frame drawn) and `edit-share-ignored` (the factor once per record)** · measured at M0-TW's walk 2 (reports/walk2.md
+    TW2-W4): paused at ≈ 390 fps, Heat held 0.25 s read «over 3.3 billion K»; after the fix on linux-pc's RTX 5090 (private
+    Xvfb, logs/M0-D262.verify3.log), a Hydrogen cell at 725 K (sandbox T 2.00) held 1 s under Heat read 3.57–3.69 million K
+    (sandbox ×19.6–19.8 = 1.05^61, the 1.01-s hold and the press's first frame) at 174–345 fps alike — the readout's kelvins
+    are §1.10.2's log-linear map, never ×18.7 of 725 K — the lead at M0-TW, 2026-12-13: «Per second held (Recommended)»,
+    shown as «Strength scales with how long you hold (×1.05 per 1/60 s), so a tap does the same on a 60 Hz and a 240 Hz
+    screen.»
+  - [M0-D263] §4.2's Centre «Under the world, 8 px below it … the **legend**» and its marks' places as M0-D250 built them (the
+    title stepping right of a triangle in its row, a label right of its triangle, else left, else right of the title), §4.11's
+    legend row «44 px strip, 8 px under the world» and §0.5 [M0-D204]'s «the 8 px gap, the 44 px legend» · **fixed places: the
+    strip's text row (14 px, the 12 px font's line) holds the title at the strip's left edge always, `legend.white`'s label
+    16 px after the title, `legend.cursor`'s in a slot at the row's right end sized for the widest the view reads (8.88 × 10^k
+    over its decades), its left edge fixed; the triangles hang in a mark row of their own under the text row and only they
+    move — no triangle meets a glyph anywhere on the bar, no text moves with the pointer or S. The strip is 50 px from 2 px
+    under the world: 72 px under it in all, as before, so the world's place and §1.11's scale are unchanged (`legend::GAP`,
+    `STRIP_HEIGHT`, `TEXT_ROW`, `text_places`, `top_row`). `ui_legend` 27 → 28 cases; plants `legend-title-under-triangle`
+    re-cut (the mark row back in the text row), `legend-label-follows-mark` (the cursor's label right of its triangle) and
+    `legend-label-over-title` re-cut** · measured at M0-TW's walk 2 (reports/walk2.md TW2-W7): hovering any cell moved the
+    title 226 px (x 440 → ≈ 666), «Full brightness at 3,000 K» stood 212 px from its ▼ with the title between them — the
+    lead at M0-TW, 2026-12-13: «Fixed places (Recommended)», shown as «The title stays put on the left, each label has a
+    fixed slot (for example the cursor's at the right end), and only the triangles move.»; the builder's slot for S's label
+    is after the title, not the scribe's «just left of» the cursor's (both fixed; S's text then reads with the title it sets).
 - **0.6 Arithmetic corrections:** none.
 - **0.7 Words.** *cell* — one square of the ~~600 × 400~~ [M0-D203] 800 × 800 world (§2.8); *step* — one pass sequence P0–P9
   (§1.3.2); *rung* — a speed setting (§1.8); *object* — a connected body of gas (§1.9.2); *star* —
@@ -2087,11 +2152,12 @@ burning at a similar core temperature would be some 20 times wider (my arithmeti
 
 **1.10.2 Temperature → kelvins.** Piecewise log-linear through anchors: T_floor ↔ 10 K (molecular
 clouds, 10–20 K — https://en.wikipedia.org/wiki/Interstellar_medium Table 1, accessed 2026-10-08) ·
-the Sun-like preset's T_eff at X_H,c = 0.35 (calibration `t_eff_sun_sb`) ↔ 5,772 K (SP-E9) · T_H ↔
-1.571 × 10⁷ K (SP-E9, the Sun's centre) · T_He ↔ 1.8 × 10⁸ K · T_C ↔ 8.3 × 10⁸ K · T_Ne ↔
+the Sun-like preset's T_eff at X_H,c = 0.35 (calibration `t_eff_sun_sb`) ↔ 5,772 K (SP-E9) · ~~T_H ↔
+1.571 × 10⁷ K~~ [M0-D257] the Sun-like preset's central temperature at X_H,c = 0.35 (calibration `t_core_sun_sb`) ↔
+1.571 × 10⁷ K (SP-E9, the Sun's centre; T_H is the rates' constant, no anchor) · T_He ↔ 1.8 × 10⁸ K · T_C ↔ 8.3 × 10⁸ K · T_Ne ↔
 1.6 × 10⁹ K · T_O ↔ 1.9 × 10⁹ K · T_Si ↔ 3.3 × 10⁹ K (SP-E3 Table 12.1, 15 Suns); above T_Si the
-O–Si segment extended; below T_floor, 10 K. Every displayed temperature uses it (readouts,
-inspector, colours). The sandbox side must increase strictly (calibration fails otherwise).
+O–Si segment extended ([M0-D257] the readouts and the inspector cap the text there: «over 3.3 billion K», §4.12); below
+T_floor, 10 K. Every displayed temperature uses it (readouts, inspector, colours). The sandbox side must increase strictly (calibration fails otherwise).
 
 **1.10.3 Surface temperature** (D7): T_eff from L = 2πR σ T_eff⁴ with σ = a_r c_sb / 4 (SM M4),
 then translated.
@@ -2459,7 +2525,7 @@ the twin's P8 and the GPU's alike (the lead at M0-TG2: «Code now, move later (R
 - **Schema:** `{"version": 1, "physics_hash": "<sha256 of the canonical JSON of elements.json +
   reactions.json + physics.json>", "measured": {"date", "git", "adapter", "box", "world"}, "m_ch_sb",
   "m_tov_sb", "ns_sigma_max_sb", "m_ign_sb", "m_up_sb", "m_bh_sb", "preset_mass_sb": {"sun",
-  "massive", "giant"}, "t_eff_sun_sb", "life_sun_sb", "top_rung", "stage_durations_sb":
+  "massive", "giant"}, "t_eff_sun_sb", "t_core_sun_sb" [M0-D257], "life_sun_sb", "top_rung", "stage_durations_sb":
   {"<stage id>": [[mass_sb, t.u.], …]}, "render_reserve_ms", "max_gas_speed"}`.
 - **Procedure** (headless runs on any adapter; items 1–2 run on the CPU [M0-R4]):
   1. [M0-R4] m_ch_sb — the sheet's cold ceiling for this EoS, computed on the CPU in f64 (no adapter,
@@ -2481,7 +2547,8 @@ the twin's P8 and the GPU's alike (the lead at M0-TG2: «Code now, move later (R
   5. The order (K9): m_ign < m_ch < m_up < m_bh, m_ch < m_tov and m_tov/m_ch ∈ [1.4, 2.0], and
      sigma_bh ≥ ns_sigma_max_sb (§2.6) [M0-R4] — else exit 6, and a K9 failure is reported, never
      re-tuned inside the run.
-  6. Then preset_mass_sb (§1.10.1); t_eff_sun_sb at the Sun-like preset's X_H,c = 0.35; life_sun_sb
+  6. Then preset_mass_sb (§1.10.1); t_eff_sun_sb at the Sun-like preset's X_H,c = 0.35 ([M0-D257] and t_core_sun_sb, its
+     central temperature at the same frame; `--only t_core_sun_sb` runs that life only to there); life_sun_sb
      (drop → white_dwarf) and top_rung (§1.8.2); stage_durations_sb from the three preset lives;
      max_gas_speed over every run (c_sb must exceed twice it — else exit 6).
   7. render_reserve_ms is written by the drawing lot's `--measure-ui` run (§3.3); calibrate keeps it.
@@ -2808,6 +2875,7 @@ units.suns = "{value} Suns"
 units.kelvin = "{value} K"
 units.kelvin_million = "{value} million K"
 units.kelvin_billion = "{value} billion K"
+units.kelvin_over = "over {temperature}"
 units.milliseconds = "{value} milliseconds"
 units.seconds = "{value} seconds"
 units.days = "{value} days"
@@ -2852,13 +2920,16 @@ colour and brightness"`, `legend.heat = "Temperature"`, `legend.density = "Densi
   §4.12's inspector numbers; Element — none.
 - **Centre:** the world at integer scale s (§1.11), centred on `bg.space`; at the default size
   s = ~~2, so the world is 1200 × 800 px~~ [M0-D204] 1, so the whole world is 800 × 800 px (§0.5 [M0-D204]). While a preset is armed, `presets.place_hint` shows under
-  the world and its outline follows the cursor. [M0-R12] Under the world, 8 px below it and as wide as it, the **legend** (M0-T128,
+  the world and its outline follows the cursor. [M0-R12] Under the world, ~~8~~ [M0-D263] 2 px below it and as wide as it, the **legend** (M0-T128,
   the lead at M0-R12: «Under the world (Recommended)»): its title (`legend.glow`, `legend.heat`, `legend.density` or
   `legend.element`, small, `text.secondary`), a 12 px bar and its ticks — Glow: the colour of each temperature over 10 K – 10
   billion K, logarithmic, as the cell image draws a Σ = 1 cell at the current S (the glow not added); Heat and Density: the map
   over the view's range; Element: the ten species' swatches with their `element.*` names — then the marks: the Glow setting (a
   `accent` triangle and line, `legend.white`) and the hovered cell's value (`text.primary`, `legend.cursor` with the inspector's
-  temperature or density; none over vacuum, outside the world or in the Element view). [M0-T132] In the Glow view the bar
+  temperature or density; none over vacuum, outside the world or in the Element view). [M0-D263] Fixed places: the title and
+  the two labels on the strip's text row, the title at its left edge, `legend.white`'s label 16 px after the title,
+  `legend.cursor`'s in a slot at the row's right end sized for the widest the view reads; the triangles in a mark row of their
+  own under the text, the only thing that moves. [M0-T132] In the Glow view the bar
   (with the mark row above it) takes the pointer: a click on it, or a drag along it with the primary button, sets S to the
   temperature under the cursor — the bar's own logarithmic scale over 10 K – 10 billion K, clamped to its ends — exactly as the
   slider does (the slider, its typed value, the mark and the world follow; one S, no second store), and the pointer over it is a
@@ -2948,14 +3019,15 @@ heading, then `web.no_webgpu_body` and `web.no_webgpu_browsers` as paragraphs, i
 | heat map | stops at log₁₀ T_K = 1, 2.8, 4.6, 6.4, 8.2, 10: #000004, #3B0F70, #8C2981, #DE4968, #FE9F6D, #FCFDBF |
 | density map | stops at log₁₀ Σ = −6, −3.5, −1, 1.5, 4: #440154, #3B528B, #21918C, #5EC962, #FDE725 |
 | element colours | §1.5 |
-| legend [M0-R12] | 44 px strip, 8 px under the world; title small (12 px); bar 12 px; tick marks 3 px, labels small; marks: a 10 px triangle over a 2 px line |
+| legend [M0-R12] | ~~44 px strip, 8 px under the world~~ [M0-D263] 50 px strip, 2 px under the world (text row 14 px, mark row 10 px, then the bar); title small (12 px); bar 12 px; tick marks 3 px, labels small; marks: a 10 px triangle over a 2 px line |
 Maps interpolate linearly in linear RGB between stops and clamp outside.
 
 ### 4.12 Number formats (English: "," groups thousands, "." is the decimal point)
 - **Mass:** 3 significant digits, `units.suns` ("1.00 Suns", "15.0 Suns", "0.0800 Suns").
 - **Temperature** (translated, §1.10.2): below 10⁶ K, 3 significant digits with grouping,
   `units.kelvin` ("5,770 K", "150,000 K"); 10⁶ to 10⁹ K, `units.kelvin_million` ("15.7 million K");
-  above, `units.kelvin_billion`.
+  above, `units.kelvin_billion`. [M0-D257] A reading — the star's surface and core, the inspector — above T_Si's 3.3 × 10⁹ K
+  is `units.kelvin_over` with the cap as a legend tick reads it ("over 3.3 billion K"); a setting is never capped.
 - **Age and rate:** the largest unit whose value is ≥ 1 — trillion, billion, million, thousand
   years, years, days (1 year = 365.25 days), seconds, milliseconds — at 3 significant digits
   ("4.57 billion years", "18.0 days", "3.00 milliseconds").
@@ -3182,8 +3254,10 @@ over 10 minutes on ~~the Quadro~~ [M0-D240] the card that runs it (§6.4). A row
   sr_physics::observe::Stage;` added to the step module.
 - **G-READ · the translations** (§1.10). Mass and temperature translations strictly increase over
   their whole range; each anchor maps exactly (10⁻⁹ relative); the presets read 1.00, 15.0 and
-  40.0 Suns; the Sun-like preset's mid-main-sequence surface reads 5,772 K within 1 %. *By
-  construction*. Scope `readouts`. Plant `anchor-reverse`: two mass anchors swapped.
+  40.0 Suns; the Sun-like preset's mid-main-sequence surface reads 5,772 K within 1 %; [M0-D257] its core at X_H,c = 0.35
+  (`t_core_sun_sb`) reads 1.571 × 10⁷ K and T_H does not; T_Si reads the readouts' cap, 3.3 × 10⁹ K, every hotter temperature
+  above it ("over 3.3 billion K": scope `formats`). *By construction*. Scope `readouts`. Plant `anchor-reverse`: two mass
+  anchors swapped; [M0-D257] plant `core-anchor-t-h`: the anchor back on T_H; plant `reading-uncapped` (scope `formats`).
 - **G-AGE · the age clock** (TW-R7). Over the Massive preset's life with G-TOUCH-style edits (~~paint
   +50 % hydrogen onto the core at X_H,c = 0.5; erase 30 % of the envelope later~~ [M0-T108] hydrogen painted onto the core
   at X_H,c = 0.5, raising X_H,c by ≥ 0.02; later, ≥ 20 % of the mass erased from the envelope — an edits file, §2.12.5) the age never

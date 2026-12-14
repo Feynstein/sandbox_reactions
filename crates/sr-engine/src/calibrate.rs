@@ -47,8 +47,11 @@
 //! end as the preset promises (white dwarf, neutron star, black hole) — else exit 6. From the Sun-like life: `life_sun_sb`
 //! (drop → the first frame of the white-dwarf stage the `ending` closes, not a transient one before the main sequence), `top_rung` (`sr_physics::time::top_rung_from_life`, ÷ 10 s to two significant
 //! digits, §1.8.2) and `t_eff_sun_sb` (§1.10.3's T_eff = (L / 2πRσ)^¼ from the L and R of the first frame whose central
-//! hydrogen is at or under [`T_EFF_X_H`](crate::watch::T_EFF_X_H) = 0.35, summary.json's `at_x_h`; refused unless it sits
-//! between T_floor and T_H, the temperature scale's own condition). `stage_durations_sb` is, per stage, the sim time the three
+//! hydrogen is at or under [`T_EFF_X_H`](crate::watch::T_EFF_X_H) = 0.35, summary.json's `at_x_h`) and [M0-D257] `t_core_sun_sb`
+//! (the star's central temperature at that frame, `at_x_h.t_c`: §1.10.2's «the Sun's centre» anchor) — both refused unless the
+//! eight temperature anchors increase strictly (T_floor < t_eff_sun_sb < t_core_sun_sb < T_He, the scale's own condition).
+//! `--only t_core_sun_sb` alone runs the Sun-like life at the file's `preset_mass_sb.sun` only to that frame (`Until::XhMark`)
+//! and writes that key alone. `stage_durations_sb` is, per stage, the sim time the three
 //! lives spent showing it (remnant stages excepted: their clock is §1.10.4's 10⁸ years per t.u.), one `[mass_sb, t.u.]` pair a
 //! life. `max_gas_speed` is the largest block rms gas speed (√(2K/m), summary.json's `max_gas_speed`) over every run this
 //! process made, kept against the file's — exit 6 unless c_sb exceeds twice it ([`check_speed`]). `render_reserve_ms` is
@@ -83,7 +86,7 @@ use std::time::{Instant, SystemTime, UNIX_EPOCH};
 use serde_json::{json, Map, Value};
 use sr_physics::calibration;
 use sr_physics::eos::Eos;
-use sr_physics::observe::translate::{surface_temperature_sb, MassScale, TempScale, PRESET_SUNS};
+use sr_physics::observe::translate::{surface_temperature_sb, temp_anchors, MassScale, TempScale, PRESET_SUNS};
 use sr_physics::time::top_rung_from_life;
 use sr_physics::reference::grav::Gravity;
 use sr_physics::reference::sheet::{self, ColdMatter, Fluid};
@@ -105,8 +108,8 @@ pub const WORLD: u32 = 64;
 pub const K9_RATIO: (f64, f64) = (1.4, 2.0);
 
 /// The items `--only` takes, by the keys of §2.11's schema; `m_tov_sb` and `ns_sigma_max_sb` come from one sheet, and the last
-/// six from the three presets' lives. `render_reserve_ms` is the drawing lot's (item 7).
-pub const ITEMS: [&str; 12] = [
+/// seven from the three presets' lives. `render_reserve_ms` is the drawing lot's (item 7).
+pub const ITEMS: [&str; 13] = [
     "m_ch_sb",
     "m_tov_sb",
     "ns_sigma_max_sb",
@@ -115,6 +118,7 @@ pub const ITEMS: [&str; 12] = [
     "m_bh_sb",
     "preset_mass_sb",
     "t_eff_sun_sb",
+    "t_core_sun_sb",
     "life_sun_sb",
     "top_rung",
     "stage_durations_sb",
@@ -988,7 +992,11 @@ fn life_of(summary: &Value, mass: f64) -> (PresetRun, String) {
         .flatten()
         .filter_map(|e| Some((e["stage"].as_str()?.to_string(), e["sim_time"].as_f64()?)))
         .collect();
-    let at_x_h = star.and_then(|o| Some((o["at_x_h"]["luminosity"].as_f64()?, o["at_x_h"]["radius"].as_f64()?)));
+    // T_c is NaN in a record from before [M0-D257] (a replayed life): `t_core_sun_sb` is then refused, never guessed.
+    let at_x_h = star.and_then(|o| {
+        let m = &o["at_x_h"];
+        Some((m["luminosity"].as_f64()?, m["radius"].as_f64()?, m["t_c"].as_f64().unwrap_or(f64::NAN)))
+    });
     let adapter = summary["adapter"]["name"].as_str().unwrap_or("unknown").to_string();
     (PresetRun { life, stages, at_x_h, max_gas_speed: summary["max_gas_speed"].as_f64().unwrap_or(0.0) }, adapter)
 }
@@ -1002,8 +1010,9 @@ pub struct PresetRun {
     pub life: Life,
     /// The star's displayed stages in order, each with the sim time of the first frame that showed it.
     pub stages: Vec<(String, f64)>,
-    /// The star's luminosity and radius at the first frame its central hydrogen was at or under `T_EFF_X_H`.
-    pub at_x_h: Option<(f64, f64)>,
+    /// The star's luminosity, radius and central temperature [M0-D257] at the first frame its central hydrogen was at or
+    /// under `T_EFF_X_H`.
+    pub at_x_h: Option<(f64, f64, f64)>,
     /// The largest block rms gas speed of the run.
     pub max_gas_speed: f64,
 }
@@ -1059,6 +1068,8 @@ pub struct Presets {
     /// `preset_mass_sb` for sun, massive and giant.
     pub masses: [f64; 3],
     pub t_eff_sun_sb: f64,
+    /// [M0-D257] The Sun-like life's central temperature at X_H,c = 0.35.
+    pub t_core_sun_sb: f64,
     pub life_sun_sb: f64,
     pub top_rung: f64,
     pub stage_durations_sb: BTreeMap<String, Vec<(f64, f64)>>,
@@ -1072,6 +1083,7 @@ impl Presets {
         let [sun, massive, giant] = self.masses;
         file.insert("preset_mass_sb".into(), json!({"sun": sun, "massive": massive, "giant": giant}));
         file.insert("t_eff_sun_sb".into(), json!(self.t_eff_sun_sb));
+        file.insert("t_core_sun_sb".into(), json!(self.t_core_sun_sb));
         file.insert("life_sun_sb".into(), json!(self.life_sun_sb));
         file.insert("top_rung".into(), json!(self.top_rung));
         let stages: Map<String, Value> = self.stage_durations_sb.iter().map(|(id, pairs)| (id.clone(), json!(pairs))).collect();
@@ -1107,7 +1119,7 @@ pub fn measure_presets(
 ) -> Result<Presets, CalError> {
     let scale = MassScale::new(anchors[0], anchors[1], anchors[2], anchors[3]).map_err(|e| CalError::Failed(format!("preset_mass_sb: {e}")))?;
     let (mut masses, mut max_gas_speed) = ([0.0; 3], 0.0f64);
-    let (mut life_sun, mut t_eff) = (f64::NAN, f64::NAN);
+    let (mut life_sun, mut t_eff, mut t_core) = (f64::NAN, f64::NAN, f64::NAN);
     let mut durations: BTreeMap<String, Vec<(f64, f64)>> = BTreeMap::new();
     for (k, (name, ending, suns)) in PRESET_TABLE.into_iter().enumerate() {
         let item = format!("preset_{name}");
@@ -1131,22 +1143,38 @@ pub fn measure_presets(
             life_sun = run.stages.iter().rev().find(|(stage, _)| stage == ending).map(|s| s.1).ok_or_else(|| {
                 CalError::Failed(format!("life_sun_sb: the Sun-like life never showed {ending} (stages {:?})", run.stages))
             })?;
-            let (l, r) = run.at_x_h.ok_or_else(|| {
+            let (l, r, t_c) = run.at_x_h.ok_or_else(|| {
                 CalError::Failed(format!("t_eff_sun_sb: the Sun-like life never reached X_H,c {T_EFF_X_H} (central hydrogen did not fall that far)"))
             })?;
             let (a_r, c_sb) = (constant(physics, "a_r")?, constant(physics, "c_sb")?);
             t_eff = surface_temperature_sb(l, r, a_r, c_sb);
-            let anchors = ["t_floor", "t_h", "t_he", "t_c", "t_ne", "t_o", "t_si"].map(|key| constant(physics, key));
-            let [t_floor, t_h, t_he, t_c, t_ne, t_o, t_si] = anchors;
-            TempScale::new([t_floor?, t_eff, t_h?, t_he?, t_c?, t_ne?, t_o?, t_si?])
-                .map_err(|e| CalError::Failed(format!("t_eff_sun_sb {t_eff} (L {l}, R {r}) is off the temperature scale: {e}")))?;
+            t_core = t_c;
+            on_scale(t_eff, t_core, physics)
+                .map_err(|e| CalError::Failed(format!("t_eff_sun_sb {t_eff} (L {l}, R {r}) or t_core_sun_sb {t_core}: {e}")))?;
         }
     }
     let top_rung = top_rung_from_life(life_sun);
     if !(top_rung.is_finite() && top_rung > 0.0) {
         return Err(CalError::Failed(format!("top_rung {top_rung} from life_sun_sb {life_sun}: not a positive finite speed")));
     }
-    Ok(Presets { masses, t_eff_sun_sb: t_eff, life_sun_sb: life_sun, top_rung, stage_durations_sb: durations, max_gas_speed })
+    Ok(Presets { masses, t_eff_sun_sb: t_eff, t_core_sun_sb: t_core, life_sun_sb: life_sun, top_rung, stage_durations_sb: durations, max_gas_speed })
+}
+
+/// [M0-D257] Whether the two Sun-like anchors keep §1.10.2's eight strictly increasing (T_floor < t_eff_sun_sb <
+/// t_core_sun_sb < T_He …): the temperature scale's own condition, else why not.
+fn on_scale(t_eff: f64, t_core: f64, physics: &Physics) -> Result<(), String> {
+    let anchors = temp_anchors(t_eff, t_core, physics).map_err(|e| e.to_string())?;
+    TempScale::new(anchors).map(|_| ()).map_err(|e| format!("off the temperature scale: {e}"))
+}
+
+/// [M0-D257] `--only t_core_sun_sb` alone: `run`, the Sun-like life cut at its `at_x_h` frame, gives the central temperature
+/// there, checked on the scale against the file's `t_eff_sun_sb`.
+pub fn measure_sun_core(run: &PresetRun, t_eff: f64, physics: &Physics) -> Result<f64, CalError> {
+    let (_, _, t_core) = run.at_x_h.ok_or_else(|| {
+        CalError::Failed(format!("t_core_sun_sb: the Sun-like life never reached X_H,c {T_EFF_X_H} (central hydrogen did not fall that far)"))
+    })?;
+    on_scale(t_eff, t_core, physics).map_err(|e| CalError::Failed(format!("t_core_sun_sb {t_core} (t_eff_sun_sb {t_eff}): {e}")))?;
+    Ok(t_core)
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -1160,8 +1188,10 @@ enum Job {
     /// A bisection on the GPU (items 3–4).
     Bisect(Threshold),
     /// The three presets' lives on the GPU (item 6): `preset_mass_sb`, `t_eff_sun_sb`, `life_sun_sb`, `top_rung`,
-    /// `stage_durations_sb` and `max_gas_speed` all come from them.
+    /// `stage_durations_sb` and `max_gas_speed` all come from them (and `t_core_sun_sb` [M0-D257]).
     Presets,
+    /// [M0-D257] `t_core_sun_sb` alone: the Sun-like life at the file's `preset_mass_sb.sun`, cut at X_H,c = 0.35.
+    SunCore,
 }
 
 /// `--only`'s item, by name: the job it asks for, or an error saying what the names are.
@@ -1173,6 +1203,7 @@ fn parse_only(name: &str) -> Result<Job, CalError> {
         "m_ch_sb" => Ok(Job::Sheet(Matter::CarbonOxygen)),
         "m_tov_sb" | "ns_sigma_max_sb" => Ok(Job::Sheet(Matter::Neutron)),
         "preset_mass_sb" | "t_eff_sun_sb" | "life_sun_sb" | "top_rung" | "stage_durations_sb" | "max_gas_speed" => Ok(Job::Presets),
+        "t_core_sun_sb" => Ok(Job::SunCore),
         "render_reserve_ms" => Err(CalError::Args(
             "--only render_reserve_ms: the drawing lot's `--measure-ui` run writes it (§2.11 item 7, §3.3); calibrate keeps it".into(),
         )),
@@ -1210,7 +1241,8 @@ fn hostname() -> String {
 /// dropped). Dropped whole, `render_reserve_ms` with the rest: it was measured on the same other world.
 fn base_of(path: &Path, hash: &str, world: &str) -> (Map<String, Value>, Option<String>) {
     let Ok(text) = std::fs::read_to_string(path) else { return (Map::new(), None) };
-    let map = match serde_json::from_str::<Value>(&text) {
+    // The exact read, as `Calibration::parse` has it (M0-D260): a best-effort float written back moves a kept item by a ULP.
+    let map = match sr_physics::calibration::parse_json_exact(&text) {
         Ok(Value::Object(map)) => map,
         _ => return (Map::new(), Some(format!("{} is not a JSON object: replaced", path.display()))),
     };
@@ -1423,7 +1455,7 @@ fn run_inner(args: &[String], overrides: &[(String, f64)], progress_every: u64, 
     let note = RefCell::new(String::new());
     let stamp = utc_iso(SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_secs())).replace(':', "-");
     // `--resume` names the folder an earlier invocation made and continues in it; it is checked before any life runs.
-    let runs_lives = !thresholds.is_empty() || asked(Job::Presets);
+    let runs_lives = !thresholds.is_empty() || asked(Job::Presets) || asked(Job::SunCore);
     if let Some(dir) = opts.resume.as_ref().filter(|d| runs_lives && !d.is_dir()) {
         return Err(CalError::Args(format!("--resume {}: not a folder — it is an earlier run's build/calibrate_runs/<stamp>/", dir.display())));
     }
@@ -1492,6 +1524,19 @@ fn run_inner(args: &[String], overrides: &[(String, f64)], progress_every: u64, 
             presets.stage_durations_sb.len(),
             t0.elapsed().as_secs_f64()
         ));
+    }
+    // [M0-D257] t_core_sun_sb alone (the presets' lives measure it too): the Sun-like life to X_H,c = 0.35 only.
+    if asked(Job::SunCore) && !asked(Job::Presets) {
+        let sun = file.get("preset_mass_sb").and_then(|p| p.get("sun")).and_then(Value::as_f64);
+        let (Some(mass), Some(t_eff)) = (sun, file.get("t_eff_sun_sb").and_then(Value::as_f64)) else {
+            return Err(CalError::Failed("t_core_sun_sb needs preset_mass_sb and t_eff_sun_sb in the file: measure them first".into()));
+        };
+        let t0 = Instant::now();
+        let run = lives.run("sun_core", "sun", Until::XhMark, mass)?;
+        run_say(&format!("SR-CALIBRATE run item=sun_core suns={} {}", PRESET_SUNS[0], run.life.describe()));
+        let t_core = measure_sun_core(&run, t_eff, &physics)?;
+        file.insert("t_core_sun_sb".into(), json!(t_core));
+        say(&format!("SR-CALIBRATE item=t_core_sun_sb value={t_core:.5} t_eff_sun_sb={t_eff:.5} wall_s={:.1}", t0.elapsed().as_secs_f64()));
     }
     // The fastest gas of every run made, kept against the file's (the same constants measured it): c_sb must beat twice it.
     if lives.runs > 0 {

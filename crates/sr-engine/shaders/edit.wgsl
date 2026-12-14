@@ -12,11 +12,12 @@
 // (§1.3.4). `edit_finish` empties the queue and, for a Clear, removes the sinks.
 //
 // What each kind does to a cell (m0_contrat.md §1.12; all at rest, momentum density unchanged):
-// - paint: inside the disk, ΔΣ = paint_sigma of the species at T = paint_t, mixed by mass;
+// - paint: inside the disk, ΔΣ = paint_sigma × share of the species at T = paint_t, mixed by mass;
 // - drop: where the preset cloud's patch holds Σ_p, that mass at the cloud's temperature and composition, mixed likewise;
 // - erase, clear: the floor state — Σ_floor, u = 0, T_floor, pure hydrogen (M0-T3's default composition); a clear also
 //   empties the hold's mask (§2.7 [M0-TG2]), so the step's P4 meets no held cell — the other kinds leave it to P8;
-// - heat, cool: ε_th × heat_factor or cool_factor, floored at T_floor, on cells that are not vacuum.
+// - heat, cool: ε_th × heat_factor or cool_factor raised to the share, floored at T_floor, on cells that are not vacuum.
+// The share is the record's held time in 1/60-s frames (§0.5 [M0-D262]: strength per second held, whatever the frame rate).
 // A deposit keeps the gas it lands on exactly as it was: its thermal energy Σ ε_th is added to, the cold energy follows the
 // new Σ and composition, and the kinetic energy follows the unchanged momentum on the larger Σ. Nothing branches on the
 // cell's density or temperature (B7: a shining star reacts through the same physics as gas).
@@ -100,6 +101,8 @@ const W_Y: u32 = 2u;
 const W_RADIUS: u32 = 3u;
 const W_SPECIES: u32 = 4u;
 const W_PX: u32 = 5u;
+// A paint's, a heat's or a cool's share: the 1/60-s frames of the held tool it stands for, f32 bits (§0.5 [M0-D262]).
+const W_SHARE: u32 = 5u;
 const W_PY: u32 = 6u;
 const W_PW: u32 = 7u;
 const W_PH: u32 = 8u;
@@ -109,6 +112,12 @@ const W_X0: u32 = 11u;
 
 fn word(k: u32, w: u32) -> u32 {
     return queue[HEAD + k * REC + w];
+}
+
+// `factor` raised to record k's share; a share of one frame is the factor itself, so an edit of one frame keeps its bits.
+fn held_factor(factor: f32, k: u32) -> f32 {
+    let share = bitcast<f32>(word(k, W_SHARE));
+    return select(pow(factor, share), factor, share == 1.0);
 }
 
 fn edit_count() -> u32 {
@@ -276,7 +285,7 @@ fn edit_cells(@builtin(global_invocation_id) id: vec3<u32>) {
             for (var i = 0u; i < N_SPECIES; i++) {
                 xp[i] = select(0.0, 1.0, i == sp);
             }
-            let d = deposit(&c, params.paint_sigma, xp, params.paint_t * eos.inv_mu_coef[sp / 4u][sp % 4u]);
+            let d = deposit(&c, params.paint_sigma * bitcast<f32>(word(k, W_SHARE)), xp, params.paint_t * eos.inv_mu_coef[sp / 4u][sp % 4u]);
             mass.x += d.x;
             en[0] += d.y;
             touched = true;
@@ -286,10 +295,10 @@ fn edit_cells(@builtin(global_invocation_id) id: vec3<u32>) {
             en[1] += d.y;
             touched = true;
         } else if (kind == HEAT && inside) {
-            en[2] += scale_thermal(&c, params.heat_factor, false);
+            en[2] += scale_thermal(&c, held_factor(params.heat_factor, k), false);
             touched = true;
         } else if (kind == COOL && inside) {
-            en[3] += scale_thermal(&c, params.cool_factor, true);
+            en[3] += scale_thermal(&c, held_factor(params.cool_factor, k), true);
             touched = true;
         } else if (kind == DROP) {
             let ox = i32(px) - i32(word(k, W_PX));

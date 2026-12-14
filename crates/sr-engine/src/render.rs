@@ -390,8 +390,9 @@ pub struct Renderer {
 
 impl Renderer {
     /// For `state`'s world, blending with `previous` (the same world; the last state before `state`'s). `anchors_sb` are
-    /// §1.10.2's eight sandbox temperatures — T_floor, the Sun-like T_eff, T_H, T_He, T_C, T_Ne, T_O, T_Si — paired with
-    /// [`TEMP_KELVIN`]; the species colours come from `elements`; the Glow view's emissivity reads `eos`'s κ₀ (§1.11 [M0-D157]).
+    /// §1.10.2's eight sandbox temperatures — T_floor, the Sun-like T_eff and core [M0-D257], T_He, T_C, T_Ne, T_O, T_Si
+    /// (`translate::temp_anchors`) — paired with [`TEMP_KELVIN`]; the species colours come from `elements`; the Glow view's
+    /// emissivity reads `eos`'s κ₀ (§1.11 [M0-D157]).
     pub fn new(
         device: &wgpu::Device,
         state: &State,

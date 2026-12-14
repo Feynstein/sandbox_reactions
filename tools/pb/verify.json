@@ -1254,11 +1254,11 @@
       ]
     },
     "edits": {
-      "desc": "player edits on the GPU, P0 (contract §1.3.2 P0, §1.12, §2.7, §2.9, §3.1; M0-T76): crates/sr-engine/src/step/edit.rs and shaders/edit.wgsl, Step::with_edits and Step::queue_edit; `bash tests/gpu.sh edit physics` — 64 × 64 to 256 × 256 worlds run through P0, P1, P8 and P9 alone, one step after the edits are queued, against the f64 twin of a deposit (Σ ε_th added to, the cold energy following the new Σ and composition, the momentum density unchanged) and of the heat and cool factors: paint (113 cells of a radius-6 brush: Σ + paint_sigma, mixed by mass, momentum bit-identical, E within 2e-5, painted = 113 × paint_sigma), erase (the floor state, hydrogen, at rest; what is outside the brush bit-identical), heat and cool (ε_th × 1.05 / 0.95 within 5e-5, floored at T_floor, vacuum and Σ, momentum untouched), a hot dense C/O cloud (Σ = 300, T = 3e4, cold pressure on) taking the same paint and heat as warm gas (B7), a Sun-like preset dropped on a cell against the scene's own planes (Σ within 1e-6, E within 2e-5, preset_dropped = the cloud's mass within 1e-5, the box grown to it), drops within 40 cells of an edge refused (`presets.no_room`) and drops with room accepted, the box re-fit once by a paint outside it and not by an edit inside it (equal to the oracle), Clear (every cell the floor state, the sinks removed, cleared booked), the queue (edits in order, once, eight at most, bad radius, cell, species and an unbuilt step refused); in every case the state's change in mass and energy equals the booked terms (with P8's) to 1e-6 of the field's total. M0-D101: four cases run whole steps (P0–P9, every switch on, as headless builds them) on worlds loaded from a scene, whose vacuum is the floor state: a paint beside a star's box, a paint into an empty world and a Sun-like preset drop outside the box — every cell finite after 12 more steps, the box holding the edit and its margin from the edit's step, the ledger's mass invariant within G-CONS's 1e-6 of the grid's mass, the energy invariant across the edit's step graded since M0-D109 (§2.9 [M0-D109]): less its twin's (the same scene, nothing queued) within 2e-2 of `edit_potential`, the lead's «Twin-differenced, 2e-2 (Recommended)» — the five whole-step edit cases — and a paint on a dump's Σ = 0 vacuum (made before M0-D101) finite. M0-D110 (§0.5 [M0-D110]): the empty world's paint and a paint into a box of cold gas (an H disk at T_floor, Σ_c 0.005) step on the painted gas's bound — the edit's Δt at or under C / the largest r_h of the brush's f64 deposits within 1e-3, the box's Δt before it over twice that bound, the edit's vacuum_reset ≥ 0 — a paint queued before step 0 likewise (step 0's Δt at or under its bound), and 14 whole steps with nothing queued are bit-identical (planes, Δt_n, Δt_{n+1}, sim time) to a step built without P0's edits. edit-ignored is §5.2's G-TOUCH plant: P0 drops edits on non-vacuum cells; edit-zero-vacuum puts back M0-D101's cause: the scene's vacuum at Σ = 0 and deposit's 0/0 there; edit-no-refresh drops M0-D110's re-reduction (the paint's step back on P9's Δt); edit-potential-unbooked leaves P2's edit chain out (M0-D109: edit_potential never booked); edit-potential-no-self ignores its solve's φ_δ (½ ΔΣ φ_after twice, the edit's self-energy booked twice) M0-D255 (§0.5 [M0-D255]): edits with no step, the paused clock's (`Step::apply_edits`) — a paint lands before any step (the brush's centre + paint_sigma, the box holding it, sim time and steps begun unchanged as bits) and the step after it runs bit for bit as the paint's own step (planes, the Δt record, the ledger's record: painted, tools, edit_potential), Heat held 20 frames lands every frame (none refused for a full queue, ε_th × heat_factor^20 within 1e-3), a Clear empties the world (every cell Σ_floor at rest), the edits wait while a frame is unread and land once it is read back, and behind a step whose P5 carried over (P5 at 8 rounds a submission, scenes/sun_disk.json) `Step::end_carried_step` ends that step as a frame with no new step (sim time and steps begun unchanged as bits) and the paint then lands. edit-paused-queue-kept keeps the queue after the edit pass (walk 1's TW-W6: the ninth frame refused); edit-carried-records-stale leaves the CPU's records stamped for the ended step (the edits never land).",
+      "desc": "player edits on the GPU, P0 (contract §1.3.2 P0, §1.12, §2.7, §2.9, §3.1; M0-T76): crates/sr-engine/src/step/edit.rs and shaders/edit.wgsl, Step::with_edits and Step::queue_edit; `bash tests/gpu.sh edit physics` — 64 × 64 to 256 × 256 worlds run through P0, P1, P8 and P9 alone, one step after the edits are queued, against the f64 twin of a deposit (Σ ε_th added to, the cold energy following the new Σ and composition, the momentum density unchanged) and of the heat and cool factors: paint (113 cells of a radius-6 brush: Σ + paint_sigma, mixed by mass, momentum bit-identical, E within 2e-5, painted = 113 × paint_sigma), erase (the floor state, hydrogen, at rest; what is outside the brush bit-identical), heat and cool (ε_th × 1.05 / 0.95 within 5e-5, floored at T_floor, vacuum and Σ, momentum untouched), a hot dense C/O cloud (Σ = 300, T = 3e4, cold pressure on) taking the same paint and heat as warm gas (B7), a Sun-like preset dropped on a cell against the scene's own planes (Σ within 1e-6, E within 2e-5, preset_dropped = the cloud's mass within 1e-5, the box grown to it), drops within 40 cells of an edge refused (`presets.no_room`) and drops with room accepted, the box re-fit once by a paint outside it and not by an edit inside it (equal to the oracle), Clear (every cell the floor state, the sinks removed, cleared booked), the queue (edits in order, once, eight at most, bad radius, cell, species and an unbuilt step refused); in every case the state's change in mass and energy equals the booked terms (with P8's) to 1e-6 of the field's total. M0-D101: four cases run whole steps (P0–P9, every switch on, as headless builds them) on worlds loaded from a scene, whose vacuum is the floor state: a paint beside a star's box, a paint into an empty world and a Sun-like preset drop outside the box — every cell finite after 12 more steps, the box holding the edit and its margin from the edit's step, the ledger's mass invariant within G-CONS's 1e-6 of the grid's mass, the energy invariant across the edit's step graded since M0-D109 (§2.9 [M0-D109]): less its twin's (the same scene, nothing queued) within 2e-2 of `edit_potential`, the lead's «Twin-differenced, 2e-2 (Recommended)» — the five whole-step edit cases — and a paint on a dump's Σ = 0 vacuum (made before M0-D101) finite. M0-D110 (§0.5 [M0-D110]): the empty world's paint and a paint into a box of cold gas (an H disk at T_floor, Σ_c 0.005) step on the painted gas's bound — the edit's Δt at or under C / the largest r_h of the brush's f64 deposits within 1e-3, the box's Δt before it over twice that bound, the edit's vacuum_reset ≥ 0 — a paint queued before step 0 likewise (step 0's Δt at or under its bound), and 14 whole steps with nothing queued are bit-identical (planes, Δt_n, Δt_{n+1}, sim time) to a step built without P0's edits. edit-ignored is §5.2's G-TOUCH plant: P0 drops edits on non-vacuum cells; edit-zero-vacuum puts back M0-D101's cause: the scene's vacuum at Σ = 0 and deposit's 0/0 there; edit-no-refresh drops M0-D110's re-reduction (the paint's step back on P9's Δt); edit-potential-unbooked leaves P2's edit chain out (M0-D109: edit_potential never booked); edit-potential-no-self ignores its solve's φ_δ (½ ΔΣ φ_after twice, the edit's self-energy booked twice) M0-D255 (§0.5 [M0-D255]): edits with no step, the paused clock's (`Step::apply_edits`) — a paint lands before any step (the brush's centre + paint_sigma, the box holding it, sim time and steps begun unchanged as bits) and the step after it runs bit for bit as the paint's own step (planes, the Δt record, the ledger's record: painted, tools, edit_potential), Heat held 20 frames lands every frame (none refused for a full queue, ε_th × heat_factor^20 within 1e-3), a Clear empties the world (every cell Σ_floor at rest), the edits wait while a frame is unread and land once it is read back, and behind a step whose P5 carried over (P5 at 8 rounds a submission, scenes/sun_disk.json) `Step::end_carried_step` ends that step as a frame with no new step (sim time and steps begun unchanged as bits) and the paint then lands. edit-paused-queue-kept keeps the queue after the edit pass (walk 1's TW-W6: the ninth frame refused); edit-carried-records-stale leaves the CPU's records stamped for the ended step (the edits never land).; M0-D261: a paused drop and its frame with no step (Step::encode_edit_frame) in one encoder read back as no step (none run, nothing advanced, no cut, the sim time and steps begun the last step's as bits) with the dropped state's summary (the cloud's mass; every block's mass the state's own, bit for bit), and an edit after it lands before its readback. Plant edit-frame-waited (the frame with no step waited for like any other) M0-D262 (§0.5): Step::queue_held — paused, Heat and the Brush held 1 s at 60 and at 390 fps (records of 1 and of 60/390 shares) leave ε_th × heat_factor⁶⁰ and Σ + 60 × paint_sigma within 1e-3, a share that is not a held time refused. Plant edit-share-ignored (the factor once per record).",
       "cmd": "bash tests/gpu.sh edit physics",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
-      "expected": 22,
+      "expected": 24,
       "timeout_s": 900,
       "arms_at_once": 1,
       "paths": [
@@ -1278,7 +1278,8 @@
         "tests/plants/edit-potential-unbooked.patch",
         "tests/plants/edit-potential-no-self.patch",
         "tests/plants/edit-paused-queue-kept.patch",
-        "tests/plants/edit-carried-records-stale.patch"
+        "tests/plants/edit-carried-records-stale.patch",
+        "tests/plants/edit-frame-waited.patch"
       ],
       "plants": [
         {
@@ -1308,6 +1309,14 @@
         {
           "id": "edit-carried-records-stale",
           "patch": "tests/plants/edit-carried-records-stale.patch"
+        },
+        {
+          "id": "edit-frame-waited",
+          "patch": "tests/plants/edit-frame-waited.patch"
+        },
+        {
+          "id": "edit-share-ignored",
+          "patch": "tests/plants/edit-share-ignored.patch"
         }
       ]
     },
@@ -2047,11 +2056,11 @@
       ]
     },
     "formats": {
-      "desc": "number formats (contract §4.12, M0-T75): crates/sr-app/src/format.rs — mass (3 significant digits, units.suns), temperature (grouping below 10^6 K, then million, then billion), age and rate (the largest unit whose value is >= 1, 365.25 days a year), speeds (rungs as written, the actual at 2 significant digits, Max as time.rung_max), inspector numbers (3 significant digits, scientific below 0.001 and from 100,000), mix percentages, integers for fps and steps, each through the string table's templates; every example §4.12 gives byte-identical and each boundary judged after rounding (999,999 K is 1.00 million K). The bin's own unit tests, `format::` (sr-app is bin-only, so cpu.sh's --bin mode). Plant format-grouping (no thousands separator).",
+      "desc": "number formats (contract §4.12, M0-T75): crates/sr-app/src/format.rs — mass (3 significant digits, units.suns), temperature (grouping below 10^6 K, then million, then billion), age and rate (the largest unit whose value is >= 1, 365.25 days a year), speeds (rungs as written, the actual at 2 significant digits, Max as time.rung_max), inspector numbers (3 significant digits, scientific below 0.001 and from 100,000), mix percentages, integers for fps and steps, each through the string table's templates; every example §4.12 gives byte-identical and each boundary judged after rounding (999,999 K is 1.00 million K). The bin's own unit tests, `format::` (sr-app is bin-only, so cpu.sh's --bin mode). Plant format-grouping (no thousands separator). [M0-D257] A reading (the star's surface and core, the inspector) above T_Si's 3.3e9 K is units.kelvin_over, «over 3.3 billion K»; at the cap and under it the temperature; a setting never capped. Plant reading-uncapped: the cap removed.",
       "cmd": "bash tests/cpu.sh sr-app --bin format",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
-      "expected": 17,
+      "expected": 18,
       "timeout_s": 900,
       "arms_at_once": 1,
       "paths": [
@@ -2064,12 +2073,17 @@
         ".cargo/**",
         "tests/cargo.sh",
         "tests/cpu.sh",
-        "tests/plants/format-*.patch"
+        "tests/plants/format-*.patch",
+        "tests/plants/reading-uncapped.patch"
       ],
       "plants": [
         {
           "id": "format-grouping",
           "patch": "tests/plants/format-grouping.patch"
+        },
+        {
+          "id": "reading-uncapped",
+          "patch": "tests/plants/reading-uncapped.patch"
         }
       ]
     },
@@ -3119,11 +3133,11 @@
       ]
     },
     "calibrate_order": {
-      "desc": "`calibrate` items 5–6, the order and the presets' lives (contract §2.11 items 5–7, §1.8.2, §1.10.1, §3.3, §6.4; M0-T70), no GPU and no life run — every preset life a stub: `check_order` passes a table in order (the ratio 1.4 and 2.0 inside) and refuses each inequality with its own message and exit 6 — m_ign < m_ch, m_ch < m_up, m_up < m_bh, m_ch < m_tov (ties included), m_tov/m_ch outside [1.4, 2.0] (1.39, 2.01, 1.0001), sigma_bh under ns_sigma_max_sb — and `check_speed` refuses a gas speed whose double reaches c_sb; `measure_presets` asks 1, 15 and 40 Suns at MassScale::to_sb of the four anchors (sun, massive, giant in order, each inside its band), takes life_sun_sb from the first frame of the white-dwarf stage the life ends in (the last one shown, never a transient bounce's before the main sequence; M0-D61), top_rung from it ÷ 10 to two significant digits (423 → 42, 1,260 → 130, 9,990 → 1,000, 56 → 5.6, 98,700 → 9,900) and t_eff_sun_sb from the L and R at X_H,c 0.35, builds stage_durations_sb as one pair a life per stage with the remnant stages left out wherever they come (a transient white_dwarf or failed_star books none), and keeps the largest gas speed; a preset that ends as another ending, a T_eff over T_H or under T_floor, a Sun that never burned down to 0.35 and a Sun with no white dwarf are exit 6 and the following lives are not run; through `run_with`, a file out of order (m_ign over m_ch) is exit 6 on K9 with no GPU, no life and nothing written, a file without the four anchors cannot place the presets (exit 6), `--only render_reserve_ms` is exit 4 naming `--measure-ui`, a re-run of m_ch_sb keeps render_reserve_ms and the file's other items, and a file's max_gas_speed of 100 against c_sb 200 is exit 6 with nothing written. Plant calibrate-order-skip: the m_tov/m_ch band left unchecked. Plant calibrate-first-white-dwarf: life_sun_sb read from the first white_dwarf shown again. [M0-D94] the shipped c_sb clears the 20 M₀ life's fastest gas measured on the RTX 4090 (100.97 by a sink, 100.10 in the ejecta) that c_sb 200 refuses, half the shipped c_sb is refused, and a_r c_sb holds [M0-D50]'s 8 × 10⁻³; plant `light-speed-200` (§2.7's a_r 4 × 10⁻⁵, c_sb 200).",
+      "desc": "`calibrate` items 5–6, the order and the presets' lives (contract §2.11 items 5–7, §1.8.2, §1.10.1, §3.3, §6.4; M0-T70), no GPU and no life run — every preset life a stub: `check_order` passes a table in order (the ratio 1.4 and 2.0 inside) and refuses each inequality with its own message and exit 6 — m_ign < m_ch, m_ch < m_up, m_up < m_bh, m_ch < m_tov (ties included), m_tov/m_ch outside [1.4, 2.0] (1.39, 2.01, 1.0001), sigma_bh under ns_sigma_max_sb — and `check_speed` refuses a gas speed whose double reaches c_sb; `measure_presets` asks 1, 15 and 40 Suns at MassScale::to_sb of the four anchors (sun, massive, giant in order, each inside its band), takes life_sun_sb from the first frame of the white-dwarf stage the life ends in (the last one shown, never a transient bounce's before the main sequence; M0-D61), top_rung from it ÷ 10 to two significant digits (423 → 42, 1,260 → 130, 9,990 → 1,000, 56 → 5.6, 98,700 → 9,900) and t_eff_sun_sb from the L and R at X_H,c 0.35, builds stage_durations_sb as one pair a life per stage with the remnant stages left out wherever they come (a transient white_dwarf or failed_star books none), and keeps the largest gas speed; a preset that ends as another ending, a T_eff over T_H or under T_floor, a Sun that never burned down to 0.35 and a Sun with no white dwarf are exit 6 and the following lives are not run; through `run_with`, a file out of order (m_ign over m_ch) is exit 6 on K9 with no GPU, no life and nothing written, a file without the four anchors cannot place the presets (exit 6), `--only render_reserve_ms` is exit 4 naming `--measure-ui`, a re-run of m_ch_sb keeps render_reserve_ms and the file's other items, and a file's max_gas_speed of 100 against c_sb 200 is exit 6 with nothing written. Plant calibrate-order-skip: the m_tov/m_ch band left unchecked. Plant calibrate-first-white-dwarf: life_sun_sb read from the first white_dwarf shown again. [M0-D94] the shipped c_sb clears the 20 M₀ life's fastest gas measured on the RTX 4090 (100.97 by a sink, 100.10 in the ejecta) that c_sb 200 refuses, half the shipped c_sb is refused, and a_r c_sb holds [M0-D50]'s 8 × 10⁻³; plant `light-speed-200` (§2.7's a_r 4 × 10⁻⁵, c_sb 200). [M0-D257] t_core_sun_sb: the Sun-like's T_c at X_H,c 0.35 from the presets' lives, and `--only t_core_sun_sb`'s measure alone (`measure_sun_core`) — kept between T_eff and T_He, refused when never reached, off the scale or not a number. [M0-D260] an `--only` run writes the base file's kept items back byte for byte (M0-D162's 11.544176535966779 and the four M0-D257 measured, read with the standard library as `Calibration::parse` does); plant `calibrate-base-best-effort` (`base_of` on serde_json's best-effort floats).",
       "cmd": "bash tests/gpu.sh calibrate_order",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
-      "expected": 13,
+      "expected": 15,
       "timeout_s": 900,
       "arms_at_once": 1,
       "paths": [
@@ -3139,7 +3153,8 @@
         "tests/cargo.sh",
         "tests/plants/calibrate-order-skip.patch",
         "tests/plants/calibrate-first-white-dwarf.patch",
-        "tests/plants/light-speed-200.patch"
+        "tests/plants/light-speed-200.patch",
+        "tests/plants/calibrate-base-best-effort.patch"
       ],
       "plants": [
         {
@@ -3153,15 +3168,19 @@
         {
           "id": "light-speed-200",
           "patch": "tests/plants/light-speed-200.patch"
+        },
+        {
+          "id": "calibrate-base-best-effort",
+          "patch": "tests/plants/calibrate-base-best-effort.patch"
         }
       ]
     },
     "readouts": {
-      "desc": "G-READ, the real-equivalent translations (contract §1.10.1–§1.10.3, §5.4; M0-T69), no GPU: mass → Suns and temperature → kelvins, piecewise log-linear (ln y straight in ln x) through the contract's anchors on the test calibration and the shipped physics.json — both maps strictly increasing over their whole range (temperature from T_floor up, 10 K at and below it), each anchor exact to 10⁻⁹ relative and its inverse exact, a midpoint case per segment (the geometric mean of the real ends, not the linear mean), the end segments extended (mass below M_ign and above M_BH, the O–Si segment above T_Si), the presets 1, 15 and 40 Suns read 1.00, 15.0 and 40.0 as the inverse translation of them and the Sun by hand, the Sun-like surface at t_eff_sun_sb through L = 2πRσT⁴ (σ = a_r c_sb / 4) reading 5,772 K within 1 %, a non-monotonic or non-positive anchor set refused; assets/calibration.json (once M0-V9 writes it) read for its presets and T_eff — NOT PROVEN against a real calibration until then. Plant anchor-reverse: the 8 and 25 Suns anchors swapped (the map refused, the cases that build it red).",
+      "desc": "G-READ, the real-equivalent translations (contract §1.10.1–§1.10.3, §5.4; M0-T69), no GPU: mass → Suns and temperature → kelvins, piecewise log-linear (ln y straight in ln x) through the contract's anchors on the test calibration and the shipped physics.json — both maps strictly increasing over their whole range (temperature from T_floor up, 10 K at and below it), each anchor exact to 10⁻⁹ relative and its inverse exact, a midpoint case per segment (the geometric mean of the real ends, not the linear mean), the end segments extended (mass below M_ign and above M_BH, the O–Si segment above T_Si), the presets 1, 15 and 40 Suns read 1.00, 15.0 and 40.0 as the inverse translation of them and the Sun by hand, the Sun-like surface at t_eff_sun_sb through L = 2πRσT⁴ (σ = a_r c_sb / 4) reading 5,772 K within 1 %, a non-monotonic or non-positive anchor set refused; assets/calibration.json (once M0-V9 writes it) read for its presets and T_eff — NOT PROVEN against a real calibration until then. Plant anchor-reverse: the 8 and 25 Suns anchors swapped (the map refused, the cases that build it red). [M0-D257] The eight temperature anchors take the Sun-like core at X_H,c = 0.35 (`t_core_sun_sb`) for «the Sun's centre» in T_H's place: it reads 1.571e7 K and inverts there, T_H reads cooler on the T_eff–core segment by hand, a core at T_He refused; T_Si reads the readouts' cap 3.3e9 K exactly, just over it above, just under it below (the cap's text is scope formats); the real file's core reads 1.571e7 K. Plant core-anchor-t-h: the anchor back on T_H.",
       "cmd": "bash tests/gpu.sh readouts",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
-      "expected": 9,
+      "expected": 11,
       "timeout_s": 900,
       "arms_at_once": 1,
       "paths": [
@@ -3175,12 +3194,17 @@
         "rust-toolchain.toml",
         ".cargo/**",
         "tests/cargo.sh",
-        "tests/plants/anchor-reverse.patch"
+        "tests/plants/anchor-reverse.patch",
+        "tests/plants/core-anchor-t-h.patch"
       ],
       "plants": [
         {
           "id": "anchor-reverse",
           "patch": "tests/plants/anchor-reverse.patch"
+        },
+        {
+          "id": "core-anchor-t-h",
+          "patch": "tests/plants/core-anchor-t-h.patch"
         }
       ]
     },
@@ -3471,11 +3495,11 @@
       ]
     },
     "ui_tools": {
-      "desc": "the left panel's tools (contract §1.5, §1.12, §4.1, §4.2, §4.4, §4.10; M0-T89): crates/sr-app/src/ui/left.rs - Brush, Eraser, Heat and Cool (one selected, B E H C), the brush size slider 1-40 from 8 with [ and ] by 2 and stopping at both ends, the nine paintable elements in the registry's order with their §1.5 swatches and Hydrogen first, neutron matter never listed nor selectable, and the edit one frame of the held button queues (one per frame, with the radius and the species of that frame, each tool its own edit), the pointer mapped to a cell and the brush disk's outline following it. The bin's own unit tests, `ui::left::tools_tests` (cpu.sh's --bin mode); M0-T91 added the views' cases to it (6). The plan spells the scope `ui-tools`; R17 makes it `ui_tools`. Plant tools-lists-neutron (the element list holds every species).",
+      "desc": "the left panel's tools (contract §1.5, §1.12, §4.1, §4.2, §4.4, §4.10; M0-T89): crates/sr-app/src/ui/left.rs - Brush, Eraser, Heat and Cool (one selected, B E H C), the brush size slider 1-40 from 8 with [ and ] by 2 and stopping at both ends, the nine paintable elements in the registry's order with their §1.5 swatches and Hydrogen first, neutron matter never listed nor selectable, and the edit one frame of the held button queues (one per frame, with the radius and the species of that frame, each tool its own edit), the pointer mapped to a cell and the brush disk's outline following it. The bin's own unit tests, `ui::left::tools_tests` (cpu.sh's --bin mode); M0-T91 added the views' cases to it (6). The plan spells the scope `ui-tools`; R17 makes it `ui_tools`. Plant tools-lists-neutron (the element list holds every species). M0-D262 (§0.5): `Hold`, a held tool's strength per second held — a 1-s hold is 60 shares within one frame's at 30, 60, 144 and 390 fps, a 0.25-s tap the same at 60 and 390, a press's first frame one share, a stall counted at HOLD_STALL_S, a refused share owed to the next frame, a release ending the press (2 cases). Plant tools-hold-per-frame (one share per frame drawn).",
       "cmd": "bash tests/cpu.sh sr-app --bin ui::left::tools_tests",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
-      "expected": 18,
+      "expected": 20,
       "timeout_s": 900,
       "arms_at_once": 1,
       "paths": [
@@ -3498,6 +3522,10 @@
         {
           "id": "tools-lists-neutron",
           "patch": "tests/plants/tools-lists-neutron.patch"
+        },
+        {
+          "id": "tools-hold-per-frame",
+          "patch": "tests/plants/tools-hold-per-frame.patch"
         }
       ]
     },
@@ -3566,11 +3594,11 @@
       ]
     },
     "ui_star": {
-      "desc": "the right panel's star readout and the selection (contract §1.9.5, §1.9.6, §4.1, §4.2, §4.6, §4.10, §4.12; M0-T92): crates/sr-app/src/ui/right.rs - the stage label (the Supergiant rows at M >= M_up, the other rows unchanged), star.mass, star.fate or star.ending once a remnant holds (the ending replacing the fate, a close call naming both), star.age, star.rate (hidden while paused), star.surface and star.core, each line byte-exact on synthetic objects; star.none with no object and star.select_hint with several; the selection kept by the tracker's id (the heaviest by default, the object under a right click, empty space leaving it, a list that shifts under it, a new world emptying it) on synthetic block summaries through the real Tracker, stages and age clock. The bin's own unit tests, `ui::right::star_tests` (cpu.sh's --bin mode). The right click on the window and the panel drawn are `capture`'s `actions` (the select action). The plan spells the scope `ui-star`; R17 makes it `ui_star`. Plant star-rate-while-paused (the rate shown while paused).",
+      "desc": "the right panel's star readout and the selection (contract §1.9.5, §1.9.6, §4.1, §4.2, §4.6, §4.10, §4.12; M0-T92): crates/sr-app/src/ui/right.rs - the stage label (the Supergiant rows at M >= M_up, the other rows unchanged), star.mass, star.fate or star.ending once a remnant holds (the ending replacing the fate, a close call naming both), star.age, star.rate (hidden while paused), star.surface and star.core, each line byte-exact on synthetic objects; star.none with no object and star.select_hint with several; the selection kept by the tracker's id (the heaviest by default, the object under a right click, empty space leaving it, a list that shifts under it, a new world emptying it) on synthetic block summaries through the real Tracker, stages and age clock. The bin's own unit tests, `ui::right::star_tests` (cpu.sh's --bin mode). The right click on the window and the panel drawn are `capture`'s `actions` (the select action). The plan spells the scope `ui-star`; R17 makes it `ui_star`. Plant star-rate-while-paused (the rate shown while paused). M0-D261: the paused clock's edits frame with no step through ui::banner::Frames — a drop reads its stage, mass and fate in that frame as the next step would, at age 0; frames of edits interleaved with steps leave the stage hold, the age and the powers a twin fed the steps alone has, a paint moving the mass alone; a Clear reads star.none and its edits frame keeps it, no sim time passed. Plant star-paused-edit-unread (the edits frame read by no observer)",
       "cmd": "bash tests/cpu.sh sr-app --bin ui::right::star_tests",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
-      "expected": 14,
+      "expected": 17,
       "timeout_s": 900,
       "arms_at_once": 1,
       "paths": [
@@ -3594,15 +3622,19 @@
         {
           "id": "star-rate-while-paused",
           "patch": "tests/plants/star-rate-while-paused.patch"
+        },
+        {
+          "id": "star-paused-edit-unread",
+          "patch": "tests/plants/star-paused-edit-unread.patch"
         }
       ]
     },
     "ui_legend": {
-      "desc": "the live legend under the world (contract §4.1's legend.* keys, §4.2's Centre, §4.11's legend row, §4.12's ticks [M0-R12]; M0-T128): crates/sr-app/src/ui/legend.rs - the active view's legend as a view model, no GPU and no window: the six `legend.*` texts as the string table holds them; the ticks at every power of ten inside the shown range, placed by log T (1,000 K two ninths of the way along 10 K - 10 billion K, never linearly), both ends when fewer than two fall inside, a label that would overlap its left neighbour left out and its tick kept, the first and last labels kept inside the bar, the labels in the units without trailing zeros (\"1 million K\", \"1e-6\", \"0.001\"); the marks - S at its place in Glow only with `legend.white`, the hovered cell's value at its place on the view's range with `legend.cursor`, none over vacuum, off the world or in Element; the Glow bar's colours against the CPU formula written out directly (the exact dimming and the blackbody, not their tables) at S = 3,000 K, 10^6 K and 10^9 K within 2 levels, dimmed by a higher S; the Heat and Density bars the maps whatever the range; Element's ten swatches with their names; and the layout at the default window (the centre area 1240 x 872: the world at s = 2, the legend 8 px under it as wide, the hint under that, all inside) and the scale giving way when they would not fit. The bin's own unit tests, `ui::legend::legend_tests` (cpu.sh's --bin mode). NOT PROVEN by a case: the egui drawing of the strip (the capture's shots, M0-TV3). Plants legend-ticks-linear (ticks placed linearly in T) and legend-label-over-title (a mark's label placed without the title in the overlap test, M0-D135) and legend-notices-stack (the refusal placed under the hint, not in its place, M0-D136). The hint and the refusal together: one line in the hint slot, clear of the legend, inside the slot (M0-D136). The Glow pick (§4.2 [M0-T132]): `glow_pick` is the bar's own logarithmic scale inverted (1,000 K two ninths along, the ends exact, each tick picking its decade), round-trips with the S mark `legend` stands within 1e-9 of a decade both ways, clamps outside 0 - 1 and refuses a non-number, and the pick area is the bar and the mark row over it. NOT PROVEN by a case: the egui path (the press and the drag on the bar, the pointing hand, S following in the slider and the world - the lead's window, M0-T132 Verify 3). Plant legend-pick-linear (the pick linear in T). The top row (M0-D250): the 10 px triangles hang in the title's row, so the title steps right of a triangle that would cover it and every label keeps clear of every triangle (`title_left`, `mark_label_lefts`, `top_row`), the cursor and S swept over the whole bar at the strip widths 1,200 and 800 with no triangle over the title's or a label's box; the title keeps its place when none is near. Plant legend-title-under-triangle (the title never yielding). NOT PROVEN by a case: the one-frame click on the Glow bar and the world's brush (`clicked` beside the held press), the window's - M0-D250 Verify 3.",
+      "desc": "the live legend under the world (contract §4.1's legend.* keys, §4.2's Centre, §4.11's legend row, §4.12's ticks [M0-R12]; M0-T128): crates/sr-app/src/ui/legend.rs - the active view's legend as a view model, no GPU and no window: the six `legend.*` texts as the string table holds them; the ticks at every power of ten inside the shown range, placed by log T (1,000 K two ninths of the way along 10 K - 10 billion K, never linearly), both ends when fewer than two fall inside, a label that would overlap its left neighbour left out and its tick kept, the first and last labels kept inside the bar, the labels in the units without trailing zeros (\"1 million K\", \"1e-6\", \"0.001\"); the marks - S at its place in Glow only with `legend.white`, the hovered cell's value at its place on the view's range with `legend.cursor`, none over vacuum, off the world or in Element; the Glow bar's colours against the CPU formula written out directly (the exact dimming and the blackbody, not their tables) at S = 3,000 K, 10^6 K and 10^9 K within 2 levels, dimmed by a higher S; the Heat and Density bars the maps whatever the range; Element's ten swatches with their names; and the layout at the default window (the centre area 1240 x 872: the world at s = 1, the legend 2 px under it as wide (M0-D263; 8 px before), the hint under that, all inside) and the scale giving way when they would not fit. The bin's own unit tests, `ui::legend::legend_tests` (cpu.sh's --bin mode). NOT PROVEN by a case: the egui drawing of the strip (the capture's shots, M0-TV3). Plants legend-ticks-linear (ticks placed linearly in T) and legend-label-over-title (a mark's label placed without the title in the overlap test, M0-D135) and legend-notices-stack (the refusal placed under the hint, not in its place, M0-D136). The hint and the refusal together: one line in the hint slot, clear of the legend, inside the slot (M0-D136). The Glow pick (§4.2 [M0-T132]): `glow_pick` is the bar's own logarithmic scale inverted (1,000 K two ninths along, the ends exact, each tick picking its decade), round-trips with the S mark `legend` stands within 1e-9 of a decade both ways, clamps outside 0 - 1 and refuses a non-number, and the pick area is the bar and the mark row over it. NOT PROVEN by a case: the egui path (the press and the drag on the bar, the pointing hand, S following in the slider and the world - the lead's window, M0-T132 Verify 3). Plant legend-pick-linear (the pick linear in T). The text row (M0-D263, after M0-D250): fixed places - the title at the strip's left edge, S's label 16 px after it, the cursor's in a slot sized for the widest it reads at the right end (`text_places`, `top_row`) - each at one x over a sweep of the cursor and S across the whole bar at the strip widths 1,200 and 800, and the cursor's in Heat and Density; the triangles hang in a mark row of their own under the text row, so no triangle meets the title's or a label's box anywhere on the bar; with egui's real 12 px font every title, S label and cursor label has its ink inside the 14 px text row, the title's ink clears the world, the tick labels' clears the hint line's; the strip 50 px from 2 px under the world (72 px under it in all, as before). Plants legend-title-under-triangle (the mark row back in the text row), legend-label-follows-mark (the cursor's label right of its triangle, M0-D250's place) and legend-label-over-title re-cut (S's slot placed without the title). NOT PROVEN by a case: the one-frame click on the Glow bar and the world's brush (`clicked` beside the held press), the window's - M0-D250 Verify 3.",
       "cmd": "bash tests/cpu.sh sr-app --bin ui::legend::legend_tests",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
-      "expected": 27,
+      "expected": 28,
       "timeout_s": 900,
       "arms_at_once": 1,
       "paths": [
@@ -3642,6 +3674,10 @@
         {
           "id": "legend-title-under-triangle",
           "patch": "tests/plants/legend-title-under-triangle.patch"
+        },
+        {
+          "id": "legend-label-follows-mark",
+          "patch": "tests/plants/legend-label-follows-mark.patch"
         }
       ]
     },

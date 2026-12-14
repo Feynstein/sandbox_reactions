@@ -1,0 +1,11 @@
+--- a/crates/sr-app/src/ui/banner.rs
++++ b/crates/sr-app/src/ui/banner.rs
+@@ -232,7 +232,7 @@
+             self.watched = world;
+         }
+         if sent == Sent::Edits {
+-            self.stars.refresh(&frame.summary);
++            // Planted: the edits' frame read by no observer — the readout catches up at the next step (M0-D261's plant).
+             return;
+         }
+         // A forced frame runs with the slow-down off (`frame`), so the latch never cut it.

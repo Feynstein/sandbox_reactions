@@ -105,8 +105,8 @@ pub fn view(star: Option<&Facts>, objects: usize, paused: bool) -> StarPanel {
     if let Some(rate) = star.rate.filter(|_| !paused) {
         lines.push(fill("star.rate", &[("rate", &format::rate(rate))]));
     }
-    lines.push(fill("star.surface", &[("temperature", &format::temperature(star.surface_kelvin))]));
-    lines.push(fill("star.core", &[("temperature", &format::temperature(star.core_kelvin))]));
+    lines.push(fill("star.surface", &[("temperature", &format::reading(star.surface_kelvin))]));
+    lines.push(fill("star.core", &[("temperature", &format::reading(star.core_kelvin))]));
     let note = (objects > 1).then(|| strings::get("star.select_hint").to_string());
     StarPanel { heading, lines, note }
 }
@@ -188,6 +188,20 @@ impl Stars {
                 }
             }
         }
+        if self.selected.is_some_and(|id| !objects.iter().any(|o| o.id == id)) {
+            self.selected = None;
+        }
+    }
+
+    /// A frame with no step in (§0.5 [M0-D261], the paused clock's edit frame): the objects of the edited state —
+    /// their mass, centre, radius and centre cell, so the fate the mass points to — each keeping the powers its id had
+    /// ([`Tracker::refresh`]). No time passed, so nothing that counts time moves: the stages and their 3-result hold, the
+    /// ages, the remnant holds and the sim time stay as the last frame left them; an object new to this frame is the cold
+    /// cloud it begins as, at age 0, until a step. What an edit took away goes with its object, as on any frame.
+    pub fn refresh(&mut self, summary: &BlockSummary) {
+        let objects = self.tracker.refresh(&report(summary, self.world_width, 0.0)).to_vec();
+        self.remnants.retain(|id, _| objects.iter().any(|o| o.id == *id));
+        self.collapse_mass.retain(|id, _| objects.iter().any(|o| o.id == *id));
         if self.selected.is_some_and(|id| !objects.iter().any(|o| o.id == id)) {
             self.selected = None;
         }
@@ -395,7 +409,10 @@ impl Asker {
 #[cfg(test)]
 mod star_tests {
     use super::*;
-    use sr_engine::summary::Block;
+    use crate::ui::banner::Frames;
+    use sr_engine::step::latch::FrameReport;
+    use sr_engine::summary::{Block, Frame};
+    use sr_physics::time::TimeControl;
     use sr_physics::calibration;
     use sr_physics::observe::ending::Fate;
 
@@ -664,6 +681,89 @@ mod star_tests {
         assert!(panel.lines.iter().any(|l| l.starts_with("Age: ")), "{panel:?}");
         assert_eq!(panel.note, None);
         assert_eq!(stars.remnant_centres(), Vec::<[f64; 2]>::new(), "a main-sequence star has no ring (ui::remnant)");
+    }
+
+    // M0-D261 (§0.5 [M0-D261]) — paused, the edits' frame with no step reaches the star readout through ui::banner::Frames:
+    // walk 2 dropped a Sun-like while paused and read «No star yet» beside the cloud until a Step (reports/walk2.md TW2-W3).
+
+    /// A frame read back through `Frames` (ui::banner), as the window routes it: the summary of `held`, `steps` begun by
+    /// `sim_time`; `edits` the paused clock's frame with no step (`Step::encode_edit_frame`), else one step's.
+    fn through(frames: &mut Frames, time: &mut TimeControl, edits: bool, (steps, sim_time): (u64, f64), held: &[(u32, u32, f32)]) {
+        if edits {
+            frames.submitted_edits();
+        } else {
+            frames.submitted(false);
+        }
+        let (steps_run, advanced) = if edits { (0, 0.0) } else { (1, 0.1) };
+        let report = FrameReport { steps_run, advanced, sim_time, dt: 0.1, dt_next: 0.1, steps, latch_fired: None, carried: false, cost: None };
+        frames.read_back(time, &Frame { report, summary: summary(held) }, steps as f64 / 60.0);
+    }
+
+    fn frames() -> (Frames, TimeControl) {
+        (Frames::new(&Physics::shipped().unwrap(), &shipped(), 600).unwrap(), TimeControl::new(None, None).unwrap())
+    }
+
+    /// Paused, a dropped cloud reads in its edits' frame — no step, the step count and sim time the last step's — as the
+    /// step after it would first read it: the cold cloud, its mass and its fate, at age 0.
+    #[test]
+    fn a_paused_drop_reads_its_mass_in_the_edits_frame_with_no_step() {
+        let (mut frames, mut time) = frames();
+        through(&mut frames, &mut time, false, (848, 84.8), &[]);
+        assert_eq!(frames.stars().panel(0.0, true).note.as_deref(), Some("No star yet. Paint gas or drop a star."));
+        through(&mut frames, &mut time, true, (848, 84.8), &[(0, 0, 3000.0)]);
+        let paused = frames.stars().panel(0.0, true);
+        assert_eq!(paused.note, None, "the dropped cloud is read before any step: {paused:?}");
+        let mut stepped = stars();
+        stepped.update(&summary(&[(0, 0, 3000.0)]), At { step: 849, sim_time: 84.9 }, 0.0);
+        let want = stepped.panel(0.0, true);
+        assert_eq!(paused.lines[..3], want.lines[..3], "the stage, the mass and the fate the step would first read");
+        assert!(paused.lines[1].starts_with("Mass: "), "{paused:?}");
+        let facts = frames.stars().facts(0.0).unwrap();
+        assert_eq!((facts.stage, facts.age_years), (Stage::Cloud, 0.0), "the cold cloud it begins as, at age 0");
+        assert_eq!(frames.stars().last_sim, 84.8, "no sim time passed");
+    }
+
+    /// Paused, an edit's frame moves nothing that counts time: interleaved with a star's steps, frames of edits that change
+    /// nothing leave its stage (the raw result, its streak and the shown stage — the 3-result hold), its age and its powers
+    /// as a twin fed the steps alone has them; one that adds mass changes the mass alone.
+    #[test]
+    fn a_paused_edit_moves_no_stage_hold_age_or_power() {
+        let (mut frames, mut time) = frames();
+        let mut twin = stars();
+        let star = [(0, 0, 3000.0)];
+        for n in 1..=5 {
+            through(&mut frames, &mut time, false, (n, 0.1 * n as f64), &star);
+            frame(&mut twin, n, &star);
+            for _ in 0..4 {
+                through(&mut frames, &mut time, true, (n, 0.1 * n as f64), &star);
+            }
+            let id = twin.tracker.objects()[0].id;
+            let s = frames.stars();
+            assert_eq!(s.stages.stage(id), twin.stages.stage(id), "frame {n}: the stage, its streak and the shown one");
+            assert_eq!(s.facts(n as f64 / 60.0), twin.facts(n as f64 / 60.0), "frame {n}: age, rate, surface and the rest");
+        }
+        let before = frames.stars().facts(1.0).unwrap();
+        through(&mut frames, &mut time, true, (5, 0.5), &[(0, 0, 3600.0)]);
+        let after = frames.stars().facts(1.0).unwrap();
+        assert!(after.mass_suns > before.mass_suns, "the painted mass reads at once: {} → {}", before.mass_suns, after.mass_suns);
+        assert_eq!(Facts { mass_suns: before.mass_suns, readout: before.readout, ..after }, before, "the mass alone moved");
+    }
+
+    /// Paused, Clear reads «No star yet» at once and its edits' frame keeps it so — the new world's first frame, with no step,
+    /// the sim time unchanged.
+    #[test]
+    fn a_paused_clear_reads_no_star_yet_with_no_step() {
+        let (mut frames, mut time) = frames();
+        for n in 1..=4 {
+            through(&mut frames, &mut time, false, (n, 0.1 * n as f64), &[(0, 0, 3000.0)]);
+        }
+        assert_eq!(frames.stars().count(), 1);
+        frames.clear();
+        let none = Some("No star yet. Paint gas or drop a star.");
+        assert_eq!(frames.stars().panel(0.0, true).note.as_deref(), none, "at the Clear");
+        through(&mut frames, &mut time, true, (4, 0.4), &[]);
+        assert_eq!(frames.stars().panel(0.0, true).note.as_deref(), none, "after its edits' frame");
+        assert_eq!((frames.stars().count(), frames.stars().last_sim), (0, 0.4), "no object, no sim time passed");
     }
 }
 

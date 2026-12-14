@@ -5,6 +5,7 @@ PLAYBOOK annex §A.3. Python 3.9+, standard library only, Windows and POSIX.
 
     launch.py start [service...] [--asked]  spawn, record {pid, start_time, cmd}, wait for ready
     launch.py stop  [service...]            signal ONLY pids recorded here whose start time still matches
+    launch.py stop  [service...] --same-run only the entries `start` recorded under this $PB_RUN
     launch.py status                        one line per service
     launch.py smoke [--deadline <s>]        start -> ready -> stop -> counts line -> verdict
     launch.py list | selftest
@@ -29,6 +30,14 @@ refusal, and that instance is left running and recorded — a smoke never stops 
 Two runs at once never drop each other's records: every write re-reads the pid file under its lock
 (`<pid_file>.lock`, flock on POSIX, msvcrt on Windows; held over LOCK_WAIT_S, a refusal naming it)
 and changes only the entries this run set, changed or dropped since it last read them.
+The lock stays, empty, beside the pid file: the annex's `.gitignore` teaches its line, `tools/pb/.launch.pid.json.lock`.
+A RUN'S OWN STACK. `start` records `$PB_RUN` (the runner sets it, one token per command it starts) as
+the entry's `run`; `stop --same-run` stops only an entry whose `run` is the caller's `$PB_RUN` — a
+scope's teardown, run after the runner killed a command at its timeout: the service, in its own process
+group, outlives the command's tree (on Windows its parent `launch.py start` has exited, so `taskkill /T`
+never reaches it). A stack another run or the lead started is left alone, an entry recorded with no
+`run` (an older record) included, and `--same-run` with no `$PB_RUN` is refused. `stop` without the
+flag stops every entry it names, as before.
 `stop` waits its 5 s grace only for a process the polite stop REACHED: `terminate` says whether it
 was delivered (on Windows taskkill's exit code, never its words), and a refused one — a windowless
 process has no window to close — is killed at once if it is still ours, never waited on.
@@ -86,6 +95,7 @@ MANIFEST = Path(__file__).resolve().with_name('launch.json')
 RUNNER = 'tools/pb/verify.json'  # under the root: the `logs_dir` a manifest naming none takes
 ENVVAR = re.compile(r'\$\{([A-Za-z_][A-Za-z0-9_]*)(?::-([^}]*))?\}')
 REPLACE_TRIES, REPLACE_WAIT_S = 6, 0.05  # a held pid file: the wait doubles 0.05 -> 0.8 s, 1.55 s in all (plan.py's)
+RUN_ENV = 'PB_RUN'  # the run token the runner hands each command: `start` records it, `stop --same-run` matches it
 GRACE_S = 5  # `stop`'s wait on a process the polite stop reached, before the kill
 LOCK_WAIT_S = 30  # the records' lock, held by another launch.py for one read and one write: a bounded wait, then a verdict
 PROC = Path('/proc/self/stat').is_file()  # Linux; a box without it (macOS, BSD) reads ps
@@ -632,6 +642,8 @@ def start_one(ctx, name, asked, deadline=None):
         entry['xvfb'] = {'pid': xproc.pid, 'start_time': start_time(xproc.pid), 'display': display}
     if port:
         entry['port'] = port
+    if os.environ.get(RUN_ENV):
+        entry['run'] = os.environ[RUN_ENV]
     ctx.pids[name] = entry
     recorded = False
     try:
@@ -764,9 +776,17 @@ def cmd_start(args):
 
 def cmd_stop(args):
     ctx = Context(args)
+    run = os.environ.get(RUN_ENV)
+    if args.same_run and not run:
+        return finish(args, {'services': 0, 'stopped': 0},
+                      reason='--same-run with no $%s: whose stack is unknown, so nothing is stopped' % RUN_ENV)
     names, unknown = ctx.names(args.services)
     lines, failures = [], ['unknown service %r' % n for n in unknown]
     for name in names:
+        entry = ctx.pids.get(name)
+        if args.same_run and entry and entry.get('run') != run:
+            lines.append('%s: pid %s not started under this run - left alone' % (name, entry.get('pid')))
+            continue
         ok, message = stop_one(ctx, name)
         lines.append(message)
         if not ok:
@@ -894,7 +914,8 @@ sys.exit(tool.main(sys.argv[5:]))
 # The stop's grace (L-69, L-70): end() of the tool at <argv 1> on a fresh sleeper of its own, its polite
 # stop answered four ways — the real one, delivered (the sleeper then ends on its own, as a window
 # closing would), refused with the pid still ours, refused with the pid gone in between. The grace is
-# scaled to 2 s here; the cases count the calls and read the seconds against it. Prints one JSON object.
+# scaled to 2 s here; the cases count the calls and read the seconds against it, and `signalled`, the seconds
+# spent inside the real signals (a taskkill run on Windows). Prints one JSON object.
 STOPS = '''import importlib.util, json, os, subprocess, sys, time
 sys.dont_write_bytecode = True
 spec = importlib.util.spec_from_file_location("pb_launch_stops", sys.argv[1])
@@ -904,11 +925,15 @@ tool.GRACE_S, real = 2, tool.terminate
 def ends(how, lasts=60):
     proc = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(%s)" % lasts], stdin=subprocess.DEVNULL,
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=os.name == "posix")
-    entry, calls = {"pid": proc.pid, "start_time": tool.start_time(proc.pid)}, []
+    entry, calls, spent = {"pid": proc.pid, "start_time": tool.start_time(proc.pid)}, [], []
     def answer(pid, hard=False):
         calls.append(hard)
         if hard or how == "real":
-            return real(pid, hard)
+            at = time.monotonic()
+            try:
+                return real(pid, hard)
+            finally:
+                spent.append(time.monotonic() - at)
         if how == "gone":
             proc.kill()
             proc.wait()
@@ -921,7 +946,7 @@ def ends(how, lasts=60):
         if proc.poll() is None:
             proc.kill()
         proc.wait()
-    return {"still": still, "hard": hard, "took": took, "calls": calls}
+    return {"still": still, "hard": hard, "took": took, "calls": calls, "signalled": sum(spent)}
 print(json.dumps({how: ends(how, 0.5 if how == "delivered" else 60) for how in ("real", "delivered", "refused", "gone")}))
 '''
 
@@ -931,10 +956,11 @@ def selftest(args):
     checks, failures, skips = [], [], []
     strays, kin, held = [], [], {}  # kin: plants' own children, no Popen here holds them; held: reserved ports
 
-    def check(name, ok):
+    def check(name, ok, why=None):
+        """`why` (a callable, read only on a failure) says which term failed, so a red under load is measured."""
         checks.append(name)
         if not ok:
-            failures.append(name)
+            failures.append(name + (' - ' + why() if why else ''))
 
     # Read a result the way a BROKEN tool might have left it. A selftest that indexes its way into
     # a missing key dies with a traceback and no verdict line - which is exactly what happened on
@@ -1049,11 +1075,11 @@ def selftest(args):
             except (ValueError, IndexError):
                 return code, {'counts': {}, 'failures': [text[-300:]], 'reason': 'no json'}
 
-        # --- six features, each a probe run twice: on this file, where its every check must pass, and
+        # --- eight features, each a probe run twice: on this file, where its every check must pass, and
         # on a copy carrying a SOURCE PLANT (below), where one at least must fail — a plant that stays
         # green is a check that cannot fail. Every port is bound by the process that holds it, so its
         # number never passes through a hand-off window. Each run has a fixture folder of its own (its
-        # manifest, pid file, logs and runner's manifest), so the thirteen runs go side by side: the planted
+        # manifest, pid file, logs and runner's manifest), so the seventeen runs go side by side: the planted
         # waits (`bound_port_waited`, `forbid_read_late`, `stop_grace_always`) are each one wait, not their sum.
         seq = itertools.count(1)  # one `next` is atomic across the threads
 
@@ -1107,6 +1133,26 @@ def selftest(args):
                      code == 1 and str(runner) in text and 'Traceback' not in text
                      and not list(root.rglob('RUN2.*')) and 'lone' not in read_pids(root / pid_file))]
 
+        def probe_lock(tool, root):
+            """QW-1: the lock left beside the pid file is the file the annex's `.gitignore` line names, and
+            with that line git reads it ignored — never a file a task touched, never one `git add -A` carries."""
+            line = 'tools/pb/.launch.pid.json.lock'  # the line §A.3 and the TH template teach
+            (root / 'launch.json').write_text(json.dumps({'services': {'boot': echoed}, 'logs_dir': 'logs',
+                                                          'root': str(root)}))  # no pid_file: the tool's default
+            code, text = cli(root / 'launch.json', 'smoke', tool=tool)
+            result = [('QW-1 a smoke with the default pid file leaves its lock at `%s`, the line the annex ignores' % line,
+                       code == 0 and (root / line).is_file())]
+            if shutil.which('git'):
+                def ignored(rules):
+                    (root / '.gitignore').write_text(rules, encoding='utf-8')
+                    return subprocess.run(['git', 'check-ignore', '-q', line], cwd=str(root),
+                                          capture_output=True).returncode == 0
+                subprocess.run(['git', 'init', '-q'], cwd=str(root), capture_output=True)
+                result += [('QW-1 with that line in the .gitignore, git reads the lock ignored', ignored(line + '\n')),
+                           ('PLANT QW-1 a .gitignore without the line: git reads the lock NOT ignored',
+                            not ignored('# no lock line\n'))]
+            return result
+
         # a server that cannot open its port and keeps running, as one that retries: a tool that spawns it
         # on a bound port waits for it to the deadline
         retries = ('import socket, sys, time\ns = socket.socket()\ntry:\n    s.bind(("127.0.0.1", int(sys.argv[1])))'
@@ -1115,12 +1161,18 @@ def selftest(args):
         def probe_bound(tool, root):
             """L-64: a port bound and not listening — no connect answers there — is refused before a spawn."""
             bound, bport, born = holder(listen=False)
+            # « At once » is « before the deadline a spawned service would be waited to » — the planted
+            # `bound_port_waited` waits it whole. On Windows a connect to a port nobody listens on is not
+            # reset at once: `port_busy` runs its 0.5 s timeout out, and the CLI alone takes 0.74-0.82 s,
+            # past 1 s under this selftest's parallel probes [measured on a Windows box] — so the deadline
+            # there is 5 s. POSIX unchanged.
+            deadline = 1 if os.name == 'posix' else 5
             began = time.monotonic()
             code, out = run({'web': {'cmd': [sys.executable, '-c', retries, str(bport or 1)],
-                                     'port': bport or 1, 'deadline_s': 1}}, 'start', tool=tool, root=root)
+                                     'port': bport or 1, 'deadline_s': deadline}}, 'start', tool=tool, root=root)
             result = [('PLANT bound, not listening: start REFUSES at once, naming the port, nothing started or recorded',
                        bport is not None and code == 1 and 'cannot be bound' in failed(out)
-                       and 'port %d ' % bport in failed(out) and time.monotonic() - began < 1
+                       and 'port %d ' % bport in failed(out) and time.monotonic() - began < deadline
                        and read_pids(root / pid_file) == {}),
                       ('PLANT bound, not listening: the holder is STILL ALIVE, the same process', still(bound, born))]
             bound.kill()
@@ -1193,36 +1245,102 @@ def selftest(args):
             path = manifest({n: served(ports[n], root) for n in crowd}, root)
 
             def at_once(verb):
+                """-> ({run: exit code, None past 60 s}, {run: what it printed}, the seconds until all ended)."""
                 gate = root / ('gate.%s' % verb)
                 gate.mkdir()
-                procs = [subprocess.Popen([sys.executable, '-c', CROWD, str(tool), str(gate), n, str(len(crowd)),
-                                           '--manifest', str(path), '--task', 'ST', verb, n],
-                                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                                          stderr=subprocess.DEVNULL) for n in crowd]
+                procs, began = [], time.monotonic()
+                for n in crowd:  # its output kept, so a red check names what the run itself said
+                    with open(root / ('crowd.%s.%s.out' % (verb, n)), 'wb') as sink:
+                        procs.append(subprocess.Popen([sys.executable, '-c', CROWD, str(tool), str(gate), n,
+                                                       str(len(crowd)), '--manifest', str(path), '--task', 'ST',
+                                                       verb, n], stdin=subprocess.DEVNULL, stdout=sink,
+                                                      stderr=subprocess.STDOUT))
                 strays.extend(procs)
-                codes = []
-                for proc in procs:
+                codes = {}
+                for n, proc in zip(crowd, procs):
                     try:
-                        codes.append(proc.wait(timeout=60))
+                        codes[n] = proc.wait(timeout=60)
                     except subprocess.TimeoutExpired:
-                        codes.append(None)
-                return codes
+                        codes[n] = None
+                said = {}
+                for n in crowd:
+                    with contextlib.suppress(OSError):
+                        said[n] = (root / ('crowd.%s.%s.out' % (verb, n))).read_text(encoding='utf-8', errors='replace')
+                return codes, said, time.monotonic() - began
 
-            codes = at_once('start')
+            def why(codes, said, took, more):
+                """A red check's own measure: each condition that failed, for which run — never one folded
+                boolean. Empty when every condition held, so a green label is unchanged."""
+                bad = {n: c for n, c in codes.items() if c != 0}
+                parts = (['exit codes %s (3: no barrier in 20 s, None: past 60 s)' % bad] if bad else []) + more
+                for n in sorted(bad):
+                    lines = [s.strip() for s in said.get(n, '').splitlines() if s.strip()]
+                    told = [s for s in lines if s.startswith(('FAIL ', '=== NO-GO'))] or lines[-1:]
+                    parts.append('%s said %r' % (n, ' | '.join(told)[:240]))
+                return (' - RED: %s; all ended in %.1f s' % ('; '.join(parts), took)) if parts else ''
+
+            codes, said, took = at_once('start')
             pids = read_pids(root / pid_file)
             servers = {n: server_pid(ports[n], root) for n in crowd}
             alive_at = [{'pid': p, 'start_time': start_time(p)} for p in servers.values() if p]
+            missing, extra = sorted(set(crowd) - set(pids)), sorted(set(pids) - set(crowd))
+            unlike = ['%s recorded pid %s (ours: %s), its server wrote %s' % (
+                n, pids[n].get('pid'), is_ours(pids[n]), servers[n]) for n in crowd
+                if n in pids and not (is_ours(pids[n]) and pids[n].get('pid') == servers[n])]
+            more = ((['records missing %s' % missing] if missing else []) + (['records extra %s' % extra] if extra else [])
+                    + (['%d not its server\'s: %s' % (len(unlike), ', '.join(unlike))] if unlike else []))
             res = [('8 starts at once on one pid file, held at a barrier: each GO, every record kept, each the pid '
-                    'its own server wrote', codes == [0] * len(crowd) and sorted(pids) == crowd
-                    and all(is_ours(pids[n]) and pids[n].get('pid') == servers[n] for n in crowd))]
-            codes = at_once('stop')
-            res.append(('8 stops at once on one pid file: each GO, no record left, every server ended',
-                        codes == [0] * len(crowd) and read_pids(root / pid_file) == {}
-                        and len(alive_at) == len(crowd) and all(ended(rec['pid']) for rec in alive_at)))
+                    'its own server wrote' + why(codes, said, took, more),
+                    list(codes.values()) == [0] * len(crowd) and not missing and not extra and not unlike)]
+            codes, said, took = at_once('stop')
+            left, gone = read_pids(root / pid_file), lambda rec: start_time(rec['pid']) is None
+            # one 2 s wait for them all (ended()'s), never 2 s each: a planted run leaves all eight alive
+            lived = [] if waited(lambda: True if all(gone(r) for r in alive_at) else None, 2) else \
+                [rec['pid'] for rec in alive_at if not gone(rec)]
+            more = ((['records left %s' % sorted(left)] if left else [])
+                    + (['%d server(s) alive at the start' % len(alive_at)] if len(alive_at) != len(crowd) else [])
+                    + (['servers still alive %s' % lived] if lived else []))
+            res.append(('8 stops at once on one pid file: each GO, no record left, every server ended'
+                        + why(codes, said, took, more),
+                        list(codes.values()) == [0] * len(crowd) and not left
+                        and len(alive_at) == len(crowd) and not lived))
             for rec in alive_at:  # a planted run's unrecorded servers: started by this probe, still the same process
                 if is_ours(rec):
                     terminate(rec['pid'], hard=True)
             return res
+
+        def probe_same_run(tool, root):
+            """A run's own stack: `start` records `$PB_RUN` as the entry's `run`; `stop --same-run` stops only
+            the caller's run's entries, leaves another run's and an older record (no `run`) alone, and is
+            refused with no `$PB_RUN`; `stop` without the flag stops every entry, as before."""
+            bare = {k: v for k, v in os.environ.items() if k != RUN_ENV}
+            under = lambda token: dict(bare, **{RUN_ENV: token})
+            trio = ('mine', 'theirs', 'older')
+            path = manifest({n: served(release(reserve()), root) for n in trio}, root)
+            codes = [cli(path, 'start', n, env=env, tool=tool)[0]
+                     for n, env in zip(trio, (under('run-1'), under('run-2'), bare))]
+            recs = read_pids(root / pid_file)
+            rec = lambda n: recs.get(n) or {}
+            result = [("start records $PB_RUN as the entry's run; with none, no run - an older record's shape",
+                       codes == [0, 0, 0] and rec('mine').get('run') == 'run-1' and rec('theirs').get('run') == 'run-2'
+                       and 'run' not in rec('older') and all(is_ours(rec(n)) for n in trio))]
+            code, text = cli(path, 'stop', *trio, '--same-run', env=bare, tool=tool)
+            result.append(('PLANT stop --same-run with no $PB_RUN: REFUSED naming it, nothing stopped or dropped',
+                           code == 1 and '--same-run with no $PB_RUN' in text and 'Traceback' not in text
+                           and all(is_ours(rec(n)) for n in trio) and sorted(read_pids(root / pid_file)) == sorted(trio)))
+            code, text = cli(path, 'stop', *trio, '--same-run', env=under('run-1'), tool=tool)
+            left = read_pids(root / pid_file)
+            result.append(("stop --same-run stops only its own run's entry; another run's and an older record are "
+                           "left alone, said, alive and recorded",
+                           code == 0 and ended(rec('mine').get('pid')) and 'mine' not in left
+                           and all(is_ours(rec(n)) and n in left
+                                   and '%s: pid %s not started under this run - left alone' % (n, rec(n).get('pid')) in text
+                                   for n in ('theirs', 'older'))))
+            code, text = cli(path, 'stop', 'theirs', 'older', env=under('run-1'), tool=tool)
+            result.append(('CONTROL stop without --same-run stops every entry named, as before, an older record included',
+                           code == 0 and ended(rec('theirs').get('pid')) and ended(rec('older').get('pid'))
+                           and read_pids(root / pid_file) == {}))
+            return result
 
         def probe_stop(tool, root):
             """L-69, L-70: the stop's grace is for a process the polite stop reached; one it never reached
@@ -1235,9 +1353,15 @@ def selftest(args):
                 got = {}
             case = lambda how: got.get(how) or {'still': True, 'hard': None, 'took': 99, 'calls': None}
             real, sent, refused, gone = case('real'), case('delivered'), case('refused'), case('gone')
+            # On Windows a real signal is a taskkill run — 0.36-1 s each, a tree walk, slower under this
+            # selftest's own parallel probes [measured on a Windows box: `real` 1.09-2.32 s end to end for
+            # two runs] — so what grades the grace there is the time end() spent OUTSIDE its signals: ~0 when
+            # it is skipped, the whole grace (STOPS' GRACE_S, 2 s) when it is waited. POSIX signals cost
+            # nothing, and its bounds stay end to end.
+            idle = lambda c: c['took'] - (c.get('signalled') or 0) if os.name == 'nt' else c['took']
             if os.name == 'nt':
                 first = ('a windowless sleeper: its soft taskkill refused, end() skips the grace - killed at once',
-                         not real['still'] and real['hard'] and real['took'] < 1.5 and real['calls'] == [False, True])
+                         not real['still'] and real['hard'] and idle(real) < 1.5 and real['calls'] == [False, True])
             else:
                 first = ('a sleeper: SIGTERM honoured, end() returns at once, no kill',
                          not real['still'] and not real['hard'] and real['took'] < 1.5 and real['calls'] == [False])
@@ -1246,7 +1370,7 @@ def selftest(args):
                      'no kill', not sent['still'] and not sent['hard'] and 0.3 < sent['took'] < 2
                      and sent['calls'] == [False]),
                     ('PLANT a soft stop refused, the pid still ours: killed at once, never the grace',
-                     not refused['still'] and refused['hard'] and refused['took'] < 1.5
+                     not refused['still'] and refused['hard'] and idle(refused) < 1.5
                      and refused['calls'] == [False, True]),
                     ('PLANT a soft stop refused and the pid gone in between: end() never kills it, never waits',
                      not gone['still'] and not gone['hard'] and gone['took'] < 1.5 and gone['calls'] == [False])]
@@ -1265,6 +1389,8 @@ def selftest(args):
              probe_crowd),
             ('stop_grace_always', "GRACE_S if terminate(entry['pid']) else 0", "(terminate(entry['pid']), GRACE_S)[1]",
              probe_stop),
+            ('lock_name_moved', "path.with_name(path.name + '.lock')", "path.with_name(path.name + '.lck')", probe_lock),
+            ('same_run_ignored', "if args.same_run and entry and entry.get('run') != run:", 'if False:', probe_same_run),
         )
         source = Path(__file__).read_text(encoding='utf-8')
         cut = re.search(r'^# -+ selftest$', source, re.M)
@@ -1288,7 +1414,8 @@ def selftest(args):
                 scrub(root)
 
         lone = {'lone': dict(echoed, cmd=say('lone ran'))}
-        probes = (probe_crowd, probe_stop, probe_logs, probe_bound, probe_forbid, probe_next)  # the longest first
+        probes = (probe_crowd, probe_stop, probe_same_run, probe_logs, probe_bound, probe_forbid, probe_next,
+                  probe_lock)  # the longest first
         pool = concurrent.futures.ThreadPoolExecutor(len(probes) + len(plants))  # shut down in the `finally`
         clean = [pool.submit(probed, p) for p in probes]
         armed = [(name, pool.submit(probed, probe, name, old, new)) for name, old, new, probe in plants]
@@ -1399,16 +1526,33 @@ def selftest(args):
                            ('list.json', ['ready'])):
             (www / page).write_text(json.dumps(body), encoding='utf-8')
         wport = release(reserve())
-        spawn(SERVE, wport, tmp / 'www.pid', cwd=str(www))
+        began = time.monotonic()
+        wwwd = spawn(SERVE, wport, tmp / 'www.pid', cwd=str(www))
         up = waited(lambda: port_busy(wport) or None)
+        up_s = time.monotonic() - began
 
         def url_service(page, **over):
             return dict({'cmd': [sys.executable, '-c', sleep % 60], 'deadline_s': 20, 'ready_key': 'status',
                          'ready_url': 'http://127.0.0.1:%d/%s' % (wport, page), 'ready_values': ['ready']}, **over)
 
+        def answered(page):
+            """What the ready URL says now, read once: the server's answer, or why there is none."""
+            import urllib.request
+            try:
+                with urllib.request.urlopen('http://127.0.0.1:%d/%s' % (wport, page), timeout=2) as response:
+                    return '%s %r' % (response.status, response.read(80))
+            except Exception as exc:
+                return '%s: %s' % (type(exc).__name__, str(exc)[:80])
+
+        began = time.monotonic()
         code, out = run({'web': url_service('ok.json')}, 'smoke')
+        smoke_s = time.monotonic() - began
         check('url kind: the ready key carries an accepted value -> smoke GO',
-              up and code == 0 and counts(out) == {'services': 1, 'ready': 1, 'failures': 0})
+              up and code == 0 and counts(out) == {'services': 1, 'ready': 1, 'failures': 0},
+              lambda: 'up=%s after %.1fs (server pid %s %s, port %d); smoke exit %s after %.1fs, counts %s, '
+                      'failures [%s]; ok.json now answers %s' % (
+                          up, up_s, wwwd.pid, 'alive' if wwwd.poll() is None else 'exited %s' % wwwd.returncode,
+                          wport, code, smoke_s, counts(out), failed(out)[:300], answered('ok.json')))
         for page, why in (('wrong.json', 'another value'), ('list.json', 'a body that is no object')):
             code, out = run({'web': url_service(page, deadline_s=0.15)}, 'smoke')
             check('PLANT url kind, %s: not ready, NO-GO for that reason, nothing left recorded' % why,
@@ -1470,13 +1614,17 @@ def selftest(args):
         check('$PB_TASK names the log when --task is absent',
               code == 0 and (tmp / 'logs' / 'ENV1.launch.lone.log').is_file())
 
-        # --- the six features' probes and their source plants, submitted at the top, read here
+        # --- the eight features' probes and their source plants, submitted at the top, read here
         for job in clean:
             for label, ok in job.result()[1]:
                 check(label, ok)
+        if not shutil.which('git'):
+            skips.append('QW-1 the lock read ignored by git: no git on this box - NOT RUN (git)')
         if os.name != 'nt':
             skips.append('a windowless sleeper whose soft taskkill is refused: Windows only - NOT RUN, owed on a '
                          'Windows box')
+            skips.append('the Windows arms of the stop grace (the time outside the signals) and of the bind probe '
+                         '(the 5 s deadline): Windows only - NOT RUN, owed on a Windows box')
         for name, job in armed:
             runs, results = job.result()
             check('SOURCE PLANT %s: its anchor once, the copy runs, and its checks go red' % name,
@@ -1670,6 +1818,8 @@ def build_parser():
                         help='the lead has given the go for this windowed or irreversible start')
     parser.add_argument('--deadline', type=float, help='seconds to wait for ready (overrides the manifest)')
     parser.add_argument('--task', help='names the log files; required by start and smoke (else $PB_TASK)')
+    parser.add_argument('--same-run', action='store_true',
+                        help='stop: only an entry `start` recorded under this $PB_RUN (a scope\'s teardown)')
     parser.add_argument('--manifest', default=str(MANIFEST))
     parser.add_argument('--logs-dir')
     parser.add_argument('--json', action='store_true')

@@ -11,7 +11,9 @@
 use std::path::PathBuf;
 
 use serde_json::{json, Map, Value};
-use sr_engine::calibrate::{check_order, check_speed, measure_presets, run_with, CalError, Life, PresetRun, PRESET_TABLE};
+use sr_engine::calibrate::{
+    check_order, check_speed, measure_presets, measure_sun_core, run_with, CalError, Life, PresetRun, PRESET_TABLE,
+};
 use sr_physics::calibration::{physics_hash, world_text, DEFAULT_WORLD};
 use sr_physics::observe::translate::MassScale;
 use sr_physics::registry::Physics;
@@ -114,8 +116,11 @@ fn life(mass: f64, ending: &str, sim_time: f64) -> Life {
     Life { mass, ignited: true, core_collapse: ending != "white_dwarf", collapsed: ending != "white_dwarf", ending: Some(ending.to_string()), steps: 5000, sim_time, wall_s: 2.0 }
 }
 
-/// A stubbed preset life: `stages` as (id, first-frame sim time), the Sun's L and R at X_H,c 0.35.
-fn run(mass: f64, ending: &str, stages: &[(&str, f64)], at_x_h: Option<(f64, f64)>, gas: f64) -> PresetRun {
+/// [M0-D257] The stubbed Sun's central temperature at X_H,c 0.35: between the stub's T_eff 0.3 and the shipped T_He.
+const CORE: f64 = 60.0;
+
+/// A stubbed preset life: `stages` as (id, first-frame sim time), the Sun's L, R and T_c at X_H,c 0.35.
+fn run(mass: f64, ending: &str, stages: &[(&str, f64)], at_x_h: Option<(f64, f64, f64)>, gas: f64) -> PresetRun {
     PresetRun {
         life: life(mass, ending, stages.last().map_or(0.0, |s| s.1) + 10.0),
         stages: stages.iter().map(|(s, t)| (s.to_string(), *t)).collect(),
@@ -137,7 +142,7 @@ fn stub(asked: &mut Vec<(String, f64)>, sun_life: f64) -> impl FnMut(&str, f64) 
                 mass,
                 "white_dwarf",
                 &[("collapsing", 0.0), ("protostar", 100.0), ("main_sequence", 150.0), ("h_shell", 900.0), ("white_dwarf", sun_life)],
-                Some((l_for(0.3), 15.0)),
+                Some((l_for(0.3), 15.0, CORE)),
                 8.0,
             ),
             "massive" => run(
@@ -178,6 +183,7 @@ fn the_suns_life_the_top_rung_and_t_eff_come_from_the_sun_like_life() {
     assert_eq!(presets.life_sun_sb, 1234.5, "life_sun_sb is the first frame of the white-dwarf stage, from the drop at 0");
     assert_eq!(presets.top_rung, 120.0, "TOP = 1234.5 / 10 = 123.45, two significant digits");
     assert!((presets.t_eff_sun_sb / 0.3 - 1.0).abs() < 1e-9, "T_eff = (L / 2πRσ)^¼ from the stubbed L and R: {}", presets.t_eff_sun_sb);
+    assert_eq!(presets.t_core_sun_sb, CORE, "[M0-D257] t_core_sun_sb is the Sun-like's T_c at X_H,c 0.35, as recorded");
     // TOP's rounding at the edges of its decades, away from ties.
     for (life_sun, top) in [(423.0, 42.0), (1260.0, 130.0), (9990.0, 1000.0), (56.0, 5.6), (98_700.0, 9900.0)] {
         let presets = measure_presets(ANCHORS, &physics(), &mut stub(&mut Vec::new(), life_sun), &mut |_| {}).unwrap();
@@ -233,7 +239,7 @@ fn a_preset_that_does_not_end_as_promised_is_exit_6_and_stops_the_lives() {
     let mut asked = Vec::new();
     let mut wrong = |name: &str, mass: f64| -> Result<PresetRun, CalError> {
         asked.push(name.to_string());
-        Ok(run(mass, if name == "massive" { "black_hole" } else { "white_dwarf" }, &[("collapsing", 0.0), ("white_dwarf", 50.0)], Some((l_for(0.3), 15.0)), 1.0))
+        Ok(run(mass, if name == "massive" { "black_hole" } else { "white_dwarf" }, &[("collapsing", 0.0), ("white_dwarf", 50.0)], Some((l_for(0.3), 15.0, CORE)), 1.0))
     };
     let error = measure_presets(ANCHORS, &physics(), &mut wrong, &mut |_| {}).expect_err("15 Suns ended as a black hole");
     assert_eq!(error.exit_code(), 6);
@@ -244,12 +250,15 @@ fn a_preset_that_does_not_end_as_promised_is_exit_6_and_stops_the_lives() {
 
 #[test]
 fn a_t_eff_off_the_temperature_scale_or_a_sun_that_never_burned_down_is_refused() {
-    let t_h = physics().get("t_h").unwrap();
+    let t_he = physics().get("t_he").unwrap();
     let t_floor = physics().get("t_floor").unwrap();
     for (what, at_x_h, needle) in [
-        ("T_eff over T_H", Some((l_for(t_h * 1.5), 15.0)), "off the temperature scale"),
-        ("T_eff under T_floor", Some((l_for(t_floor * 0.5), 15.0)), "off the temperature scale"),
-        ("no luminosity", Some((0.0, 15.0)), "off the temperature scale"),
+        ("T_eff over its core", Some((l_for(CORE * 1.5), 15.0, CORE)), "off the temperature scale"),
+        ("T_eff under T_floor", Some((l_for(t_floor * 0.5), 15.0, CORE)), "off the temperature scale"),
+        ("no luminosity", Some((0.0, 15.0, CORE)), "off the temperature scale"),
+        // [M0-D257] the core over T_He, or a record from before the core was kept.
+        ("core over T_He", Some((l_for(0.3), 15.0, t_he * 1.5)), "off the temperature scale"),
+        ("no core recorded", Some((l_for(0.3), 15.0, f64::NAN)), "off the temperature scale"),
         ("hydrogen never fell to 0.35", None, "never reached X_H,c 0.35"),
     ] {
         let mut sun = |name: &str, mass: f64| -> Result<PresetRun, CalError> {
@@ -263,11 +272,32 @@ fn a_t_eff_off_the_temperature_scale_or_a_sun_that_never_burned_down_is_refused(
     }
     // A Sun that never showed a white dwarf has no life to rate.
     let mut no_wd = |_: &str, mass: f64| -> Result<PresetRun, CalError> {
-        let mut r = run(mass, "white_dwarf", &[("main_sequence", 0.0)], Some((l_for(0.3), 15.0)), 1.0);
+        let mut r = run(mass, "white_dwarf", &[("main_sequence", 0.0)], Some((l_for(0.3), 15.0, CORE)), 1.0);
         r.life.ending = Some("white_dwarf".into());
         Ok(r)
     };
     assert!(matches!(measure_presets(ANCHORS, &physics(), &mut no_wd, &mut |_| {}), Err(CalError::Failed(m)) if m.contains("life_sun_sb")));
+}
+
+/// [M0-D257] `--only t_core_sun_sb`'s measure: the Sun-like life cut at X_H,c 0.35 gives its T_c, kept only when it sits
+/// between the file's T_eff and T_He (the scale's own order); a life that never got there, or a core off the scale, is refused.
+#[test]
+fn the_sun_like_core_alone_is_its_t_c_at_x_h_0_35_on_the_scale() {
+    let p = physics();
+    let t_he = p.get("t_he").unwrap();
+    let sun = |at_x_h| run(3000.0, "white_dwarf", &[("main_sequence", 0.0)], at_x_h, 1.0);
+    assert_eq!(measure_sun_core(&sun(Some((1.0, 15.0, CORE))), 0.3, &p).unwrap(), CORE);
+    for (what, at_x_h, t_eff, needle) in [
+        ("never reached", None, 0.3, "never reached X_H,c 0.35"),
+        ("under its T_eff", Some((1.0, 15.0, 0.2)), 0.3, "off the temperature scale"),
+        ("over T_He", Some((1.0, 15.0, t_he)), 0.3, "off the temperature scale"),
+        ("not a number", Some((1.0, 15.0, f64::NAN)), 0.3, "off the temperature scale"),
+    ] {
+        match measure_sun_core(&sun(at_x_h), t_eff, &p) {
+            Err(CalError::Failed(m)) => assert!(m.contains("t_core_sun_sb") && m.contains(needle), "{what}: {m}"),
+            other => panic!("{what}: {other:?}"),
+        }
+    }
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -346,5 +376,28 @@ fn render_reserve_ms_is_kept_across_a_rerun_and_the_gas_speed_bound_is_enforced_
     assert_eq!(code, 6, "{lines:?}");
     assert!(lines.iter().any(|l| l.contains("max_gas_speed 6400.000") && l.contains("c_sb 12800 must exceed twice it")), "{lines:?}");
     assert_eq!(std::fs::read_to_string(&path).unwrap(), before);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// [M0-D260] `--only` writes the base file's other items back as they were written: `base_of` read them with serde_json's
+/// best-effort floats and each of these came back one ULP off (M0-D162's 11.544176535966779 and the four M0-D257 measured).
+#[test]
+fn an_only_run_writes_the_kept_items_back_byte_for_byte() {
+    let dir = scratch("exact");
+    let path = dir.join("calibration.json");
+    let out = path.to_str().unwrap();
+    let literals = ["11.544176535966779", "11.936462932495477", "12.631395883392539", "109.66577278729505", "3.7921790219843388"];
+    base(&path, json!({"t_eff_sun_sb": 11.544176535966779, "life_sun_sb": 11.936462932495477, "top_rung": 12.631395883392539,
+        "max_gas_speed": 3.7921790219843388, "ns_sigma_max_sb": 109.66577278729505}));
+    let written = std::fs::read_to_string(&path).unwrap();
+    for lit in literals {
+        assert!(written.contains(lit), "the fixture holds {lit}: {written}");
+    }
+    let (code, lines) = calibrate(&["--out", out, "--only", "m_ch_sb"]);
+    assert_eq!(code, 0, "{lines:?}");
+    let after = std::fs::read_to_string(&path).unwrap();
+    for lit in literals {
+        assert!(after.contains(&format!(": {lit}")), "{lit} kept byte for byte: {after}");
+    }
     let _ = std::fs::remove_dir_all(&dir);
 }

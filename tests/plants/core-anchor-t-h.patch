@@ -1,0 +1,13 @@
+--- a/crates/sr-physics/src/observe/translate.rs
++++ b/crates/sr-physics/src/observe/translate.rs
+@@ -31,7 +31,9 @@
+ /// inspector and the renderer's colours all build their map from it (§1.10.2: every displayed temperature uses it).
+ pub fn temp_anchors(t_eff_sun_sb: f64, t_core_sun_sb: f64, physics: &Physics) -> Result<[f64; 8], TranslateError> {
+     let get = |key: &'static str| physics.get(key).ok_or(TranslateError::MissingConstant(key));
+-    Ok([get("t_floor")?, t_eff_sun_sb, t_core_sun_sb, get("t_he")?, get("t_c")?, get("t_ne")?, get("t_o")?, get("t_si")?])
++    // Planted (M0-D257's plant core-anchor-t-h): «the Sun's centre» back on T_H, the Sun-like's core ignored.
++    let _ = t_core_sun_sb;
++    Ok([get("t_floor")?, t_eff_sun_sb, get("t_h")?, get("t_he")?, get("t_c")?, get("t_ne")?, get("t_o")?, get("t_si")?])
+ }
+ 
+ /// The presets' real masses in Suns (§2.10): Sun-like, Massive, Giant.

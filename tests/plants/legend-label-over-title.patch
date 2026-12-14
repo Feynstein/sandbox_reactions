@@ -1,12 +1,12 @@
 --- a/crates/sr-app/src/ui/legend.rs
 +++ b/crates/sr-app/src/ui/legend.rs
-@@ -218,7 +218,8 @@
- /// `TRIANGLE_CLEAR` wherever one of the places allows.
- pub fn mark_label_lefts(title_left: f32, title_width: f32, marks: &[(f32, f32)], strip_width: f32) -> Vec<f32> {
-     let triangles = triangle_spans(marks);
--    let mut spans: Vec<(f32, f32)> = vec![(title_left, title_left + title_width)];
-+    // Planted: the title is not in the overlap test, a label placed over it (M0-D135's plant).
-+    let mut spans: Vec<(f32, f32)> = vec![(title_left, title_left + title_width * 0.0)];
-     marks
-         .iter()
-         .map(|&(x, w)| {
+@@ -203,7 +203,8 @@
+ /// setting's slot (`slots[0]` wide) than `SLOT_GAP`, on a strip too narrow for both. No place depends on where a mark stands:
+ /// the triangles hang in the mark row under the text and only they move.
+ pub fn text_places(title_width: f32, slots: [f32; 2], strip_width: f32) -> [f32; 3] {
+-    let white = title_width + SLOT_GAP;
++    // Planted: S's slot placed without the title (M0-D135's plant, re-cut by M0-D263).
++    let white = SLOT_GAP + title_width * 0.0;
+     [0.0, white, (strip_width - slots[1]).max(white + slots[0] + SLOT_GAP)]
+ }
+ 

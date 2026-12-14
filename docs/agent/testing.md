@@ -2,7 +2,7 @@
 
 Written by M0-TH (2026-10-08); each lot that adds a scope adds its row here; the lot-2 rows refreshed by M0-T27
 (2026-10-11); § The calls rewritten for PLAYBOOK v13 and lot 15's ⏱ rows given who runs them and their last verdict by
-M0-T108 (2026-12-01). The routine itself is `m0_rules.md` R9 and R10 (PLAYBOOK §4 Rule 4, v13). Contract surfaces and their guarantees: `milestones/m0/m0_contrat.md` §5.
+M0-T108 (2026-12-01). The routine itself is `m0_rules.md` R9 and R10 (PLAYBOOK §4 Rule 4, v13.1). Contract surfaces and their guarantees: `milestones/m0/m0_contrat.md` §5.
 One runner: `tools/pb/verify.py` over `tools/pb/verify.json`. Never a second runner, never a one-off
 probe that repeats a scope.
 

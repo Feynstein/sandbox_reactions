@@ -91,11 +91,12 @@ fn frame_path(dir: &Path, step: u64) -> PathBuf {
     dir.join("frames").join(format!("f_{step}.png"))
 }
 
-/// The eight sandbox anchors the run uses: physics' own, and the embedded calibration's Sun-like T_eff.
+/// The eight sandbox anchors the run uses: physics' own, and the embedded calibration's Sun-like T_eff and core at
+/// X_H,c = 0.35 ([M0-D257]: «the Sun's centre», was T_H).
 fn anchors(physics: &Physics) -> [f64; 8] {
     let cal = Calibration::parse(EMBEDDED.expect("assets/calibration.json is embedded")).unwrap();
     let k = |key: &str| physics.get(key).unwrap();
-    [k("t_floor"), cal.t_eff_sun_sb, k("t_h"), k("t_he"), k("t_c"), k("t_ne"), k("t_o"), k("t_si")]
+    [k("t_floor"), cal.t_eff_sun_sb, cal.t_core_sun_sb, k("t_he"), k("t_c"), k("t_ne"), k("t_o"), k("t_si")]
 }
 
 /// The image `Renderer` draws from a dump's state — the frame the run should have written for that step.

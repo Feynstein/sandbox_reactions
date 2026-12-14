@@ -121,6 +121,15 @@ impl Feed {
     }
 }
 
+/// What sent a frame: the clock's plan, a capture (its report is not the plan's to book), or the paused clock's edits
+/// with no step (§0.5 [M0-D261]).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Sent {
+    Planned,
+    Forced,
+    Edits,
+}
+
 /// The frames between the engine and the slow-down: each one read back goes to `on_report` (the clock's Δt and sim time
 /// are the engine's, whatever world the frame ran in), then its latch cut and its block summary's events to the observers
 /// and the `Feed` — unless it was submitted before the last Clear (§1.12). Frames are read back ≤ 2 frames late (§1.9.1),
@@ -129,9 +138,8 @@ impl Feed {
 pub struct Frames {
     physics: Physics,
     world_width: u32,
-    /// Per submitted frame not yet read back: the world it ran in (`world` when it was submitted), and whether a capture
-    /// forced it (its report is not the plan's to book).
-    in_flight: VecDeque<(u64, bool)>,
+    /// Per submitted frame not yet read back: the world it ran in (`world` when it was submitted), and what sent it.
+    in_flight: VecDeque<(u64, Sent)>,
     /// The world the frames submitted now run in: each Clear starts the next.
     world: u64,
     /// The world `watch` and `events` observe.
@@ -173,7 +181,13 @@ impl Frames {
 
     /// A frame submitted to the engine; `forced` when a capture forced it.
     pub fn submitted(&mut self, forced: bool) {
-        self.in_flight.push_back((self.world, forced));
+        self.in_flight.push_back((self.world, if forced { Sent::Forced } else { Sent::Planned }));
+    }
+
+    /// A frame with no step submitted (`Step::encode_edit_frame`): the paused clock's edits, the state they left summarised
+    /// for the star readout alone (§0.5 [M0-D261]).
+    pub fn submitted_edits(&mut self) {
+        self.in_flight.push_back((self.world, Sent::Edits));
     }
 
     /// A Clear queued for the next frame's P0: the frames submitted from now run in a new world, which new observers watch
@@ -191,13 +205,16 @@ impl Frames {
 
     /// A frame read back, in submission order: its report to the clock, then its latch cut and the events its block summary
     /// names to the slow-down (§1.8.5) and its objects to the star readout, at wall time `wall` (s) — a frame of a world
-    /// cleared since books none.
+    /// cleared since books none. A frame of edits with no step goes to the star readout alone, which moves no clock and no
+    /// hold for it (§0.5 [M0-D261]): the slow-down's observers watch steps.
     pub fn read_back(&mut self, time: &mut TimeControl, frame: &Frame, wall: f64) {
         let r = &frame.report;
-        let (world, forced) = self.in_flight.pop_front().unwrap_or((self.world, false));
-        // A forced frame was never planned, so it owes nothing: its report carries the next Δt and no steps.
+        let (world, sent) = self.in_flight.pop_front().unwrap_or((self.world, Sent::Planned));
+        let forced = sent == Sent::Forced;
+        // A forced frame was never planned, so it owes nothing: its report carries the next Δt and no steps; nor does a
+        // frame of edits, which ran none.
         time.on_report(&Report {
-            steps_run: if forced { 0 } else { r.steps_run },
+            steps_run: if sent == Sent::Planned { r.steps_run } else { 0 },
             advanced: f64::from(r.advanced),
             dt_next: f64::from(r.dt_next),
             step_ms: r.cost.map(|c| c.step_ms),
@@ -213,6 +230,10 @@ impl Frames {
             self.events = Feed::new();
             self.stars.restart(start);
             self.watched = world;
+        }
+        if sent == Sent::Edits {
+            self.stars.refresh(&frame.summary);
+            return;
         }
         // A forced frame runs with the slow-down off (`frame`), so the latch never cut it.
         if !forced && r.latch_fired.is_some() {

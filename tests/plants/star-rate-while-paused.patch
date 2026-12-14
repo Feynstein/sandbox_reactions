@@ -18,4 +18,4 @@
 +    if let Some(rate) = star.rate {
          lines.push(fill("star.rate", &[("rate", &format::rate(rate))]));
      }
-     lines.push(fill("star.surface", &[("temperature", &format::temperature(star.surface_kelvin))]));
+     lines.push(fill("star.surface", &[("temperature", &format::reading(star.surface_kelvin))]));

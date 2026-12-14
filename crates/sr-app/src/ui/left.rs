@@ -2,7 +2,7 @@
 //! the nine paintable elements, the three presets (§4.5, M0-T90) and the four views (§4.2, M0-T91), as a view model. `Tools` is the state (the selected tool, element and radius); `view` says what
 //! the panel shows; `Command` is what a click or a key asks of the state and `Tools::apply` does it, so the window, the keys
 //! and the scripted captures all go through the same door. `frame_edit` is the edit one frame of the held button queues — one
-//! per frame, never one per mouse event. The egui layer (desktop.rs) draws the `LeftPanel` as given.
+//! per frame, never one per mouse event — and `Hold` its strength, the frame's wall-clock share (M0-D262). The egui layer (desktop.rs) draws the `LeftPanel` as given.
 
 use eframe::egui;
 use sr_engine::render::View;
@@ -466,8 +466,47 @@ pub fn preset_key_command(key: egui::Key) -> Option<PresetCommand> {
     (key == egui::Key::Escape).then_some(PresetCommand::Disarm)
 }
 
+/// The frames a held tool's strength is counted in per second (§0.5 [M0-D262]: `paint_sigma`, `heat_factor` and `cool_factor`
+/// act per 1/60 s held, whatever the frame rate).
+pub const HOLD_RATE: f64 = 60.0;
+/// The most wall time one drawn frame counts for: a stall (a frame drawn late, the window dragged) counts this and no more.
+pub const HOLD_STALL_S: f64 = 0.1;
+
+/// The held button's clock (§0.5 [M0-D262]): the share, in 1/60-s frames, that each drawn frame's edit stands for — the first
+/// frame of a press one (a tap is one 60-Hz frame at any rate), each later frame its wall-clock Δ since the last × 60,
+/// clamped at [`HOLD_STALL_S`]. A share the engine refused (its queue full) is owed to the next frame of the same press, so
+/// a hold's total follows its wall time on a 30-Hz, a 60-Hz and a 390-Hz screen alike.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Hold {
+    last: Option<f64>,
+    owed: f32,
+}
+
+impl Hold {
+    /// This frame's share at egui time `now` (seconds) with the left button `down` on the world; none when it is not, which
+    /// ends the press.
+    pub fn frame(&mut self, now: f64, down: bool) -> Option<f32> {
+        if !down {
+            *self = Hold::default();
+            return None;
+        }
+        let share = match self.last {
+            None => 1.0,
+            Some(last) => (now - last).clamp(0.0, HOLD_STALL_S) * HOLD_RATE,
+        };
+        self.last = Some(now);
+        Some(share as f32 + std::mem::take(&mut self.owed))
+    }
+
+    /// The engine refused the edit of this frame's `share`: it is owed to the next frame of the press.
+    pub fn refused(&mut self, share: f32) {
+        self.owed = share;
+    }
+}
+
 /// The edit one frame asks for (§1.12): `cell` is the world cell under the pointer while the left button is held, none when it
-/// is not. The window calls this once per frame, so the held button queues one edit per frame whatever the mouse sends.
+/// is not. The window calls this once per frame, so the held button queues one edit per frame whatever the mouse sends, its
+/// strength the frame's [`Hold`] share.
 pub fn frame_edit(tools: &Tools, cell: Option<[u32; 2]>) -> Option<Edit> {
     let cell = cell?;
     let radius = tools.radius;
@@ -678,6 +717,45 @@ mod tools_tests {
             assert_eq!(frame_edit(&tools, c), Some(edit), "{tool:?}");
         }
         assert_eq!(frame_edit(&tools, None), None);
+    }
+
+    /// The shares of a press held `seconds` at `fps` drawn frames a second, frame by frame.
+    fn held_shares(fps: f64, seconds: f64) -> Vec<f32> {
+        let mut hold = Hold::default();
+        let frames = (seconds * fps).round() as usize;
+        (0..frames).map(|i| hold.frame(100.0 + i as f64 / fps, true).expect("held")).collect()
+    }
+
+    /// M0-D262 (walk 2, TW2-W4): a 1-s hold is 60 shares within one frame's at 30, 60 and 390 fps, so Heat multiplies ε_th by
+    /// ≈ 1.05⁶⁰ ≈ 18.7 whatever the screen — at 390 fps one share a frame was 1.05³⁹⁰ ≈ 2 × 10⁸.
+    #[test]
+    fn a_hold_counts_its_wall_time_not_its_frames() {
+        for fps in [30.0, 60.0, 144.0, 390.0] {
+            let shares = held_shares(fps, 1.0);
+            let total: f32 = shares.iter().sum();
+            assert!((total - 60.0).abs() <= 1.001, "{fps} fps: a 1-s hold is {total} shares, not 60 within one");
+            let heat = 1.05f64.powf(f64::from(total));
+            assert!((heat / 1.05f64.powi(60)).ln().abs() <= 1.001 * 1.05f64.ln(), "{fps} fps: Heat held 1 s × {heat}");
+            assert_eq!(shares[0], 1.0, "{fps} fps: a press's first frame is one 60-Hz frame");
+        }
+        let (slow, fast) = (held_shares(60.0, 0.25).iter().sum::<f32>(), held_shares(390.0, 0.25).iter().sum::<f32>());
+        assert!((slow - fast).abs() <= 1.001, "a 0.25-s tap: {slow} shares at 60 fps, {fast} at 390");
+    }
+
+    #[test]
+    fn a_stall_counts_its_cap_a_refused_share_is_owed_and_a_release_ends_the_press() {
+        let mut hold = Hold::default();
+        assert_eq!(hold.frame(10.0, true), Some(1.0));
+        let stalled = hold.frame(15.0, true).unwrap();
+        assert!((stalled - (HOLD_STALL_S * HOLD_RATE) as f32).abs() < 1e-4, "a 5-s stall counts {stalled}, not 5 s");
+        let share = hold.frame(15.05, true).unwrap();
+        hold.refused(share);
+        let next = hold.frame(15.1, true).unwrap();
+        assert!((next - 2.0 * share).abs() < 1e-3, "the refused {share} owed to the next frame: {next}");
+        assert_eq!(hold.frame(15.2, false), None, "released");
+        assert_eq!(hold, Hold::default(), "a release forgets the press");
+        assert_eq!(hold.frame(30.0, true), Some(1.0), "a new press starts at one frame");
+        assert_eq!(hold.frame(29.0, true), Some(0.0), "a clock going back counts nothing");
     }
 
     #[test]

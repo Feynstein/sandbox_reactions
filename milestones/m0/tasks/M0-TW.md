@@ -53,3 +53,56 @@ logs/M0-TW.drive.log (the driver), logs/M0-TW.game5090*.log (each game's stdout:
   zoom's input path (TW-W12).
 - M0-V17: drop, paint, inspect (TW-W12); the window's frame times — the status line's record (TW-W28).
 - M0-TD (twice, the same flag): demo items 1–5 (TW-W22, W28, W5/W21, W7, W28) and the slow-down's moments (TW-W19, W23, W24, W31).
+
+# M0-TW — walk 2 (2026-12-13, linux-pc)
+
+## Route
+- The lead's word: «Do task TW. But I want you to do it yourself. You can spawn sonnet sub agents to analyse different parts of
+  the walk. But you do it yourself. You don't come back until it's done and you found the issues.» — the agent walked and
+  triaged; the forks and the gate were the lead's (AskUserQuestion, two blocks of four).
+- Box: linux-pc (laserax-ai); `rung_record.py now` at the start → model=claude-opus-5-5 level=xhigh plugin=installed (the
+  heading's rung).
+- Binary: rebuilt first — `cargo build --release --locked -p sr-app` (2026-12-13 20:49:53, exit 0, 4 s; logs/M0-TW.walk2.build.log):
+  M0-D257/D260's sources were newer than the 19:51 binary.
+- Displays: four private Xvfb (:97, :98, :99, :96; 1920 × 1080 × 24, -nolisten tcp), one game each on status ports 47821–47824,
+  `--adapter "RTX 5090"` (`SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan`); all started and stopped by this task
+  (21:57:26, PIDs in logs/M0-TW.walk2.log). The window, the input (xdotool after `windowfocus`) and the pictures as walk 1's.
+- Drivers (scratchpad, not kept): `w2.py` (shot, OCR, input), `life.py` (drop a preset, Max between banners, each banner shot at
+  +0/+2/+5 s and Max pressed after 8 s, a read every 15 s, stop at a wall limit, a step or a time past «Ending»), `iron.py` (M0-D256's
+  paint). A fix to the scribe's own driver: `xdotool mousemove --sync` to the pointer's own place hangs — plain `mousemove`.
+- Second readers (the lead's offer, Sonnet 5.5): the UI pictures; the Giant's and the Massive's logs; the Sun-like's and the iron
+  test's logs — each blind to the scribe's conclusions, their adds re-read on the picture before they entered the journal
+  (TW2-W26, W27, W30).
+
+## Sessions (wall clock, America/Toronto)
+| Game | Life | Wall | Images |
+|---|---|---|---|
+| 1 (:97) | UI items: D255 paused edits, D251 border at z = 1 and 8, D250 bar clicks and triangles; then a fresh Sun-like for D256's iron | 20:50–21:15 | images/tw2/x00–x24, iron_* |
+| 2 (:98) | Sun-like, clean, to «Ending: white dwarf» (179,165) and on to step 216,014 (D254) | 21:00–21:57 | images/tw2/sun_* |
+| 3 (:99) | Giant to «Ending: black hole» (25,227, t 131.0) | 21:01–21:34 | images/tw2/giant_* |
+| 4 (:96) | Massive, slow-down ticked, to «Ending: neutron star» (27,781, t 227.1) | 21:01–21:30 | images/tw2/massive_* |
+
+images/tw2/ is git-ignored (147 MB here); logs: logs/M0-TW.walk2.log (654 lines: every shot with its status and OCR, the
+driver's events, the starts and stops), logs/M0-TW.walk2.{sun,giant,massive,iron}.drive.log, logs/M0-TW.walk2.game{1..4}.log
+(each game's stdout: the SR-ADAPTER line, no SR-ERROR, no panic), logs/M0-TW.walk2.xvfb{96..99}.log.
+
+## The lead's answers (verbatim picks, 2026-12-13)
+1. Forks, block 1: «Show it at once (Recommended)» (W3 → M0-D261) · «Per second held (Recommended)» (W4 → M0-D262) · «Fixed places
+   (Recommended)» (W7 → M0-D263) · «All four in one D (Recommended)» (W8, W10, W11, W27 → M0-D264).
+2. Forks, block 2: «Once per star (Recommended)» (W19, W28 → M0-D265) · «Measure the cause first (Recommended)» (W23 → M0-D266) ·
+   «Name the hole (Recommended)» (W25 → M0-D267) · the gate «Withhold, fix, walk again (Recommended)» — NO-GO.
+
+## What this walk did not prove
+- Motion, smoothness and input feel (NOT PROVEN — static capture); the fps figures are NVIDIA presenting into a software X
+  server, four games sharing one RTX 5090 — each life slower than alone (the «running ×» figures of TW2-W30).
+- start.sh's own boot on the lead's desktop; `--measure-ui 600` (the lead's desk run, M0-V17's flag); Windows.
+- `banner.core_collapse` on screen (TW2-W21): the poll's 1–7 s gap cannot see a one-frame banner — not falsified.
+- The latch's cause per cut (N_Fe or a sink, TW2-W19): the games print no event line; read from the source alone (triage).
+
+## Deviations
+- Long lives past R4's 10 minutes (the Sun-like 57 min, the Giant 32, the Massive 28) ran in private displays on the lead's word
+  «You don't come back until it's done», as walk 1's on the lead's «All three to the end»; DEBUG lane, never acceptance.
+
+## Carried flags answered
+- M0-D250 … M0-D257's «walk 2» clauses: TW2-W1 (D251), W2 (D255 painting), W5–W6 (D250), W12 (D256), W15–W16 (D257), W18 and
+  W24 (D253), W28 (D252: the iron banner on a Sun-like, no collapse banner there), W31 (D254); D255's readout — TW2-W3, regressed.

@@ -9,6 +9,7 @@
   reconnect.py reap [--idle <s>] [--json] each agent with no caller, idle past <s> ($PB_RECONNECT_IDLE_S, 4 h) and
                                           not mid-turn, ended - an agent at a pending question is kept
   reconnect.py selftest [--json]          a fake binary that speaks stream-json, in a temp folder, its own socket
+                                          (on Windows: a named skip, `NOT RUN (waived on nt: …)`, exit 1 - never GO)
 
 A call that is no chat session (no `--input-format stream-json`) runs the binary unchanged. A chat session starts
 it in tmux on this tool's own socket (`<state>/tmux.sock`, never the default server), its input a FIFO the pane
@@ -383,6 +384,16 @@ def verdict(lines, counts, reason=None, as_json=False, data=None):
           "\n".join(lines + [" · ".join(f"{k}: {v}" for k, v in counts.items()), f"=== {word} ==="]))
     return 0 if reason is None else 1
 
+NT_SKIP = "nt: no tmux, flock or /proc; owed on a Windows box"   # Windows has none of the three (M0-D75)
+
+def skipped(why, as_json):
+    """A named skip, never GO and never a failure: the runner's waiver line, exit 1 (the lead, 2026-12-05: « on
+    windows it skips the tmux check »). A POSIX box with no tmux is a box to fix: NOT RUN (tmux missing), NO-GO."""
+    word = f"NOT RUN (waived on {why} - the lead, 2026-12-05)"
+    print(json.dumps({"lines": [f"SKIPPED ({why})"], "counts": {"checks": 0, "skipped": 1}, "verdict": word})
+          if as_json else f"SKIPPED ({why})\nchecks: 0 · skipped: 1\n=== {word} ===")
+    return 1
+
 def row(h, reg):
     pid, c, p = agent(h)[0], read(h / "caller"), pending(h)
     return {"session": (ids(h) or ["?"])[0], "tmux": meta(h).get("tmux"), "pid": pid,
@@ -413,7 +424,7 @@ def main(argv):
         os._exit(rc & 0xFF)                # never a shutdown that waits on the pump's stdin (a daemon thread)
     as_json, cmd, rest = "--json" in argv, argv[:1], [a for a in argv[1:] if a != "--json"]
     if cmd == ["selftest"] and not rest:
-        return selftest(as_json)
+        return skipped(NT_SKIP, as_json) if os.name == "nt" else selftest(as_json)
     if cmd == ["status"] and not rest:
         return cmd_status(as_json)
     if cmd == ["stop"] and len(rest) == 1:
@@ -475,6 +486,7 @@ PLANTS = [   # (name, the guard's text in the tool, the bug, its own check) - th
     ("unprompted_kept", "if left_early(h) and end_early(h, p):", "if False:", "before any prompt"),
     ("leave_unlocked", "locks.enter_context(session_lock(rid))", "None", "while a newer one joins"),
     ("prompt_unmarked", 'marked = write(h / "prompted", me) or True', "marked = True", "mid-turn"),
+    ("nt_not_skipped", 'skipped(NT_SKIP, as_json) if os.name == "nt" else ', "", "named skip on nt"),
 ]
 
 
@@ -544,6 +556,14 @@ def suite(tool, root, strict):
         return [h for h in holds(home) if all(read(h / k) == v for k, v in want.items())]
 
     try:
+        nt = ("import os, runpy, sys; m = runpy.run_path(sys.argv[1]); os.name = 'nt'; "
+              "sys.exit(m['main'](['selftest']))")          # Windows' os.name on this box, its PATH holding no tmux
+        r = subprocess.run([sys.executable, "-c", nt, tool], capture_output=True, text=True, timeout=30,
+                           env={**env, "PATH": str(root)}, stdin=subprocess.DEVNULL)
+        check("on Windows the selftest is a named skip on nt: the runner's waiver line, exit 1 - never GO, never "
+              "NOT RUN (tmux missing)",
+              r.returncode == 1 and f"SKIPPED ({NT_SKIP})" in r.stdout and "=== GO ===" not in r.stdout
+              and re.search(r"^=== NOT RUN \(waived on nt: [^\n]*\) ===$", r.stdout, re.M) and "tmux missing" not in r.stdout)
         r = run(str(fake), "--version")
         check("a call that is no chat session runs the binary unchanged, nothing held",
               r.returncode == 0 and r.stdout.strip() == "fake 1.0" and not home.exists())
@@ -560,8 +580,8 @@ def suite(tool, root, strict):
         asked = a.says(lambda m: m.get("request_id") == "perm-1")
         a.p.kill()
         a.p.wait()
-        time.sleep(0.5)
-        check("the agent alive after its caller is killed at a pending permission", asked and live(pid0))
+        gone = until(lambda: not live(pid0), 0.25)    # the agent's end on its input's EOF shows in 0.05 s (measured)
+        check("the agent alive after its caller is killed at a pending permission", asked and not gone and live(pid0))
         b = call(f"--resume={sid}")
         resent = b.says(lambda m: m.get("request_id") == "perm-1")
         check("a rejoin starts no second process: the agent's pid the same before and after",
@@ -585,7 +605,8 @@ def suite(tool, root, strict):
         (reg / "other.json").unlink()
         race = {**env, "PB_RECONNECT_RACE_S": "1.5"}
         x, y = call("--resume=raced", e=race), call("--resume=raced", e=race)
-        time.sleep(3.0)
+        until(lambda: any(k.p.poll() is not None for k in (x, y)) and len(held(session="raced")) == 1
+              and len(agents("raced")) == 1)           # the loser out at the window's end, the winner's agent up
         lost = [k for k in (x, y) if k.p.poll() is not None]
         check("the lock race: exactly one of two callers loses, refused naming the holder, one agent started",
               len(lost) == 1 and lost[0].p.returncode == 1 and b"being joined or started by pid" in lost[0].p.stderr.read()
@@ -637,15 +658,15 @@ def suite(tool, root, strict):
         g.send(user("SLOW turn"))
         ginit, gsid = g.says(lambda m: m.get("type") == "control_response"), g.sid()
         gpids = agents(gsid)
-        time.sleep(0.5)
+        marked = until(lambda: any((h / "prompted").exists() for h in held() if agent(h)[0] in gpids), 0.5)   # the prompt relayed
         g.p.kill()
         g.p.wait()
-        time.sleep(1.5)                             # the pane's ticks pass while the agent has written nothing
-        mid = bool(gpids) and live(gpids[0])
+        ended = until(lambda: bool(gpids) and not live(gpids[0]), 0.8)   # a pane tick (0.5 s) ends it; shown in 0.45 s
+        mid = bool(gpids) and not ended
         done = until(lambda: any(m.get("result") == "SLOW turn" for h in held() for _, m in events(h)), 5)
-        time.sleep(1.0)
+        ended = until(lambda: bool(gpids) and not live(gpids[0]), 0.6)   # one more tick after the turn
         check("a caller killed mid-turn, before the agent wrote a line of it: the agent held through the turn and after",
-              ginit and mid and done and live(gpids[0]) and f"pid {gpids[0]}" in run("status").stdout)
+              ginit and marked and mid and done and not ended and live(gpids[0]) and f"pid {gpids[0]}" in run("status").stdout)
         run("stop", gsid)
     except Red:
         pass
@@ -673,18 +694,19 @@ def selftest(as_json):
     t0 = time.time()
     head, mark, tail = Path(SELF).read_text(encoding="utf-8").partition(SELFTEST_MARK)
     with tempfile.TemporaryDirectory(prefix="rc_") as tmp:
-        real = suite(SELF, Path(tmp) / "clean", strict=False)
         r = subprocess.run([sys.executable, SELF, "selftest"], env={**os.environ, "PATH": tmp},
                            capture_output=True, text=True, timeout=30)
-        real.append(("tmux absent: the selftest reads NOT RUN (tmux missing), never GO",
-                     r.returncode == 1 and "NOT RUN (tmux missing)" in r.stdout))
         cut = {n: head.replace(old, new) for n, old, new, _ in PLANTS if head.count(old) == 1}
 
         def arm(name):                         # each guard cut in a copy of the tool: its suite must go red
             (Path(tmp) / f"{name}.py").write_text(cut[name] + mark + tail, encoding="utf-8")
             return next((n for n, ok in suite(str(Path(tmp) / f"{name}.py"), Path(tmp) / name, True) if not ok), None)
-        with concurrent.futures.ThreadPoolExecutor(max(len(cut), 1)) as pool:   # own root, socket, registry each
+        with concurrent.futures.ThreadPoolExecutor(len(cut) + 1) as pool:   # own root, socket, registry each - the clean run too
+            clean = pool.submit(suite, SELF, Path(tmp) / "clean", False)
             plants = {n: "stale" for n, *_ in PLANTS} | dict(zip(cut, pool.map(arm, cut)))
+            real = clean.result()
+        real.append(("tmux absent: the selftest reads NOT RUN (tmux missing), never GO",
+                     r.returncode == 1 and "NOT RUN (tmux missing)" in r.stdout))
     bad = [n for n, ok in real if not ok]
     own = {n: c is not None and own in c for n, *_, own in PLANTS for c in [plants[n]]}
     lines = [f"FAIL {n}" for n in bad] + [f"PLANT {p} " + ("stayed GREEN: no check saw it" if c is None else "stale: "

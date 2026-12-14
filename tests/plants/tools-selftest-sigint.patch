@@ -1,10 +1,10 @@
 --- a/tools/pb/verify.py
 +++ b/tools/pb/verify.py
-@@ -9956,7 +9956,6 @@
+@@ -13518,7 +13518,6 @@
          return emit(wrong_call(exc), as_json)
      PROGRESS = PROGRESS and a.progress
      what = cmd or ("redarm" if a.redarm else "changed" if a.changed else "all" if a.all else "claim" if a.claim else "verify")
 -    sigint_default()                             # an inherited ignored SIGINT never reaches a command (census L-54, L-114)
+     outer, PIPE = PIPE, (None if a.eta else pipe_for(what, as_json))   # a piped call is never silent (item 4)
+     outer_logs, LOGS_ROOT = LOGS_ROOT, (Path(a.logs_root).resolve() if a.logs_root else None)
      try:
-         with (contextlib.nullcontext() if cmd == "selftest" else stop_path()):
-             res = run_main(a, cmd, what)

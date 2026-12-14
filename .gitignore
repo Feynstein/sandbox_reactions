@@ -19,3 +19,5 @@ __pycache__/
 tools/pb/.launch.pid.json
 # and its lock, held for each read-modify-write of that record (M0-D131)
 tools/pb/.launch.pid.json.lock
+# the toolkit swap's backup of each replaced tool (PLAYBOOK v13.1, QW-2; M0-TH-adopt-c)
+.pb-backup/

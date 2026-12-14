@@ -111,8 +111,9 @@ pub struct Latch {
     carried: Cell<bool>,
 }
 
-/// A frame in flight: its number and, with timing on, its batch and whether its timestamps were resolved.
-type InFlight = (u64, Option<(Batch, bool)>);
+/// A frame in flight: its number, with timing on its batch and whether its timestamps were resolved, and whether it ran no
+/// step ([`Step::encode_edit_frame`]).
+type InFlight = (u64, Option<(Batch, bool)>, bool);
 
 struct Readbacks {
     /// A readback buffer and, while in flight, its frame.
@@ -251,12 +252,27 @@ impl Step {
     /// Records a frame (§1.8.3, §1.8.5, §3.1): `plan.steps` steps under the latch, in `encoder` — one submission — then
     /// the frame's report, read back when the submission completes ([`Step::poll`]).
     pub fn encode_frame(&self, plan: &FramePlan, encoder: &mut wgpu::CommandEncoder) {
-        let latch = &self.latch;
         self.summary.encode_reset(encoder);
         self.timer.start();
         self.encode_latched(encoder, plan, true);
         let timed = self.timer.finish(encoder);
+        self.encode_readback(encoder, timed, false);
+    }
 
+    /// A frame with no step (§0.5 [M0-D261], the paused clock's edit frame): the block summary of the state as it stands —
+    /// recorded after [`Step::apply_edits`] in the same encoder, the edited state — read back as a frame ([`Step::poll`])
+    /// whose report runs no step: `steps_run` 0, nothing advanced, no latch cut and no cost, the sim time and the steps
+    /// begun the Δt record's, unchanged. Nothing is dispatched: the latch, the Δt record and the frame accumulators stay
+    /// as the last frame left them (the summary sums them again; a frame of no sim time has no power, §1.9.2). It never
+    /// leaves a step unended, so the edits after it do not wait for its readback.
+    pub fn encode_edit_frame(&self, encoder: &mut wgpu::CommandEncoder) {
+        self.encode_readback(encoder, None, true);
+    }
+
+    /// A frame's readback, mapped on submit: the latch record, the Δt record, P5's most slots (not for a frame with no
+    /// step), the timestamps when `timed`, then the block summary.
+    fn encode_readback(&self, encoder: &mut wgpu::CommandEncoder, timed: Option<(Batch, Option<(wgpu::Buffer, u64)>)>, stepless: bool) {
+        let latch = &self.latch;
         let mut rb = latch.readbacks.borrow_mut();
         let frame = rb.frames;
         rb.frames += 1;
@@ -277,7 +293,7 @@ impl Step {
         let buffer = buffer.clone();
         encoder.copy_buffer_to_buffer(&latch.record, 0, &buffer, 0, (RECORD_WORDS * 4) as u64);
         encoder.copy_buffer_to_buffer(&latch.dt_record, 0, &buffer, (RECORD_WORDS * 4) as u64, (DT_WORDS * 4) as u64);
-        if let Some((_, _, machine)) = &latch.gate {
+        if let Some((_, _, machine)) = latch.gate.as_ref().filter(|_| !stepless) {
             encoder.copy_buffer_to_buffer(machine, super::heat::MOST_BYTE, &buffer, ((RECORD_WORDS + DT_WORDS) * 4) as u64, 4);
         }
         *busy = Some((
@@ -288,6 +304,7 @@ impl Step {
                 }
                 (batch, resolved.is_some())
             }),
+            stepless,
         ));
         self.summary.encode(encoder, &buffer, READBACK_TIMED_BYTES);
         let sent = rb.sent.clone();
@@ -337,11 +354,11 @@ impl Step {
     fn drain(&self, device: &wgpu::Device, summaries: bool) -> Vec<(FrameReport, Option<crate::summary::BlockSummary>)> {
         let _ = device.poll(wgpu::PollType::Poll);
         let mut rb = self.latch.readbacks.borrow_mut();
-        type Got = (u64, [u32; READ_WORDS], Option<(Batch, Option<Vec<u64>>)>, Option<crate::summary::BlockSummary>);
+        type Got = (u64, [u32; READ_WORDS], Option<(Batch, Option<Vec<u64>>)>, Option<crate::summary::BlockSummary>, bool);
         let mut got: Vec<Got> = Vec::new();
         while let Ok((i, result)) = rb.ready.try_recv() {
             let (buffer, busy) = &mut rb.slots[i];
-            let (frame, timed) = busy.take().expect("a readback in flight");
+            let (frame, timed, stepless) = busy.take().expect("a readback in flight");
             result.unwrap_or_else(|e| panic!("latch readback: map failed: {e}"));
             let mut w = [0u32; READ_WORDS];
             let (timed, summary) = {
@@ -360,27 +377,29 @@ impl Step {
                 (timed, summary)
             };
             buffer.unmap();
-            got.push((frame, w, timed, summary));
+            got.push((frame, w, timed, summary, stepless));
         }
         got.sort_by_key(|(frame, ..)| *frame);
         drop(rb);
-        if let Some((_, w, ..)) = got.last() {
+        // A frame with no step leaves the record's held word as it found it: the last frame with steps says.
+        if let Some((_, w, ..)) = got.iter().rev().find(|(.., stepless)| !stepless) {
             self.latch.carried.set(w[HELD_WORD] != 0);
         }
         got.into_iter()
-            .map(|(_, w, timed, summary)| {
+            .map(|(_, w, timed, summary, stepless)| {
                 let d = &w[RECORD_WORDS..];
-                if let Some(heat) = &self.heat {
+                if let Some(heat) = self.heat.as_ref().filter(|_| !stepless) {
                     heat.learn(w[READ_WORDS - 1]);
                 }
+                // A frame with no step: the latch record is the last frame's, so its own steps and cut are none.
                 let report = FrameReport {
-                    steps_run: w[3],
-                    advanced: f32::from_bits(w[6]),
+                    steps_run: if stepless { 0 } else { w[3] },
+                    advanced: if stepless { 0.0 } else { f32::from_bits(w[6]) },
                     sim_time: dt::sim_time(d),
                     dt: f32::from_bits(d[0]),
                     dt_next: f32::from_bits(d[1]),
                     steps: u64::from(d[3]),
-                    latch_fired: (w[2] == 1).then_some(w[4]),
+                    latch_fired: (!stepless && w[2] == 1).then_some(w[4]),
                     carried: w[HELD_WORD] != 0,
                     cost: timed.and_then(|(batch, ticks)| self.timer.cost(&batch, ticks.as_deref(), w[3])),
                 };
@@ -390,7 +409,8 @@ impl Step {
     }
 
     /// Whether the state stands at a step's end as far as the CPU knows (M0-D255, [`Step::apply_edits`]): every frame
-    /// recorded has been read back ([`Step::poll`]) and the last did not leave a step's P5 carried over.
+    /// recorded has been read back ([`Step::poll`]) and the last did not leave a step's P5 carried over. A frame with no
+    /// step ([`Step::encode_edit_frame`]) is not waited for: it ends no step and begins none (M0-D261).
     pub(super) fn at_step_end(&self) -> bool {
         self.all_read() && !self.latch.carried.get()
     }
@@ -402,7 +422,7 @@ impl Step {
     }
 
     fn all_read(&self) -> bool {
-        self.latch.readbacks.borrow().slots.iter().all(|(_, busy)| busy.is_none())
+        self.latch.readbacks.borrow().slots.iter().all(|(_, busy)| busy.as_ref().is_none_or(|(_, _, stepless)| *stepless))
     }
 
     /// The latch record: its first word is the flag a pass sets with atomicOr (P6, P3 — §1.8.5).

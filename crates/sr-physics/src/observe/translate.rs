@@ -2,13 +2,14 @@
 //!
 //! Display functions only: the physics never reads them (G-WATCH). Mass (§1.10.1) and temperature (§1.10.2) are each a
 //! piecewise map through anchors, **log-linear**: between two anchors `ln y` is a straight line in `ln x`, so the map is
-//! a power law on each segment and both sides stay positive. The sandbox side comes from calibration (mass) and
-//! `physics.json` (temperature); the real side is the contract's table. Every map is strictly increasing — a construction
+//! a power law on each segment and both sides stay positive. The sandbox side comes from calibration (mass; temperature's
+//! two Sun-like anchors) and `physics.json` (the rest of temperature's); the real side is the contract's table. Every map is strictly increasing — a construction
 //! whose sandbox or real anchors are not strictly increasing is refused ([`TranslateError`]), which is how calibration
 //! "fails otherwise" (§1.10.2).
 //!
 //! Beyond the anchors: mass extends its end segments (a power law below `M_ign` and above `M_BH`); temperature extends
-//! the O–Si segment above `T_Si` and reads 10 K at and below `T_floor`.
+//! the O–Si segment above `T_Si` and reads 10 K at and below `T_floor`. [M0-D257] The readouts' text caps above `T_Si`
+//! ([`TEMP_CAP_KELVIN`], «over 3.3 billion K», §4.12): the map itself stays extended there — its inverse and the colours read it.
 
 use std::fmt;
 
@@ -18,9 +19,20 @@ use crate::registry::Physics;
 /// §1.10.1's real masses in Suns, for the sandbox anchors `M_ign`, `M_Ch`, `M_up`, `M_BH` in this order.
 pub const MASS_SUNS: [f64; 4] = [0.08, 1.44, 8.0, 25.0];
 
-/// §1.10.2's real temperatures in kelvins, for the sandbox anchors `T_floor`, the Sun-like preset's T_eff, `T_H`, `T_He`,
-/// `T_C`, `T_Ne`, `T_O`, `T_Si` in this order.
+/// §1.10.2's real temperatures in kelvins, for the sandbox anchors `T_floor`, the Sun-like preset's T_eff and its central
+/// temperature at X_H,c = 0.35 ([M0-D257]: «the Sun's centre», was `T_H`), `T_He`, `T_C`, `T_Ne`, `T_O`, `T_Si` in this order.
 pub const TEMP_KELVIN: [f64; 8] = [10.0, 5772.0, 1.571e7, 1.8e8, 8.3e8, 1.6e9, 1.9e9, 3.3e9];
+
+/// [M0-D257] The readouts' ceiling (§4.12): a translated temperature above `T_Si`'s 3.3 × 10⁹ K reads «over 3.3 billion K».
+pub const TEMP_CAP_KELVIN: f64 = TEMP_KELVIN[7];
+
+/// §1.10.2's eight sandbox temperature anchors, paired with [`TEMP_KELVIN`]: `physics`' `t_floor`, the two Sun-like anchors
+/// calibration measures at X_H,c = 0.35 (`t_eff_sun_sb`, `t_core_sun_sb` [M0-D257]), then `t_he` … `t_si`. The readouts, the
+/// inspector and the renderer's colours all build their map from it (§1.10.2: every displayed temperature uses it).
+pub fn temp_anchors(t_eff_sun_sb: f64, t_core_sun_sb: f64, physics: &Physics) -> Result<[f64; 8], TranslateError> {
+    let get = |key: &'static str| physics.get(key).ok_or(TranslateError::MissingConstant(key));
+    Ok([get("t_floor")?, t_eff_sun_sb, t_core_sun_sb, get("t_he")?, get("t_c")?, get("t_ne")?, get("t_o")?, get("t_si")?])
+}
 
 /// The presets' real masses in Suns (§2.10): Sun-like, Massive, Giant.
 pub const PRESET_SUNS: [f64; 3] = [1.0, 15.0, 40.0];
@@ -148,8 +160,8 @@ impl MassScale {
 pub struct TempScale(LogMap);
 
 impl TempScale {
-    /// The eight sandbox anchors, paired with [`TEMP_KELVIN`]: `T_floor`, the Sun-like preset's T_eff at X_H,c = 0.35,
-    /// then `T_H`, `T_He`, `T_C`, `T_Ne`, `T_O`, `T_Si`.
+    /// The eight sandbox anchors, paired with [`TEMP_KELVIN`]: `T_floor`, the Sun-like preset's T_eff and central
+    /// temperature at X_H,c = 0.35 [M0-D257], then `T_He`, `T_C`, `T_Ne`, `T_O`, `T_Si` ([`temp_anchors`]).
     pub fn new(anchors: [f64; 8]) -> Result<TempScale, TranslateError> {
         Ok(TempScale(LogMap::new(anchors.to_vec(), TEMP_KELVIN.to_vec(), true)?))
     }
@@ -189,16 +201,7 @@ impl Translations {
     pub fn new(cal: &Calibration, physics: &Physics) -> Result<Translations, TranslateError> {
         let get = |key: &'static str| physics.get(key).ok_or(TranslateError::MissingConstant(key));
         let mass = MassScale::new(cal.m_ign_sb, cal.m_ch_sb, cal.m_up_sb, cal.m_bh_sb)?;
-        let temp = TempScale::new([
-            get("t_floor")?,
-            cal.t_eff_sun_sb,
-            get("t_h")?,
-            get("t_he")?,
-            get("t_c")?,
-            get("t_ne")?,
-            get("t_o")?,
-            get("t_si")?,
-        ])?;
+        let temp = TempScale::new(temp_anchors(cal.t_eff_sun_sb, cal.t_core_sun_sb, physics)?)?;
         Ok(Translations { mass, temp, a_r: get("a_r")?, c_sb: get("c_sb")? })
     }
 

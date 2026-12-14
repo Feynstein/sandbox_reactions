@@ -1,11 +1,11 @@
 --- a/tools/pb/verify.py
 +++ b/tools/pb/verify.py
-@@ -1244,7 +1244,7 @@
-         eta = self.eta()
+@@ -1708,7 +1708,7 @@
+     def text(self):
          names = sorted(self.running, key=self.running.get)
          what = (names[0] + (f" +{len(names) - 1}" if len(names) > 1 else "")) if names else "..."
--        return (f"{self.head}[{len(self.done_s)}/{self.total}] {what} · {clock_text(self.clock() - self.t0)} · "
-+        return (f"{self.head}[{len(self.done_s) + 1}/{self.total}] {what} · {clock_text(self.clock() - self.t0)} · "
-                 f"ETA {'?' if eta is None else '~' + clock_text(eta)}")
+-        return (f"{self.head}[{len(self.done_s)}/{self.total}] {what} · {duration_text(self.clock() - self.t0)} · "
++        return (f"{self.head}[{len(self.done_s) + 1}/{self.total}] {what} · {duration_text(self.clock() - self.t0)} · "
+                 f"ETA {self.eta_phrase()}")
  
-     def draw(self, clear=False):
+     def doing(self):

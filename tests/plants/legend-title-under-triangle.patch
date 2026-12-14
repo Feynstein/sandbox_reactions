@@ -1,13 +1,11 @@
 --- a/crates/sr-app/src/ui/legend.rs
 +++ b/crates/sr-app/src/ui/legend.rs
-@@ -208,7 +208,9 @@
-     let triangles = triangle_spans(marks);
-     let mut candidates: Vec<f32> = triangles.iter().map(|&(_, b)| b + TRIANGLE_CLEAR).collect();
-     candidates.sort_by(f32::total_cmp);
--    std::iter::once(0.0).chain(candidates).find(|&l| box_clear(l, title_width, strip_width, &triangles, TRIANGLE_CLEAR)).unwrap_or(0.0)
-+    // Planted: the title keeps its place whatever triangle hangs in its row (M0-D250's plant).
-+    let _ = candidates;
-+    0.0
+@@ -131,7 +131,7 @@
+ 
+ /// The bar's rectangle in `strip`, under the text row and the mark row (M0-D263): one place for the drawing and for the pointer.
+ pub fn bar_rect(strip: egui::Rect) -> egui::Rect {
+-    egui::Rect::from_min_size(egui::pos2(strip.left(), strip.top() + TEXT_ROW + MARK_TRIANGLE), egui::vec2(strip.width(), BAR_HEIGHT))
++    egui::Rect::from_min_size(egui::pos2(strip.left(), strip.top() + MARK_TRIANGLE + 6.0) /* Planted: the mark row back in the text row (M0-D250's place) */, egui::vec2(strip.width(), BAR_HEIGHT))
  }
  
- /// The left edge of each mark's label on the strip's top row, px from the strip's left, in the marks' order. `marks` are each one's
+ /// Where the Glow view's bar listens for a click or a drag: the bar and the row of mark triangles right above it (M0-T132).

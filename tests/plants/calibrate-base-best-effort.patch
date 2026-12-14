@@ -1,0 +1,11 @@
+--- a/crates/sr-engine/src/calibrate.rs
++++ b/crates/sr-engine/src/calibrate.rs
+@@ -1242,7 +1242,7 @@
+ fn base_of(path: &Path, hash: &str, world: &str) -> (Map<String, Value>, Option<String>) {
+     let Ok(text) = std::fs::read_to_string(path) else { return (Map::new(), None) };
+     // The exact read, as `Calibration::parse` has it (M0-D260): a best-effort float written back moves a kept item by a ULP.
+-    let map = match sr_physics::calibration::parse_json_exact(&text) {
++    let map = match serde_json::from_str::<Value>(&text) {
+         Ok(Value::Object(map)) => map,
+         _ => return (Map::new(), Some(format!("{} is not a JSON object: replaced", path.display()))),
+     };

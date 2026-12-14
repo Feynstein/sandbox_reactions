@@ -123,6 +123,7 @@ pub const STRINGS: &[(&str, &str)] = &[
     ("units.kelvin", "{value} K"),
     ("units.kelvin_million", "{value} million K"),
     ("units.kelvin_billion", "{value} billion K"),
+    ("units.kelvin_over", "over {temperature}"),
     ("units.milliseconds", "{value} milliseconds"),
     ("units.seconds", "{value} seconds"),
     ("units.days", "{value} days"),

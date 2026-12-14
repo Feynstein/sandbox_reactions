@@ -1,6 +1,6 @@
 --- a/tools/pb/verify.py
 +++ b/tools/pb/verify.py
-@@ -3080,7 +3080,7 @@
+@@ -3815,7 +3815,7 @@
      cap = s.get("arms_at_once") if is_int(s.get("arms_at_once")) else None
      if cap is None and s.get("exclusive"):
          return 1
@@ -8,4 +8,4 @@
 +    return max(1, min(int(jobs), n))
  
  
- def arm_threads(jobs, workers, inner, env=None, cpus=None):
+ def arm_jobs(clean, jobs, inner):

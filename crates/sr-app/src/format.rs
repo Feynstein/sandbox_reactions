@@ -6,6 +6,8 @@
 //! A boundary is judged on the *rounded* value: 999,999 K rounds to 1,000,000 at 3 significant digits, so it reads
 //! "1.00 million K", never "1,000 thousand"; the same goes for ages, the inspector's scientific cut-offs and the rest.
 
+use sr_physics::observe::translate::TEMP_CAP_KELVIN;
+
 use crate::strings;
 
 /// 1 year = 365.25 days (§4.12).
@@ -161,9 +163,20 @@ pub fn integer(x: f64) -> String {
     group(&format!("{:.0}", x.round()))
 }
 
-/// `inspect.temperature`: the temperature in kelvins, translated as in `temperature`.
+/// [M0-D257] A translated temperature as the readouts and the inspector show it: `temperature`, capped above T_Si's
+/// 3.3 × 10⁹ K (§1.10.2's last anchor) as `units.kelvin_over` with the cap as a tick reads it — «over 3.3 billion K»; at the
+/// cap and under it, `temperature`. A setting (Glow's S, Heat's range) is not a reading and is never capped.
+pub fn reading(kelvin: f64) -> String {
+    if kelvin > TEMP_CAP_KELVIN {
+        fill("units.kelvin_over", &[("temperature", &tick_temperature(TEMP_CAP_KELVIN))])
+    } else {
+        temperature(kelvin)
+    }
+}
+
+/// `inspect.temperature`: the temperature in kelvins, translated as in `temperature` and capped as a [`reading`].
 pub fn inspect_temperature(kelvin: f64) -> String {
-    fill("inspect.temperature", &[("temperature", &temperature(kelvin))])
+    fill("inspect.temperature", &[("temperature", &reading(kelvin))])
 }
 
 /// `inspect.density`.
@@ -267,6 +280,18 @@ mod tests {
         assert_eq!(temperature(10.0), "10.0 K");
     }
 
+    /// [M0-D257] A reading above T_Si's 3.3 × 10⁹ K is capped («over 3.3 billion K», the lead's example); at the cap and under
+    /// it the reading is the temperature; a setting through `temperature` never caps.
+    #[test]
+    fn a_reading_caps_above_t_si() {
+        assert_eq!(reading(4.95e10), "over 3.3 billion K");
+        assert_eq!(reading(1.29e12), "over 3.3 billion K");
+        assert_eq!(reading(3.3e9), "3.30 billion K");
+        assert_eq!(reading(15.7e6), "15.7 million K");
+        assert_eq!(reading(5770.0), "5,770 K");
+        assert_eq!(temperature(1e10), "10.0 billion K");
+    }
+
     #[test]
     fn temperature_boundaries_pick_the_unit_after_rounding() {
         assert_eq!(temperature(999_999.0), "1.00 million K");
@@ -362,6 +387,7 @@ mod tests {
     #[test]
     fn inspector_lines_go_through_the_templates() {
         assert_eq!(inspect_temperature(15.7e6), "Temperature: 15.7 million K");
+        assert_eq!(inspect_temperature(1.29e12), "Temperature: over 3.3 billion K");
         assert_eq!(inspect_density(0.5), "Density: 0.500 (sandbox units)");
         assert_eq!(inspect_speed(3.0, 0.0001), "Speed: 3.00 cells per time unit (Mach 1.00e-4)");
         assert_eq!(inspect_mix(&[("Hydrogen", 73.5), ("Helium", 26.5)]), "Hydrogen 73.5% · Helium 26.5%");

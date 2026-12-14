@@ -358,17 +358,9 @@ pub fn execute_traced_pinned(args: &Args, steps: Option<u64>, step_ms: Option<f6
     // §1.8.3: c_step is the cost per step the frames read back, GPU timestamps where the device has them.
     step.set_timing(device, queue, Timing::Auto);
 
-    let anchor = |k: &str| physics.get(k).ok_or_else(|| bad_scene(format!("physics.json holds no {k}")));
-    let anchors = [
-        anchor("t_floor")?,
-        cal.t_eff_sun_sb,
-        anchor("t_h")?,
-        anchor("t_he")?,
-        anchor("t_c")?,
-        anchor("t_ne")?,
-        anchor("t_o")?,
-        anchor("t_si")?,
-    ];
+    // §1.10.2's eight, the two Sun-like ones calibration's [M0-D257].
+    let anchors = sr_physics::observe::translate::temp_anchors(cal.t_eff_sun_sb, cal.t_core_sun_sb, &physics)
+        .map_err(|e| bad_scene(e.to_string()))?;
     let renderer = Renderer::new(device, &state, &previous, &eos, anchors, &elements);
     let image = device.create_texture(&wgpu::TextureDescriptor {
         label: Some("bench.image"),

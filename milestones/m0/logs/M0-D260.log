@@ -1,0 +1,8 @@
+progress: scope calibration GO 0.37 s wall · 1/1 scopes · elapsed 0.81 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+calibrate_order  GO (already GO on these bytes at 2026-12-13T20:31:29-05:00 by M0-D260, fingerprint aa3682a9305e — not re-run)
+calibration      14/0/0       0.37 s  GO
+logs: milestones/m0/logs/M0-D260.<scope>.log · record: loop_times.jsonl · tree 82635cd9fe91+42f5ff03e1f3
+anchor: 1 path×scope entries moved by this run
+anchor: 479 paths checked · 563 skipped (4 classes) · 3 never checked · 39 stale · 0 unclassified · 0 owed · 521 covered of 1084 visible
+verify: 29 passed, 0 failed, 0 skipped · 2/2 scopes GO · 0 skipped · 0 owed · 1 not re-run · 0 NOT RUN · 0 not impacted · 0.46 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 1.76->1.7
+=== GO ===

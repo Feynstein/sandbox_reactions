@@ -117,7 +117,7 @@ ID_TYPES = (              # (the id's local part, the types it may carry, the ta
 
 # The calls, exactly as typed: a wrong call prints its line (§A.1).
 CALLS = {
-    "show": "show <ID>",
+    "show": "show <ID> [--logs-root <main checkout>]",
     "status": 'status <ID> "<STATUS>"',
     "close": 'close <ID> --status "<STATUS>" --text "<handoff>" [--set "<Key>=<value>"]...',
     "handoff": 'handoff <ID> --text "<handoff>"   (or --file <md>)',
@@ -1639,17 +1639,18 @@ def fit_roots(plan_path, manifest):
         d = up
 
 
-def baseline_line(plan_path, task, tools_dir=None):
+def baseline_line(plan_path, task, tools_dir=None, logs_root=None):
     """The task's own start (annex §A.2): `verify.py start --task <ID>` records the tree as the task found it,
     and this is its one `baseline: <ID>, <n> files, <ts>` line - or `baseline: not recorded - <why>`. Show's
     verdict never depends on it. The manifest is the one beside verify.py, run from the project root; else
     the track's (OPT-F), with the root its `logs_dir` fits to the plan's own `logs/`. A plan outside the
     project the tools sit in (a fixture, another checkout) records nothing: the start would write into a tree
-    that is not the plan's."""
-    return start_record(plan_path, task, tools_dir)[0]
+    that is not the plan's. `logs_root` (M1-D41, X-4): a scratch copy's call - the start goes to that checkout's
+    `<logs_dir>` (`verify.py start --logs-root`), the main checkout's, never the copy's."""
+    return start_record(plan_path, task, tools_dir, logs_root)[0]
 
 
-def start_record(plan_path, task, tools_dir=None):
+def start_record(plan_path, task, tools_dir=None, logs_root=None):
     """`baseline_line`'s run, and where it landed: (the line, the record's path or None, True when this call
     wrote the start - `verify.py start` printed `written`, not `kept`)."""
     tools = os.path.abspath(tools_dir or os.path.dirname(os.path.abspath(__file__)))
@@ -1672,7 +1673,11 @@ def start_record(plan_path, task, tools_dir=None):
                        else "%d folders above the plan fit %s's `logs_dir`" % (len(fits), name))
             else:
                 root, args, manifest = fits[0], ["--manifest", track, "--root", fits[0]], track
+    if why is None and logs_root is not None and not os.path.isdir(logs_root):
+        why = "--logs-root names no folder: %s" % logs_root
     if why is None:
+        if logs_root is not None:
+            args = args + ["--logs-root", os.path.abspath(logs_root)]
         try:
             run = subprocess.run([sys.executable, verify, "start", "--task", task] + args, cwd=root,
                                  capture_output=True, timeout=120)
@@ -1680,7 +1685,7 @@ def start_record(plan_path, task, tools_dir=None):
             line = next((x for x in out if x.startswith("baseline: ")), None)
             if run.returncode == 0 and line:
                 written = any(x.startswith("start: ") and " · written" in x for x in out)
-                return line, record_path(root, manifest, task), written
+                return line, record_path(logs_root or root, manifest, task), written
             reason = next((x for x in reversed(out) if x.startswith("=== NO-GO")), "exit %d" % run.returncode)
             why = "verify.py start: " + reason.strip("= ")
         except (OSError, subprocess.SubprocessError) as exc:
@@ -1766,7 +1771,7 @@ def cmd_show(plan, a):
     while body and not body[-1].strip():
         body.pop()
     text = "\n".join(head + [""] + body)
-    base, rec, written = start_record(plan.path, b.id)
+    base, rec, written = start_record(plan.path, b.id, logs_root=getattr(a, "logs_root", None))
     counts = [("header", len(head)), ("flow_left_out", left_out), ("block", len(body)), ("total", len(head) + 1 + len(body))]
     fields = dict([("checks", 2), ("failed", 0), ("warnings", 0)] + counts)
     stored = store_show(rec, b.id, counts_line("show", 2, 0, 0, counts), fields, written) if rec else "not stored - " + base
@@ -2488,6 +2493,7 @@ def cmd_selftest(_plan, a):
         write_text(os.path.join(stk, "verify.json"), json.dumps({"logs_dir": "milestones/m1/logs"}), "\n")
         write_text(os.path.join(stk, "verify.py"),
                    "import json, os, sys\na = sys.argv\nt = a[a.index('--task') + 1]\ntop = a[a.index('--root') + 1]\n"
+                   "top = a[a.index('--logs-root') + 1] if '--logs-root' in a else top\n"
                    "d = os.path.join(top, 'milestones', 'm1', 'logs', '.baseline')\nos.makedirs(d, exist_ok=True)\n"
                    "f = os.path.join(d, t + '.json')\nkept = os.path.isfile(f)\n"
                    "if not kept:\n    open(f, 'w').write(json.dumps({'version': 1, 'task': t, 'ts': '2026-01-01T00:00:00+00:00', "
@@ -2500,13 +2506,13 @@ def cmd_selftest(_plan, a):
         s_rec = lambda t: os.path.join(sroot, "milestones", "m1", "logs", ".baseline", t + ".json")
         sr_real = start_record
 
-        def show_in(task, plan_text=None):
+        def show_in(task, plan_text=None, *extra):
             """`show <task>` on the project at showp/, its start run by the stub verify.py there."""
             if plan_text is not None:
                 write_text(s_plan, plan_text, "\n")
-            globals()["start_record"] = lambda pp, t, _td=None: sr_real(pp, t, stk)
+            globals()["start_record"] = lambda pp, t, _td=None, logs_root=None: sr_real(pp, t, stk, logs_root)
             try:
-                return run(["--plan", s_plan, "show", task])
+                return run(["--plan", s_plan, "show", task] + list(extra))
             finally:
                 globals()["start_record"] = sr_real
 
@@ -2548,6 +2554,28 @@ def cmd_selftest(_plan, a):
               "start's own keys unchanged", rc == 0 and got is not None and got["line"] == counts_of(out)
               and got["with_start"] is False and {k: v for k, v in json.loads(read_text(s_rec("M12.1-D1"))[0]).items()
                                                    if k != "show"} == json.loads(older), out)
+        main_root = os.path.join(root, "showp_main")           # M1-D41 (X-4): a scratch copy's show - its start in the main checkout
+        os.makedirs(main_root)
+        m_rec = lambda t: os.path.join(main_root, "milestones", "m1", "logs", ".baseline", t + ".json")
+        rc, out = show_in("M12.1-T1", None, "--logs-root", main_root)
+        check("`show --logs-root <main checkout>`: the start and its stored counts line land under that checkout's logs, "
+              "the copy's own logs folder not given this task's record",
+              rc == 0 and read_show(m_rec("M12.1-T1"), "M12.1-T1") is not None
+              and read_show(m_rec("M12.1-T1"), "M12.1-T1")["line"] == counts_of(out)
+              and not os.path.exists(s_rec("M12.1-T1")), out)
+        rc, out = show_in("M12.1-TP", None, "--logs-root", os.path.join(root, "no_such_checkout"))
+        check("... a `--logs-root` naming no folder: the start not recorded and said so, the show still GO, nothing created",
+              rc == 0 and "baseline: not recorded - --logs-root names no folder" in out
+              and not os.path.exists(os.path.join(root, "no_such_checkout")) and not os.path.exists(s_rec("M12.1-TP")), out)
+        sr_drop = lambda pp, t, _td=None, logs_root=None: sr_real(pp, t, stk, None)       # the option read and dropped
+        globals()["start_record"] = sr_drop
+        try:
+            rc, out = run(["--plan", s_plan, "show", "M12.1-T2a", "--logs-root", main_root])
+        finally:
+            globals()["start_record"] = sr_real
+        plant("a `show` that drops `--logs-root` - red, the start back in the copy's logs, none in the main checkout's",
+              os.path.exists(s_rec("M12.1-T2a")) and not os.path.exists(m_rec("M12.1-T2a")), out)
+        os.remove(s_rec("M12.1-T2a"))
         check("a plan outside a project: nothing stored, the show still GO",
               go("show", "M12.1-T2b")[0] == 0 and not os.path.exists(os.path.join(mdir, "logs", ".baseline")))
         os.remove(s_rec("M12.1-T2a")) if os.path.exists(s_rec("M12.1-T2a")) else None
@@ -3968,7 +3996,10 @@ def main(argv=None):
         s.set_defaults(fn=fn)
         return s
 
-    add("show", cmd_show, "the block's start read: the header without its Flow table, then the block").add_argument("id")
+    s = add("show", cmd_show, "the block's start read: the header without its Flow table, then the block")
+    s.add_argument("id")
+    s.add_argument("--logs-root", default=None, metavar="DIR",
+                   help="a scratch copy's call: the start is written under this checkout's logs folder, the main one's")
     s = add("status", cmd_status, "the Status line and its Flow cell in one write; IN PROGRESS / DONE stamped")
     s.add_argument("id")
     s.add_argument("status", nargs="+")

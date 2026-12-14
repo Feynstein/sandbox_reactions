@@ -1,0 +1,14 @@
+--- a/crates/sr-app/src/ui/left.rs
++++ b/crates/sr-app/src/ui/left.rs
+@@ -490,9 +490,10 @@
+             *self = Hold::default();
+             return None;
+         }
++        // Planted: one frame's share whatever the frame's wall time — the strength per frame drawn (M0-D262's plant).
+         let share = match self.last {
+             None => 1.0,
+-            Some(last) => (now - last).clamp(0.0, HOLD_STALL_S) * HOLD_RATE,
++            Some(_) => 1.0,
+         };
+         self.last = Some(now);
+         Some(share as f32 + std::mem::take(&mut self.owed))

@@ -115,6 +115,9 @@ pub enum Until {
     /// life's ending: `calibrate`'s m_up_sb runs (§2.11 item 4, M0-D75), whose side is known from the collapse on. Built in
     /// code by `calibrate`; `--until` does not parse it.
     CollapseOrEnding,
+    /// [M0-D257] The first frame an object's central hydrogen is at or under [`T_EFF_X_H`] (its `at_x_h` mark): `calibrate`'s
+    /// `--only t_core_sun_sb` run, the Sun-like life cut there. Built in code by `calibrate`; `--until` does not parse it.
+    XhMark,
 }
 
 impl Until {
@@ -151,6 +154,7 @@ impl Until {
             Until::Ending => "ending".to_string(),
             Until::IgnitionOrEnding => "ignition|ending".to_string(),
             Until::CollapseOrEnding => "collapse|ending".to_string(),
+            Until::XhMark => format!("x_h_c:{T_EFF_X_H}"),
         }
     }
 }
@@ -295,7 +299,7 @@ pub struct Watch {
     lives: BTreeMap<u32, Vec<StageEntry>>,
     remnants: BTreeMap<u32, Remnant>,
     ended: BTreeSet<u32>,
-    /// Each object's L and R at the first frame its central hydrogen fell to [`T_EFF_X_H`] (§1.10.2's T_eff anchor).
+    /// Each object's L, R and T_c at the first frame its central hydrogen fell to [`T_EFF_X_H`] (§1.10.2's two Sun-like anchors).
     marks: BTreeMap<u32, XhMark>,
     /// The largest block rms gas speed any frame showed (§2.11 item 6): √(2 K / m) over the box's blocks, K being the
     /// block's kinetic energy and m its mass — a bound from below on the fastest cell, which the summary does not hold.
@@ -308,6 +312,8 @@ pub struct XhMark {
     pub sim_time: f64,
     pub luminosity: f64,
     pub radius: f64,
+    /// [M0-D257] The central temperature (§1.10.2's «the Sun's centre» anchor); NaN in a snapshot written before it.
+    pub t_c: f64,
 }
 
 impl Watch {
@@ -344,7 +350,7 @@ impl Watch {
         self.max_gas_speed = rms.fold(self.max_gas_speed, f64::max);
         let objects = self.tracker.update(&report).to_vec();
         for o in objects.iter().filter(|o| o.x_c[X_H] <= T_EFF_X_H) {
-            self.marks.entry(o.id).or_insert(XhMark { sim_time: at.sim_time, luminosity: o.luminosity, radius: o.radius });
+            self.marks.entry(o.id).or_insert(XhMark { sim_time: at.sim_time, luminosity: o.luminosity, radius: o.radius, t_c: o.t_c });
         }
         let mut fresh: Vec<RunEvent> = self
             .stages
@@ -411,6 +417,7 @@ impl Watch {
                     || self.shows(Stage::BlackHole)
                     || self.life_ending().is_some()
             }
+            Until::XhMark => !self.marks.is_empty(),
         }
     }
 
@@ -519,7 +526,7 @@ impl Watch {
             (id, life.iter().map(|l| json!([l.stage.id(), l.from_step, exact(l.sim_time)])).collect::<Value>())
         });
         let remnants = self.remnants.iter().map(|(&id, r)| (id, json!([r.stage.id(), exact(r.since)])));
-        let marks = self.marks.iter().map(|(&id, m)| (id, json!([exact(m.sim_time), exact(m.luminosity), exact(m.radius)])));
+        let marks = self.marks.iter().map(|(&id, m)| (id, json!([exact(m.sim_time), exact(m.luminosity), exact(m.radius), exact(m.t_c)])));
         json!({
             "tracker": self.tracker.snapshot(),
             "stages": self.stages.snapshot(),
@@ -583,7 +590,9 @@ impl Watch {
         let remnants = by_id(v, "remnants", |r| Ok(Remnant { stage: Stage::from_id(&r[0])?, since: read_exact(&r[1], "remnants.since")? }))?;
         let marks = by_id(v, "marks", |m| {
             let n = |k: usize| read_exact(&m[k], "marks");
-            Ok(XhMark { sim_time: n(0)?, luminosity: n(1)?, radius: n(2)? })
+            // A mark of three is a snapshot's from before [M0-D257]: its T_c was not kept.
+            let t_c = if m.get(3).is_some() { n(3)? } else { f64::NAN };
+            Ok(XhMark { sim_time: n(0)?, luminosity: n(1)?, radius: n(2)?, t_c })
         })?;
         Ok(Watch {
             world_width,
@@ -634,7 +643,7 @@ impl Watch {
                     object["age_years"] = json!(r.ages.age(o.id));
                 }
                 if let Some(m) = self.marks.get(&o.id) {
-                    object["at_x_h"] = json!({"x_h_c": T_EFF_X_H, "sim_time": m.sim_time, "luminosity": m.luminosity, "radius": m.radius});
+                    object["at_x_h"] = json!({"x_h_c": T_EFF_X_H, "sim_time": m.sim_time, "luminosity": m.luminosity, "radius": m.radius, "t_c": m.t_c});
                 }
                 object
             })

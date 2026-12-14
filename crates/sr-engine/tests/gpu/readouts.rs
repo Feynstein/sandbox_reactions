@@ -7,7 +7,8 @@
 
 use sr_physics::calibration::{physics_hash, Calibration};
 use sr_physics::observe::translate::{
-    surface_temperature_sb, MassScale, TempScale, TranslateError, Translations, MASS_SUNS, PRESET_SUNS, TEMP_KELVIN,
+    surface_temperature_sb, MassScale, TempScale, TranslateError, Translations, MASS_SUNS, PRESET_SUNS, TEMP_CAP_KELVIN,
+    TEMP_KELVIN,
 };
 use sr_physics::registry::Physics;
 
@@ -28,9 +29,10 @@ fn mass_anchors(c: &Calibration) -> [f64; 4] {
     [c.m_ign_sb, c.m_ch_sb, c.m_up_sb, c.m_bh_sb]
 }
 
+/// [M0-D257] «The Sun's centre» is the Sun-like's core at X_H,c = 0.35 (`t_core_sun_sb`), no longer `T_H`.
 fn temp_anchors(c: &Calibration, p: &Physics) -> [f64; 8] {
     let k = |key: &str| p.get(key).unwrap();
-    [k("t_floor"), c.t_eff_sun_sb, k("t_h"), k("t_he"), k("t_c"), k("t_ne"), k("t_o"), k("t_si")]
+    [k("t_floor"), c.t_eff_sun_sb, c.t_core_sun_sb, k("t_he"), k("t_c"), k("t_ne"), k("t_o"), k("t_si")]
 }
 
 fn rel(a: f64, b: f64) -> f64 {
@@ -208,7 +210,7 @@ fn a_translation_that_would_not_be_monotonic_is_refused() {
     ));
     assert!(matches!(MassScale::new(m[0], m[1], m[1], m[3]), Err(TranslateError::NotIncreasing { .. })));
     assert!(matches!(MassScale::new(0.0, m[1], m[2], m[3]), Err(TranslateError::NotPositive { index: 0, .. })));
-    // A Sun-like T_eff above T_H, or under T_floor: the temperature side must increase strictly.
+    // A Sun-like T_eff above its core, or under T_floor: the temperature side must increase strictly.
     let mut t = temp_anchors(&c, &p);
     t[1] = t[2] * 2.0;
     assert!(matches!(TempScale::new(t), Err(TranslateError::NotIncreasing { side: "sandbox", index: 2, .. })));
@@ -242,4 +244,48 @@ fn the_real_calibration_reads_the_presets_and_the_sun() {
         assert!(rel(got, want) < 1e-3, "preset {m} reads {got} Suns, not {want}");
     }
     assert!(rel(t.temp.to_kelvin(cal.t_eff_sun_sb), 5772.0) < 0.01);
+    // [M0-D257] The file's Sun-like core at X_H,c = 0.35 is «the Sun's centre».
+    assert!(rel(t.temp.to_kelvin(cal.t_core_sun_sb), 1.571e7) < 1e-9, "t_core_sun_sb reads {}", t.temp.to_kelvin(cal.t_core_sun_sb));
+}
+
+/// [M0-D257] «The Sun's centre», 1.571 × 10⁷ K, is read at the Sun-like preset's central temperature at X_H,c = 0.35
+/// (calibration's `t_core_sun_sb`), not at `T_H` (the rates' constant): the walk's Sun-like read a core ten times cooler than
+/// the Sun's early in its main sequence (reports/walk1.md TW-W8, TW-W30). The test calibration puts them apart (60 against 56).
+#[test]
+fn the_suns_centre_is_the_sun_likes_core_at_x_h_0_35() {
+    let c = calibration();
+    let p = physics();
+    let t = translations();
+    let t_h = p.get("t_h").unwrap();
+    assert!(c.t_core_sun_sb != t_h, "the test calibration must tell the two apart");
+    let core = t.temp.to_kelvin(c.t_core_sun_sb);
+    assert!(rel(core, 1.571e7) < 1e-9, "the Sun-like's core at X_H,c 0.35 reads {core} K, not the Sun's centre");
+    assert!(rel(t.temp.to_sb(1.571e7), c.t_core_sun_sb) < 1e-9, "the Sun's centre inverts to {}", t.temp.to_sb(1.571e7));
+    // T_H, under the core here, reads cooler than the Sun's centre on the T_eff–core segment, by hand.
+    let s = (TEMP_KELVIN[2] / TEMP_KELVIN[1]).ln() / (c.t_core_sun_sb / c.t_eff_sun_sb).ln();
+    let want = TEMP_KELVIN[1] * (t_h / c.t_eff_sun_sb).powf(s);
+    assert!(rel(t.temp.to_kelvin(t_h), want) < 1e-9, "T_H reads {} K, not {want}", t.temp.to_kelvin(t_h));
+    assert!(t.temp.to_kelvin(t_h) < 1.571e7 * 0.999);
+    // A core over T_He is refused: the anchors must increase strictly.
+    let mut bad = c.clone();
+    bad.t_core_sun_sb = p.get("t_he").unwrap();
+    assert!(matches!(Translations::new(&bad, &p), Err(TranslateError::NotIncreasing { side: "sandbox", index: 3, .. })));
+}
+
+/// [M0-D257] The readouts cap above T_Si: the ceiling is T_Si's own reading, 3.3 × 10⁹ K, so every sandbox temperature over
+/// T_Si — and only those — reads above it and shows «over 3.3 billion K» (format.rs `reading`, scope `formats`); the map itself
+/// stays extended there (its inverse and the colours read it).
+#[test]
+fn the_readouts_cap_at_t_si() {
+    let c = calibration();
+    let p = physics();
+    let t = translations();
+    let t_si = p.get("t_si").unwrap();
+    assert_eq!(TEMP_CAP_KELVIN, 3.3e9);
+    assert!(rel(t.temp.to_kelvin(t_si), TEMP_CAP_KELVIN) < 1e-12, "T_Si reads {}", t.temp.to_kelvin(t_si));
+    assert!(t.temp.to_kelvin(t_si * 1.001) > TEMP_CAP_KELVIN, "just over T_Si must be capped");
+    assert!(t.temp.to_kelvin(t_si * 0.999) < TEMP_CAP_KELVIN, "just under T_Si must not be");
+    // The walk's Giant (TW-W20): «burning silicon» read 1,290 billion K; any core past T_Si is now capped in the readout.
+    let back = t.temp.to_sb(1.29e12);
+    assert!(back > t_si && back > temp_anchors(&c, &p)[7]);
 }

@@ -117,23 +117,32 @@ every time (§13 OPT-C). Grants buy execution, never acceptance.
   scope, its count parser for this stack and what each scope costs: `docs/agent/testing.md`.
 - The order, for every task that builds or changes something checkable: (1) author the artifact and its scope,
   with the scope's planted bugs (`tests/plants/<plant>.patch`, or a command for a file that moves); (2) iterate on
-  **your scope alone** until green (`verify.py <scope> --task <ID>`); (3) red-arm it **only when the task added it or
-  changed its check** — its manifest entry, its plants, or a test file its `Deliver:` names (`verify.py --redarm
+  **your scope alone** until green (`verify.py <scope> --task <ID>`); (3) red-arm **what the task added** — a scope, or
+  a plant in an existing scope (`verify.py --redarm
   <scope> --task <ID>`: the plants only; the clean copy is the scope's own green run on this tree (`--with-clean` for a fresh one) — each plant NO-GO; with no green run of the scope on these bytes it refuses, naming
-  `verify.py <scope> --task <ID>` [M0-D178]); a scope the task only runs is not re-armed, the sweep covers it [M0-TE-V12.3]; (4) make every plan edit through `plan.py`; (5) your claim is your
-  **last call**, `verify.py <scope>… --claim --task <ID>` — a smoke: your own scopes once, the plants of a scope the block
-  added or changed (a proof already on the same bytes stands) and the flags, every other scope a path you touched
+  `verify.py <scope> --task <ID>` [M0-D178]); a plant whose **check the task changed** — its scope's manifest entry, its
+  `plants` entry, the script or patch file it runs — is not armed here: (5)'s claim lands it and leaves it `arm owed` to
+  the phase-closing V (an explicit `--redarm <scope>` in the task arms it early and clears it) [M0-TE-V13.1, now PLAYBOOK
+  §4 Rule 4, v13.1; the old text in m0_superseded.md]; a scope the task only runs is not re-armed, the sweep covers it [M0-TE-V12.3]; (4) make every plan edit through `plan.py`; (5) your claim is your
+  **last call**, `verify.py <scope>… --claim --task <ID>` — a smoke: your own scopes once, the plants the block added
+  (a proof already on the same bytes stands), a plant whose check it changed landed and left `arm owed` (`<scope> · arm
+  owed: <n> plant(s) landed, not armed`, never changing the smoke's verdict; a plant that cannot land ends the claim NO-GO)
+  [M0-TE-V13.1], and the flags, every other scope a path you touched
   reaches named `left to the V`; never `verify.py --changed`; read against the task's own start that `plan.py show`
   records, never a commit, so no commit is needed between tasks (R10) [M0-TE-V13; `--claim` arrives with M0-TH-adopt-b's
   swap]; (6) write the handoff from that call; (7) a fix after step 5 is re-verified scoped, one block per scope it could
   have moved; a test the task is not building that fails gets one fix and one re-run, then a D — unless the fault is the
   plan's or the contract's own text, corrected and re-run with no D; a failure on bytes that did not change is read, not
-  run again [M0-TE-V13]. The complete loop, forced (`verify.py --all --force --phase <the phase's first task>`: every
-  scope truly runs once a phase), then the sweep (`verify.py --redarm --moved`: a plant re-armed only when a file it
-  reaches moved, a test it runs changed, or it has no proof) [M0-TE-V13], run at phase-closing V and TR blocks, never
-  per task — the V files each red as a D naming the task; no green runs twice in any task, and a second green loop on an
-  unchanged tree is waste, named in the handoff. Now PLAYBOOK §4 Rule 4's two tiers (v13); the old text in the plan's
-  Superseded section.
+  run again [M0-TE-V13]. The sweep first (`verify.py --redarm --moved`: every plant `arm owed` by a task of the phase
+  armed — a GREEN one charged to the task whose claim left it owed, its D filed as usual — and a plant re-armed only when
+  a file it reaches moved, a test it runs changed, or it has no proof; NO-GO while an arm stays owed or a plant reads
+  GREEN), then the complete loop, forced (`verify.py --all --force --phase <the phase's first task>`: every scope truly
+  runs once a phase; it refuses while an arm is owed) [M0-TE-V13.1: the order reversed, now PLAYBOOK §4 Rule 4, §8,
+  v13.1; the arm owed from M0-TH-adopt-c's swap], run at phase-closing V and TR blocks, never
+  per task — the V files each red as a D naming the task and hands its commit gate only on a GO sweep and ` · 0 arms
+  owed`; a commit gate outside a phase-closing V names the arms owed above its line [M0-TE-V13.1]; no green runs twice in any task, and a second green loop on an
+  unchanged tree is waste, named in the handoff. Now PLAYBOOK §4 Rule 4's two tiers (v13; the arm owed v13.1); the old text in the plan's
+  Superseded section and m0_superseded.md.
 - Scope: a scope is a manifest entry, never a second runner. Every task that builds a contract surface adds its
   scope or case; a scope only a plant can turn red is unfinished. A scope without paths is a placeholder.
 - Budget: the complete loop's wall clock on linux-pc is held under 600 s (Rule 4's 10-minute line; measured 3.2 s
@@ -146,6 +155,11 @@ every time (§13 OPT-C). Grants buy execution, never acceptance.
   [M0-TE-V13] Stated in plain seconds (now PLAYBOOK §4 Rule 4 and §2.3, v13): no block waits for a quiet box; the loop
   the budget times is the V's forced one — a loop that read a pass or a known red timed part of the tree and is never
   counted — and each run prints its seconds against the 600 s, raw and normalised.
+  [M0-TE-V13.1] In hours and minutes (now PLAYBOOK §4 Rule 4, v13.1, items 3 and 5): the budget reads 10 min — 600 s in
+  the runner's records, every comparison made on them; «plain» keeps v13's sense, not normalised for load. Every
+  duration a person reads — a handoff, a report, an ETA, a budget line — is `<s> s` under a minute, `<m> min`, or
+  `<h> h <mm> min`; an estimate is one number with its basis, `~<duration> — basis: <what was measured> on <box>`
+  (a thin basis said in one line), never `first run`, `ETA ?` or a range.
 - Why: PLAYBOOK §4 Rule 4 — iterating on a moving artifact under a wide loop costs the lead's time, and a check
   nobody has seen red proves nothing.
 
@@ -155,12 +169,14 @@ every time (§13 OPT-C). Grants buy execution, never acceptance.
   its own block, never that preamble. "Below" in R14 reads "in the build lots".
 
 ### R10 · The claim run
-- **The claim run.** After its scope's GO and, where it added the scope or changed its check, its red-arm, every
+- **The claim run.** After its scope's GO and, where it added the scope or a plant, its red-arm, every
   BUILD block's last step is R9's claim, `python3 tools/pb/verify.py <its scopes> --claim --task <its ID>` · Pass: GO ·
-  Fail: NO-GO — a smoke, never `--changed`: its own scopes once, the plants of a scope it added or changed, the flags,
+  Fail: NO-GO — a smoke, never `--changed`: its own scopes once, the plants it added, a plant whose check it changed
+  landed and left `arm owed` to the phase-closing V [M0-TE-V13.1, now PLAYBOOK §4 Rule 4, v13.1; from M0-TH-adopt-c's
+  swap], the flags,
   the rest its changes touch reading `left to the V`; read against the task's own start that `plan.py show` records,
   never a commit (now PLAYBOOK §4 Rule 4, §A.2, v13); below `(usual)` a NO-GO claim ends the try (PLAYBOOK §0)
-  [M0-TE-V13, from M0-TH-adopt-b's swap; the old text in the plan's Superseded section].
+  [M0-TE-V13, from M0-TH-adopt-b's swap; the old text in the plan's Superseded section and m0_superseded.md].
 
 ### R11 · Scopes
 - **Scopes.** GPU scopes are modules of one test binary, crates/sr-engine/tests/gpu/ (M0-T2), each run
@@ -189,6 +205,9 @@ every time (§13 OPT-C). Grants buy execution, never acceptance.
 - Index row, moved verbatim from the plan's Rules table (M0-TC6): Every V is done when its verdict is recorded, its D's created and the register updated (PLAYBOOK §14.3); a V that adds to that says so on its own `Done when:` line
 - **Every V below** is done when its verdict is recorded, its D's created and the register updated
   (PLAYBOOK §14.3's V template); a V that adds to that says so on its own `Done when:` line.
+- [M0-TE-V13.1] A phase-closing V runs R9's sweep first and its forced loop after it, and hands its commit gate only on a
+  GO sweep and ` · 0 arms owed` (now PLAYBOOK §4 Rule 4, §8, v13.1); it puts each `asked` row of
+  `tools/pb/proposals.md` to the lead, one question per proposal (now PLAYBOOK §15 (2), v13.1).
 
 ## R15 · The box pattern — what a block reads on each box (M0-TJ3)
 - The lead, 2026-10-08, at M0-TJ3 (reports/win_laptop.md § Ruling): Q1 "Build and close lots anywhere", Q2 "Laptop
@@ -375,8 +394,16 @@ every time (§13 OPT-C). Grants buy execution, never acceptance.
     crash, or a result that moved because the code changed — those stay defects, filed as before. A case this reading leaves open
     is asked, once, never chased.
 
+## R23 · Naming the next task names its model and level, the Pipeline brought up to date first (the lead, 2026-12-13, at M0-TW)
+- The lead, 2026-12-13, after M0-TW's walk 2: «Tell me what's the next task model and effort level. Update the pipeline if it's
+  stale.», then «New rule: agents do that and tell me when they tell me the next task.»
+- **What it means (M0-TW's reading — the lead corrects it if wrong):** whenever an agent names the next task (a handoff's `Next:`,
+  a report, an answer), it gives that task's model and level as its heading rates them (e.g. «M0-D261 — Opus 5.5, high»), and in
+  the same turn checks the Pipeline state's `Next task:` line against the plan, setting it by `plan.py register --set "Next
+  task=…"` when it is stale — every task the line names with its heading's model and level.
+
 ## The Rules paragraph (moved byte for byte from the plan by M0-TC13, 2026-11-02)
-PLAYBOOK.md v13 + the instruction file bind every agent (cited once, never per block). Full text
+PLAYBOOK.md v13.1 + the instruction file bind every agent (cited once, never per block). Full text
 of every rule below: m0_rules.md. Header budget: 600 / 60. Rating refresh: 5 flags [M0-TE-V13: history since v13 — a
 rating pass fires on the lead's word or at a gate, never on a count of carried flags; now PLAYBOOK §0, §11]. Full-loop
 budget: 600 s on each box in play (the 10-minute line of Rule 4) — linux-pc measured 449.7 s wall at M0-V1
@@ -385,7 +412,7 @@ budget: 600 s on each box in play (the 10-minute line of Rule 4) — linux-pc me
 normalised by the measured load (15.6 % of the box external; per box since M0-TJ3, PLAYBOOK §8) — every lot's V
 restates its box's; over it — the median of the box's last three counted complete loops, normalised to an idle box,
 the raw beside it (now PLAYBOOK §4 Rule 4, v12.3 [M0-TE-V12.3]; in plain seconds, the V's forced loop alone, v13
-[M0-TE-V13] — R9's Budget) — a TR fires. OPT modules: OPT-B (R6, confirmed at
+[M0-TE-V13] — R9's Budget; stated 10 min, in hours and minutes, v13.1 [M0-TE-V13.1]) — a TR fires. OPT modules: OPT-B (R6, confirmed at
 M0-TP), OPT-C (R2–R4). Grants (OPT-C lanes: scope · exclusions · ceiling): R2 BUILD lane, R3
 installs, R4 DEBUG lane — each $0. Derogations, dated: none. Sizing bar: §2.1 — ceilings and named
 exceptions by id — none declared; E blocks: 7 of 127 open BUILD blocks (M0-T39, M0-T48, M0-T52b,
@@ -518,6 +545,10 @@ the lead with the new evidence, never applies it. Started by M0-TB, 2026-10-08.
   (`AI_AGENT=claude-code_2-1-332_agent`, `CLAUDECODE=1`), `rung_record.py now` → `plugin=installed`; whether `RUNGS` holds
   the 2026-11-30 ladder's two added rungs (Fable 5.2, xhigh · Fable 5.1, high) and whether the install is current
   against v13's switch are read from `now` after M0-TH-adopt-b's swap (M0-TE-V13: NOT RUN before the swap).
+  Re-probed 2026-12-13 by M0-TE-V13.1: Claude Code 2.1.346 (`AI_AGENT=claude-code_2-1-346_agent`, `CLAUDECODE=1`,
+  `CLAUDE_EFFORT=xhigh`), `rung_record.py now` → `model=claude-opus-5-5 level=xhigh plugin=installed`; `RUNGS` holds
+  every rung of the 2026-12-13 ladder (the 8, and Haiku 5.5, high beside them — the switch's table read that day);
+  `switch.mjs` is unchanged at v13.1 (the copy equals its marker), so the install is current.
 
 ### Toolchains on win-laptop
 - Toolchains on win-laptop (M0-TE-win, 2026-10-08, logs/M0-TE-win.log): present — Python 3.13.14 as `python3` (Hazards:
