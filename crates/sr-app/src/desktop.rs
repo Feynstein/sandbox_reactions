@@ -1032,7 +1032,7 @@ mod sim {
     use crate::ui::banner::{Banner, Frames, Pass};
     use crate::ui::display::{self, DisplayCommand};
     use crate::ui::left::{self, Presets, Tools, Views};
-    use crate::ui::right::{inspect_view, Asker, Cell, CellPanel, Reader, StarPanel};
+    use crate::ui::right::{Asker, Cell, CellPanel, Reader, StarPanel};
     use crate::ui::topbar::{self, Command, Effect, WorldBar};
 
     /// Most steps one scripted `steps` action puts into a single frame: a capture asking for 10⁶ would otherwise build one
@@ -1304,9 +1304,9 @@ mod sim {
         }
 
         /// The cell inspector's panel (§4.6): the last reply for the cell under the pointer, or `inspect.empty` — no cell, or
-        /// no reply yet.
+        /// no reply yet; over a black hole, its name and mass (§0.5 [M0-D267]).
         pub fn cell_panel(&self) -> CellPanel {
-            inspect_view(self.hover.and(self.reading.as_ref()))
+            self.frames.stars().cell_panel(self.hover, self.reading.as_ref())
         }
 
         /// The cell under the pointer this frame (none: the pointer is off the world, §4.6): the next `frame` asks the engine

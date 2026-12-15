@@ -164,7 +164,7 @@ but for `hover` and `select`.
   pixel at 1, 1.5 and 2 points per pixel. NOT PROVEN by a case: the egui path (wheel events, drag, Home, the painter's clip — no pointer in a capture);
   the ring at z = 8 is `ui_remnant`'s as a view model, its look M0-TV3's on a GPU.
 - **The star readout** (`ui/right.rs`, `Stars`; scope `ui_star`, M0-T92): the selected object's stage (the Supergiant rows at M ≥ M_up), `star.mass`,
-  `star.fate`, or `star.ending` once a remnant holds, `star.remnant` while the star is ringed (below), `star.age`, `star.rate` (**hidden while paused**), `star.surface`, `star.core`; `star.none`
+  `star.fate`, or `star.ending` once a remnant holds, `star.remnant` while the star is ringed (below), `star.age`, `star.rate` (**hidden while paused**), `star.surface`, `star.core` (neither for a black hole, §0.5 [M0-D267]); `star.none`
   with no object, `star.select_hint` with several. The app runs its own tracker, stage tracker, age clock and predictor (beside the banner's
   `Watch`, so the GPU scopes stay out of the UI's claim); `banner::Frames` owns `Stars` and restarts it with the world. **The selection is by the
   tracker's id**: the heaviest by default; a right click selects the nearest centre within max(R, 3 cells); a click on empty space keeps the
@@ -185,7 +185,7 @@ but for `hover` and `select`.
 - **The cell inspector** (`right::Reader`, `Asker`; scope `ui_inspect`, M0-T93b; the engine's side `Inspector::inspect`/`poll`, scope `state`,
   M0-T93a): the hovered cell's mix (up to three species of at least 0.5 % by mass, the largest first, equal shares in species order),
   `inspect.temperature` (in kelvins as the star readout translates it), `inspect.density`, `inspect.speed` with Mach = |u| / √(2Π/Σ) from the
-  engine's EOS; `inspect.vacuum` below Σ_vac, `inspect.empty` off the world (D6). **One request is in flight**: the engine's reply comes within
+  engine's EOS; `inspect.vacuum` below Σ_vac, `inspect.black_hole` with the sink's mass within a sink's accretion radius (`Stars::cell_panel`, `remnant::hole_at`, §0.5 [M0-D267]), `inspect.empty` off the world (D6). **One request is in flight**: the engine's reply comes within
   2 frames and an empty poll costs under 5 ms; the latest hovered cell is asked after each reply and nothing is asked off the world. NOT PROVEN
   (synthetic): the Asker over 120 hovered frames ran with simulated replies, not the real read-back queue; the real `Inspector` ran only in a
   lavapipe capture's 30 hovered frames.

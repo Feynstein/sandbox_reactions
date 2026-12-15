@@ -24,11 +24,13 @@ use sr_physics::observe::tracker::SUN_MASS_NOMINAL;
 use sr_physics::eos::Eos;
 use sr_physics::observe::translate::Translations;
 use sr_physics::observe::{Object, Stage, StageTracker, Tracker, TrackerConfig};
+use sr_physics::reference::sinks::r_acc;
 use sr_physics::registry::{Elements, Physics, N_SPECIES};
+use sr_physics::units::G;
 
 use crate::format;
 use crate::strings;
-use crate::ui::remnant;
+use crate::ui::remnant::{self, Hole};
 
 /// How near a right click must land to an object's centre to pick it, at least, in cells: a star of a few cells is still
 /// a target.
@@ -88,7 +90,8 @@ fn fate_text(prediction: Prediction) -> String {
 
 /// The readout's panel for the selected star (§4.6): the stage, `star.mass`, `star.fate` — or `star.ending` once a remnant
 /// holds —, `star.remnant` while its remnant is ringed (§0.5 [M0-D138], ui::remnant), `star.age`, `star.rate` (not while
-/// `paused`), `star.surface`, `star.core`; `objects` is how many the world holds.
+/// `paused`), `star.surface`, `star.core` — neither for a black hole, which has no surface and no core to read (§0.5
+/// [M0-D267]: they were the ring's round it); `objects` is how many the world holds.
 pub fn view(star: Option<&Facts>, objects: usize, paused: bool) -> StarPanel {
     let heading = strings::get("star.heading").to_string();
     let Some(star) = star else {
@@ -107,8 +110,10 @@ pub fn view(star: Option<&Facts>, objects: usize, paused: bool) -> StarPanel {
     if let Some(rate) = star.rate.filter(|_| !paused) {
         lines.push(fill("star.rate", &[("rate", &format::rate(rate))]));
     }
-    lines.push(fill("star.surface", &[("temperature", &format::reading(star.surface_kelvin))]));
-    lines.push(fill("star.core", &[("temperature", &format::reading(star.core_kelvin))]));
+    if star.stage != Stage::BlackHole {
+        lines.push(fill("star.surface", &[("temperature", &format::reading(star.surface_kelvin))]));
+        lines.push(fill("star.core", &[("temperature", &format::reading(star.core_kelvin))]));
+    }
     let note = (objects > 1).then(|| strings::get("star.select_hint").to_string());
     StarPanel { heading, lines, note }
 }
@@ -132,6 +137,10 @@ pub struct Stars {
     collapse_mass: BTreeMap<u32, f64>,
     /// The most M each object has held since its id was given — `star.mass`'s «of its cloud» (§0.5 [M0-D268]).
     peak_mass: BTreeMap<u32, f64>,
+    /// The last frame's sinks as the inspector names them (§0.5 [M0-D267]).
+    holes: Vec<Hole>,
+    /// c_sb (§2.7), of a sink's accretion radius (§2.6).
+    c_sb: f64,
     /// The tracker's id of the object last right-clicked (§1.9.6); none: the heaviest.
     selected: Option<u32>,
 }
@@ -153,6 +162,8 @@ impl Stars {
             remnants: BTreeMap::new(),
             collapse_mass: BTreeMap::new(),
             peak_mass: BTreeMap::new(),
+            holes: Vec::new(),
+            c_sb: physics.get("c_sb").ok_or("physics.json holds no c_sb")?,
             selected: None,
         })
     }
@@ -173,6 +184,7 @@ impl Stars {
         let banked = |id: u32| self.stages.stage(id).and_then(|s| s.burning());
         self.ages.update(at.sim_time, wall, &objects, banked);
         self.keep_peaks(&objects);
+        self.keep_holes(summary);
         let shown = |id: u32| self.stages.stage(id).and_then(|s| s.shown);
         self.remnants.retain(|id, _| objects.iter().any(|o| o.id == *id));
         self.collapse_mass.retain(|id, _| objects.iter().any(|o| o.id == *id));
@@ -209,6 +221,7 @@ impl Stars {
         self.remnants.retain(|id, _| objects.iter().any(|o| o.id == *id));
         self.collapse_mass.retain(|id, _| objects.iter().any(|o| o.id == *id));
         self.keep_peaks(&objects);
+        self.keep_holes(summary);
         if self.selected.is_some_and(|id| !objects.iter().any(|o| o.id == id)) {
             self.selected = None;
         }
@@ -221,6 +234,25 @@ impl Stars {
         for o in objects {
             let peak = self.peak_mass.entry(o.id).or_insert(o.mass);
             *peak = peak.max(o.mass);
+        }
+    }
+
+    /// The frame's sinks, each with its accretion radius (§2.6) and its own mass in Suns (§0.5 [M0-D267]).
+    fn keep_holes(&mut self, summary: &BlockSummary) {
+        self.holes = summary
+            .sinks
+            .iter()
+            .map(|s| Hole { centre: [s.x, s.y], radius: r_acc(G, s.m, self.c_sb), mass_suns: self.translations.mass.to_suns(s.m) })
+            .collect();
+    }
+
+    /// The inspector's panel for the cell under the cursor (§4.6): `inspect.black_hole` inside a sink's radius, whatever the
+    /// cell itself holds — its own gas is vacuum, the mass is the sink's (§0.5 [M0-D267]) —, else `reading`, the engine's last
+    /// reply, through [`inspect_view`]; `inspect.empty` with no cell hovered.
+    pub fn cell_panel(&self, hover: Option<[u32; 2]>, reading: Option<&Cell>) -> CellPanel {
+        match hover.and_then(|cell| remnant::hole_at(&self.holes, cell)) {
+            Some(hole) => hole_view(hole.mass_suns),
+            None => inspect_view(hover.and(reading)),
         }
     }
 
@@ -351,6 +383,12 @@ pub fn inspect_view(cell: Option<&Cell>) -> CellPanel {
         }
     };
     CellPanel { heading, lines }
+}
+
+/// The inspector's panel over a black hole of `mass_suns` (§0.5 [M0-D267]): `inspect.black_hole` alone.
+fn hole_view(mass_suns: f64) -> CellPanel {
+    let line = fill("inspect.black_hole", &[("mass", &format::mass(mass_suns))]);
+    CellPanel { heading: strings::get("inspect.heading").to_string(), lines: vec![line] }
 }
 
 /// An inspector line as drawn (§4.6 [M0-D264]): every space inside a reading non-breaking (U+00A0, which egui never wraps at),
@@ -565,7 +603,7 @@ mod star_tests {
 
     /// A summary of an 8-row box 48 cells wide (12 blocks a row, two rows): `stars` are (block column, block row, mass), each
     /// star one block holding gas with its densest cell at the block's (2, 2).
-    fn summary(stars: &[(u32, u32, f32)]) -> BlockSummary {
+    pub(super) fn summary(stars: &[(u32, u32, f32)]) -> BlockSummary {
         let mut x = [0.0f32; 10];
         (x[0], x[1]) = (0.7, 0.3);
         let empty = Block {
@@ -696,6 +734,31 @@ mod star_tests {
         let lines = view(Some(&black_hole), 1, false).lines;
         assert_eq!(lines[0], "Black hole", "{lines:?}");
         assert!(lines.contains(&"Fate: black hole".to_string()), "{lines:?}");
+    }
+
+    /// §0.5 [M0-D267] — a black hole has no surface and no core: walk 2's Giant read «Surface: 4,830 K · Core: 25,200 K» under
+    /// «Black hole», the ring's round it (TW2-W25). Every other stage keeps both lines, the other remnants included.
+    #[test]
+    fn a_black_hole_reads_no_surface_and_no_core() {
+        let heat = |lines: &[String]| lines.iter().filter(|l| l.starts_with("Surface:") || l.starts_with("Core:")).count();
+        for readout in [Readout::Predicted(Prediction::Sure(Fate::BlackHole)), Readout::Ended(Ending::BlackHole)] {
+            let hole = lines(&Facts { stage: Stage::BlackHole, readout: Some(readout), ..facts() }, true);
+            assert_eq!(heat(&hole), 0, "{hole:?}");
+            assert!(hole.last().unwrap().starts_with("Age: "), "the rest of the readout stays: {hole:?}");
+        }
+        for stage in sr_physics::observe::stages::stage_order().into_iter().filter(|s| *s != Stage::BlackHole) {
+            assert_eq!(heat(&lines(&Facts { stage, ..facts() }, false)), 2, "{stage:?}");
+        }
+        // Through the observers: a sink in the summary, its stage held.
+        let mut stars = stars();
+        let mut held = summary(&[]);
+        held.sinks = vec![sr_engine::dump::Sink { x: 26.5, y: 4.5, vx: 0.0, vy: 0.0, m: 20_000.0 }];
+        for n in 1..=4 {
+            stars.update(&held, At { step: n, sim_time: 0.1 * n as f64 }, n as f64 / 60.0);
+        }
+        let panel = stars.panel(4.0 / 60.0, false);
+        assert_eq!(panel.lines[0], "Black hole", "{panel:?}");
+        assert_eq!(heat(&panel.lines), 0, "{panel:?}");
     }
 
     #[test]
@@ -908,6 +971,51 @@ mod inspect_tests {
         assert_eq!(r.read(&reply(0.0, [0.0; 2], 0.05, &[(0, 100.0)])), Cell::Vacuum);
         assert!(matches!(r.read(&reply(vac * 2.0, [0.0; 2], 0.05, &[(0, 100.0)])), Cell::Gas(_)), "above the line it is gas");
         assert_eq!(inspect_view(Some(&Cell::Vacuum)).lines, ["Empty space"]);
+    }
+
+    /// §0.5 [M0-D267] — over a sink the inspector names the hole and its mass, not the vacuum of the sink's own cell (walk 2's
+    /// Giant, TW2-W25): every cell whose centre is within the sink's accretion radius (§2.6, 2 cells here), whatever it
+    /// reads; outside it the cell's own reading, and no hole left after a new world.
+    #[test]
+    fn a_cell_in_a_sinks_radius_names_the_black_hole() {
+        assert_eq!(hole_view(15.9), CellPanel { heading: "Cell".into(), lines: vec!["Black hole · 15.9 Suns".into()] });
+
+        let (physics, cal) = (Physics::shipped().unwrap(), shipped());
+        let suns = |m: f64| format!("Black hole · {}", format::mass(Translations::new(&cal, &physics).unwrap().mass.to_suns(m)));
+        let sink = |x: f64, m: f64| sr_engine::dump::Sink { x, y: 4.5, vx: 0.0, vy: 0.0, m };
+        let mut held = super::star_tests::summary(&[(0, 0, 3000.0)]);
+        held.sinks = vec![sink(26.5, 20_000.0), sink(29.5, 9_000.0)];
+        let mut stars = Stars::new(&physics, &cal, 600, 0.0).unwrap();
+        stars.update(&held, At { step: 1, sim_time: 0.1 }, 0.0);
+
+        let gas = reader().read(&reply(1.0, [0.0; 2], 1.0, &[(0, 100.0)]));
+        let lines = |stars: &Stars, cell: [u32; 2], reading: Option<&Cell>| stars.cell_panel(Some(cell), reading).lines;
+        // The sink's own cell, a cell at exactly 2 cells, one at √2: the hole, over vacuum, over gas, and before any reply.
+        for cell in [[26, 4], [24, 4], [26, 6], [25, 3]] {
+            for reading in [Some(&Cell::Vacuum), Some(&gas), None] {
+                assert_eq!(lines(&stars, cell, reading), [suns(20_000.0)], "{cell:?} over {reading:?}");
+            }
+        }
+        // Past it (3 cells, √5) the cell's own reading.
+        for cell in [[23, 4], [24, 3], [26, 7], [300, 200]] {
+            assert_eq!(lines(&stars, cell, Some(&Cell::Vacuum)), ["Empty space"], "{cell:?}");
+            assert_eq!(lines(&stars, cell, Some(&gas)), inspect_view(Some(&gas)).lines, "{cell:?}");
+        }
+        // Within both sinks' radii, the nearer one's mass.
+        assert_eq!(lines(&stars, [27, 4], None), [suns(20_000.0)]);
+        assert_eq!(lines(&stars, [28, 4], None), [suns(9_000.0)]);
+        // Off the world nothing is hovered, whatever was read last.
+        assert_eq!(stars.cell_panel(None, Some(&Cell::Vacuum)), inspect_view(None));
+
+        // A sink whose 2GM/c_sb² is over the 2-cell floor is as wide as that: 4 cells.
+        let c_sb = physics.get("c_sb").unwrap();
+        held.sinks = vec![sink(26.5, 2.0 * c_sb * c_sb)];
+        stars.update(&held, At { step: 2, sim_time: 0.2 }, 0.0);
+        assert!(lines(&stars, [22, 4], Some(&Cell::Vacuum))[0].starts_with("Black hole · "));
+        assert_eq!(lines(&stars, [21, 4], Some(&Cell::Vacuum)), ["Empty space"]);
+
+        stars.restart(0.2);
+        assert_eq!(lines(&stars, [26, 4], Some(&Cell::Vacuum)), ["Empty space"], "a new world has no hole");
     }
 
     #[test]

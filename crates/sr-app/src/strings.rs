@@ -114,6 +114,7 @@ pub const STRINGS: &[(&str, &str)] = &[
     ("inspect.heading", "Cell"),
     ("inspect.empty", "Hover over a cell to inspect it."),
     ("inspect.vacuum", "Empty space"),
+    ("inspect.black_hole", "Black hole · {mass}"),
     ("inspect.mix_item", "{element} {percent}%"),
     ("inspect.mix_sep", " · "),
     ("inspect.temperature", "Temperature: {temperature}"),

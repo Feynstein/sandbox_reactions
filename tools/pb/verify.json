@@ -3610,11 +3610,11 @@
       ]
     },
     "ui_star": {
-      "desc": "the right panel's star readout and the selection (contract §1.9.5, §1.9.6, §4.1, §4.2, §4.6, §4.10, §4.12; M0-T92): crates/sr-app/src/ui/right.rs - the stage label (the Supergiant rows at M >= M_up, the other rows unchanged), star.mass, star.fate or star.ending once a remnant holds (the ending replacing the fate, a close call naming both), star.age, star.rate (hidden while paused), star.surface and star.core, each line byte-exact on synthetic objects; star.none with no object and star.select_hint with several; the selection kept by the tracker's id (the heaviest by default, the object under a right click, empty space leaving it, a list that shifts under it, a new world emptying it) on synthetic block summaries through the real Tracker, stages and age clock. The bin's own unit tests, `ui::right::star_tests` (cpu.sh's --bin mode). The right click on the window and the panel drawn are `capture`'s `actions` (the select action). The plan spells the scope `ui-star`; R17 makes it `ui_star`. Plant star-rate-while-paused (the rate shown while paused). M0-D261: the paused clock's edits frame with no step through ui::banner::Frames — a drop reads its stage, mass and fate in that frame as the next step would, at age 0; frames of edits interleaved with steps leave the stage hold, the age and the powers a twin fed the steps alone has, a paint moving the mass alone; a Clear reads star.none and its edits frame keeps it, no sim time passed. Plant star-paused-edit-unread (the edits frame read by no observer). M0-D268: star.mass adds «· {share}% of its cloud», M over the most M the id has held — 100 at its peak, the share kept after a loss, a gain the new peak, a fresh id (a second object, a cloud where a gone id stood) at its own M. Plant star-share-first-mass (the share read against the id's first M)",
+      "desc": "the right panel's star readout and the selection (contract §1.9.5, §1.9.6, §4.1, §4.2, §4.6, §4.10, §4.12; M0-T92): crates/sr-app/src/ui/right.rs - the stage label (the Supergiant rows at M >= M_up, the other rows unchanged), star.mass, star.fate or star.ending once a remnant holds (the ending replacing the fate, a close call naming both), star.age, star.rate (hidden while paused), star.surface and star.core, each line byte-exact on synthetic objects; star.none with no object and star.select_hint with several; the selection kept by the tracker's id (the heaviest by default, the object under a right click, empty space leaving it, a list that shifts under it, a new world emptying it) on synthetic block summaries through the real Tracker, stages and age clock. The bin's own unit tests, `ui::right::star_tests` (cpu.sh's --bin mode). The right click on the window and the panel drawn are `capture`'s `actions` (the select action). The plan spells the scope `ui-star`; R17 makes it `ui_star`. Plant star-rate-while-paused (the rate shown while paused). M0-D261: the paused clock's edits frame with no step through ui::banner::Frames — a drop reads its stage, mass and fate in that frame as the next step would, at age 0; frames of edits interleaved with steps leave the stage hold, the age and the powers a twin fed the steps alone has, a paint moving the mass alone; a Clear reads star.none and its edits frame keeps it, no sim time passed. Plant star-paused-edit-unread (the edits frame read by no observer). M0-D268: star.mass adds «· {share}% of its cloud», M over the most M the id has held — 100 at its peak, the share kept after a loss, a gain the new peak, a fresh id (a second object, a cloud where a gone id stood) at its own M. Plant star-share-first-mass (the share read against the id's first M). M0-D267: at Black hole, predicted or ended and through a summary's sink, no star.surface and no star.core; every other stage keeps both. Plant star-hole-surface (both lines kept for a black hole)",
       "cmd": "bash tests/cpu.sh sr-app --bin ui::right::star_tests",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
-      "expected": 18,
+      "expected": 19,
       "timeout_s": 900,
       "arms_at_once": 1,
       "paths": [
@@ -3646,6 +3646,10 @@
         {
           "id": "star-share-first-mass",
           "patch": "tests/plants/star-share-first-mass.patch"
+        },
+        {
+          "id": "star-hole-surface",
+          "patch": "tests/plants/star-hole-surface.patch"
         }
       ]
     },
@@ -3769,11 +3773,11 @@
       ]
     },
     "ui_inspect": {
-      "desc": "the right panel's cell inspector (contract §3.1, §4.1, §4.6, §4.12; M0-T93b): crates/sr-app/src/ui/right.rs - the engine's reply for the hovered cell read as the panel shows it: the mix (up to three species of at least 0.5 % by mass, the largest share first, equal shares in species order), inspect.temperature (translated to kelvins as the star readout does), inspect.density, inspect.speed with Mach = |u| / sqrt(2 Pi / Sigma) (a hand value in thin gas, the pressure law's), inspect.vacuum below sigma_vac, inspect.empty outside the world (D6), each line byte-exact with §4.12's inspector numbers (scientific below 0.001 and from 100,000, three significant digits); and the Asker that keeps one request in flight while the cursor hovers every frame (120 frames, the frame time printed), the latest cell asked after each reply, nothing asked off the world. The bin's own unit tests, `ui::right::inspect_tests` (cpu.sh's --bin mode); the panel drawn and the hover on the window are `capture`'s `actions` (the hover action). The plan spells the scope `ui-inspect`; R17 makes it `ui_inspect`. Plant inspect-mix-four (a fourth species listed). [M0-D264] A line drawn at the panel's widths in egui's real 14 px font wraps between its readings only (after the mix's ·, before a parenthesised reading; right::drawn_line draws every other space U+00A0). Plant inspect-reading-split: every space breakable.",
+      "desc": "the right panel's cell inspector (contract §3.1, §4.1, §4.6, §4.12; M0-T93b): crates/sr-app/src/ui/right.rs - the engine's reply for the hovered cell read as the panel shows it: the mix (up to three species of at least 0.5 % by mass, the largest share first, equal shares in species order), inspect.temperature (translated to kelvins as the star readout does), inspect.density, inspect.speed with Mach = |u| / sqrt(2 Pi / Sigma) (a hand value in thin gas, the pressure law's), inspect.vacuum below sigma_vac, inspect.empty outside the world (D6), each line byte-exact with §4.12's inspector numbers (scientific below 0.001 and from 100,000, three significant digits); and the Asker that keeps one request in flight while the cursor hovers every frame (120 frames, the frame time printed), the latest cell asked after each reply, nothing asked off the world. The bin's own unit tests, `ui::right::inspect_tests` (cpu.sh's --bin mode); the panel drawn and the hover on the window are `capture`'s `actions` (the hover action). The plan spells the scope `ui-inspect`; R17 makes it `ui_inspect`. Plant inspect-mix-four (a fourth species listed). [M0-D264] A line drawn at the panel's widths in egui's real 14 px font wraps between its readings only (after the mix's ·, before a parenthesised reading; right::drawn_line draws every other space U+00A0). Plant inspect-reading-split: every space breakable. [M0-D267] A cell whose centre is within a sink's accretion radius (§2.6; 2 cells, wider for a sink whose 2GM/c_sb² is) reads inspect.black_hole with the sink's mass, over vacuum, gas or no reply yet; outside it its own reading; of two sinks the nearer; none after a new world. Plant inspect-hole-unnamed: the hole's cell read as vacuum.",
       "cmd": "bash tests/cpu.sh sr-app --bin ui::right::inspect_tests",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
-      "expected": 10,
+      "expected": 11,
       "timeout_s": 900,
       "arms_at_once": 1,
       "paths": [
@@ -3801,6 +3805,10 @@
         {
           "id": "inspect-reading-split",
           "patch": "tests/plants/inspect-reading-split.patch"
+        },
+        {
+          "id": "inspect-hole-unnamed",
+          "patch": "tests/plants/inspect-hole-unnamed.patch"
         }
       ]
     }

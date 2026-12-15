@@ -1,0 +1,6 @@
+== 2026-12-15T10:24:34-05:00 plan_lint · task M0-D269 · box laserax-ai :: {python} tools/pb/plan.py lint --plan milestones/m0/m0_implementation_plan.md
+-- plan_lint · exit=0 · 0.11 s
+lint: checks=1063 failed=0 warnings=1 · blocks=522 · flow_rows=522 · verify_fences=2 · history=0 · flow=per-task · header=649/600 · pipeline=9/60 · budgets=Rules · plan=3936/4000 · ladder=8 rungs
+WARN: `Deliver:` items no Verify step names (write `→ Verify <n>`, a step the block has, or `→ none — <why>`): M0-D270 1
+=== GO ===
+

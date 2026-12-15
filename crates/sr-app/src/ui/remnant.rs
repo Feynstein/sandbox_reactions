@@ -40,6 +40,27 @@ pub fn rings(centres: &[[f64; 2]], zoom: &Zoom, viewport: egui::Rect, world: Wor
         .collect()
 }
 
+/// A black hole as the cell inspector meets it (§4.6, §0.5 [M0-D267]): a sink's place and accretion radius (§2.6) in world
+/// cells, and its mass in Suns.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Hole {
+    pub centre: [f64; 2],
+    pub radius: f64,
+    pub mass_suns: f64,
+}
+
+/// The hole that cell `cell` lies in — its centre within the hole's radius, as §2.6's accretion reads a cell —, the nearest
+/// of several; none outside them all.
+pub fn hole_at(holes: &[Hole], cell: [u32; 2]) -> Option<&Hole> {
+    let at = [f64::from(cell[0]) + 0.5, f64::from(cell[1]) + 0.5];
+    holes
+        .iter()
+        .map(|h| (h, (h.centre[0] - at[0]).hypot(h.centre[1] - at[1])))
+        .filter(|(h, d)| *d <= h.radius)
+        .min_by(|a, b| a.1.total_cmp(&b.1))
+        .map(|(h, _)| h)
+}
+
 #[cfg(test)]
 mod remnant_tests {
     use super::*;

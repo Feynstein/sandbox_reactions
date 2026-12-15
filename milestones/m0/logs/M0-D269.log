@@ -1,0 +1,589 @@
+[2026-12-15T10:04:41-05:00] M0-D269 opened on linux-pc (laserax-ai). Probe: build/d269/probe (git-ignored), the CPU f64 twin's own passes called one by one
+[2026-12-15T10:04:51-05:00] d269-probe shape=rect sigma=0.02 steps=7 every=1
+run [("every", "1"), ("shape", "rect"), ("sigma", "0.02"), ("steps", "7")]
+eps_cold/eps_th of the painted gas 0.105
+step 1 dt 0.0584 reset 9.131e-13 floor_added -9.131e-14 radiated 4.485e-1
+  body  (S >= 0.9 S0): cells 1044 mass 20.8808 T 1.993 Tmax 2.000 | k0 +2.000 hll -0.000 grav +0.000 rad +0.000 p5+ +0.000 p5- -0.007 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 316 mass 3.1192 T 1.944 Tmax 1.967 | k0 +1.637 hll +0.339 grav -0.008 rad +0.000 p5+ +0.014 p5- -0.038 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (64,64) S 0.0200 |u| 0.00: cells 1 mass 0.0200 T 2.000 Tmax 2.000 | k0 +2.000 hll -0.000 grav +0.000 rad +0.000 p5+ +0.000 p5- -0.000 react +0.000 floor +0.000
+step 2 dt 0.0446 reset 9.131e-13 floor_added -9.131e-14 radiated 6.549e-1
+  body  (S >= 0.9 S0): cells 1044 mass 20.8781 T 1.984 Tmax 1.999 | k0 +2.000 hll -0.000 grav +0.000 rad +0.000 p5+ +0.000 p5- -0.016 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 480 mass 3.1219 T 1.903 Tmax 1.933 | k0 +1.430 hll +0.464 grav -0.006 rad -0.000 p5+ +0.051 p5- -0.036 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (64,64) S 0.0200 |u| 0.00: cells 1 mass 0.0200 T 1.999 Tmax 1.999 | k0 +2.000 hll -0.000 grav +0.000 rad +0.000 p5+ +0.000 p5- -0.002 react +0.000 floor +0.000
+step 3 dt 0.0376 reset 9.131e-13 floor_added -9.131e-14 radiated 8.567e-1
+  body  (S >= 0.9 S0): cells 1044 mass 20.8755 T 1.976 Tmax 1.997 | k0 +2.000 hll +0.000 grav +0.000 rad +0.000 p5+ +0.000 p5- -0.024 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 648 mass 3.1245 T 1.850 Tmax 1.891 | k0 +1.346 hll +0.457 grav -0.005 rad -0.000 p5+ +0.087 p5- -0.035 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (64,64) S 0.0200 |u| 0.00: cells 1 mass 0.0200 T 1.997 Tmax 1.997 | k0 +2.000 hll -0.000 grav +0.000 rad +0.000 p5+ +0.000 p5- -0.003 react +0.000 floor +0.000
+step 4 dt 0.0380 reset 1.641e-5 floor_added -3.500e-4 radiated 1.036e0
+  body  (S >= 0.9 S0): cells 1044 mass 20.8728 T 1.967 Tmax 1.996 | k0 +1.999 hll -0.000 grav +0.000 rad +0.000 p5+ +0.000 p5- -0.032 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 648 mass 3.1271 T 1.802 Tmax 1.847 | k0 +1.287 hll +0.428 grav -0.003 rad -0.000 p5+ +0.122 p5- -0.033 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (63,63) S 0.0200 |u| 0.00: cells 1 mass 0.0200 T 1.996 Tmax 1.996 | k0 +2.000 hll -0.000 grav +0.000 rad +0.000 p5+ +0.000 p5- -0.005 react +0.000 floor +0.000
+step 5 dt 0.0390 reset 4.049e-5 floor_added -8.531e-4 radiated 1.107e0
+  body  (S >= 0.9 S0): cells 1044 mass 20.8644 T 1.958 Tmax 1.993 | k0 +1.999 hll -0.000 grav +0.000 rad +0.000 p5+ +0.000 p5- -0.041 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 648 mass 3.1356 T 1.763 Tmax 1.806 | k0 +1.229 hll +0.389 grav -0.002 rad -0.000 p5+ +0.178 p5- -0.031 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (64,64) S 0.0200 |u| 0.00: cells 1 mass 0.0200 T 1.993 Tmax 1.993 | k0 +2.001 hll -0.000 grav +0.000 rad +0.000 p5+ +0.000 p5- -0.007 react +0.000 floor +0.000
+step 6 dt 0.0337 reset 7.418e-5 floor_added -1.486e-3 radiated 1.232e0
+  body  (S >= 0.9 S0): cells 1044 mass 20.8493 T 1.949 Tmax 1.991 | k0 +1.997 hll +0.000 grav +0.000 rad +0.000 p5+ +0.000 p5- -0.049 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 652 mass 3.1506 T 1.712 Tmax 1.759 | k0 +1.174 hll +0.333 grav -0.001 rad -0.000 p5+ +0.237 p5- -0.030 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (64,64) S 0.0200 |u| 0.00: cells 1 mass 0.0200 T 1.991 Tmax 1.991 | k0 +2.001 hll -0.000 grav +0.000 rad +0.000 p5+ +0.000 p5- -0.010 react +0.000 floor +0.000
+step 7 dt 0.0336 reset 1.074e-4 floor_added -2.140e-3 radiated 1.345e0
+  body  (S >= 0.9 S0): cells 1044 mass 20.8298 T 1.940 Tmax 1.988 | k0 +1.995 hll +0.001 grav +0.000 rad +0.000 p5+ +0.000 p5- -0.056 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 660 mass 3.1701 T 1.668 Tmax 1.718 | k0 +1.130 hll +0.277 grav -0.001 rad -0.000 p5+ +0.290 p5- -0.029 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (63,64) S 0.0200 |u| 0.00: cells 1 mass 0.0200 T 1.988 Tmax 1.988 | k0 +2.001 hll -0.000 grav +0.000 rad +0.000 p5+ +0.000 p5- -0.013 react +0.000 floor +0.000
+[2026-12-15T10:04:52-05:00] d269-probe shape=discs sigma=0.1 steps=7 every=7
+run [("every", "7"), ("shape", "discs"), ("sigma", "0.1"), ("steps", "7")]
+eps_cold/eps_th of the painted gas 0.515
+step 7 dt 0.0324 reset 2.323e-4 floor_added -5.053e-3 radiated 2.003e0
+  body  (S >= 0.9 S0): cells 1041 mass 103.8241 T 1.995 Tmax 2.007 | k0 +1.995 hll +0.000 grav +0.001 rad +0.000 p5+ +0.001 p5- -0.004 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 760 mass 17.4757 T 1.723 Tmax 1.856 | k0 +1.166 hll +0.592 grav -0.008 rad -0.000 p5+ +0.079 p5- -0.106 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (35,68) S 0.1004 |u| 0.09: cells 1 mass 0.1004 T 2.007 Tmax 2.007 | k0 +2.008 hll -0.001 grav +0.001 rad -0.000 p5+ +0.000 p5- -0.000 react +0.000 floor +0.000
+[2026-12-15T10:04:53-05:00] d269-probe shape=discs sigma=0.2 steps=7 every=7
+run [("every", "7"), ("shape", "discs"), ("sigma", "0.2"), ("steps", "7")]
+eps_cold/eps_th of the painted gas 1.017
+step 7 dt 0.0304 reset 2.171e-4 floor_added -6.148e-3 radiated 3.726e0
+  body  (S >= 0.9 S0): cells 1041 mass 207.8780 T 2.002 Tmax 2.015 | k0 +1.997 hll +0.001 grav +0.002 rad -0.000 p5+ +0.002 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 808 mass 34.7218 T 1.893 Tmax 2.196 | k0 +1.165 hll +0.833 grav -0.017 rad +0.000 p5+ +0.083 p5- -0.171 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (82,73) S 0.0689 |u| 2.43: cells 1 mass 0.0689 T 2.196 Tmax 2.196 | k0 +0.742 hll +2.151 grav +0.091 rad +0.000 p5+ +0.008 p5- -0.797 react +0.000 floor +0.000
+[2026-12-15T10:05:08-05:00] d269-probe shape=discs r=8 gap=10 steps=7 every=7 dtcap=0.011 sigma=0.2
+run [("dtcap", "0.011"), ("every", "7"), ("gap", "10"), ("r", "8"), ("shape", "discs"), ("sigma", "0.2"), ("steps", "7")]
+eps_cold/eps_th of the painted gas 1.017
+step 7 dt 0.0110 reset 1.031e-4 floor_added -1.713e-3 radiated 1.819e0
+  body  (S >= 0.9 S0): cells 657 mass 131.3711 T 2.003 Tmax 2.031 | k0 +2.000 hll +0.001 grav +0.000 rad -0.000 p5+ +0.002 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 436 mass 24.8288 T 2.252 Tmax 2.651 | k0 +1.461 hll +0.951 grav -0.007 rad +0.000 p5+ +0.039 p5- -0.192 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : cells 148 mass 3.7830 T 2.559 Tmax 2.651 | k0 +0.429 hll +3.210 grav +0.090 rad -0.000 p5+ +0.015 p5- -1.185 react +0.000 floor +0.000
+  hottest S>=0.1S0 (78,57) S 0.0456 |u| 1.28: cells 1 mass 0.0456 T 2.651 Tmax 2.651 | k0 +0.505 hll +3.378 grav +0.071 rad +0.000 p5+ +0.005 p5- -1.308 react +0.000 floor +0.000
+[2026-12-15T10:05:08-05:00] d269-probe shape=discs r=8 gap=10 steps=7 every=7 dtcap=0.011 sigma=0.3
+run [("dtcap", "0.011"), ("every", "7"), ("gap", "10"), ("r", "8"), ("shape", "discs"), ("sigma", "0.3"), ("steps", "7")]
+eps_cold/eps_th of the painted gas 1.510
+step 7 dt 0.0110 reset 7.378e-5 floor_added -1.676e-3 radiated 3.746e0
+  body  (S >= 0.9 S0): cells 657 mass 197.0682 T 2.003 Tmax 2.044 | k0 +2.000 hll +0.002 grav +0.001 rad -0.000 p5+ +0.001 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 444 mass 37.2318 T 2.440 Tmax 3.152 | k0 +1.430 hll +1.231 grav -0.016 rad +0.000 p5+ +0.056 p5- -0.261 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : cells 336 mass 16.2888 T 2.713 Tmax 3.152 | k0 +1.024 hll +2.190 grav +0.026 rad +0.000 p5+ +0.070 p5- -0.597 react +0.000 floor +0.000
+  hottest S>=0.1S0 (78,71) S 0.0734 |u| 1.38: cells 1 mass 0.0734 T 3.152 Tmax 3.152 | k0 +0.537 hll +4.104 grav +0.092 rad +0.000 p5+ +0.008 p5- -1.589 react +0.000 floor +0.000
+[2026-12-15T10:05:09-05:00] d269-probe shape=discs r=8 gap=10 steps=7 every=7 dtcap=0.011 sigma=0.4
+run [("dtcap", "0.011"), ("every", "7"), ("gap", "10"), ("r", "8"), ("shape", "discs"), ("sigma", "0.4"), ("steps", "7")]
+eps_cold/eps_th of the painted gas 1.997
+step 7 dt 0.0110 reset 1.069e-4 floor_added -3.022e-3 radiated 6.725e0
+  body  (S >= 0.9 S0): cells 657 mass 262.7660 T 2.004 Tmax 2.061 | k0 +2.000 hll +0.003 grav +0.001 rad -0.000 p5+ +0.001 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 444 mass 49.6339 T 2.626 Tmax 3.608 | k0 +1.405 hll +1.513 grav -0.026 rad +0.000 p5+ +0.072 p5- -0.337 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : cells 364 mass 21.9720 T 3.020 Tmax 3.608 | k0 +0.996 hll +2.664 grav +0.032 rad +0.000 p5+ +0.090 p5- -0.761 react +0.000 floor +0.000
+  hottest S>=0.1S0 (78,71) S 0.1032 |u| 1.49: cells 1 mass 0.1032 T 3.608 Tmax 3.608 | k0 +0.564 hll +4.808 grav +0.109 rad +0.000 p5+ +0.011 p5- -1.884 react +0.000 floor +0.000
+[2026-12-15T10:05:10-05:00] d269-probe shape=discs r=8 gap=10 steps=7 every=7 dtcap=0.011 sigma=0.6
+run [("dtcap", "0.011"), ("every", "7"), ("gap", "10"), ("r", "8"), ("shape", "discs"), ("sigma", "0.6"), ("steps", "7")]
+eps_cold/eps_th of the painted gas 2.955
+step 7 dt 0.0110 reset 1.324e-4 floor_added -5.664e-3 radiated 1.610e1
+  body  (S >= 0.9 S0): cells 657 mass 394.1528 T 2.007 Tmax 2.105 | k0 +2.000 hll +0.004 grav +0.002 rad -0.000 p5+ +0.001 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 476 mass 74.4471 T 2.992 Tmax 4.458 | k0 +1.366 hll +2.074 grav -0.050 rad +0.000 p5+ +0.104 p5- -0.503 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : cells 476 mass 74.4471 T 2.992 Tmax 4.458 | k0 +1.366 hll +2.074 grav -0.050 rad +0.000 p5+ +0.104 p5- -0.503 react +0.000 floor +0.000
+  hottest S>=0.1S0 (79,57) S 0.1069 |u| 2.28: cells 1 mass 0.1069 T 4.458 Tmax 4.458 | k0 +0.410 hll +5.607 grav +0.400 rad -0.000 p5+ +0.008 p5- -1.966 react +0.000 floor +0.000
+[2026-12-15T10:05:11-05:00] d269-probe shape=discs r=8 gap=10 steps=7 every=7 dtcap=0.011 sigma=0.4 cold=0
+run [("cold", "0"), ("dtcap", "0.011"), ("every", "7"), ("gap", "10"), ("r", "8"), ("shape", "discs"), ("sigma", "0.4"), ("steps", "7")]
+eps_cold/eps_th of the painted gas 0.000
+step 7 dt 0.0110 reset 1.357e-4 floor_added -1.133e-3 radiated 2.290e-1
+  body  (S >= 0.9 S0): cells 737 mass 292.1307 T 1.990 Tmax 2.004 | k0 +1.983 hll +0.016 grav -0.010 rad +0.000 p5+ +0.000 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 304 mass 20.2692 T 1.737 Tmax 1.841 | k0 +1.206 hll +0.607 grav -0.086 rad -0.000 p5+ +0.017 p5- -0.008 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (88,68) S 0.4009 |u| 0.11: cells 1 mass 0.4009 T 2.004 Tmax 2.004 | k0 +2.004 hll -0.001 grav +0.001 rad -0.000 p5+ +0.000 p5- -0.000 react +0.000 floor +0.000
+[2026-12-15T10:05:11-05:00] d269-probe shape=discs r=8 gap=10 steps=7 every=7 dtcap=0.011 sigma=0.4 heat=0
+run [("dtcap", "0.011"), ("every", "7"), ("gap", "10"), ("heat", "0"), ("r", "8"), ("shape", "discs"), ("sigma", "0.4"), ("steps", "7")]
+eps_cold/eps_th of the painted gas 1.997
+step 7 dt 0.0110 reset 1.148e-4 floor_added -2.968e-3 radiated 0.000e0
+  body  (S >= 0.9 S0): cells 657 mass 262.7646 T 2.003 Tmax 2.039 | k0 +2.000 hll +0.002 grav +0.001 rad +0.000 p5+ +0.000 p5- +0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 444 mass 49.6353 T 2.697 Tmax 6.036 | k0 +1.403 hll +1.321 grav -0.027 rad +0.000 p5+ +0.000 p5- +0.000 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : cells 260 mass 21.9736 T 3.216 Tmax 6.036 | k0 +0.993 hll +2.194 grav +0.029 rad +0.000 p5+ +0.000 p5- +0.000 react +0.000 floor +0.000
+  hottest S>=0.1S0 (85,72) S 0.1061 |u| 1.70: cells 1 mass 0.1061 T 4.190 Tmax 4.190 | k0 +0.579 hll +3.503 grav +0.108 rad +0.000 p5+ +0.000 p5- +0.000 react +0.000 floor +0.000
+[2026-12-15T10:05:12-05:00] d269-probe shape=discs r=8 gap=10 steps=7 every=7 dtcap=0.011 sigma=0.4 grav=0
+run [("dtcap", "0.011"), ("every", "7"), ("gap", "10"), ("grav", "0"), ("r", "8"), ("shape", "discs"), ("sigma", "0.4"), ("steps", "7")]
+eps_cold/eps_th of the painted gas 1.997
+step 7 dt 0.0110 reset 1.146e-4 floor_added -3.389e-3 radiated 6.429e0
+  body  (S >= 0.9 S0): cells 657 mass 262.5224 T 2.003 Tmax 2.076 | k0 +1.998 hll +0.004 grav +0.000 rad +0.000 p5+ +0.001 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 452 mass 49.8775 T 2.675 Tmax 3.534 | k0 +1.398 hll +1.542 grav +0.000 rad +0.000 p5+ +0.070 p5- -0.334 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : cells 404 mass 33.0667 T 2.844 Tmax 3.534 | k0 +1.219 hll +2.054 grav +0.000 rad +0.000 p5+ +0.076 p5- -0.504 react +0.000 floor +0.000
+  hottest S>=0.1S0 (60,71) S 0.1056 |u| 2.44: cells 1 mass 0.1056 T 3.534 Tmax 3.534 | k0 +0.576 hll +4.792 grav +0.000 rad +0.000 p5+ +0.011 p5- -1.845 react +0.000 floor +0.000
+[2026-12-15T10:05:12-05:00] d269-probe shape=discs r=8 gap=10 steps=7 every=7 dtcap=0.011 sigma=0.4 react=0
+run [("dtcap", "0.011"), ("every", "7"), ("gap", "10"), ("r", "8"), ("react", "0"), ("shape", "discs"), ("sigma", "0.4"), ("steps", "7")]
+eps_cold/eps_th of the painted gas 1.997
+step 7 dt 0.0110 reset 1.069e-4 floor_added -3.022e-3 radiated 6.725e0
+  body  (S >= 0.9 S0): cells 657 mass 262.7660 T 2.004 Tmax 2.061 | k0 +2.000 hll +0.003 grav +0.001 rad -0.000 p5+ +0.001 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 444 mass 49.6339 T 2.626 Tmax 3.608 | k0 +1.405 hll +1.513 grav -0.026 rad +0.000 p5+ +0.072 p5- -0.337 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : cells 364 mass 21.9720 T 3.020 Tmax 3.608 | k0 +0.996 hll +2.664 grav +0.032 rad +0.000 p5+ +0.090 p5- -0.761 react +0.000 floor +0.000
+  hottest S>=0.1S0 (78,71) S 0.1032 |u| 1.49: cells 1 mass 0.1032 T 3.608 Tmax 3.608 | k0 +0.564 hll +4.808 grav +0.109 rad +0.000 p5+ +0.011 p5- -1.884 react +0.000 floor +0.000
+[2026-12-15T10:05:13-05:00] d269-probe shape=rect steps=7 every=7 dtcap=0.011 sigma=0.4
+run [("dtcap", "0.011"), ("every", "7"), ("shape", "rect"), ("sigma", "0.4"), ("steps", "7")]
+eps_cold/eps_th of the painted gas 1.997
+step 7 dt 0.0110 reset 7.739e-5 floor_added -2.771e-3 radiated 6.482e0
+  body  (S >= 0.9 S0): cells 1044 mass 417.8974 T 2.003 Tmax 2.013 | k0 +2.001 hll -0.000 grav +0.001 rad -0.000 p5+ +0.000 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 488 mass 62.1025 T 2.496 Tmax 3.282 | k0 +1.481 hll +1.225 grav -0.010 rad +0.000 p5+ +0.038 p5- -0.238 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : cells 336 mass 10.6574 T 3.199 Tmax 3.282 | k0 +0.462 hll +3.840 grav +0.267 rad -0.000 p5+ +0.015 p5- -1.385 react +0.000 floor +0.000
+  hottest S>=0.1S0 (63,53) S 0.0595 |u| 1.93: cells 1 mass 0.0595 T 3.282 Tmax 3.282 | k0 +0.347 hll +4.151 grav +0.325 rad -0.000 p5+ +0.003 p5- -1.544 react +0.000 floor +0.000
+[2026-12-15T10:05:14-05:00] d269-probe shape=rect steps=7 every=7 dtcap=0.011 sigma=0.4 cold=0
+run [("cold", "0"), ("dtcap", "0.011"), ("every", "7"), ("shape", "rect"), ("sigma", "0.4"), ("steps", "7")]
+eps_cold/eps_th of the painted gas 0.000
+step 7 dt 0.0110 reset 2.416e-5 floor_added -2.167e-4 radiated 2.117e-1
+  body  (S >= 0.9 S0): cells 1196 mass 472.8715 T 1.986 Tmax 2.005 | k0 +1.979 hll +0.020 grav -0.013 rad +0.000 p5+ +0.000 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 328 mass 7.1285 T 1.497 Tmax 1.802 | k0 +0.488 hll +0.949 grav +0.016 rad -0.000 p5+ +0.046 p5- -0.001 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (91,71) S 0.4010 |u| 0.12: cells 1 mass 0.4010 T 2.005 Tmax 2.005 | k0 +2.005 hll -0.001 grav +0.001 rad +0.000 p5+ +0.000 p5- -0.000 react +0.000 floor +0.000
+[2026-12-15T10:05:15-05:00] d269-probe dump=build/d266/run1/dumps/s_100000.bin steps=2 rstar=14.6
+run [("dump", "build/d266/run1/dumps/s_100000.bin"), ("rstar", "14.6"), ("steps", "2")]
+dump step 100000 held null sinks []
+step +1 dt 0.01105 radiated-total 6.1411e1 reset 4.5662e-4 floor_added -1.3820e-2
+  ring(R)   cells   mass      S_mean    eps    T      v_r    | rates of eps /t.u.: adiab   hll      grav     rad      p5+      p5-      react    floor   | T_rad=(F/(c a))^1/4  tau-cell  a_rT^4/(S eps)
+  1.00- 1.25     372  252.3832 6.784e-1  28.28  17.03  +0.00 | -1.19e-2 -4.50e-2 -2.46e-1 -3.56e-5 +3.77e-1 -6.33e-2 +0.00e0 +2.59e-5 | 9.13 1.2e0 2.61e-3
+  1.25- 1.50     470  114.3813 2.434e-1  21.69  13.06  +0.01 | -2.74e-3 -1.46e-1 -7.94e-2 -3.91e-5 +4.46e-1 -2.11e-1 +0.00e0 +1.01e-5 | 8.66 4.1e-1 3.25e-3
+  1.50- 2.00    1165   61.4254 5.273e-2  16.73  10.07  +0.02 | -4.71e-2 -9.15e-2 +1.40e-2 -7.85e-5 +4.93e-1 -3.64e-1 +0.00e0 +2.30e-6 | 8.21 9.0e-2 6.24e-3
+  2.00- 3.00    3354   15.1553 4.519e-3  13.01   7.83  +0.07 | -1.58e-1 +9.43e-3 +1.34e-2 -2.29e-4 +4.33e-1 -3.02e-1 +0.00e0 +1.96e-7 | 7.58 7.7e-3 3.42e-2
+  3.00- 4.00    4672    2.2050 4.720e-4  11.41   6.86  +0.41 | -4.44e-1 +3.46e-3 +1.89e-3 -1.07e-3 +4.95e-1 -5.41e-2 +0.00e0 +2.72e-8 | 6.86 8.0e-4 2.53e-1
+  4.00- 6.00   13402    1.1495 8.577e-5  11.15   6.71  +1.22 | -7.30e-1 +1.56e-3 +1.06e-3 -2.10e-3 +7.22e-1 -2.45e-3 +0.00e0 +3.88e-9 | 6.32 1.5e-4 1.31e0
+  6.00- 8.00    5349    0.1349 2.522e-5  11.08   6.67  +2.73 | -2.63e0 +1.03e-1 -2.10e-2 -3.73e-3 +2.53e0 +0.00e0 +0.00e0 +7.23e-10 | 6.00 4.3e-5 4.41e0
+  4.00-99.00   18751    1.2844 6.850e-5  11.14   6.70  +1.38 | -9.29e-1 +1.22e-2 -1.26e-3 -2.27e-3 +9.12e-1 -2.19e-3 +0.00e0 +3.55e-9 | 6.29 1.2e-4 1.64e0
+step +2 dt 0.01105 radiated-total 1.2282e2 reset 9.1330e-4 floor_added -2.7642e-2
+  ring(R)   cells   mass      S_mean    eps    T      v_r    | rates of eps /t.u.: adiab   hll      grav     rad      p5+      p5-      react    floor   | T_rad=(F/(c a))^1/4  tau-cell  a_rT^4/(S eps)
+  1.00- 1.25     372  252.3826 6.784e-1  28.28  17.03  +0.00 | +2.24e-2 -7.91e-2 -2.46e-1 -3.55e-5 +3.77e-1 -6.32e-2 +0.00e0 +2.08e-14 | 9.13 1.2e0 2.61e-3
+  1.25- 1.50     470  114.3812 2.434e-1  21.69  13.06  +0.01 | +3.92e-2 -1.89e-1 -7.93e-2 -3.92e-5 +4.47e-1 -2.11e-1 +0.00e0 +1.50e-14 | 8.66 4.1e-1 3.25e-3
+  1.50- 2.00    1165   61.4259 5.273e-2  16.73  10.07  +0.02 | -2.29e-2 -1.15e-1 +1.39e-2 -7.85e-5 +4.93e-1 -3.63e-1 +0.00e0 -1.47e-14 | 8.21 9.0e-2 6.24e-3
+  2.00- 3.00    3354   15.1553 4.519e-3  13.01   7.83  +0.07 | -1.59e-1 +1.07e-2 +1.34e-2 -2.29e-4 +4.37e-1 -2.99e-1 +0.00e0 -2.39e-16 | 7.58 7.7e-3 3.42e-2
+  3.00- 4.00    4672    2.2051 4.720e-4  11.41   6.86  +0.41 | -4.41e-1 +2.89e-4 +1.89e-3 -1.07e-3 +5.02e-1 -5.25e-2 +0.00e0 -1.20e-16 | 6.86 8.0e-4 2.53e-1
+  4.00- 6.00   13402    1.1497 8.578e-5  11.15   6.71  +1.22 | -7.17e-1 -1.11e-2 +1.07e-3 -2.11e-3 +7.35e-1 -2.27e-3 +0.00e0 -2.84e-17 | 6.32 1.5e-4 1.31e0
+  6.00- 8.00    5349    0.1349 2.522e-5  11.08   6.67  +2.73 | -2.27e0 -2.51e-1 -2.10e-2 -3.74e-3 +2.54e0 +0.00e0 +0.00e0 +0.00e0 | 6.00 4.3e-5 4.41e0
+  4.00-99.00   18751    1.2846 6.851e-5  11.14   6.70  +1.38 | -8.81e-1 -3.63e-2 -1.25e-3 -2.28e-3 +9.25e-1 -2.03e-3 +0.00e0 -2.54e-17 | 6.29 1.2e-4 1.64e0
+[2026-12-15T10:05:40-05:00] d269-probe dump=build/d266/run1/dumps/s_130000.bin steps=2 rstar=14.6
+run [("dump", "build/d266/run1/dumps/s_130000.bin"), ("rstar", "14.6"), ("steps", "2")]
+dump step 130000 held null sinks []
+step +1 dt 0.01018 radiated-total 1.2781e2 reset 1.0834e-3 floor_added -4.0191e-2
+  ring(R)   cells   mass      S_mean    eps    T      v_r    | rates of eps /t.u.: adiab   hll      grav     rad      p5+      p5-      react    floor   | T_rad=(F/(c a))^1/4  tau-cell  a_rT^4/(S eps)
+  1.00- 1.25     372  170.1462 4.574e-1  32.41  19.62  -0.00 | -4.10e-2 -1.04e-1 -1.78e-1 +9.44e-5 +6.72e-1 -3.34e-1 +0.00e0 +2.32e-5 | 11.16 7.8e-1 5.99e-3
+  1.25- 1.50     444   84.3201 1.899e-1  26.17  15.84  +0.02 | -1.39e-1 -4.35e-2 -6.42e-2 -1.76e-4 +5.35e-1 -2.70e-1 +0.00e0 +1.17e-5 | 10.61 3.2e-1 7.64e-3
+  1.50- 2.00    1206   69.0514 5.726e-2  21.11  12.79  +0.03 | -1.29e-1 -5.63e-3 -1.45e-2 -2.89e-4 +3.90e-1 -2.19e-1 +0.00e0 +2.81e-6 | 10.04 9.7e-2 1.25e-2
+  2.00- 3.00    3310   30.7002 9.275e-3  16.58  10.05  +0.12 | -2.33e-1 +1.02e-2 -2.56e-3 -9.53e-4 +3.84e-1 -1.29e-1 +0.00e0 +7.03e-7 | 9.24 1.6e-2 3.67e-2
+  3.00- 4.00    4712    8.5267 1.810e-3  14.00   8.48  +0.39 | -3.63e-1 +3.73e-3 -6.02e-4 -2.22e-3 +5.80e-1 -2.38e-2 +0.00e0 +1.35e-7 | 8.41 3.1e-3 1.23e-1
+  4.00- 6.00   13370    6.5754 4.918e-4  12.55   7.59  +0.87 | -4.15e-1 +1.68e-3 +1.02e-4 -3.45e-3 +1.09e0 +0.00e0 +0.00e0 +3.34e-8 | 7.71 8.4e-4 3.22e-1
+  6.00- 8.00   18770    3.2426 1.728e-4  11.45   6.93  +1.60 | -4.08e-1 +6.49e-4 +9.64e-5 -4.36e-3 +5.67e-1 +0.00e0 +0.00e0 +9.32e-9 | 7.05 2.9e-4 7.19e-1
+  8.00-12.00   53578    3.6112 6.740e-5  11.10   6.71  +2.51 | -4.17e-1 +5.71e-7 -1.87e-5 -4.76e-3 +4.57e-1 +0.00e0 +0.00e0 +4.10e-9 | 6.46 1.1e-4 1.69e0
+  12.00-20.00   67088    1.9023 2.836e-5  11.04   6.67  +3.72 | -6.08e-1 -2.90e-2 +9.05e-5 -5.22e-3 +6.60e-1 -4.44e-7 +0.00e0 +2.32e-9 | 6.02 4.8e-5 3.95e0
+  4.00-99.00  152806   15.3316 1.003e-4  11.79   7.13  +1.76 | -4.38e-1 -2.74e-3 +7.08e-5 -4.17e-3 +7.76e-1 -5.51e-8 +0.00e0 +1.76e-8 | 7.06 1.7e-4 1.13e0
+step +2 dt 0.01018 radiated-total 2.5563e2 reset 2.1637e-3 floor_added -8.0244e-2
+  ring(R)   cells   mass      S_mean    eps    T      v_r    | rates of eps /t.u.: adiab   hll      grav     rad      p5+      p5-      react    floor   | T_rad=(F/(c a))^1/4  tau-cell  a_rT^4/(S eps)
+  1.00- 1.25     372  170.1422 4.574e-1  32.41  19.62  -0.00 | -1.24e-2 -1.32e-1 -1.78e-1 +9.44e-5 +6.72e-1 -3.34e-1 +0.00e0 -4.69e-15 | 11.16 7.8e-1 5.99e-3
+  1.25- 1.50     444   84.3181 1.899e-1  26.17  15.84  +0.02 | -1.46e-1 -3.68e-2 -6.42e-2 -1.76e-4 +5.35e-1 -2.71e-1 +0.00e0 -1.75e-14 | 10.61 3.2e-1 7.64e-3
+  1.50- 2.00    1206   69.0504 5.726e-2  21.11  12.79  +0.03 | -1.27e-1 -7.78e-3 -1.45e-2 -2.89e-4 +3.86e-1 -2.21e-1 +0.00e0 -1.01e-14 | 10.04 9.7e-2 1.25e-2
+  2.00- 3.00    3310   30.7006 9.275e-3  16.58  10.05  +0.12 | -2.29e-1 +5.91e-3 -2.56e-3 -9.53e-4 +3.65e-1 -1.40e-1 +0.00e0 +4.93e-16 | 9.24 1.6e-2 3.67e-2
+  3.00- 4.00    4712    8.5270 1.810e-3  14.00   8.48  +0.39 | -3.61e-1 +2.17e-3 -5.99e-4 -2.21e-3 +5.09e-1 -3.50e-2 +0.00e0 -8.14e-17 | 8.41 3.1e-3 1.23e-1
+  4.00- 6.00   13370    6.5756 4.918e-4  12.55   7.60  +0.87 | -4.12e-1 -9.66e-4 +1.01e-4 -3.45e-3 +1.09e0 +0.00e0 +0.00e0 -2.75e-17 | 7.71 8.4e-4 3.23e-1
+  6.00- 8.00   18770    3.2428 1.728e-4  11.46   6.93  +1.60 | -4.06e-1 -1.53e-3 +9.65e-5 -4.39e-3 +7.79e-1 +0.00e0 +0.00e0 -1.85e-17 | 7.05 2.9e-4 7.20e-1
+  8.00-12.00   53578    3.6115 6.741e-5  11.10   6.71  +2.51 | -4.17e-1 -1.65e-4 -1.88e-5 -4.79e-3 +7.08e-1 +0.00e0 +0.00e0 -1.86e-18 | 6.46 1.1e-4 1.69e0
+  12.00-20.00   67102    1.9027 2.836e-5  11.04   6.67  +3.72 | -5.32e-1 -1.02e-1 +8.45e-5 -5.26e-3 +9.28e-1 +0.00e0 +0.00e0 -1.90e-18 | 6.02 4.8e-5 3.96e0
+  4.00-99.00  152820   15.3326 1.003e-4  11.79   7.13  +1.76 | -4.27e-1 -1.34e-2 +6.96e-5 -4.19e-3 +9.14e-1 +0.00e0 +0.00e0 -1.64e-17 | 7.07 1.7e-4 1.13e0
+[2026-12-15T10:07:15-05:00] d269-probe shape=scaled scale=1 steps=7 every=7 sigma=0.4 heat=0 grav=0 react=0 cold=1
+run [("cold", "1"), ("every", "7"), ("grav", "0"), ("heat", "0"), ("react", "0"), ("scale", "1"), ("shape", "scaled"), ("sigma", "0.4"), ("steps", "7")]
+eps_cold/eps_th of the painted gas 1.997
+step 7 dt 0.0266 reset 4.441e-5 floor_added -1.417e-3 radiated 0.000e0
+  body  (S >= 0.9 S0): cells 176 mass 69.6577 T 1.984 Tmax 2.000 | k0 +1.979 hll +0.005 grav +0.000 rad +0.000 p5+ +0.000 p5- +0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 368 mass 26.3422 T 2.141 Tmax 2.527 | k0 +1.069 hll +1.071 grav +0.000 rad +0.000 p5+ +0.000 p5- +0.000 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : cells 60 mass 7.3117 T 2.521 Tmax 2.527 | k0 +0.647 hll +1.874 grav +0.000 rad +0.000 p5+ +0.000 p5- +0.000 react +0.000 floor +0.000
+  hottest S>=0.1S0 (70,69) S 0.1222 |u| 3.94: cells 1 mass 0.1222 T 2.527 Tmax 2.527 | k0 +0.649 hll +1.879 grav +0.000 rad +0.000 p5+ +0.000 p5- +0.000 react +0.000 floor +0.000
+[2026-12-15T10:07:15-05:00] d269-probe shape=scaled scale=2 steps=14 every=14 sigma=0.4 heat=0 grav=0 react=0 cold=1
+run [("cold", "1"), ("every", "14"), ("grav", "0"), ("heat", "0"), ("react", "0"), ("scale", "2"), ("shape", "scaled"), ("sigma", "0.4"), ("steps", "14")]
+eps_cold/eps_th of the painted gas 1.997
+step 14 dt 0.0270 reset 4.580e-4 floor_added -1.402e-2 radiated 0.000e0
+  body  (S >= 0.9 S0): cells 704 mass 280.7937 T 1.991 Tmax 2.000 | k0 +1.994 hll -0.003 grav +0.000 rad +0.000 p5+ +0.000 p5- +0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 1004 mass 103.2058 T 1.589 Tmax 1.744 | k0 +1.179 hll +0.409 grav +0.000 rad +0.000 p5+ +0.000 p5- +0.000 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (77,64) S 0.4000 |u| 0.00: cells 1 mass 0.4000 T 2.000 Tmax 2.000 | k0 +2.000 hll +0.000 grav +0.000 rad +0.000 p5+ +0.000 p5- +0.000 react +0.000 floor +0.000
+[2026-12-15T10:07:16-05:00] d269-probe shape=scaled scale=4 steps=28 every=28 sigma=0.4 heat=0 grav=0 react=0 cold=1
+run [("cold", "1"), ("every", "28"), ("grav", "0"), ("heat", "0"), ("react", "0"), ("scale", "4"), ("shape", "scaled"), ("sigma", "0.4"), ("steps", "28")]
+eps_cold/eps_th of the painted gas 1.997
+step 28 dt 0.0266 reset 1.879e-3 floor_added -6.328e-2 radiated 0.000e0
+  body  (S >= 0.9 S0): cells 3056 mass 1214.1303 T 1.987 Tmax 2.000 | k0 +1.987 hll -0.001 grav +0.000 rad +0.000 p5+ +0.000 p5- +0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 3380 mass 321.8678 T 1.217 Tmax 1.701 | k0 +1.049 hll +0.168 grav +0.000 rad +0.000 p5+ +0.000 p5- +0.000 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (97,69) S 0.4000 |u| 0.00: cells 1 mass 0.4000 T 2.000 Tmax 2.000 | k0 +2.000 hll -0.000 grav +0.000 rad +0.000 p5+ +0.000 p5- +0.000 react +0.000 floor +0.000
+[2026-12-15T10:07:18-05:00] d269-probe shape=scaled scale=1 steps=7 every=7 sigma=0.4 heat=0 grav=0 react=0 cold=0
+run [("cold", "0"), ("every", "7"), ("grav", "0"), ("heat", "0"), ("react", "0"), ("scale", "1"), ("shape", "scaled"), ("sigma", "0.4"), ("steps", "7")]
+eps_cold/eps_th of the painted gas 0.000
+step 7 dt 0.0458 reset 4.663e-5 floor_added -4.989e-4 radiated 0.000e0
+  body  (S >= 0.9 S0): cells 176 mass 69.6271 T 1.980 Tmax 2.000 | k0 +1.979 hll +0.001 grav +0.000 rad +0.000 p5+ +0.000 p5- +0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 368 mass 26.3729 T 1.418 Tmax 1.596 | k0 +1.067 hll +0.351 grav +0.000 rad +0.000 p5+ +0.000 p5- +0.000 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (68,64) S 0.4000 |u| 0.00: cells 1 mass 0.4000 T 2.000 Tmax 2.000 | k0 +2.000 hll +0.000 grav +0.000 rad +0.000 p5+ +0.000 p5- +0.000 react +0.000 floor +0.000
+[2026-12-15T10:07:19-05:00] d269-probe shape=scaled scale=2 steps=14 every=14 sigma=0.4 heat=0 grav=0 react=0 cold=0
+run [("cold", "0"), ("every", "14"), ("grav", "0"), ("heat", "0"), ("react", "0"), ("scale", "2"), ("shape", "scaled"), ("sigma", "0.4"), ("steps", "14")]
+eps_cold/eps_th of the painted gas 0.000
+step 14 dt 0.0466 reset 4.696e-4 floor_added -4.657e-3 radiated 0.000e0
+  body  (S >= 0.9 S0): cells 704 mass 280.7222 T 1.993 Tmax 2.000 | k0 +1.994 hll -0.001 grav +0.000 rad +0.000 p5+ +0.000 p5- +0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 1004 mass 103.2774 T 1.308 Tmax 1.692 | k0 +1.176 hll +0.132 grav +0.000 rad +0.000 p5+ +0.000 p5- +0.000 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (77,64) S 0.4000 |u| 0.00: cells 1 mass 0.4000 T 2.000 Tmax 2.000 | k0 +2.000 hll -0.000 grav +0.000 rad +0.000 p5+ +0.000 p5- +0.000 react +0.000 floor +0.000
+[2026-12-15T10:07:19-05:00] d269-probe shape=scaled scale=4 steps=28 every=28 sigma=0.4 heat=0 grav=0 react=0 cold=0
+run [("cold", "0"), ("every", "28"), ("grav", "0"), ("heat", "0"), ("react", "0"), ("scale", "4"), ("shape", "scaled"), ("sigma", "0.4"), ("steps", "28")]
+eps_cold/eps_th of the painted gas 0.000
+step 28 dt 0.0462 reset 2.087e-3 floor_added -2.296e-2 radiated 0.000e0
+  body  (S >= 0.9 S0): cells 3056 mass 1213.6128 T 1.986 Tmax 2.000 | k0 +1.987 hll -0.000 grav +0.000 rad +0.000 p5+ +0.000 p5- +0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 3124 mass 322.3852 T 1.099 Tmax 1.692 | k0 +1.047 hll +0.052 grav +0.000 rad +0.000 p5+ +0.000 p5- +0.000 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (97,69) S 0.4000 |u| 0.00: cells 1 mass 0.4000 T 2.000 Tmax 2.000 | k0 +2.000 hll -0.000 grav +0.000 rad +0.000 p5+ +0.000 p5- +0.000 react +0.000 floor +0.000
+[2026-12-15T10:07:20-05:00] d269-probe shape=scaled scale=2 steps=56 every=56 cfl=0.1 sigma=0.4 heat=0 grav=0 react=0
+run [("cfl", "0.1"), ("every", "56"), ("grav", "0"), ("heat", "0"), ("react", "0"), ("scale", "2"), ("shape", "scaled"), ("sigma", "0.4"), ("steps", "56")]
+eps_cold/eps_th of the painted gas 1.997
+step 56 dt 0.0077 reset 1.576e-3 floor_added -3.887e-2 radiated 0.000e0
+  body  (S >= 0.9 S0): cells 704 mass 280.4917 T 1.989 Tmax 2.000 | k0 +1.992 hll -0.004 grav +0.000 rad +0.000 p5+ +0.000 p5- +0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 980 mass 103.5067 T 1.496 Tmax 1.685 | k0 +1.142 hll +0.355 grav +0.000 rad +0.000 p5+ +0.000 p5- +0.000 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (78,64) S 0.4000 |u| 0.00: cells 1 mass 0.4000 T 2.000 Tmax 2.000 | k0 +2.000 hll -0.000 grav +0.000 rad +0.000 p5+ +0.000 p5- +0.000 react +0.000 floor +0.000
+[2026-12-15T10:07:24-05:00] d269-probe shape=discs r=8 gap=10 sigma=0.36 steps=400 every=50 dtcap=0.011
+run [("dtcap", "0.011"), ("every", "50"), ("gap", "10"), ("r", "8"), ("shape", "discs"), ("sigma", "0.36"), ("steps", "400")]
+eps_cold/eps_th of the painted gas 1.803
+step 50 dt 0.0110 reset 1.421e-3 floor_added -3.822e-2 radiated 9.712e0
+  body  (S >= 0.9 S0): cells 497 mass 182.8426 T 2.045 Tmax 2.117 | k0 +2.046 hll -0.006 grav +0.006 rad +0.000 p5+ +0.000 p5- -0.002 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 1012 mass 98.3160 T 1.486 Tmax 2.137 | k0 +1.110 hll +0.241 grav +0.093 rad -0.000 p5+ +0.460 p5- -0.418 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (79,73) S 0.0658 |u| 5.38: cells 1 mass 0.0658 T 2.137 Tmax 2.137 | k0 +0.474 hll +8.006 grav +1.156 rad -0.000 p5+ +7.018 p5- -14.517 react +0.000 floor +0.000
+step 100 dt 0.0110 reset 3.336e-3 floor_added -9.627e-2 radiated 1.037e1
+  body  (S >= 0.9 S0): cells 321 mass 124.6650 T 2.173 Tmax 2.493 | k0 +2.173 hll -0.006 grav +0.011 rad +0.000 p5+ +0.000 p5- -0.006 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 1840 mass 156.4917 T 1.204 Tmax 1.807 | k0 +1.037 hll +0.043 grav +0.083 rad -0.000 p5+ +0.294 p5- -0.254 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : cells 14 mass 6.1497 T 2.440 Tmax 2.493 | k0 +2.441 hll -0.005 grav +0.008 rad -0.000 p5+ +0.001 p5- -0.004 react +0.000 floor +0.000
+  hottest S>=0.1S0 (84,64) S 0.4482 |u| 0.77: cells 1 mass 0.4482 T 2.493 Tmax 2.493 | k0 +2.490 hll -0.002 grav +0.008 rad -0.000 p5+ +0.001 p5- -0.004 react +0.000 floor +0.000
+step 150 dt 0.0110 reset 5.429e-3 floor_added -1.736e-1 radiated 1.075e1
+  body  (S >= 0.9 S0): cells 251 mass 92.7901 T 2.059 Tmax 2.260 | k0 +2.062 hll -0.005 grav +0.012 rad -0.000 p5+ +0.001 p5- -0.011 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 2742 mass 188.3645 T 1.086 Tmax 1.838 | k0 +0.975 hll +0.011 grav +0.065 rad -0.000 p5+ +0.201 p5- -0.165 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (80,64) S 0.4124 |u| 0.88: cells 1 mass 0.4124 T 2.260 Tmax 2.260 | k0 +2.291 hll -0.026 grav +0.009 rad -0.000 p5+ +0.001 p5- -0.015 react +0.000 floor +0.000
+step 200 dt 0.0110 reset 8.494e-3 floor_added -3.003e-1 radiated 1.085e1
+  body  (S >= 0.9 S0): cells 36 mass 12.0181 T 1.834 Tmax 1.879 | k0 +1.855 hll -0.019 grav +0.011 rad -0.000 p5+ +0.000 p5- -0.014 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 4027 mass 269.1335 T 1.152 Tmax 1.795 | k0 +1.086 hll +0.001 grav +0.043 rad -0.000 p5+ +0.114 p5- -0.092 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (50,64) S 0.3439 |u| 0.91: cells 1 mass 0.3439 T 1.879 Tmax 1.879 | k0 +1.910 hll -0.024 grav +0.010 rad -0.000 p5+ +0.000 p5- -0.017 react +0.000 floor +0.000
+step 250 dt 0.0110 reset 1.201e-2 floor_added -4.518e-1 radiated 1.088e1
+  body  (S >= 0.9 S0): none
+  rim   (S < 0.9 S0) : cells 5371 mass 281.1480 T 1.006 Tmax 1.534 | k0 +0.950 hll -0.000 grav +0.037 rad -0.000 p5+ +0.093 p5- -0.074 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (53,64) S 0.2804 |u| 1.00: cells 1 mass 0.2804 T 1.534 Tmax 1.534 | k0 +1.558 hll -0.020 grav +0.009 rad -0.000 p5+ +0.002 p5- -0.014 react +0.000 floor +0.000
+step 300 dt 0.0110 reset 1.486e-2 floor_added -5.867e-1 radiated 1.092e1
+  body  (S >= 0.9 S0): none
+  rim   (S < 0.9 S0) : cells 6835 mass 281.1452 T 0.881 Tmax 1.400 | k0 +0.826 hll +0.001 grav +0.036 rad -0.000 p5+ +0.087 p5- -0.069 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (55,64) S 0.2567 |u| 0.88: cells 1 mass 0.2567 T 1.400 Tmax 1.400 | k0 +1.426 hll -0.023 grav +0.008 rad -0.000 p5+ +0.003 p5- -0.014 react +0.000 floor +0.000
+step 350 dt 0.0110 reset 1.747e-2 floor_added -7.145e-1 radiated 1.095e1
+  body  (S >= 0.9 S0): none
+  rim   (S < 0.9 S0) : cells 8447 mass 281.1426 T 0.787 Tmax 1.227 | k0 +0.733 hll +0.002 grav +0.036 rad -0.000 p5+ +0.085 p5- -0.068 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (58,64) S 0.2238 |u| 0.90: cells 1 mass 0.2238 T 1.227 Tmax 1.227 | k0 +1.244 hll -0.014 grav +0.007 rad -0.000 p5+ +0.002 p5- -0.012 react +0.000 floor +0.000
+step 400 dt 0.0110 reset 2.093e-2 floor_added -8.827e-1 radiated 1.097e1
+  body  (S >= 0.9 S0): none
+  rim   (S < 0.9 S0) : cells 10189 mass 281.1392 T 0.717 Tmax 1.195 | k0 +0.662 hll +0.004 grav +0.035 rad -0.000 p5+ +0.082 p5- -0.066 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (68,64) S 0.2182 |u| 0.67: cells 1 mass 0.2182 T 1.195 Tmax 1.195 | k0 +1.212 hll -0.014 grav +0.007 rad -0.000 p5+ +0.003 p5- -0.013 react +0.000 floor +0.000
+[2026-12-15T10:08:07-05:00] d269-probe dump=build/d266/run1/dumps/s_20000.bin steps=1 rstar=14.6
+run [("dump", "build/d266/run1/dumps/s_20000.bin"), ("rstar", "14.6"), ("steps", "1")]
+dump step 20000 held null sinks []
+step +1 dt 0.01124 radiated-total 1.9373e1 reset 9.1161e-5 floor_added -2.2445e-3
+  ring(R)   cells   mass      S_mean    eps    T      v_r    | rates of eps /t.u.: adiab   hll      grav     rad      p5+      p5-      react    floor   | T_rad=(F/(c a))^1/4  tau-cell  a_rT^4/(S eps)
+  1.00- 1.25     364  252.5704 6.939e-1  19.99  12.01  +0.00 | -1.26e-2 -1.10e-1 -3.28e-1 -5.24e-6 +4.61e-1 +0.00e0 +0.00e0 +2.77e-5 | 6.92 1.2e0 8.56e-4 kF 31.8
+  1.25- 1.50     464   65.0423 1.402e-1  13.91   8.36  +0.03 | +4.93e-2 -1.06e0 +1.03e-1 -3.65e-5 +1.03e0 -1.09e-1 +0.00e0 +3.28e-6 | 6.51 2.4e-1 1.34e-3 kF 24.9
+  1.50- 2.00    1168   10.4692 8.963e-3  10.79   6.48  +0.12 | -2.04e-1 -5.97e-1 +5.53e-1 -8.53e-5 +9.23e-1 -6.64e-1 +0.00e0 +2.66e-7 | 6.19 1.5e-2 9.65e-3 kF 20.4
+  2.00- 3.00    3360    0.5550 1.652e-4   9.87   5.93  +0.24 | -5.80e-1 +6.04e-2 +1.07e-1 -3.64e-4 +9.13e-1 -4.84e-1 +0.00e0 +1.76e-8 | 5.70 2.8e-4 4.67e-1 kF 14.9
+  3.00- 4.00     870    0.0097 1.111e-5   9.73   5.85  +2.51 | -7.01e0 +2.11e-1 -2.50e-1 -1.96e-3 +7.06e0 +0.00e0 +0.00e0 +4.84e-10 | 5.25 1.9e-5 6.73e0 kF 10.6
+[2026-12-15T10:08:17-05:00] d269-probe dump=build/d266/run1/dumps/s_60000.bin steps=1 rstar=14.6
+run [("dump", "build/d266/run1/dumps/s_60000.bin"), ("rstar", "14.6"), ("steps", "1")]
+dump step 60000 held null sinks []
+step +1 dt 0.01151 radiated-total 3.3175e1 reset 2.7312e-4 floor_added -7.6393e-3
+  ring(R)   cells   mass      S_mean    eps    T      v_r    | rates of eps /t.u.: adiab   hll      grav     rad      p5+      p5-      react    floor   | T_rad=(F/(c a))^1/4  tau-cell  a_rT^4/(S eps)
+  1.00- 1.25     364  281.9343 7.745e-1  24.04  14.45  +0.00 | -7.25e-3 +7.37e-4 -2.90e-1 +2.79e-7 +3.09e-1 -2.94e-3 +0.00e0 +3.24e-5 | 7.78 1.3e0 1.38e-3 kF 50.9
+  1.25- 1.50     464  108.2609 2.333e-1  17.65  10.61  +0.01 | +1.19e-2 -3.38e-1 -6.93e-2 -1.93e-5 +5.00e-1 -9.54e-2 +0.00e0 +1.04e-5 | 7.37 4.0e-1 1.76e-3 kF 40.9
+  1.50- 2.00    1168   36.6984 3.142e-2  13.33   8.01  +0.04 | -7.36e-2 -2.86e-1 +1.18e-1 -5.73e-5 +6.31e-1 -3.84e-1 +0.00e0 +2.17e-6 | 7.00 5.3e-2 4.96e-3 kF 33.3
+  2.00- 3.00    3360    4.0283 1.199e-3  10.94   6.58  +0.12 | -2.50e-1 +2.19e-2 +5.36e-2 -1.78e-4 +5.25e-1 -3.55e-1 +0.00e0 +1.44e-7 | 6.46 2.0e-3 8.39e-2 kF 24.5
+  3.00- 4.00    4592    0.3272 7.125e-5  10.61   6.38  +1.10 | -1.63e0 -1.50e-2 -1.84e-3 -1.38e-3 +1.64e0 +0.00e0 +0.00e0 +3.59e-9 | 5.86 1.2e-4 1.36e0 kF 16.6
+  4.00- 6.00     559    0.0096 1.725e-5  10.51   6.32  +3.48 | -8.65e0 +2.35e-2 -2.99e-1 -3.94e-3 +8.92e0 +0.00e0 +0.00e0 +7.82e-10 | 5.74 2.9e-5 5.48e0 kF 15.1
+  4.00-99.00     559    0.0096 1.725e-5  10.51   6.32  +3.48 | -8.65e0 +2.35e-2 -2.99e-1 -3.94e-3 +8.92e0 +0.00e0 +0.00e0 +7.82e-10 | 5.74 2.9e-5 5.48e0 kF 15.1
+[2026-12-15T10:08:27-05:00] d269-probe dump=build/d266/run1/dumps/s_110000.bin steps=1 rstar=14.6
+run [("dump", "build/d266/run1/dumps/s_110000.bin"), ("rstar", "14.6"), ("steps", "1")]
+dump step 110000 held null sinks []
+step +1 dt 0.01092 radiated-total 7.5973e1 reset 5.5236e-4 floor_added -1.9866e-2
+  ring(R)   cells   mass      S_mean    eps    T      v_r    | rates of eps /t.u.: adiab   hll      grav     rad      p5+      p5-      react    floor   | T_rad=(F/(c a))^1/4  tau-cell  a_rT^4/(S eps)
+  1.00- 1.25     373  236.3053 6.335e-1  29.75  17.93  +0.00 | -2.01e-2 -5.13e-2 -2.31e-1 -2.23e-5 +4.19e-1 -1.03e-1 +0.00e0 +2.23e-5 | 9.65 1.1e0 3.27e-3 kF 120.2
+  1.25- 1.50     468  112.5480 2.405e-1  23.17  13.96  +0.01 | -2.35e-2 -1.02e-1 -8.15e-2 -6.38e-5 +4.09e-1 -1.87e-1 +0.00e0 +1.14e-5 | 9.16 4.1e-1 4.06e-3 kF 97.3
+  1.50- 2.00    1167   69.2140 5.931e-2  18.06  10.89  +0.03 | -6.88e-2 -5.11e-2 -1.99e-3 -1.48e-4 +3.66e-1 -2.26e-1 +0.00e0 +3.56e-6 | 8.67 1.0e-1 7.18e-3 kF 78.4
+  2.00- 3.00    3354   21.4296 6.389e-3  14.00   8.44  +0.08 | -1.51e-1 +1.01e-2 +5.73e-3 -3.50e-4 +3.50e-1 -1.71e-1 +0.00e0 +4.17e-7 | 8.01 1.1e-2 3.04e-2 kF 57.2
+  3.00- 4.00    4683    3.8197 8.156e-4  11.92   7.18  +0.34 | -3.34e-1 +4.43e-3 +5.25e-4 -1.09e-3 +5.68e-1 -2.40e-2 +0.00e0 +4.83e-8 | 7.26 1.4e-3 1.65e-1 kF 38.9
+  4.00- 6.00   13385    2.2582 1.687e-4  11.28   6.79  +0.96 | -5.37e-1 +1.12e-3 +6.48e-4 -2.05e-3 +7.75e-1 -5.22e-4 +0.00e0 +6.07e-9 | 6.68 2.9e-4 6.88e-1 kF 28.0
+  6.00- 8.00   18078    0.8245 4.561e-5  11.14   6.71  +2.29 | -9.87e-1 -3.04e-2 -1.17e-4 -3.42e-3 +1.25e0 +0.00e0 +0.00e0 +1.79e-9 | 6.12 7.8e-5 2.48e0 kF 19.6
+  8.00-12.00    4054    0.0875 2.159e-5  11.11   6.69  +3.46 | -2.41e0 -2.02e-1 -8.26e-4 -4.90e-3 +2.90e0 +0.00e0 +0.00e0 +8.82e-10 | 6.06 3.7e-5 5.20e0 kF 18.7
+  4.00-99.00   35517    3.1702 8.926e-5  11.24   6.76  +1.37 | -7.06e-1 -1.27e-2 +4.08e-4 -2.49e-3 +9.57e-1 -3.72e-4 +0.00e0 +4.81e-9 | 6.51 1.5e-4 1.27e0 kF 25.6
+[2026-12-15T10:08:40-05:00] d269-probe dump=build/d266/run1/dumps/s_120000.bin steps=1 rstar=14.6
+run [("dump", "build/d266/run1/dumps/s_120000.bin"), ("rstar", "14.6"), ("steps", "1")]
+dump step 120000 held null sinks []
+step +1 dt 0.01064 radiated-total 9.6491e1 reset 7.6637e-4 floor_added -2.7520e-2
+  ring(R)   cells   mass      S_mean    eps    T      v_r    | rates of eps /t.u.: adiab   hll      grav     rad      p5+      p5-      react    floor   | T_rad=(F/(c a))^1/4  tau-cell  a_rT^4/(S eps)
+  1.00- 1.25     383  211.1017 5.512e-1  31.02  18.72  +0.00 | -5.15e-2 -4.95e-2 -2.10e-1 -3.48e-5 +5.38e-1 -2.13e-1 +0.00e0 +3.44e-5 | 10.29 9.4e-1 4.30e-3 kF 155.5
+  1.25- 1.50     450   98.6020 2.191e-1  24.54  14.82  +0.01 | -3.79e-2 -8.73e-2 -7.55e-2 -1.34e-4 +4.89e-1 -2.73e-1 +0.00e0 +1.03e-5 | 9.77 3.7e-1 5.39e-3 kF 126.0
+  1.50- 2.00    1173   71.8616 6.126e-2  19.51  11.79  +0.03 | -9.74e-2 -2.39e-2 -8.18e-3 -2.27e-4 +4.10e-1 -2.72e-1 +0.00e0 +3.04e-6 | 9.26 1.0e-1 9.02e-3 kF 101.8
+  2.00- 3.00    3349   27.6458 8.255e-3  15.18   9.18  +0.09 | -1.65e-1 +7.01e-3 +4.80e-4 -5.37e-4 +3.11e-1 -1.74e-1 +0.00e0 +3.56e-7 | 8.54 1.4e-2 3.07e-2 kF 73.8
+  3.00- 4.00    4695    6.1316 1.306e-3  12.78   7.73  +0.34 | -3.19e-1 +4.38e-3 -3.95e-4 -1.40e-3 +3.39e-1 -4.85e-2 +0.00e0 +3.80e-8 | 7.75 2.2e-3 1.29e-1 kF 50.3
+  4.00- 6.00   13394    4.1292 3.083e-4  11.61   7.01  +0.82 | -3.95e-1 +2.19e-3 +1.99e-4 -2.33e-3 +5.43e-1 -2.45e-3 +0.00e0 +1.56e-8 | 7.12 5.2e-4 4.07e-1 kF 36.1
+  6.00- 8.00   18736    1.7653 9.422e-5  11.10   6.70  +1.67 | -5.13e-1 +5.31e-4 +1.72e-4 -3.28e-3 +6.95e-1 +0.00e0 +0.00e0 +5.06e-9 | 6.50 1.6e-4 1.20e0 kF 25.1
+  8.00-12.00   40732    1.4686 3.606e-5  11.05   6.66  +2.86 | -7.67e-1 -2.04e-2 +1.12e-4 -4.14e-3 +9.67e-1 +0.00e0 +0.00e0 +2.61e-9 | 6.06 6.1e-5 3.09e0 kF 18.9
+  12.00-20.00    1376    0.0226 1.642e-5  11.00   6.64  +4.29 | -3.37e0 -1.89e-1 +8.84e-4 -6.01e-3 +3.83e0 +0.00e0 +0.00e0 +1.42e-9 | 6.03 2.8e-5 6.69e0 kF 18.4
+  4.00-99.00   74238    7.3857 9.949e-5  11.38   6.87  +1.44 | -5.06e-1 -3.29e-3 +1.77e-4 -2.93e-3 +6.74e-1 -1.37e-3 +0.00e0 +1.05e-8 | 6.76 1.7e-4 1.13e0 kF 30.0
+[2026-12-15T10:08:57-05:00] d269-probe dump=build/d266/run1/dumps/s_135000.bin steps=1 rstar=14.6
+run [("dump", "build/d266/run1/dumps/s_135000.bin"), ("rstar", "14.6"), ("steps", "1")]
+dump step 135000 held null sinks []
+WARN heat unconverged
+step +1 dt 0.00893 radiated-total 1.6563e-1 reset 1.2114e-3 floor_added -5.0390e-2
+  ring(R)   cells   mass      S_mean    eps    T      v_r    | rates of eps /t.u.: adiab   hll      grav     rad      p5+      p5-      react    floor   | T_rad=(F/(c a))^1/4  tau-cell  a_rT^4/(S eps)
+  1.00- 1.25     372  153.1951 4.118e-1  33.44  20.32  +0.03 | -2.05e-1 -7.40e-2 -1.62e-1 -5.66e-4 +7.89e-1 -2.96e-1 +0.00e0 +2.32e-5 | 11.75 7.0e-1 7.44e-3 kF 262.7
+  1.25- 1.50     444   77.8770 1.754e-1  27.33  16.59  +0.07 | -3.20e-1 -3.40e-2 -5.58e-2 -1.10e-3 +6.97e-1 -2.47e-1 +0.00e0 +8.80e-6 | 11.17 3.0e-1 9.55e-3 kF 214.4
+  1.50- 2.00    1207   68.2406 5.654e-2  23.41  14.18  +0.12 | -3.03e-1 -8.13e-4 -1.51e-2 -1.49e-3 +1.09e2 -1.58e-1 +0.00e0 +2.78e-6 | 10.28 9.6e-2 1.88e-2 kF 157.8
+  2.00- 3.00    3309   34.7127 1.049e-2  19.54  11.84  +0.29 | -4.25e-1 +1.08e-2 -2.87e-3 -2.72e-3 +1.89e2 +0.00e0 +0.00e0 +7.84e-7 | 6.92 1.8e-2 5.24e-2 kF 35.8
+  3.00- 4.00    4714   10.8772 2.307e-3  15.73   9.53  +0.63 | -4.86e-1 +3.48e-3 -3.50e-4 -4.36e-3 +8.21e1 -3.10e-1 +0.00e0 +1.45e-7 | 4.39 3.9e-3 1.37e-1 kF 5.4
+  4.00- 6.00   13367    8.8515 6.622e-4  13.77   8.35  +1.16 | -4.85e-1 +1.69e-3 +1.48e-4 -5.61e-3 +5.18e1 -1.05e1 +0.00e0 +3.90e-8 | 3.13 1.1e-3 3.21e-1 kF 1.4
+  6.00- 8.00   18774    4.5252 2.410e-4  12.02   7.28  +1.86 | -3.98e-1 +2.64e-4 +6.65e-5 -6.24e-3 +4.56e1 -2.81e1 +0.00e0 +1.70e-8 | 2.32 4.1e-4 6.22e-1 kF 0.4
+  8.00-12.00   53576    5.1963 9.699e-5  11.33   6.86  +2.61 | -3.78e-1 +4.20e-5 -7.84e-6 -5.86e-3 +2.13e1 -1.14e1 +0.00e0 +1.08e-8 | 1.84 1.6e-4 1.26e0 kF 0.2
+  12.00-20.00  137078    4.7546 3.469e-5  11.16   6.75  +3.87 | -4.31e-1 -2.26e-2 +2.34e-5 -5.75e-3 +8.83e0 -3.67e-1 -9.55e-10 +3.82e-9 | 1.42 5.9e-5 1.50e1 kF 0.1
+  4.00-99.00  230613   23.4578 1.017e-4  12.35   7.48  +2.19 | -4.36e-1 -4.62e-3 +7.24e-5 -5.83e-3 +3.50e1 -1.20e1 -1.91e-10 +2.12e-8 | 2.33 1.7e-4 3.74e0 kF 0.7
+[2026-12-15T10:09:44-05:00] d269-probe dump=build/d266/run1/dumps/s_135000.bin steps=3 rstar=14.6
+run [("dump", "build/d266/run1/dumps/s_135000.bin"), ("rstar", "14.6"), ("steps", "3")]
+dump step 135000 held null sinks []
+WARN heat unconverged
+step +1 dt 0.00893 radiated-total 1.6563e-1 reset 1.2114e-3 floor_added -5.0390e-2
+  ring(R)   cells   mass      S_mean    eps    T      v_r    | rates of eps /t.u.: adiab   hll      grav     rad      p5+      p5-      react    floor   | T_rad=(F/(c a))^1/4  tau-cell  a_rT^4/(S eps)
+  1.00- 1.25     372  153.1951 4.118e-1  33.44  20.32  +0.03 | -2.05e-1 -7.40e-2 -1.62e-1 -5.66e-4 +7.89e-1 -2.96e-1 +0.00e0 +2.32e-5 | 11.75 7.0e-1 7.44e-3 kF 262.7
+  1.25- 1.50     444   77.8770 1.754e-1  27.33  16.59  +0.07 | -3.20e-1 -3.40e-2 -5.58e-2 -1.10e-3 +6.97e-1 -2.47e-1 +0.00e0 +8.80e-6 | 11.17 3.0e-1 9.55e-3 kF 214.4
+  1.50- 2.00    1207   68.2406 5.654e-2  23.41  14.18  +0.12 | -3.03e-1 -8.13e-4 -1.51e-2 -1.49e-3 +1.09e2 -1.58e-1 +0.00e0 +2.78e-6 | 10.28 9.6e-2 1.88e-2 kF 157.8
+  2.00- 3.00    3309   34.7127 1.049e-2  19.54  11.84  +0.29 | -4.25e-1 +1.08e-2 -2.87e-3 -2.72e-3 +1.89e2 +0.00e0 +0.00e0 +7.84e-7 | 6.92 1.8e-2 5.24e-2 kF 35.8
+  3.00- 4.00    4714   10.8772 2.307e-3  15.73   9.53  +0.63 | -4.86e-1 +3.48e-3 -3.50e-4 -4.36e-3 +8.21e1 -3.10e-1 +0.00e0 +1.45e-7 | 4.39 3.9e-3 1.37e-1 kF 5.4
+  4.00- 6.00   13367    8.8515 6.622e-4  13.77   8.35  +1.16 | -4.85e-1 +1.69e-3 +1.48e-4 -5.61e-3 +5.18e1 -1.05e1 +0.00e0 +3.90e-8 | 3.13 1.1e-3 3.21e-1 kF 1.4
+  6.00- 8.00   18774    4.5252 2.410e-4  12.02   7.28  +1.86 | -3.98e-1 +2.64e-4 +6.65e-5 -6.24e-3 +4.56e1 -2.81e1 +0.00e0 +1.70e-8 | 2.32 4.1e-4 6.22e-1 kF 0.4
+  8.00-12.00   53576    5.1963 9.699e-5  11.33   6.86  +2.61 | -3.78e-1 +4.20e-5 -7.84e-6 -5.86e-3 +2.13e1 -1.14e1 +0.00e0 +1.08e-8 | 1.84 1.6e-4 1.26e0 kF 0.2
+  12.00-20.00  137078    4.7546 3.469e-5  11.16   6.75  +3.87 | -4.31e-1 -2.26e-2 +2.34e-5 -5.75e-3 +8.83e0 -3.67e-1 -9.55e-10 +3.82e-9 | 1.42 5.9e-5 1.50e1 kF 0.1
+  4.00-99.00  230613   23.4578 1.017e-4  12.35   7.48  +2.19 | -4.36e-1 -4.62e-3 +7.24e-5 -5.83e-3 +3.50e1 -1.20e1 -1.91e-10 +2.12e-8 | 2.33 1.7e-4 3.74e0 kF 0.7
+WARN heat unconverged
+step +2 dt 0.00796 radiated-total 3.8253e-1 reset 2.3810e-3 floor_added -1.0935e-1
+  ring(R)   cells   mass      S_mean    eps    T      v_r    | rates of eps /t.u.: adiab   hll      grav     rad      p5+      p5-      react    floor   | T_rad=(F/(c a))^1/4  tau-cell  a_rT^4/(S eps)
+  1.00- 1.25     372  153.1938 4.118e-1  33.45  20.33  +0.03 | -1.50e-1 -1.58e-1 -1.34e-1 -5.66e-4 +2.19e0 -9.75e-2 +0.00e0 +1.50e-15 | 11.74 7.0e-1 7.45e-3 kF 261.4
+  1.25- 1.50     444   77.8773 1.754e-1  27.48  16.68  +0.07 | -3.14e-1 -5.43e-2 -4.23e-2 -1.10e-3 +1.77e1 +0.00e0 +0.00e0 -7.86e-15 | 11.04 3.0e-1 9.73e-3 kF 204.6
+  1.50- 2.00    1207   68.2433 5.654e-2  23.90  14.48  +0.12 | -3.58e-1 -2.39e-2 -1.23e-3 -1.25e-3 +9.14e1 -3.63e1 +0.00e0 -1.90e-15 | 9.97 9.6e-2 2.06e-2 kF 137.1
+  2.00- 3.00    3309   34.7156 1.049e-2  21.72  13.15  +0.29 | -4.35e-1 +2.61e-3 -3.61e-3 -6.34e-4 +2.46e2 -2.18e0 +0.00e0 -3.84e-16 | 7.28 1.8e-2 7.10e-2 kF 44.1
+  3.00- 4.00    4714   10.8785 2.308e-3  16.60  10.06  +0.63 | -4.88e-1 -5.43e-3 -2.21e-4 -2.38e-4 +1.66e2 -6.89e1 +0.00e0 -4.73e-16 | 4.51 3.9e-3 1.86e-1 kF 6.0
+  4.00- 6.00   13367    8.8523 6.623e-4  14.17   8.59  +1.16 | -4.91e-1 -7.53e-3 +5.56e-4 -1.16e-4 +1.75e2 -1.30e2 +0.00e0 -1.33e-16 | 3.20 1.1e-3 4.75e-1 kF 1.6
+  6.00- 8.00   18774    4.5257 2.411e-4  12.19   7.38  +1.86 | -3.91e-1 +3.15e-5 +1.78e-4 -5.74e-5 +1.56e2 -1.37e2 +0.00e0 +5.44e-20 | 2.37 4.1e-4 9.27e-1 kF 0.4
+  8.00-12.00   53576    5.1967 9.700e-5  11.42   6.91  +2.61 | -3.78e-1 +2.97e-3 +2.56e-5 -3.22e-5 +1.26e2 -1.16e2 +0.00e0 -6.39e-18 | 1.87 1.6e-4 1.76e0 kF 0.2
+  12.00-20.00  137087    4.7552 3.469e-5  11.21   6.78  +3.87 | -5.17e-1 -2.00e-1 +2.67e-6 -1.67e-5 +1.34e2 -1.28e2 -1.04e-8 +1.08e-17 | 1.45 5.9e-5 2.35e1 kF 0.1
+  4.00-99.00  230622   23.4603 1.017e-4  12.56   7.61  +2.19 | -4.61e-1 -5.51e-2 +2.51e-4 -6.53e-5 +1.52e2 -1.28e2 -2.11e-9 -4.90e-17 | 2.38 1.7e-4 5.04e0 kF 0.7
+WARN heat unconverged
+step +3 dt 0.00991 radiated-total 7.0174e-1 reset 3.4207e-3 floor_added -1.6623e-1
+  ring(R)   cells   mass      S_mean    eps    T      v_r    | rates of eps /t.u.: adiab   hll      grav     rad      p5+      p5-      react    floor   | T_rad=(F/(c a))^1/4  tau-cell  a_rT^4/(S eps)
+  1.00- 1.25     372  153.1926 4.118e-1  33.48  20.35  +0.03 | -1.57e-1 -1.79e-1 -1.05e-1 -5.61e-4 +4.38e0 -2.89e-2 +0.00e0 -4.80e-14 | 11.71 7.0e-1 7.47e-3 kF 259.2
+  1.25- 1.50     444   77.8775 1.754e-1  27.71  16.82  +0.07 | -3.06e-1 -8.57e-2 -2.60e-2 -1.03e-3 +2.95e1 +0.00e0 +0.00e0 +7.14e-15 | 10.89 3.0e-1 9.99e-3 kF 194.2
+  1.50- 2.00    1207   68.2455 5.654e-2  24.28  14.70  +0.11 | -3.89e-1 -1.15e-1 +8.94e-3 -1.14e-3 +8.99e1 -4.25e1 +0.00e0 +4.44e-15 | 9.40 9.6e-2 2.03e-2 kF 110.4
+  2.00- 3.00    3309   34.7183 1.049e-2  23.41  14.17  +0.30 | -4.63e-1 +9.34e-2 -2.69e-3 -7.96e-4 +2.96e2 -8.30e1 +0.00e0 -2.42e-15 | 7.59 1.8e-2 1.04e-1 kF 51.4
+  3.00- 4.00    4714   10.8796 2.308e-3  17.52  10.61  +0.64 | -4.84e-1 +9.91e-2 +3.08e-3 -2.64e-4 +3.34e2 -2.17e2 +0.00e0 -1.74e-16 | 4.74 3.9e-3 2.96e-1 kF 7.4
+  4.00- 6.00   13367    8.8531 6.623e-4  14.56   8.83  +1.16 | -5.06e-1 -5.77e-2 +2.08e-3 -1.17e-4 +2.86e2 -2.35e2 +6.35e-9 -1.40e-17 | 3.34 1.1e-3 6.21e-1 kF 1.9
+  6.00- 8.00   18774    4.5261 2.411e-4  12.40   7.51  +1.86 | -3.91e-1 -2.43e-2 +9.09e-4 -5.63e-5 +2.38e2 -2.12e2 +6.69e-10 +8.02e-17 | 2.45 4.1e-4 1.07e0 kF 0.5
+  8.00-12.00   53576    5.1972 9.701e-5  11.50   6.96  +2.61 | -3.73e-1 -2.99e-2 +1.88e-4 -2.93e-5 +1.90e2 -1.78e2 +0.00e0 -1.37e-17 | 1.88 1.6e-4 1.87e0 kF 0.2
+  12.00-20.00  137087    4.7558 3.469e-5  11.24   6.80  +3.87 | -5.48e-1 -2.40e-1 +3.73e-5 -1.65e-5 +2.10e2 -2.06e2 +1.89e-10 +1.67e-17 | 1.50 5.9e-5 8.76e0 kF 0.1
+  4.00-99.00  230622   23.4625 1.017e-4  12.78   7.74  +2.19 | -4.70e-1 -8.83e-2 +1.01e-3 -6.50e-5 +2.40e2 -2.12e2 +2.57e-9 +1.19e-17 | 2.46 1.7e-4 2.51e0 kF 0.9
+[2026-12-15T10:11:57-05:00] d269-probe shape=discs r=8 gap=10 sigma=0.36 steps=7 every=7 dtcap=0.011 taper=2
+run [("dtcap", "0.011"), ("every", "7"), ("gap", "10"), ("r", "8"), ("shape", "discs"), ("sigma", "0.36"), ("steps", "7"), ("taper", "2")]
+eps_cold/eps_th of the painted gas 1.803
+step 7 dt 0.0110 reset 2.027e-5 floor_added -7.247e-5 radiated 4.253e-1
+  body  (S >= 0.9 S0): cells 609 mass 218.0712 T 1.994 Tmax 2.003 | k0 +1.990 hll +0.004 grav -0.000 rad +0.000 p5+ +0.000 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 372 mass 44.0222 T 2.062 Tmax 2.209 | k0 +1.936 hll +0.137 grav -0.014 rad -0.000 p5+ +0.016 p5- -0.012 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (79,58) S 0.1429 |u| 0.56: cells 1 mass 0.1429 T 2.209 Tmax 2.209 | k0 +2.102 hll +0.163 grav -0.036 rad -0.000 p5+ +0.000 p5- -0.021 react +0.000 floor +0.000
+[2026-12-15T10:11:58-05:00] d269-probe shape=discs r=8 gap=10 sigma=0.36 steps=7 every=7 dtcap=0.011 taper=3
+run [("dtcap", "0.011"), ("every", "7"), ("gap", "10"), ("r", "8"), ("shape", "discs"), ("sigma", "0.36"), ("steps", "7"), ("taper", "3")]
+eps_cold/eps_th of the painted gas 1.803
+step 7 dt 0.0110 reset 1.195e-5 floor_added -4.131e-5 radiated 4.105e-1
+  body  (S >= 0.9 S0): cells 493 mass 176.0326 T 1.995 Tmax 2.005 | k0 +1.992 hll +0.004 grav -0.000 rad +0.000 p5+ +0.000 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 488 mass 61.8880 T 2.011 Tmax 2.076 | k0 +1.971 hll +0.044 grav -0.005 rad -0.000 p5+ +0.008 p5- -0.006 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (79,58) S 0.0918 |u| 0.47: cells 1 mass 0.0918 T 2.076 Tmax 2.076 | k0 +2.062 hll +0.065 grav -0.031 rad -0.000 p5+ +0.000 p5- -0.019 react +0.000 floor +0.000
+[2026-12-15T10:11:59-05:00] d269-probe shape=discs r=8 gap=10 sigma=0.36 steps=7 every=7 dtcap=0.011 taper=4
+run [("dtcap", "0.011"), ("every", "7"), ("gap", "10"), ("r", "8"), ("shape", "discs"), ("sigma", "0.36"), ("steps", "7"), ("taper", "4")]
+eps_cold/eps_th of the painted gas 1.803
+step 7 dt 0.0110 reset 8.556e-6 floor_added -2.912e-5 radiated 4.387e-1
+  body  (S >= 0.9 S0): cells 349 mass 124.6169 T 1.996 Tmax 2.015 | k0 +1.987 hll +0.010 grav -0.000 rad +0.000 p5+ +0.000 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 632 mass 88.8790 T 2.003 Tmax 2.050 | k0 +1.990 hll +0.016 grav -0.003 rad -0.000 p5+ +0.004 p5- -0.004 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (79,67) S 0.2571 |u| 0.13: cells 1 mass 0.2571 T 2.050 Tmax 2.050 | k0 +2.107 hll -0.054 grav -0.002 rad -0.000 p5+ +0.000 p5- -0.001 react +0.000 floor +0.000
+[2026-12-15T10:12:00-05:00] d269-probe shape=discs r=8 gap=10 sigma=0.36 steps=50 every=10 dtcap=0.011
+run [("dtcap", "0.011"), ("every", "10"), ("gap", "10"), ("r", "8"), ("shape", "discs"), ("sigma", "0.36"), ("steps", "50")]
+eps_cold/eps_th of the painted gas 1.803
+step 10 dt 0.0110 reset 1.319e-4 floor_added -3.532e-3 radiated 6.590e0
+  body  (S >= 0.9 S0): cells 657 mass 236.3282 T 2.006 Tmax 2.081 | k0 +1.999 hll +0.004 grav +0.001 rad -0.000 p5+ +0.002 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 476 mass 44.8316 T 2.513 Tmax 3.251 | k0 +1.315 hll +1.512 grav +0.000 rad +0.000 p5+ +0.091 p5- -0.405 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : cells 376 mass 20.8434 T 2.791 Tmax 3.251 | k0 +0.910 hll +2.566 grav +0.066 rad +0.000 p5+ +0.121 p5- -0.872 react +0.000 floor +0.000
+  hottest S>=0.1S0 (69,71) S 0.0748 |u| 2.21: cells 1 mass 0.0748 T 3.251 Tmax 3.251 | k0 +0.470 hll +3.874 grav +0.302 rad -0.000 p5+ +0.007 p5- -1.402 react +0.000 floor +0.000
+step 20 dt 0.0110 reset 4.556e-4 floor_added -1.234e-2 radiated 8.364e0
+  body  (S >= 0.9 S0): cells 625 mass 225.0243 T 2.006 Tmax 2.024 | k0 +2.001 hll +0.000 grav +0.003 rad -0.000 p5+ +0.002 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 580 mass 56.1352 T 2.142 Tmax 2.821 | k0 +1.217 hll +1.147 grav +0.045 rad +0.000 p5+ +0.211 p5- -0.477 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : cells 104 mass 10.0119 T 2.514 Tmax 2.821 | k0 +0.740 hll +3.194 grav +0.190 rad -0.000 p5+ +0.232 p5- -1.842 react +0.000 floor +0.000
+  hottest S>=0.1S0 (69,71) S 0.1250 |u| 2.71: cells 1 mass 0.1250 T 2.821 Tmax 2.821 | k0 +0.749 hll +3.690 grav +0.314 rad -0.000 p5+ +0.022 p5- -1.954 react +0.000 floor +0.000
+step 30 dt 0.0110 reset 7.106e-4 floor_added -1.941e-2 radiated 9.175e0
+  body  (S >= 0.9 S0): cells 593 mass 214.0168 T 2.010 Tmax 2.047 | k0 +2.007 hll -0.002 grav +0.005 rad +0.000 p5+ +0.001 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 724 mass 67.1425 T 1.829 Tmax 2.683 | k0 +1.146 hll +0.712 grav +0.073 rad -0.000 p5+ +0.383 p5- -0.485 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : cells 16 mass 1.7188 T 2.499 Tmax 2.683 | k0 +0.774 hll +3.366 grav +0.389 rad -0.000 p5+ +1.188 p5- -3.217 react +0.000 floor +0.000
+  hottest S>=0.1S0 (69,72) S 0.0593 |u| 4.64: cells 1 mass 0.0593 T 2.683 Tmax 2.683 | k0 +0.415 hll +4.075 grav +0.761 rad -0.000 p5+ +4.202 p5- -6.770 react +0.000 floor +0.000
+step 40 dt 0.0110 reset 1.138e-3 floor_added -3.056e-2 radiated 9.497e0
+  body  (S >= 0.9 S0): cells 525 mass 191.9880 T 2.031 Tmax 2.080 | k0 +2.033 hll -0.006 grav +0.005 rad +0.000 p5+ +0.000 p5- -0.001 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 872 mass 89.1709 T 1.633 Tmax 2.330 | k0 +1.170 hll +0.380 grav +0.082 rad -0.000 p5+ +0.429 p5- -0.428 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (69,72) S 0.0979 |u| 4.24: cells 1 mass 0.0979 T 2.315 Tmax 2.315 | k0 +0.623 hll +3.011 grav +0.635 rad -0.000 p5+ +3.212 p5- -5.166 react +0.000 floor +0.000
+step 50 dt 0.0110 reset 1.421e-3 floor_added -3.822e-2 radiated 9.712e0
+  body  (S >= 0.9 S0): cells 497 mass 182.8426 T 2.045 Tmax 2.117 | k0 +2.046 hll -0.006 grav +0.006 rad +0.000 p5+ +0.000 p5- -0.002 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 1012 mass 98.3160 T 1.486 Tmax 2.137 | k0 +1.110 hll +0.241 grav +0.093 rad -0.000 p5+ +0.460 p5- -0.418 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (79,73) S 0.0658 |u| 5.38: cells 1 mass 0.0658 T 2.137 Tmax 2.137 | k0 +0.474 hll +8.006 grav +1.156 rad -0.000 p5+ +7.018 p5- -14.517 react +0.000 floor +0.000
+[2026-12-15T10:12:13-05:00] scratch tbase: headless --scene preset:sun --load-dump s_100000.bin --continue --steps 130000 --dump-every 5000 (tthin = heat.wgsl:205 reads Sigma < 1e-3 as vacuum)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=130000 sim_time=1458.493843 until=none
+[2026-12-15T10:13:40-05:00] end tbase
+[2026-12-15T10:13:40-05:00] scratch tthin: headless --scene preset:sun --load-dump s_100000.bin --continue --steps 130000 --dump-every 5000 (tthin = heat.wgsl:205 reads Sigma < 1e-3 as vacuum)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=130000 sim_time=1457.674976 until=none
+[2026-12-15T10:14:54-05:00] end tthin
+run step sim L_rad(5k) reset escaped grid | halo r>58: cells mass eps_tot-kin v_r | L from radiated
+parent 100000 1136.2  reset 30.798 esc 0.000 grid 3105.93 unconv 0 | 18751 1.2842 e 11.14 vr +1.38 | wall 302
+parent 105000 1191.4 5863 reset 33.207 esc 0.000 grid 3103.52 unconv 0 | 26422 2.0211 e 11.16 vr +1.29 | wall 312
+parent 110000 1246.2 6557 reset 35.932 esc 0.000 grid 3100.79 unconv 0 | 35511 3.1699 e 11.24 vr +1.37 | wall 323
+parent 115000 1300.5 7416 reset 39.083 esc 0.000 grid 3097.64 unconv 0 | 50435 4.8171 e 11.30 vr +1.34 | wall 335
+parent 120000 1354.1 8468 reset 42.676 esc 0.000 grid 3094.05 unconv 0 | 74232 7.3851 e 11.38 vr +1.44 | wall 349
+parent 125000 1406.9 9788 reset 46.935 esc 0.000 grid 3089.79 unconv 0 | 104492 10.7025 e 11.56 vr +1.56 | wall 363
+parent 130000 1458.5 11501 reset 51.876 esc 0.000 grid 3084.85 unconv 0 | 152797 15.3305 e 11.79 vr +1.76 | wall 379
+tbase 100000 1136.2  reset 30.798 esc 0.000 grid 3105.93 unconv 0 | 18751 1.2842 e 11.14 vr +1.38 | wall 302
+tbase 105000 1191.4 5863 reset 33.207 esc 0.000 grid 3103.52 unconv 0 | 26422 2.0211 e 11.16 vr +1.29 | wall 318 identical to parent: True
+tbase 110000 1246.2 6557 reset 35.932 esc 0.000 grid 3100.79 unconv 0 | 35511 3.1699 e 11.24 vr +1.37 | wall 330 identical to parent: True
+tbase 115000 1300.5 7416 reset 39.083 esc 0.000 grid 3097.64 unconv 0 | 50435 4.8171 e 11.30 vr +1.34 | wall 342 identical to parent: True
+tbase 120000 1354.1 8468 reset 42.676 esc 0.000 grid 3094.05 unconv 0 | 74232 7.3851 e 11.38 vr +1.44 | wall 356 identical to parent: True
+tbase 125000 1406.9 9788 reset 46.935 esc 0.000 grid 3089.79 unconv 0 | 104492 10.7025 e 11.56 vr +1.56 | wall 371 identical to parent: True
+tbase 130000 1458.5 11501 reset 51.876 esc 0.000 grid 3084.85 unconv 0 | 152797 15.3305 e 11.79 vr +1.76 | wall 388 identical to parent: True
+tthin 100000 1136.2  reset 30.798 esc 0.000 grid 3105.93 unconv 0 | 18751 1.2842 e 11.14 vr +1.38 | wall 302
+tthin 105000 1191.3 5853 reset 31.921 esc 0.000 grid 3104.80 unconv 0 | 14323 2.2012 e 5.40 vr +0.52 | wall 318
+tthin 110000 1246.1 6562 reset 32.661 esc 0.000 grid 3104.06 unconv 0 | 14213 3.4426 e 5.58 vr +0.33 | wall 329
+tthin 115000 1300.4 7433 reset 34.035 esc 0.000 grid 3102.69 unconv 0 | 15958 5.0744 e 6.39 vr +0.40 | wall 340
+tthin 120000 1353.7 8521 reset 35.868 esc 0.000 grid 3100.86 unconv 0 | 22095 7.5723 e 7.09 vr +0.46 | wall 351
+tthin 125000 1406.2 9890 reset 38.007 esc 0.000 grid 3098.72 unconv 0 | 30819 11.2927 e 7.81 vr +0.43 | wall 362
+tthin 130000 1457.7 11650 reset 40.361 esc 0.000 grid 3096.36 unconv 0 | 44445 16.3055 e 8.27 vr +0.55 | wall 374
+[2026-12-15T10:15:36-05:00] scratch tbase: headless --scene build/d269/vac7.json (sigma_vac 1e-7) --load-dump s_100000.bin --steps 30000
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=30000 sim_time=1459.049260 until=none
+vac7 105000 1191.5411740588024 reset 0.3573593349013624 escaped 0.0 grid 3105.5688918371393 wall 39.451941675
+vac7 110000 1246.4289029473439 reset 0.6988595711710088 escaped 0.4489029017096495 grid 3104.778440310608 wall 87.434969726
+vac7 115000 1300.8122924948111 reset 0.7464988123338481 escaped 1.7155956334552251 grid 3103.46403019792 wall 131.272472689
+vac7 120000 1354.5420438237488 reset 0.7464988123338481 escaped 3.441695281692548 grid 3101.7379575892883 wall 173.536667895
+vac7 125000 1407.3918900657445 reset 0.7464988123338481 escaped 6.095890958826887 grid 3099.0837798249886 wall 215.500342539
+vac7 130000 1459.0492601487786 reset 0.7464988123338481 escaped 9.96793396901626 grid 3095.21159601635 wall 257.49511005
+[2026-12-15T10:19:54-05:00] d269-probe shape=discs r=8 gap=10 sigma=0.36 steps=7 every=7 dtcap=0.011 taper=0
+run [("dtcap", "0.011"), ("every", "7"), ("gap", "10"), ("r", "8"), ("shape", "discs"), ("sigma", "0.36"), ("steps", "7"), ("taper", "0")]
+eps_cold/eps_th of the painted gas 1.803
+step 7 dt 0.0110 reset 8.361e-5 floor_added -2.223e-3 radiated 5.397e0
+  body  (S >= 0.9 S0): cells 657 mass 236.4872 T 2.004 Tmax 2.054 | k0 +2.000 hll +0.002 grav +0.001 rad -0.000 p5+ +0.001 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 444 mass 44.6727 T 2.552 Tmax 3.430 | k0 +1.414 hll +1.400 grav -0.022 rad +0.000 p5+ +0.066 p5- -0.306 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : cells 364 mass 19.6866 T 2.899 Tmax 3.430 | k0 +1.006 hll +2.475 grav +0.030 rad +0.000 p5+ +0.082 p5- -0.694 react +0.000 floor +0.000
+  hottest S>=0.1S0 (50,71) S 0.0910 |u| 1.45: cells 1 mass 0.0910 T 3.430 Tmax 3.430 | k0 +0.554 hll +4.529 grav +0.103 rad +0.000 p5+ +0.010 p5- -1.765 react +0.000 floor +0.000
+[2026-12-15T10:19:55-05:00] d269-probe shape=discs r=8 gap=10 sigma=0.36 steps=7 every=7 dtcap=0.011 taper=1
+run [("dtcap", "0.011"), ("every", "7"), ("gap", "10"), ("r", "8"), ("shape", "discs"), ("sigma", "0.36"), ("steps", "7"), ("taper", "1")]
+eps_cold/eps_th of the painted gas 1.803
+step 7 dt 0.0110 reset 2.838e-6 floor_added -3.418e-5 radiated 1.191e0
+  body  (S >= 0.9 S0): cells 729 mass 260.1419 T 2.000 Tmax 2.045 | k0 +1.984 hll +0.017 grav -0.002 rad +0.000 p5+ +0.001 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 284 mass 25.8489 T 2.300 Tmax 2.737 | k0 +1.733 hll +0.643 grav -0.019 rad +0.000 p5+ +0.052 p5- -0.110 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : cells 84 mass 7.3094 T 2.531 Tmax 2.737 | k0 +1.619 hll +1.250 grav +0.031 rad +0.000 p5+ +0.007 p5- -0.375 react +0.000 floor +0.000
+  hottest S>=0.1S0 (59,71) S 0.0472 |u| 1.18: cells 1 mass 0.0472 T 2.737 Tmax 2.737 | k0 +0.539 hll +3.211 grav +0.089 rad -0.000 p5+ +0.000 p5- -1.103 react +0.000 floor +0.000
+[2026-12-15T10:19:56-05:00] d269-probe shape=discs r=8 gap=10 sigma=0.36 steps=7 every=7 dtcap=0.011 taper=2
+run [("dtcap", "0.011"), ("every", "7"), ("gap", "10"), ("r", "8"), ("shape", "discs"), ("sigma", "0.36"), ("steps", "7"), ("taper", "2")]
+eps_cold/eps_th of the painted gas 1.803
+step 7 dt 0.0110 reset 2.027e-5 floor_added -7.247e-5 radiated 4.253e-1
+  body  (S >= 0.9 S0): cells 609 mass 218.0712 T 1.994 Tmax 2.003 | k0 +1.990 hll +0.004 grav -0.000 rad +0.000 p5+ +0.000 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 372 mass 44.0222 T 2.062 Tmax 2.209 | k0 +1.936 hll +0.137 grav -0.014 rad -0.000 p5+ +0.016 p5- -0.012 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (79,58) S 0.1429 |u| 0.56: cells 1 mass 0.1429 T 2.209 Tmax 2.209 | k0 +2.102 hll +0.163 grav -0.036 rad -0.000 p5+ +0.000 p5- -0.021 react +0.000 floor +0.000
+[2026-12-15T10:19:56-05:00] d269-probe shape=discs r=8 gap=10 sigma=0.36 steps=7 every=7 dtcap=0.011 taper=3
+run [("dtcap", "0.011"), ("every", "7"), ("gap", "10"), ("r", "8"), ("shape", "discs"), ("sigma", "0.36"), ("steps", "7"), ("taper", "3")]
+eps_cold/eps_th of the painted gas 1.803
+step 7 dt 0.0110 reset 1.195e-5 floor_added -4.131e-5 radiated 4.105e-1
+  body  (S >= 0.9 S0): cells 493 mass 176.0326 T 1.995 Tmax 2.005 | k0 +1.992 hll +0.004 grav -0.000 rad +0.000 p5+ +0.000 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 488 mass 61.8880 T 2.011 Tmax 2.076 | k0 +1.971 hll +0.044 grav -0.005 rad -0.000 p5+ +0.008 p5- -0.006 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (79,58) S 0.0918 |u| 0.47: cells 1 mass 0.0918 T 2.076 Tmax 2.076 | k0 +2.062 hll +0.065 grav -0.031 rad -0.000 p5+ +0.000 p5- -0.019 react +0.000 floor +0.000
+[2026-12-15T10:22:58-05:00] d269-probe shape=discs r=8 gap=10 sigma=0.36 steps=7 every=7 dtcap=0.011 taper=0
+run [("dtcap", "0.011"), ("every", "7"), ("gap", "10"), ("r", "8"), ("shape", "discs"), ("sigma", "0.36"), ("steps", "7"), ("taper", "0")]
+eps_cold/eps_th of the painted gas 1.803
+step 7 dt 0.0110 reset 8.361e-5 floor_added -2.223e-3 radiated 5.397e0
+  body  (S >= 0.9 S0): cells 657 mass 236.4872 T 2.004 Tmax 2.054 | k0 +2.000 hll +0.002 grav +0.001 rad -0.000 p5+ +0.001 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 444 mass 44.6727 T 2.552 Tmax 3.430 | k0 +1.414 hll +1.400 grav -0.022 rad +0.000 p5+ +0.066 p5- -0.306 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : cells 364 mass 19.6866 T 2.899 Tmax 3.430 | k0 +1.006 hll +2.475 grav +0.030 rad +0.000 p5+ +0.082 p5- -0.694 react +0.000 floor +0.000
+  hottest S>=0.1S0 (50,71) S 0.0910 |u| 1.45: cells 1 mass 0.0910 T 3.430 Tmax 3.430 | k0 +0.554 hll +4.529 grav +0.103 rad +0.000 p5+ +0.010 p5- -1.765 react +0.000 floor +0.000
+[2026-12-15T10:22:59-05:00] d269-probe shape=discs r=8 gap=10 sigma=0.36 steps=7 every=7 dtcap=0.011 taper=3
+run [("dtcap", "0.011"), ("every", "7"), ("gap", "10"), ("r", "8"), ("shape", "discs"), ("sigma", "0.36"), ("steps", "7"), ("taper", "3")]
+eps_cold/eps_th of the painted gas 1.803
+step 7 dt 0.0110 reset 2.920e-5 floor_added -2.829e-4 radiated 5.811e-1
+  body  (S >= 0.9 S0): cells 493 mass 176.0799 T 1.995 Tmax 2.005 | k0 +1.992 hll +0.003 grav -0.000 rad +0.000 p5+ +0.000 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 496 mass 58.5813 T 2.024 Tmax 2.125 | k0 +1.917 hll +0.125 grav -0.007 rad -0.000 p5+ +0.006 p5- -0.016 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (80,70) S 0.1435 |u| 0.68: cells 1 mass 0.1435 T 2.107 Tmax 2.107 | k0 +1.824 hll +0.325 grav -0.038 rad +0.000 p5+ +0.001 p5- -0.004 react +0.000 floor +0.000
+[2026-12-15T10:23:00-05:00] d269-probe shape=discs r=4 gap=5 sigma=0.36 steps=7 every=7 dtcap=0.011 taper=0
+run [("dtcap", "0.011"), ("every", "7"), ("gap", "5"), ("r", "4"), ("shape", "discs"), ("sigma", "0.36"), ("steps", "7"), ("taper", "0")]
+eps_cold/eps_th of the painted gas 1.803
+step 7 dt 0.0110 reset 4.843e-5 floor_added -1.263e-3 radiated 2.748e0
+  body  (S >= 0.9 S0): cells 137 mass 49.2611 T 2.008 Tmax 2.059 | k0 +1.998 hll +0.006 grav +0.001 rad -0.000 p5+ +0.003 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 228 mass 21.6589 T 2.575 Tmax 3.382 | k0 +1.397 hll +1.441 grav -0.013 rad +0.000 p5+ +0.070 p5- -0.321 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : cells 188 mass 9.1562 T 2.956 Tmax 3.382 | k0 +0.934 hll +2.655 grav +0.034 rad +0.000 p5+ +0.093 p5- -0.760 react +0.000 floor +0.000
+  hottest S>=0.1S0 (70,68) S 0.0925 |u| 1.75: cells 1 mass 0.0925 T 3.382 Tmax 3.382 | k0 +0.562 hll +4.641 grav +0.099 rad +0.000 p5+ +0.014 p5- -1.936 react +0.000 floor +0.000
+[2026-12-15T10:23:01-05:00] d269-probe shape=discs r=4 gap=5 sigma=0.36 steps=7 every=7 dtcap=0.011 taper=3
+run [("dtcap", "0.011"), ("every", "7"), ("gap", "5"), ("r", "4"), ("shape", "discs"), ("sigma", "0.36"), ("steps", "7"), ("taper", "3")]
+eps_cold/eps_th of the painted gas 1.803
+step 7 dt 0.0110 reset 2.159e-5 floor_added -2.241e-4 radiated 3.055e-1
+  body  (S >= 0.9 S0): cells 81 mass 28.3216 T 1.983 Tmax 2.005 | k0 +1.979 hll +0.003 grav -0.000 rad +0.000 p5+ +0.000 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 228 mass 24.1032 T 2.057 Tmax 2.174 | k0 +1.870 hll +0.208 grav -0.005 rad +0.000 p5+ +0.009 p5- -0.026 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (77,66) S 0.1166 |u| 0.86: cells 1 mass 0.1166 T 2.160 Tmax 2.160 | k0 +1.759 hll +0.446 grav -0.020 rad -0.000 p5+ +0.000 p5- -0.025 react +0.000 floor +0.000
+[2026-12-15T10:23:01-05:00] d269-probe shape=discs r=2 gap=3 sigma=0.36 steps=7 every=7 dtcap=0.011 taper=0
+run [("dtcap", "0.011"), ("every", "7"), ("gap", "3"), ("r", "2"), ("shape", "discs"), ("sigma", "0.36"), ("steps", "7"), ("taper", "0")]
+eps_cold/eps_th of the painted gas 1.803
+step 7 dt 0.0110 reset 2.282e-5 floor_added -5.198e-4 radiated 1.775e0
+  body  (S >= 0.9 S0): cells 25 mass 8.8800 T 2.025 Tmax 2.083 | k0 +1.974 hll +0.038 grav +0.002 rad -0.000 p5+ +0.012 p5- +0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 140 mass 11.6400 T 2.694 Tmax 3.584 | k0 +1.331 hll +1.686 grav -0.010 rad +0.000 p5+ +0.092 p5- -0.405 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : cells 114 mass 6.5421 T 3.008 Tmax 3.584 | k0 +0.989 hll +2.615 grav +0.010 rad +0.000 p5+ +0.114 p5- -0.721 react +0.000 floor +0.000
+  hottest S>=0.1S0 (60,62) S 0.0965 |u| 1.56: cells 1 mass 0.0965 T 3.584 Tmax 3.584 | k0 +0.586 hll +4.794 grav +0.079 rad +0.000 p5+ +0.017 p5- -1.892 react +0.000 floor +0.000
+[2026-12-15T10:23:02-05:00] d269-probe shape=discs r=2 gap=3 sigma=0.36 steps=7 every=7 dtcap=0.011 taper=3
+run [("dtcap", "0.011"), ("every", "7"), ("gap", "3"), ("r", "2"), ("shape", "discs"), ("sigma", "0.36"), ("steps", "7"), ("taper", "3")]
+eps_cold/eps_th of the painted gas 1.803
+step 7 dt 0.0110 reset 9.657e-6 floor_added -1.516e-4 radiated 3.948e-1
+  body  (S >= 0.9 S0): cells 13 mass 4.5572 T 1.898 Tmax 1.963 | k0 +1.948 hll -0.056 grav +0.001 rad -0.000 p5+ +0.005 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 108 mass 11.0946 T 2.278 Tmax 2.867 | k0 +1.654 hll +0.713 grav -0.003 rad +0.000 p5+ +0.039 p5- -0.126 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : cells 52 mass 2.3620 T 2.679 Tmax 2.867 | k0 +1.136 hll +2.041 grav +0.057 rad +0.000 p5+ +0.036 p5- -0.591 react +0.000 floor +0.000
+  hottest S>=0.1S0 (68,66) S 0.0432 |u| 1.57: cells 1 mass 0.0432 T 2.867 Tmax 2.867 | k0 +0.513 hll +3.595 grav +0.127 rad +0.000 p5+ +0.006 p5- -1.372 react +0.000 floor +0.000
+[2026-12-15T10:23:03-05:00] d269-probe shape=discs r=20 gap=12 sigma=0.36 steps=7 every=7 dtcap=0.011 taper=0
+run [("dtcap", "0.011"), ("every", "7"), ("gap", "12"), ("r", "20"), ("shape", "discs"), ("sigma", "0.36"), ("steps", "7"), ("taper", "0")]
+eps_cold/eps_th of the painted gas 1.803
+step 7 dt 0.0110 reset 1.232e-4 floor_added -3.374e-3 radiated 8.739e0
+  body  (S >= 0.9 S0): cells 2929 mass 1054.6686 T 2.002 Tmax 2.048 | k0 +2.000 hll +0.000 grav +0.000 rad -0.000 p5+ +0.000 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 696 mass 74.6513 T 2.492 Tmax 3.348 | k0 +1.439 hll +1.313 grav -0.035 rad +0.000 p5+ +0.054 p5- -0.280 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : cells 528 mass 24.3080 T 2.927 Tmax 3.348 | k0 +0.884 hll +2.768 grav +0.069 rad +0.000 p5+ +0.065 p5- -0.859 react +0.000 floor +0.000
+  hottest S>=0.1S0 (89,84) S 0.0919 |u| 1.55: cells 1 mass 0.0919 T 3.348 Tmax 3.348 | k0 +0.559 hll +4.693 grav +0.095 rad -0.000 p5+ +0.014 p5- -2.012 react +0.000 floor +0.000
+[2026-12-15T10:23:03-05:00] d269-probe shape=discs r=20 gap=12 sigma=0.36 steps=7 every=7 dtcap=0.011 taper=3
+run [("dtcap", "0.011"), ("every", "7"), ("gap", "12"), ("r", "20"), ("shape", "discs"), ("sigma", "0.36"), ("steps", "7"), ("taper", "3")]
+eps_cold/eps_th of the painted gas 1.803
+step 7 dt 0.0110 reset 5.897e-5 floor_added -4.066e-4 radiated 8.082e-1
+  body  (S >= 0.9 S0): cells 2661 mass 956.0016 T 1.998 Tmax 2.002 | k0 +1.998 hll +0.001 grav -0.000 rad +0.000 p5+ +0.000 p5- -0.000 react +0.000 floor +0.000
+  rim   (S < 0.9 S0) : cells 808 mass 94.0531 T 2.015 Tmax 2.096 | k0 +1.929 hll +0.105 grav -0.013 rad -0.000 p5+ +0.007 p5- -0.012 react +0.000 floor +0.000
+  hot   (T > 1.2 T0) : none
+  hottest S>=0.1S0 (39,83) S 0.1676 |u| 0.58: cells 1 mass 0.1676 T 2.095 Tmax 2.095 | k0 +1.871 hll +0.289 grav -0.062 rad +0.000 p5+ +0.001 p5- -0.004 react +0.000 floor +0.000
+paint mass kept by the soft edge, share = clamp((r + 1/2 - d)/min(3,(r+1)/2), 0, 1) in d <= r:
+  r 1: 5 cells, mass 3.00 cells x paint_sigma = 0.600
+  r 2: 13 cells, mass 9.23 cells x paint_sigma = 0.710
+  r 3: 29 cells, mass 19.40 cells x paint_sigma = 0.669
+  r 4: 49 cells, mass 33.26 cells x paint_sigma = 0.679
+  r 6: 113 cells, mass 79.09 cells x paint_sigma = 0.700
+  r 8: 197 cells, mass 153.13 cells x paint_sigma = 0.777
+  r 20: 1257 cells, mass 1130.80 cells x paint_sigma = 0.900
+  r 40: 5025 cells, mass 4769.56 cells x paint_sigma = 0.949

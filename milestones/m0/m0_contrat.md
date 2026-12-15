@@ -1842,6 +1842,17 @@ access date; "my arithmetic" and "opinion" keep the research reports' meaning.
     Sun anchor, not through the core's segment. […] Display only.» — the share written «97.8%» as the inspector's mix
     writes its percentages (§4.1's `inspect.mix_item`), and the main sequence's T_eff_sb 9.82 reads 4,750 K by that
     formula (the ruling's «4,450» is T_eff_sb 9.20's).
+  - [M0-D267] §4.6's «Vacuum: `inspect.vacuum`» and its Star lines `star.surface` · `star.core` at every stage · **a cell
+    whose centre is within a sink's accretion radius (§2.6: max(2 cells, 2GM_s/c_sb²)) reads `inspect.black_hole` =
+    "Black hole · {mass}" alone, whatever the cell holds, {mass} the sink's own M_s through §1.10.1's ladder — the nearest
+    sink where two hold the cell, the sinks those of the last frame read back —, and every other cell reads as before; at
+    the stage Black hole the Star panel has no `star.surface` and no `star.core` line, every other stage keeps both.
+    `ui_inspect` 10 → 11 cases, `ui_star` 18 → 19; plants `inspect-hole-unnamed`, `star-hole-surface`** · measured in
+    M0-TW's walk 2 (linux-pc, RTX 5090; reports/walk2.md TW2-W25): over the Giant's hole the inspector read «Empty space»
+    beside «Black hole · Mass: 15.9 Suns · Surface: 4,830 K · Core: 25,200 K» — the sink holds the mass, its cell is vacuum —
+    the lead at M0-TW, 2026-12-13: «Name the hole (Recommended)», shown as «The inspector over the hole reads «Black hole ·
+    15.9 Suns», and the Star panel shows no Surface or Core for a black hole.» — while gas still rings the hole the Star
+    panel's «Mass» is the object's, gas and sink (§1.9.2), and may read above the inspector's.
 - **0.6 Arithmetic corrections:** none.
 - **0.7 Words.** *cell* — one square of the ~~600 × 400~~ [M0-D203] 800 × 800 world (§2.8); *step* — one pass sequence P0–P9
   (§1.3.2); *rung* — a speed setting (§1.8); *object* — a connected body of gas (§1.9.2); *star* —
@@ -2917,6 +2928,7 @@ stage.black_hole = "Black hole"
 inspect.heading = "Cell"
 inspect.empty = "Hover over a cell to inspect it."
 inspect.vacuum = "Empty space"
+inspect.black_hole = "Black hole · {mass}"
 inspect.mix_item = "{element} {percent}%"
 inspect.mix_sep = " · "
 inspect.temperature = "Temperature: {temperature}"
@@ -3019,10 +3031,11 @@ each preset reaches (B3, RT17 — guaranteed by G-END).
   rows when M ≥ M_up) · `star.mass` ([M0-D268] with the share of its cloud: M ÷ the most M the object has held since its
   id was given) · `star.fate` with `fate.*`, or `star.ending` with `ending.*`
   once a remnant holds (§1.9.5) · `star.age` · `star.rate` (hidden while paused) · `star.surface` ·
-  `star.core`. No object: `star.none`; several objects: `star.select_hint` under the readout.
+  `star.core` ([M0-D267] neither at the stage Black hole). No object: `star.none`; several objects: `star.select_hint` under the readout.
 - **Cell** (the cell under the cursor): the mix — up to three species of ≥ 0.5 % by mass, joined by
   `inspect.mix_sep` — then `inspect.temperature`, `inspect.density`, `inspect.speed` (Mach =
-  |u| / √(2Π/Σ)). Vacuum: `inspect.vacuum`. Cursor outside the world: `inspect.empty` (D6). [M0-D264] A line wider
+  |u| / √(2Π/Σ)). Vacuum: `inspect.vacuum`. [M0-D267] Within a sink's accretion radius (§2.6), whatever the cell holds:
+  `inspect.black_hole` alone, with the sink's mass. Cursor outside the world: `inspect.empty` (D6). [M0-D264] A line wider
   than the panel wraps between its readings only — after the mix's `·`, before a parenthesised reading («(Mach …)»,
   «(sandbox units)») — never inside one: every other space is drawn non-breaking (U+00A0); the texts stay the table's.
 

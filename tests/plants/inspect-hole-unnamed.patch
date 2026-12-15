@@ -1,0 +1,15 @@
+--- a/crates/sr-app/src/ui/right.rs
++++ b/crates/sr-app/src/ui/right.rs
+@@ -250,10 +250,8 @@
+     /// cell itself holds — its own gas is vacuum, the mass is the sink's (§0.5 [M0-D267]) —, else `reading`, the engine's last
+     /// reply, through [`inspect_view`]; `inspect.empty` with no cell hovered.
+     pub fn cell_panel(&self, hover: Option<[u32; 2]>, reading: Option<&Cell>) -> CellPanel {
+-        match hover.and_then(|cell| remnant::hole_at(&self.holes, cell)) {
+-            Some(hole) => hole_view(hole.mass_suns),
+-            None => inspect_view(hover.and(reading)),
+-        }
++        // Planted: the hole goes unnamed, its vacuum cell reading «Empty space» (M0-D267's plant).
++        inspect_view(hover.and(reading))
+     }
+ 
+     /// How many objects the world holds.

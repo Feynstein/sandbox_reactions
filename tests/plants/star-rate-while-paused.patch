@@ -1,15 +1,15 @@
 --- a/crates/sr-app/src/ui/right.rs
 +++ b/crates/sr-app/src/ui/right.rs
-@@ -86,7 +86,7 @@
- /// The readout's panel for the selected star (§4.6): the stage, `star.mass`, `star.fate` — or `star.ending` once a remnant
+@@ -92,7 +92,7 @@
  /// holds —, `star.remnant` while its remnant is ringed (§0.5 [M0-D138], ui::remnant), `star.age`, `star.rate` (not while
- /// `paused`), `star.surface`, `star.core`; `objects` is how many the world holds.
+ /// `paused`), `star.surface`, `star.core` — neither for a black hole, which has no surface and no core to read (§0.5
+ /// [M0-D267]: they were the ring's round it); `objects` is how many the world holds.
 -pub fn view(star: Option<&Facts>, objects: usize, paused: bool) -> StarPanel {
 +pub fn view(star: Option<&Facts>, objects: usize, _paused: bool) -> StarPanel {
      let heading = strings::get("star.heading").to_string();
      let Some(star) = star else {
          return StarPanel { heading, lines: Vec::new(), note: Some(strings::get("star.none").to_string()) };
-@@ -101,7 +101,8 @@
+@@ -107,7 +107,8 @@
          lines.push(strings::get("star.remnant").to_string());
      }
      lines.push(fill("star.age", &[("age", &format::age(star.age_years))]));
@@ -18,4 +18,4 @@
 +    if let Some(rate) = star.rate {
          lines.push(fill("star.rate", &[("rate", &format::rate(rate))]));
      }
-     lines.push(fill("star.surface", &[("temperature", &format::reading(star.surface_kelvin))]));
+     if star.stage != Stage::BlackHole {
