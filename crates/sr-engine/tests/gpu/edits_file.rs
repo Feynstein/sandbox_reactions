@@ -66,17 +66,15 @@ fn paint_sigma() -> f64 {
     Physics::shipped().unwrap().get("paint_sigma").unwrap()
 }
 
-/// The cells of a brush of `radius` about (x, y): `dx² + dy² ≤ r²` (the shader's disk).
-fn brush(x: i64, y: i64, radius: i64) -> Vec<usize> {
-    let mut cells = Vec::new();
-    for cy in 0..N as i64 {
-        for cx in 0..N as i64 {
-            if (cx - x).pow(2) + (cy - y).pow(2) <= radius * radius {
-                cells.push(cy as usize * N + cx as usize);
-            }
-        }
-    }
-    cells
+/// The cells of a brush of `radius` about (x, y), the shader's disk, each with the share of `paint_sigma` a paint gives it
+/// ([`super::edit::paint_edge`], §0.5 [M0-D270]; an erase takes the whole cell).
+fn brush(x: u32, y: u32, radius: u32) -> Vec<(usize, f64)> {
+    (0..CELLS).map(|c| (c, super::edit::paint_edge((c % N) as u32, (c / N) as u32, (x, y), radius))).filter(|&(_, e)| e > 0.0).collect()
+}
+
+/// What one paint of `brush` lays down, in sandbox mass.
+fn dab(brush: &[(usize, f64)]) -> f64 {
+    paint_sigma() * brush.iter().map(|&(_, e)| e).sum::<f64>()
 }
 
 fn painted(run: &Run) -> f64 {
@@ -91,17 +89,17 @@ fn mass(run: &Run) -> f64 {
     run.summary.as_ref().expect("summary.json")["objects"][0]["mass_sb"].as_f64().expect("the object's mass")
 }
 
-/// Grades each dump against `base` (the unedited run's plane): in the cells of `at` brushes Σ is `base + p · apps(k)`,
+/// Grades each dump against `base` (the unedited run's plane): in the cells of `at` brushes Σ is `base + p · e · apps(k)`,
 /// k the dump's step count; every other cell is bit-identical to `base`.
-fn grade(name: &str, run: &Run, base: &[f32], brushes: &[(Vec<usize>, Box<dyn Fn(usize) -> usize>)]) {
+fn grade(name: &str, run: &Run, base: &[f32], brushes: &[(Vec<(usize, f64)>, Box<dyn Fn(usize) -> usize>)]) {
     let p = paint_sigma();
     for (i, planes) in run.planes.iter().enumerate() {
         let k = i + 1;
         let mut touched = vec![false; CELLS];
         for (cells, apps) in brushes {
-            for &c in cells {
+            for &(c, e) in cells {
                 touched[c] = true;
-                let want = f64::from(base[c]) + p * apps(k) as f64;
+                let want = f64::from(base[c]) + p * e * apps(k) as f64;
                 let got = f64::from(planes[c]);
                 assert!((got - want).abs() < 2e-6, "{name}: after {k} steps cell {c}: Σ {got} where {want} was expected ({} applications)", apps(k));
             }
@@ -139,7 +137,7 @@ fn a_step_trigger_and_a_state_trigger_land_in_the_step_they_name() {
         &base.planes[0],
         &[(e1.clone(), Box::new(|k| if k >= 4 { 2 } else { 0 })), (e2.clone(), Box::new(|k| usize::from(k >= 5)))],
     );
-    let want = paint_sigma() * (2.0 * 29.0 + 13.0);
+    let want = 2.0 * dab(&e1) + dab(&e2);
     assert!((painted(&r) - want).abs() < 1e-4, "painted {} against {want}", painted(&r));
     println!("cascade: E1 in step 3 (2×{} cells), E2 in step 4 ({} cells), painted {:.4}", e1.len(), e2.len(), painted(&r));
 }
@@ -154,7 +152,7 @@ fn a_chunked_run_stops_at_the_step_trigger() {
     assert_eq!((ends.code, past.code, long.code), (0, 0, 0));
     // Step 3 is the fourth step: a run of 3 steps never reaches it.
     assert_eq!(painted(&ends), 0.0, "a run of 3 steps applied an edit of step 3");
-    let want = paint_sigma() * 2.0 * 29.0;
+    let want = 2.0 * dab(&brush(30, 30, 3));
     for (name, r) in [("4 steps", &past), ("40 steps", &long)] {
         assert!((painted(r) - want).abs() < 1e-4, "{name}: painted {} against {want}", painted(r));
     }
@@ -165,9 +163,9 @@ fn a_chunked_run_stops_at_the_step_trigger() {
 fn a_mass_repeat_stops_once_the_mass_passes() {
     let base = base_run(14);
     let base_mass = mass(&base);
-    // Each application paints 29 cells × paint_sigma of H on the object: 0.58. Five fall short of base + 3.05, six pass it.
-    let per = 29.0 * paint_sigma();
-    let m = base_mass + 3.05;
+    // Each application paints one dab of H on the object. Five fall short of base + 5.25 dabs, six pass it.
+    let per = dab(&brush(32, 32, 3));
+    let m = base_mass + 5.25 * per;
     let text = format!(
         r#"[{{"at": {{"mass_until": {{"at_least": {m}}}}}, "edit": {{"kind": "paint", "x": 32, "y": 32, "radius": 3, "species": "H"}}}}]"#
     );
@@ -195,7 +193,7 @@ fn a_mass_repeat_stops_once_the_mass_passes() {
     // The erase of step 1 took the object under m; it repeated no more: the ledger holds that one erase's mass, and the
     // dumps hold the erased cells at the floor from step 2 on.
     let after = once.planes.last().unwrap();
-    assert!(brush(32, 32, 4).iter().all(|&c| after[c] < 0.1), "the erased cells hold gas");
+    assert!(brush(32, 32, 4).iter().all(|&(c, _)| after[c] < 0.1), "the erased cells hold gas");
     let early = run("mass_down_2", Some(&under), 3, false);
     assert!((erased(&early) - first).abs() < 1e-3, "a second erase: {} after 3 steps, {first} after 10", erased(&early));
     println!("mass: 6 applications of {per:.2} to pass {m:.2}; at_most: 0 erases above, {first:.1} erased once under");

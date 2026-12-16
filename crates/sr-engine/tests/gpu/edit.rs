@@ -122,6 +122,21 @@ fn in_disk(x: u32, y: u32, (cx, cy): (u32, u32), r: u32) -> bool {
     dx * dx + dy * dy <= i64::from(r * r)
 }
 
+/// The share of a paint's ΔΣ the cell (x, y) takes from a brush of radius `r` about `at` (§0.5 [M0-D270]): 1 inside, fading
+/// linearly over the last min(3, (r + 1)/2) cells — e = clamp((r + ½ − d)/w, 0, 1) — and 0 outside the disk.
+pub fn paint_edge(x: u32, y: u32, at: (u32, u32), r: u32) -> f64 {
+    if !in_disk(x, y, at, r) {
+        return 0.0;
+    }
+    let d = (f64::from(x) - f64::from(at.0)).hypot(f64::from(y) - f64::from(at.1));
+    ((f64::from(r) + 0.5 - d) / (0.5 * (f64::from(r) + 1.0)).min(3.0)).clamp(0.0, 1.0)
+}
+
+/// The paints of `paint_sigma` a brush of radius `r` about `at` lays down in `world`, in cells: Σ e.
+fn paint_cells(world: WorldConfig, at: (u32, u32), r: u32) -> f64 {
+    (0..world.height).flat_map(|y| (0..world.width).map(move |x| paint_edge(x, y, at, r))).sum()
+}
+
 /// ε_th = E/Σ − ½|u|² − ε_cold of the cell's state, in f64.
 fn eps_th(c: &Constants, cell: &Cell) -> f64 {
     let k = c.elements.composition(&cell.x);
@@ -233,7 +248,7 @@ fn paint_adds_paint_sigma_at_rest_mixed_by_mass_and_books_it() {
     rig.queue(Edit::Paint { cell: [32, 32], radius: 6, species: SP_C });
     rig.run(1);
     let after = rig.planes();
-    let (ds, t_paint) = (c.get("paint_sigma"), c.get("paint_t"));
+    let (full, t_paint) = (c.get("paint_sigma"), c.get("paint_t"));
     let eps_p = t_paint * c.inv_mu(&one_hot(SP_C));
     let mut painted = 0;
     for y in 0..W64.height {
@@ -246,6 +261,7 @@ fn paint_adds_paint_sigma_at_rest_mixed_by_mass_and_books_it() {
                 continue;
             }
             painted += 1;
+            let ds = full * paint_edge(x, y, (32, 32), 6);
             // The adversarial case: the momentum density is the cell's old one, bit for bit — not Σ' times the old velocity.
             for ch in [1, 2] {
                 assert_eq!(bits(&before, W64, x, y, ch), bits(&after, W64, x, y, ch), "({x}, {y}) momentum channel {ch}");
@@ -259,7 +275,14 @@ fn paint_adds_paint_sigma_at_rest_mixed_by_mass_and_books_it() {
     }
     assert_eq!(painted, 113, "a radius-6 brush covers 113 cells");
     let (d_mass, _) = assert_balanced(&rig, &before, &after, rig.booked("mass.painted"), &["energy.tools.painted"], "paint");
-    assert!(close(rig.booked("mass.painted"), 113.0 * ds, 1e-4), "painted {} against 113 × paint_sigma", rig.booked("mass.painted"));
+    // By hand, from the centre out along the row: full to 3 cells, then 5/6, 1/2, 1/6 of paint_sigma (§0.5 [M0-D270]).
+    for (dx, e) in [1.0, 1.0, 1.0, 1.0, 5.0 / 6.0, 0.5, 1.0 / 6.0].into_iter().enumerate() {
+        let x = 32 + dx as u32;
+        let got = read(&after, W64, x, 32).sigma - read(&before, W64, x, 32).sigma;
+        assert!((got - e * full).abs() < 1e-6, "{dx} cells from the centre: ΔΣ {got} against {e:.4} × paint_sigma");
+    }
+    let want = paint_cells(W64, (32, 32), 6) * full;
+    assert!(close(rig.booked("mass.painted"), want, 1e-4), "painted {} against {want}", rig.booked("mass.painted"));
     assert!(d_mass > 0.0);
     let momentum_change = (total(&after, W64, 1) - total(&before, W64, 1)).abs() + (total(&after, W64, 2) - total(&before, W64, 2)).abs();
     assert!(momentum_change < 1e-9, "momentum changed by {momentum_change}");
@@ -349,9 +372,13 @@ fn an_edit_on_a_hot_dense_field_acts_exactly_as_on_gas() {
     rig.queue(Edit::Paint { cell: [56, 56], radius: 2, species: SP_H });
     rig.run(1);
     let after = rig.planes();
-    let ds = c.get("paint_sigma");
     let eps_p = c.get("paint_t") * c.inv_mu(&one_hot(SP_H));
-    for (cell, label) in [((32u32, 32u32), "hot dense, painted and heated"), ((36, 32), "hot dense, painted"), ((57, 56), "warm gas, painted")] {
+    for (cell, at, radius, label) in [
+        ((32u32, 32u32), (32u32, 32u32), 4u32, "hot dense, painted and heated"),
+        ((36, 32), (32, 32), 4, "hot dense, painted"),
+        ((57, 56), (56, 56), 2, "warm gas, painted"),
+    ] {
+        let ds = c.get("paint_sigma") * paint_edge(cell.0, cell.1, at, radius);
         let (b, a) = (read(&before, W64, cell.0, cell.1), read(&after, W64, cell.0, cell.1));
         let mut want = deposit_ref(&c, &b, ds, &one_hot(SP_H), eps_p);
         if label.ends_with("heated") {
@@ -518,7 +545,8 @@ fn queued_edits_apply_once_in_order_and_the_queue_is_bounded() {
     let later = rig.planes();
     assert_eq!(sigma_at(&later, 30, 10).to_bits(), sigma_at(&first, 30, 10).to_bits(), "the queue was emptied");
     let painted = rig.booked("mass.painted");
-    assert!(close(painted, 4.0 * 5.0 * ds, 1e-3), "painted {painted}: four paints of five cells each");
+    // A radius-1 brush: its centre whole, its four neighbours half (§0.5 [M0-D270]).
+    assert!(close(painted, 4.0 * 3.0 * ds, 1e-3), "painted {painted}: four paints of three cells' worth each");
 
     // A step has gone by: a fresh queue of MAX_EDITS takes them all, and one more is refused.
     for k in 0..MAX_EDITS {
@@ -559,8 +587,8 @@ fn a_frame_applies_the_queued_edit_once_in_its_first_step() {
     let after = rig.planes();
     let ds = c.get("paint_sigma");
     assert!(close(read(&after, world, 100, 100).sigma, ds, 1e-4), "painted once: {}", read(&after, world, 100, 100).sigma);
-    let cells = (0..128u32).flat_map(|y| (0..128u32).map(move |x| (x, y))).filter(|&(x, y)| in_disk(x, y, (100, 100), 3)).count();
-    assert!(close(rig.booked("mass.painted"), cells as f64 * ds, 1e-3), "painted {} for {cells} cells", rig.booked("mass.painted"));
+    let cells = paint_cells(world, (100, 100), 3);
+    assert!(close(rig.booked("mass.painted"), cells * ds, 1e-3), "painted {} for {cells:.3} cells' worth", rig.booked("mass.painted"));
     let b = rig.the_box();
     assert!(b.x0 + b.w >= 103 && b.y0 + b.h >= 103, "the box reaches the painted gas: {b:?}");
 }
@@ -769,7 +797,8 @@ fn paint_bound(run: &Whole, before: &[f32], cell: (u32, u32), radius: u32, speci
     let top = (0..h)
         .flat_map(|y| (0..w).map(move |x| (x, y)))
         .filter(|&(x, y)| in_disk(x, y, cell, radius))
-        .map(|(x, y)| rate(&deposit_ref(&c, &read(before, run.world, x, y), c.get("paint_sigma"), &xp, eps_p)))
+        .map(|(x, y)| (x, y, c.get("paint_sigma") * paint_edge(x, y, cell, radius)))
+        .map(|(x, y, ds)| rate(&deposit_ref(&c, &read(before, run.world, x, y), ds, &xp, eps_p)))
         .fold(0.0, f64::max);
     c.get("cfl") / top
 }
@@ -791,9 +820,7 @@ fn scene_128(objects: &str) -> String {
 
 /// The mass a brush of `radius` about `cell` paints in `world`.
 fn brush_mass(run: &Whole, cell: (u32, u32), radius: u32) -> f64 {
-    let (w, h) = (run.world.width, run.world.height);
-    let cells = (0..h).flat_map(|y| (0..w).map(move |x| (x, y))).filter(|&(x, y)| in_disk(x, y, cell, radius)).count();
-    cells as f64 * run.physics.get("paint_sigma").unwrap()
+    paint_cells(run.world, cell, radius) * run.physics.get("paint_sigma").unwrap()
 }
 
 #[test]
@@ -846,6 +873,48 @@ fn whole_steps_after_a_paint_into_a_cold_box_step_on_the_paints_bound() {
     assert!(close(g.added, brush_mass(&run, (64, 64), 8), 1e-4), "painted {}: the paint landed", g.added);
     assert!(g.mass_drift <= CONS_MASS, "mass invariant drift {:.3e} of the grid's mass", g.mass_drift);
     assert_paint_step_holds(&run, &g, (64, 64), 8, what);
+}
+
+/// M0-D270's stroke (walk 2, reports/walk2.md TW2-W14: painted at 725 K, its rim read 1,380–1,410 K seven steps later): five H
+/// dabs of radius 8, 10 cells apart, each this many frames of the held brush (Σ 0.36), in an empty world.
+const STROKE_FRAMES: f32 = 18.0;
+const STROKE_STEPS: u32 = 7;
+/// The stroke's hottest cell, in sandbox temperature (the paint lands at 2.0), fixed before the first run from M0-D269's twin at
+/// step 7: 2.11 under the fading edge, 3.43 under a hard one.
+const STROKE_T_MAX: f64 = 2.4;
+/// The cells graded: Σ at least a tenth of a dab's.
+const STROKE_SIGMA: f64 = 0.036;
+
+/// M0-D270 (§0.5 [M0-D270]): whole steps after a painted stroke, at each of which its hottest cell stays under
+/// [`STROKE_T_MAX`]. A brush that lays its whole ΔΣ up to its last cell heats the rim: gas ending in vacuum within one cell
+/// turns its cold energy into heat in P4's fluxes.
+#[test]
+fn a_painted_stroke_does_not_glow_at_its_edge() {
+    let c = constants();
+    let mut run = Whole::new(&scene_128(""), false);
+    for k in 0..5 {
+        let dab = Edit::Paint { cell: [44 + 10 * k, 64], radius: 8, species: SP_H };
+        run.step.queue_held(&run.gpu.queue, &dab, STROKE_FRAMES).unwrap();
+    }
+    let hottest: Vec<(f64, u32, u32, f64)> = (0..STROKE_STEPS)
+        .map(|_| {
+            run.step();
+            let planes = run.state.readback(&run.gpu.device, &run.gpu.queue);
+            let top = (0..run.world.height)
+                .flat_map(|y| (0..run.world.width).map(move |x| (x, y)))
+                .map(|(x, y)| (x, y, read(&planes, run.world, x, y)))
+                .filter(|(_, _, cell)| cell.sigma >= STROKE_SIGMA)
+                .map(|(x, y, cell)| (eps_th(&c, &cell) / c.inv_mu(&cell.x), x, y, cell.sigma))
+                .max_by(|a, b| a.0.total_cmp(&b.0))
+                .expect("no cell at the stroke's Σ: it never landed");
+            let dt = run.step.read_dt(&run.gpu.device, &run.gpu.queue).dt;
+            println!("stroke: step {}, Δt {dt:.4}, hottest {:.3} at ({}, {}), Σ {:.4}", run.steps, top.0, top.1, top.2, top.3);
+            top
+        })
+        .collect();
+    for (i, (t, x, y, sigma)) in hottest.into_iter().enumerate() {
+        assert!(t < STROKE_T_MAX, "step {}: the stroke's hottest cell is at {t:.3}, ({x}, {y}), Σ {sigma:.4} (bound {STROKE_T_MAX}): its edge glows", i + 1);
+    }
 }
 
 /// M0-D110: only a step that paints or drops re-makes its Δt — a run of whole steps with nothing queued is, bit for bit,

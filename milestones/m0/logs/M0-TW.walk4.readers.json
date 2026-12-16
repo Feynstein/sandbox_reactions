@@ -1,0 +1,764 @@
+{
+ "route": "M0-TW walk 4, 2026-12-16, linux-pc: blind second readers (one per game) and an adversarial checker each; workflows wf_1cd2fdd6-681 (ui, giant, massive) and wf_d577eaac-f88 (sun; its completeness critic stopped unfinished when the session ended, 11:33, no findings returned — the scribe ran the completeness pass itself)",
+ "model": "claude-opus-5-5 (inherited), level xhigh",
+ "read:giant": {
+  "checks": [
+   {
+    "id": "giant-c1",
+    "item": "Life reaches «Black hole» then «Ending: black hole»; stage sequence, steps/sim of each change, banners; compare walk 3 (hole 8,635 / 69.5; ending 25,329 / 124.2)",
+    "verdict": "holds",
+    "evidence": "First read of each label, with the last read before it in brackets. «Protostar: contracting» giant_000_drop step 99 (sim 7.28). «Main sequence: burning hydrogen» giant_ev01a 772 (10.52), shown with the ignition banner (poll at 671 had no banner). «Supergiant: burning helium» p002 1424 (13.80) [p001 1082 still main sequence]. «Supergiant: burning oxygen» p027 7031 (60.07) [p026 6812 helium]. «Supergiant: burning silicon» p029 7465 (63.13) [p028 7255 oxygen]. «Supernova» ev02a 8526 (69.09) [p033 8312 silicon; poll 8518 (69.05) no banner]. «Black hole» ev02c 8599 (69.40) [ev02b 8558 (69.23) still Supernova]. «Ending: black hole» p140 25352 (124.30) [p139 25162 (123.69) still «Fate: black hole»], held to the end at 27898 (132.41). The ending came 54.9 t.u. after the hole's first read; walk 3 took 54.7. Walk 3 for comparison: 785 / 1421 / 7034 / 7583 / 8530 / 8635 (69.5) / 25330 (124.2). Every gap is within about 1.5 %, i.e. read timing. The core still collapses into a sink: the cell at the drop point goes «Iron 93.3% · Hydrogen 6.36%, over 3.3 billion K, density 323» (ev02a) → «Neutron matter 55.8% · Iron 32.6% · Hydrogen 11.0%, density 748» (ev02b) → «Black hole · 7.53 Suns» (ev02c). Two banners came: ignition (772–1082) and supernova (8526–8646). Carbon, neon, «iron core» and «Core collapse» never appeared in any read, as in walk 3. Wall clock 29.6 min (walk 3: 29 min)."
+   },
+   {
+    "id": "giant-c2",
+    "item": "Once a black hole: Star panel «Black hole», Mass, fate/ending, «Remnant: ringed in the world», Age, no Surface and no Core; inspector over the hole «Black hole · N Suns», hole about 2 cells in radius (end_fix true z8, probe_1 z4)",
+    "verdict": "holds",
+    "evidence": "Every read from ev02c (8599) to giant_end_fix_z8_view (27898) shows the stage, «Mass: …», «Fate: black hole» (until p139) or «Ending: black hole» (from p140), «Remnant: ringed in the world», «Age: …» and, while running, «1 s ≈ …». No read in that span has a Surface or Core line. Crops: ev02c «Black hole · Mass: 33.6 Suns · 88.7% of its cloud · Fate: black hole · Remnant: ringed in the world · Age: 15.0 million years · 1 s ≈ 5.98 million years». p140: «Mass: 15.9 Suns · 52.8% · Ending: black hole … 1 s ≈ 5.25 million years». The paused reads (probe_1_z8 at 8669, final_paused and end_fix at 27898) drop the rate line, as §4.6 says («hidden while paused»). Inspector at the pointer: «Black hole · 7.53 Suns» (ev02c) → 8.76 (p034) → 8.94 (probe_1 8669) → 9.32 (p035) → 10.8 (p046) → 12.1 (p070) → 13.0 (p102) → 13.6 (p142) → 13.8 from p151 (27387) to the end. Walk 3: 8.59 → 13.8. end_fix 7x7 at true zoom 8, 1 cell apart: exactly the 13 cells within 2 cells of the centre read «Black hole · 13.8 Suns»: (0,0), (±1,0), (0,±1), (±2,0), (0,±2), (±1,±1). The cells at (±1,±2) and (±2,±1) read gas, e.g. (+1,-2) «Hydrogen 68.9% · Helium 26.3% · Carbon 3.14%, 18,500 K, density 0.00864, Mach 11.3». So the radius is 2 cells. probe_1 (zoom 4, step 8669): 8 of 49 grid reads say «Black hole · 8.94 Suns», at (0,-1), (-1,0), (0,0), (+1,0), (+2,0), (0,+1), (+1,+1), (0,+2). These are the same 8 grid places as the end's zoom-4 probe, and that probe's reads land on the end_fix cells (see giant-f8), so the hole already had the 2-cell radius at 8669."
+   },
+   {
+    "id": "giant-c3",
+    "item": "Readout sanity through the life: mass/share, fate, age, rate, Surface, Core (flicker, steps back, absurd values)",
+    "verdict": "fails",
+    "evidence": "Mass, share, fate, age and rate are sane. The Core and Surface lines read absurd values, with the same pattern as walk 3.\n\nSane: (1) Mass and share never rise, checked over all 171 reads: 40.0 Suns · 100% (99) → 39.9 · 99.9% (864) → 34.0 · 89.4% (8312) → 33.7 · 88.9% (8526) → 33.6 · 88.7% (8599) → 15.6 · 52.3% (27898). Walk 3 ended at 15.7 · 52.4%. (2) The fate line reads «black hole» from 99 to 25162, Supernova included, then «Ending: black hole» from 25352, and never flips back. (3) The age never steps back (checked). (4) The rate is plausible: «1 s ≈ 616 years» at the drop, «3.86 days» under oxygen (p028), «19.6 hours» under silicon (p029), «793 milliseconds» at the supernova (ev02b), and 3.07–6.70 million years at the hole, which fits 1e8 years per t.u. at running ×0.03–0.07.\n\nStalls (not step-backs): the age holds at 1.54 million years for p004–p008 (steps 1919–2950, sim 16.2–22.5), with the rate at 1.03 thousand / 140 / 38.1 / 51.1 / 96.4 years; it holds at 5.76 million for p027–p029.\n\nAbsurd Core values: «over 3.3 billion K» at the first helium read (p002, 1424), where the centre cell is «Hydrogen 70.4% · Oxygen 27.6% · Helium 1.69%». Under «Supergiant: burning helium» the core then swings 2.64 billion (1691) → 38.2 million (1919) → 5.43 million (2158) → 1.64 million (2408) → 1.24 million (2683; crop p007) → 2.34 million (2950) → 17.2 million (3218) → 175 million (3450) → 2.72 billion (3673) → 30.6 million (3886) → 28.4 million (4102) → over 3.3 billion (4332) → 3.07 billion (4535) → 34.4 million (4738) → 461 million (4969) → 3.19 billion (5188) → 86.2 million (5404) → over 3.3 billion (5621) → 2.43 billion → 2.27 billion. It stays over 3.3 billion from 6231 to 8526. 1.24 million K is below hydrogen-burning temperatures for a helium-burning core. «Core: 10.0 K» at ev02b (8558, Supernova), over a centre cell «Neutron matter 55.8% · Iron 32.6% · Hydrogen 11.0%, Temperature 10.0 K, density 748». The pointer cell's temperature matches the Core line each time, so the readout reflects the simulated state.\n\nSurface swings between reads 10 s apart: 20,400 K (1424) → 2,320 K (3450) → 13,500 K (3673).\n\nWalk 3 had the same pattern: over 3.3 billion at 1421, 1.27 million K at 2717, «Core: 10.0K» with a 10.3 K cell at 8576, Surface 2,620 K at 3286."
+   },
+   {
+    "id": "giant-c4",
+    "item": "The hole's look at zoom 1 and zoom 8 (giant_final, giant_end_fix_z1, giant_end_fix_z8_view): hole, ring, gas",
+    "verdict": "holds",
+    "evidence": "Zoom 1 (giant_final at 27886, giant_end_fix_z1 at 27898): the world is nearly empty, a faint haze around 17,21,31 at 200 px from the centre. At 840,444 the hole is a 5-pixel plus of #05070D (the vacuum colour): the centre and its 4 neighbours, with half-dark diagonals (27,33,46). Around it: the white brush outline (about 8 px), then the orange accent ring (about 14–15 px radius) on its dark halo. Gas next to the hole reads about 43,51,71.\n\nZoom 8 (giant_end_fix_z8_view, and giant_end_fix_z8, which looks the same): the hole is a black plus of 5 cells, 24 px across. The diagonal cells are dark gas (28,33,47) and the cells 2 away are faint bluish gas (29,35,50 and 38,45,63). The 14-px orange ring (about 1.75 cells) sits right on the plus's edge. The white brush outline is far outside (radius about 50 px).\n\nEarlier the hole is not dark: at ev02c (8599), p034 (8646) and probe_1_z1 (8659) it is a slate-blue (96,113,161) 5-px plus inside a white-hot glowing blob. probe_1_z8_view (zoom 4, 8669) shows a slate-blue 5-cell plus in white gas. The centre pixel goes 87,102,145 (p035, 8843) → 15,18,29 (p040, 9682) → #05070D from p045 (10516) on.\n\nWalk 3 looks the same: its giant_hole_z8 and final centre crops match these, and its ev02c matches this ev02c."
+   },
+   {
+    "id": "giant-c5",
+    "item": "The slow-down: which banners came; did «Slowed down: iron is breaking up in the core» ever show (§1.8.5 only ever slower; an event that would not slow further does not change the rung)",
+    "verdict": "holds",
+    "evidence": "Two banners came, both worded exactly as the contract's strings (crop of the ev01a and ev02a top bars).\n\n1. «Slowed down: hydrogen ignition — press + to speed up again»: ev01a at 772 (sim 10.52). The rung went from Max to ×1 («Speed ×1», banner_left 554). It stayed with «Speed ×1 (running ×0.22/0.20/0.19)» through ev01b, ev01c and p001 (1082) until the driver pressed Max at 09:45:46. p002 (1424): Max, no banner.\n\n2. «Slowed down: supernova — press + to speed up again»: ev02a at 8526 (69.09). The rung went from Max (running ×0.11, p033) to ×0.1 (banner_left 587). The rung stayed ×0.1 and the banner stayed through ev02b (8558), ev02c (8599, hole formed) and p034 (8646), until the driver's Max at 09:52:00. Forming the sink while already at ×0.1 changed neither the rung nor the banner.\n\n«Slowed down: iron is breaking up in the core» never shows in any picture. Of 775 polls, the only banner left edges are 554 and 587; all 599 polls after 8646 read None, so no banner came after Max was pressed again through 27866. No «core collapse» banner either.\n\nCaveat: the poll at 8518 (69.05) had no banner and ev02a at 8526 (69.09) already showed the supernova. A banner shorter than about 1 s inside that 8-step gap cannot be ruled out from this record.\n\nWalk 3: the same two banners (785, 8530)."
+   }
+  ],
+  "findings": [
+   {
+    "id": "giant-f1",
+    "kind": "D",
+    "title": "Legend «Cursor: …» shows a gas temperature where the inspector reads «Black hole»",
+    "evidence": "end_fix grid (true zoom 8, 27898): 8 of the 13 hole cells read «Black hole · 13.8 Suns» in the inspector while the legend reads «Cursor: 19,200 K» (0,-2), 12,700 K (-1,-1), 12,500 K (+1,-1), 21,100 K (-2,0), 21,300 K (+2,0), 12,400 K (-1,+1), 12,600 K (+1,+1) and 22,100 K (0,+2). The 5 vacuum cells (centre and ±1 on the axes) show no Cursor label. probe_1 (8669) shows the same: «Cursor: 13.2 / 13.3 / 13.2 / 5.81 / 13.1 million K» beside «Black hole · 8.94 Suns».",
+    "detail": "§4.2 defines legend.cursor as «the hovered cell's value … with the inspector's temperature … none over vacuum». [M0-D267] makes the inspector read «Black hole · {mass}» alone inside the accretion radius, whatever the cell holds. So over the hole's outer ring of gas cells the legend shows a temperature the inspector does not show, and the player gets two different readings of the same cell. The evidence is OCR of the legend in main.log only; the record has no picture per grid cell. Walk 3 had no grid probe, so this was not measurable there."
+   },
+   {
+    "id": "giant-f2",
+    "kind": "F",
+    "title": "At ×0.1 the sim ran at about ×0.056 while the readout said «Speed ×0.1»",
+    "evidence": "Polls: 8551 (sim 69.2023, 09:51:53) → 8646 (69.5927, 09:52:00), i.e. 0.39 t.u. in about 7 s = ×0.056, with 95 steps at 32–46 fps (under 1 step per frame). p034 reads «1 s ≈ 5.59 million years» at 1e8 years per t.u., which is 0.056 t.u./s. The top bar in ev02a, ev02b, ev02c and p034 reads «Speed ×0.1» with no «(running ×…)».",
+    "detail": "This is as specified. §1.8.3 adds rung / f_target per frame with f_target = 60, so at about 35 fps the ×0.1 rung runs about ×0.058. N_max does not bind, so §1.8.4's «(running ×…)» stays hidden. The player is told ×0.1 and gets roughly half of it. The low fps comes from the shared GPU (performance is not graded), but whether the readout tells the truth is a UI question. Walk 3 was the same: «1 s ≈ 5.57 / 5.09 million years» at «Speed ×0.1» (8635, 8652)."
+   },
+   {
+    "id": "giant-f3",
+    "kind": "F",
+    "title": "At zoom 8 the 14-px remnant ring is drawn on top of the hole",
+    "evidence": "giant_end_fix_z8_view / giant_end_fix_z8: the orange ring (radius about 14 px, about 1.75 cells) crosses the edge of the black 5-cell plus, whose arms reach 1.5 cells from the centre. The cells the inspector calls «Black hole» reach 2 cells out, beyond the ring. The white brush outline (about 50 px radius) is much larger than the ring. At zoom 1 (giant_end_fix_z1) the ring is about 14 cells out, well clear of the hole.",
+    "detail": "As specified: [M0-D138] gives a «14 px radius on screen at every zoom». At the zoom a player uses to look at the hole, the marker covers the thing it marks. Walk 3's giant_hole_z8 looks the same."
+   },
+   {
+    "id": "giant-f4",
+    "kind": "O",
+    "title": "The hole as drawn (5 cells) is smaller than the hole the inspector names (13 cells), and it starts out pale",
+    "evidence": "end_fix: 13 cells within 2 cells read «Black hole · 13.8 Suns», but only the 5 vacuum cells (centre and its axis neighbours) are drawn #05070D. The other 8 hold gas at 12,400–22,100 K and are drawn as gas (28,33,47 to 38,45,63). From ev02c (8599) to p035 (8843) the hole is a slate-blue (96,113,161) plus in a white glowing blob (Glow bloom). It is near-black at p040 (9682: 15,18,29) and #05070D from p045 (10516).",
+    "detail": "This is consistent with [M0-D267]: the inspector covers the accretion radius max(2 cells, 2GM/c²) and the cell image draws what each cell holds. Walk 3's ev02c and hole crops look the same."
+   },
+   {
+    "id": "giant-f5",
+    "kind": "O",
+    "title": "The supernova shows no visible blast",
+    "evidence": "p033 (8312), ev02a (8526), ev02b (8558) and ev02c (8599), world crops: the same large glowing disc fills the world. Its bright centre shrinks and the ring appears; no ejecta or flash is visible. Mass goes 34.0 → 33.7 → 33.7 → 33.6 Suns.",
+    "detail": "The player gets «Supernova» and its banner over a picture that barely changes before the hole forms about 0.3 t.u. later. Walk 3's p035 / ev02a / ev02b / ev02c look identical."
+   },
+   {
+    "id": "giant-f6",
+    "kind": "F",
+    "title": "Age clock runs on helium-like rates under «burning silicon» and stalls under «burning helium»",
+    "evidence": "Under «Supergiant: burning silicon» (p029 at 7465 → p033 at 8312) the age climbs 5.76 → 7.00 million years at «1 s ≈ 17.6 / 30.8 / 38.6 / 38.7 thousand years». The τ table gives si_burn 0.0137 years (5 days) in total. Under «burning helium» the age holds at 1.54 million years for 4 reads (1919–2950) while the rate reads 38–140 years.",
+    "detail": "This looks like what [M0-D228] specifies: the clock follows the raw burning stage that the ladder holds the display above. The player still sees a 1.2-million-year «silicon burning» phase. It never steps back. Walk 3 was the same: 5.76 → 7.28 million years under silicon (7583–8457), and a stall at 1.53 million (p005–p009)."
+   },
+   {
+    "id": "giant-f7",
+    "kind": "O",
+    "title": "Main sequence ends at about 1 million years with 70% hydrogen still at the centre",
+    "evidence": "p001 (1082): «Main sequence», age 57.6 thousand years, core 144 million K. p002 (1424): «Supergiant: burning helium», age 1.08 million years, centre cell «Hydrogen 70.4% · Oxygen 27.6% · Helium 1.69%» at over 3.3 billion K. p004–p009: the centre holds 64.5% hydrogen, 29.0% oxygen and 5.8% helium at 1.24–17 million K.",
+    "detail": "The he_core row (L_He ≥ 0.1 L) wins over main_sequence once the core spikes. A 40-Sun star leaves the main sequence at 1.08 million years, against the table's 1×10⁷ years τ at ≥ 25 Suns, with most of its central hydrogen unburnt. The burning centre is mostly hydrogen and oxygen. This is a physics outcome, recorded as an observation. Walk 3 matches: 1.07 million years, «Hydrogen 70.5% · Oxygen 27.5%» at 1421."
+   },
+   {
+    "id": "giant-f8",
+    "kind": "O",
+    "title": "Record artefacts: the TSV rate column is misparsed, and the zoom-4 probe grid is not 2 cells apart",
+    "evidence": "Rate column: where the OCR merged «1 s ≈ 5» into «155», the TSV drops the leading digit or leaves the field blank. ev02c TSV «.98 million years», picture «1 s ≈ 5.98 million years»; p034 TSV blank, picture «5.59 million years»; p028 TSV blank, picture «1 s ≈ 3.86 days». main.log's right=[…] and the pictures are correct. Zoom-4 grid: the end probe's reads match end_fix cells as follows: end(-1,-1) = fix(-2,-2) (8,390 K / 0.00672), end(+1,-1) = fix(+1,-2) (18,500 K / 0.00864), end(+0,-2) = fix(0,-3) (19,000 K / 0.0101), end(-2,0) = fix(-3,0) (20,400 K / 0.0103), end(+3,0) = fix(+3,0) (20,400 K / 0.0105). So offsets +1, +2, +3 are 1 cell apart, and -1, -2 land on -2, -3.",
+    "detail": "For the scribe: ignore the TSV rate column at the hole. The zoom-4 reads are about 1 cell apart with a one-cell shift on the negative side, not 2 cells apart. That explains the lopsided 8-cell hole pattern in probe_1 and in the end probe; the hole itself is symmetric, as end_fix shows."
+   }
+  ]
+ },
+ "read:massive": {
+  "checks": [
+   {
+    "id": "massive-c1",
+    "item": "The life reaches «Supernova», «Neutron star» and «Ending: neutron star»: stage sequence, steps, sim times vs walk 3; does the core still collapse?",
+    "verdict": "holds",
+    "evidence": "Stage sequence, first reads (massive.tsv, picture-checked): «Protostar: contracting» 106 (000_drop) → «Main sequence: burning hydrogen» 690 (ev01a, sim 10.69) → «Supergiant: burning helium» 10,892 (p029) → «Supergiant: burning oxygen» 14,781 (p040) → «Supergiant: burning silicon» 16,355 (p045) → «Supergiant: iron core» 17,628 (p049) → «Supernova» 20,741 (ev02a, sim 184.85; the last no-banner poll was 20,721, so the change came between 20,721 and 20,741) → «Neutron star» 24,901 (p088, sim 205.11; the read before, p087 24,766 / 204.44, still said Supernova) → «Ending: neutron star» 27,065 (p106, sim 215.35; p105 26,947 still showed Fate). Walk 3: 20,672 / 24,790 at 204.2 / 26,897 at 214.3. Differences: +0.3 % / +0.45 % (sim +0.45 %) / +0.6 % (sim +0.5 %), within read granularity. Walk 3's earlier stages were 11,114 / 14,860 / 16,191 / 17,453. The core still collapses. Centre-cell density: 121 (p049) → 202 (p055) → 274 (p060) → 293 (ev02a) → 359 (ev02b) → 443 (p062) → 659 (p063) → 711 (p066) → 772 (p078 to the end). Centre infall speed: 0.221 cells/t.u. at p058 (20,222), 0.944 at p059, 1.51 at ev02b. Centre neutron matter: 18.5 % at ev02b, then 61.0 % from p079. Mass: 7.67 Suns at the supernova, 4.24 at «Neutron star», 2.62 at the end."
+   },
+   {
+    "id": "massive-c2",
+    "item": "Slow-down banners: every banner and its step; did the iron banner show; a second iron banner after the supernova; the rung after the player's press; when neutron matter first reaches the centre cell",
+    "verdict": "not met",
+    "evidence": "Only two banners were shown. (1) «Slowed down: hydrogen ignition — press + to speed up again»: ev01a at step 690 (Speed ×1); drive-log banner_left=554 at polls 774, 884 and 1,019; gone at 1,133 after Max was pressed at 09:45:43. (2) «Slowed down: supernova — press + to speed up again»: ev02a at 20,741 (Speed ×0.1); banner_left=587 at polls 20,759, 20,789 and 20,828; gone at 20,891 after Max was pressed at 09:56:58. Across all 602 polls banner_left took only 554, 587 or None, and main.log holds only those two banner texts. The iron banner «Slowed down: iron is breaking up in the core…» never appeared in any picture or poll (walk 3: none either). The cut to ×0.1 came between poll 20,721 (09:56:49: fps 16, still Max, no banner) and ev02a 20,741 (09:56:51), which already shows the supernova banner. An iron banner shown and replaced inside that 20-step, under-2-s window cannot be ruled out from this record. No second iron banner after the supernova: all 294 polls from 20,891 to 29,111 read None. With no first iron banner, M0-D265's Massive case stays NOT PROVEN. Rung: p061 (20,851, 1 s after the press) still reads ×0.1 with the banner. From p062 (21,069) on, all 59 running reads say «Speed max (running ×0.05–×0.088)» up to massive_final (29,111); it never dropped to ×0.1 again. The probe resumed at Max. Neutron matter: the centre cell at ev02a (20,741) reads «Iron 59.4% · Oxygen 16.8% · Hydrogen 13.5%»; first neutron matter is 18.5 % at ev02b (20,772), 31 steps after the banner picture and 13 after the first banner poll; then 30.7 % (ev02c), 38.9 % (p062), 50.8 % (p063), 61.0 % from p079. Walk 3 already had 15.9 % in the centre at its banner picture (ev02a 20,672)."
+   },
+   {
+    "id": "massive-c3",
+    "item": "The «Fate» line through the life, especially under «Supergiant: iron core» (close call?) and after the supernova",
+    "verdict": "holds",
+    "evidence": "«Fate: supernova, then a neutron star» from the drop (106) to p054 (19,173; 9.30 Suns, 71.9 %). Under «Supergiant: iron core» it reads «Fate: white dwarf or supernova, then a neutron star (close call)», wrapped to two lines, at p055–p060 (19,473–20,598) while the mass fell from 8.99 to 7.88 Suns (70.2 % to 64.4 %). Picture-confirmed in massive_p055 and massive_p060. From ev02a (20,741, «Supernova», 7.67 Suns) it reads «supernova, then a neutron star» again, through every Supernova and Neutron star read to p105 (26,947, 2.59 Suns), so M0-D253 holds. «Ending: neutron star» from p106 (27,065) to the end, including the paused end reads. The strings match fate.supernova, fate.close_call and ending.neutron_star. Walk 3: close call from 9.10 Suns at p057 (19,339) to p062 (20,646), the same pattern."
+   },
+   {
+    "id": "massive-c4",
+    "item": "The neutron star at zoom 1 and zoom 8: look, Star panel (Surface, Core), its cells' temperatures",
+    "verdict": "fails",
+    "evidence": "Look, zoom 1 (massive_final, end_fix_z1): a pale-blue speck about 4–5 px across with a white-yellow centre pixel, inside the white brush ring and the orange 14-px remnant ring, on dark haze (pixel 160 px out = (17,21,30)). Walk 3: «a speck in its ring», the same. Zoom 8 (end_fix_z8_view): a ragged blob about 6 cells wide, light-blue cells around a white-yellow centre cell, with the orange ring drawn over the inner 3×3. At the neutron star's first read (probe_1_z8_view, really zoom 4, step 24,918) the blob had black cells at its centre. Star panel at the end (paused, 29,127): «Neutron star · Mass: 2.62 Suns · 42.1% of its cloud · Ending: neutron star · Remnant: ringed in the world · Age: 2.03 billion years · Surface: 10.0 K · Core: 5,410 K». Running at massive_final (29,111): «1 s ≈ 4.10 million years · Surface: 21,700 K · Core: 5,390 K». The core is colder than the surface. 5×5 end_fix grid (1 cell apart; T, density): the three densest cells are the coldest: (0,0) 5,410 K / 772; (0,+1) 10,400 K / 635; (+1,+1) 24,900 K / 414. Their neighbours: (+1,0) 43.3 million K / 465; (−1,0) 70.9 million / 295; (0,−1) 16.1 million / 292; (−1,+1) 330 million / 192; (0,+2) 2.95 billion / 179; (+2,0) and (+2,+1) over 3.3 billion / 104. The rim cells are 94,000 K – 19.8 million K. Centre mix: «Neutron matter 61.0% · Silicon 14.6% · Oxygen 11.9%», unchanged with speed 0.00 from p079 (23,606) to the end, and ring cells hold about 47 % neutron matter. At the first NS probe the centre was 246 K and the cell 2 down and right 10.1 K (density 305), beside 2.53 billion K cells. Walk 3 ended with Core 8,930 K → 65.5 million → 83.1 million K (flicker); walk 4's core is smooth but colder than its own surface for the whole stage."
+   },
+   {
+    "id": "massive-c5",
+    "item": "Readout sanity through the whole life: mass and share, age, «1 s ≈», Surface, Core",
+    "verdict": "fails",
+    "evidence": "Age never steps back in any of the 134 rows. It stands at 12.0 million years from p037 to p046 and at 12.5 million from p048 (17,319) to p087 (24,766), then follows the remnant clock to 2.03 billion years. Mass and share fall 15.0 Suns / 100 % → 2.62 / 42.1 %. Small rises: p015 → p019 13.7 → 13.8 Suns (93.8 → 94.5 %) and p101 → p118 2.59 → 2.62 (41.8 → 42.1 %). One step of −1.19 Suns: 3.79 / 48.6 % (p095, 25,809) to 2.60 / 41.9 % (p096, 25,920). Rate (picture-read; the OCR drops leading digits): tens of thousands of years per second on the main sequence (55.1 thousand at p027); 9.87–19.5 days under oxygen; 19.8 hours, then 15.7 thousand, 29.1 thousand and 1.76 thousand years under «burning silicon» (p045–p048, age 12.0 → 12.4 → 12.5 million); 2.55–8.65 minutes in the iron core; «0.00 milliseconds» at all 27 Supernova reads (ev02b 20,772 → p087 24,766); 3.94–6.48 million years in the neutron star. Surface reads 10.0 K on a shining star 18 times: main sequence ev01b 818, p002 1,484, p005 2,280, p006 2,547 (neighbours 5,690–9,310 K); Supernova p067 21,841; Neutron star p096–p103 (25,920–26,717, 8 reads in a row), p107 27,200, and all 4 paused end reads at 29,127 (21,700 K at final, 16 steps earlier). The neutron star's surface also jumps 6,660 K (p095) → 10.0 K ×8 → 21,700 K (p104). Core after the supernova: over 3.3 billion (ev02a) → 10.0 K (ev02b) → over 3.3 billion (ev02c–p062) → 8,550 K (p063) → 122 million (p064) → over 3.3 billion (p065) → 476,000 K → 727,000 K → 2.57 million → 33.4 million (p066–p069) → over 3.3 billion (p070–p077) → 10.0 K (p078, p079), then rising smoothly from 37.8 K to 5,410 K up to the end. Walk 3 had the same Surface 10.0 K family (11 reads) and a core flickering 10 K ↔ 2 billion K in its neutron-star stage."
+   }
+  ],
+  "findings": [
+   {
+    "id": "massive-f1",
+    "kind": "D",
+    "title": "«Surface: 10.0 K» on a shining star, 18 reads; 8 in a row while a second object exists",
+    "evidence": "massive.tsv / pictures (massive_ev01b, massive_p002, massive_p067, massive_p096, massive_p097, massive_end_fix_z8_view): Surface 10.0 K at steps 818, 1,484, 2,280, 2,547 (main sequence, Core 29.5–69.6 million K; neighbouring reads 5,690–9,310 K), 21,841 (Supernova), 25,920–26,717 (p096–p103, Neutron star), 27,200 (p107), and 29,127 (all end reads; massive_final at 29,111 read 21,700 K). p096–p103 are exactly the reads that show «Right-click a star to select it.»",
+    "detail": "§1.10.3 gives 10 K only when T_eff is below 10 K. A star with Core in the tens of millions of K, or a neutron star that reads 6,660 K before and 21,700 K after, does not radiate at 10 K. The 8-read run lines up exactly with a second object being listed (select hint p096–p103), and walk 3 lines up the same way (hint and 10.0 K both at p096–p101). Walk 3 had 11 such reads on the Massive (TW3-W16). Cause not measured."
+   },
+   {
+    "id": "massive-f2",
+    "kind": "D",
+    "title": "The neutron star's core is colder than its surface and its neighbours; at zoom 1 its centre is drawn dark for about 3,400 steps",
+    "evidence": "Core 10.0 K at ev02b (20,772; centre cell 10.0 K, density 359, 18.5 % neutron matter, 1.51 cells/t.u.) and at p078–p079 (23,480–23,606, centre 10.1–10.3 K, density 772). Then 37.8 K (p080) → 242 K (p088, first «Neutron star») → 1,240 K (p104) → 5,410 K at the end, while Surface reads 17,800–26,600 K (p104–p119). Centre pixel at 840,444 stays the haze colour (33–42, 41–45, 61–66) from p078 to p104, turns dull red at p106–p112 (58,53,60 → 141,109,83) and white-yellow from p114. The end grid's three densest cells (772, 635, 414) read 5,410 / 10,400 / 24,900 K beside cells of density 104–465 at 43 million – over 3.3 billion K. probe_1 (24,918) has cells at 10.1 K and 246 K in the blob, drawn black in probe_1_z8_view.",
+    "detail": "§2.7 (M0-R13/M0-D153) says the hold keeps the remnant's core «degenerate and warm instead of P4 pumping it to T_floor». Here the remnant's densest cells sit at or near T_floor (10 K) at the start of the remnant and stay the coldest matter in the blob for the rest of the life, frozen with speed 0.00 and an unchanged mix from p079 to the end. A player sees «Core: 242 K» under «Neutron star» and a dark spot where the star should be. Walk 3 was the same family (TW3-W15/W16: core 10 K → 8,930 K, then 65.5 million K at end_z1). Cause not measured."
+   },
+   {
+    "id": "massive-f3",
+    "kind": "D",
+    "title": "The supernova is invisible in Glow at zoom 1: no flash at +0/+2/+5 s or after",
+    "evidence": "World crop x 440–1239 with the central 60×60 and the banner masked. Brightest grey value: 0.140 (p060) → 0.137 (ev02a) → 0.137 (ev02b) → 0.136 (ev02c) → 0.133 (p062) → 0.121 (p066). World mean: 0.138 (p060) → 0.137 (ev02a) → 0.136 (ev02c) → 0.134 (p062). The pixel 160 px from the centre goes (28,34,49) → (27,33,49) → (27,33,48). The only visible signs are the banner and the orange ring round a 12-px dot (massive_ev02a–c centre crops). Walk 3's ev02a–c give the same numbers (max 0.137).",
+    "detail": "§1.11's Glow bullet says «hot matter glows and a supernova flashes (B12)». In this record the world only dims through all 30 Supernova reads. A flash shorter than the under-2-s gap between poll 20,721 and ev02a 20,741 cannot be ruled out. From the player's seat, the event the banner names cannot be seen."
+   },
+   {
+    "id": "massive-f4",
+    "kind": "O",
+    "title": "The iron banner never reached the screen on the Massive (two walks running)",
+    "evidence": "602 polls at 2-s spacing show banner_left only 554 (ignition) and 587 (supernova). main.log holds only those two banner texts. The ×0.1 cut fell between poll 20,721 (09:56:49, fps 16 at Max) and ev02a 20,741 (09:56:51), which already shows the supernova banner. Neutron matter was in the centre cell from 20,772. Walk 3: also no iron banner (TW3-W10).",
+    "detail": "§1.8.5 with [M0-D252]/[M0-D265] expects one «Slowed down: iron is breaking up in the core» banner per star when the latch fires. From this record one cannot tell whether the latch never fired or fired under 2 s before the supernova banner took the slot. A poll finer than 2 s, or the game's event log, would settle it. M0-D265's 'no second iron banner after the supernova' cannot be tested without a first one."
+   },
+   {
+    "id": "massive-f5",
+    "kind": "F",
+    "title": "The 15-Sun preset's fate turns «white dwarf or supernova… (close call)» in its iron core after shedding a third of its mass",
+    "evidence": "Mass 12.0 Suns / 85.9 % (p045, silicon) → 10.9 / 80.3 % (p049, iron core) → 8.99 / 70.2 % (p055, close call appears) → 7.88 / 64.4 % (p060). The close call holds for 6 reads (19,473–20,598) and reverts to «supernova, then a neutron star» at the supernova (ev02a). Walk 3: from 9.10 Suns (p057) to p062.",
+    "detail": "This follows §1.9.5's ±10 % rule and M0-D253, but the preset card promises a supernova and the player watches the prediction waver just before it happens. The share line («64.4% of its cloud») is the only hint of why."
+   },
+   {
+    "id": "massive-f6",
+    "kind": "F",
+    "title": "The stage clock: thousands of years per second under «burning silicon», then «1 s ≈ 0.00 milliseconds» through the whole supernova",
+    "evidence": "Picture-read: p045 «19.8 hours», p046 «15.7 thousand years», p047 «29.1 thousand years», p048 «1.76 thousand years», all under «Supergiant: burning silicon», with the age going 12.0 → 12.4 → 12.5 million years. §1.10.4 gives si_burn 0.049 yr (18 days) at 15 Suns. Then «1 s ≈ 0.00 milliseconds» at all 27 Supernova reads ev02b–p087 (20,772–24,766). The age stands at 12.5 million years from 17,319 to 24,766 (7,450 steps), then jumps to 38.2 million at the first «Neutron star» read and runs to 2.03 billion years at the end. Walk 3: 8.3 thousand years under silicon (p049) and 0.00 ms through the supernova.",
+    "detail": "This may be as specified by [M0-D228]: the clock follows the raw stage under a held label, a non-fuel stage's φ saturates, and remnants add 10⁸ years per t.u. But a player reading «burning silicon» with a clock running 29 thousand years per second, then a supernova whose clock reads zero, would stumble. Whether D228 covers the silicon case is unclear from the record."
+   },
+   {
+    "id": "massive-f7",
+    "kind": "O",
+    "title": "A second object splits off the neutron star for about 800 steps; the star loses 1.19 Suns in one read",
+    "evidence": "p095 (25,809): 3.79 Suns / 48.6 %. p096 (25,920): 2.60 Suns / 41.9 %. The «Right-click a star to select it.» hint shows at p096–p103 (25,920–26,717) and is gone from p104. Nothing visible separates out in the world at zoom 1 (level-stretched crops of p095, p096, p100, p104 show only faint ejecta shells reaching the world edge). Walk 3: 3.84 → 2.63 Suns, hint at p096–p101.",
+    "detail": "The selected star stays the ringed neutron star. During exactly these reads Surface reads 10.0 K (massive-f1)."
+   },
+   {
+    "id": "massive-f8",
+    "kind": "O",
+    "title": "The «Supergiant» shrinks to a dot before exploding",
+    "evidence": "Bright (>50 % grey) diameter through the centre at zoom 1: 145 px at the drop, 121 (p010, main sequence), 133 (p030, «Supergiant: burning helium»), 127 (p040, oxygen), 97 (p045, silicon), 69 (p049, iron core), 35 (p053), 17 (p057), 12 (p060). The world around it fades to haze. Walk 3's p030/p045/p055 crops look the same.",
+    "detail": "Under every «Supergiant» label the star is drawn smaller than on its main sequence. At the supernova it is a 12-px dot."
+   },
+   {
+    "id": "massive-f9",
+    "kind": "O",
+    "title": "Stage labels lag the centre's make-up; no carbon or neon stage at any read",
+    "evidence": "p028 (10,516): «Main sequence: burning hydrogen» while the centre is 236 million K and holds Carbon 16.2 %. p029 (10,892): «Supergiant: burning helium» with Hydrogen 25.2 % in the centre. «Burning helium» holds to p039 (14,453) while the centre becomes «Oxygen 72.7% · Silicon 6.49% · Hydrogen 6.16%» at over 3.3 billion K (Oxygen 52–71 % from p036). It then goes straight to «burning oxygen» (14,781). Hydrogen reappears in the collapsing core: 4.88 % at p059, 16.8 % at p062 beside 38.9 % neutron matter. Walk 3: the same order (helium 11,114 → oxygen 14,860) and the same hydrogen fractions.",
+    "detail": "A player reading the label beside the inspector sees «burning helium» over an oxygen-silicon core at the temperature cap. Cause not measured."
+   },
+   {
+    "id": "massive-f10",
+    "kind": "O",
+    "title": "«Core collapse» is never displayed at any read",
+    "evidence": "p060 (20,598, sim 184.09) «Supergiant: iron core» → ev02a (20,741, sim 184.85) «Supernova». No read in between. Walk 3: p062 20,646 → ev02a 20,672, the same.",
+    "detail": "§1.9.3 shows core collapse at once (it is exempt from the 3-result rule), but here it lasted under 0.75 t.u. and fell between 10-s reads. With no iron banner either (massive-f4), the player gets no cue between «iron core» and «Supernova»."
+   }
+  ]
+ },
+ "read:ui": {
+  "checks": [
+   {
+    "id": "g1-c1a",
+    "item": "1. Painted cloud's mass under 0.001 Suns on the 1-s iron dab (x02), the quick hydrogen stroke (x03) and the slow one (x04): «Mass: under 0.001 Suns · 100% of its cloud», on one row",
+    "verdict": "holds",
+    "evidence": "x02_brush_iron_hold_1s (step 425, paused): the Star panel reads «Gas cloud / Mass: under 0.001 Suns · 100% of its cloud / Fate: failed star (too light to ignite) / Age: 0.00 milliseconds / Surface: 10.0 K / Core: 725 K» (x02_right_crop). The share part is unchanged and the fate is lower-case as in the contract; the OCR's «Failed star» capital is an OCR error. x03_quick_h_stroke and x04_slow_h_stroke show the same line. The line fits on one row: I measured its text from x 1471 to 1731 in all of x02, x03, x04, x05, x07, x09 and x11, and the panel ends at 1760, leaving about 29 px. Walk 3 x02 read «Mass: 0.00000000000000000161 Suns ·» and wrapped «100% of its cloud» onto a second row (walk3/images/x02_right_crop.png). The x02 dab is the only object at that moment, so that line is certainly its own. Note on the strokes: x03's «quick stroke» is five separate radius-8 dabs at x 600/650/700/750/800, y 600, each Σ 0.253 at its centre (the inspector at 700,600). x04's slow stroke is a beaded line of overlapping dabs about 12 px apart from x 592 to 800 at y 700, Σ 0.304 at 700,700. The driver's move sizes and dwell times for x03 and x04 are not in main.log."
+   },
+   {
+    "id": "g1-c1b",
+    "item": "1 (cont.). The 10-s dense dabs (x05 iron, x07 hydrogen): the mass line",
+    "verdict": "unclear",
+    "evidence": "x05_iron_10s and x07_h_10s show the same «Mass: under 0.001 Suns · 100% of its cloud» on one row (x 1471–1731). The cell inspector reads Iron 100% / Hydrogen 100%, 725 K, Density 12.0. That Σ is 10 × the 1-s dab's 1.20, so the brush adds Σ 1.2 per second held, as M0-D262 rules. But the Star panel is very likely not showing either dense dab (see g1-f1): after the iron dab was cooled to 10.0 K (x06) the panel still read «Core: 725 K». So the dense dabs' own mass reading was never seen. By paint accounting each dense dab is about 12 × 152 cell-equivalents ≈ 1,800 sandbox units."
+   },
+   {
+    "id": "g1-c2",
+    "item": "2. Dense cold dabs (iron at 1000,300 and hydrogen at 1000,550, Σ 12, cooled 2 s, then about 114 steps at ×1): inspector reads and the §2.7 hold",
+    "verdict": "holds",
+    "evidence": "Before play: x06_iron_cooled and x08_h_cooled read 10.0 K, Σ 12.0, speed 0.00 at each centre. After play, steps 425→539 and sim 190.066→191.298 (Δ 1.23 t.u.):\n- iron centre (x09_after_play_1000_300): Iron 100%, 10.1 K, Density 12.0, Speed 0.00 (Mach 0.00);\n- iron at +6 px (x09_after_play_1006_300): 43.9 K, Density 10.0, Speed 0.00. 10.0 is exactly the painted 12.0 × the M0-D270 fade at d=6, (8.5−6)/3 = 0.833, so the cell is intact and at rest;\n- hydrogen centre (x09_after_play_1000_550): 10.0 K, 12.0, Speed 0.00;\n- hydrogen at +6 px (x09_after_play_1006_550): 10.0 K, Density 5.07, Speed 1.07 cells per time unit (Mach 0.0847). It has lost about half its painted ~10.0 and is flowing out.\nBoth interiors are held at rest as §2.7 rules. Iron is held under m_ch_sb as M0-D273 now allows: the dab, about 1,800 sandbox units, is under 3,216.42. Before D273 iron was never held, and walk 3 had no such test.\nSurprises, filed separately:\n- the iron cell at 6 px warmed 10.0→43.9 K while held;\n- the hydrogen ring at 6 px is free while the iron one is held (g1-f4);\n- both dabs grew a ring hot to thousands of K (g1-f2).\nThe Heat-view colours (x10_view_F2) agree with the inspector at both probe cells: about 42 K against 43.9 K, and the map's 10-K colour against 10.0 K."
+   },
+   {
+    "id": "g1-c3",
+    "item": "3. The four views (x10_view_F2 Heat, F3 Element, F4 Density, F1 Glow): picture vs legend vs cursor read",
+    "verdict": "holds",
+    "evidence": "The pointer is at 1000,300 (dense iron centre) and the inspector reads Iron 100%, 10.1 K, 12.0, 0.00 in all four.\n- F2 Heat: title «Temperature»; ticks 10 K … 1 billion K; «Cursor: 10.1 K» with the white mark at the bar's left end (x≈440 = 10 K). Left panel shows From «10.0 K», To «10.0 billion K», «Fit to view», «Reset». The world's colours match the bar where they can be checked: dab cores at the 10-K end, the 725-K strokes mid-purple (about 700–860 K by colour). The end tick at 10 billion K has no label, as in walk 3; a right-aligned label would collide with «1 billion K», so this is the §4.12 overlap rule.\n- F3 Element: title «Elements»; ten swatches Hydrogen … Neutron matter. The world shows the iron dabs in the iron swatch's orange and the hydrogen in blue. No «Cursor:», and no controls under View, as §4.2 says for Element.\n- F4 Density: title «Density (sandbox units)»; ticks 1e-6 … 10,000; «Cursor: 12.0» with the mark at x≈1006 (10 at 1000, plus 80 px × log10 1.2 = 6.3 px). From «1.00e-6», To «10,000».\n- F1 Glow: «Temperature — colour and brightness», «Full brightness at 3,000 K» with the accent mark at x 660, «Cursor: 10.1 K» at the left end. The slider reads 3,000 K.\nEvery legend title and string matches the strings block."
+   },
+   {
+    "id": "g1-c4",
+    "item": "4. Three paused swipes, hydrogen brush 8 (x11_swipes_400_2000_4000, x11_swipes_crop) vs §1.12's «each frame the button is held adds ΔΣ = paint_sigma … inside the brush disk»",
+    "verdict": "holds",
+    "evidence": "Painted runs measured along each row of x11 (step 14, paused, 120 fps):\n- y=300 (about 365 px/s): one continuous band x 492–907 (centres 500→900), 15 px tall at x=700 (y 293–307), uniform brightness (grey 24–26 every 4 px), no beads.\n- y=400 (about 1,806 px/s): 22 dabs on a 10-px grid, centres about 510 … 890, in 16 separate runs. Gaps of 3–5 px, plus 15 px at 656→672 and 13 px at 778→792. Some dabs overlap in pairs (570+580, 640+650, 680+690, 710+720, 760+770, 860+870). Mean spacing 18 px, about 100 painted frames/s.\n- y=500 (about 3,302 px/s): 12 isolated dabs on a 20-px grid at 500, 540, 560, 600, 640, 680, 740, 760, 820, 840, 860, 900. Spacing 20–60 px, gaps 4–44 px (688→732 and 767→812). Mean 36 px, about 92 frames/s.\nEvery dab is 15–17 px wide, which is the radius-8 disc, and all have similar brightness (grey 19–22).\nThis is what §1.12 with [M0-D262] and [M0-D270] specifies: a disc of paint at each drawn frame's pointer position, scaled by that frame's share, and nothing joining successive positions. The strokes match the rule. The player impact is g1-f3.\nWalk 3 had only slow swipes (12-px moves every 30 ms, about 400 px/s, x25): a continuous beaded line, like walk 4's y=300."
+   },
+   {
+    "id": "g1-c5",
+    "item": "5a. Texts against the strings block, overlaps, layout",
+    "verdict": "holds",
+    "evidence": "x00–x11 match §4.1 word for word. Checked:\n- top bar: Pause/Play, Step, ×0.1 … ×100, Max, «Speed ×1» / «Paused» in accent, «Slow down for big events», «World edge:», «Leave for good», «Bounce back», «Clear world»;\n- left panel: Tools, Brush, Eraser, Heat, Cool, Brush size, Element, the nine elements, Drop a star with its three notes, View, Glow/Heat/Element/Density, «Full brightness at», From, To, Fit to view, Reset;\n- Star panel: «No star yet. Paint gas or drop a star.» (x00, x01), «Gas cloud», «Failed star: too light to ignite», «Fate: failed star (too light to ignite)», «Age: 0.00 milliseconds», «Age: 120 million years»;\n- inspector: «Empty space», «Iron 100%», «Temperature: 725 K», «Density: 0.253 (sandbox units)», «Speed: 1.07 cells per time unit (Mach 0.0847)»;\n- legends: as in g1-c3.\n«1 s ≈» is hidden while paused. The selected element (Iron in x01 and x02, Hydrogen otherwise) and the selected tool and view use accent. Nothing overlaps: the right panel's lines end at x ≤ 1733 inside 1760, and the legend's text row keeps the title, «Full brightness at 3,000 K» (x 659) and «Cursor: …» (x 1111, or 1152 in Density) apart."
+   },
+   {
+    "id": "g1-c6",
+    "item": "5b. The «Right-click a star to select it.» hint (star.select_hint: shown when there are several objects)",
+    "verdict": "holds",
+    "evidence": "- None with no object (x00, x01) or one object (x02: the iron dab alone).\n- Shown under «Core:» in text.secondary grey from x03 on, once the five quick hydrogen dabs joined the iron dab (x03–x10).\n- None in x11 (fresh game, three swipes), although the y=400 and y=500 swipes lie in 16 and 12 separate pieces. That fits §1.9.2's «an object lighter than 1 % of the Sun-like preset is a wisp, not listed», which would leave the y=300 band as the only listed object. A single-frame dab carries at most 6 shares, about Σ 0.12, roughly 18 sandbox units against the 1% line of about 33.5. The pieces' masses were not measured, so this part is NOT PROVEN (source only)."
+   },
+   {
+    "id": "g1-c7",
+    "item": "5c. The status line",
+    "verdict": "holds",
+    "evidence": "x00_boot: «NVIDIA GeForce RTX 5090 · 366 fps · 1 step per frame · 800 × 800 cells», singular as M0-D264 requires. Paused pictures read «… 0 steps per frame …». One exception: x09_after_play_1000_300, the first picture after the pause (top bar «Paused», step 539, the same step as the next three pictures), still reads «164 fps · 1 step per frame». The next picture 2 s later reads 0 (g1-f7)."
+   }
+  ],
+  "findings": [
+   {
+    "id": "g1-f1",
+    "kind": "D",
+    "title": "The Star panel does not follow the heaviest object: it stays on a ~900-K painted stroke beside two clouds about 3× heavier (PLAUSIBLE)",
+    "evidence": "- x06_iron_cooled (step 425, paused): the dense iron dab has Σ 12.0 at its centre against ≤ 1.20 for everything else, and was cooled to 10.0 K (inspector at 1000,300). The panel still reads «Core: 725 K» (x07, x08 the same). Walk 3 showed paused edits refreshing Core at once (TW3-W4: Heat → «Core: 87.1 million K»).\n- x09/x10 after 114 steps: the panel reads «Failed star: too light to ignite · Surface: 639 K · Core: 902 K», while the two dense dabs' centres read 10.1 K (iron) and 10.0 K (hydrogen).\n- Heat-view colours in x10_view_F2 against the legend bar: the only near-900-K matter is the slow hydrogen stroke (hottest about 860 K) and the quick dabs (about 700 K). The first iron dab's centre is about 4,700 K (g1-f5).\n- Masses: by paint accounting each dense dab is about 12 × 152 cell-equivalents ≈ 1,800 sandbox units. A Density-view colour sum gives 1,576 for the dense hydrogen dab against 611 for the slow stroke and 175 for the 1-s iron dab.\n- No right-click appears in the driver's notes.",
+    "detail": "§1.9.6: «The selected star is the object last right-clicked; by default, the heaviest object». §0.5 (contract line 631) restates the default selected star as the frame's heaviest object. After the 10-s dabs were painted, the panel kept reading a light 725/902-K cloud. So the dense dabs were never shown: their mass line (owed item 1) and stage are unread. I infer which object the panel shows from the Core value and Heat-view colours, not from a direct read, hence PLAUSIBLE. The selection may have moved once, from the 1-s iron dab to the slow stroke at x04 (the iron dab's centre is about 4,700 K, not 902 K), but did not move to the heavier dense dabs. Walk 3 never had two clouds of very different mass in one world."
+   },
+   {
+    "id": "g1-f2",
+    "kind": "F",
+    "title": "Cold dense paint grows a glowing ring at thousands of K within 114 steps",
+    "evidence": "Same dabs as g1-c2, painted to Σ 12.0, cooled to 10.0 K, then 114 steps (1.23 t.u.).\n- Glow: x09_after_play_1006_550 (pointer elsewhere) shows a one-cell cream ring round the iron dab, (255,221,180) at d=8 with (112,84,61) at d=9, inside a 10–44-K interior. Hydrogen: white (255,255,249) at d=7–8 and (243,195,146) at d=9, plus a faint halo.\n- Heat view x10_view_F2, row y=550 (hydrogen), colours matched to the legend bar: d=0–5 10–15 K, d=6 10 K (inspector 10.0 K), d=7 ≈ 8,000 K, d=8 ≈ 5,600 K, d=9 ≈ 3,600 K, d=10 ≈ 250 K, d=11 ≈ 20 K, then a halo rising to ≈ 500 K out to d=25 (x 975–1025), vacuum beyond.\n- Iron, row y=300: d=0 10 K, d=1–6 up to ≈ 50 K (inspector 43.9 K at d=6), d=7 10 K, d=8 ≈ 4,200 K.\n- Also in the scribe's x08_iron_ring_before_play → x09_iron_ring_glow and in x10_view_F1.",
+    "detail": "A player who paints cold gas sees a bright ring hotter than the Sun's surface around it. The temperatures are colour estimates (NOT PROVEN: no inspector read on a rim cell), though the map agreed with the inspector at the two probe cells. This looks like a cousin of M0-D269/D270's rim heating where dense gas meets vacuum. The 3-cell fade steps the edge 12 → 10 → 6 → 2. For comparison, walk 3 (TW3-W8, Σ 0.367 at 725 K, after 7 steps) had its rim at 767–769 K and the outermost cells at 400–505 K. The conditions differ: Σ 33× higher, 16× more steps, painted cold. The physics is as specified, but the result is plainly odd on screen."
+   },
+   {
+    "id": "g1-f3",
+    "kind": "F",
+    "title": "An ordinary quick swipe paints a dotted line, and a fast one isolated dots",
+    "evidence": "x11_swipes_400_2000_4000 and x11_swipes_crop, with the run measurements in g1-c4:\n- about 1,806 px/s: 16 separate runs with gaps up to 15 px;\n- about 3,302 px/s: 12 dots spaced 20–60 px, gaps up to 44 px;\n- only the 365-px/s swipe is continuous.\nIn the same pictures the game drew about 92–120 frames/s.",
+    "detail": "As §1.12 specifies with [M0-D262]: one disc per drawn frame at the pointer, nothing between frames. A mouse flick of about 2,000 px/s is a normal painting gesture, and it leaves beads. On a 60-Hz display the gaps would be about twice as wide. The total mass laid per second does not depend on swipe speed, but it lands in dots. Walk 3 never tested a fast swipe."
+   },
+   {
+    "id": "g1-f4",
+    "kind": "O",
+    "title": "At 6 px from centre, the hydrogen ring flows out while the iron ring stays held: a borderline cell",
+    "evidence": "x09_after_play_1006_300: iron at d=6 reads Σ 10.0, speed 0.00, 43.9 K. x09_after_play_1006_550: hydrogen at d=6 reads Σ 5.07, speed 1.07 (Mach 0.0847), 10.0 K. Both dabs read 12.0 at the centre before and after play; the fade gives d=6 = 12.0 × 0.833 = 10.0, which is exactly σ_hold.",
+    "detail": "The probe cell sits on the hold threshold (Σ ≥ 10). A painted Σ of 9.99 against 10.0 cannot be told apart at 3 significant digits. So these reads cannot show whether iron and hydrogen are treated differently; hydrogen's larger Y_e should, if anything, make its cold test easier to pass. Unclear. A probe at d=5 (fully inside the plateau) would settle it."
+   },
+   {
+    "id": "g1-f5",
+    "kind": "O",
+    "title": "The unheld 1-s iron dab collapses into a hot centre with a 10-K annulus",
+    "evidence": "x10_view_F2, row y=300 through the 1-s iron dab (Σ 1.20, painted at 725 K in x02), Heat colours matched to the legend: x 691–694 at the map's 10-K colour, x 695–705 a warm 11-px square, about 330 K at d=5 up to about 4,700 K at the centre. x10_view_F1 Glow shows a small bright point at 700,300. x10_view_F3 Element still shows the full ~19-px iron disc. The Density-view colour peak is about 5.8 against 1.2 painted.",
+    "detail": "This fits gravitational contraction in about one free-fall time (½√(8/1.2) ≈ 1.3 t.u. against the 1.23 t.u. played); Σ 1.2 is below σ_hold, so the dab is not held. Recorded because a dab painted at 725 K turns into a point that shines at thousands of K within about a second at ×1. Temperatures are colour estimates (NOT PROVEN)."
+   },
+   {
+    "id": "g1-f6",
+    "kind": "F",
+    "title": "A painted 725-K stroke reads «Failed star» 120 million years old after about one second of play, with the fate repeating the stage",
+    "evidence": "x09_* and x10_* (step 539, 1.23 t.u. after play): «Failed star: too light to ignite / Mass: under 0.001 Suns · 100% of its cloud / Fate: failed star (too light to ignite) / Age: 120 million years / Surface: 639 K / Core: 902 K». Before play (x02–x08) it read «Gas cloud», «Age: 0.00 milliseconds».",
+    "detail": "This is as specified: failed_star is a remnant stage in §1.10.4 (10⁸ years per t.u., so 1.2 t.u. gives 120 million years), and the fate line shows until the remnant has held for 10 t.u. (§1.9.5). Still, a player sees a brushstroke labelled a 120-million-year-old failed star, with the same words on two consecutive lines."
+   },
+   {
+    "id": "g1-f7",
+    "kind": "O",
+    "title": "The status line still reads «1 step per frame» in the first frame after a pause",
+    "evidence": "x09_after_play_1000_300 (09:47:51, top bar «Paused», step 539) reads «164 fps · 1 step per frame». x09_after_play_1006_300 2 s later, still at step 539, reads «0 steps per frame». The same happens at giant_final_paused (step 27,898, «Paused»).",
+    "detail": "The lag is under 2 s and cosmetic. Walk 3 has no paused picture with non-zero steps per frame."
+   },
+   {
+    "id": "g1-f8",
+    "kind": "F",
+    "title": "In the default Glow view, paint at 725 K is barely visible, and 10-K and 725-K paint look identical",
+    "evidence": "Glow at S = 3,000 K. The 725-K dense hydrogen dab draws RGB (26,32,48) in x07_h_10s; the same dab cooled to 10 K draws (25,32,48) in x08_h_cooled; the background is (5,7,13). The x11 strokes draw grey 19–26. The legend bar is flat (25,32,48) from 10 K to about 600 K.",
+    "detail": "As specified: Glow maps temperature, and paint_t = 725 K sits below the glow's onset. But a newcomer's first strokes are dark grey on black, and cooling them changes nothing visible. Walk 3's paint looked the same (x25)."
+   },
+   {
+    "id": "g1-f9",
+    "kind": "O",
+    "title": "The ~1,806-px/s swipe may have missed its press and release points (unclear)",
+    "evidence": "x11: the y=400 stroke's paint starts at x 502 and ends at 898 (dab centres 510 and 890). The y=300 and y=500 strokes span 492–907/908 (centres 500 and 900).",
+    "detail": "If the driver pressed at x 500 and released at x 900 for all three swipes, the y=400 swipe left no paint at either end, while [M0-D262] gives a press's first frame a share of 1. The driver's exact endpoints are not logged, so this is unclear and would need a repeat with logged endpoints."
+   },
+   {
+    "id": "g1-f10",
+    "kind": "O",
+    "title": "Paused, unstepped clouds read «Surface: 10.0 K» under «Core: 725 K», as in walk 3",
+    "evidence": "x02–x08: «Surface: 10.0 K · Core: 725 K» on 725-K paint. After play, x09 reads «Surface: 639 K».",
+    "detail": "Unchanged from walk 3 TW3-W5: M0-D261 declared that a new cloud's Surface reads 10.0 K until a step. Recorded only to confirm it still holds."
+   }
+  ]
+ },
+ "verify:giant": {
+  "verdicts": [
+   {
+    "id": "giant-c1",
+    "verdict": "confirmed",
+    "reason": "Rechecked in giant.tsv and main.log. The first reads all match: protostar 000_drop 99 (7.28); main sequence ev01a 772 (10.52), with the 09:45:36 poll at 671 showing banner None; helium p002 1424 (13.80) after p001 1082 on main sequence; oxygen p027 7031 (60.07) after p026 6812; silicon p029 7465 (63.13) after p028 7255; Supernova ev02a 8526 (69.09), with the poll at 8518 (69.05) showing None; Black hole ev02c 8599 (69.40) after ev02b 8558 Supernova; «Ending: black hole» p140 25352 (124.30) after p139 25162 «Fate». The gap is 124.30 - 69.40 = 54.9. Walk 3 rows: 785, 1421, 7034, 7583, 8530, 8635 (69.54), 25330 (124.22), a gap of 54.7. The largest gap between walks is 1.7 % (772 vs 785; 7465 vs 7583 is 1.6 %). The centre-cell readings at ev02a, ev02b and ev02c match. The stage column holds only Protostar, Main sequence, helium, oxygen, silicon, Supernova and Black hole. The driver logged «wall 29.6 min»; walk 3 logged 28.8 min."
+   },
+   {
+    "id": "giant-c2",
+    "verdict": "confirmed",
+    "reason": "Crops of ev02c, p034 and p140 show the stated lines exactly: ev02c «Mass: 33.6 Suns · 88.7% … Age: 15.0 million years · 1 s ≈ 5.98 million years»; p140 «15.9 Suns · 52.8% · Ending: black hole … 1 s ≈ 5.25 million years». From ev02c on, no main.log line has Surface or Core. Paused reads drop the rate line, as §4.6 says (hidden while paused). The inspector mass never decreases: 7.53, 8.76, 8.87 (probe_1_z1), 8.94, 9.32, then 10.8 at p046, 12.1 at p069-70, 13.0 at p101-2, 13.6 at p137-143 and 13.8 from p151 (27387). Walk 3 went 8.59 to 13.8. The end_fix grid has «Black hole · 13.8 Suns» at exactly the 13 cells listed. (+1,-2) reads 18,500 K, density 0.00864, Mach 11.3. probe_1 has 8 hole reads at the 8 grid places given, the same places as the end probe."
+   },
+   {
+    "id": "giant-c3",
+    "verdict": "confirmed",
+    "reason": "Over the TSV's 168 rows plus 3 end_fix lines, mass and share never rise and the age never steps back. The Core sequence is exact from p002 to p022: over 3.3 bn, 2.64 bn, 38.2 M, 5.43 M, 1.64 M, 1.24 M, 2.34 M, 17.2 M, 175 M, 2.72 bn, 30.6 M, 28.4 M, over 3.3 bn, 3.07 bn, 34.4 M, 461 M, 3.19 bn, 86.2 M, over 3.3 bn, 2.43 bn, 2.27 bn. Core stays over 3.3 bn from p023 to ev02a. Crops confirm p002 (H 70.4%, O 27.6%, He 1.69% at over 3.3 bn K), p007 (1.24 million K) and ev02b (Core 10.0 K over a Neutron 55.8% / Iron 32.6% / Hydrogen 11.0% cell at 10.0 K, density 748). The rates and age stalls match main.log and the pictures. Two corrections. Walk 3's last read (giant_final, 27526) is 15.6 Suns · 52.4%, not 15.7; 15.7 was its hover read a few seconds earlier. Core and cell temperature agree within about 4 % but not exactly (2.64 vs 2.66 bn; 1.64 vs 1.71 M). The «fails» rests on physically absurd centre values; the readout does report the sim faithfully."
+   },
+   {
+    "id": "giant-c4",
+    "verdict": "confirmed",
+    "reason": "Pixels match the core of the claim. At zoom 1 (end_fix_z1 and final) the plus of 5,7,13 sits at 839-841,444 and 840,443/445, with diagonals 27-28,33,46-47. Gas two cells out reads 43,51,71. The brush outline is at x 831/849 (r ≈ 9) and the orange ring at 825/855 (r 15). The haze reads 17,21,31 at ±200 px. At zoom 8 the vacuum plus spans x 832-855 and y 436-459, i.e. 24 px. The diagonals read 28,33,47 and (±2,0)/(0,±2) read 29,35,50. The ring centre is (843.5, 447.5) with radius about 14.5. ev02c, p034 and probe_1_z1 centres are 96-97,113-114,161 in a white blob, and p035 is 87,102,145. Walk 3's hole_z8 row is pixel-identical in layout. Corrections: (a) at zoom 8 the white brush outline is at x 775 and 912, radius ≈ 68.5 px, not ~50; (b) the centre is already #05070D at p044 (10358), not first at p045; (c) probe_1_z8_view is 7 px per cell (the plus is 21 px across), not zoom 4."
+   },
+   {
+    "id": "giant-c5",
+    "verdict": "confirmed",
+    "reason": "Top-bar crops show «Slowed down: hydrogen ignition — press + to speed up again» with «Speed ×1» (ev01a), and «Slowed down: supernova — press + to speed up again» with «Speed ×0.1» (ev02a, still at ev02c and p034). The banners' left edges are at about 553 and 586. The drive log has 775 polls: 3 at 554, 4 at 587 and 768 None. All 599 polls after step 8646 read None, the last at 27866. The 8518 to 8526 gap is real. Per M0-D252 a supernova replaces the iron-breakup banner, and the supernova stage needs core_collapse (an N_Fe rate, which sets the latch). So an iron banner shown for less than a second in that gap cannot be excluded, as the caveat says. M0-D265 (once per star) fits no banner change at sink formation."
+   },
+   {
+    "id": "giant-f1",
+    "verdict": "unclear",
+    "reason": "The facts are exact. In end_fix, the 8 non-vacuum hole cells read «Black hole · 13.8 Suns» with legend Cursor values of 19,200 / 12,700 / 12,500 / 21,100 / 21,300 / 12,400 / 12,600 / 22,100 K, and the 5 vacuum cells show no Cursor. probe_1 shows 13.2 / 13.3 / 13.2 / 5.81 / 13.1 million K. This is OCR only: the end pictures have the pointer on the vacuum centre and no Cursor label. The kind D is not settled by the contract. §4.2 says the legend shows «the hovered cell's value … with the inspector's temperature … none over vacuum». M0-D264 defines that phrase as the inspector's capped format. M0-D267 changes only the inspector and the Star panel and says «every other cell reads as before»; it never mentions the legend. The contract therefore does not clearly forbid a temperature over a hole's gas cells, so this reads as F friction (two readings of one cell) more than a D."
+   },
+   {
+    "id": "giant-f2",
+    "verdict": "confirmed",
+    "reason": "Polls: 8551 (69.2023, 09:51:53) to 8646 (69.5927, 09:52:00) gives 0.390 t.u. in about 7 s, i.e. ×0.056. Poll fps were 43/32/32/34, and ev02b read 46. Crops show «Speed ×0.1» without «(running …)» in ev02a, ev02c and p034, and the p034 picture reads «1 s ≈ 5.59 million years». §1.8.3 owes rung/f_target per frame, and §1.8.4 shows «running ×» only when N_max binds. So this is as specified, and F is the right kind. Walk 3's ev02c/p036 read 5.57 / 5.09 million years at ×0.1 (8635, 8652)."
+   },
+   {
+    "id": "giant-f3",
+    "verdict": "refuted",
+    "reason": "The zoom-8 pixels (end_fix_z8_view and end_fix_z8 are identical) do not show the ring crossing the drawn hole. The black plus spans x 832-855 on row 444 and y 436-459 on column 843, so its arm tips are about 12 px from the centre (843.5, 447.5). The orange stroke peaks at x 829/858 and y 432/462, r ≈ 14.5, with 1-2 px of gas between the arm tips and the stroke. The ring encircles the visible hole snugly and does not cover it. It only crosses the 8 gas-drawn cells the inspector names Black hole, e.g. orange at x 833-835 on row 436 inside cell (-1,-1). The white brush outline is at r ≈ 68.5 px (x 775/912), not ~50. What holds: the named 13-cell hole reaches past the ring, and at zoom 1 the ring is about 15 cells out. Walk 3's hole_z8 has the same layout."
+   },
+   {
+    "id": "giant-f4",
+    "verdict": "confirmed",
+    "reason": "end_fix: 13 cells are named Black hole. Only centre and ±1 on the axes are drawn as 5,7,13. The other 8 hold gas, with legend values of 12,400-22,100 K. ev02c, p034 and probe_1 show a slate-blue plus in a white blob, and the O kind is apt (consistent with M0-D267). Minor corrections: the 8 hole-gas cells are drawn 28,33,47 to 29,35,50 (38,45,63 is the colour of the non-hole (±1,±2) cells); p035's centre is 87,102,145, not 96,113,161; and #05070D first appears at p044 (10358), not p045 (p043 reads 8,10,18)."
+   },
+   {
+    "id": "giant-f5",
+    "verdict": "confirmed",
+    "reason": "World crops of p033, ev02a, ev02b and ev02c show the same large glowing disc. The bright centre shrinks and the ring appears, with no ejecta or flash. Mass reads 34.0, 33.7, 33.7, 33.6 Suns. Walk 3's p035, ev02a, ev02b and ev02c crops look the same."
+   },
+   {
+    "id": "giant-f6",
+    "verdict": "confirmed",
+    "reason": "Under silicon (p029 7465 to p033 8312) the age goes 5.76 to 7.00 million years, with rates 19.6 hours, then 17.6, 30.8, 38.6 and 38.7 thousand years. The §1.10.4 table gives si_burn as 0.0137 years (5 d) at 25 Suns and above. M0-D228's clock follows the raw burning stage that the ladder holds the display above, so F is reasonable. Nit: the age shows 1.54 million on 5 reads (p004-p008, 1919-2950). The 38-140 years rates are p005-p008; p004 reads 1.03 thousand. 140 years/s × 10 s does not move a 3-digit age, so the readout matches its rate. Walk 3: 5.76 to 7.28 million under silicon, and 1.53 million on p005-p009."
+   },
+   {
+    "id": "giant-f7",
+    "verdict": "confirmed",
+    "reason": "p001: main sequence, 57.6 thousand years, Core 144 million K. p002 crop: helium, 1.08 million years, cell H 70.4% / O 27.6% / He 1.69% at over 3.3 bn K. The he_core row sits above main_sequence in §1.9.3, and the main_sequence τ at 25 Suns and above is 1e7 years. Walk 3's p003: 1.07 million years, H 70.5% / O 27.5%. Nit: p004's cell is 38.5 million K (H 64.5 / O 29.0 / He 5.77). The 1.24-17.0 million K range covers p005-p009."
+   },
+   {
+    "id": "giant-f8",
+    "verdict": "confirmed",
+    "reason": "Both artefacts are real, and the mapping numbers are exact. end(-1,-1) = fix(-2,-2) at 8,390 K / 0.00672; end(+1,-1) = fix(+1,-2) at 18,500 / 0.00864; end(0,-2) = fix(0,-3) at 19,000 / 0.0101; end(-2,0) = fix(-3,0) at 20,400 / 0.0103; end(+3,0) = fix(+3,0) at 20,400 / 0.0105. Further pairs agree too, e.g. end(-1,+1) = fix(-2,+1) and end(+2,-1) = fix(+2,-2). Corrections: (a) the TSV drops the first character after «1s» on every row, not only where OCR merged: drop 616 → «16 years», p029 19.6 hours → «9.6 hours». ev02c's OCR was not merged («1s 5.98») and still became «.98». The field is blank where OCR merged: p034 «155.59», p028 «15% 3.86». Those main.log lines are garbled, though the pictures are correct. (b) The probe «z8» pictures are 7 px per cell, not zoom 4: the plus arm is 7 px and the plus is 21 px across (x 833-853). With 8 px grid steps that gives exactly the observed +1/+2/+3 → +1/+2/+3 and -1/-2 → -2/-3."
+   }
+  ]
+ },
+ "verify:massive": {
+  "verdicts": [
+   {
+    "id": "massive-c1",
+    "verdict": "confirmed",
+    "reason": "massive.tsv and the stage lines cropped from 000_drop, ev01a, p028/p029, p039/p040, p044/p045, p048/p049, p060, ev02a, p087/p088 and p105/p106 show the claimed sequence exactly: protostar 106 → main sequence 690 (sim 10.69) → helium 10,892 → oxygen 14,781 → silicon 16,355 → iron core 17,628 → Supernova 20,741 (184.85) → Neutron star 24,901 (205.11; p087 at 24,766/204.44 still reads Supernova) → Ending at 27,065 (215.35; p105 still reads Fate). Walk 3 matches: 11,114 / 14,860 / 16,191 / 17,453 / 20,672 / 24,790 (204.22) / 26,897 (214.30). The percentage gaps are right. Centre infall is 0.221 / 0.944 / 1.51, centre neutron matter 18.5 % at ev02b and 61.0 % from p079, and the mass is 7.67 / 4.24 / 2.62. The density chain uses the reads it names, but it is a selection rather than a steady rise: ev02c 350, p061 334 and p065 591 dip below the read before."
+   },
+   {
+    "id": "massive-c2",
+    "verdict": "confirmed",
+    "reason": "The drive log has 602 polls: banner_left=554 at 774/884/1,019, 587 at 20,759/20,789/20,828, and None in all 596 others (294 of 294 from 20,891 to 29,111). main.log has only the ignition and supernova banner texts, and walk 3's has the same two. Poll 20,721 (09:56:49) has no banner and ev02a (09:56:51) shows the supernova banner at Speed ×0.1 (top-bar crop). p061 (09:56:59, one second after the 09:56:58 press) still shows ×0.1 and the banner. Centre neutron matter is first seen at ev02b (20,772, 18.5 %); walk 3 already had 15.9 % at its ev02a. Two numbers are off. There are 60 running reads from p062 to final, not 59, because probe_1_z1 at ×0.063 also counts. The lowest rung read is ×0.047 (p097, read from the picture), so the range is ×0.047–×0.088, not ×0.05–×0.088. The verdict is unaffected."
+   },
+   {
+    "id": "massive-c3",
+    "verdict": "confirmed",
+    "reason": "The p055 and p060 crops show «Fate: white dwarf or supernova, then a neutron star (close call)» wrapped to two lines at 8.99 Suns / 70.2 % and 7.88 / 64.4 %. p054 (9.30 / 71.9 %) shows plain supernova, and the tsv has the close call at p055–p060. From ev02a «supernova, then a neutron star» returns, through p105 (2.59 Suns) under Neutron star, and «Ending: neutron star» shows from p106 and in every paused end read. This fits fate.close_call / fate.supernova / ending.neutron_star and M0-D253: under the supernova the line names the ending the supernova leaves, and a white dwarf in the prediction is read as the supernova. Walk 3's close call runs from p057 (9.10 Suns) to p062, as claimed."
+   },
+   {
+    "id": "massive-c4",
+    "verdict": "confirmed",
+    "reason": "These hold: the end panel (paused, 29,127) reads Surface 10.0 K / Core 5,410 K; massive_final reads «1 s ≈ 4.10 million years · Surface 21,700 K · Core 5,390 K»; the centre mix stays 61.0/14.6/11.9 at speed 0.00 from p079; ring cells hold about 47 % neutron matter; the pixel 160 px out is (17,21,30); the orange ring has a 14–15 px radius; probe_1_z8_view has black cells at the blob's centre; walk 3 reads 8,930 K → 65.5 million → 83.1 million K. Corrections: (1) The 'three densest cells are the coldest' claim is wrong. The densest cells are 772, 635 and 465, and the 465 cell, (+1,0), reads 43.3 million K. The two densest cells are the two coldest; the third-coldest (24,900 K) is the fourth-densest (414). (2) The rim cells are not 94,000 K – 19.8 million K: (+2,−1) reads 63.9 million, (+1,+2) 152 million and (−1,+2) 693 million. (3) In probe_1_z8_view a cell is about 7 px wide, neither 4 nor 8 (centre x 840–846, neighbour 847–853). The probe's (+1,0) 3,790 K, (0,+1) 10,100 K and (+1,+1) 10.1 K reads match the colours of the centre's immediate neighbours (peach, white-blue, black), so that grid is 1 cell apart. The 10.1 K cell (density 305) is therefore the adjacent diagonal, not 2 cells away. (4) At zoom 1 the speck is about 6 px across (838–843 bright on row 444), not 4–5. (5) The core is not colder than the surface for the whole stage: in the 13 reads where Surface shows 10.0 K the core reads warmer. The 'fails' verdict, which rests on the core reading colder than the surface and the densest cells being the coldest, stands."
+   },
+   {
+    "id": "massive-c5",
+    "verdict": "confirmed",
+    "reason": "These hold: the age never goes back across all 134 rows (checked by script); it stays at 12.0 million years over p037–p046 and 12.5 million over p048–p087; the mass dips and rises are as stated, including −1.19 Suns from p095 to p096; Surface reads 10.0 K in 18 rows at the steps listed (the pictures for ev01b, p002, p005, p006, p067, p096, p103 and p107 were checked); the core sequence after the supernova matches the tsv; the silicon rates are 19.8 hours, 15.7, 29.1 and 1.76 thousand years (picture-read). Numeric slips: (1) the iron-core rate runs 2.53–8.65 minutes, since p058 reads 2.53; (2) 29 Supernova reads show 0.00 ms (ev02b–p087), not 27 (30 Supernova reads in all, and ev02a reads 2.28 minutes); (3) the neutron-star rate runs 3.94–8.39 million years, not 3.94–6.48 (p117 8.39, p111 7.07, p116 6.73, p108 6.66, read from the pictures); (4) the reads next to the four main-sequence 10.0 K reads are 5,690–8,480 K, not up to 9,310; (5) the early main-sequence rate is 1.44–8.30 thousand years per second (ev01a–p006), so 'tens of thousands' holds only later; (6) walk 3's tsv has 12 Surface 10.0 K rows, not 11. The verdict is unaffected."
+   },
+   {
+    "id": "massive-f1",
+    "verdict": "confirmed",
+    "reason": "The 18 rows reading Surface 10.0 K are confirmed, with the pictures checked. The select hint («Right-click a star to select it.») shows at exactly p096–p103, the same eight reads that show 10.0 K. Walk 3's hint shows at p096–p101, and those reads also show 10.0 K. Core reads 29.5–69.6 million K at the four main-sequence reads. The D stands: §1.10.3 gives 10 K only when T_eff is under 10 K. Pausing alone does not explain the paused end reads either: the paused probe_1 reads (24,918) kept Surface 6,700 K, while every paused end and end_fix read shows 10.0 K. One correction: the reads next to the main-sequence ones are 5,690–8,480 K, not up to 9,310 K."
+   },
+   {
+    "id": "massive-f2",
+    "verdict": "confirmed",
+    "reason": "The core and centre-cell reads are as claimed: 10.0 K at ev02b (density 359, 18.5 %, 1.51 cells/t.u.), 10.1/10.3 K at p078/p079 (density 772, speed 0.00), 37.8 K at p080, 242 K at p088, 1,240 K at p104 and 5,410 K at the end. The centre pixel at 840,444 stays in the haze colours (33–42, 41–45, 61–66) at every sampled read from p078 to p104, about 3,350 steps; it reads (58,53,60) at p106 and (141,109,83) at p112, then grows brighter, from peach (231,188,144) at p114 to white at final. The zoom-1 crops show a dark pixel inside the blue speck, and probe_1_z8_view shows black cells. The D is defensible because §2.7 (contract line 2559) says the hold keeps the remnant core «degenerate and warm instead of P4 pumping it to T_floor». Walk 3 filed this family as F (TW3-W15). Corrections: the three densest end cells are 772, 635 and 465 (the 465 cell reads 43.3 million K), not 772, 635 and 414; and Surface over p104–p119 includes p107 at 10.0 K, not only 17,800–26,600 K."
+   },
+   {
+    "id": "massive-f3",
+    "verdict": "confirmed",
+    "reason": "The masked world maxima reproduce exactly: 0.140 (p060), 0.137 (ev02a), 0.137 (ev02b), 0.136 (ev02c), 0.133 (p062), 0.121 (p066). Walk 3's ev02a–c give 0.137 / 0.137 / 0.137, and its p062 also 0.137. The pixel 160 px out reads (28,34,49) → (27,33,49) → (27,33,48). My unmasked RGB world mean is 0.137 / 0.138 / 0.138 / 0.134, slightly different from the claimed figures, but it shows no rise either. The world montage of p060 and ev02a–c shows no flash, only the ring and dot. On the kind: contract line 2335 literally says «a supernova flashes (B12)», so the contract does not allow this and the D stands. The D rests on a descriptive clause, though: B12 in the interview asks only for 'a soft glow around hot, bright matter', and M0-D157's emissivity draws thin gas faint. A flash inside the under-2-s gap is not ruled out, as the finding says."
+   },
+   {
+    "id": "massive-f4",
+    "verdict": "confirmed",
+    "reason": "The drive log has only 554 or 587 or None across all 602 polls, and main.log has only the two banner texts. The ×0.1 cut falls between poll 20,721 (fps 16, no banner) and ev02a 20,741 (×0.1, supernova banner). Neutron matter is in the centre from 20,772. Walk 3's record also has no iron banner (TW3-W10 in its journal). Under §1.8.5 and M0-D252 the supernova banner replaces an iron banner that is still showing, so a short-lived iron banner cannot be ruled out. O is the right kind."
+   },
+   {
+    "id": "massive-f5",
+    "verdict": "confirmed",
+    "reason": "The mass and share reads match: p045 12.0/85.9 %, p049 10.9/80.3 %, p055 8.99/70.2 %, p060 7.88/64.4 %. The close call shows at p055–p060 (19,473–20,598) and reverts at ev02a. In 000_drop's left panel the preset card reads «Massive star — 15 Suns · ends in a supernova». The rule is as specified (§1.9.5's ±10 % rule and M0-D253), so F fits. Walk 3's close call runs from 9.10 Suns (p057) to p062."
+   },
+   {
+    "id": "massive-f6",
+    "verdict": "confirmed",
+    "reason": "Rates read from the pictures: p045 19.8 hours, p046 15.7 thousand, p047 29.1 thousand, p048 1.76 thousand years; the age goes 12.0 → 12.0 → 12.4 → 12.5 million. The contract (§1.10.4) gives si_burn 0.049 yr (18 days). The age stays at 12.5 million from 17,319 to 24,766 (7,447 steps), then reads 38.2 million at p088 and 2.03 billion at the end, consistent with 10⁸ years per t.u. over about 20 t.u. Walk 3's p049 reads 8.3 thousand years. Correction: the 0.00 ms rate shows at 29 Supernova reads (ev02b–p087), not 27. F fits."
+   },
+   {
+    "id": "massive-f7",
+    "verdict": "confirmed",
+    "reason": "p095 reads 3.79 Suns / 48.6 % and p096 reads 2.60 / 41.9 %. In main.log the select hint is found at exactly p096–p103 and is gone from p104. Level-stretched crops of the p095 and p096 worlds show only faint concentric shells and nothing separating out. The panel stays on the ringed neutron star. Walk 3 goes from 3.84 to 2.63 Suns, with the hint at p096–p101. Surface reads 10.0 K at exactly p096–p103."
+   },
+   {
+    "id": "massive-f8",
+    "verdict": "confirmed",
+    "reason": "I measured the bright (>50 % grey) diameter on the row through the centre: 145 at the drop, 121 at p010, 133 at p030, 127 at p040, 97 at p045, 69 at p049, 35 at p053, all exact. I get 15 at p057 and about 11 at p060 (a dark pixel at 841,444), close to the claimed 17 and 12. The title, a shrink to a dot before the supernova, holds. One sentence of the detail is refuted by the finding's own numbers: the star is not smaller under every «Supergiant» label than on its main sequence. Under «burning helium» it measures 133–143 px (p029 133, p033 143, p036 139), wider than the main sequence's 121–131 (p005–p028), and p040 (oxygen) at 127 is still wider than p010 at 121. The shrink starts under «burning silicon» (97 px)."
+   },
+   {
+    "id": "massive-f9",
+    "verdict": "confirmed",
+    "reason": "From the tsv cell column: at p028 (Main sequence) the centre is 236 million K with Carbon 16.2 %. At p029 (burning helium) it holds Hydrogen 25.2 %. «Burning helium» lasts to p039, where the centre is Oxygen 72.7 % · Silicon 6.49 % · Hydrogen 6.16 % at over 3.3 billion K (Oxygen 52.2–72.7 % from p036). The next stage is oxygen at p040, with no carbon or neon read. Hydrogen reads 4.88 % at p059 and 16.8 % beside 38.9 % neutron matter at p062. Walk 3 has the same order and similar hydrogen fractions (8.21 % at p061, 13.7 % at p062, 15.0 % at ev02b)."
+   },
+   {
+    "id": "massive-f10",
+    "verdict": "confirmed",
+    "reason": "p060 (20,598, sim 184.09) reads «Supergiant: iron core» and ev02a (20,741, sim 184.85) reads «Supernova». No read falls in between and none shows «Core collapse». §1.9.3 exempts core collapse and supernova from the 3-result rule. Walk 3 likewise has p062 (20,646) iron core → ev02a (20,672) Supernova. O fits."
+   }
+  ]
+ },
+ "verify:ui": {
+  "verdicts": [
+   {
+    "id": "g1-c1a",
+    "verdict": "confirmed",
+    "reason": "Re-read and it matches. x02_brush_iron_hold_1s (step 425, paused) shows «Gas cloud / Mass: under 0.001 Suns · 100% of its cloud / Fate: failed star (too light to ignite) / Age: 0.00 milliseconds / Surface: 10.0 K / Core: 725 K», with the fate in lower case. The Mass row's ink runs from x 1471 to 1731 (trimmed at y 101–118) in x02, x03, x04, x05, x07, x09_after_play_1000_300 and x11. This matches §4.12 and units.suns_under. Walk 3's x02_right_crop does read «0.00000000000000000161 Suns ·» with «100% of its cloud» wrapped onto a second row. x03 shows five dabs centred at x 600/650/700/750/800, y 600, with the pointer at 700,600. x04 shows a beaded line at y 700 from about x 593 to 800, beads about 12 px apart, and Σ 0.304 at 700,700. One limit: Σ 0.253 was read only at 700,600, so «each Σ 0.253» is an extrapolation to the other four dabs."
+   },
+   {
+    "id": "g1-c1b",
+    "verdict": "confirmed",
+    "reason": "x05 and x07 show the same one-row line (x 1471–1731), and the inspector reads Iron/Hydrogen 100%, 725 K, Density 12.0. The x06 and x08 panels keep «Core: 725 K» after the inspector reads 10.0 K at the cooled centres. 'Unclear' is a fair verdict. One addition: §1.10.1's log-log segment below M_ign, with assets/calibration.json's m_ign_sb 2,636.3 and m_ch_sb 3,216.4 (slope 14.5), maps a ~1,840-unit dab to about 0.0004–0.0005 Suns. So the dense dabs would also read «under 0.001 Suns», and the unseen line should be the same text. The same slope maps walk 3's 1.61e-18 Suns back to about 187 units, which matches Σ 1.2 × ~156 cells."
+   },
+   {
+    "id": "g1-c2",
+    "verdict": "confirmed",
+    "reason": "Every number checks out. Steps 425→539 and sim 190.066→191.298 (Δ 1.23). x06 and x08 read 10.0 K and 12.0 at the centres. x09 reads:\n- 1000,300: Iron 100%, 10.1 K, 12.0, speed 0.00;\n- 1006,300: 43.9 K, 10.0, speed 0.00;\n- 1000,550: 10.0 K, 12.0, speed 0.00;\n- 1006,550: 10.0 K, 5.07, speed 1.07 (Mach 0.0847).\nThe D270 fade at d=6 is (8.5−6)/3 = 0.833, and 12 × 0.833 = 10.0. The Heat-view colour at iron d=6 falls in the ~39–42 K bin, and hydrogen d=6 sits at the 10-K colour. Caveat: the UI has no 'held' readout, and a centre's zero speed is expected by symmetry anyway. The strongest evidence of the hold is iron d=6 at rest with Σ intact while hydrogen d=6 flows. The hydrogen interior is inferred from its intact plateau: in the Density view, d=0–5 stay in the 12-bin after play. Consistent with §2.7 and [M0-D273], but inferred rather than read."
+   },
+   {
+    "id": "g1-c3",
+    "verdict": "confirmed",
+    "reason": "All four views were re-read.\n- F2: «Temperature»; ticks at x 440, 529 … 1151; no label at 1240, which §4.12 [M0-R12] allows (a label that would overlap its left neighbour is left out); «Cursor: 10.1 K» with the mark at x 440; From «10.0 K», To «10.0 billion K», Fit to view, Reset. Stroke colours match about 450–930 K and the quick dab centres about 737 K.\n- F3: «Elements» with ten swatches; iron orange, hydrogen blue; no Cursor and no View controls.\n- F4: «Density (sandbox units)»; ticks 80 px per decade from 1e-6 at 440 to 10,000 at 1240; the mark centred at x 1006 (1000 + 80·log10 1.2 = 6.3); «Cursor: 12.0»; From «1.00e-6», To «10,000».\n- F1: «Full brightness at 3,000 K» with the accent mark at 660 (440 + 88.9·log10 300); «Cursor: 10.1 K»; the slider reads 3,000 K."
+   },
+   {
+    "id": "g1-c4",
+    "verdict": "confirmed",
+    "reason": "Run-length scan of x11 (step 14, paused, 120 fps):\n- y=300: one run, x 492–908; at x=700 the paint spans y 293–307.\n- y=400: 16 runs; dabs on a 10-px grid with centres 510…890 (22 dabs); gaps of 2–3 px plus 14 px (658–671) and 13 px (779–791); overlapping pairs at 570/580, 640/650, 680/690, 710/720, 760/770 and 860/870.\n- y=500: 12 runs with centres 500, 540, 560, 600, 640, 680, 740, 760, 820, 840, ~859, 900; gaps up to 43 px.\nRuns are 17 px wide, and the red channel reads 19–22. This fits §1.12, [M0-D262] and [M0-D270]: one disc per frame, nothing in between. Small corrections: the record gives only nominal speeds (main.log 09:49:48: 2 px/5 ms ≈ 400, 10 px/5 ms ≈ 2,000, 20 px/5 ms ≈ 4,000 px/s). The claimed 365, 1,806 and 3,302 px/s, and the frames/s derived from them, are not in the record; with the nominal speeds both fast rows give about 111 frames/s. The smallest gap is 2 px (848→851), not 3–4. Walk 3 x25 did use 12-px moves every 30 ms (main.log 18:43:07)."
+   },
+   {
+    "id": "g1-c5",
+    "verdict": "confirmed",
+    "reason": "The texts match §4.1: top bar, left panel, preset notes, Star lines, inspector lines and legend titles. «1 s ≈» is absent in every paused picture. Legend text positions are confirmed: Full brightness at x ~659; Cursor at 1111, or 1152 in Density. Nothing overlaps. Three details in the evidence are wrong, though none changes the verdict:\n- Right panel width: lines do not all end at x ≤ 1733. In x09_after_play_1006_550 the line «Speed: 1.07 cells per time unit (Mach 0.0847)» reaches x 1747, still on one row inside 1760.\n- Element selection: Iron is also the selected element in x05 and x06, not only in x01 and x02.\n- Accent colour: «Speed ×1» in x00 is drawn in text.primary (230,234,242), not accent. Only «Paused» is accent (242,179,61), which is what [M0-V12] specifies."
+   },
+   {
+    "id": "g1-c6",
+    "verdict": "confirmed",
+    "reason": "The hint is absent in x00, x01 (No star yet) and x02 (one dab). «Right-click a star to select it.» appears in grey under Core from x03 through x10. It is absent in x11: the right panel shows Gas cloud … Core 725 K, then Cell / Empty space, with no hint line. This matches §4.6's 'several objects' rule. The wisp argument is arithmetic only (share ≤ 6 × 0.02 = Σ 0.12, × ~153 cells ≈ 18). The 1% line is about 31 (preset_mass_sb.sun 3,136.7; the contract's line 523 gives ≈ 3,118), not 33.5 (§2.1's nominal 3,351), which does not change the conclusion. Correctly labelled NOT PROVEN."
+   },
+   {
+    "id": "g1-c7",
+    "verdict": "confirmed",
+    "reason": "x00 status reads «NVIDIA GeForce RTX 5090 · 366 fps · 1 step per frame · 800 × 800 cells», singular. Paused g1 pictures read «0 steps per frame». The one exception is x09_after_play_1000_300 (top bar «Play … Paused», step 539): «164 fps · 1 step per frame». The next picture, x09_after_play_1006_300, reads 0."
+   },
+   {
+    "id": "g1-f1",
+    "verdict": "confirmed",
+    "reason": "Supported as a plausible D against §1.9.6 ('by default, the heaviest object'). [M0-D95] at line 631 confirms the default is the frame's heaviest object, and the contract has no rule making the default selection stick.\n- Paused refresh works: M0-D261 and walk 3's TW3-W4 show «Core: 87.1 million K» at once after a paused Heat.\n- Before play: after the dense iron dab was cooled to 10.0 K (x06), the panel still read «Core: 725 K», and the same after the dense hydrogen dab was cooled (x08).\n- After play: the panel reads «Failed star · Surface 639 K · Core 902 K», while the dense dabs' centres read 10.1 and 10.0 K.\n- Heat-view colours: the slow stroke's bead peaks are about 861–930 K, so the claim's 'hottest about 860 K' is slightly low. The 1-s iron dab's centre is about 4,300 K and the quick dabs' about 737 K.\n- Density-view sums: slow stroke 611 and 1-s iron dab 175, matching the claim exactly. Dense hydrogen dab 1,694 in my 81×81 box against the claimed 1,576. Either way it is 2.6–2.8× the slow stroke.\nNo right-click is noted. Which object is shown is inferred, so PLAUSIBLE is the right label."
+   },
+   {
+    "id": "g1-f2",
+    "verdict": "confirmed",
+    "reason": "Glow, x09_after_play_1006_550, iron row y=300: d=±8 (255,221,180), d=±9 (112,84,61), interior (35–38,41–43,55–57). Glow, x09_after_play_1000_300, hydrogen row y=550 (pointer on the iron): d=7 (249–250,253–254,255), d=8 (255,255,249), d=9 (242–243,195,146), then a faint halo.\nHeat view x10_view_F2, my colour match:\n- Hydrogen: d=0–5 10–15 K, d=6 10 K, d=7 ~7,600, d=8 ~5,600, d=9 ~3,400, d=10 ~255, d=11 ~18, then a halo rising to ~526 K out to d=25.\n- Iron: d=1–6 up to 55 K, d=7 10 K, d=8 ~4,000 K. The pointer ring is at d=9, so it does not affect d=8.\nThe 12/10/6/2 fade is right. The walk-3 numbers are right too, though the journal calls 767–769 K the 'hottest cells', with the rim rows at 589–743 K. F is defensible: [M0-D269]/[M0-D270] accept residual rim warming and set no bound."
+   },
+   {
+    "id": "g1-f3",
+    "verdict": "confirmed",
+    "reason": "Same measurements as g1-c4: 16 runs with gaps up to 14 px on the 10-px row, 12 isolated dots with gaps up to 43 px on the 20-px row, and only the slow row continuous. x11 status reads 120 fps. Kind F is right: §1.12 with [M0-D262] specifies a disc per drawn frame and requires no interpolation. Only correction: the logged speeds are the nominal ~2,000 and ~4,000 px/s, not the 1,806 and 3,302 px/s used here."
+   },
+   {
+    "id": "g1-f4",
+    "verdict": "confirmed",
+    "reason": "x09_after_play_1006_300 reads Iron, Σ 10.0, speed 0.00, 43.9 K. x09_after_play_1006_550 reads Hydrogen, Σ 5.07, speed 1.07 (Mach 0.0847), 10.0 K. Both centres read 12.0 before and after play, and the fade gives exactly 10.0 = σ_hold (§2.7, sigma_hold 10) at d=6. Its 3-significant-digit readout cannot settle which side of the threshold each cell sat on, so 'unclear' as an O is fair. In the Density view the hydrogen plateau d=0–5 is still in the 12-bin."
+   },
+   {
+    "id": "g1-f5",
+    "verdict": "confirmed",
+    "reason": "x10_view_F2, row y=300 at x 691–694 and 706–709: the map's 10-K colour (0,0,4). x 695–705 is warm, d=±5 ≈ 322–357 K, and the centre maps to about 4,300 K in my nearest-bin read against the claimed ~4,700 K, within colour-estimate error. x10_view_F1 shows a ~5-px bright point (255,233–238,194–203). x10_view_F3 shows the iron disc spanning d=−9…+9 (19 px). The Density-view centre is 5.79 against 1.20 painted. Σ 1.2 < σ_hold. Correctly labelled NOT PROVEN for the temperatures."
+   },
+   {
+    "id": "g1-f6",
+    "verdict": "confirmed",
+    "reason": "x09/x10 show «Failed star: too light to ignite / Mass: under 0.001 Suns · 100% of its cloud / Fate: failed star (too light to ignite) / Age: 120 million years / Surface: 639 K / Core: 902 K». x02–x08 show «Gas cloud», «Age: 0.00 milliseconds». This is as specified. §1.10.4 adds 10⁸ years per t.u. for remnant stages, and 1.2 t.u. gives 120 million. §1.9.5 shows the fate until a remnant has held 10 t.u. stage.failed_star and fate.failed_star are as in the strings block. F is fair."
+   },
+   {
+    "id": "g1-f7",
+    "verdict": "refuted",
+    "reason": "The walk-4 reads are right. x09_after_play_1000_300 («Paused», step 539) reads «164 fps · 1 step per frame»; x09_after_play_1006_300 reads 0. giant_final_paused (step 27,898, Paused) reads «181 fps · 1 step per frame». But the detail «Walk 3 has no paused picture with non-zero steps per frame» is false. Walk 3's pictures show the same lag:\n- x01_paused_iron_selected: «Paused» with «392 fps · 1 step per frame»;\n- x33_ms_paused: «Paused» with «92 fps · 2 steps per frame»;\n- x26_stroke_7steps: «1 step per frame»;\n- also x16, x28, x30, x32 and x36 (OCR of the pictures, checked visually for x01, x33 and x26).\nThe lag is old, not a difference from walk 3."
+   },
+   {
+    "id": "g1-f8",
+    "verdict": "confirmed",
+    "reason": "x07_h_10s: dense hydrogen at 725 K is (26,32,48). x08_h_cooled at 10 K is (25,32,48). The background is (5,7,13). x11 strokes read (19–22, 24–27, 36–40). The Glow legend bar is (25,32,48) from 10 K to ~570 K, (26,32,48) to ~800 K, and only brightens above ~1,300 K. As specified, since Glow maps temperature and paint_t = 725 K. F is fair."
+   },
+   {
+    "id": "g1-f9",
+    "verdict": "confirmed",
+    "reason": "x11 runs: y=400 paint spans 502–898 (first and last dab centres 510 and 890). y=300 and y=500 span 492–908 (centres 500 and 900). main.log logs no start or end x for the swipes (09:49:48 note), so 'unclear' is correct."
+   },
+   {
+    "id": "g1-f10",
+    "verdict": "confirmed",
+    "reason": "x02–x08 read «Surface: 10.0 K · Core: 725 K». x09 reads «Surface: 639 K». Walk 3's journal TW3-W5 records the same, citing M0-D261's 'measured, not filed: a new cloud's Surface reads 10.0 K until a step'. An O is appropriate."
+   }
+  ]
+ },
+ "read:sun": {
+  "checks": [
+   {
+    "id": "sun-c1",
+    "item": "Iron core and white dwarf: «Core» never «10.0 K»; the remnant a hot glowing point that cools, not a dark blob in its own cloud",
+    "verdict": "holds",
+    "evidence": "Core column, 314 reads: never 10.0 K (walk 3: 10.0 K at 40 reads from 167,745). Iron core p118 (154,228) to p139 reads «over 3.3 billion K», except p137 (163,778) 2.97 billion K. Then p140 (165,428) 2.76 billion K, p141 (166,014) 106 million K, and lower at every one of the 170 reads after that: 1.04 million K at p176 (177,639), 987,000 K at the first white-dwarf read p177 (177,985), 781,000 K at p182, 85,800 K at sun_final (216,001), 85,700 K paused (216,033). Centre cell (pointer on the drop point): at rest (Density 218, Speed 0.00) from p137, «Iron 96.4% · Oxygen 1.70% · Silicon 1.16%» from p141 on. Its temperature goes 94.8 million K (p141) → 798,000 K (p177) → 78,900 K (end) and never reaches the floor. Pictures: centre crops of p135–final (crops/sun4_centre_series.png) show a pale blue-white point about 6 cells wide with a warm rim and 1–3 dark rim pixels, with no dark blob. sun_probe_1_z8 (178,025) and sun_end_fix_z8 (216,033) look the same (crops/sun4_views.png, crops/sun4_endfix_z8_c.png). I checked the scribe's side-by-side: its left half is exactly sun_end_fix_z8 cropped 400x400+640+244 (0 pixels differ). Its right half is walk 3's sun_wd_z8_view centre 200x200 enlarged ×2, which is the same 8 px per cell as walk 3's sun_wd_paused_z8_off (step 220,206). The comparison is fair."
+   },
+   {
+    "id": "sun-c2",
+    "item": "«White dwarf: cooling» and «Ending: white dwarf» reached, then kept to step 216,000 with no step back and no «failed star»",
+    "verdict": "holds",
+    "evidence": "«White dwarf: cooling» first shows at sun_p177, step 177,985 (sim 1,876.15); p176 (177,639) still reads «Supergiant: iron core». «Ending: white dwarf» first shows at sun_p182, step 179,666 (sim 1,887.84); p181 (179,342, sim 1,885.59) still reads «Fate: white dwarf», which fits the 10 t.u. hold. That is 6,421 and 6,190 steps later than walk 3 (171,564 and 173,476). White dwarf at all 134 reads from p177 to sun_end_z8 (216,033) and on all 147 probe-cell lines. Ending at all 126 reads from p182 to 216,033 and on all 98 end-probe lines. No other stage after p177. «failed star» appears 0 times in sun.tsv, including under the iron core while Mass read 0.0711 Suns (p131)."
+   },
+   {
+    "id": "sun-c3",
+    "item": "Iron-breakup banner at most once, then silence",
+    "verdict": "holds",
+    "evidence": "Zero times; walk 3 showed it once, at 169,911. Banner OCR: 305 reads empty and 4 reads with «Slowed down: hydrogen ignition — press + to speed up again» (ev01a/b/c and p001, steps 719–1,336). sun.drive.log (1,519 polls) has banner_left=554 only at steps 821–1,273 and None everywhere else. The driver log says «1 banners» and there is no ev02. The speed reads ×1 at 5 reads (the drop and ignition) and Max at 304; it never reads ×0.1. So the 59 iron-core reads (154,228–177,639) passed with no slow-down and no banner."
+   },
+   {
+    "id": "sun-c4",
+    "item": "White dwarf cells in the end_fix grid (true zoom 8, 1 cell apart): temperatures, densities, speeds; any remnant cell at the 10-K floor; odd readings",
+    "verdict": "holds",
+    "evidence": "I confirmed sun_end_fix_z8 is 8 px per cell. Of its 49 cells, 39 are at rest (Speed 0.00, Mach 0.00): 2,330–85,700 K, densities 4.17–229, none at the floor. The hottest and densest is (−1,0): Iron 99.6%, 85,700 K, 229, which is the panel's Core 85,700 K. Of the 10 moving cells (1.37–15.1 cells per time unit, Mach 0.17–2.98), 3 sit at 10.0 K on the rim: (+3,−2) Iron 31.3%, density 0.515; (+3,+1) Iron 34.4%, 1.79; (+2,+3) Hydrogen 35.5% / Iron 24.3%, 0.729. The end probe has 5 distinct rim cells at 10.0 K and probe_1 (178,025) has 2. Cell (+2,+3) is at the floor in both. Odd readings: the temperatures are lopsided (sun-f7), and the at-rest body's density and mix are unchanged between 178,025 and 216,033, as §2.7's hold leaves a held cell."
+   },
+   {
+    "id": "sun-c5",
+    "item": "Readout sanity through the life: mass and share, fate, age, «1 s ≈» rate, Surface, Core; stages in order",
+    "verdict": "fails",
+    "evidence": "Holds: the age never steps back (314 reads). Fate reads «white dwarf» at every read from 66 to 179,342, then Ending. The share never goes above 100%, and Mass and share always move together: 1.00 Suns · 100% (66) → 0.973 · 99.8% (719) → 0.960 · 99.7% (p034) → 0.720 · 97.8% (p080) → 0.399 · 93.9% (p102) → 0.135 · 87.1% (p118) → low of 0.0711 · 83.4% (p131) → 0.0819 · 84.2% (p177) → 0.0857 · 84.4% (end). Stages, all allowed by [M0-D227]'s ladder: Collapsing (66) → Main sequence (719–133,688, 84 reads) → Red giant: burning helium (134,902–147,620, 22) → Supergiant: burning oxygen (148,088–152,057, 11) → Supergiant: burning silicon (152,454–152,903, 2) → Giant: burning a helium shell (153,355–153,795, 2) → Supergiant: iron core (154,228–177,639, 59) → White dwarf (177,985 to the end). Fails: Surface drops to 10.0 K for a single read 4 times: p016 (7,833), p027 (12,442), p036 (16,736) and p299 (214,103, on the white dwarf) (sun-f2). The age adds 118 million years in the ignition second: Age 129 million years and «1 s ≈ 119 million years» at ev01a, step 719 (sun-f1). Rates read from the pictures: 157 thousand years (drop), 119 million (ignition), then 1.04–3.82 million at ×1, about 15–22 million at Max on the main sequence, 3.58 million → 24.8 thousand → 1.56 million on helium, 7.62–1.65 days on oxygen, 11.9 and 8.58 hours on silicon, 50.0 thousand years on the helium shell, «0.00 milliseconds» at all 59 iron-core reads (sun-f5), then 21.3 million and 14–27.6 million years on the white dwarf."
+   },
+   {
+    "id": "sun-c6",
+    "item": "Glow at zoom 1 from collapse to the end, against walk 3",
+    "verdict": "holds",
+    "evidence": "Walk 4 (crops/sun4_series_a.png, sun4_series_b.png, sun4_centre_series.png): an orange cloud at the drop, a blue-white flash at ev01b (882), a cream-white star on the main sequence inside a rounded-square haze (p080–p090), the star shrinking to a point between p130 (159,972) and p135 (162,684), then a pale blue-white point about 6 px wide to the end. There is no dark blob and no remnant ring (none is due for a white dwarf under M0-D138, and no read shows «Remnant: ringed in the world»). The thin ring round the point in every picture is the brush outline (Brush, size 8), because the pointer sits on the drop point. Walk 3 instead turned into a warm orange cloud with a black centre that spread into a spiral (walk3 sun_p176–final). New in walk 4: the world empties and its faint haze settles into a 4-fold pattern lined up with the grid, ending as a four-petal cross through the star (sun-f8)."
+   }
+  ],
+  "findings": [
+   {
+    "id": "sun-f1",
+    "kind": "D",
+    "title": "The age jumps about 118 million years in the ignition second (walk 3: about 6 million)",
+    "evidence": "sun_000_drop (step 66): «Age: 122 thousand years · 1 s ≈ 157 thousand years». sun_ev01a (719, sim 16.09, first «Main sequence» read, rung ×1 after the slow-down): «Age: 129 million years · 1 s ≈ 119 million years». ev01b (882): 136 million, 3.82 million per s. ev01c (1,121): 142 million, 1.04 million per s. p001 (1,336): 147 million, 2.37 million per s. The drive log shows about 100 steps per second just before (616 at 09:45:34, 821 at :36). Walk 3's same moment (walk3 sun_ev01a, step 773): «Age: 10.7 million years · 1 s ≈ 6.32 million years». Side by side: crops/sun_ign_w4_top_w3_bottom.png.",
+    "detail": "Collapsing plus protostar can add at most 1.1 × 10⁷ years (τ 10⁶ + 10⁷ at 1 Sun), so at least 118 million years came within the first main-sequence second. That is about 1.2 million years a step, against about 48,000 a step at ev01b and about 58,000 averaged over the Max main sequence (p037→p038: 248 million years over 4,298 steps). That is 20 to 25 times the typical step, against §1.10.4's «The age never decreases and never jumps (G-AGE)». The offset carries through the main sequence (walk 4 is 100–170 million years ahead of walk 3 at equal steps). Walk 4's ignition is also hotter than walk 3's: Core 781,000 → 2.39 million → 753,000 → 1.67 million K and Surface 1,810 → 7,280 → 4,530 → 5,960 K over ev01a–p001, with a blue-white flash in Glow at ev01b. Walk 3: 852,000 → 701,000 → 1.30 million K, no flash. Cause not measured; the pictures cannot split it per summary (NOT PROVEN per summary, readout only)."
+   },
+   {
+    "id": "sun-f2",
+    "kind": "D",
+    "title": "«Surface: 10.0 K» for one read, 4 times, including once on the white dwarf",
+    "evidence": "Checked in the pictures (crops/sun4_surface10.png). p016 (7,833): 4,610 → 10.0 → 4,630 K, Core 1.80 million K. p027 (12,442): 10.0 K, Core 2.19 million K. p036 (16,736): 10.0 K, Core 2.51 million K. p299 (214,103, «White dwarf: cooling»): 3,930 → 10.0 → 3,950 K, Core 91,000 K.",
+    "detail": "4 of 314 reads, against 1 of 242 in walk 3 (p037, 15,688). This is the flicker family from walks 1–3 that M0-TZ already carries. What is new for the Sun-like is that it now also hits the white dwarf. The Core line is unaffected each time."
+   },
+   {
+    "id": "sun-f3",
+    "kind": "F",
+    "title": "«Mass» and «% of its cloud» contradict each other on their face, and the remnant reads lighter than the failed-star line",
+    "evidence": "sun_000_drop «Mass: 1.00 Suns · 100% of its cloud». sun_p131 (160,427, iron core): «0.0711 Suns · 83.4% of its cloud · Fate: white dwarf». sun_final: «Mass: 0.0857 Suns · 84.4% of its cloud · Ending: white dwarf».",
+    "detail": "This is as specified: [M0-D268] keeps §1.10.1's ladder, and 0.844^14.5 ≈ 0.0855. But a player reads a star that keeps 84% of a 1-Sun cloud and weighs 0.086 Suns, and a white dwarf lighter than the 0.08-Sun line under which the same panel predicts a failed star. Walk 3 read the same (0.0799 · 84.0%)."
+   },
+   {
+    "id": "sun-f4",
+    "kind": "F",
+    "title": "«Supergiant» labels on a star read at 0.07–0.39 Suns, and silicon → helium shell reads as a step back",
+    "evidence": "sun_p103 (148,088) «Supergiant: burning oxygen · Mass: 0.387 Suns». sun_p114 «Supergiant: burning silicon · 0.222». sun_p116 (153,355) «Giant: burning a helium shell · 0.187». sun_p118 (154,228) «Supergiant: iron core · 0.135». Panels: crops/sun4_panels_late.png.",
+    "detail": "This is as specified: the c_burn…iron_core strings are always «Supergiant», and [M0-D227] lets he_shell follow si_burn. But the 1-Sun preset shown as a Supergiant, and silicon → «Giant: burning a helium shell» → «Supergiant: iron core», reads as a step back to a player. Walk 3 showed the same sequence (p122 → p124 → p126)."
+   },
+   {
+    "id": "sun-f5",
+    "kind": "F",
+    "title": "«1 s ≈ 0.00 milliseconds» for 10 min 41 s, with the age standing at 9.56 billion years for 13 min 37 s",
+    "evidence": "«1 s ≈ 0.00 milliseconds» at all 59 iron-core reads, sun_p118 (154,228, 10:07:24) to sun_p176 (177,639, 10:18:05), which is 166 t.u. «Age: 9.56 billion years» from sun_p102 (147,620, 10:04:28) to p176. Then 9.60 billion years and «1 s ≈ 21.3 million years» at p177.",
+    "detail": "This is as specified (iron_core τ 0.0027 year; with no unit ≥ 1, §4.12 falls through to milliseconds), and it is the known family from walk 3 (TW3-W16, 50 reads). A player watches a clock that reads stopped for over ten minutes at Max."
+   },
+   {
+    "id": "sun-f6",
+    "kind": "O",
+    "title": "The held white dwarf stays warm, but iron-rich gas moving at its rim still sits at the 10-K floor",
+    "evidence": "sun_end_fix (216,033, 1 cell apart): (+3,−2) Iron 31.3%, 10.0 K, density 0.515, Mach 1.75; (+3,+1) Iron 34.4%, 10.0 K, 1.79, Mach 0.413; (+2,+3) Hydrogen 35.5% / Iron 24.3%, 10.0 K, 0.729, Mach 1.02. Next to them, at rest, are cells at 1,030–9,650 K. The end probe has 5 distinct floor cells at offsets (+1,−4), (−4,−3), (+3,−2), (+3,+1), (+2,+3). probe_1 (178,025) has 2: (−2,−4) density 0.874 and (+2,+3) 0.710. These show as dark slate pixels on the rim at zoom 8 (crops/sun4_endfix_z8_c.png).",
+    "detail": "M0-D273 fixed the held body: 39 of 39 at-rest cells are 2,330–85,700 K. But the drain M0-D271 measured (P4 draining the coldest dense cells, the floor refilling them) still seems to reach the unheld iron gas against the held walls. Cell (2,3) is at the floor both at the white dwarf's first read and at its end. The cause is my reading, not measured."
+   },
+   {
+    "id": "sun-f7",
+    "kind": "O",
+    "title": "The remnant's temperature map is lopsided: low-density cells on the upper-right edge are hotter than its densest centre",
+    "evidence": "sun_end_fix: (+2,−2) 79,600 K at density 11.6 and (+1,−3) 65,200 K at 11.4, against (0,0) 78,900 K at 218. On the left, (−3,−1) is 8,660 K at 48.1 and (−1,−3) 8,240 K at 33.2. Cooling since probe_1 (178,025 → 216,033): centre 793,000 → 78,900 K (×10), (−2,−2) 155,000 → 14,700 (×10.5), (+1,−2) 129,000 → 64,600 (×2), (+2,−2) 119,000 → 79,600 (×1.5).",
+    "detail": "The body's density and mix are identical over those 38,000 steps (e.g. (0,0) Iron 96.4% at 218, (−2,−2) Iron 52.8% at 63.0, (+1,0) Iron 46.8% at 109), as §2.7's hold leaves a held cell, so only temperature moves. The upper-right edge keeps its heat about 5–7 times better than the denser cells on the other side. I could not explain it from the record."
+   },
+   {
+    "id": "sun-f8",
+    "kind": "O",
+    "title": "The haze settles into a 4-fold pattern lined up with the grid, ending as a four-petal cross through the white dwarf",
+    "evidence": "Brightened world crops (crops/sun4_late_bright.png and crops/sun_final_world_bright_w3_w4.png): a square/diamond at p215 (189,418), an X/+ star at p250–p270, and a cross of four petals along the axes reaching the world's edges at p290 (211,504), p303 and sun_final. At normal contrast the petals are #080A0F on #05070D, just visible in sun_final.",
+    "detail": "Walk 3 at the same stage drew a warm spiral cloud that broke the symmetry. Walk 4's remnant is at rest (Speed 0.00), with no spiral, and the gas round it stays symmetric about the axes. The look is new; it is very faint, and I make no claim about its cause."
+   },
+   {
+    "id": "sun-f9",
+    "kind": "O",
+    "title": "The core falls from «over 3.3 billion K» to 106 million K in one read, 12,000 steps before the white dwarf",
+    "evidence": "Core: p139 (164,848) over 3.3 billion K → p140 (165,428) 2.76 billion → p141 (166,014) 106 million → p142 44.3 million, then lower at every read. p137 (163,778) read 2.97 billion between two «over 3.3» reads. The centre cell is at rest from p137 (density 218) and burns to iron (Iron 59.3 → 64.4 → 73.0 → 91.2 → 96.4%) at «over 3.3 billion K» before it cools.",
+    "detail": "This is a real cooling, not a flicker: the readout is monotonic afterwards. It is worth knowing that a 0.1-Sun «iron core» reads the capped «over 3.3 billion K» for 22 reads and then drops ×26 in about 3.9 t.u."
+   },
+   {
+    "id": "sun-f10",
+    "kind": "O",
+    "title": "Record: the «_z8» probe pictures are 7 px per cell, not zoom 4",
+    "evidence": "Pixel runs of 7 in sun_probe_1_z8 and sun_end_z8, against 8 in sun_end_fix_z8. The end probe's cells match end_fix's exactly at offsets 0, +1, +2, +3 and −2, −3, −4, e.g. end (+1,0) = end_fix (+1,0): Iron 46.8%, 37,200 K, 109; end (−1,0) = end_fix (−2,0): Iron 52.4%, 40,000 K, 149.",
+    "detail": "The grid there reads about 1.14 cells apart, so the brief's caveat («zoom 4, 2 cells apart») is wrong for this life. I used the corrected offsets above. Also, the ring round the remnant in every picture is the brush outline (radius 8 cells), not M0-D138's remnant ring."
+   }
+  ]
+ },
+ "verify:sun": {
+  "verdicts": [
+   {
+    "id": "sun-c1",
+    "verdict": "confirmed",
+    "reason": "Checked in sun.tsv and the pictures. The Core column never reads 10.0 K in walk 4. Walk 3 reads «10.0K» 40 times from p162 (167,745). In walk 4, p118–p139 read «over 3.3 billion K» except p137 (2.97 billion), then p140 2.76 billion, p141 106 million, p176 1.04 million, p177 987,000, p182 781,000, final 85,800 and paused 85,700 K. The centre cell is at Density 218, Speed 0.00 from p137 and reads «Iron 96.4% · Oxygen 1.70% · Silicon 1.16%» at every read from p141 on: 94.8 million, then 798,000, then 78,900 K, never at the floor. The left half of the side-by-side equals end_fix_z8 cropped 400x400+640+244 (AE 0). The right half matches walk 3's sun_wd_z8_view centre 200x200 scaled ×2 (153 px differ at 2% fuzz). That view runs at about 4 px per cell, so the scaled half is about 8 px per cell like the left. probe_1_z8 and end_fix_z8 look alike: a blue-white point with a warm rim, no dark blob. Small slips that change nothing: (1) the tsv has 169 reads after p141, not 170; (2) Core does not fall at every one of them, because three are paused re-reads with the same value (probe_1_z8_view 981,000; end_z1 and end_z8 85,700); (3) at zoom 1 the point is 7–8 px wide, not about 6."
+   },
+   {
+    "id": "sun-c2",
+    "verdict": "confirmed",
+    "reason": "Checked against the tsv and the pictures. p176 (177,639) reads «Supergiant: iron core» and p177 (177,985, sim 1,876.15) reads «White dwarf: cooling». p181 (179,342, sim 1,885.59) still reads «Fate: white dwarf» and p182 (179,666, sim 1,887.84) reads «Ending: white dwarf». The ending therefore came 9.4–14.1 t.u. after the stage change, which fits §1.9.5 / [M0-D161]'s max(10 t.u., 20 τ_dyn) hold. Walk 3's firsts are 171,564 and 173,476, so the differences of 6,421 and 6,190 steps are right. White dwarf shows at all 134 reads from p177 to end_z8 and on all 147 probe-cell lines (49 × 3). Ending shows at all 126 reads from p182 on and on all 98 end and end_fix lines. No other stage appears after p177. «failed» appears 0 times in sun.tsv and main.log."
+   },
+   {
+    "id": "sun-c3",
+    "verdict": "confirmed",
+    "reason": "The banner OCR in main.log's picture lines is 305 empty and 4 «Slowed down: hydrogen ignition…» (ev01a/b/c and p001, steps 719–1,336). The tsv shows 310 empty because it also counts the paused probe and end rows. sun.drive.log has 1,519 polls; banner_left=554 appears only at steps 821, 968, 1,185 and 1,273, and is None everywhere else. The driver log says «1 banners» and there is no ev02. Speed reads x1 at 5 reads, Max at 304 and nothing at the 5 paused reads, never ×0.1. No banner is due here: §1.8.5's latch fires on an N_Fe rate > 0, so zero iron-breakup banners satisfies «at most once»."
+   },
+   {
+    "id": "sun-c4",
+    "verdict": "refuted",
+    "reason": "The numbers and the verdict «holds» are exact. end_fix_z8 is 8 px per cell (pixel runs of 8). Its 49 cells are 39 at rest at 2,330–85,700 K and density 4.17–229, plus 10 moving (1.37–15.1 cells per t.u., Mach 0.174–2.98). The hottest and densest cell is (−1,0): Iron 99.6%, 85,700 K, 229, the same as the panel's Core. Three moving cells sit at 10.0 K: (+3,−2) 0.515, (+3,+1) 1.79 and (+2,+3) 0.729. With the corrected offsets, the end probe has 5 distinct floor cells and probe_1 has 2, and (+2,+3) is at the floor in both. Refuted is the odd-readings remark that «the at-rest body's density and mix are unchanged between 178,025 and 216,033». Matching probe_1 to end_fix with the same mapping (verified by 18 exact matches), 7 cells at rest at both times changed density and mix: (+2,−2) 11.2→11.6 (Iron 48.6→47.5%), (+1,−3) 11.0→11.4, (−3,+2) 12.0→12.7, (−2,+3) 7.15→7.76 (Iron 38.6→31.4%), (−2,−3) 18.1→18.2, (+1,+3) 4.13→4.17 and (+2,+2) 6.29→6.34. Only the denser interior is unchanged."
+   },
+   {
+    "id": "sun-c5",
+    "verdict": "refuted",
+    "reason": "The verdict «fails» stands. Surface reads 10.0 K for one read at p016, p027, p036 and p299 (seen in the pictures), and at ev01a the panel reads «Age: 129 million years · 1 s ≈ 119 million years». The age never steps back, Fate reads white dwarf through p181, mass and share move together, the share never exceeds 100%, and the stage order fits [M0-D227]/[M0-D254]. Several stated numbers are wrong, all checked in the pictures:\n- There are 83 main-sequence reads, not 84.\n- At Max on the main sequence the rate is not «about 15–22 million». p002–p036 (35 reads, running ×0.32–×0.82) read 1.11–2.71 million. p037–p067 read 14.2–22.5 million. p068–p080 fall from 15.4 to 6.29 million.\n- On helium the rate goes 3.58 million (p081), down to 3.64 thousand (p098), up to 1.56 million (p099), then 536 thousand at p102. The low is not 24.8 thousand.\n- Oxygen reads 1.65–9.66 days (p104 9.66, p105 9.23), not 7.62–1.65.\n- The helium shell reads 50.0 and 49.8 thousand years.\n- The white dwarf reads 13.2 (p225) to 29.7 million (p301), not 14–27.6."
+   },
+   {
+    "id": "sun-c6",
+    "verdict": "confirmed",
+    "reason": "Seen in the crops. The drop shows an orange-brown cloud. ev01b shows a blue-white flash, and walk 3's ev01b shows none. p080 and p090 show a cream or blue-white star inside a rounded-square haze (brightened). The star shrinks to a point between p130 and p135, and that point stays pale blue-white to the end, with no dark blob. No sun line ever shows «Remnant», and [M0-D138] rings only core_collapse, supernova, neutron_star and black_hole. The ring is the Brush outline: Brush is selected at size 8, and the ring radius is about 8.5 cells at zoom 8. Walk 3's p176 to final shows a warm cloud with a dark centre that spreads into a spiral. The 4-fold haze is visible at p215–final. One small slip: at zoom 1 the point is 7–8 px wide, not 6."
+   },
+   {
+    "id": "sun-f1",
+    "verdict": "unclear",
+    "reason": "Every quoted reading checks out in the pictures:\n- Walk 4: drop 122 thousand / 157 thousand; ev01a 129 million / 119 million; ev01b 136 million / 3.82 million; ev01c 142 million / 1.04 million; p001 147 million / 2.37 million.\n- Walk 3 ev01a: 10.7 million / 6.32 million.\n- Ignition Core and Surface values: as quoted.\n- Glow: walk 4 flashes blue-white at ev01b; walk 3 does not.\n- Drive log: 616→821 steps in 2 s.\n- p037→p038: 248 million years over 4,298 steps.\nWhat stays open is whether this is a defect. The claim that collapse plus protostar can add at most 1.1 × 10⁷ years assumes φ ≤ 1. §1.10.4 gives φ = time in stage ÷ calibrated duration with no cap (only Δφ < 0 is clamped), so a long protostar could legally add far more. §5.4 G-AGE / [M0-D231] also exempts burn-clock summaries from the jump test, and the record cannot show k at c. The attribution to the first main-sequence second is therefore not established. One number is also wrong: at equal steps walk 4 runs about 100–220 million years ahead of walk 3, not 100–170. At p069 (113,814) the gap is at least 170 million from the bracketing reads, about 218 million interpolated."
+   },
+   {
+    "id": "sun-f2",
+    "verdict": "confirmed",
+    "reason": "Seen in the pictures. p015 4,610 → p016 10.0 → p017 4,630 K, with Core 1.80 million. p027 10.0 K with Core 2.19 million. p036 10.0 K with Core 2.51 million. p298 3,930 → p299 10.0 → p300 3,950 K on «White dwarf: cooling», with Core 91,000. That is 4 of 314 reads, against walk 3's single read (p037, 15,688). Core continues its trend each time. One note: M0-TZ's carried flags record this family from walks 1–3 as «not filed», so filing it as a D departs from that precedent. Only the white-dwarf hit is new."
+   },
+   {
+    "id": "sun-f3",
+    "verdict": "refuted",
+    "reason": "Mass and share are confirmed: drop 1.00 · 100%, p131 0.0711 · 83.4% «Fate: white dwarf», final 0.0857 · 84.4% «Ending: white dwarf». 0.844^14.5 ≈ 0.0855, as [M0-D268] / §1.10.1 give it. Refuted is «the remnant reads lighter than the failed-star line». The white dwarf reads 0.0819 (p177) rising to 0.0857 Suns, always above 0.08. The reads under 0.08 (0.0711–0.0799, p130–p156) all come under «Supergiant: iron core». Also, under [M0-D253] a star past the protostar never reads «failed star», so the panel would not predict one at that mass."
+   },
+   {
+    "id": "sun-f4",
+    "verdict": "confirmed",
+    "reason": "Panels checked: p103 «Supergiant: burning oxygen · 0.387 Suns», p114 «Supergiant: burning silicon · 0.222», p116 «Giant: burning a helium shell · 0.187», p118 «Supergiant: iron core · 0.135». The Supergiant reads span 0.387 down to 0.0711 Suns. The strings block fixes stage.c_burn…iron_core as «Supergiant», and [M0-D227] lets he_shell follow any burning stage, so this is as specified. Walk 3 shows the same sequence: si_burn at p122, he_shell at p124, iron core at p126."
+   },
+   {
+    "id": "sun-f5",
+    "verdict": "confirmed",
+    "reason": "All 59 iron-core reads in main.log show «0.00 milliseconds», from p118 (154,228, 10:07:24) to p176 (177,639, 10:18:05). That is 10 min 41 s and 166.3 t.u. The age reads 9.56 billion from p102 (10:04:28) to p176, which is 13 min 37 s. p177 reads 9.60 billion and «1 s ≈ 21.3 million years» (seen in the picture). The τ_s(iron_core) of 0.0027 year and §4.12's fall-through to milliseconds are as stated. This is the TW3-W16 family that M0-TZ carries (50 reads in walk 3)."
+   },
+   {
+    "id": "sun-f6",
+    "verdict": "confirmed",
+    "reason": "The end_fix readings are exact. (+3,−2): Iron 31.3%, 10.0 K, 0.515, Mach 1.75. (+3,+1): Iron 34.4%, 10.0 K, 1.79, Mach 0.413. (+2,+3): H 35.5% / Fe 24.3%, 10.0 K, 0.729, Mach 1.02. With the corrected mapping, the end probe's 5 floor cells are (+1,−4), (−4,−3), (+3,−2), (+3,+1) and (+2,+3). probe_1's 2 are (−2,−4) at 0.874 and (+2,+3) at 0.710. At zoom 8 these cells draw as dark slate pixels (#2F374A, #30384D, #2F364A). One correction: «next to them, at rest, are cells at 1,030–9,650 K» is wrong. (+3,0) at 1,030 K and (+2,−3) at 9,650 K are both moving (1.37 and 3.32 cells per t.u.). The at-rest neighbours run 5,770–79,600 K. The cause is the reader's own reading, as the finding says."
+   },
+   {
+    "id": "sun-f7",
+    "verdict": "refuted",
+    "reason": "The quoted cells and ratios check out: (+2,−2) 79,600 K at 11.6, (+1,−3) 65,200 K at 11.4, (0,0) 78,900 K at 218, (−3,−1) 8,660 K at 48.1 and (−1,−3) 8,240 K at 33.2. Cooling from probe_1: ×10.05, ×10.5, ×2.0 and ×1.5. The lopsided pattern itself is real. Two statements are wrong. First, the title: the densest cell is (−1,0) at density 229 and 85,700 K (as sun-c4 says), and it is hotter than every upper-right edge cell. Only the drop-point cell (0,0) is cooler than (+2,−2). Second, «the body's density and mix are identical over those 38,000 steps»: 7 at-rest rim cells changed. They include the cited (+2,−2), which went from 11.2 to 11.6 with Iron 48.6→47.5% and H 7.87→9.22%, and (+1,−3), from 11.0 to 11.4. So it is not only temperature that moves on the hot upper-right edge."
+   },
+   {
+    "id": "sun-f8",
+    "verdict": "confirmed",
+    "reason": "Brightened world crops show a square or diamond at p215 (189,418), an X/+ star at p250–p270, and a four-petal cross along the axes reaching the world's edges at p290 (211,504) and at final. Pixel samples of sun_final read #080A0F on the petals and #05070D off them. Walk 3's p200 to final shows a warm cloud spiralling round a dark centre. Walk 4's centre cell is at Speed 0.00."
+   },
+   {
+    "id": "sun-f9",
+    "verdict": "confirmed",
+    "reason": "Core reads p139 over 3.3 billion K, p140 2.76 billion, p141 106 million, p142 44.3 million, then falls at every read. p137 reads 2.97 billion between two «over 3.3» reads. p141 is 11,971 steps before the first white-dwarf read. 2.76 billion → 106 million is ×26 over 3.86 t.u. The centre cell is at rest at 218 from p137, and its Iron goes 59.3 → 64.4 → 73.0 → 91.2% at «over 3.3 billion K», then 96.4% at 94.8 million K. Small slips: the title's «in one read» is really two reads (over 3.3 → 2.76 billion → 106 million), and the iron core shows «over 3.3 billion K» at 21 reads, not 22, because p137 is the exception."
+   },
+   {
+    "id": "sun-f10",
+    "verdict": "confirmed",
+    "reason": "Pixel runs along a row are 7 px in sun_probe_1_z8 and sun_end_z8, and 8 px in sun_end_fix_z8. With 8-px pointer steps, the end probe matches end_fix exactly: probe offsets +1/+2/+3 equal cells +1/+2/+3, and −1/−2/−3 equal −2/−3/−4, on both axes. Examples: end (+1,0) = end_fix (+1,0), Iron 46.8%, 37,200 K, 109; end (−1,0) = end_fix (−2,0), Iron 52.4%, 40,000 K, 149. There are 0 mismatches over the overlap. The grid steps 8/7 ≈ 1.14 cells, so the brief's «zoom 4, 2 cells apart» caveat is wrong for this life. The ring's radius is about 8.5 cells at both zooms, which is the Brush size-8 outline, not [M0-D138]'s fixed 14 px remnant ring."
+   }
+  ]
+ }
+}

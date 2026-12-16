@@ -1,8 +1,8 @@
 //! M0-D71 — the held core on the CPU twin (contract §2.7 [M0-TG2], §2.3.4 [M0-TG2], §1.4.2 [M0-TG2], §2.9's `held`, §5.1's
 //! G-REST; M0-R11's H, reports/unresolved_remnant.md). P8's last act holds a cell with Σ ≥ σ_hold and ε_th ≤ η_hold ε_cold
-//! which holds no iron past a trace (X_Fe < 10⁻³, §2.7 [M0-D71f], [M0-D170]) or is neutron-rich (X_n ≥ 0.5, [M0-R13]) with its disk r ≤ 24 under
-//! m_tov_sb (§0.5 [M0-T130], M0-D153), and releases it past 2η_hold, under ½σ_hold, once X_Fe ≥ 10⁻³ with X_n < 0.5 or its disk
-//! reaches m_tov_sb; P4
+//! whose disk r ≤ 24 is under its gate (§0.5 [M0-T130], M0-D153) — m_tov_sb for a cell holding no iron past a trace (X_Fe <
+//! 10⁻³, [M0-D170]) or neutron-rich (X_n ≥ 0.5, [M0-R13]), m_ch_sb for an iron one (§2.7 [M0-D273]) — and releases it past
+//! 2η_hold, under ½σ_hold or once its disk reaches its gate; P4
 //! leaves a held cell as it is behind reflecting walls (HLL against the mirror, no mass, energy or species across, no
 //! work); the momentum the hold takes from the grid is booked `held`. One-way inflow (§2.3.4's item 2) is not built: it
 //! took the M 900 disk's floor to 392.6 (2.26 without) and moved to M0-D71f (§0.5 [M0-D71], the lead at M0-D71). The
@@ -23,12 +23,16 @@
 //!   cell's missed or reversed Σg·Δt is its share of M), the held cells' Σ, E and species bit for bit.
 //! - **The hysteresis**: held at η, kept to 2η, released past it and under ½σ_hold; never held under σ_hold or past η; a
 //!   newly held cell's momentum zeroed and booked, its E as it was.
-//! - **Item 1** (M0-D152, §2.7 [M0-D71f]: no iron is held; [M0-D170]: a trace under 10⁻³ is none): cold iron under and
-//!   past N_Fe's gate never held; C/O beside it held, and C/O with X_Fe 9 × 10⁻⁴; the C/O released once its iron appears
-//!   past the trace (X_Fe 1.1 × 10⁻³).
+//! - **Item 1** (M0-D152; §2.7 [M0-D273]: iron is held under m_ch_sb, M0-D71f's refusal narrowed): cold iron under and
+//!   past N_Fe's gate held, C/O beside it, and C/O with X_Fe 9 × 10⁻⁴, all with their disks far under m_ch_sb; the C/O
+//!   kept once its iron appears past the trace (X_Fe 1.1 × 10⁻³).
 //! - **The neutron core** (M0-T130, M0-D153, §2.7 [M0-R13], §0.5 [M0-T130]): a cold neutron-rich cell (X_n 0.6, X_Fe 0.4)
 //!   held while its disk r ≤ 24 holds 0.95 m_tov_sb (ballast spread over the disk, probes 64 apart), never at 1.05,
-//!   released once its disk crosses to 1.05; iron at X_n 0.4 never held.
+//!   released once its disk crosses to 1.05; iron at X_n 0.4 (gated by m_ch_sb, its disk 1.43 m_ch_sb) never held.
+//! - **The iron core** (M0-D273, §2.7 [M0-D273]): six cold probes under N_Fe's gate, 64 apart, each disk r ≤ 24 set by
+//!   ballast — iron held at 0.95 m_ch_sb, never at 1.05; C/O with X_Fe 9 × 10⁻⁴ (a trace: m_tov_sb's) held at 1.05 m_ch_sb,
+//!   C/O with X_Fe 1.1 × 10⁻³ (iron: m_ch_sb's) never; iron released once its disk crosses to 1.05 m_ch_sb; held C/O
+//!   at 1.05 m_ch_sb released once its iron appears past the trace.
 //!
 //! Plant `held-wall-pressure-only`: the held wall takes §2.8's bounce flux, Π alone (M0-R11: the M 900 disk ran to KE 5 × 10⁶).
 //!
@@ -43,8 +47,10 @@
 //!   gravity). With P2: no work across the wall — the wall's free neighbours' E the twin's within 10⁻⁵, where the work
 //!   [M0-D64] would do there is larger — and the column's Σg kick booked as the twin books it.
 //! - **A held edge cell** in a leave world books nothing into `escaped`, its face carrying nothing.
-//! - **Item 1 on the GPU** (M0-D152): the twin's item-1 cells in a world of thin hydrogen — the masks the twin's, f32 alike.
+//! - **Item 1 on the GPU** (M0-D152): the twin's item-1 cells in a world of thin hydrogen (Σ 0.2: their disks under
+//!   m_ch_sb) — the masks the twin's, f32 alike.
 //! - **The neutron core on the GPU** (M0-T130): the twin's probes, one step each side of the crossing — the masks the twin's.
+//! - **The iron core on the GPU** (M0-D273): the twin's iron probes, one step each side of the crossing — the masks the twin's.
 //! - **Clear in P0** (M0-D71b's flag): a Clear and a paint over a held core in one step give the planes the same edits give
 //!   with the mask zeroed by hand — P4 sees no stale wall.
 //! - **The pull** (M0-D151, §1.4.2 [M0-D149]: P2's g_pull, the field of all but the held cells, what hydro.wgsl's held
@@ -59,7 +65,10 @@
 //!
 //! Plant `held-wall-gpu-pressure-only`: hydro.wgsl's held wall the bounce flux, Π alone. Plant `held-core-gpu-whole-g`:
 //! hydro.wgsl's held cells read P2's whole g again (the world of held cells books its f32 rounding). Plant
-//! `hold-iron-gate`: the gate form back on the twin and in floors.wgsl — iron held while Y_eΣ ≤ Σ_N (M0-D71f). Plant
+//! `hold-iron-gate`: the gate form back on the twin and in floors.wgsl — iron under N_Fe's gate (Y_eΣ ≤ Σ_N) held at any
+//! disk mass (M0-D71f's form, re-anchored by M0-D273). Plant `hold-iron-exact`: a trace of iron gated as iron (X_Fe > 0).
+//! Plant `hold-iron-half`: up to half iron gated as none (m_tov_sb's). Plant `hold-iron-refused`: M0-D71f's refusal back,
+//! iron never held (M0-D273's symptom). Plant `hold-iron-ungated`: iron gated by m_tov_sb, m_ch_sb dropped. Plant
 //! `neutron-hold-ungated`: the m_tov_sb gate dropped on the twin and in floors.wgsl — M0-R13's F, the neutron-rich core
 //! held at any mass. Plant `hold-constants-ignored`: the old literals (10, 0.1, 24) back in the twin's `Floors::new` and
 //! P8's uniform — the override case holds 16 on both sides.
@@ -557,10 +566,10 @@ fn the_hold_has_its_hysteresis() {
     }
 }
 
-/// Item 1's cells (§2.7 [M0-D71f], [M0-D170]): [cold iron under N_Fe's gate, cold iron past it, C/O as dense, C/O as
-/// dense, C/O with a trace of iron 9 × 10⁻⁴ — under the trace 10⁻³, held as iron-free], all at ½η_hold; with
+/// Item 1's cells (§2.7 [M0-D170], [M0-D273]): [cold iron under N_Fe's gate, cold iron past it, C/O as dense, C/O as
+/// dense, C/O with a trace of iron 9 × 10⁻⁴ — under the trace 10⁻³, gated as iron-free], all at ½η_hold; with
 /// `iron_appears` the fourth gains X_Fe 1.1 × 10⁻³ (from its O), past the trace. Σ_N / Y_e of iron times 0.9 and 1.1 —
-/// the gate form held the first and refused the second.
+/// M0-D71f's gate form held the first and refused the second; the five sum to ≈ 1,830, under m_ch_sb.
 fn item1_cells(eos: &Eos, physics: &Physics, iron_appears: bool) -> ([Cell; 5], f64, f64) {
     let iron = fractions(&[("Fe", 1.0)]);
     let y_e = elements().composition(&iron).y_e;
@@ -572,21 +581,26 @@ fn item1_cells(eos: &Eos, physics: &Physics, iron_appears: bool) -> ([Cell; 5], 
     ([c(under, iron), c(past, iron), c(past, co()), c(past, fourth), c(past, trace)], under, past)
 }
 
-/// Item 1's masks: after the first P8, and after the second, once the fourth cell's iron appears.
-const ITEM1: [[bool; 5]; 2] = [[false, false, true, true, true], [false, false, true, false, true]];
+/// Item 1's masks: after the first P8, and after the second, once the fourth cell's iron appears — every disk under
+/// m_ch_sb, so all held both times (§2.7 [M0-D273]; M0-D71f's refusal read [F, F, T, T, T] then [F, F, T, F, T]).
+const ITEM1: [[bool; 5]; 2] = [[true; 5], [true; 5]];
 
 #[test]
-fn no_iron_is_held() {
+fn iron_under_m_ch_sb_is_held_either_side_of_n_fe() {
     let physics = physics();
     let (eos, floors) = (Eos::from_physics(&physics).unwrap(), Floors::new(&physics, &elements()).unwrap());
     let mut held = vec![false; 5];
     let (cells, under, past) = item1_cells(&eos, &physics, false);
+    let mut st = state(5, 1, &cells);
+    floors.apply(&mut st);
+    let disk = floors.disk_mass(&st, 0);
+    assert!(disk < 0.6 * floors.m_ch(), "item 1's disk {disk} near m_ch_sb {}: the case would grade the gate", floors.m_ch());
     p8(&floors, &cells, &mut held);
     assert_eq!(held, ITEM1[0], "iron at Σ {under:.1} and {past:.1}, C/O beside it, C/O with X_Fe 9e-4");
-    // The held C/O cell gains iron past the trace: released, though as cold as before; the trace cell stays held.
+    // The held C/O cell gains iron past the trace: kept, its disk under m_ch_sb as well; the trace cell stays held.
     p8(&floors, &item1_cells(&eos, &physics, true).0, &mut held);
     assert_eq!(held, ITEM1[1], "the held C/O cell with X_Fe 1.1e-3");
-    println!("SR-HELD-NO-IRON twin: iron never held at Σ {under:.1} or {past:.1}; C/O and C/O with X_Fe 9e-4 held, released at X_Fe 1.1e-3");
+    println!("SR-HELD-IRON-ITEM1 twin: disk {disk:.1} of m_ch_sb {:.2}; iron held at Σ {under:.1} and {past:.1}, C/O and C/O with X_Fe 9e-4 held, kept at X_Fe 1.1e-3", floors.m_ch());
 }
 
 /// The neutron probes' world edge: four disks r ≤ 24, `NP` cells apart, inside it.
@@ -601,26 +615,35 @@ const NP: usize = 64;
 /// r ≤ r_hold warm hydrogen ballast (Σ ≈ 2, under σ_hold; ε_th = 1 + 10 ε_cold), spread so the disk (centre + 1,808
 /// ballast cells) holds the share asked. Returns the cells and the centres' indices.
 fn neutron_probes(eos: &Eos, m_tov: f64, crossed: bool) -> (Vec<Cell>, [usize; 4]) {
-    const CENTRE: f64 = 1_000.0;
-    let at: [usize; 4] = std::array::from_fn(|k| (32 + NP * (k / 2)) * NW + 32 + NP * (k % 2));
+    let rich = fractions(&[("n", 0.6), ("Fe", 0.4)]);
+    let iron = fractions(&[("n", 0.4), ("Fe", 0.6)]);
+    let probes = [(rich, 0.95), (rich, 1.05), (iron, 0.95), (rich, if crossed { 1.05 } else { 0.95 })];
+    let (cells, at) = probe_world(eos, NW, 1_000.0, &probes.map(|(x, share)| (x, share * m_tov)));
+    (cells, at.try_into().unwrap())
+}
+
+/// A `w` × `NW` world of thin warm hydrogen (Σ 1, never held) with a cold centre at ½η_hold of Σ `centre` and fractions
+/// `x` every `NP` cells from (32, 32), row by row, its disk r ≤ r_hold made to hold `mass` by warm hydrogen ballast (Σ
+/// under ½σ_hold, never held; ε_th = 1 + 10 ε_cold) over the rest of the disk. Returns the cells and the centres' indices.
+fn probe_world(eos: &Eos, w: usize, centre: f64, probes: &[([f64; N_SPECIES], f64)]) -> (Vec<Cell>, Vec<usize>) {
+    let per_row = (w - 32) / NP + 1;
+    let at: Vec<usize> = (0..probes.len()).map(|k| (32 + NP * (k / per_row)) * w + 32 + NP * (k % per_row)).collect();
+    assert!(at.iter().all(|&c| c / w + 32 <= NW), "the probes do not fit the world");
     let r = hold_key("r_hold") as i64;
     let ring: Vec<(i64, i64)> =
         (-r..=r).flat_map(|dy| (-r..=r).map(move |dx| (dx, dy))).filter(|&(dx, dy)| (dx, dy) != (0, 0) && dx * dx + dy * dy <= r * r).collect();
     let hy = fractions(&[("H", 1.0)]);
-    let rich = fractions(&[("n", 0.6), ("Fe", 0.4)]);
-    let iron = fractions(&[("n", 0.4), ("Fe", 0.6)]);
-    let ballast = |share: f64| {
-        let b = (share * m_tov - CENTRE) / ring.len() as f64;
-        assert!(b < 0.5 * hold_key("sigma_hold"), "ballast Σ {b}: never held, never summed");
+    let ballast = |mass: f64| {
+        let b = (mass - centre) / ring.len() as f64;
+        assert!(b > 0.0 && b < 0.5 * hold_key("sigma_hold"), "ballast Σ {b}: never held, never summed");
         let cold = eos.eps_cold(b, elements().composition(&hy).y_e, 0.0);
         Cell { sigma: b, mom: [0.0; 2], energy: b * (cold + 1.0 + 10.0 * cold), x: hy }
     };
-    let probes = [(rich, 0.95), (rich, 1.05), (iron, 0.95), (rich, if crossed { 1.05 } else { 0.95 })];
-    let mut cells = vec![Cell { sigma: 1.0, mom: [0.0; 2], energy: 1.0, x: hy }; NW * NW];
-    for (&c, &(x, share)) in at.iter().zip(&probes) {
-        cells[c] = cold_cell(eos, CENTRE, x, 0.5 * hold_key("eta_hold"), [0.0, 0.0]);
+    let mut cells = vec![Cell { sigma: 1.0, mom: [0.0; 2], energy: 1.0, x: hy }; w * NW];
+    for (&c, &(x, mass)) in at.iter().zip(probes) {
+        cells[c] = cold_cell(eos, centre, x, 0.5 * hold_key("eta_hold"), [0.0, 0.0]);
         for &(dx, dy) in &ring {
-            cells[(c as i64 + dy * NW as i64 + dx) as usize] = ballast(share);
+            cells[(c as i64 + dy * w as i64 + dx) as usize] = ballast(mass);
         }
     }
     (cells, at)
@@ -656,6 +679,66 @@ fn a_neutron_core_is_held_under_m_tov_sb() {
     assert_eq!(masks[0].0, NEUTRON[0], "neutron-rich at 0.95 and 1.05 m_tov_sb, iron at X_n 0.4, neutron-rich at 0.95");
     assert_eq!(masks[1].0, NEUTRON[1], "the fourth's disk crossed to 1.05 m_tov_sb");
     assert_eq!((masks[0].1, masks[1].1), (2, 1), "cells held off the probes'");
+}
+
+/// The iron probes' world width: six disks r ≤ 24, `NP` apart, three to a row of `NW` rows.
+const IW: usize = 192;
+
+/// The iron hold's probes (§2.7 [M0-D273]): in an `IW` × `NW` world of thin warm hydrogen, six cold centres under N_Fe's
+/// gate (Σ 0.9 Σ_N / Y_e of iron, ≈ 310), `NP` apart, each disk r ≤ 24 set by ballast against m_ch_sb — [iron at 0.95,
+/// iron at 1.05, C/O with X_Fe 9 × 10⁻⁴ (a trace, gated by m_tov_sb) at 1.05, C/O with X_Fe 1.1 × 10⁻³ (iron, gated by
+/// m_ch_sb) at 1.05, iron at 0.95 — at 1.05 once `crossed`, C/O at 1.05 — with X_Fe 1.1 × 10⁻³ once `crossed`]. Returns
+/// the cells and the centres' indices.
+fn iron_probes(eos: &Eos, physics: &Physics, m_ch: f64, crossed: bool) -> (Vec<Cell>, [usize; 6]) {
+    let iron = fractions(&[("Fe", 1.0)]);
+    let centre = 0.9 * physics.get("sigma_n").unwrap() / elements().composition(&iron).y_e;
+    let trace = fractions(&[("C", 0.5), ("O", 0.4991), ("Fe", 9e-4)]);
+    let past = fractions(&[("C", 0.5), ("O", 0.4989), ("Fe", 1.1e-3)]);
+    let probes = [
+        (iron, 0.95),
+        (iron, 1.05),
+        (trace, 1.05),
+        (past, 1.05),
+        (iron, if crossed { 1.05 } else { 0.95 }),
+        (if crossed { past } else { co() }, 1.05),
+    ];
+    let (cells, at) = probe_world(eos, IW, centre, &probes.map(|(x, share)| (x, share * m_ch)));
+    (cells, at.try_into().unwrap())
+}
+
+/// The iron probes' masks: after the first P8, and after the second, once the fifth's disk has crossed m_ch_sb and the
+/// sixth's iron appeared.
+const IRON: [[bool; 6]; 2] = [[true, false, true, false, true, true], [true, false, true, false, false, false]];
+
+#[test]
+fn an_iron_core_is_held_under_m_ch_sb() {
+    // §2.7 [M0-D273]: a cold iron cell is held while its disk r ≤ 24 is under m_ch_sb, never over it, released once its
+    // disk crosses it; a trace under 10⁻³ is gated as none, by m_tov_sb; iron appearing in a held C/O cell over m_ch_sb
+    // releases it.
+    let physics = physics();
+    let (eos, floors) = (Eos::from_physics(&physics).unwrap(), Floors::new(&physics, &elements()).unwrap());
+    let (m_ch, m_tov) = (floors.m_ch(), floors.m_tov());
+    assert!((3_200.0..3_230.0).contains(&m_ch), "m_ch_sb {m_ch} (calibration.json's 3,216.42)");
+    assert!(1.05 * m_ch < 0.95 * m_tov, "m_ch_sb {m_ch} and m_tov_sb {m_tov}: the trace probe would grade m_tov_sb");
+    let mut held = vec![false; IW * NW];
+    let mut masks = Vec::new();
+    for crossed in [false, true] {
+        let (cells, at) = iron_probes(&eos, &physics, m_ch, crossed);
+        let mut st = state(IW, NW, &cells);
+        floors.apply(&mut st);
+        let disks = at.map(|c| floors.disk_mass(&st, c));
+        floors.hold(&mut st, &mut held);
+        let mask = at.map(|c| held[c]);
+        println!(
+            "SR-HELD-IRON twin: disks {:?} of m_ch_sb {m_ch:.2} → mask {mask:?} ({} held)",
+            disks.map(|d| (d / m_ch * 1e3).round() / 1e3),
+            held.iter().filter(|&&h| h).count()
+        );
+        masks.push((mask, held.iter().filter(|&&h| h).count()));
+    }
+    assert_eq!(masks[0].0, IRON[0], "iron at 0.95 and 1.05 m_ch_sb, C/O with X_Fe 9e-4 and 1.1e-3 at 1.05, iron at 0.95, C/O at 1.05");
+    assert_eq!(masks[1].0, IRON[1], "the fifth's disk crossed to 1.05 m_ch_sb, the sixth's iron appeared");
+    assert_eq!((masks[0].1, masks[1].1), (4, 2), "cells held off the probes'");
 }
 
 // ---- the GPU (M0-D71c) ----
@@ -1174,10 +1257,11 @@ fn gpu_clear_leaves_p4_no_stale_wall() {
 }
 
 #[test]
-fn gpu_no_iron_is_held() {
-    // Item 1 on the GPU (§2.7 [M0-D71f], floors.wgsl's `hold`, f32 alike): item 1's five cells in a row of a 64 × 64
-    // world of thin warm hydrogen (Σ 1, never held), 12 cells apart; the mask after the initial hold and one step, then
-    // the same planes uploaded with the fourth cell's iron appeared (the mask kept) and one step more.
+fn gpu_iron_under_m_ch_sb_is_held_either_side_of_n_fe() {
+    // Item 1 on the GPU (§2.7 [M0-D273], floors.wgsl's `hold`, f32 alike): item 1's five cells in a row of a 64 × 64
+    // world of thin warm hydrogen (Σ 0.2, never held: each disk r ≤ 24 ≈ 2,200, under m_ch_sb), 12 cells apart; the mask
+    // after the initial hold and one step, then the same planes uploaded with the fourth cell's iron appeared (the mask
+    // kept) and one step more.
     let physics = physics();
     let eos = Eos::from_physics(&physics).unwrap();
     let world = WorldConfig::new(GW as u32, GW as u32).unwrap();
@@ -1186,7 +1270,7 @@ fn gpu_no_iron_is_held() {
     let planes = |iron_appears: bool| {
         let (five, _, _) = item1_cells(&eos, &physics, iron_appears);
         let cells: Vec<Cell> = (0..GW * GW)
-            .map(|i| at.iter().position(|&a| a == i).map_or(Cell { sigma: 1.0, mom: [0.0; 2], energy: 1.0, x: hy }, |k| five[k]))
+            .map(|i| at.iter().position(|&a| a == i).map_or(Cell { sigma: 0.2, mom: [0.0; 2], energy: 0.2, x: hy }, |k| five[k]))
             .collect();
         to_f32(&state(GW, GW, &cells))
     };
@@ -1200,10 +1284,10 @@ fn gpu_no_iron_is_held() {
     gpu.state.upload(&gpu.gpu.queue, &planes(true)).unwrap();
     gpu.run(1);
     let (second, n_second) = read(&gpu);
-    println!("SR-HELD-NO-IRON GPU: masks {first:?} ({n_first} held) then {second:?} ({n_second} held)");
+    println!("SR-HELD-IRON-ITEM1 GPU: masks {first:?} ({n_first} held) then {second:?} ({n_second} held)");
     assert_eq!(first, ITEM1[0], "iron under and past N_Fe's gate, C/O beside it, C/O with X_Fe 9e-4");
     assert_eq!(second, ITEM1[1], "the held C/O cell with X_Fe 1.1e-3");
-    assert_eq!((n_first, n_second), (3, 2), "cells held off item 1's");
+    assert_eq!((n_first, n_second), (5, 5), "cells held off item 1's");
 }
 
 #[test]
@@ -1231,6 +1315,34 @@ fn gpu_a_neutron_core_is_held_under_m_tov_sb() {
     assert_eq!(first, NEUTRON[0], "neutron-rich at 0.95 and 1.05 m_tov_sb, iron at X_n 0.4, neutron-rich at 0.95");
     assert_eq!(second, NEUTRON[1], "the fourth's disk crossed to 1.05 m_tov_sb");
     assert_eq!((n_first, n_second), (2, 1), "cells held off the probes'");
+}
+
+#[test]
+fn gpu_an_iron_core_is_held_under_m_ch_sb() {
+    // The iron hold on the GPU (§2.7 [M0-D273]; floors.wgsl's `hold`, `disk_mass` and Hold's m_ch, f32 alike): the twin's
+    // iron probes, the mask after one step, then the planes uploaded with the fifth's disk crossed and the sixth's iron
+    // appeared (the mask kept) and one step more. One hydro step moves the ballast by less than a cell, its disk's mass
+    // within the 5 % margin.
+    let physics = physics();
+    let eos = Eos::from_physics(&physics).unwrap();
+    let m_ch = Floors::new(&physics, &elements()).unwrap().m_ch();
+    let world = WorldConfig::new(IW as u32, NW as u32).unwrap();
+    let planes = |crossed: bool| to_f32(&state(IW, NW, &iron_probes(&eos, &physics, m_ch, crossed).0));
+    let at = iron_probes(&eos, &physics, m_ch, false).1;
+    let gpu = Gpu::new(&physics, world, &planes(false), EdgeMode::Bounce, false, false);
+    let read = |gpu: &Gpu| {
+        let mask = gpu.mask();
+        (at.map(|i| mask[i]), mask.iter().filter(|&&m| m).count())
+    };
+    gpu.run(1);
+    let (first, n_first) = read(&gpu);
+    gpu.state.upload(&gpu.gpu.queue, &planes(true)).unwrap();
+    gpu.run(1);
+    let (second, n_second) = read(&gpu);
+    println!("SR-HELD-IRON GPU: masks {first:?} ({n_first} held) then {second:?} ({n_second} held), m_ch_sb {m_ch:.2}");
+    assert_eq!(first, IRON[0], "iron at 0.95 and 1.05 m_ch_sb, C/O with X_Fe 9e-4 and 1.1e-3 at 1.05, iron at 0.95, C/O at 1.05");
+    assert_eq!(second, IRON[1], "the fifth's disk crossed to 1.05 m_ch_sb, the sixth's iron appeared");
+    assert_eq!((n_first, n_second), (4, 2), "cells held off the probes'");
 }
 
 // ---- G-REST's window on the GPU (M0-D71f) ----

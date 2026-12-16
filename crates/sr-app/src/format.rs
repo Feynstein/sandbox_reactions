@@ -100,9 +100,18 @@ fn grouped(x: f64, n: usize) -> String {
     group(&fixed(x, n))
 }
 
-/// Mass in Suns: 3 significant digits, `units.suns` ("1.00 Suns", "15.0 Suns", "0.0800 Suns").
+/// [M0-D272] The least mass written in digits: below it a mass reads `units.suns_under`, «under 0.001 Suns».
+const MASS_FLOOR_SUNS: f64 = 1e-3;
+
+/// Mass in Suns: 3 significant digits, `units.suns` ("1.00 Suns", "15.0 Suns", "0.0800 Suns"). [M0-D272] Under 0.001 Suns,
+/// judged after rounding as the temperature's units are, `units.suns_under` with the floor as a tick reads it — «under 0.001
+/// Suns» (walk 3's painted dab read «0.00000000000000000161 Suns»); 0.0009996 Suns rounds to «0.00100 Suns».
 pub fn mass(suns: f64) -> String {
-    fill("units.suns", &[("value", &grouped(suns, 3))])
+    if round_sig(suns, 3) < MASS_FLOOR_SUNS {
+        fill("units.suns_under", &[("value", &tick(&grouped(MASS_FLOOR_SUNS, 3)))])
+    } else {
+        fill("units.suns", &[("value", &grouped(suns, 3))])
+    }
 }
 
 /// Temperature in kelvins: below 10⁶ K 3 significant digits with grouping (`units.kelvin`), 10⁶ to 10⁹ K
@@ -275,6 +284,32 @@ mod tests {
         assert_eq!(mass(0.099_999_6), "0.100 Suns");
         assert_eq!(mass(999.6), "1,000 Suns");
         assert_eq!(mass(1_234_567.0), "1,230,000 Suns");
+    }
+
+    /// [M0-D272] Under 0.001 Suns a mass reads «under 0.001 Suns» (the lead's pick at M0-TW walk 3): walk 3's dab, quick
+    /// stroke and slow stroke, an emptied cloud; in the Star panel's line, its share unchanged, and the inspector's hole.
+    #[test]
+    fn a_mass_under_a_thousandth_of_a_sun_reads_under_0_001_suns() {
+        assert_eq!(mass(1.61e-18), "under 0.001 Suns");
+        assert_eq!(mass(1.32e-19), "under 0.001 Suns");
+        assert_eq!(mass(2.35e-8), "under 0.001 Suns");
+        assert_eq!(mass(0.0), "under 0.001 Suns");
+        let star = fill("star.mass", &[("mass", &mass(1.61e-18)), ("share", &percent(100.0))]);
+        assert_eq!(star, "Mass: under 0.001 Suns · 100% of its cloud");
+        assert_eq!(fill("inspect.black_hole", &[("mass", &mass(1.61e-18))]), "Black hole · under 0.001 Suns");
+    }
+
+    /// [M0-D272] The floor is judged after rounding: 0.000999 and 0.0009994 read «under», 0.0009996 rounds to «0.00100
+    /// Suns», 0.001 and up read as before.
+    #[test]
+    fn the_mass_floor_is_judged_after_rounding() {
+        assert_eq!(mass(0.000_999), "under 0.001 Suns");
+        assert_eq!(mass(0.000_999_4), "under 0.001 Suns");
+        assert_eq!(mass(0.000_999_6), "0.00100 Suns");
+        assert_eq!(mass(0.001), "0.00100 Suns");
+        assert_eq!(mass(0.001_234), "0.00123 Suns");
+        assert_eq!(mass(1.0), "1.00 Suns");
+        assert_eq!(mass(15.0), "15.0 Suns");
     }
 
     #[test]

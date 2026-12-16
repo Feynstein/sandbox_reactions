@@ -1,0 +1,12 @@
+--- a/crates/sr-app/src/format.rs
++++ b/crates/sr-app/src/format.rs
+@@ -107,7 +107,8 @@
+ /// judged after rounding as the temperature's units are, `units.suns_under` with the floor as a tick reads it — «under 0.001
+ /// Suns» (walk 3's painted dab read «0.00000000000000000161 Suns»); 0.0009996 Suns rounds to «0.00100 Suns».
+ pub fn mass(suns: f64) -> String {
+-    if round_sig(suns, 3) < MASS_FLOOR_SUNS {
++    // Planted (M0-D272's plant format-mass-no-floor): no floor, a mass always in digits.
++    if round_sig(suns, 3) < MASS_FLOOR_SUNS && false {
+         fill("units.suns_under", &[("value", &tick(&grouped(MASS_FLOOR_SUNS, 3)))])
+     } else {
+         fill("units.suns", &[("value", &grouped(suns, 3))])

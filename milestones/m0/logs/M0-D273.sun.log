@@ -1,0 +1,4 @@
+[2026-12-16T08:44:55-05:00] build/target/release/sandbox-reactions headless --scene preset:sun --load-dump build/d266/run1/dumps/s_160000.bin --continue --steps 180000 --dump-every 1000 --out build/d273/sun --adapter "RTX 5090"
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=180000 sim_time=1880.791628 until=none
+[2026-12-16T08:51:27-05:00] exit 0

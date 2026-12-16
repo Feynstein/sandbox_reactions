@@ -1853,6 +1853,48 @@ access date; "my arithmetic" and "opinion" keep the research reports' meaning.
     the lead at M0-TW, 2026-12-13: «Name the hole (Recommended)», shown as «The inspector over the hole reads «Black hole ·
     15.9 Suns», and the Star panel shows no Surface or Core for a black hole.» — while gas still rings the hole the Star
     panel's «Mass» is the object's, gas and sink (§1.9.2), and may read above the inspector's.
+  - [M0-D270] §1.12's Brush «each frame the button is held adds ΔΣ = `paint_sigma` (§2.7) of the selected element» in every
+    cell of the disk alike · **the paint fades out over the brush's last cells: ΔΣ = `paint_sigma` × share ([M0-D262]) × e,
+    e = clamp((r + ½ − d) / w, 0, 1), d the cell's distance from the brush's centre and r the radius, in cells,
+    w = min(3, (r + 1)/2) — inside the same disk d ≤ r, at T = `paint_t`, at rest, mixed by mass as before. The Eraser, Heat,
+    Cool and the preset drop act on the whole disk or cloud as they did. The 3 is edit.wgsl's `PAINT_FADE`, not a
+    physics.json key (`physics_hash` and the calibration stand). One dab keeps 60 % of the hard disk's mass at r 1, 67.9 % at
+    r 4, 77.7 % at r 8, 90.0 % at r 20, 94.9 % at r 40; overlapping dabs lose less. scenes/touch_paint.json's frames 43 → 45
+    (its painted mass −0.7 %). `edits` 24 → 25 cases; plant `edit-hard-edge`** · measured: walk 2's radius-8 hydrogen stroke,
+    painted at 725 K, read 1,380–1,410 K at its rim seven steps later (reports/walk2.md TW2-W14) — where dense gas ends in
+    vacuum within one cell, P4's fluxes turn its cold energy into heat (tasks/M0-D269.md § The stroke); on the GPU (linux-pc,
+    RTX 5090, five dabs at Σ 0.36, 10 cells apart) the hottest cell 4.73 → 2.07 sb at step 1 and 3.26 → 2.22 at step 7, the
+    paint landing at 2.00 — the lead at M0-D269, 2026-12-15: «Soften the brush's edge (Recommended)», shown as «The paint
+    fades out over the brush's last 3 cells. Measured on the CPU reference: the peak drops from about 1,340 K to 760 K. A
+    radius-8 stroke lays down about 15 % less gas. Small change to the brush only; star lives without painting do not
+    change.» — a radius-2 brush has no room to fade and still warms (the twin: 3.58 → 2.87 sb).
+  - [M0-D273] §2.7's hold test «it holds no iron, ~~X_Fe = 0~~ [M0-D170] X_Fe < 10⁻³ … or, [M0-R13], it is neutron-rich» and
+    its release «X_Fe ≥ 10⁻³ [M0-D71f] with X_n < 0.5», as [M0-D71f], [M0-D170] and [M0-T130] kept them · **a cell holding iron,
+    X_Fe ≥ 10⁻³ with X_n < 0.5, is held on the same Σ and ε_th test while its r ≤ 24 mass is under m_ch_sb (§2.11 item 1,
+    3,216.42 on the shipped physics; the twin's `floors::m_ch_sb`, floors.wgsl's `Hold.m_ch`, the uniform 16 → 32 bytes), and
+    released once that mass reaches m_ch_sb; every other cell gated by m_tov_sb as before; σ_hold, η_hold, r_hold, the trace,
+    the walls and the booking unchanged; physics.json and the assets' physics hash unchanged, the physics itself changed.
+    `held_core` 27 → 29 cases (item 1 now held on both sides; six iron probes on the twin and the GPU); plants
+    `hold-iron-refused`, `hold-iron-ungated`; `hold-iron-gate`, `hold-iron-exact` and `hold-iron-half` re-anchored to the
+    new rule** · measured by M0-D271 (linux-pc, RTX 5090 dumps and the twin, tasks/M0-D271.md): the clean Sun-like's remnant is
+    61–69 % iron, never held (0 cells in every dump), so P4 beyond the adiabat drains its coldest dense cells (−30 to −640 per
+    t.u.), the floor refills them from step ~161,000, the centre reaches T_floor at 165,000 and the white dwarf reads «Core:
+    10.0 K» (walk 3, TW3-W15); the twin with the iron gate dropped held the centre at T 135–176 with no cell at the floor —
+    the lead at M0-D271, 2026-12-15: «Hold iron under M_ch (Recommended)», shown as «§2.7's hold also takes iron cells while
+    the cell's r ≤ 24 mass is under m_ch_sb (3,216), the way neutron cells are gated by m_tov_sb. The white dwarf is held warm
+    and cools through P5. A core over M_ch stays free for N_Fe and collapse, so M0-D71f's frozen cores are not reopened.
+    Contract §2.7 changes, on twin and GPU P8, plus a test.» — the Massive's and the Giant's collapse on the new hold is
+    `stages`' to read (M0-D273's Verify 4, the lead's run).
+  - [M0-D272] §4.12's «**Mass:** 3 significant digits, `units.suns`» with no floor and no notation, and §4.1's strings block
+    (`units.suns` alone) · **a mass under 0.001 Suns, judged after rounding as the temperature's units are, reads
+    `units.suns_under` = "under {value} Suns" with the floor as a tick reads it — «under 0.001 Suns» — wherever `format::mass`
+    is read (the Star panel's «Mass», its share unchanged; the inspector's «Black hole · {mass}»); 0.0009996 Suns rounds to
+    «0.00100 Suns», 0.001 Suns and up as before. `formats` 21 → 23 cases; plant `format-mass-no-floor`** — amended in place in
+    §4.1's strings block and §4.12 · measured at M0-TW's walk 3 (reports/walk3.md TW3-W3, linux-pc, RTX 5090): paused, a 1-s
+    iron dab read «Mass: 0.00000000000000000161 Suns · 100% of its cloud», wrapping its share onto a second row (x02); a quick
+    hydrogen stroke «0.000000000000000000132 Suns» (x25), a slow one «0.0000000235 Suns» (x27) — the lead at M0-TW,
+    2026-12-15: ««under 0.001 Suns» (Recommended)», shown as «Below 0.001 Suns the line reads «under 0.001 Suns», in words,
+    like the kelvins' «over 3.3 billion K» cap.»
 - **0.6 Arithmetic corrections:** none.
 - **0.7 Words.** *cell* — one square of the ~~600 × 400~~ [M0-D203] 800 × 800 world (§2.8); *step* — one pass sequence P0–P9
   (§1.3.2); *rung* — a speed setting (§1.8); *object* — a connected body of gas (§1.9.2); *star* —
@@ -2515,8 +2557,12 @@ read as none ([M0-D71f], report item
 or, [M0-R13], it is neutron-rich, X_n ≥ 0.5, while its object (§1.9.2) is under m_tov_sb (§2.11) — [M0-T130] the object read
 as the mass within r ≤ 24 cells of the cell, never the observer's (G-WATCH); not built until M0-D153: past N_Fe's gate, so the
 remnant's core is held degenerate and warm instead of P4 pumping it to T_floor, and a core heading past m_tov_sb stays free
-for §2.6's sink (the form M0-T130 builds, ruled final on its lives). A held cell is released when ε_th > 2η_hold · ε_cold,
-Σ < ½σ_hold or ~~X_Fe > 0~~ [M0-D170] X_Fe ≥ 10⁻³ [M0-D71f] with X_n < 0.5, or its object reaches m_tov_sb [M0-R13] (its r ≤ 24 mass, [M0-T130]). A newly held cell's
+for §2.6's sink (the form M0-T130 builds, ruled final on its lives). [M0-D273] A cell holding iron, X_Fe ≥ 10⁻³ with
+X_n < 0.5, is held too, on the same Σ and ε_th test, while its r ≤ 24 mass (the same disk) is under m_ch_sb (§2.11 item 1,
+the sheet's C/O ceiling, calibration.json's 3,216.42 on the shipped physics) — the iron refusal above narrowed to the mass
+that can collapse: the white dwarf's iron core is held warm and cools through P5, and an iron core heading past m_ch_sb
+stays free for N_Fe's gate and its collapse; every other cell is gated by m_tov_sb as before. A held cell is released when ε_th > 2η_hold · ε_cold,
+Σ < ½σ_hold or ~~X_Fe > 0~~ [M0-D170] ~~X_Fe ≥ 10⁻³ [M0-D71f] with X_n < 0.5~~ [M0-D273] its r ≤ 24 mass reaches m_ch_sb while it holds iron (X_Fe ≥ 10⁻³ with X_n < 0.5), or its object reaches m_tov_sb [M0-R13] (its r ≤ 24 mass, [M0-T130]). A newly held cell's
 momentum is set to 0 — the test reads it before — its kinetic energy left in E, where it becomes heat, and that
 momentum is booked `held` (§2.9). Before step 0 the mask is the rule's on the initial state, held where the test
 passes, its zeroed momenta booked; a dump's mask is read back (§2.12.3); Clear world empties it, and P0's other edits
@@ -2525,7 +2571,9 @@ still warm and cools on the grid, at 10⁻³ the floor pumped until it was cold,
 ~~are code constants of sr_physics::reference::floors, as §0.5 [M0-R6]'s r_core is one of reference::sinks, until
 M0-D71g moves them into this table, physics.json~~ [M0-D71g] are this table's `sigma_hold` and `eta_hold`, with the gate's
 radius `r_hold` 24 (§0.5 [M0-T130], M0-D153's flag), read through the run's physics — a scene's `overrides` included — by
-the twin's P8 and the GPU's alike (the lead at M0-TG2: «Code now, move later (Recommended)»).
+the twin's P8 and the GPU's alike (the lead at M0-TG2: «Code now, move later (Recommended)»); [M0-D273] m_ch_sb is the
+twin's own for the run's physics (`floors::m_ch_sb`, §2.11 item 1's sheet as `calibrate --only m_ch_sb` writes it; infinite
+with the electrons' cold pressure off), uploaded to the GPU's P8 in f32 beside m_tov_sb.
 
 ### 2.8 World and edges (B20, I8, I9; D1, D9)
 - **WorldConfig {width, height}** is a setting, never built in (I9; D9): default ~~600 × 400 cells —
@@ -2935,6 +2983,7 @@ inspect.temperature = "Temperature: {temperature}"
 inspect.density = "Density: {density} (sandbox units)"
 inspect.speed = "Speed: {speed} cells per time unit (Mach {mach})"
 units.suns = "{value} Suns"
+units.suns_under = "under {value} Suns"
 units.kelvin = "{value} K"
 units.kelvin_million = "{value} million K"
 units.kelvin_billion = "{value} billion K"
@@ -3093,7 +3142,8 @@ heading, then `web.no_webgpu_body` and `web.no_webgpu_browsers` as paragraphs, i
 Maps interpolate linearly in linear RGB between stops and clamp outside.
 
 ### 4.12 Number formats (English: "," groups thousands, "." is the decimal point)
-- **Mass:** 3 significant digits, `units.suns` ("1.00 Suns", "15.0 Suns", "0.0800 Suns").
+- **Mass:** 3 significant digits, `units.suns` ("1.00 Suns", "15.0 Suns", "0.0800 Suns"). [M0-D272] Under 0.001 Suns, judged
+  after rounding, `units.suns_under` with the floor as a tick reads it ("under 0.001 Suns"); 0.0009996 Suns is "0.00100 Suns".
 - **Temperature** (translated, §1.10.2): below 10⁶ K, 3 significant digits with grouping,
   `units.kelvin` ("5,770 K", "150,000 K"); 10⁶ to 10⁹ K, `units.kelvin_million` ("15.7 million K");
   above, `units.kelvin_billion`. [M0-D257] A reading — the star's surface and core, the inspector — above T_Si's 3.3 × 10⁹ K

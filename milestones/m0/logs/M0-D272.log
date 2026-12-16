@@ -1,0 +1,9 @@
+progress: scope formats GO 1.82 s wall · 1/2 scopes · elapsed 2.19 s · ETA ~1.82 s — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: scope strings GO 3.22 s wall · 2/2 scopes · elapsed 3.59 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+formats   23/0/0       1.82 s  GO
+strings   3/0/0        3.22 s  GO
+logs: milestones/m0/logs/M0-D272.<scope>.log · record: loop_times.jsonl · tree 5f72d6bec7c1+be22a36f71b4
+anchor: 17 path×scope entries moved by this run
+anchor: 489 paths checked · 578 skipped (4 classes) · 2 never checked · 46 stale · 1 unclassified · 0 owed · 537 covered of 1116 visible
+verify: 26 passed, 0 failed, 0 skipped · 2/2 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 3.32 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 1.87->2.04
+=== GO ===

@@ -1,0 +1,5 @@
+lint: checks=1082 failed=0 warnings=3 · blocks=530 · flow_rows=530 · verify_fences=2 · history=0 · flow=per-task · header=657/600 · pipeline=9/60 · budgets=Rules · plan=4094/4000 · ladder=8 rungs
+WARN: a line in 5 blocks (M0-D274 · M0-D275 · M0-D276 · M0-D277 ...): '- Carried flags: [M0-D271, 2026-12-15] The lead, 2026-12-15, mid-M0-D271...' - state it once in Rules and cite it
+WARN: a line in 3 blocks (M0-D274 · M0-D275 · M0-D276): '- Rating: Opus 5.5, high — PLAYBOOK §0 rule (5), `(usual)`: a D whose ca...' - state it once in Rules and cite it
+WARN: plan 4094 lines > 4000 (§2.4): a plan past the mark closes at its next gate - its open blocks move to the next milestone's first phase
+=== GO ===

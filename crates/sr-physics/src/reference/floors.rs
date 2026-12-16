@@ -13,17 +13,20 @@
 //! guard (M0-D18).
 //!
 //! The hold (§2.7 [M0-TG2]; M0-R11's H), P8's last act ([`Floors::hold`]): a cell with Σ ≥ σ_hold whose ε_th — as the
-//! floor leaves it — is at most η_hold · ε_cold, which holds no iron past a trace (X_Fe < 10⁻³, §2.7 [M0-D71f], [M0-D170]) or is neutron-rich (X_n ≥
-//! 0.5, §2.7 [M0-R13]), and whose disk r ≤ r_hold (24) holds less than m_tov_sb (§0.5 [M0-T130]: P3's mass test's disk form and
-//! limit, sinks.rs [`disk`] and [`m_tov_sb`], at r_hold, read on Σ as the floors leave it; M0-D153) is held, and the next step's P4 leaves it
-//! as it is (hydro.rs's held walls). A held cell is released past 2η_hold · ε_cold, under ½σ_hold, once X_Fe ≥ 10⁻³ with X_n
-//! < 0.5, or once its disk holds m_tov_sb: a collapsing iron core stays free, a remnant's neutron core is held degenerate,
-//! and a core heading past m_tov_sb is free for P3's sink. A newly held cell's momentum is set to 0 — its kinetic energy
+//! floor leaves it — is at most η_hold · ε_cold, and whose disk r ≤ r_hold (24) holds less than its gate (§0.5 [M0-T130]: P3's
+//! mass test's disk form, sinks.rs [`disk`], at r_hold, read on Σ as the floors leave it; M0-D153), is held, and the next
+//! step's P4 leaves it as it is (hydro.rs's held walls). The gate is m_tov_sb (sinks.rs [`m_tov_sb`]) for a cell holding
+//! no iron past a trace (X_Fe < 10⁻³, §2.7 [M0-D170]) or neutron-rich (X_n ≥ 0.5, [M0-R13]), and m_ch_sb ([`m_ch_sb`],
+//! §2.7 [M0-D273]) for an iron one (X_Fe ≥ 10⁻³ with X_n < 0.5) — M0-D71f's iron refusal narrowed to the mass that can
+//! collapse. A held cell is released past 2η_hold · ε_cold, under ½σ_hold, or once its disk holds its gate: a white
+//! dwarf's iron core is held warm, an iron core heading past m_ch_sb stays free for N_Fe and its collapse, a remnant's
+//! neutron core is held degenerate, and a core heading past m_tov_sb is free for P3's sink. A newly held cell's momentum is set to 0 — its kinetic energy
 //! left in E, where it becomes heat — and booked `held`. ε_th and ε_cold are read in f64 of the renormalised fractions.
 //! σ_hold, η_hold and r_hold are physics.json's `sigma_hold`, `eta_hold` and `r_hold` (§2.7 [M0-D71g]), read in f64 as
-//! the run's physics holds them, a scene's `overrides` included — the GPU's P8 uploads the same keys in f32.
+//! the run's physics holds them, a scene's `overrides` included — the GPU's P8 uploads the same keys in f32, with both gates.
 
 use super::hydro::State;
+use super::sheet::{self, ColdMatter};
 use super::sinks::{disk, m_tov_sb};
 use crate::eos::Eos;
 use crate::registry::{Elements, Physics, RegistryError, N_SPECIES};
@@ -31,15 +34,32 @@ use crate::registry::{Elements, Physics, RegistryError, N_SPECIES};
 const NS: usize = N_SPECIES;
 /// The neutron fraction's slot in §1.5's order (the registry's `ID_N`).
 const ID_N: usize = 9;
-/// Iron's slot in §1.5's order: a cell holding more than a trace is held only once neutron-rich (§2.7 [M0-D71f], [M0-R13]).
+/// Iron's slot in §1.5's order: a cell holding more than a trace, not neutron-rich, is gated by m_ch_sb (§2.7 [M0-D273]).
 const ID_FE: usize = 8;
-/// The trace of iron under which a cell is held as one with none (§2.7 [M0-D170]; the stage rows' SPENT): the iron Si
-/// burning mixes through the grid (2.35 × 10⁻⁹ in M0-D168's remnant) kept the hold off every remnant at X_Fe = 0.
+/// The trace of iron under which a cell is gated as one with none, by m_tov_sb (§2.7 [M0-D170], [M0-D273]; the stage rows'
+/// SPENT): the iron Si burning mixes through the grid (2.35 × 10⁻⁹ in M0-D168's remnant) kept the hold off every remnant at X_Fe = 0.
 const IRON_TRACE: f64 = 1e-3;
 /// X_n from which a cell holding iron is neutron-rich, past N_Fe's gate (§2.7 [M0-R13]).
 const NEUTRON_RICH: f64 = 0.5;
 /// The state's species planes (§2.2: channels 4–13).
 const FIRST_SPECIES: usize = 4;
+
+/// m_ch_sb for the run's physics (§2.11 item 1: the sheet's C/O ceiling through [`Eos`]'s own Π at T_floor — calibrate's
+/// `m_ch_sb`, calibration.json's 3,216.42 on the shipped physics), the iron hold's gate (§2.7 [M0-D273]), as [`m_tov_sb`]
+/// is the neutron hold's. A run with the electrons' cold pressure off has no Chandrasekhar mass: infinite, no disk reaches it.
+pub fn m_ch_sb(physics: &Physics, elements: &Elements) -> f64 {
+    let eos = Eos::from_physics(physics).expect("the run's physics");
+    let (Some(c), Some(o), true) = (elements.index_of("C"), elements.index_of("O"), eos.electron_table().is_some()) else {
+        return f64::INFINITY;
+    };
+    let mut x = [0.0; NS];
+    x[c] = 0.5;
+    x[o] = 0.5;
+    let comp = elements.composition(&x);
+    let matter = ColdMatter { y_e: comp.y_e, x_n: 0.0, inv_mu: comp.inv_mu };
+    let vac = physics.get("sigma_vac").expect("physics.json key");
+    sheet::ceiling(&eos, matter, vac).map(|c| c.limit).unwrap_or_else(|e| panic!("the run's physics has the electrons' cold pressure and no C/O ceiling: {e}"))
+}
 
 /// The fractions as P8 leaves them: clamped ≥ 0 and divided by their sum, pure hydrogen when none is positive.
 pub fn renormalised(x: &[f64; NS]) -> [f64; NS] {
@@ -95,6 +115,8 @@ pub struct Floors {
     sigma_floor: f64,
     /// m_tov_sb for the run's physics (§2.11 item 2, sinks.rs [`m_tov_sb`]): a cell whose disk r ≤ r_hold holds it is free.
     m_tov: f64,
+    /// m_ch_sb for the run's physics ([`m_ch_sb`]): an iron cell (X_Fe ≥ 10⁻³, X_n < 0.5) whose disk holds it is free.
+    m_ch: f64,
     /// σ_hold: the least Σ a held cell has (§2.7 [M0-TG2]; physics.json's `sigma_hold` since [M0-D71g]).
     sigma_hold: f64,
     /// η_hold: a cell is held at ε_th ≤ η_hold · ε_cold and released past twice that (§2.7 [M0-TG2]; `eta_hold`).
@@ -114,6 +136,7 @@ impl Floors {
             sigma_vac: get("sigma_vac"),
             sigma_floor: get("sigma_floor"),
             m_tov: m_tov_sb(physics, elements),
+            m_ch: m_ch_sb(physics, elements),
             sigma_hold: physics.get("sigma_hold").expect("physics.json key sigma_hold"),
             eta_hold: physics.get("eta_hold").expect("physics.json key eta_hold"),
             r_hold: physics.get("r_hold").expect("physics.json key r_hold"),
@@ -179,6 +202,11 @@ impl Floors {
         self.m_tov
     }
 
+    /// m_ch_sb as the hold reads it.
+    pub fn m_ch(&self) -> f64 {
+        self.m_ch
+    }
+
     /// σ_hold as this run reads it (physics.json's `sigma_hold`, §2.7 [M0-D71g]).
     pub fn sigma_hold(&self) -> f64 {
         self.sigma_hold
@@ -200,8 +228,9 @@ impl Floors {
     }
 
     /// Whether a cell of Σ `sigma`, momentum `mom`, energy `energy` and fractions `x`, whose disk r ≤ r_hold holds `m_disk()`,
-    /// is held after P8, given whether it was held before (§2.7 [M0-TG2], [M0-D71f], [M0-R13]; §0.5 [M0-T130]): the
-    /// hold's test, or its release with the hysteresis. The disk gate reads on both kinds alike, so no cell flickers at it;
+    /// is held after P8, given whether it was held before (§2.7 [M0-TG2], [M0-R13], [M0-D273]; §0.5 [M0-T130]): the
+    /// hold's test, or its release with the hysteresis. The disk gate is m_ch_sb for an iron cell (X_Fe ≥ 10⁻³ with
+    /// X_n < 0.5), m_tov_sb for any other, read on held and free cells alike, so no cell flickers at it;
     /// `m_disk` is called only where the rest of the test holds or keeps the cell (so only at Σ ≥ ½σ_hold) — the answer
     /// is the same, the 1,809-cell sum spared everywhere else.
     pub fn holds(&self, sigma: f64, mom: [f64; 2], energy: f64, x: &[f64; NS], m_disk: impl FnOnce() -> f64, was_held: bool) -> bool {
@@ -209,13 +238,14 @@ impl Floors {
         let comp = self.elements.composition(&x);
         let cold = self.eos.eps_cold(sigma, comp.y_e, x[ID_N]);
         let eps_th = energy / sigma - 0.5 * (mom[0] * mom[0] + mom[1] * mom[1]) / (sigma * sigma) - cold;
-        let kind = x[ID_FE] < IRON_TRACE || x[ID_N] >= NEUTRON_RICH;
+        let iron = x[ID_FE] >= IRON_TRACE && x[ID_N] < NEUTRON_RICH;
+        let gate = if iron { self.m_ch } else { self.m_tov };
         let rest = if was_held {
-            !(eps_th > 2.0 * self.eta_hold * cold || sigma < 0.5 * self.sigma_hold || !kind)
+            !(eps_th > 2.0 * self.eta_hold * cold || sigma < 0.5 * self.sigma_hold)
         } else {
-            sigma >= self.sigma_hold && eps_th <= self.eta_hold * cold && kind
+            sigma >= self.sigma_hold && eps_th <= self.eta_hold * cold
         };
-        rest && m_disk() < self.m_tov
+        rest && m_disk() < gate
     }
 
     /// The hold over the whole world, in place, after [`Floors::apply`]: `held` (one flag per cell) becomes the mask the

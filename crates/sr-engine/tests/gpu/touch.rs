@@ -2,7 +2,7 @@
 //! fate follows the change (B7: "Add gas to a shining star (it gets heavier and its fate changes), erase a chunk"). Two lives,
 //! each a preset run under an edits file (`--edits`, §2.12.5) whose every entry fires at the first step the heaviest object's central
 //! hydrogen is under 0.5 (`object_until`), the entries going out in the file's order, at most eight a step:
-//! - `touch_paint`: the Sun-like preset, hydrogen painted onto its centre (radius 40, 51 frames of the brush) until it weighs
+//! - `touch_paint`: the Sun-like preset, hydrogen painted onto its centre (radius 40, 45 frames of the brush) until it weighs
 //!   about 1.25 × m_up_sb — the prediction moves from a white dwarf to a supernova, and the life ends a neutron star (or a black hole,
 //!   whichever the new prediction names);
 //! - `touch_erase`: the Massive preset, erased from outside in (four rings of sixteen radius-40 disks, 100, 80, 62 and 54 cells from

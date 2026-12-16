@@ -121,6 +121,7 @@ pub const STRINGS: &[(&str, &str)] = &[
     ("inspect.density", "Density: {density} (sandbox units)"),
     ("inspect.speed", "Speed: {speed} cells per time unit (Mach {mach})"),
     ("units.suns", "{value} Suns"),
+    ("units.suns_under", "under {value} Suns"),
     ("units.kelvin", "{value} K"),
     ("units.kelvin_million", "{value} million K"),
     ("units.kelvin_billion", "{value} billion K"),

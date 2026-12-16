@@ -1,0 +1,13 @@
+progress: scope floors GO 4.27 s wall · 1/2 scopes · elapsed 4.68 s · ETA ~3 min — basis: last run of floors on laserax-ai (2026-12-10); last run of held_core on laserax-ai (2026-12-10)
+progress: still running held_core · elapsed 35 s · ETA ~2 min — basis: last run of floors on laserax-ai (2026-12-10); last run of held_core on laserax-ai (2026-12-10)
+progress: still running held_core · elapsed 1 min · ETA ~2 min — basis: last run of floors on laserax-ai (2026-12-10); last run of held_core on laserax-ai (2026-12-10)
+progress: still running held_core · elapsed 2 min · ETA ~1 min — basis: last run of floors on laserax-ai (2026-12-10); last run of held_core on laserax-ai (2026-12-10)
+progress: still running held_core · elapsed 2 min · ETA ~54 s — basis: last run of floors on laserax-ai (2026-12-10); last run of held_core on laserax-ai (2026-12-10)
+progress: scope held_core GO 3 min wall · 2/2 scopes · elapsed 3 min · ETA ~0.00 s — basis: nothing to run on laserax-ai
+held_core  29/0/0        3 min  GO
+floors     12/0/0       4.27 s  GO
+logs: milestones/m0/logs/M0-D273.<scope>.log · record: loop_times.jsonl · tree 5f72d6bec7c1+e8b74ae906b8
+anchor: 176 path×scope entries moved by this run
+anchor: 489 paths checked · 577 skipped (4 classes) · 2 never checked · 45 stale · 1 unclassified · 0 owed · 536 covered of 1114 visible
+verify: 41 passed, 0 failed, 0 skipped · 2/2 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 3 min · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 4.36->2.4
+=== GO ===

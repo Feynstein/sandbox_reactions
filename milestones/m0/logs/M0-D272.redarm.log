@@ -1,0 +1,11 @@
+progress: still running redarm formats: plant format-age-no-hours · elapsed 30 s · ETA ~4.78 s — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: campaign formats 6/6 plants · RED 6 · GREEN 0 · ERROR 0 · 40 s
+formats · clean: proven by M0-D272 2026-12-16T09:38:06-05:00 (fingerprint f865379410d3) · a copy passed for M0-D257 2026-12-13T20:04:17-05:00
+formats · plant format-grouping · RED (proven: 9 failed) · re-armed: (b) crates/sr-app/src/format.rs moved since its red
+formats · plant reading-uncapped · RED (proven: 3 failed) · re-armed: (b) crates/sr-app/src/format.rs moved since its red
+formats · plant format-legend-uncapped · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/format.rs moved since its red
+formats · plant format-steps-plural · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/format.rs moved since its red
+formats · plant format-age-no-hours · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/format.rs moved since its red
+formats · plant format-mass-no-floor · RED (proven: 2 failed) · re-armed: (a) no red proof yet
+redarm: 6 plants · 6 red · 0 vouched · 0 green · 0 errors · scope formats · 40 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-D272.formats.redarm.log
+=== GO ===

@@ -1,0 +1,31 @@
+formats   GO (already GO on these bytes at 2026-12-16T09:38:06-05:00 by M0-D272, fingerprint f865379410d3 — not re-run)
+strings   GO (already GO on these bytes at 2026-12-16T09:38:06-05:00 by M0-D272, fingerprint 555aead9ad2f — not re-run)
+formats · red-arm proven by M0-D272 2026-12-16T09:38:49-05:00 (format-age-no-hours, format-grouping, format-legend-uncapped, format-mass-no-floor, format-steps-plural, reading-uncapped) - not re-run
+FLAG oracle: tests/plants/format-mass-no-floor.patch changed since M0-D272's start - a test, case or check M0-D272's Deliver: does not name
+FLAG oracle: tools/pb/verify.json changed since M0-D272's start - a test, case or check M0-D272's Deliver: does not name
+FLAG oracle: scope `formats` changed in tools/pb/verify.json - M0-D272's Deliver: names neither it nor the manifest
+logs: milestones/m0/logs/M0-D272.<scope>.log · record: loop_times.jsonl · tree 5f72d6bec7c1+51991f102d79
+anchor: 0 path×scope entries moved by this run
+anchor: 489 paths checked · 579 skipped (4 classes) · 2 never checked · 46 stale · 1 unclassified · 0 owed · 537 covered of 1117 visible
+uncommitted: 32 path(s) not committed (23 changed, 9 untracked)
+left to the V: boot (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: build (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: capture (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: desktop (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: measure_ui (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: plan_lint (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_banner (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_display (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_inspect (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_legend (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_presets (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_remnant (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_star (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_tools (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_topbar (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_world (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_zoom (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: watch_only (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: web (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+verify: 26 passed, 0 failed, 0 skipped · 2/2 scopes GO · 0 skipped · 0 owed · 5 arms owed · 2 not re-run · 0 NOT RUN · 0 not impacted · 0.09 s + loop 0.35 s · mode claim · jobs 8 · box laserax-ai · python 3.12.3 · load 3.79->3.79 · base: M0-D272's start 2026-12-16T09:36:21-05:00
+=== GO ===

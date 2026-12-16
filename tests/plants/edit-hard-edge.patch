@@ -1,0 +1,13 @@
+--- a/crates/sr-engine/shaders/edit.wgsl
++++ b/crates/sr-engine/shaders/edit.wgsl
+@@ -132,8 +132,8 @@
+ // 1 inside, falling linearly over the last cells, never 0 within the disk. Dense gas ending in vacuum within one cell turned
+ // its cold energy into heat in P4's fluxes, and the stroke's rim glowed (M0-D269).
+ fn paint_edge(d2: i32, r: i32) -> f32 {
+-    let w = min(PAINT_FADE, 0.5 * (f32(r) + 1.0));
+-    return clamp((f32(r) + 0.5 - sqrt(f32(d2))) / w, 0.0, 1.0);
++    // Planted: the hard edge back — the whole ΔΣ in every cell of the disk (M0-D270's plant).
++    return 1.0;
+ }
+ 
+ @compute @workgroup_size(1)

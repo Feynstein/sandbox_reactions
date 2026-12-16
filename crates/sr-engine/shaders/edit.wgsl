@@ -12,7 +12,8 @@
 // (§1.3.4). `edit_finish` empties the queue and, for a Clear, removes the sinks.
 //
 // What each kind does to a cell (m0_contrat.md §1.12; all at rest, momentum density unchanged):
-// - paint: inside the disk, ΔΣ = paint_sigma × share of the species at T = paint_t, mixed by mass;
+// - paint: inside the disk, ΔΣ = paint_sigma × share × the edge's fade (`paint_edge`, §0.5 [M0-D270]) of the species at
+//   T = paint_t, mixed by mass — the other tools act on the whole disk alike;
 // - drop: where the preset cloud's patch holds Σ_p, that mass at the cloud's temperature and composition, mixed likewise;
 // - erase, clear: the floor state — Σ_floor, u = 0, T_floor, pure hydrogen (M0-T3's default composition); a clear also
 //   empties the hold's mask (§2.7 [M0-TG2]), so the step's P4 meets no held cell — the other kinds leave it to P8;
@@ -122,6 +123,17 @@ fn held_factor(factor: f32, k: u32) -> f32 {
 
 fn edit_count() -> u32 {
     return min(queue[0], MAX_EDITS);
+}
+
+// The cells over which a paint fades out at the brush's edge; a brush too small for them fades over half its width.
+const PAINT_FADE: f32 = 3.0;
+
+// The share of a paint's ΔΣ a cell takes at squared distance `d2` from the centre of a brush of radius `r` (§0.5 [M0-D270]):
+// 1 inside, falling linearly over the last cells, never 0 within the disk. Dense gas ending in vacuum within one cell turned
+// its cold energy into heat in P4's fluxes, and the stroke's rim glowed (M0-D269).
+fn paint_edge(d2: i32, r: i32) -> f32 {
+    let w = min(PAINT_FADE, 0.5 * (f32(r) + 1.0));
+    return clamp((f32(r) + 0.5 - sqrt(f32(d2))) / w, 0.0, 1.0);
 }
 
 @compute @workgroup_size(1)
@@ -285,7 +297,8 @@ fn edit_cells(@builtin(global_invocation_id) id: vec3<u32>) {
             for (var i = 0u; i < N_SPECIES; i++) {
                 xp[i] = select(0.0, 1.0, i == sp);
             }
-            let d = deposit(&c, params.paint_sigma * bitcast<f32>(word(k, W_SHARE)), xp, params.paint_t * eos.inv_mu_coef[sp / 4u][sp % 4u]);
+            let ds = params.paint_sigma * bitcast<f32>(word(k, W_SHARE)) * paint_edge(dx * dx + dy * dy, r);
+            let d = deposit(&c, ds, xp, params.paint_t * eos.inv_mu_coef[sp / 4u][sp % 4u]);
             mass.x += d.x;
             en[0] += d.y;
             touched = true;

@@ -1,0 +1,22 @@
+append: checks=3 failed=0 warnings=0 · flow=per-task · flow_row=written
+=== GO ===
+append: checks=3 failed=0 warnings=0 · flow=per-task · flow_row=written
+=== GO ===
+append: checks=3 failed=0 warnings=0 · flow=per-task · flow_row=written
+=== GO ===
+append: checks=3 failed=0 warnings=0 · flow=per-task · flow_row=written
+=== GO ===
+append: checks=3 failed=0 warnings=0 · flow=per-task · flow_row=written
+=== GO ===
+exit 0
+flag: checks=1 failed=0 warnings=0
+=== GO ===
+flag: checks=1 failed=0 warnings=0
+=== GO ===
+flag: checks=1 failed=0 warnings=0
+=== GO ===
+exit 0
+close: checks=7 failed=0 warnings=0 · handoff_lines=6 · flow=per-task · set=4 · replaced=4 · appended=0
+=== GO ===
+handoff: checks=1 failed=0 warnings=0
+=== GO ===
