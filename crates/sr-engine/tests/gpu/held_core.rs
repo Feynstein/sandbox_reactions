@@ -34,6 +34,13 @@
 //!   C/O with X_Fe 1.1 × 10⁻³ (iron: m_ch_sb's) never; iron released once its disk crosses to 1.05 m_ch_sb; held C/O
 //!   at 1.05 m_ch_sb released once its iron appears past the trace.
 //!
+//! - **The walk's dab** (M0-D279, §2.3.4 [M0-D279]): walk 4's hydrogen dab (M0-D274's repro) 305 steps of every pass —
+//!   a free cell beside the held core reads its hydrostatic ghost, so the rim d 7–9 stays ≤ 4 sb and P8's floor over
+//!   steps 50–305 ≤ 123 (12,343 and 17–19 sb with the held core's own state read).
+//! - **The walk's iron dab** (M0-D280, §2.7 [M0-D280]): the same dab in iron (Fe at T_floor) — its cold layer is under a
+//!   cell thick on the held core (Π/(Σg) 0.47 cell at d 7), so the cell at the cliff's foot joins the hold: the ring's
+//!   hottest ≤ 4 sb (9.36 before) and P8's floor over steps 50–305 ≤ 23, 1 % of its 2,297 before.
+//!
 //! Plant `held-wall-pressure-only`: the held wall takes §2.8's bounce flux, Π alone (M0-R11: the M 900 disk ran to KE 5 × 10⁶).
 //!
 //! **The GPU** (M0-D71c; hydro.wgsl's held cells, the adapter `SR_TEST_ADAPTER` names, R12): every GPU case starts from
@@ -56,6 +63,9 @@
 //! - **The pull** (M0-D151, §1.4.2 [M0-D149]: P2's g_pull, the field of all but the held cells, what hydro.wgsl's held
 //!   cells read): the twin's two pull cases on the GPU — the world of held cells books `held` exactly 0 (P2's f32 field
 //!   summed over it is not), the held block beside warm gas books the gas's pull within [`PULL_BAND`] of the twin's.
+//! - **The walk's dab on the GPU** (M0-D279): the twin's dab as a step-0 dump through `headless` — the rim, the floor and
+//!   the energy created over steps 50–305 on the twin's bounds. **The iron dab on the GPU** (M0-D280) likewise, on the
+//!   iron case's bounds (floors.wgsl's foot, tested in `floor_cells`), the energy created printed.
 //! - **G-REST's window** (M0-D71f): scenes/remnant_window.bin — M0-D67's box of the Sun-like life's step 450,000 in a
 //!   128 × 128 leave world ([`cut_window`]; `SR_WRITE_SCENES=1` re-cuts it from the git-ignored source) — 10,000 steps of
 //!   every pass through `headless`: floor_added ≤ 15 % of radiated, both halves printed (the twin's 1.2 % and 46 %).
@@ -71,7 +81,10 @@
 //! iron never held (M0-D273's symptom). Plant `hold-iron-ungated`: iron gated by m_tov_sb, m_ch_sb dropped. Plant
 //! `neutron-hold-ungated`: the m_tov_sb gate dropped on the twin and in floors.wgsl — M0-R13's F, the neutron-rich core
 //! held at any mass. Plant `hold-constants-ignored`: the old literals (10, 0.1, 24) back in the twin's `Floors::new` and
-//! P8's uniform — the override case holds 16 on both sides.
+//! P8's uniform — the override case holds 16 on both sides. Plant `held-wall-unbalanced`: the free cell's slopes read the
+//! held cell's own state again on the twin and in hydro.wgsl (M0-D279's symptom: both dab cases red). Plant
+//! `hold-foot-off`: the foot of a cliff never held, on the twin and in floors.wgsl (M0-D280's symptom: both iron dab cases
+//! red).
 
 use std::path::{Path, PathBuf};
 
@@ -89,8 +102,8 @@ use sr_physics::eos::Eos;
 use sr_physics::reference::floors::Floors;
 use sr_physics::reference::grav::Gravity;
 use sr_physics::reference::hydro::{Edge, Hydro, State, COMPONENTS};
-use sr_physics::reference::{Switches, Twin};
-use sr_physics::registry::{Elements, Physics, N_SPECIES};
+use sr_physics::reference::{heat, react, Burning, Switches, Twin};
+use sr_physics::registry::{Elements, Physics, Reactions, N_SPECIES};
 
 /// G-REST's run and its window's start (§5.1 [M0-TG2]).
 const STEPS: u64 = 10_000;
@@ -739,6 +752,180 @@ fn an_iron_core_is_held_under_m_ch_sb() {
     assert_eq!(masks[0].0, IRON[0], "iron at 0.95 and 1.05 m_ch_sb, C/O with X_Fe 9e-4 and 1.1e-3 at 1.05, iron at 0.95, C/O at 1.05");
     assert_eq!(masks[1].0, IRON[1], "the fifth's disk crossed to 1.05 m_ch_sb, the sixth's iron appeared");
     assert_eq!((masks[0].1, masks[1].1), (4, 2), "cells held off the probes'");
+}
+
+// ---- the walk's dab on its held core (M0-D279, §2.3.4 [M0-D279]) ----
+
+/// The dab (M0-D274's repro of walk 4's y01): a 128 × 128 leave world, a Brush of radius 8 painted paused for 600 frames
+/// — f32 adds of paint_sigma × edit.wgsl's `paint_edge` (§0.5 [M0-D270]) — then × 0.99999, so its d = 6 ring lands
+/// under σ_hold as the walk's did (f32 sums over 10 s fall either side of 10 by frame rate, M0-D274), pure H at T_floor,
+/// at rest; every pass on.
+const DAB_W: usize = 128;
+const DAB_R: i32 = 8;
+const DAB_FRAMES: usize = 600;
+const DAB_SCALE: f64 = 0.99999;
+/// The walk's 305 steps, the window from step 50 (the painted edge's own heat, M0-D269's, spent by then).
+const DAB_STEPS: u64 = 305;
+const DAB_FROM: u64 = 50;
+/// The rim d 7–9 on the +x axis at step 305, in T_sb (§2.1): ≤ 4 — the lead, 2026-12-17, «≤ 4 sb, print ring
+/// (Recommended)»; 18.2 / 19.0 / 17.0 before M0-D279, 3.11 / 1.70 / 2.43 after (the infall onto the core's own heat).
+const RIM_BOUND: f64 = 4.0;
+/// P8's floor_added over steps 50–305 and the energy created there (Δ(E + W) + what left): ≤ 1 % of M0-D274's 12,343 and
+/// 12,341 — the lead, 2026-12-17, «≤ 123 created (Recommended)».
+const DAB_ENERGY_BOUND: f64 = 123.0;
+
+/// [M0-D280] The iron dab's bound on the ring's hottest gas cell, T_sb at step 305: the H dab's ≤ 4 — the lead, 2026-12-17,
+/// «≤ 4 sb, as the H dab (Recommended)»; 9.36 before M0-D280, 2.98 after (the twin).
+const IRON_RING_BOUND: f64 = 4.0;
+/// [M0-D280] P8's floor_added over the iron dab's steps 50–305: ≤ 1 % of the 2,297 it read before (all of it beside held
+/// cells) — M0-D280's Verify 2; 11.1 after (the twin: 0.88 beside held, the rest the dab's outer gas).
+const IRON_FLOOR_BOUND: f64 = 23.0;
+
+/// The dab's f32 planes (the GPU's numbers; the twin reads them in f64): painted in `species` (H, or [M0-D280] Fe), the
+/// world around it hydrogen.
+fn dab_planes(physics: &Physics, species: &str) -> Vec<f32> {
+    let (elements, eos) = (elements(), Eos::from_physics(physics).unwrap());
+    let (w, n, c) = (DAB_W, DAB_W * DAB_W, (DAB_W / 2) as i32);
+    let paint = physics.get("paint_sigma").unwrap() as f32;
+    let t_floor = physics.get("t_floor").unwrap();
+    let hy = fractions(&[("H", 1.0)]);
+    let paint_x = fractions(&[(species, 1.0)]);
+    let cells: Vec<Cell> = (0..n)
+        .map(|i| {
+            let (dx, dy) = ((i % w) as i32 - c, (i / w) as i32 - c);
+            let d2 = dx * dx + dy * dy;
+            let mut sigma = 1e-8f32;
+            if d2 <= DAB_R * DAB_R {
+                let fade = ((DAB_R as f32 + 0.5 - (d2 as f32).sqrt()) / 3f32.min(0.5 * (DAB_R as f32 + 1.0))).clamp(0.0, 1.0);
+                for _ in 0..DAB_FRAMES {
+                    sigma += paint * fade;
+                }
+            }
+            let (sigma, x) = if sigma > 1e-7 { (f64::from(sigma) * DAB_SCALE, paint_x) } else { (f64::from(sigma), hy) };
+            let comp = elements.composition(&x);
+            let energy = sigma * (t_floor * comp.inv_mu + eos.eps_cold(sigma, comp.y_e, 0.0));
+            Cell { sigma, mom: [0.0; 2], energy, x }
+        })
+        .collect();
+    to_f32(&state(w, w, &cells))
+}
+
+/// The dab's twin, every pass on (the scene's neutrinos on), leave.
+fn dab_twin(physics: &Physics, planes: &[f32]) -> Twin {
+    let records = Reactions::shipped(&elements(), physics).unwrap();
+    let burning = Burning { heat: heat::TestFlags::default(), react: react::TestFlags::default(), reactions: &records, neutrinos: true };
+    let switches = Switches { gravity: true, hydro: true, heat: true, reactions: true };
+    Twin::new(physics, &elements(), Edge::Leave, switches, Some(burning), DAB_W, DAB_W, planes.iter().map(|&v| f64::from(v)).collect())
+        .unwrap()
+}
+
+/// T_sb (μ ε_th, ε_th unfloored) of cell `i` of f64 planes.
+fn t_sb(eos: &Eos, planes: &[f64], n: usize, i: usize) -> f64 {
+    let x: [f64; N_SPECIES] = std::array::from_fn(|k| planes[(4 + k) * n + i]);
+    let comp = elements().composition(&x);
+    let (s, px, py) = (planes[i], planes[n + i], planes[2 * n + i]);
+    let eps = planes[3 * n + i] / s - 0.5 * (px * px + py * py) / (s * s) - eos.eps_cold(s, comp.y_e, x[elements().index_of("n").unwrap()]);
+    eps / comp.inv_mu
+}
+
+/// The rim d 7–9 on the +x axis, and the hottest gas cell (Σ ≥ Σ_vac) of the ring 6.5 ≤ d < 9.5 (printed, not graded).
+fn dab_rim(physics: &Physics, planes: &[f64]) -> ([f64; 3], f64) {
+    let (eos, n, c) = (Eos::from_physics(physics).unwrap(), DAB_W * DAB_W, DAB_W / 2);
+    let sv = physics.get("sigma_vac").unwrap();
+    let rim = std::array::from_fn(|k| t_sb(&eos, planes, n, c * DAB_W + c + 7 + k));
+    let ring = (0..n)
+        .filter(|&i| {
+            let d = ((i % DAB_W) as f64 - c as f64).hypot((i / DAB_W) as f64 - c as f64);
+            (6.5..9.5).contains(&d) && planes[i] >= sv
+        })
+        .map(|i| t_sb(&eos, planes, n, i))
+        .fold(0.0, f64::max);
+    (rim, ring)
+}
+
+/// E + W of the twin's state: Σ E + ½ Σ Σφ (φ of the state as it stands, free space).
+fn energy_with_gravity(physics: &Physics, st: &State) -> f64 {
+    let sv = physics.get("sigma_vac").unwrap();
+    let f = Gravity::new(1.0).field(st.plane(0), sv, st.width, st.height).unwrap();
+    total(st, 3) + 0.5 * st.plane(0).iter().zip(&f.phi).map(|(a, b)| a * b).sum::<f64>()
+}
+
+#[test]
+fn the_walks_dab_rests_on_its_held_core() {
+    // M0-D279: walk 4's dab (M0-D274) on the twin, 305 steps of every pass. A cold layer at rest on a held core stays at
+    // rest: its free cells' slopes read their hydrostatic ghost in the held cells' place (§2.3.4 [M0-D279]). With the
+    // held core's own Π read there instead, the d = 6 ring stood moving out at u ≈ 1 and P8's floor refilled it — 12,343
+    // over steps 50–305, the rim d 7–9 at 17–19 sb. The twin keeps no radiated: its Δ(E + W) is printed, the energy
+    // created graded on the GPU's ledger.
+    let physics = physics();
+    let mut twin = dab_twin(&physics, &dab_planes(&physics, "H"));
+    let c = DAB_W / 2;
+    let held0 = twin.held_mask().iter().filter(|&&m| m).count();
+    let ring_free = !twin.held_mask()[c * DAB_W + c + 6] && twin.held_mask()[c * DAB_W + c + 5];
+    let (mut floor_from, mut ew_from) = (f64::NAN, f64::NAN);
+    for step in 1..=DAB_STEPS {
+        twin.step();
+        if step == DAB_FROM {
+            floor_from = twin.booked.floor_added;
+            ew_from = energy_with_gravity(&physics, &twin.state);
+        }
+    }
+    let floor = twin.booked.floor_added - floor_from;
+    let ew = energy_with_gravity(&physics, &twin.state) - ew_from;
+    let (rim, ring) = dab_rim(&physics, &twin.state.planes);
+    let held = twin.held_mask().iter().filter(|&&m| m).count();
+    println!(
+        "SR-HELD-DAB twin: held {held0} at step 0, {held} at {DAB_STEPS}; rim d 7–9 (+x) {:.3} / {:.3} / {:.3} sb (bound \
+         {RIM_BOUND}; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest {ring:.3} sb; floor_added over steps \
+         {DAB_FROM}–{DAB_STEPS} {floor:.4} (bound {DAB_ENERGY_BOUND}; 12,343 before); Δ(E + W) {ew:+.3}, sim time {:.4}",
+        rim[0],
+        rim[1],
+        rim[2],
+        twin.sim_time()
+    );
+    assert!(ring_free, "the dab's d = 5 cell is not held or its d = 6 ring is: not the walk's wall");
+    assert!(held > 0, "no cell held at step {DAB_STEPS}: the case grades no wall");
+    assert!(rim.iter().all(|&t| t <= RIM_BOUND), "the rim d 7–9 at {rim:?} sb (bound {RIM_BOUND})");
+    assert!(floor <= DAB_ENERGY_BOUND, "floor_added {floor} over steps {DAB_FROM}–{DAB_STEPS} (bound {DAB_ENERGY_BOUND})");
+}
+
+#[test]
+fn the_walks_iron_dab_rests_on_its_held_core() {
+    // M0-D280: the dab in iron on the twin, 305 steps of every pass. Iron's cold layer on the held core is under a cell
+    // thick (Π/(Σg) 0.47 cell at d 7): the wall cell at the cliff's foot stood under-held, the sticky rule stopping its
+    // fall, and gravity's face work charged its heat for the mass HLL lifted up the cliff — P8's floor 2,297 over steps
+    // 50–305, the ring at 9.4 sb. Held now (§2.7 [M0-D280]), the core's surface is the cell above it.
+    let physics = physics();
+    let mut twin = dab_twin(&physics, &dab_planes(&physics, "Fe"));
+    let c = DAB_W / 2;
+    let held0 = twin.held_mask().iter().filter(|&&m| m).count();
+    let ring_free = !twin.held_mask()[c * DAB_W + c + 6] && twin.held_mask()[c * DAB_W + c + 5];
+    let (mut floor_from, mut ew_from) = (f64::NAN, f64::NAN);
+    for step in 1..=DAB_STEPS {
+        twin.step();
+        if step == DAB_FROM {
+            floor_from = twin.booked.floor_added;
+            ew_from = energy_with_gravity(&physics, &twin.state);
+        }
+    }
+    let floor = twin.booked.floor_added - floor_from;
+    let ew = energy_with_gravity(&physics, &twin.state) - ew_from;
+    let (rim, ring) = dab_rim(&physics, &twin.state.planes);
+    let held = twin.held_mask().iter().filter(|&&m| m).count();
+    let foot = twin.held_mask()[c * DAB_W + c + 7];
+    println!(
+        "SR-HELD-IRON-DAB twin: held {held0} at step 0, {held} at {DAB_STEPS} (d 7 held: {foot}); the ring's hottest {ring:.3} \
+         sb (bound {IRON_RING_BOUND}; 9.36 before M0-D280), rim d 7–9 (+x) {:.3} / {:.3} / {:.3} sb; floor_added over steps \
+         {DAB_FROM}–{DAB_STEPS} {floor:.4} (bound {IRON_FLOOR_BOUND}; 2,297 before); Δ(E + W) {ew:+.3}, sim time {:.4}",
+        rim[0],
+        rim[1],
+        rim[2],
+        twin.sim_time()
+    );
+    assert!(ring_free, "the iron dab's d = 5 cell is not held or its d = 6 ring is: not the walk's wall");
+    assert!(held > held0, "no cell joined the hold by step {DAB_STEPS}: the case grades no foot");
+    assert!(ring <= IRON_RING_BOUND, "the ring's hottest at {ring} sb (bound {IRON_RING_BOUND})");
+    assert!(floor <= IRON_FLOOR_BOUND, "floor_added {floor} over steps {DAB_FROM}–{DAB_STEPS} (bound {IRON_FLOOR_BOUND})");
 }
 
 // ---- the GPU (M0-D71c) ----
@@ -1484,4 +1671,92 @@ fn gpu_the_remnant_window_shines_on_its_own_heat() {
     assert!(radiated > 0.0, "the window radiated nothing");
     assert!(floor <= WINDOW_SHARE * radiated, "floor_added {floor} over the window's {STEPS} steps against radiated {radiated} (bound {WINDOW_SHARE})");
     let _ = std::fs::remove_dir_all(dir);
+}
+
+// ---- the walk's dab on the GPU (M0-D279; M0-D280's in iron) ----
+
+/// What a GPU dab run read at step 305 and over steps 50–305.
+struct GpuDab {
+    adapter: String,
+    held: usize,
+    rim: [f64; 3],
+    ring: f64,
+    floor: f64,
+    created: f64,
+    ew: f64,
+    left: f64,
+    sim_time: Value,
+}
+
+/// The twin's dab in `species` as a step-0 dump (`headless::twin_dump`: its f32 planes and the hold's mask), `headless
+/// --load-dump` 305 steps of every pass in a leave world, dumps every 50: the rim d 7–9 and the ring at step 305, the
+/// ledger's floor_added and energy created (Δ(cold + thermal + kinetic + potential) + radiated, neutrino_lost, escaped and
+/// swallowed) over steps 50–305.
+fn gpu_dab(physics: &Physics, species: &str) -> GpuDab {
+    let twin = dab_twin(physics, &dab_planes(physics, species));
+    let world = WorldConfig::new(DAB_W as u32, DAB_W as u32).unwrap();
+    let dir = scratch(&format!("dab_{species}"));
+    let (scene, dump) = (dir.join("dab.json"), dir.join("dab.bin"));
+    std::fs::write(&scene, format!(r#"{{"version": 1, "world": {{"width": {DAB_W}, "height": {DAB_W}, "edge": "leave"}}, "slowdown": false, "switches": {{"gravity": true, "hydro": true, "heat": true, "reactions": true, "neutrinos": true, "sinks": true}}, "objects": []}}"#)).unwrap();
+    // P5 runs: F and its rate as the twin's first step reads them, 0 (`Twin`'s flux before step 0).
+    let n = DAB_W * DAB_W;
+    let start = Dump { flux: Some(vec![0.0; 2 * n]), rate: Some(vec![0.0; n]), ..headless::twin_dump(&twin, world) };
+    start.write(&dump).unwrap();
+    let out = dir.join("out");
+    let mut args: Vec<String> = ["--scene", &scene.display().to_string(), "--load-dump", &dump.display().to_string(), "--steps", &DAB_STEPS.to_string(), "--dump-every", &DAB_FROM.to_string(), "--out", &out.display().to_string()]
+        .iter()
+        .map(|s| s.to_string())
+        .collect();
+    if let Some(adapter) = std::env::var("SR_TEST_ADAPTER").ok().filter(|s| !s.trim().is_empty()) {
+        args.extend(["--adapter".to_string(), adapter]);
+    }
+    assert_eq!(headless::run(&args), 0, "headless {args:?}");
+    let summary: Value = serde_json::from_slice(&std::fs::read(out.join("summary.json")).unwrap()).unwrap();
+    assert_eq!(summary["steps"].as_u64(), Some(DAB_STEPS), "the dab's steps");
+    let observers: Value = serde_json::from_slice(&std::fs::read(out.join(format!("dumps/s_{DAB_FROM}.observers.json"))).unwrap()).unwrap();
+    let (from, end) = (&observers["ledger"]["last"]["energy"], &summary["ledger"]["end"]["energy"]);
+    let e = |r: &Value, k: &str| number(&r[k]);
+    let span = |k: &str| e(end, k) - e(from, k);
+    let floor = span("floor_added");
+    let ew = ["cold", "thermal", "kinetic", "potential"].iter().map(|k| span(k)).sum::<f64>();
+    let left = ["radiated", "neutrino_lost", "escaped", "swallowed"].iter().map(|k| span(k)).sum::<f64>();
+    let last = Dump::read(&out.join(format!("dumps/s_{DAB_STEPS}.bin"))).unwrap();
+    let planes: Vec<f64> = last.planes.iter().map(|&v| f64::from(v)).collect();
+    let (rim, ring) = dab_rim(physics, &planes);
+    let held = last.held.as_ref().map_or(0, |h| h.iter().filter(|&&m| m != 0).count());
+    let _ = std::fs::remove_dir_all(dir);
+    GpuDab { adapter: summary["adapter"]["name"].to_string(), held, rim, ring, floor, created: ew + left, ew, left, sim_time: summary["sim_time"].clone() }
+}
+
+#[test]
+fn gpu_the_walks_dab_rests_on_its_held_core() {
+    // M0-D279 on the GPU: the twin's dab through `headless` ([`gpu_dab`]) — M0-D274's run read 12,339 and 12,340 of floor
+    // and energy created over steps 50–305 before M0-D279.
+    let d = gpu_dab(&physics(), "H");
+    println!(
+        "SR-HELD-DAB GPU {}: held {} at step {DAB_STEPS}; rim d 7–9 (+x) {:.3} / {:.3} / {:.3} sb (bound {RIM_BOUND}), \
+         the ring's hottest {:.3} sb; over steps {DAB_FROM}–{DAB_STEPS} floor_added {:.4}, created {:.4} \
+         (Δ(E + W) {:+.4}, left {:.4}; bound {DAB_ENERGY_BOUND} each; 12,339 and 12,340 before M0-D279), sim time {}",
+        d.adapter, d.held, d.rim[0], d.rim[1], d.rim[2], d.ring, d.floor, d.created, d.ew, d.left, d.sim_time
+    );
+    assert!(d.held > 0, "no cell held at step {DAB_STEPS}: the case grades no wall");
+    assert!(d.rim.iter().all(|&t| t <= RIM_BOUND), "the rim d 7–9 at {:?} sb (bound {RIM_BOUND})", d.rim);
+    assert!(d.floor <= DAB_ENERGY_BOUND, "floor_added {} over steps {DAB_FROM}–{DAB_STEPS} (bound {DAB_ENERGY_BOUND})", d.floor);
+    assert!(d.created <= DAB_ENERGY_BOUND, "energy created {} over steps {DAB_FROM}–{DAB_STEPS} (bound {DAB_ENERGY_BOUND})", d.created);
+}
+
+#[test]
+fn gpu_the_walks_iron_dab_rests_on_its_held_core() {
+    // M0-D280 on the GPU: the iron dab through `headless` ([`gpu_dab`]); floors.wgsl's `floor_cells` finds the cliff's foot,
+    // the hold takes it (§2.7 [M0-D280]). The energy created is printed.
+    let d = gpu_dab(&physics(), "Fe");
+    println!(
+        "SR-HELD-IRON-DAB GPU {}: held {} at step {DAB_STEPS}; the ring's hottest {:.3} sb (bound {IRON_RING_BOUND}; 9.36 \
+         before M0-D280), rim d 7–9 (+x) {:.3} / {:.3} / {:.3} sb; over steps {DAB_FROM}–{DAB_STEPS} floor_added {:.4} \
+         (bound {IRON_FLOOR_BOUND}; 2,297 before), created {:.4} (Δ(E + W) {:+.4}, left {:.4}), sim time {}",
+        d.adapter, d.held, d.ring, d.rim[0], d.rim[1], d.rim[2], d.floor, d.created, d.ew, d.left, d.sim_time
+    );
+    assert!(d.held > 0, "no cell held at step {DAB_STEPS}: the case grades no wall");
+    assert!(d.ring <= IRON_RING_BOUND, "the ring's hottest at {} sb (bound {IRON_RING_BOUND})", d.ring);
+    assert!(d.floor <= IRON_FLOOR_BOUND, "floor_added {} over steps {DAB_FROM}–{DAB_STEPS} (bound {IRON_FLOOR_BOUND})", d.floor);
 }

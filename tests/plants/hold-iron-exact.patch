@@ -1,6 +1,6 @@
 --- a/crates/sr-physics/src/reference/floors.rs
 +++ b/crates/sr-physics/src/reference/floors.rs
-@@ -238,7 +238,7 @@
+@@ -242,7 +242,7 @@
          let comp = self.elements.composition(&x);
          let cold = self.eos.eps_cold(sigma, comp.y_e, x[ID_N]);
          let eps_th = energy / sigma - 0.5 * (mom[0] * mom[0] + mom[1] * mom[1]) / (sigma * sigma) - cold;
@@ -11,12 +11,12 @@
              !(eps_th > 2.0 * self.eta_hold * cold || sigma < 0.5 * self.sigma_hold)
 --- a/crates/sr-engine/shaders/floors.wgsl
 +++ b/crates/sr-engine/shaders/floors.wgsl
-@@ -214,7 +214,7 @@
+@@ -253,7 +253,7 @@
      let mom = vec2<f32>(hydro[n + cell], hydro[2u * n + cell]);
      let cold = eps_cold(sigma, comp.y_e, x[ID_N]);
      let eps_th = hydro[3u * n + cell] / sigma - 0.5 * dot(mom / sigma, mom / sigma) - cold;
 -    let iron = x[ID_FE] >= IRON_TRACE && x[ID_N] < NEUTRON_RICH;
 +    let iron = x[ID_FE] > 0.0 && x[ID_N] < NEUTRON_RICH; // planted: a trace gated as iron
      let gate = select(hold_params.m_tov, hold_params.m_ch, iron);
-     let was = textureLoad(held, xy).x != 0u;
-     var now: bool;
+     let word = textureLoad(held, xy).x;
+     let was = (word & 1u) != 0u;

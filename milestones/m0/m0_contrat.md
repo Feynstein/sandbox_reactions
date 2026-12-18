@@ -1895,6 +1895,48 @@ access date; "my arithmetic" and "opinion" keep the research reports' meaning.
     hydrogen stroke «0.000000000000000000132 Suns» (x25), a slow one «0.0000000235 Suns» (x27) — the lead at M0-TW,
     2026-12-15: ««under 0.001 Suns» (Recommended)», shown as «Below 0.001 Suns the line reads «under 0.001 Suns», in words,
     like the kelvins' «over 3.3 billion K» cap.»
+  - [M0-D279] §2.3.4 [M0-TG2]'s «The free cell keeps its own slopes» at a held wall · **on a held face-neighbour's axis a free
+    cell's slopes read its hydrostatic ghost in the held cell's place: its mirror one cell down the γ = 2 polytrope through
+    it in hydrostatic balance, Σ_ghost = Σq, Π_ghost = Πq², q = 1 + Σ·max(g_n, 0)/(2Π) (g_n P2's g at the cell into the
+    wall); the twin's `Prim::wall_ghost` in `Hydro::predicted`, hydro.wgsl's
+    `wall_ghost` in `hancock` (a free cell inside the world); the wall's flux, the sticky rule, no work across the wall and
+    the hold unchanged. `held_core` 29 → 31 cases (walk 4's dab on the twin and the GPU); plant `held-wall-unbalanced`** ·
+    measured by M0-D279 (linux-pc, the twin and the RTX 5090, tasks/M0-D279.md): in walk 4's dab (M0-D274's repro) the free
+    d = 6 cell's MC slope read the held core's Π 1,979 as its neighbour, so its wall face held Π 587 against its own 375 and
+    its weight's 291. It stood at u ≈ +1.2 (wall +5.52, outer face −2.31, Σg −3.21 a step) until HLL's −S·Σu took the excess
+    off, and its outer face, its Σ inverted across it (2.46 | 3.15), moved E without the mass (−2.68 a step): raw ε_th below
+    0 in 28 of the 36 wall cells, P8's floor refilling them, 12,343 units in steps 50–305, the rim d 7–9 at 17–19 sb. With the
+    ghost: floor_added over steps 50–305 1.57 on the twin and 1.58 on the GPU (12,343 and 12,339), the energy created 1.53 →
+    2.39 (12,340), the rim 3.11 / 1.70 / 2.43 sb, its heat the outer gas's infall, paid; G-REST's M 900 disk 4.05 and 3.82
+    as before. The linear form first built (Π + Σg_n, Σ on the adiabat, Σ·√(Π_ghost/Π)) fixed the dab but let the M 900
+    disk's rim (Σg/Π ≈ 27, its scale height far under a cell) off the vacuum's cap on its slope: 652 of floor on the twin,
+    645 on the GPU, against G-REST's 10; Σ·(Π_ghost/Π)^⅔ kept the disk and left the dab 582. The lead at
+    M0-D274, 2026-12-17: «Balance the held wall (Recommended)»; at M0-D279, 2026-12-17: the rim ≤ 4 sb, «≤ 4 sb, print ring
+    (Recommended)», and the energy created ≤ 123, «≤ 123 created (Recommended)», for the pick's «rim ≤ 2 sandbox units» and
+    «within 1 % of radiated». The iron dab's wall cell (Σ 12 Fe; floor beside held 4,131 → 2,568) is a second mechanism,
+    filed (M0-D280).
+  - [M0-D280] §2.7 [M0-TG2]'s «A cell is held when Σ ≥ σ_hold and ε_th ≤ η_hold · ε_cold» for a free cell on a held
+    core · **a free cell with a held face-neighbour (the mask as it stood), Σ ≥ ½σ_hold, whose pressure scale height
+    Π/(Σ·g_n) is at most one cell (g_n the largest of P2's g into its held neighbours; Π of ε_th as the floor leaves it) is
+    tested by the release's band, as if held — the cliff's foot joins the core; none without P2's g; the twin's
+    `Floors::at_foot` in `hold_with` (the twin's step passes P2's field), floors.wgsl's `floor_cells` marking bit 1 of the
+    cell's mask word, the hold reading it (P2's g bound to P8; no new dispatch). `held_core` 31 → 33 cases (the iron dab
+    on the twin and the GPU); plant `hold-foot-off`** · measured by M0-D280 (linux-pc, the twin and the RTX 5090,
+    tasks/M0-D280.md): in walk 4's dab painted in iron (M0-D274's repro, Fe) the wall cell d 7 (Σ 8.08, at rest, Π/(Σg)
+    0.47 cell) stood under-held, −2.30 a step into the wall, which the sticky rule stopped; gravity's face work charged it
+    −1.28 a step at its outer face for the mass HLL lifted up the cliff into d 8 (q +0.45 while d 8 fell at −0.72: HLL's
+    diffusion across the inverted Σ jump, 4.41 | 3.77, and the Hancock step's thin outer face predicted moving out), its raw
+    ε_th below 0 in 20 of the 40 wall cells, P8's floor refilling them — 2,297 over steps 50–305, the ring at 9.36 sb. No
+    form beside the wall stood it at rest: the wall cell's face kick from its own Σ (3,383 over 0–305 against 2,568), its
+    faces on its own polytrope with the cell-source kick (2,330: the wall balanced, the lift +0.59 left), HLLC at the
+    wall cells' faces (4,725: d 7's face Π 46.5 over d 8's 18.8, the contact itself moving out), the face work's share
+    passed to the other cell (86 beside held, 3,355 dense, the ring 14.4 sb). Held at the foot (q ≥ 1.5): floor_added over
+    steps 50–305 11.14 on the twin, 11.17 on the GPU (0.88 beside held), energy created 11.13, the ring's hottest 2.976
+    sb on both, 137 → 177 held; the H dab and the M 900 disk bit for bit as before (their wall cells' q ≤ 1.42, iron's cold
+    wall cells 1.67–2.56). The held band alone (no scale-height test) held the H dab's d = 6 ring, painted cold at Σ
+    9.9999, at step 1 and put its rim at 6.2 sb, past [M0-D279]'s 4. The lead at M0-D280, 2026-12-17: «Hold thin cold
+    layers (Recommended)»; the iron case's bound «≤ 4 sb, as the H dab (Recommended)» on the ring's hottest, and the
+    block's floor ≤ 1 % of today's (≤ 23).
 - **0.6 Arithmetic corrections:** none.
 - **0.7 Words.** *cell* — one square of the ~~600 × 400~~ [M0-D203] 800 × 800 world (§2.8); *step* — one pass sequence P0–P9
   (§1.3.2); *rung* — a speed setting (§1.8); *object* — a connected body of gas (§1.9.2); *star* —
@@ -2419,7 +2461,13 @@ buffers per shader stage (TW-E15), which binds native builds too (§6.2.2). Not 
   wall: HLL between the free side's predicted face state and its mirror (the normal velocity negated), the mass,
   energy and species fluxes set to exactly 0, so the normal-momentum flux is HLL's Π + Σu_n² + S·Σu_n — never §2.8's
   bounce flux, Π alone, under which gravity drove a free cell into the wall without bound (M0-R11). The free cell
-  keeps its own slopes (a mirrored stencil zeroed its pressure slope and unbalanced gravity, M0-R11) and its Σg kick;
+  keeps ~~its own slopes~~ [M0-D279] its Σg kick, and on a held face-neighbour's axis its slopes read its hydrostatic ghost in
+  the held cell's place — the cell's mirror (its normal velocity negated) one cell down the γ = 2 polytrope through it
+  (Π = KΣ²) in hydrostatic balance, its enthalpy 2Π/Σ raised by g_n, P2's g at the cell into the wall where it points there,
+  else 0 (Δx = 1): Σ_ghost = Σq, Π_ghost = Πq², q = 1 + Σg_n/(2Π) (§0.5 [M0-D279]) — never the held cell's own state, nor
+  its plain mirror (a mirrored stencil zeroed its pressure slope and unbalanced gravity,
+  M0-R11) ~~and its Σg kick~~; [M0-D280] a cold free cell whose own scale height Π/(Σg_n) is at most one cell, the foot
+  of a cliff on the core, joins the hold (§2.7 [M0-D280]), the ghost unable to stand it at rest;
   no work is done across the wall (§1.4.2). [M0-D172] The wall is sticky: after P4's update a free gas cell's (Σ ≥ Σ_vac; under
   it P8 resets the cell, its momentum booked nowhere, §2.7 [M0-T19]) momentum into a held face-neighbour is set to 0 — its kinetic energy left in E, where it becomes heat — and that momentum booked `held` (§2.9), as
   a newly held cell's is (§2.7): gas cannot move into a held cell, so its infall there is spent, never a standing momentum. [M0-D71f] Walls only, final (report item 2): nothing crosses a held wall
@@ -2564,7 +2612,14 @@ that can collapse: the white dwarf's iron core is held warm and cools through P5
 stays free for N_Fe's gate and its collapse; every other cell is gated by m_tov_sb as before. A held cell is released when ε_th > 2η_hold · ε_cold,
 Σ < ½σ_hold or ~~X_Fe > 0~~ [M0-D170] ~~X_Fe ≥ 10⁻³ [M0-D71f] with X_n < 0.5~~ [M0-D273] its r ≤ 24 mass reaches m_ch_sb while it holds iron (X_Fe ≥ 10⁻³ with X_n < 0.5), or its object reaches m_tov_sb [M0-R13] (its r ≤ 24 mass, [M0-T130]). A newly held cell's
 momentum is set to 0 — the test reads it before — its kinetic energy left in E, where it becomes heat, and that
-momentum is booked `held` (§2.9). Before step 0 the mask is the rule's on the initial state, held where the test
+momentum is booked `held` (§2.9). [M0-D280] **The cliff's foot:** a free cell with a held face-neighbour in the mask as it
+stood, Σ ≥ ½σ_hold, whose pressure scale height Π/(Σ·g_n) is at most one cell (Δx = 1) — g_n the largest of P2's g into
+its held face-neighbours, Π of ε_th as the floor leaves it; the γ = 2 polytrope through it, §2.3.4 [M0-D279]'s ghost's, q =
+1 + Σg_n/(2Π) ≥ 1.5 — is tested as a held one, by the release's band (ε_th ≤ 2η_hold · ε_cold, Σ ≥ ½σ_hold, its gate): a
+cold layer under a cell thick on a held core joins it, since no reconstruction beside the wall stands it at rest (§0.5
+[M0-D280]). Without P2's g (a run without gravity, the initial state's hold) no cell is at the foot. The twin's
+`Floors::at_foot` in `hold_with`; on the GPU `floor_cells` tests it after its own floor, from its neighbours' mask words,
+and marks the cell's word with bit 1, which the hold reads. Before step 0 the mask is the rule's on the initial state, held where the test
 passes, its zeroed momenta booked; a dump's mask is read back (§2.12.3); Clear world empties it, and P0's other edits
 leave it to the step's P8. σ_hold = 10 and η_hold = 0.1 — M0-R11's measured pick: at 0.1 a remnant's core is held while
 still warm and cools on the grid, at 10⁻³ the floor pumped until it was cold, both tuned on one dump (report item 7) —

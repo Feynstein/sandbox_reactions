@@ -1,0 +1,1339 @@
+M0-D279 start 2026-12-17T19:27:26-05:00 on linux-pc — model=claude-opus-5-5 level=high
+[2026-12-17T19:29:18-05:00] d279-probe steps=305 every=50 scale=0.99999 bud=200-202 budd=5,6,7
+run [("bud", "200-202"), ("budd", "5,6,7"), ("every", "50"), ("scale", "0.99999"), ("steps", "305")]
+initial: dt 0.011012 held 109 mass 1837.530
+  Sigma along +x: 12.0000 12.0000 12.0000 12.0000 12.0000 12.0000 9.9999 6.0000 2.0000 0.0000 0.0000
+  step 0 | d4 S 12.000 T 10H | d5 S 12.000 T 10H | d6 S 10.000 T 10 | d7 S 6.000 T 10 | d8 S 2.000 T 10 | d9 S 0.000 T 10 | d10 S 0.000 T 10 | d12 S 0.000 T 10
+step 50 t 0.5506 dt 0.01101 held 109 reset 9.368e-4 floor_added 3.656e2 radiated 2.419e2
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 10H | d6 S 3.772 T 984 | d7 S 2.327 T 367 | d8 S 1.513 T 134 | d9 S 1.052 T 134 | d10 S 0.750 T 154 | d12 S 0.346 T 389
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 9.701, min 7.599 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 269004.236 grav -357416.735 E+grav -88412.499 | thermal 2666.156 kinetic 4567.636 cold 261770.444 | floor_added by place: beside held 113.056 dense(S>=0.1) 252.685 thin 0.000 | radiated 241.935
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      10.2 K u_x +0.000 parts(K): k0 +10
+    d 6 T     983.7 K u_x +0.816 parts(K): k0 +4 hll -24 wall -1666 grav +2666 p5- -2 floor +6
+    d 7 T     367.1 K u_x -0.249 parts(K): k0 +3 hll -603 wall -134 grav +1049 p5+ +3 floor +50
+    d 8 T     134.0 K u_x +0.215 parts(K): k0 +2 hll -222 wall -36 grav +336 p5+ +17 floor +37
+    d 9 T     134.4 K u_x +1.541 parts(K): k0 +2 hll -208 wall -15 grav +240 p5+ +100 p5- -8 floor +24
+    d10 T     154.1 K u_x +3.510 parts(K): k0 +2 hll -248 wall -8 grav +275 p5+ +169 p5- -52 floor +16
+    d12 T     388.9 K u_x +8.039 parts(K): k0 +8 hll -1764 wall -2 grav +2553 p5+ +401 p5- -814 floor +7
+    hottest (S >= 0.1): (58, 62) d 6.3 S 3.496 T 1056 K: k0 +4 hll -19 wall -1512 grav +2580 p5- -4 floor +7
+    gas over 1,000 K: mass 83.209 T 1037 K: k0 +4 hll -17 wall -1497 grav +2540 p5- -4 floor +11
+step 100 t 1.1012 dt 0.01101 held 109 reset 2.599e-3 floor_added 1.610e3 radiated 2.550e2
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 10H | d6 S 4.946 T 10 | d7 S 2.425 T 2365 | d8 S 1.397 T 1484 | d9 S 0.497 T 483 | d10 S 0.254 T 46 | d12 S 0.165 T 38
+    after P4, free cells beside held: 36 cells, 28 with raw eps_th < 0, mean raw eps_th 1.003, min -0.748 (floor 0.1 for H); the floor's refill this step 69.608
+    energy: E 269727.713 grav -356908.879 E+grav -87181.167 | thermal 3884.077 kinetic 1895.535 cold 263948.101 | floor_added by place: beside held 1357.487 dense(S>=0.1) 252.685 thin 0.000 | radiated 254.971
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      10.3 K u_x +0.000 parts(K): k0 +10
+    d 6 T      10.0 K u_x +0.943 parts(K): k0 +5 hll -293 wall -7753 grav +7516 p5+ +25 p5- -11 floor +520
+    d 7 T    2365.4 K u_x +0.192 parts(K): k0 +4 hll -290 wall -107 grav +2760 p5+ +45 p5- -101 floor +55
+    d 8 T    1483.8 K u_x -1.097 parts(K): k0 +3 hll +472 wall -27 grav +839 p5+ +168 p5- -4 floor +33
+    d 9 T     482.7 K u_x -4.124 parts(K): k0 +1 hll +190 wall -6 grav +186 p5+ +120 p5- -19 floor +11
+    d10 T      45.6 K u_x -4.529 parts(K): k0 +1 hll -72 wall -3 grav +75 p5+ +65 p5- -26 floor +5
+    d12 T      37.5 K u_x -1.378 parts(K): k0 +1 hll -236 wall -1 grav +251 p5+ +83 p5- -64 floor +3
+    hottest (S >= 0.1): (59, 59) d 7.1 S 2.765 T 2649 K: k0 +4 hll -546 wall -366 grav +3752 p5+ +3 p5- -273 floor +74
+    gas over 1,000 K: mass 163.247 T 1866 K: k0 +4 hll +168 wall -220 grav +1910 p5+ +58 p5- -90 floor +36
+step 150 t 1.6518 dt 0.01101 held 109 reset 4.911e-3 floor_added 4.734e3 radiated 2.564e2
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 10H | d6 S 5.044 T 10 | d7 S 2.461 T 2793 | d8 S 1.449 T 3180 | d9 S 0.927 T 2882 | d10 S 0.522 T 2548 | d12 S 0.069 T 2036
+    after P4, free cells beside held: 36 cells, 28 with raw eps_th < 0, mean raw eps_th 0.539, min -0.793 (floor 0.1 for H); the floor's refill this step 69.536
+    energy: E 274691.789 grav -358749.969 E+grav -84058.180 | thermal 7908.116 kinetic 1335.822 cold 265447.851 | floor_added by place: beside held 4482.047 dense(S>=0.1) 252.688 thin 0.005 | radiated 256.446
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      10.3 K u_x +0.000 parts(K): k0 +10
+    d 6 T      10.0 K u_x +1.237 parts(K): k0 +6 hll -318 wall -13030 grav +11831 p5+ +145 p5- -19 floor +1395
+    d 7 T    2793.2 K u_x +1.397 parts(K): k0 +4 hll -2078 wall -509 grav +5282 p5+ +186 p5- -188 floor +96
+    d 8 T    3179.5 K u_x +1.596 parts(K): k0 +3 hll +1924 wall -56 grav +1985 p5+ +195 p5- -904 floor +34
+    d 9 T    2881.7 K u_x +2.020 parts(K): k0 +2 hll +2143 wall -13 grav +644 p5+ +634 p5- -549 floor +20
+    d10 T    2547.8 K u_x +2.192 parts(K): k0 +2 hll +1211 wall -6 grav +420 p5+ +2563 p5- -1654 floor +11
+    d12 T    2036.0 K u_x -4.012 parts(K): k0 +1 hll -178 grav +300 p5+ +2064 p5- -152 floor +2
+    hottest (S >= 0.1): (56, 66) d 8.2 S 1.294 T 3337 K: k0 +4 hll +3182 wall -54 grav +1499 p5+ +292 p5- -1607 floor +20
+    gas over 1,000 K: mass 288.716 T 2576 K: k0 +4 hll +610 wall -406 grav +2321 p5+ +556 p5- -563 floor +54
+BUD step 200 t 2.1913
+BUD cell (69,64) S 12.0000 u +0.0000 v +0.0000 Pi 1979.2530 | left S 12.0000 Pi 1979.2152 held true | right S 4.8802 u +1.1875 Pi 375.9334
+BUD  faces x-: S 12.0000 u -0.2857 Pi 1979.2530 | x+: S 12.0000 u -0.2857 Pi 1979.2530 | right's x-: S 7.3175 u +0.9286 Pi 587.1465
+BUD  dt 0.01101 flux x- [m +0.0000 px +0.0000 E +0.0000] x+ [m +0.0000 px +501.0651 E +0.0000] y- px +0.0000 y+ px +0.0000 | dt*dpx: wall(x-) +0.0000 outer(x+) -5.5176 y -0.0000 | dt*dE x- +0.0000 x+ -0.0000 y -0.0000
+BUD  grav: dt*S*gx -6.8586 (src 12.0000 gx -51.9039) face impulses x +0.0000 | work E +0.0000 (x+ +0.0000 x- +0.0000) still x- true x+ true
+BUD  px: in +0.0000 after fluxes +0.0000 after grav +0.0000 after rad +0.0000 | E: in 2266.6309 after fluxes 2266.6309 final 2266.6309 | S in 12.0000 out 12.0000
+BUD cell (70,64) S 4.8802 u +1.1875 v +0.0000 Pi 375.9334 | left S 12.0000 Pi 1979.2530 held true | right S 2.2505 u +1.4465 Pi 164.7202
+BUD  faces x-: S 7.3175 u +0.9286 Pi 587.1465 | x+: S 2.4616 u +2.0571 Pi 165.9077 | right's x-: S 3.1525 u +1.4493 Pi 239.4035
+BUD  dt 0.01101 flux x- [m +0.0000 px +501.0651 E +0.0000] x+ [m +0.6466 px +210.0822 E +241.7116] y- px +0.1264 y+ px -0.1264 | dt*dpx: wall(x-) +5.5176 outer(x+) -2.3134 y +0.0028 | dt*dE x- +0.0000 x+ -2.6616 y +0.3809
+BUD  grav: dt*S*gx -3.2072 (src 4.8778 gx -59.7103) face impulses x +0.0000 | work E -0.1592 (x+ -0.1602 x- +0.0000) still x- true x+ false
+BUD  px: in +5.7954 after fluxes +9.0024 after grav +5.7952 after rad +5.7952 | E: in 416.9158 after fluxes 414.6351 final 414.4758 | S in 4.8802 out 4.8754
+BUD cell (71,64) S 2.2505 u +1.4465 v +0.0000 Pi 164.7202 | left S 4.8802 Pi 375.9334 held false | right S 1.3273 u +1.4051 Pi 81.8926
+BUD  faces x-: S 3.1525 u +1.4493 Pi 239.4035 | x+: S 1.3761 u +1.7822 Pi 92.3403 | right's x-: S 1.6596 u +1.4381 Pi 111.5979
+BUD  dt 0.01101 flux x- [m +0.6466 px +210.0822 E +241.7116] x+ [m +0.7879 px +105.0019 E +218.0315] y- px -0.3056 y+ px +0.3056 | dt*dpx: wall(x-) +2.3134 outer(x+) -1.1562 y -0.0067 | dt*dE x- +2.6616 x+ -2.4009 y -0.2725
+BUD  grav: dt*S*gx -1.1465 (src 2.2484 gx -46.3089) face impulses x +0.0000 | work E -0.4531 (x+ -0.2317 x- -0.2194) still x- false x+ false
+BUD  px: in +3.2553 after fluxes +4.4057 after grav +3.2591 after rad +3.2590 | E: in 173.2739 after fluxes 173.2622 final 172.8091 | S in 2.2505 out 2.2462
+BUD  after P4 (69,64) px +0.0000 S 12.0000 raw eps_th +0.1031
+BUD  after P4 (70,64) px +5.7952 S 4.8754 raw eps_th -0.2428
+BUD  after P4 (71,64) px +3.2590 S 2.2462 raw eps_th +34.4944
+step 200 t 2.2023 dt 0.01101 held 109 reset 7.633e-3 floor_added 8.051e3 radiated 3.834e2
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 10H | d6 S 4.875 T 10 | d7 S 2.246 T 3455 | d8 S 1.325 T 3787 | d9 S 0.945 T 3365 | d10 S 0.671 T 2866 | d12 S 0.331 T 2177
+    after P4, free cells beside held: 36 cells, 28 with raw eps_th < 0, mean raw eps_th 0.643, min -0.918 (floor 0.1 for H); the floor's refill this step 80.938
+    energy: E 274832.597 grav -355700.570 E+grav -80867.974 | thermal 10409.764 kinetic 1181.061 cold 263241.773 | floor_added by place: beside held 7799.458 dense(S>=0.1) 252.688 thin 0.005 | radiated 383.443
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      10.3 K u_x +0.000 parts(K): k0 +10
+    d 6 T      10.0 K u_x +1.189 parts(K): k0 +5 hll -306 wall -18642 grav +16011 p5+ +403 p5- -18 floor +2557
+    d 7 T    3455.3 K u_x +1.451 parts(K): k0 +3 hll -3280 wall -1417 grav +7602 p5+ +459 p5- -123 floor +211
+    d 8 T    3786.6 K u_x +1.399 parts(K): k0 +2 hll +2806 wall -206 grav +3504 p5+ +174 p5- -2533 floor +40
+    d 9 T    3364.7 K u_x +1.306 parts(K): k0 +2 hll +2335 wall -51 grav +1627 rad -1 p5+ +398 p5- -968 floor +22
+    d10 T    2865.7 K u_x +1.987 parts(K): k0 +2 hll +1439 wall -18 grav +776 rad -1 p5+ +1597 p5- -945 floor +15
+    d12 T    2176.6 K u_x +3.141 parts(K): k0 +2 hll +846 wall -4 grav +554 p5+ +3708 p5- -2936 floor +7
+    hottest (S >= 0.1): (63, 72) d 8.1 S 1.290 T 3796 K: k0 +3 hll +4078 wall -143 grav +3412 p5+ +176 p5- -3759 floor +29
+    gas over 1,000 K: mass 373.397 T 2702 K: k0 +3 hll +651 wall -595 grav +2617 p5+ +1171 p5- -1240 floor +94
+BUD step 201 t 2.2023
+BUD cell (69,64) S 12.0000 u +0.0000 v +0.0000 Pi 1979.2530 | left S 12.0000 Pi 1979.2152 held true | right S 4.8754 u +1.1887 Pi 375.2460
+BUD  faces x-: S 12.0000 u -0.2858 Pi 1979.2530 | x+: S 12.0000 u -0.2858 Pi 1979.2530 | right's x-: S 7.3138 u +0.9264 Pi 586.0859
+BUD  dt 0.01101 flux x- [m +0.0000 px +0.0000 E +0.0000] x+ [m +0.0000 px +500.3083 E +0.0000] y- px +0.0000 y+ px +0.0000 | dt*dpx: wall(x-) +0.0000 outer(x+) -5.5092 y -0.0000 | dt*dE x- +0.0000 x+ -0.0000 y -0.0000
+BUD  grav: dt*S*gx -6.8601 (src 12.0000 gx -51.9157) face impulses x +0.0000 | work E +0.0000 (x+ +0.0000 x- +0.0000) still x- true x+ true
+BUD  px: in +0.0000 after fluxes +0.0000 after grav +0.0000 after rad +0.0000 | E: in 2266.6309 after fluxes 2266.6309 final 2266.6309 | S in 12.0000 out 12.0000
+BUD cell (70,64) S 4.8754 u +1.1887 v +0.0000 Pi 375.2460 | left S 12.0000 Pi 1979.2530 held true | right S 2.2462 u +1.4509 Pi 164.4061
+BUD  faces x-: S 7.3138 u +0.9264 Pi 586.0859 | x+: S 2.4555 u +2.0621 Pi 165.5533 | right's x-: S 3.1476 u +1.4537 Pi 238.9432
+BUD  dt 0.01101 flux x- [m +0.0000 px +500.3083 E +0.0000] x+ [m +0.6439 px +209.6514 E +242.9489] y- px +0.1193 y+ px -0.1193 | dt*dpx: wall(x-) +5.5092 outer(x+) -2.3086 y +0.0026 | dt*dE x- +0.0000 x+ -2.6753 y +0.3591
+BUD  grav: dt*S*gx -3.2044 (src 4.8730 gx -59.7168) face impulses x +0.0000 | work E -0.1568 (x+ -0.1576 x- +0.0000) still x- true x+ false
+BUD  px: in +5.7952 after fluxes +8.9984 after grav +5.7941 after rad +5.7941 | E: in 416.1471 after fluxes 413.8309 final 413.6742 | S in 4.8754 out 4.8705
+BUD cell (71,64) S 2.2462 u +1.4509 v +0.0000 Pi 164.4061 | left S 4.8754 Pi 375.2460 held false | right S 1.3249 u +1.3994 Pi 81.7779
+BUD  faces x-: S 3.1476 u +1.4537 Pi 238.9432 | x+: S 1.3724 u +1.7872 Pi 92.1663 | right's x-: S 1.6563 u +1.4391 Pi 111.4025
+BUD  dt 0.01101 flux x- [m +0.6439 px +209.6514 E +242.9489] x+ [m +0.7835 px +104.8405 E +218.1879] y- px -0.3063 y+ px +0.3063 | dt*dpx: wall(x-) +2.3086 outer(x+) -1.1545 y -0.0067 | dt*dE x- +2.6753 x+ -2.4026 y -0.2784
+BUD  grav: dt*S*gx -1.1440 (src 2.2440 gx -46.2976) face impulses x +0.0000 | work E -0.4545 (x+ -0.2322 x- -0.2204) still x- false x+ false
+BUD  px: in +3.2590 after fluxes +4.4064 after grav +3.2624 after rad +3.2623 | E: in 172.9416 after fluxes 172.9359 final 172.4814 | S in 2.2462 out 2.2419
+BUD  after P4 (69,64) px +0.0000 S 12.0000 raw eps_th +0.1031
+BUD  after P4 (70,64) px +5.7941 S 4.8705 raw eps_th -0.2464
+BUD  after P4 (71,64) px +3.2623 S 2.2419 raw eps_th +34.5652
+BUD step 202 t 2.2133
+BUD cell (69,64) S 12.0000 u +0.0000 v +0.0000 Pi 1979.2530 | left S 12.0000 Pi 1979.2152 held true | right S 4.8705 u +1.1896 Pi 374.5443
+BUD  faces x-: S 12.0000 u -0.2859 Pi 1979.2530 | x+: S 12.0000 u -0.2859 Pi 1979.2530 | right's x-: S 7.3100 u +0.9241 Pi 584.9937
+BUD  dt 0.01101 flux x- [m +0.0000 px +0.0000 E +0.0000] x+ [m +0.0000 px +499.5332 E +0.0000] y- px +0.0000 y+ px +0.0000 | dt*dpx: wall(x-) +0.0000 outer(x+) -5.5007 y -0.0000 | dt*dE x- +0.0000 x+ -0.0000 y -0.0000
+BUD  grav: dt*S*gx -6.8617 (src 12.0000 gx -51.9278) face impulses x +0.0000 | work E +0.0000 (x+ +0.0000 x- +0.0000) still x- true x+ true
+BUD  px: in +0.0000 after fluxes +0.0000 after grav +0.0000 after rad +0.0000 | E: in 2266.6309 after fluxes 2266.6309 final 2266.6309 | S in 12.0000 out 12.0000
+BUD cell (70,64) S 4.8705 u +1.1896 v +0.0000 Pi 374.5443 | left S 12.0000 Pi 1979.2530 held true | right S 2.2419 u +1.4551 Pi 164.0949
+BUD  faces x-: S 7.3100 u +0.9241 Pi 584.9937 | x+: S 2.4494 u +2.0668 Pi 165.2044 | right's x-: S 3.1426 u +1.4579 Pi 238.4772
+BUD  dt 0.01101 flux x- [m +0.0000 px +499.5332 E +0.0000] x+ [m +0.6404 px +209.2196 E +244.1503] y- px +0.1151 y+ px -0.1151 | dt*dpx: wall(x-) +5.5007 outer(x+) -2.3039 y +0.0025 | dt*dE x- +0.0000 x+ -2.6885 y +0.3457
+BUD  grav: dt*S*gx -3.2015 (src 4.8681 gx -59.7232) face impulses x +0.0000 | work E -0.1539 (x+ -0.1547 x- +0.0000) still x- true x+ false
+BUD  px: in +5.7941 after fluxes +8.9934 after grav +5.7919 after rad +5.7919 | E: in 415.3614 after fluxes 413.0186 final 412.8647 | S in 4.8705 out 4.8656
+BUD cell (71,64) S 2.2419 u +1.4551 v +0.0000 Pi 164.0949 | left S 4.8705 Pi 374.5443 held false | right S 1.3227 u +1.3931 Pi 81.6819
+BUD  faces x-: S 3.1426 u +1.4579 Pi 238.4772 | x+: S 1.3687 u +1.7919 Pi 92.0031 | right's x-: S 1.6533 u +1.4393 Pi 111.2286
+BUD  dt 0.01101 flux x- [m +0.6404 px +209.2196 E +244.1503] x+ [m +0.7775 px +104.6973 E +218.2082] y- px -0.3084 y+ px +0.3084 | dt*dpx: wall(x-) +2.3039 outer(x+) -1.1529 y -0.0068 | dt*dE x- +2.6885 x+ -2.4028 y -0.2868
+BUD  grav: dt*S*gx -1.1415 (src 2.2397 gx -46.2855) face impulses x +0.0000 | work E -0.4553 (x+ -0.2323 x- -0.2212) still x- false x+ false
+BUD  px: in +3.2623 after fluxes +4.4064 after grav +3.2649 after rad +3.2648 | E: in 172.6117 after fluxes 172.6105 final 172.1552 | S in 2.2419 out 2.2375
+BUD  after P4 (69,64) px +0.0000 S 12.0000 raw eps_th +0.1031
+BUD  after P4 (70,64) px +5.7919 S 4.8656 raw eps_th -0.2502
+BUD  after P4 (71,64) px +3.2648 S 2.2375 raw eps_th +34.6372
+step 250 t 2.6919 dt 0.00883 held 109 reset 1.149e-2 floor_added 1.078e4 radiated 1.063e3
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 10H | d6 S 4.720 T 10 | d7 S 2.047 T 3590 | d8 S 1.248 T 3756 | d9 S 0.889 T 3367 | d10 S 0.642 T 2944 | d12 S 0.349 T 2286
+    after P4, free cells beside held: 36 cells, 28 with raw eps_th < 0, mean raw eps_th 1.910, min -0.769 (floor 0.1 for H); the floor's refill this step 51.262
+    energy: E 273619.173 grav -352441.950 E+grav -78822.777 | thermal 11081.979 kinetic 1079.922 cold 261457.272 | floor_added by place: beside held 10524.665 dense(S>=0.1) 252.688 thin 0.005 | radiated 1062.687
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      10.3 K u_x +0.000 parts(K): k0 +10
+    d 6 T      10.0 K u_x +1.123 parts(K): k0 +5 hll -296 wall -23586 grav +19565 p5+ +787 p5- -17 floor +3552
+    d 7 T    3589.7 K u_x +1.267 parts(K): k0 +3 hll -4530 wall -1887 grav +9428 rad +1 p5+ +470 p5- -175 floor +280
+    d 8 T    3755.6 K u_x +0.648 parts(K): k0 +2 hll +4487 wall -302 grav +4718 p5+ +180 p5- -5380 floor +50
+    d 9 T    3366.9 K u_x +0.454 parts(K): k0 +2 hll +2999 wall -83 grav +2233 rad -1 p5+ +293 p5- -2102 floor +24
+    d10 T    2943.9 K u_x +0.993 parts(K): k0 +2 hll +1703 wall -34 grav +1153 rad -1 p5+ +1003 p5- -896 floor +14
+    d12 T    2285.7 K u_x +2.290 parts(K): k0 +1 hll +417 wall -7 grav +420 rad -1 p5+ +2671 p5- -1224 floor +8
+    hottest (S >= 0.1): (66, 71) d 7.3 S 1.753 T 3844 K: k0 +4 hll +577 wall -261 grav +8333 p5+ +93 p5- -4951 floor +48
+    gas over 1,000 K: mass 387.006 T 2755 K: k0 +3 hll +812 wall -842 grav +2995 p5+ +1450 p5- -1813 floor +150
+step 300 t 3.1122 dt 0.00805 held 109 reset 1.563e-2 floor_added 1.254e4 radiated 1.667e3
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 10H | d6 S 4.714 T 10 | d7 S 2.003 T 3618 | d8 S 1.199 T 3775 | d9 S 0.820 T 3384 | d10 S 0.588 T 2983 | d12 S 0.323 T 2347
+    after P4, free cells beside held: 36 cells, 28 with raw eps_th < 0, mean raw eps_th 2.095, min -0.724 (floor 0.1 for H); the floor's refill this step 45.740
+    energy: E 273125.664 grav -350790.160 E+grav -77664.495 | thermal 11282.822 kinetic 1030.010 cold 260812.833 | floor_added by place: beside held 12288.148 dense(S>=0.1) 252.688 thin 0.005 | radiated 1666.680
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      10.3 K u_x +0.000 parts(K): k0 +10
+    d 6 T      10.0 K u_x +1.035 parts(K): k0 +5 hll -431 wall -27379 grav +22873 p5+ +1143 p5- -17 floor +3817
+    d 7 T    3618.5 K u_x +0.925 parts(K): k0 +3 hll -5231 wall -1802 grav +11202 rad +1 p5+ +445 p5- -1265 floor +266
+    d 8 T    3774.9 K u_x -0.069 parts(K): k0 +2 hll +5759 wall -273 grav +5421 p5+ +173 p5- -7354 floor +47
+    d 9 T    3384.1 K u_x -0.432 parts(K): k0 +2 hll +3043 wall -72 grav +2328 rad -1 p5+ +305 p5- -2243 floor +21
+    d10 T    2982.5 K u_x -0.113 parts(K): k0 +2 hll +1508 wall -32 grav +1172 rad -1 p5+ +1166 p5- -845 floor +13
+    d12 T    2346.5 K u_x +1.107 parts(K): k0 +1 hll +109 wall -7 grav +380 rad -1 p5+ +2581 p5- -724 floor +7
+    hottest (S >= 0.1): (66, 71) d 7.3 S 1.713 T 3936 K: k0 +4 hll +2368 wall -325 grav +9491 p5+ +186 p5- -7837 floor +48
+    gas over 1,000 K: mass 416.026 T 2677 K: k0 +3 hll +1015 wall -2214 grav +4262 p5+ +1645 p5- -2319 floor +286
+step 305 t 3.1524 dt 0.00803 held 109 reset 1.611e-2 floor_added 1.271e4 radiated 1.723e3
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 10H | d6 S 4.713 T 10 | d7 S 2.002 T 3635 | d8 S 1.198 T 3797 | d9 S 0.817 T 3406 | d10 S 0.584 T 3004 | d12 S 0.320 T 2366
+    after P4, free cells beside held: 36 cells, 28 with raw eps_th < 0, mean raw eps_th 2.102, min -0.717 (floor 0.1 for H); the floor's refill this step 45.398
+    energy: E 273124.601 grav -350677.132 E+grav -77552.531 | thermal 11319.114 kinetic 1030.224 cold 260775.264 | floor_added by place: beside held 12456.372 dense(S>=0.1) 252.688 thin 0.005 | radiated 1722.779
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      10.3 K u_x +0.000 parts(K): k0 +10
+    d 6 T      10.0 K u_x +1.030 parts(K): k0 +5 hll -464 wall -27709 grav +23186 p5+ +1179 p5- -17 floor +3831
+    d 7 T    3635.0 K u_x +0.905 parts(K): k0 +3 hll -5195 wall -1779 grav +11371 rad +1 p5+ +442 p5- -1469 floor +262
+    d 8 T    3797.4 K u_x -0.104 parts(K): k0 +2 hll +5913 wall -269 grav +5485 p5+ +173 p5- -7553 floor +46
+    d 9 T    3406.3 K u_x -0.481 parts(K): k0 +2 hll +3036 wall -70 grav +2334 rad -1 p5+ +318 p5- -2233 floor +21
+    d10 T    3004.3 K u_x -0.187 parts(K): k0 +2 hll +1485 wall -31 grav +1166 rad -1 p5+ +1213 p5- -841 floor +13
+    d12 T    2366.1 K u_x +1.005 parts(K): k0 +1 hll +91 wall -7 grav +375 rad -1 p5+ +2604 p5- -704 floor +7
+    hottest (S >= 0.1): (71, 66) d 7.3 S 1.711 T 3947 K: k0 +4 hll +2556 wall -330 grav +9592 p5+ +197 p5- -8119 floor +48
+    gas over 1,000 K: mass 416.076 T 2686 K: k0 +3 hll +1042 wall -2262 grav +4321 p5+ +1663 p5- -2375 floor +295
+[2026-12-17T19:31:45-05:00] d279-probe steps=305 every=50 scale=0.99999 bud=200-200 budd=6
+run [("bud", "200-200"), ("budd", "6"), ("every", "50"), ("scale", "0.99999"), ("steps", "305")]
+initial: dt 0.011012 held 109 mass 1837.530
+  Sigma along +x: 12.0000 12.0000 12.0000 12.0000 12.0000 12.0000 9.9999 6.0000 2.0000 0.0000 0.0000
+  step 0 | d4 S 12.000 T 10H | d5 S 12.000 T 10H | d6 S 10.000 T 10 | d7 S 6.000 T 10 | d8 S 2.000 T 10 | d9 S 0.000 T 10 | d10 S 0.000 T 10 | d12 S 0.000 T 10
+step 50 t 0.5506 dt 0.01101 held 109 reset 9.771e-4 floor_added 2.265e2 radiated 2.625e2
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 10H | d6 S 3.883 T 790 | d7 S 2.646 T 157 | d8 S 1.623 T 145 | d9 S 1.062 T 151 | d10 S 0.771 T 166 | d12 S 0.396 T 393
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 8.658, min 7.905 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 268817.368 grav -357389.540 E+grav -88572.172 | thermal 2316.285 kinetic 4766.609 cold 261734.474 | floor_added by place: beside held 1.872 dense(S>=0.1) 224.788 thin 0.000 | radiated 262.515
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      10.1 K u_x +0.000 parts(K): k0 +10
+    d 6 T     790.5 K u_x +0.000 parts(K): k0 +4 hll +13 wall -336 grav +1109 p5- -1 floor +1
+    d 7 T     157.3 K u_x -0.215 parts(K): k0 +3 hll +2075 wall +40 grav -2110 p5+ +1 floor +147
+    d 8 T     145.4 K u_x +0.186 parts(K): k0 +3 hll +141 wall +19 grav -87 p5+ +21 floor +50
+    d 9 T     151.3 K u_x +1.470 parts(K): k0 +2 hll -12 wall +10 grav +34 p5+ +98 p5- -7 floor +25
+    d10 T     165.9 K u_x +3.552 parts(K): k0 +2 hll -105 wall +7 grav +130 p5+ +159 p5- -41 floor +14
+    d12 T     393.1 K u_x +8.377 parts(K): k0 +7 hll -1499 wall +3 grav +2109 p5+ +387 p5- -619 floor +5
+    hottest (S >= 0.1): (68, 69) d 6.4 S 3.750 T 1074 K: k0 +4 wall -734 grav +1808 p5- -4
+    gas over 1,000 K: mass 30.001 T 1074 K: k0 +4 wall -734 grav +1808 p5- -4
+step 100 t 1.1012 dt 0.01101 held 109 reset 2.638e-3 floor_added 2.263e2 radiated 2.761e2
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 10H | d6 S 4.223 T 858 | d7 S 2.950 T 292 | d8 S 1.797 T 181 | d9 S 0.909 T 281 | d10 S 0.319 T 236 | d12 S 0.153 T 53
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 9.302, min 7.893 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 266613.226 grav -355199.070 E+grav -88585.844 | thermal 2423.526 kinetic 1968.201 cold 262221.498 | floor_added by place: beside held 1.872 dense(S>=0.1) 224.788 thin 0.000 | radiated 276.101
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      10.3 K u_x +0.000 parts(K): k0 +10
+    d 6 T     858.1 K u_x +0.000 parts(K): k0 +4 hll +200 wall -1327 grav +1976 p5- -3 floor +7
+    d 7 T     292.1 K u_x -0.312 parts(K): k0 +4 hll +6917 wall +44 grav -6839 p5+ +9 floor +157
+    d 8 T     181.0 K u_x -0.690 parts(K): k0 +3 hll +101 wall +20 grav -47 p5+ +53 p5- -2 floor +53
+    d 9 T     281.5 K u_x -1.299 parts(K): k0 +2 hll -130 wall +9 grav +282 p5+ +113 p5- -14 floor +20
+    d10 T     235.5 K u_x -3.475 parts(K): k0 +1 hll -4 wall +3 grav +177 p5+ +76 p5- -23 floor +6
+    d12 T      52.9 K u_x -1.423 parts(K): k0 +1 hll -143 wall +1 grav +166 p5+ +66 p5- -41 floor +2
+    hottest (S >= 0.1): (60, 69) d 6.4 S 3.877 T 1227 K: k0 +5 hll +360 wall -2277 grav +3157 p5+ +1 p5- -22 floor +3
+    gas over 1,000 K: mass 31.019 T 1227 K: k0 +5 hll +360 wall -2277 grav +3157 p5+ +1 p5- -22 floor +3
+step 150 t 1.6518 dt 0.01101 held 109 reset 4.968e-3 floor_added 2.279e2 radiated 2.775e2
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 11H | d6 S 4.848 T 992 | d7 S 3.486 T 497 | d8 S 2.225 T 229 | d9 S 1.126 T 545 | d10 S 0.341 T 846 | d12 S 0.058 T 47
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 10.482, min 9.529 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 272058.377 grav -360643.844 E+grav -88585.467 | thermal 3666.326 kinetic 1493.334 cold 266898.716 | floor_added by place: beside held 1.872 dense(S>=0.1) 225.527 thin 1.133 | radiated 277.460
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      10.6 K u_x +0.000 parts(K): k0 +10 p5+ +1
+    d 6 T     992.1 K u_x +0.000 parts(K): k0 +5 hll +511 wall -2486 grav +2953 p5+ +1 p5- -6 floor +14
+    d 7 T     497.2 K u_x +0.014 parts(K): k0 +5 hll +12196 wall +49 grav -11952 p5+ +20 floor +180
+    d 8 T     229.2 K u_x -0.038 parts(K): k0 +4 hll +198 wall +24 grav -149 p5+ +104 p5- -16 floor +64
+    d 9 T     545.3 K u_x -0.237 parts(K): k0 +3 hll +81 wall +10 grav +278 p5+ +217 p5- -67 floor +24
+    d10 T     845.8 K u_x -1.172 parts(K): k0 +1 hll +670 wall +3 grav +123 p5+ +219 p5- -190 floor +20
+    d12 T      46.9 K u_x -6.162 parts(K): hll -110 grav +148 p5+ +37 p5- -33 floor +4
+    hottest (S >= 0.1): (59, 60) d 6.4 S 4.189 T 1265 K: k0 +5 hll +1178 wall -4080 grav +4196 p5+ +3 p5- -44 floor +6
+    gas over 1,000 K: mass 68.692 T 1131 K: k0 +5 hll +1036 wall -3274 grav +3382 p5+ +2 p5- -27 floor +7
+BUD step 200 t 2.1913
+BUD cell (70,64) S 4.7907 u +0.0000 v -0.0000 Pi 415.9181 | left S 12.0000 Pi 1979.3590 held true | right S 3.5084 u -0.0022 Pi 220.5555
+BUD  faces x-: S 5.4481 u -0.0752 Pi 531.9311 | x+: S 4.1266 u -0.0000 Pi 299.2688 | right's x-: S 4.1185 u -0.0309 Pi 299.9552
+BUD  dt 0.01101 flux x- [m +0.0000 px +537.7204 E +0.0000] x+ [m -0.0149 px +300.3813 E -13.1378] y- px -0.1660 y+ px +0.1660 | dt*dpx: wall(x-) +5.9210 outer(x+) -3.3076 y -0.0037 | dt*dE x- +0.0000 x+ +0.1447 y -1.2934
+BUD  grav: dt*S*gx -2.9691 (src 4.7872 gx -56.3263) face impulses x +0.0277 | work E +0.0292 (x+ +0.0291 x- +0.0000) still x- true x+ false
+BUD  px: in +0.0000 after fluxes +2.6098 after grav -0.3317 after rad -0.3316 | E: in 451.8975 after fluxes 450.7488 final 450.7780 | S in 4.7907 out 4.7837
+BUD  sticky cell (70,64) axis 0 stops -0.3316
+BUD  after P4 (70,64) px +0.0000 S 4.7837 raw eps_th +11.1292
+step 200 t 2.2023 dt 0.01101 held 109 reset 7.755e-3 floor_added 2.283e2 radiated 2.777e2
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 11H | d6 S 4.784 T 1113 | d7 S 3.504 T 528 | d8 S 2.342 T 166 | d9 S 1.312 T 413 | d10 S 0.550 T 770 | d12 S 0.036 T 1001
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 12.138, min 11.129 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 272942.043 grav -361527.207 E+grav -88585.164 | thermal 4905.653 kinetic 925.932 cold 267110.457 | floor_added by place: beside held 1.872 dense(S>=0.1) 225.527 thin 1.825 | radiated 277.670
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      11.2 K u_x +0.000 parts(K): k0 +10 p5+ +1
+    d 6 T    1112.8 K u_x +0.000 parts(K): k0 +5 hll +507 wall -3340 grav +3936 p5+ +1 p5- -10 floor +14
+    d 7 T     527.9 K u_x -0.007 parts(K): k0 +5 hll +15836 wall +2 grav -15515 p5+ +23 floor +177
+    d 8 T     165.7 K u_x -0.022 parts(K): k0 +4 hll +870 wall +25 grav -891 p5+ +104 p5- -17 floor +71
+    d 9 T     412.9 K u_x -0.023 parts(K): k0 +3 hll +141 wall +12 grav +53 p5+ +249 p5- -74 floor +29
+    d10 T     770.4 K u_x -0.163 parts(K): k0 +3 hll -169 wall +4 grav +497 p5+ +857 p5- -464 floor +41
+    d12 T    1000.6 K u_x -5.420 parts(K): k0 +1 hll -208 grav +176 p5+ +1062 p5- -42 floor +11
+    hottest (S >= 0.1): (71, 72) d 10.6 S 0.260 T 1981 K: k0 +4 hll +1064 wall +2 grav +855 rad +1 p5+ +4426 p5- -4372 floor +1
+    gas over 1,000 K: mass 291.444 T 1234 K: k0 +5 hll +2324 wall -1844 grav +654 p5+ +404 p5- -321 floor +11
+step 250 t 2.7529 dt 0.01101 held 109 reset 1.147e-2 floor_added 2.279e2 radiated 2.777e2
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 12H | d6 S 4.603 T 1146 | d7 S 3.418 T 543 | d8 S 2.285 T 222 | d9 S 1.289 T 433 | d10 S 0.554 T 791 | d12 S 0.022 T 1274
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 13.297, min 11.463 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 272444.012 grav -361029.467 E+grav -88585.455 | thermal 5436.001 kinetic 725.187 cold 266282.824 | floor_added by place: beside held 1.872 dense(S>=0.1) 225.527 thin 1.840 | radiated 277.725
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      12.0 K u_x +0.000 parts(K): k0 +10 p5+ +2
+    d 6 T    1146.2 K u_x +0.000 parts(K): k0 +5 hll +1051 wall -4216 grav +4300 p5+ +2 p5- -14 floor +18
+    d 7 T     543.1 K u_x -0.196 parts(K): k0 +5 hll +18027 wall +5 grav -17701 p5+ +40 p5- -1 floor +168
+    d 8 T     221.9 K u_x -0.450 parts(K): k0 +4 hll +861 wall +24 grav -854 p5+ +151 p5- -31 floor +67
+    d 9 T     433.3 K u_x -0.588 parts(K): k0 +4 hll -30 wall +12 grav +14 p5+ +481 p5- -80 floor +33
+    d10 T     790.8 K u_x -0.792 parts(K): k0 +4 hll -1676 wall +4 grav +683 p5+ +3050 p5- -1335 floor +60
+    d12 T    1274.4 K u_x -7.142 parts(K): k0 +1 hll +1006 grav +145 p5+ +1518 p5- -1403 floor +7
+    hottest (S >= 0.1): (69, 68) d 6.4 S 3.985 T 1729 K: k0 +5 hll +1510 wall -6444 grav +6754 p5+ +5 p5- -108 floor +8
+    gas over 1,000 K: mass 307.407 T 1286 K: k0 +5 hll +2537 wall -2157 grav +796 p5+ +851 p5- -757 floor +10
+step 300 t 3.3034 dt 0.01101 held 109 reset 1.623e-2 floor_added 2.273e2 radiated 3.204e2
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 13H | d6 S 4.631 T 1200 | d7 S 3.461 T 641 | d8 S 2.355 T 377 | d9 S 1.396 T 435 | d10 S 0.659 T 728 | d12 S 0.018 T 1137
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 14.412, min 11.998 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 273096.015 grav -361724.517 E+grav -88628.502 | thermal 5810.651 kinetic 723.055 cold 266562.309 | floor_added by place: beside held 1.872 dense(S>=0.1) 225.527 thin 1.840 | radiated 320.388
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      12.8 K u_x +0.000 parts(K): k0 +10 p5+ +3
+    d 6 T    1199.7 K u_x +0.000 parts(K): k0 +5 hll +2243 wall -5163 grav +4100 p5+ +6 p5- -19 floor +28
+    d 7 T     640.7 K u_x -0.216 parts(K): k0 +5 hll +19705 wall +9 grav -19324 p5+ +92 p5- -8 floor +162
+    d 8 T     376.8 K u_x -0.520 parts(K): k0 +5 hll +626 wall +24 grav -751 p5+ +445 p5- -43 floor +69
+    d 9 T     435.2 K u_x -0.643 parts(K): k0 +6 hll -2840 wall +13 grav +376 p5+ +2959 p5- -134 floor +55
+    d10 T     728.2 K u_x -0.740 parts(K): k0 +7 hll -1095 wall +5 grav +1309 rad +1 p5+ +8886 p5- -8499 floor +115
+    d12 T    1137.0 K u_x -6.984 parts(K): k0 +1 hll +1786 grav +177 p5+ +1734 p5- -2561 floor +1
+    hottest (S >= 0.1): (69, 60) d 6.4 S 3.932 T 1929 K: k0 +5 hll +1548 wall -8115 grav +8672 p5+ +5 p5- -193 floor +7
+    gas over 1,000 K: mass 305.936 T 1314 K: k0 +5 hll +3474 wall -2715 grav +548 p5+ +975 p5- -985 floor +12
+step 305 t 3.3585 dt 0.01101 held 109 reset 1.673e-2 floor_added 2.273e2 radiated 3.329e2
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 13H | d6 S 4.634 T 1207 | d7 S 3.463 T 654 | d8 S 2.361 T 391 | d9 S 1.411 T 430 | d10 S 0.672 T 718 | d12 S 0.018 T 1125
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 14.530, min 12.071 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 273169.468 grav -361810.538 E+grav -88641.070 | thermal 5839.861 kinetic 724.657 cold 266604.950 | floor_added by place: beside held 1.872 dense(S>=0.1) 225.527 thin 1.840 | radiated 332.895
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      12.9 K u_x +0.000 parts(K): k0 +10 p5+ +3
+    d 6 T    1207.0 K u_x +0.000 parts(K): k0 +5 hll +2375 wall -5254 grav +4065 p5+ +6 p5- -20 floor +30
+    d 7 T     654.3 K u_x -0.228 parts(K): k0 +5 hll +19809 wall +9 grav -19424 p5+ +102 p5- -8 floor +161
+    d 8 T     390.7 K u_x -0.507 parts(K): k0 +5 hll +498 wall +24 grav -721 p5+ +558 p5- -43 floor +70
+    d 9 T     429.7 K u_x -0.643 parts(K): k0 +6 hll -3133 wall +13 grav +418 p5+ +3224 p5- -156 floor +59
+    d10 T     718.4 K u_x -0.738 parts(K): k0 +7 hll -839 wall +5 grav +1390 rad +1 p5+ +9753 p5- -9719 floor +120
+    d12 T    1125.5 K u_x -6.816 parts(K): k0 +1 hll +1804 grav +194 p5+ +1816 p5- -2690 floor +1
+    hottest (S >= 0.1): (69, 60) d 6.4 S 3.927 T 1947 K: k0 +5 hll +1553 wall -8291 grav +8872 p5+ +5 p5- -204 floor +7
+    gas over 1,000 K: mass 301.142 T 1324 K: k0 +5 hll +3607 wall -2815 grav +522 p5+ +877 p5- -884 floor +12
+[2026-12-17T19:32:49-05:00] d279-probe steps=305 every=305 scale=0.99999 watch=5,6,7,8,9,10
+run [("every", "305"), ("scale", "0.99999"), ("steps", "305"), ("watch", "5,6,7,8,9,10")]
+initial: dt 0.011012 held 109 mass 1837.530
+  Sigma along +x: 12.0000 12.0000 12.0000 12.0000 12.0000 12.0000 9.9999 6.0000 2.0000 0.0000 0.0000
+  step 0 | d5 S 12.000 T 10H | d6 S 10.000 T 10 | d7 S 6.000 T 10 | d8 S 2.000 T 10 | d9 S 0.000 T 10 | d10 S 0.000 T 10
+step 305 t 3.3585 dt 0.01101 held 109 reset 1.673e-2 floor_added 2.273e2 radiated 3.329e2
+  +x   | d5 S 12.000 T 13H | d6 S 4.634 T 1207 | d7 S 3.463 T 654 | d8 S 2.361 T 391 | d9 S 1.411 T 430 | d10 S 0.672 T 718
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 14.530, min 12.071 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 273169.468 grav -361810.538 E+grav -88641.070 | thermal 5839.861 kinetic 724.657 cold 266604.950 | floor_added by place: beside held 1.872 dense(S>=0.1) 225.527 thin 1.840 | radiated 332.895
+    d 5 T      12.9 K u_x +0.000 parts(K): k0 +10 p5+ +3
+    d 6 T    1207.0 K u_x +0.000 parts(K): k0 +5 hll +2375 wall -5254 grav +4065 p5+ +6 p5- -20 floor +30
+    d 7 T     654.3 K u_x -0.228 parts(K): k0 +5 hll +19809 wall +9 grav -19424 p5+ +102 p5- -8 floor +161
+    d 8 T     390.7 K u_x -0.507 parts(K): k0 +5 hll +498 wall +24 grav -721 p5+ +558 p5- -43 floor +70
+    d 9 T     429.7 K u_x -0.643 parts(K): k0 +6 hll -3133 wall +13 grav +418 p5+ +3224 p5- -156 floor +59
+    d10 T     718.4 K u_x -0.738 parts(K): k0 +7 hll -839 wall +5 grav +1390 rad +1 p5+ +9753 p5- -9719 floor +120
+    hottest (S >= 0.1): (69, 60) d 6.4 S 3.927 T 1947 K: k0 +5 hll +1553 wall -8291 grav +8872 p5+ +5 p5- -204 floor +7
+    gas over 1,000 K: mass 301.142 T 1324 K: k0 +5 hll +3607 wall -2815 grav +522 p5+ +877 p5- -884 floor +12
+[2026-12-17T19:34:04-05:00] d279-probe steps=305 every=50 scale=0.99999
+run [("every", "50"), ("scale", "0.99999"), ("steps", "305")]
+initial: dt 0.011012 held 109 mass 1837.530
+  Sigma along +x: 12.0000 12.0000 12.0000 12.0000 12.0000 12.0000 9.9999 6.0000 2.0000 0.0000 0.0000
+  step 0 | d4 S 12.000 T 10H | d5 S 12.000 T 10H | d6 S 10.000 T 10 | d7 S 6.000 T 10 | d8 S 2.000 T 10 | d9 S 0.000 T 10 | d10 S 0.000 T 10 | d12 S 0.000 T 10
+step 50 t 0.5506 dt 0.01101 held 109 reset 9.368e-4 floor_added 3.656e2 radiated 2.419e2
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 10H | d6 S 3.772 T 984 | d7 S 2.327 T 367 | d8 S 1.513 T 134 | d9 S 1.052 T 134 | d10 S 0.750 T 154 | d12 S 0.346 T 389
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 9.701, min 7.599 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 269004.236 grav -357416.735 E+grav -88412.499 | thermal 2666.156 kinetic 4567.636 cold 261770.444 | floor_added by place: beside held 113.056 dense(S>=0.1) 252.685 thin 0.000 | radiated 241.935 | escaped E 0.0000 mass 0.0000 | reset 0.0009 | max T_sb d7-9 ring 5.228
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      10.2 K u_x +0.000 parts(K): k0 +10
+    d 6 T     983.7 K u_x +0.816 parts(K): k0 +4 hll -24 wall -1666 grav +2666 p5- -2 floor +6
+    d 7 T     367.1 K u_x -0.249 parts(K): k0 +3 hll -603 wall -134 grav +1049 p5+ +3 floor +50
+    d 8 T     134.0 K u_x +0.215 parts(K): k0 +2 hll -222 wall -36 grav +336 p5+ +17 floor +37
+    d 9 T     134.4 K u_x +1.541 parts(K): k0 +2 hll -208 wall -15 grav +240 p5+ +100 p5- -8 floor +24
+    d10 T     154.1 K u_x +3.510 parts(K): k0 +2 hll -248 wall -8 grav +275 p5+ +169 p5- -52 floor +16
+    d12 T     388.9 K u_x +8.039 parts(K): k0 +8 hll -1764 wall -2 grav +2553 p5+ +401 p5- -814 floor +7
+    hottest (S >= 0.1): (58, 62) d 6.3 S 3.496 T 1056 K: k0 +4 hll -19 wall -1512 grav +2580 p5- -4 floor +7
+    gas over 1,000 K: mass 83.209 T 1037 K: k0 +4 hll -17 wall -1497 grav +2540 p5- -4 floor +11
+step 100 t 1.1012 dt 0.01101 held 109 reset 2.599e-3 floor_added 1.610e3 radiated 2.550e2
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 10H | d6 S 4.946 T 10 | d7 S 2.425 T 2365 | d8 S 1.397 T 1484 | d9 S 0.497 T 483 | d10 S 0.254 T 46 | d12 S 0.165 T 38
+    after P4, free cells beside held: 36 cells, 28 with raw eps_th < 0, mean raw eps_th 1.003, min -0.748 (floor 0.1 for H); the floor's refill this step 69.608
+    energy: E 269727.713 grav -356908.879 E+grav -87181.167 | thermal 3884.077 kinetic 1895.535 cold 263948.101 | floor_added by place: beside held 1357.487 dense(S>=0.1) 252.685 thin 0.000 | radiated 254.971 | escaped E 0.0000 mass 0.0000 | reset 0.0026 | max T_sb d7-9 ring 13.245
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      10.3 K u_x +0.000 parts(K): k0 +10
+    d 6 T      10.0 K u_x +0.943 parts(K): k0 +5 hll -293 wall -7753 grav +7516 p5+ +25 p5- -11 floor +520
+    d 7 T    2365.4 K u_x +0.192 parts(K): k0 +4 hll -290 wall -107 grav +2760 p5+ +45 p5- -101 floor +55
+    d 8 T    1483.8 K u_x -1.097 parts(K): k0 +3 hll +472 wall -27 grav +839 p5+ +168 p5- -4 floor +33
+    d 9 T     482.7 K u_x -4.124 parts(K): k0 +1 hll +190 wall -6 grav +186 p5+ +120 p5- -19 floor +11
+    d10 T      45.6 K u_x -4.529 parts(K): k0 +1 hll -72 wall -3 grav +75 p5+ +65 p5- -26 floor +5
+    d12 T      37.5 K u_x -1.378 parts(K): k0 +1 hll -236 wall -1 grav +251 p5+ +83 p5- -64 floor +3
+    hottest (S >= 0.1): (59, 59) d 7.1 S 2.765 T 2649 K: k0 +4 hll -546 wall -366 grav +3752 p5+ +3 p5- -273 floor +74
+    gas over 1,000 K: mass 163.247 T 1866 K: k0 +4 hll +168 wall -220 grav +1910 p5+ +58 p5- -90 floor +36
+step 150 t 1.6518 dt 0.01101 held 109 reset 4.911e-3 floor_added 4.734e3 radiated 2.564e2
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 10H | d6 S 5.044 T 10 | d7 S 2.461 T 2793 | d8 S 1.449 T 3180 | d9 S 0.927 T 2882 | d10 S 0.522 T 2548 | d12 S 0.069 T 2036
+    after P4, free cells beside held: 36 cells, 28 with raw eps_th < 0, mean raw eps_th 0.539, min -0.793 (floor 0.1 for H); the floor's refill this step 69.536
+    energy: E 274691.789 grav -358749.969 E+grav -84058.180 | thermal 7908.116 kinetic 1335.822 cold 265447.851 | floor_added by place: beside held 4482.047 dense(S>=0.1) 252.688 thin 0.005 | radiated 256.446 | escaped E 0.0000 mass 0.0000 | reset 0.0049 | max T_sb d7-9 ring 16.683
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      10.3 K u_x +0.000 parts(K): k0 +10
+    d 6 T      10.0 K u_x +1.237 parts(K): k0 +6 hll -318 wall -13030 grav +11831 p5+ +145 p5- -19 floor +1395
+    d 7 T    2793.2 K u_x +1.397 parts(K): k0 +4 hll -2078 wall -509 grav +5282 p5+ +186 p5- -188 floor +96
+    d 8 T    3179.5 K u_x +1.596 parts(K): k0 +3 hll +1924 wall -56 grav +1985 p5+ +195 p5- -904 floor +34
+    d 9 T    2881.7 K u_x +2.020 parts(K): k0 +2 hll +2143 wall -13 grav +644 p5+ +634 p5- -549 floor +20
+    d10 T    2547.8 K u_x +2.192 parts(K): k0 +2 hll +1211 wall -6 grav +420 p5+ +2563 p5- -1654 floor +11
+    d12 T    2036.0 K u_x -4.012 parts(K): k0 +1 hll -178 grav +300 p5+ +2064 p5- -152 floor +2
+    hottest (S >= 0.1): (56, 66) d 8.2 S 1.294 T 3337 K: k0 +4 hll +3182 wall -54 grav +1499 p5+ +292 p5- -1607 floor +20
+    gas over 1,000 K: mass 288.716 T 2576 K: k0 +4 hll +610 wall -406 grav +2321 p5+ +556 p5- -563 floor +54
+step 200 t 2.2023 dt 0.01101 held 109 reset 7.633e-3 floor_added 8.051e3 radiated 3.834e2
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 10H | d6 S 4.875 T 10 | d7 S 2.246 T 3455 | d8 S 1.325 T 3787 | d9 S 0.945 T 3365 | d10 S 0.671 T 2866 | d12 S 0.331 T 2177
+    after P4, free cells beside held: 36 cells, 28 with raw eps_th < 0, mean raw eps_th 0.643, min -0.918 (floor 0.1 for H); the floor's refill this step 80.938
+    energy: E 274832.597 grav -355700.570 E+grav -80867.974 | thermal 10409.764 kinetic 1181.061 cold 263241.773 | floor_added by place: beside held 7799.458 dense(S>=0.1) 252.688 thin 0.005 | radiated 383.443 | escaped E 0.0000 mass 0.0000 | reset 0.0076 | max T_sb d7-9 ring 18.978
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      10.3 K u_x +0.000 parts(K): k0 +10
+    d 6 T      10.0 K u_x +1.189 parts(K): k0 +5 hll -306 wall -18642 grav +16011 p5+ +403 p5- -18 floor +2557
+    d 7 T    3455.3 K u_x +1.451 parts(K): k0 +3 hll -3280 wall -1417 grav +7602 p5+ +459 p5- -123 floor +211
+    d 8 T    3786.6 K u_x +1.399 parts(K): k0 +2 hll +2806 wall -206 grav +3504 p5+ +174 p5- -2533 floor +40
+    d 9 T    3364.7 K u_x +1.306 parts(K): k0 +2 hll +2335 wall -51 grav +1627 rad -1 p5+ +398 p5- -968 floor +22
+    d10 T    2865.7 K u_x +1.987 parts(K): k0 +2 hll +1439 wall -18 grav +776 rad -1 p5+ +1597 p5- -945 floor +15
+    d12 T    2176.6 K u_x +3.141 parts(K): k0 +2 hll +846 wall -4 grav +554 p5+ +3708 p5- -2936 floor +7
+    hottest (S >= 0.1): (63, 72) d 8.1 S 1.290 T 3796 K: k0 +3 hll +4078 wall -143 grav +3412 p5+ +176 p5- -3759 floor +29
+    gas over 1,000 K: mass 373.397 T 2702 K: k0 +3 hll +651 wall -595 grav +2617 p5+ +1171 p5- -1240 floor +94
+step 250 t 2.6919 dt 0.00883 held 109 reset 1.149e-2 floor_added 1.078e4 radiated 1.063e3
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 10H | d6 S 4.720 T 10 | d7 S 2.047 T 3590 | d8 S 1.248 T 3756 | d9 S 0.889 T 3367 | d10 S 0.642 T 2944 | d12 S 0.349 T 2286
+    after P4, free cells beside held: 36 cells, 28 with raw eps_th < 0, mean raw eps_th 1.910, min -0.769 (floor 0.1 for H); the floor's refill this step 51.262
+    energy: E 273619.173 grav -352441.950 E+grav -78822.777 | thermal 11081.979 kinetic 1079.922 cold 261457.272 | floor_added by place: beside held 10524.665 dense(S>=0.1) 252.688 thin 0.005 | radiated 1062.687 | escaped E 0.0000 mass 0.0000 | reset 0.0115 | max T_sb d7-9 ring 19.218
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      10.3 K u_x +0.000 parts(K): k0 +10
+    d 6 T      10.0 K u_x +1.123 parts(K): k0 +5 hll -296 wall -23586 grav +19565 p5+ +787 p5- -17 floor +3552
+    d 7 T    3589.7 K u_x +1.267 parts(K): k0 +3 hll -4530 wall -1887 grav +9428 rad +1 p5+ +470 p5- -175 floor +280
+    d 8 T    3755.6 K u_x +0.648 parts(K): k0 +2 hll +4487 wall -302 grav +4718 p5+ +180 p5- -5380 floor +50
+    d 9 T    3366.9 K u_x +0.454 parts(K): k0 +2 hll +2999 wall -83 grav +2233 rad -1 p5+ +293 p5- -2102 floor +24
+    d10 T    2943.9 K u_x +0.993 parts(K): k0 +2 hll +1703 wall -34 grav +1153 rad -1 p5+ +1003 p5- -896 floor +14
+    d12 T    2285.7 K u_x +2.290 parts(K): k0 +1 hll +417 wall -7 grav +420 rad -1 p5+ +2671 p5- -1224 floor +8
+    hottest (S >= 0.1): (66, 71) d 7.3 S 1.753 T 3844 K: k0 +4 hll +577 wall -261 grav +8333 p5+ +93 p5- -4951 floor +48
+    gas over 1,000 K: mass 387.006 T 2755 K: k0 +3 hll +812 wall -842 grav +2995 p5+ +1450 p5- -1813 floor +150
+step 300 t 3.1122 dt 0.00805 held 109 reset 1.563e-2 floor_added 1.254e4 radiated 1.667e3
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 10H | d6 S 4.714 T 10 | d7 S 2.003 T 3618 | d8 S 1.199 T 3775 | d9 S 0.820 T 3384 | d10 S 0.588 T 2983 | d12 S 0.323 T 2347
+    after P4, free cells beside held: 36 cells, 28 with raw eps_th < 0, mean raw eps_th 2.095, min -0.724 (floor 0.1 for H); the floor's refill this step 45.740
+    energy: E 273125.664 grav -350790.160 E+grav -77664.495 | thermal 11282.822 kinetic 1030.010 cold 260812.833 | floor_added by place: beside held 12288.148 dense(S>=0.1) 252.688 thin 0.005 | radiated 1666.680 | escaped E 0.0000 mass 0.0000 | reset 0.0156 | max T_sb d7-9 ring 19.679
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      10.3 K u_x +0.000 parts(K): k0 +10
+    d 6 T      10.0 K u_x +1.035 parts(K): k0 +5 hll -431 wall -27379 grav +22873 p5+ +1143 p5- -17 floor +3817
+    d 7 T    3618.5 K u_x +0.925 parts(K): k0 +3 hll -5231 wall -1802 grav +11202 rad +1 p5+ +445 p5- -1265 floor +266
+    d 8 T    3774.9 K u_x -0.069 parts(K): k0 +2 hll +5759 wall -273 grav +5421 p5+ +173 p5- -7354 floor +47
+    d 9 T    3384.1 K u_x -0.432 parts(K): k0 +2 hll +3043 wall -72 grav +2328 rad -1 p5+ +305 p5- -2243 floor +21
+    d10 T    2982.5 K u_x -0.113 parts(K): k0 +2 hll +1508 wall -32 grav +1172 rad -1 p5+ +1166 p5- -845 floor +13
+    d12 T    2346.5 K u_x +1.107 parts(K): k0 +1 hll +109 wall -7 grav +380 rad -1 p5+ +2581 p5- -724 floor +7
+    hottest (S >= 0.1): (66, 71) d 7.3 S 1.713 T 3936 K: k0 +4 hll +2368 wall -325 grav +9491 p5+ +186 p5- -7837 floor +48
+    gas over 1,000 K: mass 416.026 T 2677 K: k0 +3 hll +1015 wall -2214 grav +4262 p5+ +1645 p5- -2319 floor +286
+step 305 t 3.1524 dt 0.00803 held 109 reset 1.611e-2 floor_added 1.271e4 radiated 1.723e3
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 10H | d6 S 4.713 T 10 | d7 S 2.002 T 3635 | d8 S 1.198 T 3797 | d9 S 0.817 T 3406 | d10 S 0.584 T 3004 | d12 S 0.320 T 2366
+    after P4, free cells beside held: 36 cells, 28 with raw eps_th < 0, mean raw eps_th 2.102, min -0.717 (floor 0.1 for H); the floor's refill this step 45.398
+    energy: E 273124.601 grav -350677.132 E+grav -77552.531 | thermal 11319.114 kinetic 1030.224 cold 260775.264 | floor_added by place: beside held 12456.372 dense(S>=0.1) 252.688 thin 0.005 | radiated 1722.779 | escaped E 0.0000 mass 0.0000 | reset 0.0161 | max T_sb d7-9 ring 19.734
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      10.3 K u_x +0.000 parts(K): k0 +10
+    d 6 T      10.0 K u_x +1.030 parts(K): k0 +5 hll -464 wall -27709 grav +23186 p5+ +1179 p5- -17 floor +3831
+    d 7 T    3635.0 K u_x +0.905 parts(K): k0 +3 hll -5195 wall -1779 grav +11371 rad +1 p5+ +442 p5- -1469 floor +262
+    d 8 T    3797.4 K u_x -0.104 parts(K): k0 +2 hll +5913 wall -269 grav +5485 p5+ +173 p5- -7553 floor +46
+    d 9 T    3406.3 K u_x -0.481 parts(K): k0 +2 hll +3036 wall -70 grav +2334 rad -1 p5+ +318 p5- -2233 floor +21
+    d10 T    3004.3 K u_x -0.187 parts(K): k0 +2 hll +1485 wall -31 grav +1166 rad -1 p5+ +1213 p5- -841 floor +13
+    d12 T    2366.1 K u_x +1.005 parts(K): k0 +1 hll +91 wall -7 grav +375 rad -1 p5+ +2604 p5- -704 floor +7
+    hottest (S >= 0.1): (71, 66) d 7.3 S 1.711 T 3947 K: k0 +4 hll +2556 wall -330 grav +9592 p5+ +197 p5- -8119 floor +48
+    gas over 1,000 K: mass 416.076 T 2686 K: k0 +3 hll +1042 wall -2262 grav +4321 p5+ +1663 p5- -2375 floor +295
+[2026-12-17T19:34:43-05:00] d279-probe steps=305 every=50 scale=0.99999
+run [("every", "50"), ("scale", "0.99999"), ("steps", "305")]
+initial: dt 0.011012 held 109 mass 1837.530
+  Sigma along +x: 12.0000 12.0000 12.0000 12.0000 12.0000 12.0000 9.9999 6.0000 2.0000 0.0000 0.0000
+  step 0 | d4 S 12.000 T 10H | d5 S 12.000 T 10H | d6 S 10.000 T 10 | d7 S 6.000 T 10 | d8 S 2.000 T 10 | d9 S 0.000 T 10 | d10 S 0.000 T 10 | d12 S 0.000 T 10
+step 50 t 0.5506 dt 0.01101 held 109 reset 9.771e-4 floor_added 2.265e2 radiated 2.625e2
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 10H | d6 S 3.883 T 790 | d7 S 2.646 T 157 | d8 S 1.623 T 145 | d9 S 1.062 T 151 | d10 S 0.771 T 166 | d12 S 0.396 T 393
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 8.658, min 7.905 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 268817.368 grav -357389.540 E+grav -88572.172 | thermal 2316.285 kinetic 4766.609 cold 261734.474 | floor_added by place: beside held 1.872 dense(S>=0.1) 224.788 thin 0.000 | radiated 262.515 | escaped E 0.0000 mass 0.0000 | reset 0.0010 | max T_sb d7-9 ring 4.024
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      10.1 K u_x +0.000 parts(K): k0 +10
+    d 6 T     790.5 K u_x +0.000 parts(K): k0 +4 hll +13 wall -336 grav +1109 p5- -1 floor +1
+    d 7 T     157.3 K u_x -0.215 parts(K): k0 +3 hll +2075 wall +40 grav -2110 p5+ +1 floor +147
+    d 8 T     145.4 K u_x +0.186 parts(K): k0 +3 hll +141 wall +19 grav -87 p5+ +21 floor +50
+    d 9 T     151.3 K u_x +1.470 parts(K): k0 +2 hll -12 wall +10 grav +34 p5+ +98 p5- -7 floor +25
+    d10 T     165.9 K u_x +3.552 parts(K): k0 +2 hll -105 wall +7 grav +130 p5+ +159 p5- -41 floor +14
+    d12 T     393.1 K u_x +8.377 parts(K): k0 +7 hll -1499 wall +3 grav +2109 p5+ +387 p5- -619 floor +5
+    hottest (S >= 0.1): (68, 69) d 6.4 S 3.750 T 1074 K: k0 +4 wall -734 grav +1808 p5- -4
+    gas over 1,000 K: mass 30.001 T 1074 K: k0 +4 wall -734 grav +1808 p5- -4
+step 100 t 1.1012 dt 0.01101 held 109 reset 2.638e-3 floor_added 2.263e2 radiated 2.761e2
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 10H | d6 S 4.223 T 858 | d7 S 2.950 T 292 | d8 S 1.797 T 181 | d9 S 0.909 T 281 | d10 S 0.319 T 236 | d12 S 0.153 T 53
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 9.302, min 7.893 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 266613.226 grav -355199.070 E+grav -88585.844 | thermal 2423.526 kinetic 1968.201 cold 262221.498 | floor_added by place: beside held 1.872 dense(S>=0.1) 224.788 thin 0.000 | radiated 276.101 | escaped E 0.0000 mass 0.0000 | reset 0.0026 | max T_sb d7-9 ring 4.295
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      10.3 K u_x +0.000 parts(K): k0 +10
+    d 6 T     858.1 K u_x +0.000 parts(K): k0 +4 hll +200 wall -1327 grav +1976 p5- -3 floor +7
+    d 7 T     292.1 K u_x -0.312 parts(K): k0 +4 hll +6917 wall +44 grav -6839 p5+ +9 floor +157
+    d 8 T     181.0 K u_x -0.690 parts(K): k0 +3 hll +101 wall +20 grav -47 p5+ +53 p5- -2 floor +53
+    d 9 T     281.5 K u_x -1.299 parts(K): k0 +2 hll -130 wall +9 grav +282 p5+ +113 p5- -14 floor +20
+    d10 T     235.5 K u_x -3.475 parts(K): k0 +1 hll -4 wall +3 grav +177 p5+ +76 p5- -23 floor +6
+    d12 T      52.9 K u_x -1.423 parts(K): k0 +1 hll -143 wall +1 grav +166 p5+ +66 p5- -41 floor +2
+    hottest (S >= 0.1): (60, 69) d 6.4 S 3.877 T 1227 K: k0 +5 hll +360 wall -2277 grav +3157 p5+ +1 p5- -22 floor +3
+    gas over 1,000 K: mass 31.019 T 1227 K: k0 +5 hll +360 wall -2277 grav +3157 p5+ +1 p5- -22 floor +3
+step 150 t 1.6518 dt 0.01101 held 109 reset 4.968e-3 floor_added 2.279e2 radiated 2.775e2
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 11H | d6 S 4.848 T 992 | d7 S 3.486 T 497 | d8 S 2.225 T 229 | d9 S 1.126 T 545 | d10 S 0.341 T 846 | d12 S 0.058 T 47
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 10.482, min 9.529 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 272058.377 grav -360643.844 E+grav -88585.467 | thermal 3666.326 kinetic 1493.334 cold 266898.716 | floor_added by place: beside held 1.872 dense(S>=0.1) 225.527 thin 1.133 | radiated 277.460 | escaped E 0.0000 mass 0.0000 | reset 0.0050 | max T_sb d7-9 ring 4.764
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      10.6 K u_x +0.000 parts(K): k0 +10 p5+ +1
+    d 6 T     992.1 K u_x +0.000 parts(K): k0 +5 hll +511 wall -2486 grav +2953 p5+ +1 p5- -6 floor +14
+    d 7 T     497.2 K u_x +0.014 parts(K): k0 +5 hll +12196 wall +49 grav -11952 p5+ +20 floor +180
+    d 8 T     229.2 K u_x -0.038 parts(K): k0 +4 hll +198 wall +24 grav -149 p5+ +104 p5- -16 floor +64
+    d 9 T     545.3 K u_x -0.237 parts(K): k0 +3 hll +81 wall +10 grav +278 p5+ +217 p5- -67 floor +24
+    d10 T     845.8 K u_x -1.172 parts(K): k0 +1 hll +670 wall +3 grav +123 p5+ +219 p5- -190 floor +20
+    d12 T      46.9 K u_x -6.162 parts(K): hll -110 grav +148 p5+ +37 p5- -33 floor +4
+    hottest (S >= 0.1): (59, 60) d 6.4 S 4.189 T 1265 K: k0 +5 hll +1178 wall -4080 grav +4196 p5+ +3 p5- -44 floor +6
+    gas over 1,000 K: mass 68.692 T 1131 K: k0 +5 hll +1036 wall -3274 grav +3382 p5+ +2 p5- -27 floor +7
+step 200 t 2.2023 dt 0.01101 held 109 reset 7.755e-3 floor_added 2.283e2 radiated 2.777e2
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 11H | d6 S 4.784 T 1113 | d7 S 3.504 T 528 | d8 S 2.342 T 166 | d9 S 1.312 T 413 | d10 S 0.550 T 770 | d12 S 0.036 T 1001
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 12.138, min 11.129 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 272942.043 grav -361527.207 E+grav -88585.164 | thermal 4905.653 kinetic 925.932 cold 267110.457 | floor_added by place: beside held 1.872 dense(S>=0.1) 225.527 thin 1.825 | radiated 277.670 | escaped E 0.0000 mass 0.0000 | reset 0.0078 | max T_sb d7-9 ring 7.944
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      11.2 K u_x +0.000 parts(K): k0 +10 p5+ +1
+    d 6 T    1112.8 K u_x +0.000 parts(K): k0 +5 hll +507 wall -3340 grav +3936 p5+ +1 p5- -10 floor +14
+    d 7 T     527.9 K u_x -0.007 parts(K): k0 +5 hll +15836 wall +2 grav -15515 p5+ +23 floor +177
+    d 8 T     165.7 K u_x -0.022 parts(K): k0 +4 hll +870 wall +25 grav -891 p5+ +104 p5- -17 floor +71
+    d 9 T     412.9 K u_x -0.023 parts(K): k0 +3 hll +141 wall +12 grav +53 p5+ +249 p5- -74 floor +29
+    d10 T     770.4 K u_x -0.163 parts(K): k0 +3 hll -169 wall +4 grav +497 p5+ +857 p5- -464 floor +41
+    d12 T    1000.6 K u_x -5.420 parts(K): k0 +1 hll -208 grav +176 p5+ +1062 p5- -42 floor +11
+    hottest (S >= 0.1): (71, 72) d 10.6 S 0.260 T 1981 K: k0 +4 hll +1064 wall +2 grav +855 rad +1 p5+ +4426 p5- -4372 floor +1
+    gas over 1,000 K: mass 291.444 T 1234 K: k0 +5 hll +2324 wall -1844 grav +654 p5+ +404 p5- -321 floor +11
+step 250 t 2.7529 dt 0.01101 held 109 reset 1.147e-2 floor_added 2.279e2 radiated 2.777e2
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 12H | d6 S 4.603 T 1146 | d7 S 3.418 T 543 | d8 S 2.285 T 222 | d9 S 1.289 T 433 | d10 S 0.554 T 791 | d12 S 0.022 T 1274
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 13.297, min 11.463 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 272444.012 grav -361029.467 E+grav -88585.455 | thermal 5436.001 kinetic 725.187 cold 266282.824 | floor_added by place: beside held 1.872 dense(S>=0.1) 225.527 thin 1.840 | radiated 277.725 | escaped E 0.0000 mass 0.0000 | reset 0.0115 | max T_sb d7-9 ring 6.603
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      12.0 K u_x +0.000 parts(K): k0 +10 p5+ +2
+    d 6 T    1146.2 K u_x +0.000 parts(K): k0 +5 hll +1051 wall -4216 grav +4300 p5+ +2 p5- -14 floor +18
+    d 7 T     543.1 K u_x -0.196 parts(K): k0 +5 hll +18027 wall +5 grav -17701 p5+ +40 p5- -1 floor +168
+    d 8 T     221.9 K u_x -0.450 parts(K): k0 +4 hll +861 wall +24 grav -854 p5+ +151 p5- -31 floor +67
+    d 9 T     433.3 K u_x -0.588 parts(K): k0 +4 hll -30 wall +12 grav +14 p5+ +481 p5- -80 floor +33
+    d10 T     790.8 K u_x -0.792 parts(K): k0 +4 hll -1676 wall +4 grav +683 p5+ +3050 p5- -1335 floor +60
+    d12 T    1274.4 K u_x -7.142 parts(K): k0 +1 hll +1006 grav +145 p5+ +1518 p5- -1403 floor +7
+    hottest (S >= 0.1): (69, 68) d 6.4 S 3.985 T 1729 K: k0 +5 hll +1510 wall -6444 grav +6754 p5+ +5 p5- -108 floor +8
+    gas over 1,000 K: mass 307.407 T 1286 K: k0 +5 hll +2537 wall -2157 grav +796 p5+ +851 p5- -757 floor +10
+step 300 t 3.3034 dt 0.01101 held 109 reset 1.623e-2 floor_added 2.273e2 radiated 3.204e2
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 13H | d6 S 4.631 T 1200 | d7 S 3.461 T 641 | d8 S 2.355 T 377 | d9 S 1.396 T 435 | d10 S 0.659 T 728 | d12 S 0.018 T 1137
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 14.412, min 11.998 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 273096.015 grav -361724.517 E+grav -88628.502 | thermal 5810.651 kinetic 723.055 cold 266562.309 | floor_added by place: beside held 1.872 dense(S>=0.1) 225.527 thin 1.840 | radiated 320.388 | escaped E 0.0000 mass 0.0000 | reset 0.0162 | max T_sb d7-9 ring 7.450
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      12.8 K u_x +0.000 parts(K): k0 +10 p5+ +3
+    d 6 T    1199.7 K u_x +0.000 parts(K): k0 +5 hll +2243 wall -5163 grav +4100 p5+ +6 p5- -19 floor +28
+    d 7 T     640.7 K u_x -0.216 parts(K): k0 +5 hll +19705 wall +9 grav -19324 p5+ +92 p5- -8 floor +162
+    d 8 T     376.8 K u_x -0.520 parts(K): k0 +5 hll +626 wall +24 grav -751 p5+ +445 p5- -43 floor +69
+    d 9 T     435.2 K u_x -0.643 parts(K): k0 +6 hll -2840 wall +13 grav +376 p5+ +2959 p5- -134 floor +55
+    d10 T     728.2 K u_x -0.740 parts(K): k0 +7 hll -1095 wall +5 grav +1309 rad +1 p5+ +8886 p5- -8499 floor +115
+    d12 T    1137.0 K u_x -6.984 parts(K): k0 +1 hll +1786 grav +177 p5+ +1734 p5- -2561 floor +1
+    hottest (S >= 0.1): (69, 60) d 6.4 S 3.932 T 1929 K: k0 +5 hll +1548 wall -8115 grav +8672 p5+ +5 p5- -193 floor +7
+    gas over 1,000 K: mass 305.936 T 1314 K: k0 +5 hll +3474 wall -2715 grav +548 p5+ +975 p5- -985 floor +12
+step 305 t 3.3585 dt 0.01101 held 109 reset 1.673e-2 floor_added 2.273e2 radiated 3.329e2
+  +x   | d4 S 12.000 T 10H | d5 S 12.000 T 13H | d6 S 4.634 T 1207 | d7 S 3.463 T 654 | d8 S 2.361 T 391 | d9 S 1.411 T 430 | d10 S 0.672 T 718 | d12 S 0.018 T 1125
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 14.530, min 12.071 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 273169.468 grav -361810.538 E+grav -88641.070 | thermal 5839.861 kinetic 724.657 cold 266604.950 | floor_added by place: beside held 1.872 dense(S>=0.1) 225.527 thin 1.840 | radiated 332.895 | escaped E 0.0000 mass 0.0000 | reset 0.0167 | max T_sb d7-9 ring 7.519
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      12.9 K u_x +0.000 parts(K): k0 +10 p5+ +3
+    d 6 T    1207.0 K u_x +0.000 parts(K): k0 +5 hll +2375 wall -5254 grav +4065 p5+ +6 p5- -20 floor +30
+    d 7 T     654.3 K u_x -0.228 parts(K): k0 +5 hll +19809 wall +9 grav -19424 p5+ +102 p5- -8 floor +161
+    d 8 T     390.7 K u_x -0.507 parts(K): k0 +5 hll +498 wall +24 grav -721 p5+ +558 p5- -43 floor +70
+    d 9 T     429.7 K u_x -0.643 parts(K): k0 +6 hll -3133 wall +13 grav +418 p5+ +3224 p5- -156 floor +59
+    d10 T     718.4 K u_x -0.738 parts(K): k0 +7 hll -839 wall +5 grav +1390 rad +1 p5+ +9753 p5- -9719 floor +120
+    d12 T    1125.5 K u_x -6.816 parts(K): k0 +1 hll +1804 grav +194 p5+ +1816 p5- -2690 floor +1
+    hottest (S >= 0.1): (69, 60) d 6.4 S 3.927 T 1947 K: k0 +5 hll +1553 wall -8291 grav +8872 p5+ +5 p5- -204 floor +7
+    gas over 1,000 K: mass 301.142 T 1324 K: k0 +5 hll +3607 wall -2815 grav +522 p5+ +877 p5- -884 floor +12
+[2026-12-17T19:35:45-05:00] d279-probe steps=305 every=305 scale=0.99999 watch=6,7,8,9
+run [("every", "305"), ("scale", "0.99999"), ("steps", "305"), ("watch", "6,7,8,9")]
+initial: dt 0.011012 held 109 mass 1837.530
+  Sigma along +x: 12.0000 12.0000 12.0000 12.0000 12.0000 12.0000 9.9999 6.0000 2.0000 0.0000 0.0000
+  step 0 | d6 S 10.000 T 10 | d7 S 6.000 T 10 | d8 S 2.000 T 10 | d9 S 0.000 T 10
+step 305 t 3.3564 dt 0.01098 held 109 reset 1.653e-2 floor_added 1.796e3 radiated 4.102e2
+  +x   | d6 S 4.083 T 2913 | d7 S 3.588 T 12 | d8 S 2.495 T 291 | d9 S 1.472 T 490
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 29.649, min 23.626 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 273820.930 grav -360970.332 E+grav -87149.402 | thermal 7493.878 kinetic 603.861 cold 265723.191 | floor_added by place: beside held 88.869 dense(S>=0.1) 1707.976 thin 1.378 | radiated 410.207 | escaped E 0.0000 mass 0.0000 | reset 0.0165 | max T_sb d7-9 ring 11.794
+    d 6 T    2913.2 K u_x +0.000 parts(K): k0 +4 hll +2513 wall -31840 grav +32905 p5+ +30 p5- -851 floor +153
+    d 7 T      11.8 K u_x -0.375 parts(K): k0 +5 hll +42411 wall -104 grav -44891 p5+ +608 p5- -1 floor +1984
+    d 8 T     291.4 K u_x -0.340 parts(K): k0 +4 hll +3555 wall +11 grav -3519 p5+ +143 p5- -11 floor +107
+    d 9 T     489.8 K u_x -0.315 parts(K): k0 +4 hll -234 wall +9 grav -173 p5+ +926 p5- -48 floor +6
+    hottest (S >= 0.1): (60, 69) d 6.4 S 3.252 T 3822 K: k0 +4 hll +3358 wall -54663 grav +62258 p5+ +116 p5- -7269 floor +19
+    gas over 1,000 K: mass 230.870 T 2245 K: k0 +5 hll +8401 wall -19379 grav +13861 p5+ +1585 p5- -2271 floor +43
+[2026-12-17T19:36:24-05:00] d279-probe steps=305 every=305 scale=0.99999 watch=6,7,8,9
+run [("every", "305"), ("scale", "0.99999"), ("steps", "305"), ("watch", "6,7,8,9")]
+initial: dt 0.011012 held 109 mass 1837.530
+  Sigma along +x: 12.0000 12.0000 12.0000 12.0000 12.0000 12.0000 9.9999 6.0000 2.0000 0.0000 0.0000
+  step 0 | d6 S 10.000 T 10 | d7 S 6.000 T 10 | d8 S 2.000 T 10 | d9 S 0.000 T 10
+step 305 t 3.3586 dt 0.01101 held 109 reset 1.692e-2 floor_added 5.827e2 radiated 3.415e2
+  +x   | d6 S 4.819 T 522 | d7 S 3.251 T 989 | d8 S 2.107 T 1038 | d9 S 1.253 T 996
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 7.118, min 5.224 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 272966.453 grav -361260.708 E+grav -88294.255 | thermal 5505.992 kinetic 822.777 cold 266637.684 | floor_added by place: beside held 581.654 dense(S>=0.1) 1.927 thin 1.290 | radiated 341.496 | escaped E 0.0000 mass 0.0000 | reset 0.0169 | max T_sb d7-9 ring 6.492
+    d 6 T     522.4 K u_x +0.000 parts(K): k0 +5 hll +851 wall +7764 grav -8189 p5+ +9 floor +83
+    d 7 T     989.2 K u_x -0.119 parts(K): k0 +5 hll +7570 wall +286 grav -6984 p5+ +86 p5- -9 floor +36
+    d 8 T    1038.1 K u_x -0.316 parts(K): k0 +5 hll +340 wall +38 grav +6 p5+ +642 p5- -14 floor +22
+    d 9 T     996.5 K u_x -0.545 parts(K): k0 +5 hll -908 wall +14 grav +471 p5+ +2595 p5- -1226 floor +46
+    hottest (S >= 0.1): (72, 72) d 11.3 S 0.272 T 1353 K: k0 +7 hll +1363 wall +2 grav +1378 rad +3 p5+ +8439 p5- -9839 floor +1
+    gas over 1,000 K: mass 333.891 T 1143 K: k0 +5 hll +2336 wall +162 grav -1681 p5+ +1658 p5- -1364 floor +27
+[2026-12-17T19:37:05-05:00] d279-probe steps=305 every=305 scale=0.99999 watch=6,7,8,9
+run [("every", "305"), ("scale", "0.99999"), ("steps", "305"), ("watch", "6,7,8,9")]
+initial: dt 0.011012 held 109 mass 1837.530
+  Sigma along +x: 12.0000 12.0000 12.0000 12.0000 12.0000 12.0000 9.9999 6.0000 2.0000 0.0000 0.0000
+  step 0 | d6 S 10.000 T 10 | d7 S 6.000 T 10 | d8 S 2.000 T 10 | d9 S 0.000 T 10
+step 305 t 3.3158 dt 0.00935 held 109 reset 1.766e-2 floor_added 1.231e4 radiated 8.083e2
+  +x   | d6 S 4.341 T 10 | d7 S 2.403 T 2544 | d8 S 1.429 T 2905 | d9 S 0.961 T 2599
+    after P4, free cells beside held: 36 cells, 20 with raw eps_th < 0, mean raw eps_th 3.556, min -0.123 (floor 0.1 for H); the floor's refill this step 16.152
+    energy: E 270648.862 grav -347685.189 E+grav -77036.327 | thermal 9414.375 kinetic 1654.237 cold 259580.250 | floor_added by place: beside held 12314.301 dense(S>=0.1) 0.000 thin 0.000 | radiated 808.315 | escaped E 3.5176 mass 0.0180 | reset 0.0177 | max T_sb d7-9 ring 14.694
+    d 6 T      10.0 K u_x +0.704 parts(K): k0 +5 hll -194 wall +29558 grav -38358 p5+ +622 p5- -1 floor +8378
+    d 7 T    2544.3 K u_x +0.718 parts(K): k0 +3 hll -16305 wall +8866 grav +6756 p5+ +409 p5- -34 floor +2850
+    d 8 T    2904.7 K u_x +1.101 parts(K): k0 +2 hll -5842 wall +3248 grav +5377 p5+ +179 p5- -1255 floor +1195
+    d 9 T    2599.5 K u_x +0.679 parts(K): k0 +1 hll -2074 wall +1295 grav +3891 p5+ +203 p5- -1095 floor +378
+    hottest (S >= 0.1): (65, 72) d 8.1 S 1.391 T 2939 K: k0 +2 hll -5317 wall +2246 grav +7221 p5+ +176 p5- -2204 floor +814
+    gas over 1,000 K: mass 412.437 T 2184 K: k0 +3 hll -4604 wall +1382 grav +5120 p5+ +1465 p5- -1565 floor +384
+[2026-12-17T19:37:50-05:00] d279-probe steps=305 every=305 scale=0.99999 sp=Fe watch=6,7,8,9
+run [("every", "305"), ("scale", "0.99999"), ("sp", "Fe"), ("steps", "305"), ("watch", "6,7,8,9")]
+initial: dt 0.022336 held 109 mass 1837.530
+  Sigma along +x: 12.0000 12.0000 12.0000 12.0000 12.0000 12.0000 9.9999 6.0000 2.0000 0.0000 0.0000
+  step 0 | d6 S 10.000 T 10 | d7 S 6.000 T 10 | d8 S 2.000 T 10 | d9 S 0.000 T 10
+step 305 t 6.8123 dt 0.02233 held 129 reset 7.346e-5 floor_added 4.482e3 radiated 3.293e3
+  +x   | d6 S 10.045 T 45H | d7 S 8.703 T 10 | d8 S 3.496 T 1743 | d9 S 0.193 T 1127
+    after P4, free cells beside held: 36 cells, 20 with raw eps_th < 0, mean raw eps_th 1.020, min -0.155 (floor 0.1 for H); the floor's refill this step 12.408
+    energy: E 72946.669 grav -395083.266 E+grav -322136.597 | thermal 821.543 kinetic 107.536 cold 72017.590 | floor_added by place: beside held 4131.044 dense(S>=0.1) 339.451 thin 11.903 | radiated 3292.914 | escaped E 0.0000 mass 0.0000 | reset 0.0001 | max T_sb d7-9 ring 9.885
+    d 6 T      44.6 K u_x +0.000 parts(K): k0 +10 wall -16 grav +51
+    d 7 T      10.0 K u_x +0.000 parts(K): k0 +150 hll +60040 wall +3836 grav -149139 rad +3 p5+ +67885 p5- -17456 floor +34690
+    d 8 T    1742.7 K u_x -1.217 parts(K): k0 +44 hll +62626 wall +1553 grav -81291 rad +1 p5+ +13790 p5- -6102 floor +11122
+    d 9 T    1126.6 K u_x -2.291 parts(K): k0 +6 hll +19118 wall +79 grav -38719 rad +1 p5+ +20476 p5- -352 floor +518
+    hottest (S >= 0.1): (63, 56) d 8.1 S 2.659 T 1977 K: k0 +56 hll +88163 wall -398 grav -124969 rad +2 p5+ +43690 p5- -12823 floor +8257
+    gas over 1,000 K: mass 133.519 T 1724 K: k0 +98 hll +108015 wall -4351 grav -189808 rad +4 p5+ +96903 p5- -21939 floor +12802
+[2026-12-17T19:38:22-05:00] d279-probe steps=305 every=305 scale=0.99999 sp=Fe watch=6,7,8,9
+run [("every", "305"), ("scale", "0.99999"), ("sp", "Fe"), ("steps", "305"), ("watch", "6,7,8,9")]
+initial: dt 0.022336 held 109 mass 1837.530
+  Sigma along +x: 12.0000 12.0000 12.0000 12.0000 12.0000 12.0000 9.9999 6.0000 2.0000 0.0000 0.0000
+  step 0 | d6 S 10.000 T 10 | d7 S 6.000 T 10 | d8 S 2.000 T 10 | d9 S 0.000 T 10
+step 305 t 6.8114 dt 0.02233 held 137 reset 6.717e-5 floor_added 3.967e3 radiated 3.194e3
+  +x   | d6 S 10.102 T 82H | d7 S 8.660 T 10 | d8 S 2.617 T 2248 | d9 S 0.074 T 1502
+    after P4, free cells beside held: 40 cells, 20 with raw eps_th < 0, mean raw eps_th 1.502, min -0.149 (floor 0.1 for H); the floor's refill this step 16.440
+    energy: E 73879.217 grav -396432.585 E+grav -322553.368 | thermal 960.204 kinetic 61.269 cold 72857.744 | floor_added by place: beside held 3575.917 dense(S>=0.1) 376.566 thin 14.367 | radiated 3194.135 | escaped E 0.0000 mass 0.0000 | reset 0.0001 | max T_sb d7-9 ring 11.242
+    d 6 T      82.0 K u_x +0.000 parts(K): k0 +10 wall +41 grav +31
+    d 7 T      10.0 K u_x +0.000 parts(K): k0 +66 hll +52385 wall +60318 grav -145725 p5+ +11989 p5- -1309 floor +22286
+    d 8 T    2248.3 K u_x -1.075 parts(K): k0 +31 hll +185325 wall +10490 grav -200097 rad +1 p5+ +16932 p5- -18330 floor +7896
+    d 9 T    1501.9 K u_x -2.121 parts(K): k0 +3 hll +4713 wall +257 grav -21919 rad +1 p5+ +18715 p5- -503 floor +236
+    hottest (S >= 0.1): (72, 64) d 8.0 S 2.617 T 2248 K: k0 +31 hll +185325 wall +10490 grav -200097 rad +1 p5+ +16932 p5- -18330 floor +7896
+    gas over 1,000 K: mass 189.066 T 1439 K: k0 +86 hll +190574 wall +23575 grav -271049 rad +2 p5+ +59109 p5- -14580 floor +13722
+[2026-12-17T19:38:59-05:00] d279-probe steps=201 every=100 scale=0.99999 sp=Fe watch=6,7,8,9 bud=200-201 budd=7,8
+run [("bud", "200-201"), ("budd", "7,8"), ("every", "100"), ("scale", "0.99999"), ("sp", "Fe"), ("steps", "201"), ("watch", "6,7,8,9")]
+initial: dt 0.022336 held 109 mass 1837.530
+  Sigma along +x: 12.0000 12.0000 12.0000 12.0000 12.0000 12.0000 9.9999 6.0000 2.0000 0.0000 0.0000
+  step 0 | d6 S 10.000 T 10 | d7 S 6.000 T 10 | d8 S 2.000 T 10 | d9 S 0.000 T 10
+step 100 t 2.2335 dt 0.02233 held 137 reset 6.705e-5 floor_added 1.483e3 radiated 1.000e3
+  +x   | d6 S 10.102 T 82H | d7 S 8.071 T 10 | d8 S 2.309 T 2137 | d9 S 0.019 T 1413
+    after P4, free cells beside held: 40 cells, 16 with raw eps_th < 0, mean raw eps_th 1.539, min -0.138 (floor 0.1 for H); the floor's refill this step 12.780
+    energy: E 73653.057 grav -396496.799 E+grav -322843.742 | thermal 905.139 kinetic 57.625 cold 72690.293 | floor_added by place: beside held 1127.509 dense(S>=0.1) 340.936 thin 14.367 | radiated 1000.473 | escaped E 0.0000 mass 0.0000 | reset 0.0001 | max T_sb d7-9 ring 10.685
+    d 6 T      81.7 K u_x +0.000 parts(K): k0 +10 wall +41 grav +31
+    d 7 T      10.0 K u_x +0.000 parts(K): k0 +26 hll +8652 wall +19672 grav -36479 p5+ +1381 p5- -463 floor +7222
+    d 8 T    2136.9 K u_x -1.107 parts(K): k0 +62 hll +103573 wall +1777 grav -133016 rad +1 p5+ +25941 p5- -10157 floor +13957
+    d 9 T    1412.8 K u_x -2.507 parts(K): k0 +1 hll +992 wall +12 grav -6795 p5+ +7155 p5- -78 floor +125
+    hottest (S >= 0.1): (64, 56) d 8.0 S 2.309 T 2137 K: k0 +62 hll +103573 wall +1777 grav -133016 rad +1 p5+ +25941 p5- -10157 floor +13957
+    gas over 1,000 K: mass 106.659 T 1713 K: k0 +91 hll +114690 wall +12408 grav -168157 rad +1 p5+ +26250 p5- -9017 floor +25448
+BUD step 200 t 4.4445
+BUD cell (71,64) S 8.5259 u +0.0000 v -0.0000 Pi 253.7726 | left S 10.1022 Pi 350.5707 held true | right S 2.5339 u -1.0571 Pi 38.5978
+BUD  faces x-: S 11.5859 u -0.3095 Pi 452.1526 | x+: S 5.5037 u +0.0728 Pi 112.5842 | right's x-: S 4.6267 u -0.9965 Pi 80.5366
+BUD  dt 0.02233 flux x- [m +0.0000 px +486.0510 E +0.0000] x+ [m +0.7425 px +115.1586 E +30.0603] y- px -2.4328 y+ px +2.4328 | dt*dpx: wall(x-) +10.8542 outer(x+) -2.5717 y -0.1087 | dt*dE x- +0.0000 x+ -0.6713 y +1.1039
+BUD  grav: dt*S*gx -11.1763 (src 8.5265 gx -58.6965) face impulses x -0.6662 | work E -1.8290 (x+ -1.8063 x- +0.0000) still x- true x+ false
+BUD  px: in +0.0000 after fluxes +8.1739 after grav -3.6686 after rad -3.6686 | E: in 276.9345 after fluxes 277.3671 final 275.5381 | S in 8.5259 out 8.5271
+BUD cell (72,64) S 2.5339 u -1.0571 v -0.0000 Pi 38.5978 | left S 8.5259 Pi 253.7726 held false | right S 0.0636 u -2.0374 Pi 0.2470
+BUD  faces x-: S 4.6267 u -0.9965 Pi 80.5366 | x+: S 0.3955 u -0.1421 Pi 0.7384 | right's x-: S 0.1238 u -2.4428 Pi 0.4814
+BUD  dt 0.02233 flux x- [m +0.7425 px +115.1586 E +30.0603] x+ [m +0.1227 px +1.4279 E -2.6065] y- px -0.1930 y+ px +0.1930 | dt*dpx: wall(x-) +2.5717 outer(x+) -0.0319 y -0.0086 | dt*dE x- +0.6713 x+ +0.0582 y -0.5190
+BUD  grav: dt*S*gx -3.1903 (src 2.5346 gx -56.3655) face impulses x +0.6481 | work E +0.5824 (x+ -0.1213 x- +0.7338) still x- false x+ false
+BUD  px: in -2.6786 after fluxes -0.1474 after grav -2.6897 after rad -2.6896 | E: in 41.3454 after fluxes 41.5558 final 42.1382 | S in 2.5339 out 2.5352
+BUD  sticky cell (71,64) axis 0 stops -3.6686
+BUD  after P4 (71,64) px +0.0000 S 8.5271 raw eps_th -0.1481
+BUD  after P4 (72,64) px -2.6896 S 2.5352 raw eps_th +5.6041
+step 200 t 4.4669 dt 0.02233 held 137 reset 6.710e-5 floor_added 2.697e3 radiated 2.035e3
+  +x   | d6 S 10.102 T 82H | d7 S 8.527 T 10 | d8 S 2.535 T 2202 | d9 S 0.064 T 1470
+    after P4, free cells beside held: 40 cells, 20 with raw eps_th < 0, mean raw eps_th 1.402, min -0.148 (floor 0.1 for H); the floor's refill this step 14.113
+    energy: E 73787.385 grav -396451.320 E+grav -322663.934 | thermal 912.649 kinetic 60.803 cold 72813.933 | floor_added by place: beside held 2308.396 dense(S>=0.1) 374.503 thin 14.367 | radiated 2035.118 | escaped E 0.0000 mass 0.0000 | reset 0.0001 | max T_sb d7-9 ring 11.011
+    d 6 T      81.9 K u_x +0.000 parts(K): k0 +10 wall +41 grav +31
+    d 7 T      10.0 K u_x +0.000 parts(K): k0 +46 hll +28818 wall +40526 grav -88676 p5+ +6080 p5- -780 floor +13995
+    d 8 T    2202.3 K u_x -1.061 parts(K): k0 +43 hll +155978 wall +5476 grav -182356 rad +1 p5+ +28991 p5- -15668 floor +9738
+    d 9 T    1469.9 K u_x -2.031 parts(K): k0 +3 hll +3797 wall +114 grav -15687 rad +1 p5+ +13364 p5- -386 floor +264
+    hottest (S >= 0.1): (72, 64) d 8.0 S 2.535 T 2202 K: k0 +43 hll +155978 wall +5476 grav -182356 rad +1 p5+ +28991 p5- -15668 floor +9738
+    gas over 1,000 K: mass 108.232 T 1729 K: k0 +115 hll +224761 wall +25846 grav -318800 rad +2 p5+ +61390 p5- -16540 floor +24954
+BUD step 201 t 4.4669
+BUD cell (71,64) S 8.5271 u +0.0000 v -0.0000 Pi 253.8371 | left S 10.1022 Pi 350.5707 held true | right S 2.5352 u -1.0609 Pi 38.6299
+BUD  faces x-: S 11.5872 u -0.3095 Pi 452.2422 | x+: S 5.5050 u +0.0727 Pi 112.6342 | right's x-: S 4.6277 u -1.0019 Pi 80.5747
+BUD  dt 0.02233 flux x- [m +0.0000 px +486.1431 E +0.0000] x+ [m +0.7302 px +115.3186 E +29.5035] y- px -2.4371 y+ px +2.4371 | dt*dpx: wall(x-) +10.8562 outer(x+) -2.5752 y -0.1088 | dt*dE x- +0.0000 x+ -0.6589 y +1.1985
+BUD  grav: dt*S*gx -11.1786 (src 8.5285 gx -58.6946) face impulses x -0.6686 | work E -1.8108 (x+ -1.7944 x- +0.0000) still x- true x+ false
+BUD  px: in +0.0000 after fluxes +8.1722 after grav -3.6750 after rad -3.6750 | E: in 277.0062 after fluxes 277.5458 final 275.7350 | S in 8.5271 out 8.5300
+BUD cell (72,64) S 2.5352 u -1.0609 v -0.0000 Pi 38.6299 | left S 8.5271 Pi 253.8371 held false | right S 0.0641 u -2.0308 Pi 0.2456
+BUD  faces x-: S 4.6277 u -1.0019 Pi 80.5747 | x+: S 0.3962 u -0.1476 Pi 0.7300 | right's x-: S 0.1249 u -2.4366 Pi 0.4791
+BUD  dt 0.02233 flux x- [m +0.7302 px +115.3186 E +29.5035] x+ [m +0.1167 px +1.4235 E -2.6073] y- px +0.0023 y+ px -0.0023 | dt*dpx: wall(x-) +2.5752 outer(x+) -0.0318 y +0.0001 | dt*dE x- +0.6589 x+ +0.0582 y -0.5340
+BUD  grav: dt*S*gx -3.1919 (src 2.5356 gx -56.3707) face impulses x +0.6505 | work E +0.5945 (x+ -0.1150 x- +0.7397) still x- false x+ false
+BUD  px: in -2.6896 after fluxes -0.1461 after grav -2.6876 after rad -2.6875 | E: in 41.3901 after fluxes 41.5732 final 42.1677 | S in 2.5352 out 2.5360
+BUD  sticky cell (71,64) axis 0 stops -3.6750
+BUD  after P4 (71,64) px +0.0000 S 8.5300 raw eps_th -0.1463
+BUD  after P4 (72,64) px -2.6875 S 2.5360 raw eps_th +5.6087
+step 201 t 4.4892 dt 0.02233 held 137 reset 6.710e-5 floor_added 2.709e3 radiated 2.046e3
+  +x   | d6 S 10.102 T 82H | d7 S 8.530 T 10 | d8 S 2.536 T 2205 | d9 S 0.065 T 1476
+    after P4, free cells beside held: 40 cells, 20 with raw eps_th < 0, mean raw eps_th 1.399, min -0.146 (floor 0.1 for H); the floor's refill this step 15.545
+    energy: E 73789.394 grav -396451.757 E+grav -322662.363 | thermal 913.667 kinetic 60.844 cold 72814.884 | floor_added by place: beside held 2320.501 dense(S>=0.1) 374.611 thin 14.367 | radiated 2045.760 | escaped E 0.0000 mass 0.0000 | reset 0.0001 | max T_sb d7-9 ring 11.024
+    d 6 T      81.9 K u_x +0.000 parts(K): k0 +10 wall +41 grav +31
+    d 7 T      10.0 K u_x +0.000 parts(K): k0 +47 hll +29101 wall +40732 grav -89307 p5+ +6150 p5- -783 floor +14069
+    d 8 T    2204.8 K u_x -1.060 parts(K): k0 +43 hll +156310 wall +5520 grav -182503 rad +1 p5+ +28825 p5- -15696 floor +9705
+    d 9 T    1476.3 K u_x -2.043 parts(K): k0 +3 hll +3812 wall +116 grav -15870 rad +1 p5+ +13539 p5- -389 floor +265
+    hottest (S >= 0.1): (72, 64) d 8.0 S 2.536 T 2205 K: k0 +43 hll +156310 wall +5520 grav -182503 rad +1 p5+ +28825 p5- -15696 floor +9705
+    gas over 1,000 K: mass 108.248 T 1731 K: k0 +116 hll +225919 wall +25986 grav -320469 rad +2 p5+ +61855 p5- -16631 floor +24953
+[2026-12-17T19:41:57-05:00] cargo build --release --locked -p sr-app (M0-D279, linux-pc)
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 4.86s
+
+real	0m4.900s
+user	0m25.966s
+sys	0m0.882s
+[2026-12-17T19:42:08-05:00] headless dab_h12_free6 305 steps, fix (M0-D279, linux-pc RTX 5090)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=305 sim_time=3.358486 until=none
+
+real	0m3.276s
+user	0m2.846s
+sys	0m0.353s
+[2026-12-17T19:45:04-05:00] the lead (question tool): rim «≤ 4 sb, print ring (Recommended)»; energy «≤ 123 created (Recommended)»; iron «File a D after this (Recommended)»
+[2026-12-17T19:46:47-05:00] bash tests/gpu.sh held_core physics the_walks_dab + gpu_the_walks_dab (linux-pc, RTX 5090)
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 3.271 / 1.954 / 2.148 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 7.519 sb; floor_added over steps 50–305 0.7288 (bound 123; 12,343 before); Δ(E + W) -68.898, sim time 3.3585
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 599 filtered out; finished in 16.33s
+test held_core::gpu_the_walks_dab_rests_on_its_held_core ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+thread 'held_core::gpu_the_walks_dab_rests_on_its_held_core' (1247828) panicked at crates/sr-engine/tests/gpu/held_core.rs:1638:5:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 599 filtered out; finished in 2.87s
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+[2026-12-17T19:47:26-05:00] gpu_the_walks_dab (linux-pc, RTX 5090), the dump with F = 0
+SR-HELD-DAB GPU "NVIDIA GeForce RTX 5090": held 109 at step 305; rim d 7–9 (+x) 3.272 / 1.954 / 2.148 sb (bound 4), the ring's hottest 7.519 sb; over steps 50–305 floor_added 0.7359, created 1.5260 (Δ(E + W) -68.6828, left 70.2088; bound 123 each; 12,339 and 12,340 before M0-D279), sim time 3.358485522679985
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 599 filtered out; finished in 1.67s
+[2026-12-17T19:48:11-05:00] python3 tools/pb/verify.py held_core floors scene --task M0-D279 (linux-pc)
+progress: scope scene GO 2.67 s wall · 1/3 scopes · elapsed 3.23 s · ETA ~1 min — basis: 3 units from 3 last-run records on laserax-ai (2026-12-10 to 2026-12-16)
+progress: scope floors GO 4.47 s wall · 2/3 scopes · elapsed 5.04 s · ETA ~2 min — basis: 3 units from 3 last-run records on laserax-ai (2026-12-10 to 2026-12-16)
+progress: still running held_core · elapsed 36 s · ETA ~2 min — basis: 3 units from 3 last-run records on laserax-ai (2026-12-10 to 2026-12-16)
+progress: still running held_core · elapsed 1 min · ETA ~1 min — basis: 3 units from 3 last-run records on laserax-ai (2026-12-10 to 2026-12-16)
+progress: still running held_core · elapsed 2 min · ETA ~55 s — basis: 3 units from 3 last-run records on laserax-ai (2026-12-10 to 2026-12-16)
+progress: still running held_core · elapsed 2 min · ETA ~25 s — basis: 3 units from 3 last-run records on laserax-ai (2026-12-10 to 2026-12-16)
+progress: still running held_core · elapsed 3 min · ETA ~3 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: scope held_core NO-GO 3 min wall · 3/3 scopes · elapsed 3 min · ETA ~0.00 s — basis: nothing to run on laserax-ai
+held_core  29/2/0        3 min  NO-GO
+floors     12/0/0       4.47 s  GO
+scene      8/0/0        2.67 s  GO
+logs: milestones/m0/logs/M0-D279.<scope>.log · record: loop_times.jsonl · tree ab35a065fc6f+ecf870ca51f5
+anchor: 183 path×scope entries moved by this run
+anchor: 371 paths checked · 581 skipped (4 classes) · 151 never checked · 16 stale · 1 unclassified · 0 owed · 538 covered of 1120 visible
+FAILED:
+  held_core: 2 failed · log milestones/m0/logs/M0-D279.held_core.log
+verify: 49 passed, 2 failed, 0 skipped · 2/3 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 3 min · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 3.81->3.31
+=== NO-GO: held_core: 2 failed · log milestones/m0/logs/M0-D279.held_core.log ===
+== V 9
+floor_added 4.0513e0 over 1000–10000; KE 3.8025e1 → 3.7844e1; 
+== V 0
+floor_added 6.5227e2 over 1000–10000; KE 2.3349e1 → 1.8448e1; 
+== V 1
+floor_added 4.0513e0 over 1000–10000; KE 3.8025e1 → 3.7844e1; 
+== V 2
+floor_added 6.2166e2 over 1000–10000; KE 2.4322e1 → 8.8007e0; 
+== V 3
+floor_added 6.2166e2 over 1000–10000; KE 2.4322e1 → 8.8007e0; 
+== V 4
+floor_added 6.5227e2 over 1000–10000; KE 2.3349e1 → 1.8448e1; 
+[2026-12-17T20:02:01-05:00] d279-probe load=build/d279/disk_900_64x64.f32 w=64 edge=bounce heat=0 react=0 steps=3000 every=1000 watch=1,2,3,4,5,6
+run [("edge", "bounce"), ("every", "1000"), ("heat", "0"), ("load", "build/d279/disk_900_64x64.f32"), ("react", "0"), ("steps", "3000"), ("w", "64"), ("watch", "1,2,3,4,5,6")]
+initial: dt 0.008487 held 16 mass 900.000
+  Sigma along +x: 114.9717 45.5070 1.6198 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  step 0 | d1 S 45.507 T infH | d2 S 1.620 T inf | d3 S 0.000 T 10 | d4 S 0.000 T 10 | d5 S 0.000 T 10 | d6 S 0.000 T 10
+step 1000 t 8.4871 dt 0.00849 held 16 reset -3.150e-8 floor_added 2.509e2 radiated 0.000e0
+  +x   | d1 S 45.507 T infH | d2 S 1.392 T 132730049250 | d3 S 0.000 T 10 | d4 S 0.000 T 10 | d5 S 0.000 T 10 | d6 S 0.000 T 10
+    after P4, free cells beside held: 16 cells, 0 with raw eps_th < 0, mean raw eps_th 10.271, min 1.197 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 224551.186 grav -368139.463 E+grav -143588.277 | thermal 224513.161 kinetic 38.025 cold -0.000 | floor_added by place: beside held 250.892 dense(S>=0.1) 0.001 thin 0.000 | radiated 0.000 | escaped E 0.0000 mass 0.0000 | reset -0.0000 | max T_sb d7-9 ring 0.000
+    d 1 T       inf K u_x +0.000 parts(K): k0 +inf
+    d 2 T 132730049249.6 K u_x +0.000 parts(K): k0 +48854906986 wall +3254249140820 grav -3996799770998 floor +826425772441
+    d 3 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 6 T      10.0 K u_x +0.000 parts(K): k0 +10
+    hottest (S >= 0.1): (33, 33) d 1.4 S 15.775 T inf K: k0 +inf
+    gas over 1,000 K: mass 900.000 T inf K: k0 +inf
+step 2000 t 16.9742 dt 0.00849 held 16 reset -6.447e-8 floor_added 2.509e2 radiated 0.000e0
+  +x   | d1 S 45.507 T infH | d2 S 1.392 T 65406043025 | d3 S 0.000 T 10 | d4 S 0.000 T 10 | d5 S 0.000 T 10 | d6 S 0.000 T 10
+    after P4, free cells beside held: 16 cells, 0 with raw eps_th < 0, mean raw eps_th 10.271, min 1.197 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 224551.188 grav -368139.461 E+grav -143588.273 | thermal 224513.163 kinetic 38.024 cold -0.000 | floor_added by place: beside held 250.896 dense(S>=0.1) 0.001 thin 0.000 | radiated 0.000 | escaped E 0.0000 mass 0.0000 | reset -0.0000 | max T_sb d7-9 ring 0.000
+    d 1 T       inf K u_x +0.000 parts(K): k0 +inf
+    d 2 T 65406043024.9 K u_x +0.000 parts(K): k0 +24780496208 wall +2998572743773 grav -3365182568864 floor +407235371908
+    d 3 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 6 T      10.0 K u_x +0.000 parts(K): k0 +10
+    hottest (S >= 0.1): (33, 33) d 1.4 S 15.775 T inf K: k0 +inf
+    gas over 1,000 K: mass 900.000 T inf K: k0 +inf
+step 3000 t 25.4614 dt 0.00849 held 16 reset -9.743e-8 floor_added 2.509e2 radiated 0.000e0
+  +x   | d1 S 45.507 T infH | d2 S 1.392 T 43394823714 | d3 S 0.000 T 10 | d4 S 0.000 T 10 | d5 S 0.000 T 10 | d6 S 0.000 T 10
+    after P4, free cells beside held: 16 cells, 0 with raw eps_th < 0, mean raw eps_th 10.271, min 1.197 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 224551.188 grav -368139.461 E+grav -143588.273 | thermal 224513.163 kinetic 38.024 cold -0.000 | floor_added by place: beside held 250.896 dense(S>=0.1) 0.001 thin 0.000 | radiated 0.000 | escaped E 0.0000 mass 0.0000 | reset -0.0000 | max T_sb d7-9 ring 0.000
+    d 1 T       inf K u_x +0.000 parts(K): k0 +inf
+    d 2 T 43394823713.7 K u_x +0.000 parts(K): k0 +16909749668 wall +2914984672498 grav -3158687294308 floor +270187695856
+    d 3 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 5 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 6 T      10.0 K u_x +0.000 parts(K): k0 +10
+    hottest (S >= 0.1): (33, 33) d 1.4 S 15.775 T inf K: k0 +inf
+    gas over 1,000 K: mass 900.000 T inf K: k0 +inf
+[2026-12-17T20:03:15-05:00] d279-probe load=build/d279/disk_900_64x64.f32 w=64 edge=bounce heat=0 react=0 steps=3000 every=1000 watch=1,2,3,4,5,6
+run [("edge", "bounce"), ("every", "1000"), ("heat", "0"), ("load", "build/d279/disk_900_64x64.f32"), ("react", "0"), ("steps", "3000"), ("w", "64"), ("watch", "1,2,3,4,5,6")]
+initial: dt 0.008487 held 16 mass 900.000
+  Sigma along +x: 114.9717 45.5070 1.6198 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  step 0 | d1 S 45.507 T infH | d2 S 1.620 T inf | d3 S 0.000 T 10 | d4 S 0.000 T 10 | d5 S 0.000 T 10 | d6 S 0.000 T 10
+step 1000 t 8.4871 dt 0.00849 held 16 reset 3.317e-4 floor_added 4.317e2 radiated 0.000e0
+  +x   | d1 S 45.507 T infH | d2 S 1.198 T 982458113834 | d3 S 0.075 T 1924380405 | d4 S 0.000 T 13 | d5 S 0.000 T 11 | d6 S 0.000 T 10
+    after P4, free cells beside held: 16 cells, 0 with raw eps_th < 0, mean raw eps_th 19.680, min 12.535 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 224610.909 grav -368018.331 E+grav -143407.422 | thermal 224587.560 kinetic 23.349 cold -0.000 | floor_added by place: beside held 271.473 dense(S>=0.1) 0.001 thin 160.210 | radiated 0.000 | escaped E 0.0000 mass 0.0000 | reset 0.0003 | max T_sb d7-9 ring 0.000
+    d 1 T       inf K u_x +0.000 parts(K): k0 +inf
+    d 2 T 982458113833.8 K u_x +0.000 parts(K): k0 +31923879509963 hll +778898653476856 wall +13822570083407 grav -925085887190438 floor +101423242234046
+    d 3 T 1924380405.2 K u_x -2.345 parts(K): k0 +1348579691085 hll +43968685921566 wall +53867395498 grav -50093180037467 floor +4723971409724
+    d 4 T      13.4 K u_x +0.000 parts(K): k0 +13
+    d 5 T      11.0 K u_x +0.000 parts(K): k0 +11
+    d 6 T      10.0 K u_x +0.000 parts(K): k0 +10
+    hottest (S >= 0.1): (33, 33) d 1.4 S 15.775 T inf K: k0 +inf
+    gas over 1,000 K: mass 900.000 T inf K: k0 +inf
+step 2000 t 16.9742 dt 0.00849 held 16 reset 3.313e-4 floor_added 8.094e2 radiated 0.000e0
+  +x   | d1 S 45.507 T infH | d2 S 0.925 T 1852639704796 | d3 S 0.104 T 307018762 | d4 S 0.000 T 11 | d5 S 0.000 T 11 | d6 S 0.000 T 10
+    after P4, free cells beside held: 16 cells, 0 with raw eps_th < 0, mean raw eps_th 42.306, min 34.025 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 224831.663 grav -367861.380 E+grav -143029.716 | thermal 224821.480 kinetic 10.184 cold -0.000 | floor_added by place: beside held 271.473 dense(S>=0.1) 76.808 thin 461.110 | radiated 0.000 | escaped E 0.0000 mass 0.0000 | reset 0.0003 | max T_sb d7-9 ring 0.000
+    d 1 T       inf K u_x +0.000 parts(K): k0 +inf
+    d 2 T 1852639704795.9 K u_x +0.000 parts(K): k0 +107180910009450 hll +8936788934797178 wall +6730179350421 grav -9674398698356772 floor +625551313904517
+    d 3 T 307018761.7 K u_x -2.235 parts(K): k0 +211104003496 hll +24489345116879 wall +16194420602 grav -26173305303683 floor +1456968781467
+    d 4 T      11.1 K u_x +0.000 parts(K): k0 +11
+    d 5 T      11.0 K u_x +0.000 parts(K): k0 +11
+    d 6 T      10.0 K u_x +0.000 parts(K): k0 +10
+    hottest (S >= 0.1): (33, 33) d 1.4 S 15.775 T inf K: k0 +inf
+    gas over 1,000 K: mass 900.000 T inf K: k0 +inf
+step 3000 t 25.4614 dt 0.00849 held 16 reset 6.260e-4 floor_added 1.019e3 radiated 0.000e0
+  +x   | d1 S 45.507 T infH | d2 S 0.820 T 899178185645 | d3 S 0.134 T 110326170 | d4 S 0.000 T 11 | d5 S 0.000 T 11 | d6 S 0.000 T 10
+    after P4, free cells beside held: 16 cells, 0 with raw eps_th < 0, mean raw eps_th 53.999, min 45.524 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 224926.008 grav -367745.979 E+grav -142819.971 | thermal 224911.843 kinetic 14.165 cold -0.000 | floor_added by place: beside held 271.473 dense(S>=0.1) 248.603 thin 498.997 | radiated 0.000 | escaped E 0.0000 mass 0.0000 | reset 0.0006 | max T_sb d7-9 ring 0.000
+    d 1 T       inf K u_x +0.000 parts(K): k0 +inf
+    d 2 T 899178185644.9 K u_x +0.000 parts(K): k0 +35305219443115 hll +3188512754032888 wall +13325765014213 grav -3417775578541158 floor +181531018236586
+    d 3 T 110326170.0 K u_x -3.109 parts(K): k0 +68394587240 hll +5537847283292 wall +26549716956 grav -5944560310510 floor +311879049192
+    d 4 T      11.0 K u_x +0.000 parts(K): k0 +11
+    d 5 T      11.0 K u_x +0.000 parts(K): k0 +11
+    d 6 T      10.0 K u_x +0.000 parts(K): k0 +10
+    hottest (S >= 0.1): (33, 33) d 1.4 S 15.775 T inf K: k0 +inf
+    gas over 1,000 K: mass 899.999 T inf K: k0 +inf
+[2026-12-17T20:04:57-05:00] d279-probe load=build/d279/disk_900_64x64.f32 w=64 edge=bounce heat=0 react=0 steps=1000 every=100 watch=1,2,3,4
+run [("edge", "bounce"), ("every", "100"), ("heat", "0"), ("load", "build/d279/disk_900_64x64.f32"), ("react", "0"), ("steps", "1000"), ("w", "64"), ("watch", "1,2,3,4")]
+initial: dt 0.008487 held 16 mass 900.000
+  Sigma along +x: 114.9717 45.5070 1.6198 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  step 0 | d1 S 45.507 T infH | d2 S 1.620 T inf | d3 S 0.000 T 10 | d4 S 0.000 T 10
+step 100 t 0.8487 dt 0.00849 held 16 reset -1.206e-9 floor_added 1.141e2 radiated 0.000e0
+  +x   | d1 S 45.507 T infH | d2 S 1.620 T 879473742337 | d3 S 0.000 T 10 | d4 S 0.000 T 10
+    after P4, free cells beside held: 16 cells, 8 with raw eps_th < 0, mean raw eps_th 4.829, min -2.047 (floor 0.1 for H); the floor's refill this step 0.002
+    energy: E 224512.083 grav -368237.105 E+grav -143725.022 | thermal 224447.147 kinetic 64.936 cold -0.000 | floor_added by place: beside held 114.147 dense(S>=0.1) 0.001 thin 0.000 | radiated 0.000 | escaped E 0.0000 mass 0.0000 | reset -0.0000 | max T_sb d7-9 ring 0.000
+    d 1 T       inf K u_x +0.000 parts(K): k0 +inf
+    d 2 T 879473742336.6 K u_x +0.000 parts(K): k0 +605509579233 wall +4829489245541 grav -14239536591622 floor +9684011509185
+    d 3 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    hottest (S >= 0.1): (33, 33) d 1.4 S 15.775 T inf K: k0 +inf
+    gas over 1,000 K: mass 900.000 T inf K: k0 +inf
+step 200 t 1.6974 dt 0.00849 held 16 reset -4.623e-9 floor_added 1.597e2 radiated 0.000e0
+  +x   | d1 S 45.507 T infH | d2 S 1.512 T 501745212664 | d3 S 0.000 T 10 | d4 S 0.000 T 10
+    after P4, free cells beside held: 16 cells, 8 with raw eps_th < 0, mean raw eps_th 6.739, min -0.045 (floor 0.1 for H); the floor's refill this step 0.038
+    energy: E 224511.137 grav -368190.570 E+grav -143679.432 | thermal 224459.561 kinetic 51.576 cold -0.000 | floor_added by place: beside held 159.737 dense(S>=0.1) 0.001 thin 0.000 | radiated 0.000 | escaped E 0.0000 mass 0.0000 | reset -0.0000 | max T_sb d7-9 ring 0.000
+    d 1 T       inf K u_x +0.000 parts(K): k0 +inf
+    d 2 T 501745212664.1 K u_x +0.000 parts(K): k0 +280218811340 wall +5018644267632 grav -9650037153226 floor +4852919286918
+    d 3 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    hottest (S >= 0.1): (33, 33) d 1.4 S 15.775 T inf K: k0 +inf
+    gas over 1,000 K: mass 900.000 T inf K: k0 +inf
+step 300 t 2.5461 dt 0.00849 held 16 reset -8.237e-9 floor_added 2.107e2 radiated 0.000e0
+  +x   | d1 S 45.507 T infH | d2 S 1.442 T 403785797745 | d3 S 0.000 T 10 | d4 S 0.000 T 10
+    after P4, free cells beside held: 16 cells, 0 with raw eps_th < 0, mean raw eps_th 8.636, min 0.652 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 224532.217 grav -368160.714 E+grav -143628.498 | thermal 224488.597 kinetic 43.619 cold -0.000 | floor_added by place: beside held 210.671 dense(S>=0.1) 0.001 thin 0.000 | radiated 0.000 | escaped E 0.0000 mass 0.0000 | reset -0.0000 | max T_sb d7-9 ring 0.000
+    d 1 T       inf K u_x +0.000 parts(K): k0 +inf
+    d 2 T 403785797745.4 K u_x +0.000 parts(K): k0 +175528812652 wall +4460622611290 grav -7263604900745 floor +3031239274548
+    d 3 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    hottest (S >= 0.1): (33, 33) d 1.4 S 15.775 T inf K: k0 +inf
+    gas over 1,000 K: mass 900.000 T inf K: k0 +inf
+step 400 t 3.3948 dt 0.00849 held 16 reset -1.167e-8 floor_added 2.383e2 radiated 0.000e0
+  +x   | d1 S 45.507 T infH | d2 S 1.408 T 330685623802 | d3 S 0.000 T 10 | d4 S 0.000 T 10
+    after P4, free cells beside held: 16 cells, 0 with raw eps_th < 0, mean raw eps_th 9.747, min 1.024 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 224545.265 grav -368146.113 E+grav -143600.848 | thermal 224505.447 kinetic 39.818 cold -0.000 | floor_added by place: beside held 238.321 dense(S>=0.1) 0.001 thin 0.000 | radiated 0.000 | escaped E 0.0000 mass 0.0000 | reset -0.0000 | max T_sb d7-9 ring 0.000
+    d 1 T       inf K u_x +0.000 parts(K): k0 +inf
+    d 2 T 330685623802.2 K u_x +0.000 parts(K): k0 +126646131302 wall +4058632153766 grav -6035268997781 floor +2180676336515
+    d 3 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    hottest (S >= 0.1): (33, 33) d 1.4 S 15.775 T inf K: k0 +inf
+    gas over 1,000 K: mass 900.000 T inf K: k0 +inf
+step 500 t 4.2436 dt 0.00849 held 16 reset -1.501e-8 floor_added 2.475e2 radiated 0.000e0
+  +x   | d1 S 45.507 T infH | d2 S 1.397 T 270013988903 | d3 S 0.000 T 10 | d4 S 0.000 T 10
+    after P4, free cells beside held: 16 cells, 0 with raw eps_th < 0, mean raw eps_th 10.129, min 1.150 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 224549.597 grav -368141.252 E+grav -143591.654 | thermal 224511.087 kinetic 38.511 cold -0.000 | floor_added by place: beside held 247.515 dense(S>=0.1) 0.001 thin 0.000 | radiated 0.000 | escaped E 0.0000 mass 0.0000 | reset -0.0000 | max T_sb d7-9 ring 0.000
+    d 1 T       inf K u_x +0.000 parts(K): k0 +inf
+    d 2 T 270013988903.5 K u_x +0.000 parts(K): k0 +99442731320 wall +3788753830917 grav -5325384600070 floor +1707202026737
+    d 3 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    hottest (S >= 0.1): (33, 33) d 1.4 S 15.775 T inf K: k0 +inf
+    gas over 1,000 K: mass 900.000 T inf K: k0 +inf
+step 600 t 5.0923 dt 0.00849 held 16 reset -1.831e-8 floor_added 2.500e2 radiated 0.000e0
+  +x   | d1 S 45.507 T infH | d2 S 1.394 T 224901243481 | d3 S 0.000 T 10 | d4 S 0.000 T 10
+    after P4, free cells beside held: 16 cells, 0 with raw eps_th < 0, mean raw eps_th 10.234, min 1.185 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 224550.780 grav -368139.921 E+grav -143589.141 | thermal 224512.630 kinetic 38.149 cold -0.000 | floor_added by place: beside held 250.028 dense(S>=0.1) 0.001 thin 0.000 | radiated 0.000 | escaped E 0.0000 mass 0.0000 | reset -0.0000 | max T_sb d7-9 ring 0.000
+    d 1 T       inf K u_x +0.000 parts(K): k0 +inf
+    d 2 T 224901243481.5 K u_x +0.000 parts(K): k0 +82130940498 wall +3607440193060 grav -4870488635279 floor +1405818745202
+    d 3 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    hottest (S >= 0.1): (33, 33) d 1.4 S 15.775 T inf K: k0 +inf
+    gas over 1,000 K: mass 900.000 T inf K: k0 +inf
+step 700 t 5.9410 dt 0.00849 held 16 reset -2.161e-8 floor_added 2.507e2 radiated 0.000e0
+  +x   | d1 S 45.507 T infH | d2 S 1.393 T 191874737266 | d3 S 0.000 T 10 | d4 S 0.000 T 10
+    after P4, free cells beside held: 16 cells, 0 with raw eps_th < 0, mean raw eps_th 10.262, min 1.194 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 224551.084 grav -368139.577 E+grav -143588.493 | thermal 224513.028 kinetic 38.056 cold -0.000 | floor_added by place: beside held 250.676 dense(S>=0.1) 0.001 thin 0.000 | radiated 0.000 | escaped E 0.0000 mass 0.0000 | reset -0.0000 | max T_sb d7-9 ring 0.000
+    d 1 T       inf K u_x +0.000 parts(K): k0 +inf
+    d 2 T 191874737266.4 K u_x +0.000 parts(K): k0 +70071799163 wall +3479609396172 grav -4553662079307 floor +1195855621239
+    d 3 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    hottest (S >= 0.1): (33, 33) d 1.4 S 15.775 T inf K: k0 +inf
+    gas over 1,000 K: mass 900.000 T inf K: k0 +inf
+step 800 t 6.7897 dt 0.00849 held 16 reset -2.491e-8 floor_added 2.508e2 radiated 0.000e0
+  +x   | d1 S 45.507 T infH | d2 S 1.393 T 167106594276 | d3 S 0.000 T 10 | d4 S 0.000 T 10
+    after P4, free cells beside held: 16 cells, 0 with raw eps_th < 0, mean raw eps_th 10.269, min 1.196 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 224551.161 grav -368139.490 E+grav -143588.329 | thermal 224513.129 kinetic 38.032 cold -0.000 | floor_added by place: beside held 250.840 dense(S>=0.1) 0.001 thin 0.000 | radiated 0.000 | escaped E 0.0000 mass 0.0000 | reset -0.0000 | max T_sb d7-9 ring 0.000
+    d 1 T       inf K u_x +0.000 parts(K): k0 +inf
+    d 2 T 167106594276.0 K u_x +0.000 parts(K): k0 +61161604272 wall +3384970644238 grav -4319738003485 floor +1040712349251
+    d 3 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    hottest (S >= 0.1): (33, 33) d 1.4 S 15.775 T inf K: k0 +inf
+    gas over 1,000 K: mass 900.000 T inf K: k0 +inf
+step 900 t 7.6384 dt 0.00849 held 16 reset -2.821e-8 floor_added 2.509e2 radiated 0.000e0
+  +x   | d1 S 45.507 T infH | d2 S 1.393 T 147954591897 | d3 S 0.000 T 10 | d4 S 0.000 T 10
+    after P4, free cells beside held: 16 cells, 0 with raw eps_th < 0, mean raw eps_th 10.270, min 1.197 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 224551.181 grav -368139.468 E+grav -143588.287 | thermal 224513.155 kinetic 38.026 cold -0.000 | floor_added by place: beside held 250.882 dense(S>=0.1) 0.001 thin 0.000 | radiated 0.000 | escaped E 0.0000 mass 0.0000 | reset -0.0000 | max T_sb d7-9 ring 0.000
+    d 1 T       inf K u_x +0.000 parts(K): k0 +inf
+    d 2 T 147954591896.8 K u_x +0.000 parts(K): k0 +54301500801 wall +3312099312993 grav -4139709404444 floor +921263182547
+    d 3 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    hottest (S >= 0.1): (33, 33) d 1.4 S 15.775 T inf K: k0 +inf
+    gas over 1,000 K: mass 900.000 T inf K: k0 +inf
+step 1000 t 8.4871 dt 0.00849 held 16 reset -3.150e-8 floor_added 2.509e2 radiated 0.000e0
+  +x   | d1 S 45.507 T infH | d2 S 1.392 T 132730049250 | d3 S 0.000 T 10 | d4 S 0.000 T 10
+    after P4, free cells beside held: 16 cells, 0 with raw eps_th < 0, mean raw eps_th 10.271, min 1.197 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 224551.186 grav -368139.463 E+grav -143588.277 | thermal 224513.161 kinetic 38.025 cold -0.000 | floor_added by place: beside held 250.892 dense(S>=0.1) 0.001 thin 0.000 | radiated 0.000 | escaped E 0.0000 mass 0.0000 | reset -0.0000 | max T_sb d7-9 ring 0.000
+    d 1 T       inf K u_x +0.000 parts(K): k0 +inf
+    d 2 T 132730049249.6 K u_x +0.000 parts(K): k0 +48854906986 wall +3254249140820 grav -3996799770998 floor +826425772441
+    d 3 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    hottest (S >= 0.1): (33, 33) d 1.4 S 15.775 T inf K: k0 +inf
+    gas over 1,000 K: mass 900.000 T inf K: k0 +inf
+[2026-12-17T20:05:22-05:00] d279-probe load=build/d279/disk_900_64x64.f32 w=64 edge=bounce heat=0 react=0 steps=1000 every=100 watch=1,2,3,4
+run [("edge", "bounce"), ("every", "100"), ("heat", "0"), ("load", "build/d279/disk_900_64x64.f32"), ("react", "0"), ("steps", "1000"), ("w", "64"), ("watch", "1,2,3,4")]
+initial: dt 0.008487 held 16 mass 900.000
+  Sigma along +x: 114.9717 45.5070 1.6198 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  step 0 | d1 S 45.507 T infH | d2 S 1.620 T inf | d3 S 0.000 T 10 | d4 S 0.000 T 10
+step 100 t 0.8487 dt 0.00849 held 16 reset -1.206e-9 floor_added 1.141e2 radiated 0.000e0
+  +x   | d1 S 45.507 T infH | d2 S 1.620 T 879473742337 | d3 S 0.000 T 10 | d4 S 0.000 T 10
+    after P4, free cells beside held: 16 cells, 8 with raw eps_th < 0, mean raw eps_th 4.829, min -2.047 (floor 0.1 for H); the floor's refill this step 0.002
+    energy: E 224512.083 grav -368237.105 E+grav -143725.022 | thermal 224447.147 kinetic 64.936 cold -0.000 | floor_added by place: beside held 114.147 dense(S>=0.1) 0.001 thin 0.000 | radiated 0.000 | escaped E 0.0000 mass 0.0000 | reset -0.0000 | max T_sb d7-9 ring 0.000
+    d 1 T       inf K u_x +0.000 parts(K): k0 +inf
+    d 2 T 879473742336.6 K u_x +0.000 parts(K): k0 +605509579233 wall +5014689256159 grav -14424736602240 floor +9684011509185
+    d 3 T      10.0 K u_x +0.000 parts(K): k0 +10
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    hottest (S >= 0.1): (33, 33) d 1.4 S 15.775 T inf K: k0 +inf
+    gas over 1,000 K: mass 900.000 T inf K: k0 +inf
+step 200 t 1.6974 dt 0.00849 held 16 reset 3.935e-6 floor_added 1.597e2 radiated 0.000e0
+  +x   | d1 S 45.507 T infH | d2 S 1.512 T 511964410455 | d3 S 0.000 T 10 | d4 S 0.000 T 10
+    after P4, free cells beside held: 16 cells, 8 with raw eps_th < 0, mean raw eps_th 6.739, min -0.045 (floor 0.1 for H); the floor's refill this step 0.038
+    energy: E 224511.137 grav -368190.568 E+grav -143679.432 | thermal 224459.560 kinetic 51.577 cold -0.000 | floor_added by place: beside held 159.737 dense(S>=0.1) 0.001 thin 0.000 | radiated 0.000 | escaped E 0.0000 mass 0.0000 | reset 0.0000 | max T_sb d7-9 ring 0.000
+    d 1 T       inf K u_x +0.000 parts(K): k0 +inf
+    d 2 T 511964410455.0 K u_x +0.000 parts(K): k0 +285860710936 wall +5335238688037 grav -10060918335177 floor +4951783346660
+    d 3 T      10.1 K u_x +0.000 parts(K): k0 +10
+    d 4 T      10.0 K u_x +0.000 parts(K): k0 +10
+    hottest (S >= 0.1): (33, 33) d 1.4 S 15.775 T inf K: k0 +inf
+    gas over 1,000 K: mass 900.000 T inf K: k0 +inf
+step 300 t 2.5461 dt 0.00849 held 16 reset 1.282e-4 floor_added 2.149e2 radiated 0.000e0
+  +x   | d1 S 45.507 T infH | d2 S 1.448 T 528615005983 | d3 S 0.026 T 798325932974 | d4 S 0.000 T 18940807
+    after P4, free cells beside held: 16 cells, 0 with raw eps_th < 0, mean raw eps_th 7.298, min 0.163 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 224521.302 grav -368145.498 E+grav -143624.196 | thermal 224469.753 kinetic 51.549 cold -0.000 | floor_added by place: beside held 214.948 dense(S>=0.1) 0.001 thin 0.000 | radiated 0.000 | escaped E 0.0000 mass 0.0000 | reset 0.0001 | max T_sb d7-9 ring 0.000
+    d 1 T       inf K u_x +0.000 parts(K): k0 +inf
+    d 2 T 528615005983.2 K u_x +0.000 parts(K): k0 +268586004538 hll -97475836056 wall +7286131886442 grav -11621262840618 floor +4692635791678
+    d 3 T 798325932974.5 K u_x -0.905 parts(K): k0 +7243591748 hll -4683556875617 wall +98111009170 grav +5307951052233 floor +68577155440
+    d 4 T 18940807.3 K u_x -2.245 parts(K): k0 +1883591 hll +306162075 wall +443550 grav -289888143 floor +339734
+    hottest (S >= 0.1): (33, 33) d 1.4 S 15.775 T inf K: k0 +inf
+    gas over 1,000 K: mass 900.000 T inf K: k0 +inf
+step 400 t 3.3948 dt 0.00849 held 16 reset 2.491e-4 floor_added 2.668e2 radiated 0.000e0
+  +x   | d1 S 45.507 T infH | d2 S 1.380 T 641878697453 | d3 S 0.056 T 8260539592 | d4 S 0.000 T 13151
+    after P4, free cells beside held: 16 cells, 0 with raw eps_th < 0, mean raw eps_th 9.204, min 0.882 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 224532.244 grav -368104.540 E+grav -143572.296 | thermal 224490.538 kinetic 41.706 cold -0.000 | floor_added by place: beside held 262.689 dense(S>=0.1) 0.001 thin 4.140 | radiated 0.000 | escaped E 0.0000 mass 0.0000 | reset 0.0002 | max T_sb d7-9 ring 0.000
+    d 1 T       inf K u_x +0.000 parts(K): k0 +inf
+    d 2 T 641878697452.7 K u_x +0.000 parts(K): k0 +263559204298 hll -370916161593 wall +9286190410735 grav -13201158804010 floor +4664204048024
+    d 3 T 8260539592.4 K u_x -2.545 parts(K): k0 +14457190013 hll +8068148701570 wall +215991676723 grav -11467188070291 floor +3176851041577
+    d 4 T   13151.5 K u_x -4.086 parts(K): k0 +3644 hll +2324307 wall +1152 grav -13276432 floor +10960480
+    hottest (S >= 0.1): (33, 33) d 1.4 S 15.775 T inf K: k0 +inf
+    gas over 1,000 K: mass 900.000 T inf K: k0 +inf
+step 500 t 4.2436 dt 0.00849 held 16 reset 2.717e-4 floor_added 2.974e2 radiated 0.000e0
+  +x   | d1 S 45.507 T infH | d2 S 1.343 T 714728420454 | d3 S 0.056 T 8263741188 | d4 S 0.000 T 70
+    after P4, free cells beside held: 16 cells, 0 with raw eps_th < 0, mean raw eps_th 10.673, min 1.829 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 224547.296 grav -368089.004 E+grav -143541.708 | thermal 224508.471 kinetic 38.825 cold -0.000 | floor_added by place: beside held 271.473 dense(S>=0.1) 0.001 thin 25.939 | radiated 0.000 | escaped E 0.0000 mass 0.0000 | reset 0.0003 | max T_sb d7-9 ring 0.000
+    d 1 T       inf K u_x +0.000 parts(K): k0 +inf
+    d 2 T 714728420454.4 K u_x +0.000 parts(K): k0 +329255196334 hll +9634535334890 wall +10622738579163 grav -27173562230517 floor +7301761540583
+    d 3 T 8263741188.5 K u_x -2.334 parts(K): k0 +668571002530 hll +32206588863501 wall +216248891435 grav -40640549646286 floor +7557404630008
+    d 4 T      70.0 K u_x +0.000 parts(K): k0 +70
+    hottest (S >= 0.1): (33, 33) d 1.4 S 15.775 T inf K: k0 +inf
+    gas over 1,000 K: mass 900.000 T inf K: k0 +inf
+step 600 t 5.0923 dt 0.00849 held 16 reset 2.943e-4 floor_added 3.195e2 radiated 0.000e0
+  +x   | d1 S 45.507 T infH | d2 S 1.318 T 755262390397 | d3 S 0.060 T 8876305029 | d4 S 0.000 T 31
+    after P4, free cells beside held: 16 cells, 0 with raw eps_th < 0, mean raw eps_th 12.488, min 4.353 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 224557.121 grav -368076.709 E+grav -143519.587 | thermal 224521.483 kinetic 35.638 cold -0.000 | floor_added by place: beside held 271.473 dense(S>=0.1) 0.001 thin 48.054 | radiated 0.000 | escaped E 0.0000 mass 0.0000 | reset 0.0003 | max T_sb d7-9 ring 0.000
+    d 1 T       inf K u_x +0.000 parts(K): k0 +inf
+    d 2 T 755262390397.1 K u_x +0.000 parts(K): k0 +1481646065227 hll +40992092208818 wall +11816354982467 grav -66721285106626 floor +13186454240511
+    d 3 T 8876305028.9 K u_x -2.341 parts(K): k0 +2740425154956 hll +60841730433058 wall +233476020203 grav -74384799789908 floor +10578044486720
+    d 4 T      30.6 K u_x +0.000 parts(K): k0 +31
+    hottest (S >= 0.1): (33, 33) d 1.4 S 15.775 T inf K: k0 +inf
+    gas over 1,000 K: mass 900.000 T inf K: k0 +inf
+step 700 t 5.9410 dt 0.00849 held 16 reset 3.169e-4 floor_added 3.442e2 radiated 0.000e0
+  +x   | d1 S 45.507 T infH | d2 S 1.290 T 803287900581 | d3 S 0.063 T 9163271057 | d4 S 0.000 T 21
+    after P4, free cells beside held: 16 cells, 0 with raw eps_th < 0, mean raw eps_th 14.254, min 6.573 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 224568.029 grav -368062.933 E+grav -143494.904 | thermal 224535.971 kinetic 32.058 cold -0.000 | floor_added by place: beside held 271.473 dense(S>=0.1) 0.001 thin 72.732 | radiated 0.000 | escaped E 0.0000 mass 0.0000 | reset 0.0003 | max T_sb d7-9 ring 0.000
+    d 1 T       inf K u_x +0.000 parts(K): k0 +inf
+    d 2 T 803287900581.4 K u_x +0.000 parts(K): k0 +4947056519879 hll +110960419281426 wall +12758111870666 grav -151737795504795 floor +23875495733406
+    d 3 T 9163271056.8 K u_x -2.347 parts(K): k0 +4818285465244 hll +91044388665135 wall +242183811477 grav -109526964270662 floor +13431269599863
+    d 4 T      20.8 K u_x +0.000 parts(K): k0 +21
+    hottest (S >= 0.1): (33, 33) d 1.4 S 15.775 T inf K: k0 +inf
+    gas over 1,000 K: mass 900.000 T inf K: k0 +inf
+step 800 t 6.7897 dt 0.00849 held 16 reset 3.317e-4 floor_added 3.713e2 radiated 0.000e0
+  +x   | d1 S 45.507 T infH | d2 S 1.260 T 856997343627 | d3 S 0.067 T 4921145120 | d4 S 0.000 T 17
+    after P4, free cells beside held: 16 cells, 0 with raw eps_th < 0, mean raw eps_th 16.225, min 9.049 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 224581.026 grav -368048.809 E+grav -143467.783 | thermal 224552.795 kinetic 28.231 cold -0.000 | floor_added by place: beside held 271.473 dense(S>=0.1) 0.001 thin 99.849 | radiated 0.000 | escaped E 0.0000 mass 0.0000 | reset 0.0003 | max T_sb d7-9 ring 0.000
+    d 1 T       inf K u_x +0.000 parts(K): k0 +inf
+    d 2 T 856997343627.4 K u_x +0.000 parts(K): k0 +11939604253575 hll +239447401312074 wall +13415996754052 grav -305018795083667 floor +41072790107594
+    d 3 T 4921145119.8 K u_x -2.352 parts(K): k0 +3405797309884 hll +65705124651670 wall +130678702366 grav -77861388003071 floor +8624708484270
+    d 4 T      16.8 K u_x +0.000 parts(K): k0 +17
+    hottest (S >= 0.1): (33, 33) d 1.4 S 15.775 T inf K: k0 +inf
+    gas over 1,000 K: mass 900.000 T inf K: k0 +inf
+step 900 t 7.6384 dt 0.00849 held 16 reset 3.317e-4 floor_added 4.006e2 radiated 0.000e0
+  +x   | d1 S 45.507 T infH | d2 S 1.229 T 915055813541 | d3 S 0.070 T 2926635147 | d4 S 0.000 T 15
+    after P4, free cells beside held: 16 cells, 0 with raw eps_th < 0, mean raw eps_th 18.168, min 11.351 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 224595.330 grav -368033.813 E+grav -143438.483 | thermal 224570.434 kinetic 24.895 cold -0.000 | floor_added by place: beside held 271.473 dense(S>=0.1) 0.001 thin 129.149 | radiated 0.000 | escaped E 0.0000 mass 0.0000 | reset 0.0003 | max T_sb d7-9 ring 0.000
+    d 1 T       inf K u_x +0.000 parts(K): k0 +inf
+    d 2 T 915055813541.3 K u_x +0.000 parts(K): k0 +21543954662627 hll +458555765798174 wall +13740605188682 grav -560063661039572 floor +67138391203631
+    d 3 T 2926635147.3 K u_x -2.352 parts(K): k0 +2043809635046 hll +52570778603822 wall +79113883505 grav -60862227605794 floor +6171452118568
+    d 4 T      14.7 K u_x +0.000 parts(K): k0 +15
+    hottest (S >= 0.1): (33, 33) d 1.4 S 15.775 T inf K: k0 +inf
+    gas over 1,000 K: mass 900.000 T inf K: k0 +inf
+step 1000 t 8.4871 dt 0.00849 held 16 reset 3.317e-4 floor_added 4.317e2 radiated 0.000e0
+  +x   | d1 S 45.507 T infH | d2 S 1.198 T 982458113834 | d3 S 0.075 T 1924380405 | d4 S 0.000 T 13
+    after P4, free cells beside held: 16 cells, 0 with raw eps_th < 0, mean raw eps_th 19.680, min 12.535 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 224610.909 grav -368018.331 E+grav -143407.422 | thermal 224587.560 kinetic 23.349 cold -0.000 | floor_added by place: beside held 271.473 dense(S>=0.1) 0.001 thin 160.210 | radiated 0.000 | escaped E 0.0000 mass 0.0000 | reset 0.0003 | max T_sb d7-9 ring 0.000
+    d 1 T       inf K u_x +0.000 parts(K): k0 +inf
+    d 2 T 982458113833.8 K u_x +0.000 parts(K): k0 +31923879509963 hll +778898653476856 wall +13822570083407 grav -925085887190438 floor +101423242234046
+    d 3 T 1924380405.2 K u_x -2.345 parts(K): k0 +1348579691085 hll +43968685921566 wall +53867395498 grav -50093180037467 floor +4723971409724
+    d 4 T      13.4 K u_x +0.000 parts(K): k0 +13
+    hottest (S >= 0.1): (33, 33) d 1.4 S 15.775 T inf K: k0 +inf
+    gas over 1,000 K: mass 900.000 T inf K: k0 +inf
+== V 5 disk (twin test)
+floor_added 4.0513e0 over 1000–10000; KE 3.8025e1 → 3.7844e1; 
+== V 5 dab (probe)
+[2026-12-17T20:07:41-05:00] d279-probe steps=305 every=305 scale=0.99999 watch=6,7,8,9
+run [("every", "305"), ("scale", "0.99999"), ("steps", "305"), ("watch", "6,7,8,9")]
+initial: dt 0.011012 held 109 mass 1837.530
+  Sigma along +x: 12.0000 12.0000 12.0000 12.0000 12.0000 12.0000 9.9999 6.0000 2.0000 0.0000 0.0000
+  step 0 | d6 S 10.000 T 10 | d7 S 6.000 T 10 | d8 S 2.000 T 10 | d9 S 0.000 T 10
+step 305 t 3.0386 dt 0.00688 held 109 reset 1.765e-2 floor_added 3.524e4 radiated 4.603e3
+  +x   | d6 S 3.820 T 10 | d7 S 1.213 T 5304 | d8 S 0.924 T 4895 | d9 S 0.692 T 4471
+    after P4, free cells beside held: 36 cells, 20 with raw eps_th < 0, mean raw eps_th 7.627, min -1.742 (floor 0.1 for H); the floor's refill this step 105.601
+    energy: E 272181.989 grav -330082.616 E+grav -57900.627 | thermal 15649.476 kinetic 3213.230 cold 253319.283 | floor_added by place: beside held 35242.752 dense(S>=0.1) 0.000 thin 0.000 | radiated 4602.859 | escaped E 0.0000 mass 0.0000 | reset 0.0176 | max T_sb d7-9 ring 26.522
+    d 6 T      10.0 K u_x +0.759 parts(K): k0 +4 hll -230 wall +45607 grav -84195 p5+ +13793 p5- -3 floor +25034
+    d 7 T    5304.4 K u_x +1.766 parts(K): k0 +1 hll -80336 wall +2367 grav +141192 rad +1 p5+ +1079 p5- -61726 floor +2726
+    d 8 T    4894.9 K u_x +0.273 parts(K): k0 +1 hll -11102 wall -53 grav +40255 rad -2 p5+ +538 p5- -25751 floor +1009
+    d 9 T    4470.9 K u_x +0.292 parts(K): k0 +1 hll -3040 wall -310 grav +10158 rad -2 p5+ +1739 p5- -4271 floor +197
+    hottest (S >= 0.1): (64, 71) d 7.0 S 1.213 T 5304 K: k0 +1 hll -80336 wall +2367 grav +141192 rad +1 p5+ +1079 p5- -61726 floor +2726
+    gas over 1,000 K: mass 441.770 T 3431 K: k0 +1 hll -2044 wall -499 grav +9967 rad -1 p5+ +3323 p5- -7925 floor +609
+  +x   | d6 S 3.820 T 10 | d7 S 1.213 T 5304 | d8 S 0.924 T 4895 | d9 S 0.692 T 4471
+    energy: E 272181.989 grav -330082.616 E+grav -57900.627 | floor by place: beside held 35242.752 dense(S>=0.1) 0.000 thin 0.000 | radiated 4602.859 | escaped E 0.0000 mass 0.0000 | reset 0.0176 | max T_sb d7-9 ring 26.522
+== V 6 disk (twin test)
+floor_added 4.0513e0 over 1000–10000; KE 3.8025e1 → 3.7844e1; 
+== V 6 dab (probe)
+[2026-12-17T20:09:25-05:00] d279-probe steps=305 every=305 scale=0.99999 watch=6,7,8,9
+run [("every", "305"), ("scale", "0.99999"), ("steps", "305"), ("watch", "6,7,8,9")]
+initial: dt 0.011012 held 109 mass 1837.530
+  Sigma along +x: 12.0000 12.0000 12.0000 12.0000 12.0000 12.0000 9.9999 6.0000 2.0000 0.0000 0.0000
+  step 0 | d6 S 10.000 T 10 | d7 S 6.000 T 10 | d8 S 2.000 T 10 | d9 S 0.000 T 10
+step 305 t 3.0344 dt 0.00695 held 109 reset 1.807e-2 floor_added 3.386e4 radiated 4.348e3
+  +x   | d6 S 3.825 T 10 | d7 S 1.336 T 5202 | d8 S 0.990 T 4791 | d9 S 0.738 T 4358
+    after P4, free cells beside held: 36 cells, 20 with raw eps_th < 0, mean raw eps_th 7.746, min -1.691 (floor 0.1 for H); the floor's refill this step 101.548
+    energy: E 272314.270 grav -331345.845 E+grav -59031.575 | thermal 15458.361 kinetic 3324.938 cold 253530.971 | floor_added by place: beside held 33861.041 dense(S>=0.1) 0.000 thin 0.000 | radiated 4347.999 | escaped E 3.8202 mass 0.0095 | reset 0.0181 | max T_sb d7-9 ring 26.568
+    d 6 T      10.0 K u_x +1.216 parts(K): k0 +4 hll +1372 wall +43647 grav -81429 p5+ +12532 p5- -23 floor +23907
+    d 7 T    5201.6 K u_x +2.034 parts(K): k0 +1 hll -59578 wall +5483 grav +91788 rad +1 p5+ +1859 p5- -38639 floor +4286
+    d 8 T    4791.1 K u_x +0.672 parts(K): k0 +1 hll -18041 wall +1212 grav +41981 rad -2 p5+ +736 p5- -23030 floor +1933
+    d 9 T    4358.2 K u_x +0.650 parts(K): k0 +1 hll -7446 wall +131 grav +17862 rad -2 p5+ +1224 p5- -7974 floor +563
+    hottest (S >= 0.1): (59, 59) d 7.1 S 1.437 T 5314 K: k0 +2 hll +67222 wall -14671 grav -20829 rad +2 p5+ +5033 p5- -42278 floor +10833
+    gas over 1,000 K: mass 442.367 T 3380 K: k0 +1 hll -789 wall -990 grav +8909 rad -1 p5+ +3177 p5- -7545 floor +618
+  +x   | d6 S 3.825 T 10 | d7 S 1.336 T 5202 | d8 S 0.990 T 4791 | d9 S 0.738 T 4358
+    energy: E 272314.270 grav -331345.845 E+grav -59031.575 | floor by place: beside held 33861.041 dense(S>=0.1) 0.000 thin 0.000 | radiated 4347.999 | escaped E 3.8202 mass 0.0095 | reset 0.0181 | max T_sb d7-9 ring 26.568
+== V 7 dab H (probe)
+[2026-12-17T20:11:58-05:00] d279-probe steps=305 every=305 scale=0.99999 sp=H watch=6,7,8,9
+run [("every", "305"), ("scale", "0.99999"), ("sp", "H"), ("steps", "305"), ("watch", "6,7,8,9")]
+initial: dt 0.011012 held 109 mass 1837.530
+  Sigma along +x: 12.0000 12.0000 12.0000 12.0000 12.0000 12.0000 9.9999 6.0000 2.0000 0.0000 0.0000
+  step 0 | d6 S 10.000 T 10 | d7 S 6.000 T 10 | d8 S 2.000 T 10 | d9 S 0.000 T 10
+step 305 t 3.3584 dt 0.01101 held 109 reset 1.679e-2 floor_added 2.823e2 radiated 3.277e2
+  +x   | d6 S 4.701 T 1272 | d7 S 3.503 T 623 | d8 S 2.340 T 341 | d9 S 1.354 T 486
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 15.476, min 12.717 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 273642.073 grav -362222.968 E+grav -88580.896 | thermal 5879.728 kinetic 788.295 cold 266974.050 | floor_added by place: beside held 0.665 dense(S>=0.1) 281.353 thin 2.223 | radiated 327.722 | escaped E 0.0000 mass 0.0000 | reset 0.0168 | max T_sb d7-9 ring 7.832
+    d 6 T    1271.5 K u_x +0.000 parts(K): k0 +5 hll +5640 wall -6760 grav +2324 p5+ +21 p5- -27 floor +69
+    d 7 T     622.6 K u_x -0.465 parts(K): k0 +6 hll +21801 wall -48 grav -21526 p5+ +220 p5- -15 floor +185
+    d 8 T     341.0 K u_x -0.766 parts(K): k0 +6 hll +245 wall +21 grav -1110 p5+ +1133 p5- -40 floor +86
+    d 9 T     486.4 K u_x -0.846 parts(K): k0 +6 hll -2428 wall +12 grav +351 p5+ +4137 p5- -1688 floor +96
+    hottest (S >= 0.1): (60, 59) d 6.4 S 3.902 T 2129 K: k0 +5 hll +2035 wall -11142 grav +11525 p5+ +10 p5- -310 floor +6
+    gas over 1,000 K: mass 284.653 T 1392 K: k0 +5 hll +4775 wall -4161 grav +778 p5+ +865 p5- -897 floor +25
+  +x   | d6 S 4.701 T 1272 | d7 S 3.503 T 623 | d8 S 2.340 T 341 | d9 S 1.354 T 486
+    energy: E 273642.073 grav -362222.968 E+grav -88580.896 | floor by place: beside held 0.665 dense(S>=0.1) 281.353 thin 2.223 | radiated 327.722 | escaped E 0.0000 mass 0.0000 | reset 0.0168 | max T_sb d7-9 ring 7.832
+== V 7 dab Fe (probe)
+[2026-12-17T20:12:38-05:00] d279-probe steps=305 every=305 scale=0.99999 sp=Fe watch=6,7,8,9
+run [("every", "305"), ("scale", "0.99999"), ("sp", "Fe"), ("steps", "305"), ("watch", "6,7,8,9")]
+initial: dt 0.022336 held 109 mass 1837.530
+  Sigma along +x: 12.0000 12.0000 12.0000 12.0000 12.0000 12.0000 9.9999 6.0000 2.0000 0.0000 0.0000
+  step 0 | d6 S 10.000 T 10 | d7 S 6.000 T 10 | d8 S 2.000 T 10 | d9 S 0.000 T 10
+step 305 t 6.8111 dt 0.02232 held 137 reset 4.544e-5 floor_added 2.867e3 radiated 2.714e3
+  +x   | d6 S 10.133 T 102H | d7 S 8.201 T 10 | d8 S 1.957 T 1872 | d9 S 0.000 T 10
+    after P4, free cells beside held: 40 cells, 20 with raw eps_th < 0, mean raw eps_th 1.496, min -0.098 (floor 0.1 for H); the floor's refill this step 11.568
+    energy: E 73990.735 grav -397162.969 E+grav -323172.235 | thermal 900.003 kinetic 34.592 cold 73056.140 | floor_added by place: beside held 2567.991 dense(S>=0.1) 284.838 thin 14.631 | radiated 2713.609 | escaped E 0.0000 mass 0.0000 | reset 0.0000 | max T_sb d7-9 ring 9.360
+    d 6 T     101.9 K u_x +0.000 parts(K): k0 +10 wall +41 grav +50 p5+ +1
+    d 7 T      10.0 K u_x +0.000 parts(K): k0 +43 hll +30966 wall +74370 grav -125247 p5+ +5740 p5- -1048 floor +15186
+    d 8 T    1872.1 K u_x -0.693 parts(K): k0 +40 hll +240711 wall +9131 grav -245024 rad +1 p5+ +2690 p5- -20000 floor +14324
+    d 9 T      10.0 K u_x +0.000 parts(K): k0 +10
+    hottest (S >= 0.1): (64, 72) d 8.0 S 1.957 T 1872 K: k0 +40 hll +240711 wall +9131 grav -245024 rad +1 p5+ +2690 p5- -20000 floor +14324
+    gas over 1,000 K: mass 179.577 T 1325 K: k0 +91 hll +217330 wall +29326 grav -280592 rad +1 p5+ +31351 p5- -12401 floor +16220
+  +x   | d6 S 10.133 T 102H | d7 S 8.201 T 10 | d8 S 1.957 T 1872 | d9 S 0.000 T 10
+    energy: E 73990.735 grav -397162.969 E+grav -323172.235 | floor by place: beside held 2567.991 dense(S>=0.1) 284.838 thin 14.631 | radiated 2713.609 | escaped E 0.0000 mass 0.0000 | reset 0.0000 | max T_sb d7-9 ring 9.360
+[2026-12-17T20:13:16-05:00] d279-probe steps=305 every=50 scale=0.99999 watch=6,7,8,9
+run [("every", "50"), ("scale", "0.99999"), ("steps", "305"), ("watch", "6,7,8,9")]
+initial: dt 0.011012 held 109 mass 1837.530
+  Sigma along +x: 12.0000 12.0000 12.0000 12.0000 12.0000 12.0000 9.9999 6.0000 2.0000 0.0000 0.0000
+  step 0 | d6 S 10.000 T 10 | d7 S 6.000 T 10 | d8 S 2.000 T 10 | d9 S 0.000 T 10
+step 50 t 0.5506 dt 0.01101 held 109 reset 9.780e-4 floor_added 2.807e2 radiated 2.611e2
+  +x   | d6 S 3.900 T 875 | d7 S 2.627 T 75 | d8 S 1.602 T 141 | d9 S 1.067 T 148
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 9.475, min 8.638 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 268844.905 grav -357361.485 E+grav -88516.579 | thermal 2338.869 kinetic 4785.754 cold 261720.282 | floor_added by place: beside held 0.665 dense(S>=0.1) 280.152 thin 0.000 | radiated 261.081 | escaped E 0.0000 mass 0.0000 | reset 0.0010 | max T_sb d7-9 ring 4.318
+    d 6 T     875.0 K u_x +0.000 parts(K): k0 +4 hll +39 wall -454 grav +1283 p5- -1 floor +4
+    d 7 T      74.7 K u_x -0.477 parts(K): k0 +3 hll +2243 wall +41 grav -2401 p5+ +2 floor +187
+    d 8 T     140.7 K u_x +0.111 parts(K): k0 +3 hll +141 wall +19 grav -91 p5+ +20 floor +49
+    d 9 T     148.2 K u_x +1.473 parts(K): k0 +2 hll -13 wall +11 grav +32 p5+ +99 p5- -7 floor +25
+    hottest (S >= 0.1): (60, 59) d 6.4 S 3.722 T 1155 K: k0 +4 hll +4 wall -1034 grav +2186 p5- -5
+    gas over 1,000 K: mass 29.776 T 1155 K: k0 +4 hll +4 wall -1034 grav +2186 p5- -5
+step 100 t 1.1012 dt 0.01101 held 109 reset 2.634e-3 floor_added 2.805e2 radiated 2.748e2
+  +x   | d6 S 4.244 T 976 | d7 S 2.926 T 154 | d8 S 1.769 T 248 | d9 S 0.881 T 306
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 10.215, min 8.205 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 266864.151 grav -355394.489 E+grav -88530.338 | thermal 2469.118 kinetic 1987.773 cold 262407.260 | floor_added by place: beside held 0.665 dense(S>=0.1) 280.152 thin 0.000 | radiated 274.754 | escaped E 0.0000 mass 0.0000 | reset 0.0026 | max T_sb d7-9 ring 4.324
+    d 6 T     975.8 K u_x +0.000 parts(K): k0 +4 hll +391 wall -1875 grav +2441 p5- -5 floor +18
+    d 7 T     154.2 K u_x -0.336 parts(K): k0 +4 hll +8231 wall +44 grav -8331 p5+ +14 floor +193
+    d 8 T     248.4 K u_x -0.721 parts(K): k0 +3 hll +107 wall +20 grav +12 p5+ +57 p5- -2 floor +51
+    d 9 T     305.6 K u_x -1.363 parts(K): k0 +2 hll -98 wall +8 grav +278 p5+ +112 p5- -15 floor +19
+    hottest (S >= 0.1): (59, 68) d 6.4 S 3.929 T 1364 K: k0 +5 hll +423 wall -3136 grav +4100 p5+ +1 p5- -32 floor +3
+    gas over 1,000 K: mass 31.431 T 1364 K: k0 +5 hll +423 wall -3136 grav +4100 p5+ +1 p5- -32 floor +3
+step 150 t 1.6518 dt 0.01101 held 109 reset 4.974e-3 floor_added 2.828e2 radiated 2.761e2
+  +x   | d6 S 4.919 T 1088 | d7 S 3.475 T 404 | d8 S 2.175 T 273 | d9 S 1.085 T 564
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 11.165, min 9.620 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 272363.469 grav -360892.683 E+grav -88529.214 | thermal 3688.504 kinetic 1513.032 cold 267161.933 | floor_added by place: beside held 0.665 dense(S>=0.1) 281.353 thin 1.426 | radiated 276.119 | escaped E 0.0000 mass 0.0000 | reset 0.0050 | max T_sb d7-9 ring 4.810
+    d 6 T    1088.0 K u_x +0.018 parts(K): k0 +5 hll +818 wall -3578 grav +3822 p5+ +1 p5- -10 floor +29
+    d 7 T     404.3 K u_x +0.085 parts(K): k0 +5 hll +14903 wall +29 grav -14779 p5+ +27 p5- -1 floor +221
+    d 8 T     273.2 K u_x +0.062 parts(K): k0 +4 hll +330 wall +24 grav -241 p5+ +108 p5- -15 floor +62
+    d 9 T     564.0 K u_x -0.111 parts(K): k0 +3 hll +154 wall +10 grav +228 p5+ +216 p5- -76 floor +29
+    hottest (S >= 0.1): (60, 69) d 6.4 S 4.212 T 1405 K: k0 +5 hll +1191 wall -5482 grav +5747 p5+ +4 p5- -66 floor +6
+    gas over 1,000 K: mass 127.522 T 1154 K: k0 +5 hll +1235 wall -4069 grav +3983 p5+ +3 p5- -27 floor +23
+step 200 t 2.2023 dt 0.01101 held 109 reset 7.798e-3 floor_added 2.833e2 radiated 2.763e2
+  +x   | d6 S 4.775 T 1206 | d7 S 3.481 T 418 | d8 S 2.346 T 202 | d9 S 1.325 T 423
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 13.143, min 12.061 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 272886.180 grav -361415.002 E+grav -88528.822 | thermal 4913.559 kinetic 939.919 cold 267032.702 | floor_added by place: beside held 0.665 dense(S>=0.1) 281.353 thin 2.212 | radiated 276.331 | escaped E 0.0000 mass 0.0000 | reset 0.0078 | max T_sb d7-9 ring 7.642
+    d 6 T    1206.0 K u_x +0.000 parts(K): k0 +5 hll +818 wall -4762 grav +5131 p5+ +1 p5- -15 floor +28
+    d 7 T     418.4 K u_x +0.011 parts(K): k0 +5 hll +18986 wall -84 grav -18732 p5+ +31 p5- -2 floor +214
+    d 8 T     202.2 K u_x +0.052 parts(K): k0 +4 hll +1675 wall +20 grav -1666 p5+ +107 p5- -16 floor +77
+    d 9 T     423.3 K u_x +0.087 parts(K): k0 +3 hll +282 wall +12 grav -80 p5+ +253 p5- -82 floor +35
+    hottest (S >= 0.1): (56, 57) d 10.6 S 0.256 T 1970 K: k0 +4 hll +819 wall +2 grav +837 rad +1 p5+ +4445 p5- -4137 floor +1
+    gas over 1,000 K: mass 271.878 T 1295 K: k0 +5 hll +2788 wall -2750 grav +1162 p5+ +427 p5- -355 floor +17
+step 250 t 2.7529 dt 0.01101 held 109 reset 1.151e-2 floor_added 2.829e2 radiated 2.764e2
+  +x   | d6 S 4.659 T 1205 | d7 S 3.430 T 519 | d8 S 2.247 T 209 | d9 S 1.244 T 419
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 14.253, min 12.056 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 272663.577 grav -361192.694 E+grav -88529.117 | thermal 5464.540 kinetic 750.929 cold 266448.108 | floor_added by place: beside held 0.665 dense(S>=0.1) 281.353 thin 2.223 | radiated 276.386 | escaped E 0.0000 mass 0.0000 | reset 0.0115 | max T_sb d7-9 ring 6.813
+    d 6 T    1205.5 K u_x +0.000 parts(K): k0 +5 hll +2587 wall -5831 grav +4416 p5+ +5 p5- -21 floor +44
+    d 7 T     519.3 K u_x -0.450 parts(K): k0 +5 hll +21118 wall -68 grav -20787 p5+ +57 p5- -4 floor +199
+    d 8 T     208.9 K u_x -0.596 parts(K): k0 +4 hll +1460 wall +19 grav -1483 p5+ +166 p5- -31 floor +73
+    d 9 T     419.0 K u_x -0.756 parts(K): k0 +4 hll +58 wall +11 grav -120 p5+ +507 p5- -87 floor +46
+    hottest (S >= 0.1): (60, 59) d 6.4 S 3.943 T 1891 K: k0 +5 hll +1609 wall -8800 grav +9231 p5+ +7 p5- -168 floor +6
+    gas over 1,000 K: mass 308.491 T 1324 K: k0 +5 hll +3231 wall -3050 grav +1046 p5+ +844 p5- -771 floor +18
+step 300 t 3.3034 dt 0.01101 held 109 reset 1.630e-2 floor_added 2.823e2 radiated 3.160e2
+  +x   | d6 S 4.694 T 1268 | d7 S 3.497 T 608 | d8 S 2.333 T 319 | d9 S 1.341 T 490
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 15.377, min 12.683 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 273561.929 grav -362131.033 E+grav -88569.104 | thermal 5851.323 kinetic 784.338 cold 266926.269 | floor_added by place: beside held 0.665 dense(S>=0.1) 281.353 thin 2.223 | radiated 315.989 | escaped E 0.0000 mass 0.0000 | reset 0.0163 | max T_sb d7-9 ring 7.756
+    d 6 T    1268.2 K u_x +0.000 parts(K): k0 +5 hll +5339 wall -6677 grav +2544 p5+ +18 p5- -27 floor +66
+    d 7 T     608.2 K u_x -0.446 parts(K): k0 +6 hll +21866 wall -50 grav -21569 p5+ +184 p5- -14 floor +186
+    d 8 T     319.4 K u_x -0.751 parts(K): k0 +6 hll +452 wall +21 grav -1159 p5+ +954 p5- -38 floor +84
+    d 9 T     490.0 K u_x -0.829 parts(K): k0 +6 hll -2512 wall +12 grav +281 p5+ +3549 p5- -933 floor +88
+    hottest (S >= 0.1): (60, 59) d 6.4 S 3.910 T 2111 K: k0 +5 hll +2004 wall -10930 grav +11310 p5+ +10 p5- -295 floor +6
+    gas over 1,000 K: mass 286.344 T 1385 K: k0 +5 hll +4635 wall -4060 grav +805 p5+ +861 p5- -885 floor +24
+step 305 t 3.3584 dt 0.01101 held 109 reset 1.679e-2 floor_added 2.823e2 radiated 3.277e2
+  +x   | d6 S 4.701 T 1272 | d7 S 3.503 T 623 | d8 S 2.340 T 341 | d9 S 1.354 T 486
+    after P4, free cells beside held: 36 cells, 0 with raw eps_th < 0, mean raw eps_th 15.476, min 12.717 (floor 0.1 for H); the floor's refill this step 0.000
+    energy: E 273642.073 grav -362222.968 E+grav -88580.896 | thermal 5879.728 kinetic 788.295 cold 266974.050 | floor_added by place: beside held 0.665 dense(S>=0.1) 281.353 thin 2.223 | radiated 327.722 | escaped E 0.0000 mass 0.0000 | reset 0.0168 | max T_sb d7-9 ring 7.832
+    d 6 T    1271.5 K u_x +0.000 parts(K): k0 +5 hll +5640 wall -6760 grav +2324 p5+ +21 p5- -27 floor +69
+    d 7 T     622.6 K u_x -0.465 parts(K): k0 +6 hll +21801 wall -48 grav -21526 p5+ +220 p5- -15 floor +185
+    d 8 T     341.0 K u_x -0.766 parts(K): k0 +6 hll +245 wall +21 grav -1110 p5+ +1133 p5- -40 floor +86
+    d 9 T     486.4 K u_x -0.846 parts(K): k0 +6 hll -2428 wall +12 grav +351 p5+ +4137 p5- -1688 floor +96
+    hottest (S >= 0.1): (60, 59) d 6.4 S 3.902 T 2129 K: k0 +5 hll +2035 wall -11142 grav +11525 p5+ +10 p5- -310 floor +6
+    gas over 1,000 K: mass 284.653 T 1392 K: k0 +5 hll +4775 wall -4161 grav +778 p5+ +865 p5- -897 floor +25
+[2026-12-17T20:14:31-05:00] the polytropic ghost: held_core dab + M 900 disk cases (linux-pc, RTX 5090)
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 3.113 / 1.705 / 2.432 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 7.832 sb; floor_added over steps 50–305 1.5691 (bound 123; 12,343 before); Δ(E + W) -64.316, sim time 3.3584
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 599 filtered out; finished in 14.25s
+SR-HELD-DAB GPU "NVIDIA GeForce RTX 5090": held 109 at step 305; rim d 7–9 (+x) 3.111 / 1.703 / 2.433 sb (bound 4), the ring's hottest 7.832 sb; over steps 50–305 floor_added 1.5819, created 2.3860 (Δ(E + W) -64.1236, left 66.5096; bound 123 each; 12,339 and 12,340 before M0-D279), sim time 3.358446802943945
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 599 filtered out; finished in 3.28s
+test held_core::disk_m900_rests_held ... SR-HELD-CORE disk M 900: held 16 at step 0, 16 at 10000 (M0-R11: 16); floor_added 4.0513e0 over 1000–10000; KE 3.8025e1 → 3.7844e1; held momentum (-1.2522e-5, 1.0896e-5); momentum drift 1.282e-8 of Σm|u| 3.1146e1; held cells moving 0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 599 filtered out; finished in 55.42s
+SR-HELD-REF disk M 900, step 200: relative L1 Σ 5.704e-7, E 1.059e-6 (band 1e-3); held 16, 0 cells held on one side only; held momentum GPU [-0.0039196014404296875, -0.0012378692626953125] (Σ|slot| 4.9130e3), twin [3.57788725404741e-12, -4.0946945270223245e-12]
+SR-HELD-CORE-GPU disk M 900: held 16 at step 50, 16 at 10000 (M0-R11: 16); floor_added 3.8171e0 over 1000–10000; KE 3.7999e1 → 3.7844e1; held momentum (-2.0652e0, 4.4484e0); momentum drift 4.904e0 of Σm|u| 3.1146e1; held cells moving 0
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 598 filtered out; finished in 5.75s
+[2026-12-17T20:16:09-05:00] d279-probe steps=305 every=100 scale=0.99999 sp=Fe watch=6,7,8,9 bud=200-200 budd=7
+run [("bud", "200-200"), ("budd", "7"), ("every", "100"), ("scale", "0.99999"), ("sp", "Fe"), ("steps", "305"), ("watch", "6,7,8,9")]
+initial: dt 0.022336 held 109 mass 1837.530
+  Sigma along +x: 12.0000 12.0000 12.0000 12.0000 12.0000 12.0000 9.9999 6.0000 2.0000 0.0000 0.0000
+  step 0 | d6 S 10.000 T 10 | d7 S 6.000 T 10 | d8 S 2.000 T 10 | d9 S 0.000 T 10
+step 100 t 2.2335 dt 0.02233 held 137 reset 4.574e-5 floor_added 1.036e3 radiated 9.808e2
+  +x   | d6 S 10.133 T 101H | d7 S 7.765 T 10 | d8 S 1.764 T 1811 | d9 S 0.000 T 10
+    after P4, free cells beside held: 40 cells, 16 with raw eps_th < 0, mean raw eps_th 1.719, min -0.089 (floor 0.1 for H); the floor's refill this step 10.450
+    energy: E 73881.897 grav -397152.644 E+grav -323270.747 | thermal 891.990 kinetic 37.616 cold 72952.291 | floor_added by place: beside held 737.341 dense(S>=0.1) 284.118 thin 14.631 | radiated 980.751 | escaped E 0.0000 mass 0.0000 | reset 0.0000 | max T_sb d7-9 ring 9.415
+    d 6 T     101.4 K u_x +0.000 parts(K): k0 +10 wall +41 grav +50
+    d 7 T      10.0 K u_x +0.000 parts(K): k0 +21 hll +6175 wall +24435 grav -36523 p5+ +882 p5- -377 floor +5397
+    d 8 T    1811.2 K u_x -0.797 parts(K): k0 +59 hll +135111 wall +1465 grav -162709 p5+ +5701 p5- -10834 floor +33018
+    d 9 T      10.0 K u_x +0.000 parts(K): k0 +10
+    hottest (S >= 0.1): (61, 57) d 7.6 S 1.831 T 1883 K: k0 +90 hll +167697 wall +3679 grav -222749 rad +1 p5+ +36924 p5- -10582 floor +26823
+    gas over 1,000 K: mass 98.262 T 1633 K: k0 +87 hll +127527 wall +17122 grav -176185 rad +1 p5+ +14056 p5- -8940 floor +27966
+BUD step 200 t 4.4444
+BUD cell (71,64) S 8.0823 u +0.0000 v -0.0000 Pi 229.5150 | left S 10.1330 Pi 353.0522 held true | right S 1.9015 u -0.7221 Pi 22.9467
+BUD  faces x-: S 11.7859 u -0.2807 Pi 467.0599 | x+: S 4.4074 u +0.3759 Pi 73.8173 | right's x-: S 3.7728 u -1.2138 Pi 54.8037
+BUD  dt 0.02233 flux x- [m +0.0000 px +498.3654 E +0.0000] x+ [m +0.4543 px +87.0398 E +12.6361] y- px -3.7337 y+ px +3.7337 | dt*dpx: wall(x-) +11.1285 outer(x+) -1.9436 y -0.1667 | dt*dE x- +0.0000 x+ -0.2822 y +0.7196
+BUD  grav: dt*S*gx -10.8775 (src 8.0833 gx -60.2637) face impulses x -0.4358 | work E -1.3069 (x+ -1.2770 x- +0.0000) still x- true x+ false
+BUD  px: in +0.0000 after fluxes +9.0181 after grav -2.2952 after rad -2.2952 | E: in 249.9823 after fluxes 250.4197 final 249.1128 | S in 8.0823 out 8.0842
+BUD  sticky cell (71,64) axis 0 stops -2.2952
+BUD  after P4 (71,64) px +0.0000 S 8.0842 raw eps_th -0.0973
+step 200 t 4.4667 dt 0.02233 held 137 reset 4.560e-5 floor_added 1.910e3 radiated 1.817e3
+  +x   | d6 S 10.133 T 102H | d7 S 8.084 T 10 | d8 S 1.902 T 1855 | d9 S 0.000 T 10
+    after P4, free cells beside held: 40 cells, 12 with raw eps_th < 0, mean raw eps_th 1.458, min -0.097 (floor 0.1 for H); the floor's refill this step 9.834
+    energy: E 73931.230 grav -397164.719 E+grav -323233.489 | thermal 868.592 kinetic 35.532 cold 73027.106 | floor_added by place: beside held 1610.376 dense(S>=0.1) 284.838 thin 14.631 | radiated 1817.248 | escaped E 0.0000 mass 0.0000 | reset 0.0000 | max T_sb d7-9 ring 9.275
+    d 6 T     101.6 K u_x +0.000 parts(K): k0 +10 wall +41 grav +50
+    d 7 T      10.0 K u_x +0.000 parts(K): k0 +31 hll +15262 wall +48901 grav -76145 p5+ +2552 p5- -729 floor +10138
+    d 8 T    1854.9 K u_x -0.722 parts(K): k0 +48 hll +206882 wall +4534 grav -218601 p5+ +3861 p5- -17060 floor +22190
+    d 9 T      10.0 K u_x +0.000 parts(K): k0 +10
+    hottest (S >= 0.1): (72, 64) d 8.0 S 1.902 T 1855 K: k0 +48 hll +206882 wall +4534 grav -218601 p5+ +3861 p5- -17060 floor +22190
+    gas over 1,000 K: mass 98.556 T 1591 K: k0 +117 hll +253432 wall +34057 grav -334335 rad +1 p5+ +34534 p5- -15505 floor +29289
+step 300 t 6.6994 dt 0.02232 held 137 reset 4.545e-5 floor_added 2.821e3 radiated 2.670e3
+  +x   | d6 S 10.133 T 102H | d7 S 8.198 T 10 | d8 S 1.956 T 1872 | d9 S 0.000 T 10
+    after P4, free cells beside held: 40 cells, 20 with raw eps_th < 0, mean raw eps_th 1.491, min -0.098 (floor 0.1 for H); the floor's refill this step 11.563
+    energy: E 73987.952 grav -397163.149 E+grav -323175.197 | thermal 897.990 kinetic 34.610 cold 73055.352 | floor_added by place: beside held 2521.714 dense(S>=0.1) 284.838 thin 14.631 | radiated 2670.293 | escaped E 0.0000 mass 0.0000 | reset 0.0000 | max T_sb d7-9 ring 9.358
+    d 6 T     101.9 K u_x +0.000 parts(K): k0 +10 wall +41 grav +50 p5+ +1
+    d 7 T      10.0 K u_x +0.000 parts(K): k0 +42 hll +30090 wall +73174 grav -122767 p5+ +5557 p5- -1036 floor +14949
+    d 8 T    1871.6 K u_x -0.694 parts(K): k0 +40 hll +239503 wall +8899 grav -243997 p5+ +2724 p5- -19898 floor +14599
+    d 9 T      10.0 K u_x +0.000 parts(K): k0 +10
+    hottest (S >= 0.1): (64, 56) d 8.0 S 1.956 T 1872 K: k0 +40 hll +239503 wall +8899 grav -243997 p5+ +2724 p5- -19898 floor +14599
+    gas over 1,000 K: mass 179.556 T 1324 K: k0 +89 hll +213450 wall +28816 grav -275806 rad +1 p5+ +30765 p5- -12210 floor +16218
+step 305 t 6.8111 dt 0.02232 held 137 reset 4.544e-5 floor_added 2.867e3 radiated 2.714e3
+  +x   | d6 S 10.133 T 102H | d7 S 8.201 T 10 | d8 S 1.957 T 1872 | d9 S 0.000 T 10
+    after P4, free cells beside held: 40 cells, 20 with raw eps_th < 0, mean raw eps_th 1.496, min -0.098 (floor 0.1 for H); the floor's refill this step 11.568
+    energy: E 73990.735 grav -397162.969 E+grav -323172.235 | thermal 900.003 kinetic 34.592 cold 73056.140 | floor_added by place: beside held 2567.991 dense(S>=0.1) 284.838 thin 14.631 | radiated 2713.609 | escaped E 0.0000 mass 0.0000 | reset 0.0000 | max T_sb d7-9 ring 9.360
+    d 6 T     101.9 K u_x +0.000 parts(K): k0 +10 wall +41 grav +50 p5+ +1
+    d 7 T      10.0 K u_x +0.000 parts(K): k0 +43 hll +30966 wall +74370 grav -125247 p5+ +5740 p5- -1048 floor +15186
+    d 8 T    1872.1 K u_x -0.693 parts(K): k0 +40 hll +240711 wall +9131 grav -245024 rad +1 p5+ +2690 p5- -20000 floor +14324
+    d 9 T      10.0 K u_x +0.000 parts(K): k0 +10
+    hottest (S >= 0.1): (64, 72) d 8.0 S 1.957 T 1872 K: k0 +40 hll +240711 wall +9131 grav -245024 rad +1 p5+ +2690 p5- -20000 floor +14324
+    gas over 1,000 K: mass 179.577 T 1325 K: k0 +91 hll +217330 wall +29326 grav -280592 rad +1 p5+ +31351 p5- -12401 floor +16220
+[2026-12-17T20:17:51-05:00] python3 tools/pb/verify.py held_core floors scene --task M0-D279 (linux-pc), the polytropic ghost
+held_core  31/0/0        3 min  GO
+floors     12/0/0         10 s  GO
+scene      8/0/0        9.00 s  GO
+logs: milestones/m0/logs/M0-D279.<scope>.log · record: loop_times.jsonl · tree ab35a065fc6f+db92ecbd892d
+anchor: 155 path×scope entries moved by this run
+anchor: 488 paths checked · 582 skipped (4 classes) · 2 never checked · 48 stale · 1 unclassified · 0 owed · 538 covered of 1121 visible
+verify: 51 passed, 0 failed, 0 skipped · 3/3 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 3 min · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 0.42->1.16
+=== GO ===
+[2026-12-17T20:20:58-05:00] python3 tools/pb/verify.py --redarm held-wall-unbalanced --task M0-D279 (linux-pc)
+redarm: refused - nothing run
+=== NO-GO: no scope 'held-wall-unbalanced' - `list` shows them ===
+[2026-12-17T20:21:20-05:00] manual arm: held-wall-unbalanced in /tmp/claude-1000/s/518398536904/scratchpad/arm, the two dab cases (linux-pc, RTX 5090)
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 18.175 / 18.987 / 17.031 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 19.734 sb; floor_added over steps 50–305 12340.0667 (bound 123; 12,343 before); Δ(E + W) +10859.969, sim time 3.1524
+thread 'held_core::the_walks_dab_rests_on_its_held_core' (1311533) panicked at crates/sr-engine/tests/gpu/held_core.rs:873:5:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 599 filtered out; finished in 15.00s
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+SR-HELD-DAB GPU "NVIDIA GeForce RTX 5090": held 109 at step 305; rim d 7–9 (+x) 18.175 / 18.987 / 17.031 sb (bound 4), the ring's hottest 19.734 sb; over steps 50–305 floor_added 12339.2178, created 12339.9629 (Δ(E + W) +10859.3098, left 1480.6531; bound 123 each; 12,339 and 12,340 before M0-D279), sim time 3.1522946571931243
+thread 'held_core::gpu_the_walks_dab_rests_on_its_held_core' (1312037) panicked at crates/sr-engine/tests/gpu/held_core.rs:1674:5:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 599 filtered out; finished in 3.33s
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+[2026-12-17T20:23:49-05:00] python3 tools/pb/verify.py held_core floors scene --claim --task M0-D279 (linux-pc)
+held_core  GO (already GO on these bytes at 2026-12-17T20:20:43-05:00 by M0-D279, fingerprint 18e3a6ea75c5 — not re-run)
+floors     GO (already GO on these bytes at 2026-12-17T20:20:43-05:00 by M0-D279, fingerprint 6b0c6015194f — not re-run)
+scene      GO (already GO on these bytes at 2026-12-17T20:20:43-05:00 by M0-D279, fingerprint 891fe3994a00 — not re-run)
+held_core · clean: proven by M0-D279 2026-12-17T20:20:43-05:00 (fingerprint 18e3a6ea75c5) · a copy passed for M0-D273 2026-12-16T09:18:57-05:00
+held_core · plant held-wall-pressure-only · RED (proven: 2 failed) · re-armed: (b) crates/sr-physics/src/reference/hydro.rs moved since its red
+held_core · plant held-wall-gpu-pressure-only · RED (proven: 2 failed) · re-armed: (b) crates/sr-engine/shaders/hydro.wgsl moved since its red
+held_core · plant held-core-own-pull · vouched (red at M0-D273 2026-12-16T09:18:57-05:00)
+held_core · plant held-core-gpu-whole-g · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/shaders/hydro.wgsl moved since its red
+held_core · plant hold-iron-gate · RED (proven: 2 failed) · re-armed: (b) crates/sr-engine/shaders/floors.wgsl moved since its red
+held_core · plant hold-iron-exact · RED (proven: 2 failed) · re-armed: (b) crates/sr-engine/shaders/floors.wgsl moved since its red
+held_core · plant hold-iron-half · RED (proven: 2 failed) · re-armed: (b) crates/sr-engine/shaders/floors.wgsl moved since its red
+held_core · plant hold-iron-refused · vouched (red at M0-D273 2026-12-16T09:18:57-05:00)
+held_core · plant hold-iron-ungated · vouched (red at M0-D273 2026-12-16T09:18:57-05:00)
+held_core · plant neutron-hold-ungated · RED (proven: 2 failed) · re-armed: (b) crates/sr-engine/shaders/floors.wgsl moved since its red
+held_core · plant hold-constants-ignored · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/src/step/mod.rs moved since its red
+held_core · plant held-wall-elastic · RED (proven: `regex` matched nothing; 0 case(s) < expected 31) · re-armed: (b) crates/sr-physics/src/reference/hydro.rs moved since its red
+held_core · plant held-wall-gpu-elastic · RED (proven: 5 failed) · re-armed: (b) crates/sr-engine/shaders/hydro.wgsl moved since its red
+held_core · plant held-wall-unbalanced · RED (proven: 4 failed) · re-armed: (a) no red proof yet
+redarm: 14 plants · 11 red · 3 vouched · 0 green · 0 errors · scope held_core · 34 min · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-D279.held_core.redarm.log
+FLAG oracle: crates/sr-engine/tests/gpu/held_core.rs changed since M0-D279's start - a test, case or check M0-D279's Deliver: does not name
+FLAG oracle: tests/plants/held-wall-unbalanced.patch changed since M0-D279's start - a test, case or check M0-D279's Deliver: does not name
+FLAG oracle: tools/pb/verify.json changed since M0-D279's start - a test, case or check M0-D279's Deliver: does not name
+logs: milestones/m0/logs/M0-D279.<scope>.log · record: loop_times.jsonl · tree ab35a065fc6f+d1528042e813
+anchor: 0 path×scope entries moved by this run
+anchor: 371 paths checked · 582 skipped (4 classes) · 2 never checked · 165 stale · 1 unclassified · 0 owed · 538 covered of 1121 visible
+uncommitted: 17 path(s) not committed (12 changed, 5 untracked)
+left to the V: adapter (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: age_clock (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: bench (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: booking (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: boot (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: box (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: build (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: burn_cell (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: burn_order (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: calibrate_bisect (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: calibrate_cold (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: calibrate_order (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: calibration (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: capture (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: classify (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: cold_core (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: collapse (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: cpu_gpu (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: desktop (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: dt (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: dump (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: edges (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: edits (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: edits_file (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ending (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: eos (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: extents (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: fft (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: fft_twin (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: frames (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: glow (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: grav_force (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: grav_selfforce (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: heat_gauss (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: heat_implicit (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: heat_limiter (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: heat_multigrid (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: heat_stiff (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: jeans (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: latch (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ledger (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: measure_ui (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: multi (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: neutrino (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: nu_heat (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: objects (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: observe_run (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: plan_lint (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: preset_cloud (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: radiation_force (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: rates (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: readouts (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: registry (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: riemann (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: sheet (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: sink (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: sod (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: stage_order (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: state (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: strings (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: summary (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: timing (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: twin (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_banner (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_display (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_inspect (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_legend (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_presets (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_remnant (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_star (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_tools (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_topbar (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_world (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_zoom (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: views (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: warp (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: watch_only (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: web (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+held_core · plant hold-iron-gate · stale - tests/plants/hold-iron-gate.patch: its anchor - the old lines of crates/sr-physics/src/reference/floors.rs @@ -245,7 +245,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+held_core · plant hold-iron-exact · stale - tests/plants/hold-iron-exact.patch: its anchor - the old lines of crates/sr-engine/shaders/floors.wgsl @@ -214,7 +214,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+held_core · plant hold-iron-half · stale - tests/plants/hold-iron-half.patch: its anchor - the old lines of crates/sr-engine/shaders/floors.wgsl @@ -214,7 +214,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+held_core · plant hold-iron-refused · stale - tests/plants/hold-iron-refused.patch: its anchor - the old lines of crates/sr-physics/src/reference/floors.rs @@ -245,7 +245,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+held_core · plant hold-iron-ungated · stale - tests/plants/hold-iron-ungated.patch: its anchor - the old lines of crates/sr-engine/shaders/floors.wgsl @@ -215,7 +215,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+held_core · plant neutron-hold-ungated · stale - tests/plants/neutron-hold-ungated.patch: its anchor - the old lines of crates/sr-physics/src/reference/floors.rs @@ -245,7 +245,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+held_core · plant hold-constants-ignored · stale - tests/plants/hold-constants-ignored.patch: its anchor - the old lines of crates/sr-engine/src/step/mod.rs @@ -954,7 +954,8 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+FAILED:
+  held_core · plant hold-iron-gate · stale - tests/plants/hold-iron-gate.patch: its anchor - the old lines of crates/sr-physics/src/reference/floors.rs @@ -245,7 +245,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+  held_core · plant hold-iron-exact · stale - tests/plants/hold-iron-exact.patch: its anchor - the old lines of crates/sr-engine/shaders/floors.wgsl @@ -214,7 +214,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+  held_core · plant hold-iron-half · stale - tests/plants/hold-iron-half.patch: its anchor - the old lines of crates/sr-engine/shaders/floors.wgsl @@ -214,7 +214,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+  held_core · plant hold-iron-refused · stale - tests/plants/hold-iron-refused.patch: its anchor - the old lines of crates/sr-physics/src/reference/floors.rs @@ -245,7 +245,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+  held_core · plant hold-iron-ungated · stale - tests/plants/hold-iron-ungated.patch: its anchor - the old lines of crates/sr-engine/shaders/floors.wgsl @@ -215,7 +215,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+  held_core · plant neutron-hold-ungated · stale - tests/plants/neutron-hold-ungated.patch: its anchor - the old lines of crates/sr-physics/src/reference/floors.rs @@ -245,7 +245,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+  held_core · plant hold-constants-ignored · stale - tests/plants/hold-constants-ignored.patch: its anchor - the old lines of crates/sr-engine/src/step/mod.rs @@ -954,7 +954,8 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+verify: 51 passed, 0 failed, 0 skipped · 3/3 scopes GO · 0 skipped · 0 owed · 0 arms owed · 3 not re-run · 0 NOT RUN · 0 not impacted · 0.10 s + loop 34 min · mode claim · jobs 8 · box laserax-ai · python 3.12.3 · load 4.17->4.17 · base: M0-D279's start 2026-12-17T19:27:22-05:00
+=== NO-GO: held_core · plant hold-iron-gate · stale - tests/plants/hold-iron-gate.patch: its anchor - the old lines of crates/sr-physics/src/reference/floors.rs @@ -245,7 +245,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads); held_core · plant hold-iron-exact · stale - tests/plants/hold-iron-exact.patch: its ... ===

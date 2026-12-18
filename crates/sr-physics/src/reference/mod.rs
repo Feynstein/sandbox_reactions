@@ -232,9 +232,11 @@ impl Twin {
         &self.mask
     }
 
-    /// The hold on the state as it stands (§2.7 [M0-TG2]): the mask written, a newly held cell's momentum booked `held`.
+    /// The hold on the state as it stands (§2.7 [M0-TG2]): the mask written, a newly held cell's momentum booked `held`;
+    /// [M0-D280] under the field P2 last solved (none before step 0, as the GPU's `hold_cells`).
     fn hold(&mut self) {
-        let taken = self.floors.hold(&mut self.state, &mut self.mask);
+        let g = self.g.as_ref().map(|f| (&f.gx[..], &f.gy[..]));
+        let taken = self.floors.hold_with(&mut self.state, &mut self.mask, g);
         self.held[0] += taken[0];
         self.held[1] += taken[1];
     }

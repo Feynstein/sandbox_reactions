@@ -1,0 +1,24 @@
+--- a/crates/sr-physics/src/reference/floors.rs
++++ b/crates/sr-physics/src/reference/floors.rs
+@@ -298,7 +298,8 @@
+                 }
+                 _ => 0.0,
+             };
+-            let foot = gn > 0.0 && st.planes[i] >= 0.5 * self.sigma_hold && self.at_foot(st.planes[i], mom, st.planes[3 * n + i], &raw, gn);
++            // planted: the foot of a cliff never held — a cold layer under a cell thick stays free on its held core
++            let foot = false && gn > 0.0 && st.planes[i] >= 0.5 * self.sigma_hold && self.at_foot(st.planes[i], mom, st.planes[3 * n + i], &raw, gn);
+             let now = self.holds(st.planes[i], mom, st.planes[3 * n + i], &raw, || self.disk_mass(st, i), *h_i || foot);
+             if now && !*h_i {
+                 taken[0] += mom[0];
+--- a/crates/sr-engine/shaders/floors.wgsl
++++ b/crates/sr-engine/shaders/floors.wgsl
+@@ -197,7 +197,8 @@
+         }
+         // [M0-D280] A free cell at the foot of a cliff on a held core: bit 1 of its word, for the hold.
+         let xy = vec2<u32>(abox.x0 + id.x, abox.y0 + id.y);
+-        if (hold_params.foot != 0.0 && sigma >= 0.5 * hold_params.sigma_hold && textureLoad(held, xy).x == 0u
++        // planted: the foot of a cliff never held on the GPU
++        if (false && hold_params.foot != 0.0 && sigma >= 0.5 * hold_params.sigma_hold && textureLoad(held, xy).x == 0u
+             && at_foot(cell, xy, sigma, max(raw, eps_floor), comp, x_n)) {
+             textureStore(held, xy, vec4<u32>(2u, 0u, 0u, 0u));
+         }

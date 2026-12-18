@@ -93,8 +93,9 @@
 // as a sampled texture: the update's 8 storage slots are full): a face between two held cells, or between a held cell and
 // the world's edge, carries nothing, and a face between a held and a free cell is a reflecting wall — HLL between the
 // free side's predicted face and its mirror, mass, energy and species exactly 0 (`held_wall`), never §2.8's Π alone. No
-// work is done across a face with a held side, so neither cell takes `face_work` there; the free cell keeps its slopes
-// and its Σg kick. A held cell takes no flux difference, no gravity source and no radiation force: `hydro_update` writes
+// work is done across a face with a held side, so neither cell takes `face_work` there; the free cell keeps its Σg kick,
+// and on a held face-neighbour's axis its slopes read its hydrostatic ghost in the held cell's place ([M0-D279],
+// `wall_ghost`). A held cell takes no flux difference, no gravity source and no radiation force: `hydro_update` writes
 // its Σ, E and species as they were and, in its momentum planes, the momentum it was spared — its momentum flux
 // differences and Δt·Σg, Σ its plane-10 source and g there the half step's g_pull_mid, the pull of all but the held cells
 // (§1.4.2 [M0-D149], [M0-D183], `pull_at`) —, which `hydro_commit` books into `held` (`booking.held`) and never writes, so the held cell
@@ -594,8 +595,49 @@ struct Hancock {
     g: vec2<f32>,
 }
 
-// The Hancock step of the cell at (x, y) from its primitives `c` and its neighbours' on x (`xl`, `xr`) and y (`yl`, `yr`).
-fn hancock(c: Prim, xl: Prim, xr: Prim, yl: Prim, yr: Prim, x: i32, y: i32, half: f32) -> Hancock {
+// [M0-D279] The hydrostatic ghost a free cell's slopes read on axis `dir` in a held face-neighbour's place (the twin's
+// `Prim::wall_ghost`): the cell mirrored and one cell down the γ = 2 polytrope through it in hydrostatic balance, its
+// enthalpy 2Π/Σ raised by `gn`, P2's g at the cell into the wall (0 when it points away) — Σ·q and Π·q², q = 1 +
+// Σ·gn/(2Π). The held core's own Π read as the next cell put the wall face far above the cell's weight, which stood it
+// moving out and P8's floor refilling it (M0-D274).
+fn wall_ghost(c: Prim, dir: u32, gn: f32) -> Prim {
+    var m = c;
+    if (dir == 0u) {
+        m.u = -c.u;
+    } else {
+        m.v = -c.v;
+    }
+    if (c.pi > 0.0) {
+        let q = 1.0 + c.sigma * max(gn, 0.0) / (2.0 * c.pi);
+        m.sigma = c.sigma * q;
+        m.pi = c.pi * q * q;
+    }
+    return m;
+}
+
+// The Hancock step of the cell at (x, y) from its primitives `c` and its neighbours' on x (`xl`, `xr`) and y (`yl`, `yr`);
+// a free cell inside the world reads its hydrostatic ghost in a held face-neighbour's place ([M0-D279], `wall_ghost`).
+fn hancock(c: Prim, xl0: Prim, xr0: Prim, yl0: Prim, yr0: Prim, x: i32, y: i32, half: f32) -> Hancock {
+    var xl = xl0;
+    var xr = xr0;
+    var yl = yl0;
+    var yr = yr0;
+    let in_world = x >= 0 && y >= 0 && x < i32(dims.width) && y < i32(dims.height);
+    if (in_world && !held_at(x, y)) {
+        let ga = accel_at(x, y);
+        if (held_at(x - 1, y)) {
+            xl = wall_ghost(c, 0u, -ga.x);
+        }
+        if (held_at(x + 1, y)) {
+            xr = wall_ghost(c, 0u, ga.x);
+        }
+        if (held_at(x, y - 1)) {
+            yl = wall_ghost(c, 1u, -ga.y);
+        }
+        if (held_at(x, y + 1)) {
+            yr = wall_ghost(c, 1u, ga.y);
+        }
+    }
     let sx = slope(xl, c, xr);
     let sy = slope(yl, c, yr);
     let w = array<Prim, 4>(bracketed(offset(c, sx, -0.5), c, xl), bracketed(offset(c, sx, 0.5), c, xr),

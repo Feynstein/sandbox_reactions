@@ -28,6 +28,12 @@
 // momentum — read by the test before — is set to 0, its kinetic energy left in E, and added into `held`'s two slots.
 // Every comparison is f32 of f32 inputs: a cell within f32's rounding of an edge may fall either side of the twin's f64.
 // `hold_cells` is the same hold alone, on the initial state before step 0 (step/mod.rs), so its zeroing is booked too.
+// [M0-D280] With P2's g bound (`hold_params.foot` 1), a free cell with a held face-neighbour in the mask as it stood, Σ ≥
+// ½σ_hold, whose pressure scale height Π/(Σ·g_n) is at most one cell — g_n the largest of P2's g into its held
+// face-neighbours, Π of ε_th as the floor leaves it — is tested by the release's band, as if held (the twin's
+// `Floors::at_foot`, `hold_with`). `floor_cells` tests it, after its own floor, from its neighbours' words, which no
+// invocation of that dispatch changes, and marks the cell's word with bit 1; the hold reads that bit and writes the word 0
+// or 1. `hold_cells`, before step 0 and P2, has no foot.
 //
 // All three run over the active box only (§1.3.3), as many 8 × 8 tiles as its indirect size says, from its origin:
 // outside it every cell is vacuum and static, and a held cell (Σ ≥ ½σ_hold) is never vacuum.
@@ -75,7 +81,8 @@ struct Hold {
     m_tov: f32,
     r_hold: f32,
     m_ch: f32,
-    _pad0: f32,
+    // [M0-D280] 1 when `grav` holds P2's g, 0 without gravity (a dummy buffer): the foot's switch.
+    foot: f32,
     _pad1: f32,
     _pad2: f32,
 }
@@ -85,6 +92,10 @@ struct Hold {
 // [M0-D199] booking.vacuum_reset_mom (state.rs BOOK_GROUPS): vacuum_reset.mom_x's plane, then vacuum_reset.mom_y's, one
 // slot per cell — `floor_cells` alone binds it.
 @group(0) @binding(8) var<storage, read_write> reset_book: array<f32>;
+
+// [M0-D280] P2's g (grav.wgsl's field: the x plane, then the y plane, row-major over the world), the foot's g_n; a
+// dummy word without gravity (`hold_params.foot` 0).
+@group(0) @binding(9) var<storage, read> grav: array<f32>;
 
 const PLANES_A: u32 = 5u;
 const PLANES_B: u32 = 5u;
@@ -184,6 +195,12 @@ fn floor_cells(@builtin(global_invocation_id) id: vec3<u32>) {
             hydro[3u * n + cell] = e;
             energy_added = e - energy;
         }
+        // [M0-D280] A free cell at the foot of a cliff on a held core: bit 1 of its word, for the hold.
+        let xy = vec2<u32>(abox.x0 + id.x, abox.y0 + id.y);
+        if (hold_params.foot != 0.0 && sigma >= 0.5 * hold_params.sigma_hold && textureLoad(held, xy).x == 0u
+            && at_foot(cell, xy, sigma, max(raw, eps_floor), comp, x_n)) {
+            textureStore(held, xy, vec4<u32>(2u, 0u, 0u, 0u));
+        }
     }
     book[cell] += mass_out;
     book[n + cell] += energy_added;
@@ -205,9 +222,31 @@ fn disk_mass(xy: vec2<u32>) -> f32 {
     return mass;
 }
 
+// [M0-D280] Whether bit 0 of the mask word at `xy` + `d` — the mask as it stood — marks a held cell; false past the world.
+fn held_before(xy: vec2<u32>, d: vec2<i32>) -> bool {
+    let p = vec2<i32>(xy) + d;
+    if (p.x < 0 || p.y < 0 || p.x >= i32(dims.width) || p.y >= i32(dims.height)) {
+        return false;
+    }
+    return (textureLoad(held, vec2<u32>(p)).x & 1u) != 0u;
+}
+
+// [M0-D280] Whether the free cell at `xy`, of Σ `sigma`, ε_th `eps_th` (as the floor left it) and composition `comp`
+// (X_n `x_n`), sits at the foot of a cliff on a held core: Π ≤ Σ·g_n, g_n the largest of P2's g into its held
+// face-neighbours (bit 0 of their words).
+fn at_foot(cell: u32, xy: vec2<u32>, sigma: f32, eps_th: f32, comp: Composition, x_n: f32) -> bool {
+    let g = vec2<f32>(grav[cell], grav[dims.cells + cell]);
+    var gn = 0.0;
+    if (held_before(xy, vec2<i32>(-1, 0))) { gn = max(gn, -g.x); }
+    if (held_before(xy, vec2<i32>(1, 0))) { gn = max(gn, g.x); }
+    if (held_before(xy, vec2<i32>(0, -1))) { gn = max(gn, -g.y); }
+    if (held_before(xy, vec2<i32>(0, 1))) { gn = max(gn, g.y); }
+    return gn > 0.0 && pressure(sigma, eps_th, comp.y_e, x_n) <= sigma * gn;
+}
+
 // The hold at `cell` (x, y), whose renormalised fractions are `x`: the mask's word written, a newly held cell's momentum
-// zeroed and booked.
-fn hold(cell: u32, xy: vec2<u32>, x: array<f32, 10>) {
+// zeroed and booked. `step` when P8 runs it in a step, where bit 1 of the word marks `floor_cells`' foot [M0-D280].
+fn hold(cell: u32, xy: vec2<u32>, x: array<f32, 10>, step: bool) {
     let n = dims.cells;
     let comp = composition(x);
     let sigma = hydro[cell];
@@ -216,9 +255,12 @@ fn hold(cell: u32, xy: vec2<u32>, x: array<f32, 10>) {
     let eps_th = hydro[3u * n + cell] / sigma - 0.5 * dot(mom / sigma, mom / sigma) - cold;
     let iron = x[ID_FE] >= IRON_TRACE && x[ID_N] < NEUTRON_RICH;
     let gate = select(hold_params.m_tov, hold_params.m_ch, iron);
-    let was = textureLoad(held, xy).x != 0u;
+    let word = textureLoad(held, xy).x;
+    let was = (word & 1u) != 0u;
+    // [M0-D280] The foot of a cliff on a held core, as `floor_cells` found it: tested by the release's band.
+    let foot = step && (word & 2u) != 0u;
     var now: bool;
-    if (was) {
+    if (was || foot) {
         now = !(eps_th > 2.0 * hold_params.eta_hold * cold || sigma < 0.5 * hold_params.sigma_hold);
     } else {
         now = sigma >= hold_params.sigma_hold && eps_th <= hold_params.eta_hold * cold;
@@ -256,7 +298,7 @@ fn renormalise_species(@builtin(global_invocation_id) id: vec3<u32>) {
     for (var i = 0u; i < PLANES_B; i++) {
         species_b[i * n + cell] = x[PLANES_A + i];
     }
-    hold(cell, xy, x);
+    hold(cell, xy, x, true);
 }
 
 @compute @workgroup_size(8, 8)
@@ -269,5 +311,5 @@ fn hold_cells(@builtin(global_invocation_id) id: vec3<u32>) {
     if (fractions_non_finite(cell)) {
         return;
     }
-    hold(cell, xy, renormalised(cell));
+    hold(cell, xy, renormalised(cell), false);
 }

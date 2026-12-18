@@ -511,7 +511,7 @@ impl Step {
         passes[Pass::Reactions as usize] = burn.as_mut().map(|r| std::mem::take(&mut r.dispatches)).unwrap_or_default();
         let mut heating = nuheat.map(|n| nuheat::NuHeat::new(device, state, booking, physics, &boxfit, dt.record(), n)).transpose()?;
         passes[Pass::NeutrinoHeating as usize] = heating.as_mut().map(|p| std::mem::take(&mut p.dispatches)).unwrap_or_default();
-        let (floor_list, hold) = floors(device, state, booking, eos, physics, &boxfit);
+        let (floor_list, hold) = floors(device, state, booking, eos, physics, &boxfit, gravity.as_ref().map(Gravity::field));
         passes[Pass::Floors as usize] = floor_list;
         passes[Pass::Reductions as usize] = std::mem::take(&mut dt.reduce);
         let latch = Latch::new(device, &passes, &dt, &boxfit, warm.as_ref().map(heat::Heat::gate_buffers));
@@ -921,8 +921,17 @@ pub(crate) fn compute_pipeline(device: &wgpu::Device, module: &wgpu::ShaderModul
 /// `hold_cells`, the hold alone, for the initial state. σ_hold, η_hold and r_hold are the run's physics.json keys
 /// `sigma_hold`, `eta_hold` and `r_hold` (§2.7 [M0-D71g], a scene's `overrides` included), uploaded in f32 with m_tov_sb
 /// (the twin's own for `physics`, as P3's — §0.5 [M0-T130]'s gate, M0-D153) and m_ch_sb (the twin's own, an iron cell's
-/// gate — §2.7 [M0-D273]), padded to the uniform's 32 bytes.
-fn floors(device: &wgpu::Device, state: &State, booking: &Booking, eos: &EosGpu, physics: &Physics, boxfit: &BoxFit) -> (Vec<Dispatch>, Dispatch) {
+/// gate — §2.7 [M0-D273]), padded to the uniform's 32 bytes. [M0-D280] With P2, its g (`grav`) is the hold's foot's,
+/// `floor_cells` testing it; without it a dummy word and the foot off.
+fn floors(
+    device: &wgpu::Device,
+    state: &State,
+    booking: &Booking,
+    eos: &EosGpu,
+    physics: &Physics,
+    boxfit: &BoxFit,
+    grav: Option<&wgpu::Buffer>,
+) -> (Vec<Dispatch>, Dispatch) {
     let module = device.create_shader_module(wgpu::ShaderModuleDescriptor {
         label: Some("floors.wgsl"),
         source: wgpu::ShaderSource::Wgsl(with_eos(include_str!("../../shaders/floors.wgsl")).into()),
@@ -933,6 +942,16 @@ fn floors(device: &wgpu::Device, state: &State, booking: &Booking, eos: &EosGpu,
         .expect("a booking buffer written by P8");
     // [M0-D199] The vacuum reset's momentum, `floor_cells`' second booking buffer.
     let reset_book = BOOK_GROUPS.iter().position(|g| g.name == "booking.vacuum_reset_mom").expect("the reset's momentum booking");
+
+    let elements = Elements::shipped().expect("the shipped elements");
+    let m_tov = m_tov_sb(physics, &elements).min(f64::from(f32::MAX)) as f32;
+    let m_ch = m_ch_sb(physics, &elements).min(f64::from(f32::MAX)) as f32;
+    let key = |k: &str| physics.get(k).unwrap_or_else(|| panic!("physics.json key {k}")) as f32;
+    let foot = if grav.is_some() { 1.0 } else { 0.0 };
+    let params = [key("sigma_hold"), key("eta_hold"), m_tov, key("r_hold"), m_ch, foot, 0.0, 0.0];
+    let params = init_buffer(device, "floors.hold", wgpu::BufferUsages::UNIFORM, &params.map(f32::to_bits));
+    let no_g = init_buffer(device, "floors.no_g", wgpu::BufferUsages::STORAGE, &[0, 0]);
+    let grav = grav.unwrap_or(&no_g);
 
     let floor_cells = compute_pipeline(device, &module, "floor_cells");
     let cells_group = device.create_bind_group(&wgpu::BindGroupDescriptor {
@@ -945,17 +964,14 @@ fn floors(device: &wgpu::Device, state: &State, booking: &Booking, eos: &EosGpu,
             wgpu::BindGroupEntry { binding: 3, resource: state.group(0).as_entire_binding() },
             wgpu::BindGroupEntry { binding: 4, resource: booking.group(book).as_entire_binding() },
             wgpu::BindGroupEntry { binding: 5, resource: boxfit.active().as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 6, resource: wgpu::BindingResource::TextureView(state.held()) },
+            wgpu::BindGroupEntry { binding: 7, resource: params.as_entire_binding() },
             wgpu::BindGroupEntry { binding: 8, resource: booking.group(reset_book).as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 9, resource: grav.as_entire_binding() },
         ],
     });
     let eos_group = eos.bind_group(device, &floor_cells);
 
-    let elements = Elements::shipped().expect("the shipped elements");
-    let m_tov = m_tov_sb(physics, &elements).min(f64::from(f32::MAX)) as f32;
-    let m_ch = m_ch_sb(physics, &elements).min(f64::from(f32::MAX)) as f32;
-    let key = |k: &str| physics.get(k).unwrap_or_else(|| panic!("physics.json key {k}")) as f32;
-    let params = [key("sigma_hold"), key("eta_hold"), m_tov, key("r_hold"), m_ch, 0.0, 0.0, 0.0];
-    let params = init_buffer(device, "floors.hold", wgpu::BufferUsages::UNIFORM, &params.map(f32::to_bits));
     let hold_dispatch = |entry: &'static str| {
         let pipeline = compute_pipeline(device, &module, entry);
         // Both entry points bind the same set: `hold_cells` writes no fraction, but reads them all.

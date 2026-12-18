@@ -1,0 +1,24 @@
+--- a/crates/sr-physics/src/reference/hydro.rs
++++ b/crates/sr-physics/src/reference/hydro.rs
+@@ -750,7 +750,8 @@
+             for x in 0..w {
+                 // [M0-D279] A free cell's held face-neighbours, [x−, x+, y−, y+]: its slopes read its hydrostatic ghost there.
+                 let i = y * w + x;
+-                let walls = if is_held(i) {
++                // planted: the held wall unbalanced again — the free cell's slopes read the held cell's own state
++                let walls = if true || is_held(i) {
+                     [false; 4]
+                 } else {
+                     [x > 0 && is_held(i - 1), x + 1 < w && is_held(i + 1), y > 0 && is_held(i - w), y + 1 < h && is_held(i + w)]
+--- a/crates/sr-engine/shaders/hydro.wgsl
++++ b/crates/sr-engine/shaders/hydro.wgsl
+@@ -621,7 +621,8 @@
+     var yl = yl0;
+     var yr = yr0;
+     let in_world = x >= 0 && y >= 0 && x < i32(dims.width) && y < i32(dims.height);
+-    if (in_world && !held_at(x, y)) {
++    // planted: the held wall unbalanced again on the GPU — the free cell's slopes read the held cell's own state
++    if (false && in_world && !held_at(x, y)) {
+         let ga = accel_at(x, y);
+         if (held_at(x - 1, y)) {
+             xl = wall_ghost(c, 0u, -ga.x);

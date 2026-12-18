@@ -1,6 +1,6 @@
 --- a/crates/sr-physics/src/reference/floors.rs
 +++ b/crates/sr-physics/src/reference/floors.rs
-@@ -245,7 +245,7 @@
+@@ -249,7 +249,7 @@
          } else {
              sigma >= self.sigma_hold && eps_th <= self.eta_hold * cold
          };
@@ -8,10 +8,10 @@
 +        rest && (m_disk() < gate || (iron && comp.y_e * sigma <= 160.0)) // planted: the gate form back, iron under N_Fe's gate (Y_eΣ ≤ Σ_N) held at any mass
      }
  
-     /// The hold over the whole world, in place, after [`Floors::apply`]: `held` (one flag per cell) becomes the mask the
+     /// [M0-D280] Whether a free cell of Σ `sigma`, energy `energy`, momentum `mom` and fractions `x` sits at the foot of a
 --- a/crates/sr-engine/shaders/floors.wgsl
 +++ b/crates/sr-engine/shaders/floors.wgsl
-@@ -226,7 +226,7 @@
+@@ -268,7 +268,7 @@
      // The gate (§0.5 [M0-T130], §2.7 [M0-D273]): the disk summed only where the rest holds or keeps the cell, as the
      // twin's `holds`.
      if (now) {

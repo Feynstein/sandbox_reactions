@@ -20,7 +20,11 @@
 //! §2.7 [M0-D273]) for an iron one (X_Fe ≥ 10⁻³ with X_n < 0.5) — M0-D71f's iron refusal narrowed to the mass that can
 //! collapse. A held cell is released past 2η_hold · ε_cold, under ½σ_hold, or once its disk holds its gate: a white
 //! dwarf's iron core is held warm, an iron core heading past m_ch_sb stays free for N_Fe and its collapse, a remnant's
-//! neutron core is held degenerate, and a core heading past m_tov_sb is free for P3's sink. A newly held cell's momentum is set to 0 — its kinetic energy
+//! neutron core is held degenerate, and a core heading past m_tov_sb is free for P3's sink. [M0-D280] A free cell with a held
+//! face-neighbour (the mask as it stood) whose pressure scale height Π/(Σ·g_n) is at most one cell — the foot of a cliff on
+//! the core, g_n P2's g into it — is tested by the release's band, as if held: a cold layer under a cell thick (iron's,
+//! 0.47 cell in walk 4's iron dab) joins the core, since no reconstruction beside the wall can stand it at rest (gravity's
+//! face work on the mass HLL lifted up the cliff drew P8's floor, tasks/M0-D280.md). A newly held cell's momentum is set to 0 — its kinetic energy
 //! left in E, where it becomes heat — and booked `held`. ε_th and ε_cold are read in f64 of the renormalised fractions.
 //! σ_hold, η_hold and r_hold are physics.json's `sigma_hold`, `eta_hold` and `r_hold` (§2.7 [M0-D71g]), read in f64 as
 //! the run's physics holds them, a scene's `overrides` included — the GPU's P8 uploads the same keys in f32, with both gates.
@@ -248,26 +252,61 @@ impl Floors {
         rest && m_disk() < gate
     }
 
+    /// [M0-D280] Whether a free cell of Σ `sigma`, energy `energy`, momentum `mom` and fractions `x` sits at the foot of a
+    /// cliff on a held core: its pressure scale height Π/(Σ·g_n) at most one cell (Δx = 1), g_n the largest of P2's `g`
+    /// into its held face-neighbours (≥ 0) — the γ = 2 polytrope through it, [M0-D279]'s ghost's, q = 1 + Σg_n/(2Π) ≥ 1.5.
+    /// Π of ε_th floored at T_floor/μ, as P4 reads it.
+    pub fn at_foot(&self, sigma: f64, mom: [f64; 2], energy: f64, x: &[f64; NS], gn: f64) -> bool {
+        let x = renormalised(x);
+        let comp = self.elements.composition(&x);
+        let cold = self.eos.eps_cold(sigma, comp.y_e, x[ID_N]);
+        let eps_th = energy / sigma - 0.5 * (mom[0] * mom[0] + mom[1] * mom[1]) / (sigma * sigma) - cold;
+        let eps_th = eps_th.max(Eos::eps_th_of_t(self.eos.t_floor(), 1.0 / comp.inv_mu));
+        gn > 0.0 && self.eos.pi(sigma, eps_th, comp.y_e, x[ID_N]) <= sigma * gn
+    }
+
     /// The hold over the whole world, in place, after [`Floors::apply`]: `held` (one flag per cell) becomes the mask the
-    /// next step's P4 reads; a newly held cell's momentum is zeroed and returned summed — the momentum booked `held`.
+    /// next step's P4 reads; a newly held cell's momentum is zeroed and returned summed — the momentum booked `held`. With
+    /// no gravity field: [`Floors::hold_with`]'s foot never applies (the initial state's hold, a run without P2).
     pub fn hold(&self, st: &mut State, held: &mut [bool]) -> [f64; 2] {
+        self.hold_with(st, held, None)
+    }
+
+    /// [`Floors::hold`] under the step's P2 field `g` (x plane, y plane): [M0-D280] a free cell with a held face-neighbour
+    /// in the mask as it stood, Σ ≥ ½σ_hold and at the foot of a cliff ([`Floors::at_foot`]), is tested as a held one (the
+    /// release's band) — a cold layer under a cell thick on a held core joins it.
+    pub fn hold_with(&self, st: &mut State, held: &mut [bool], g: Option<(&[f64], &[f64])>) -> [f64; 2] {
         let n = st.cells();
         assert_eq!(held.len(), n, "one held flag per cell");
+        let (w, h) = (st.width, st.height);
+        let before: Vec<bool> = held.to_vec();
         let mut taken = [0.0; 2];
-        for (i, h) in held.iter_mut().enumerate() {
+        for (i, h_i) in held.iter_mut().enumerate() {
             let raw: [f64; NS] = std::array::from_fn(|k| st.planes[(FIRST_SPECIES + k) * n + i]);
             if raw.iter().any(|v| !v.is_finite()) {
                 continue;
             }
             let mom = [st.planes[n + i], st.planes[2 * n + i]];
-            let now = self.holds(st.planes[i], mom, st.planes[3 * n + i], &raw, || self.disk_mass(st, i), *h);
-            if now && !*h {
+            // [M0-D280] g into the held face-neighbours, [x−, x+, y−, y+], the largest (0 with none, or no g).
+            let gn = match g {
+                Some((gx, gy)) if !before[i] => {
+                    let (x, y) = (i % w, i / w);
+                    [(x > 0 && before[i - 1], -gx[i]), (x + 1 < w && before[i + 1], gx[i]), (y > 0 && before[i - w], -gy[i]), (y + 1 < h && before[i + w], gy[i])]
+                        .iter()
+                        .filter(|(b, _)| *b)
+                        .fold(0.0f64, |m, &(_, v)| m.max(v))
+                }
+                _ => 0.0,
+            };
+            let foot = gn > 0.0 && st.planes[i] >= 0.5 * self.sigma_hold && self.at_foot(st.planes[i], mom, st.planes[3 * n + i], &raw, gn);
+            let now = self.holds(st.planes[i], mom, st.planes[3 * n + i], &raw, || self.disk_mass(st, i), *h_i || foot);
+            if now && !*h_i {
                 taken[0] += mom[0];
                 taken[1] += mom[1];
                 st.planes[n + i] = 0.0;
                 st.planes[2 * n + i] = 0.0;
             }
-            *h = now;
+            *h_i = now;
         }
         taken
     }

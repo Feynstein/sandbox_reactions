@@ -84,8 +84,18 @@
 //! between two held cells, or between a held cell and the world's edge, carries nothing. A face between a held and a free
 //! cell is a reflecting wall: HLL between the free side's predicted face and its mirror (the normal velocity negated),
 //! the mass, energy and species fluxes exactly 0 — never §2.8's bounce flux, Π alone, under which gravity drove a free
-//! cell into the wall without bound (M0-R11) — and no gravitational work is done across it; the free cell keeps its own
-//! slopes and its Σg kick. Nothing crosses a held cell's faces either way: §2.3.4's one-way inflow (report item 2) is not
+//! cell into the wall without bound (M0-R11) — and no gravitational work is done across it; the free cell keeps its Σg
+//! kick. [M0-D279] On a held face-neighbour's axis the free cell's slopes read, in the held cell's place, its hydrostatic
+//! ghost ([`Prim::wall_ghost`]): its own mirror one cell down the γ = 2 polytrope through it (Π = KΣ², the scheme's c² =
+//! 2Π/Σ) in hydrostatic balance — the enthalpy 2Π/Σ raised by g_n (P2's g at the cell into the wall, ≥ 0, Δx = 1): Σ·q
+//! and Π·q², q = 1 + Σg_n/(2Π), Π + Σg_n to first order — so a cold layer at rest on a held core keeps its weight on the
+//! wall and stays at rest. The held cell's own state (a dense core's cold pressure) read as the next cell of a smooth
+//! profile put the wall face's Π far above its weight; the cell stood moving out until HLL's −S·Σu took the excess off,
+//! and its outer face moved E without the mass, its ε_th below the floor, which P8 refilled (12,343 units in 305 steps of
+//! the walk's dab, M0-D274/M0-D279). The polytrope's Σ, not the linear Π + Σg_n on an adiabat, keeps a rim whose scale
+//! height is far under a cell (G-REST's M 900 disk, Σg/Π ≈ 27) capped by the vacuum beside it: the linear form's thinner
+//! ghost let its slope off that cap and the rim leaked up into vacuum (652 of floor against 4.05). M0-R11's mirrored stencil
+//! (Π's slope 0, gravity unbalanced) is not this: the ghost carries the weight. Nothing crosses a held cell's faces either way: §2.3.4's one-way inflow (report item 2) is not
 //! built — on the twin it took the M 900 SCF disk's floor_added over steps 1,000–10,000 to 392.6 against G-REST's 10
 //! (2.26 without), and it moved to M0-D71f's measurement on the GPU lives (§0.5 [M0-D71], the lead at M0-D71).
 //! [M0-D172] The wall is sticky: after its update a free gas cell's (Σ ≥ Σ_vac) momentum into a held face-neighbour is set
@@ -257,6 +267,20 @@ impl Prim {
             m.u = -m.u;
         } else {
             m.v = -m.v;
+        }
+        m
+    }
+
+    /// [M0-D279] The hydrostatic ghost a free cell's slopes read on the axis `dir` in a held face-neighbour's place: the
+    /// cell mirrored (its velocity along `dir` negated) and one cell down the γ = 2 polytrope through it in hydrostatic
+    /// balance — Π = KΣ², its enthalpy 2Π/Σ raised by `gn`, P2's g at the cell into the wall (0 when it points away):
+    /// Σ·q and Π·q², q = 1 + Σ·gn/(2Π) (the module doc).
+    fn wall_ghost(&self, dir: usize, gn: f64) -> Prim {
+        let mut m = self.mirrored(dir);
+        if self.pi > 0.0 {
+            let q = 1.0 + self.sigma * gn.max(0.0) / (2.0 * self.pi);
+            m.sigma = self.sigma * q;
+            m.pi = self.pi * q * q;
         }
         m
     }
@@ -584,10 +608,14 @@ impl Hydro {
     /// The four predicted face states, [x−, x+, y−, y+], of the cell at index `gi` of the ghosted `grid` (rows of `pw`),
     /// and the cell centre's (Σ, Σu, Σv) half a step on: the cell's limited slopes on both axes, then the Hancock half
     /// step with both axes' flux differences and, under the cell's gravity `g`, each face's half kick (module doc).
-    fn predicted(&self, grid: &[Prim], pw: usize, gi: usize, half: f64, g: Option<[f64; 2]>) -> ([Face; 4], [f64; 3]) {
+    /// `walls` marks the free cell's held face-neighbours, [x−, x+, y−, y+]: their slopes read the cell's hydrostatic
+    /// ghost there ([M0-D279], [`Prim::wall_ghost`]).
+    fn predicted(&self, grid: &[Prim], pw: usize, gi: usize, half: f64, g: Option<[f64; 2]>, walls: [bool; 4]) -> ([Face; 4], [f64; 3]) {
         let c = &grid[gi];
-        let sx = slope(&grid[gi - 1], c, &grid[gi + 1]);
-        let sy = slope(&grid[gi - pw], c, &grid[gi + pw]);
+        let [gx, gy] = g.unwrap_or([0.0, 0.0]);
+        let side = |k: usize, at: usize, gn: f64| if walls[k] { c.wall_ghost(k / 2, gn) } else { grid[at] };
+        let sx = slope(&side(0, gi - 1, -gx), c, &side(1, gi + 1, gx));
+        let sy = slope(&side(2, gi - pw, -gy), c, &side(3, gi + pw, gy));
         let w_faces = [c.offset(&sx, -0.5), c.offset(&sx, 0.5), c.offset(&sy, -0.5), c.offset(&sy, 0.5)];
         let u_faces = w_faces.map(|p| self.cons(&p));
         let fx = |k: usize| Self::flux(&w_faces[k], u_faces[k][3], 0);
@@ -725,7 +753,14 @@ impl Hydro {
         let mut mids: Vec<[f64; 3]> = Vec::with_capacity(n);
         for y in 0..h {
             for x in 0..w {
-                let (f, mid) = self.predicted(&grid, pw, at(x, y), half, accel(at(x, y)));
+                // [M0-D279] A free cell's held face-neighbours, [x−, x+, y−, y+]: its slopes read its hydrostatic ghost there.
+                let i = y * w + x;
+                let walls = if is_held(i) {
+                    [false; 4]
+                } else {
+                    [x > 0 && is_held(i - 1), x + 1 < w && is_held(i + 1), y > 0 && is_held(i - w), y + 1 < h && is_held(i + w)]
+                };
+                let (f, mid) = self.predicted(&grid, pw, at(x, y), half, accel(at(x, y)), walls);
                 faces.push(f);
                 mids.push(mid);
             }
@@ -750,7 +785,7 @@ impl Hydro {
                 2 => cell - pw,
                 _ => cell + pw,
             };
-            self.boundary(side, own, || self.predicted(&grid, pw, ghost, half, accel(ghost)).0)
+            self.boundary(side, own, || self.predicted(&grid, pw, ghost, half, accel(ghost), [false; 4]).0)
         };
         let mut fx = vec![[0.0; COMPONENTS]; (w + 1) * h];
         for y in 0..h {
