@@ -22,8 +22,8 @@ lives in the current plan — `milestones/m0/m0_implementation_plan.md` today.
    box with a Lightsail CDN in front, and the AdSense H5 Games Ads application; the consent rules for
    ads to rule (milestones/m0/reports/web_hosting.md; the milestone placed by M0-TZ).
 5. Done 2026-10-08 — the first session on win-laptop (M0-TE-win, then M0-TJ3: what runs where).
-6. **The commit gate is due** — M0's work since 2026-12-17 is uncommitted; it names the plant arms still owed
-   (the plan's Pipeline state, « Outstanding commit gates »).
+6. Done 2026-12-21 — the commit gate: M0's work since 2026-12-17 pushed as a35ba1cd, on the lead's word (« commit and
+   push for me »). Plant arms still owed: 12 by the harness's count, plus stage-hold-one and stage-hold-long.
 7. **Runs still owed to you** — the plan's Pipeline state, « Awaiting lead »: the linux-pc desk run and long
    scope runs, and the win-laptop checks (nothing run there since 2026-10-30).
 
@@ -93,3 +93,8 @@ lives in the current plan — `milestones/m0/m0_implementation_plan.md` today.
   first withheld the gate and its findings were fixed in M0; the sixth saw all three endings in the window and **the
   lead approved** (2026-12-21). Sent to M1 and flagged to M0-TZ: a press begun outside the world paints nothing, a
   flick released past the edge stops short, a dark cell at times on the neutron star, the late readouts' oddities.
+- 2026-12-21 · The lead calls the web build ready (« ill tell tykun games agents that we can update the game »), an
+  update of the early version live since 2026-11-30 (R20: `../tykun_games` deploys it). The `web` scope GO 6/0 on linux-pc
+  (Chrome); no whole star life played in a browser, its frame rate there not measured (logs/M0-TZ.log).
+  Web build ready: web/dist · a35ba1cd · 2026-12-21 · the remnant cores stay warm, the supernova's light ring, fast
+  strokes paint whole and on the cell under the pointer, softer brush edges, no false slow-down on the neutron star
