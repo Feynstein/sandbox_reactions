@@ -1,12 +1,20 @@
 # Sandbox Reactions — milestones
 
 The tracker: navigation, the lead's worklist and short dated deltas (PLAYBOOK §1). Project law
-lives in the current plan — `milestones/m0/m0_implementation_plan.md` today.
+lives in the current plan — `milestones/m1/m1_implementation_plan.md` today.
 
 ## Milestones
 | Milestone | Goal | Size | Status | Plan |
 |---|---|---|---|---|
-| M0 | The sandbox engine and a star's life — time control, desktop first, a web build kept alive | L | IN PROGRESS — built and walked: **the lead approved M0's user gate, 2026-12-21** (walk 6, milestones/m0/reports/walk6.md); docs aligned (M0-T116, 2026-12-21); next: M1's plan (M0-TZ), the lead's commit gate | milestones/m0/m0_implementation_plan.md |
+| M0 | The sandbox engine and a star's life — time control, desktop first, a web build kept alive | L | DONE 2026-12-21 — built, walked six times, **the lead approved its user gate** (milestones/m0/reports/walk6.md). Owed, not red, to M1-V1: 14 plant arms, the forced loop on the last tree | milestones/m0/m0_implementation_plan.md |
+| M1 | Spin and a black hole to look at, tried first and stopped if it costs too much; steadier readouts; the browser measured; more speed | L | TODO — planned 2026-12-21 (M0-TZ); next: M1-TE1 | milestones/m1/m1_implementation_plan.md |
+| M2 | Everyday matter and chemistry — sand, water, fire, acid, metals — with saving and sound | not sized | later; sooner if M1 stops the black hole (M1's R25) | none yet |
+| M3 | Spinning remnants, jets, pairs of stars, and M0's star physics seen and not chased | not sized | later | none yet |
+| M4 | Electricity, radioactive decay, fission, X-rays | not sized | later | none yet |
+| M5 | The story mode | not sized | later | none yet |
+| M6 | Steam, and the Windows laptop back in use | not sized | later | none yet |
+
+The order of M2 to M6 is the lead's pick of 2026-12-21; which idea waits where: milestones/m1/reports/direction.md § 3.
 
 ## Lead worklist
 1. Done 2026-10-08 — the instruction files (AGENTS.md, CLAUDE.md, GEMINI.md) and the switch's
@@ -24,8 +32,11 @@ lives in the current plan — `milestones/m0/m0_implementation_plan.md` today.
 5. Done 2026-10-08 — the first session on win-laptop (M0-TE-win, then M0-TJ3: what runs where).
 6. Done 2026-12-21 — the commit gate: M0's work since 2026-12-17 pushed as a35ba1cd, on the lead's word (« commit and
    push for me »). Plant arms still owed: 12 by the harness's count, plus stage-hold-one and stage-hold-long.
-7. **Runs still owed to you** — the plan's Pipeline state, « Awaiting lead »: the linux-pc desk run and long
-   scope runs, and the win-laptop checks (nothing run there since 2026-10-30).
+7. **Owed to you** — M1's Pipeline state, « Awaiting lead »: the linux-pc desk run (`--measure-ui 600`), one notch of a real mouse
+   wheel, and what may be deleted: the disk is 96 % full, with 168 GB in `build/`. The Windows checks are dropped until Steam (your
+   « Pause it until Steam », 2026-12-21); M0's long runs move to M1-V1.
+8. **Two small git leftovers**, yours or on your word: `.gitattributes` lacks a `*.cmd text eol=crlf` line, and ten files of
+   `.pb-backup/` are tracked although the folder is ignored (`git rm --cached`).
 
 ## Deltas
 - 2026-10-08 · Bootstrap under PLAYBOOK v12.2: this tracker, the M0 plan (size L), m0_rules.md,
@@ -98,3 +109,8 @@ lives in the current plan — `milestones/m0/m0_implementation_plan.md` today.
   (Chrome); no whole star life played in a browser, its frame rate there not measured (logs/M0-TZ.log).
   Web build ready: web/dist · a35ba1cd · 2026-12-21 · the remnant cores stay warm, the supernova's light ring, fast
   strokes paint whole and on the cell under the pointer, softer brush edges, no false slow-down on the neutron star
+- 2026-12-21 · M0-TZ: the lead set the direction in four answers — spin and the black hole tried first, « if it degrades performance or
+  takes too long to build, we quickly move to everyday chemistry stuff »; steadier readouts, the browser and more speed in M1 too;
+  then matter, jets, story, Steam; Windows paused until Steam (milestones/m1/reports/direction.md). M1's plan is written: 28 blocks,
+  its first phase whole, one task-writing block for each later phase. M0 is closed (milestones/m0/tasks/M0-TZ.md). No code changed:
+  the web build at a35ba1cd is still M0's last. Next: M1-TE1 (Sonnet 5.6, high).

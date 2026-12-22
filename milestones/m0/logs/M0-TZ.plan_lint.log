@@ -1,0 +1,6 @@
+== 2026-12-21T22:38:36-05:00 plan_lint · task M0-TZ · box laserax-ai :: {python} tools/pb/plan.py lint --plan milestones/m0/m0_implementation_plan.md
+-- plan_lint · exit=0 · 0.16 s
+lint: checks=1114 failed=0 warnings=1 · blocks=550 · flow_rows=550 · verify_fences=2 · history=0 · flow=per-task · header=677/600 · pipeline=9/60 · budgets=Rules · plan=4526/4000 · ladder=8 rungs
+WARN: plan 4526 lines > 4000 (§2.4): a plan past the mark closes at its next gate - its open blocks move to the next milestone's first phase
+=== GO ===
+
