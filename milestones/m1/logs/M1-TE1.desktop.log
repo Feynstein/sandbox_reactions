@@ -1,0 +1,106 @@
+== 2026-12-22T10:29:22-05:00 desktop[window] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+== 2026-12-22T10:29:22-05:00 desktop[race] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+== 2026-12-22T10:29:22-05:00 desktop[world] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+== 2026-12-22T10:29:22-05:00 desktop[port-taken] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+== 2026-12-22T10:29:22-05:00 desktop[launcher] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[window] · exit=0 · 13.07 s
+game-xvfb: ready on http://127.0.0.1:47811/status, 11.8s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-TE1.launch.game-xvfb.log)
+game-xvfb: pid 1941636 stopped; its X server :99, pid 1941632 stopped
+game-xvfb: log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-TE1.launch.game-xvfb.log
+services: 1, ready: 1, failures: 0
+boot game-xvfb: built in 1 s, booted and checked in 12 s
+=== GO ===
+
+-- desktop[launcher] · exit=0 · 26.46 s
+game-xvfb: ready on http://127.0.0.1:47811/status, 12.1s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/launcher.launch.game-xvfb.log)
+services: 1, ready: 1
+=== GO ===
+Sandbox Reactions is running. Press Enter to close it.
+game-xvfb: pid 1945726 stopped; its X server :99, pid 1945723 stopped
+services: 1, stopped: 1
+=== GO ===
+services: 1, ready: 0
+FAIL unknown service 'no-such-service'
+=== NO-GO: 1 failure(s) ===
+Sandbox Reactions did NOT start (launch.py start exit 1). The lines above say why; its log: milestones/m1/logs/launcher.launch.no-such-service.log
+Press Enter to close this window.
+launcher game-xvfb: built in 1 s, started, stopped, nothing left running, the decoy web server untouched, then stopped; a failed start said so
+=== GO ===
+
+-- desktop[port-taken] · exit=0 · 38.06 s
+SR-STATUS-PORT 47812
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+port-taken game-xvfb: built in 1 s, 47811 held, ready on 47812 as printed, stopped
+=== GO ===
+
+-- desktop[race] · exit=0 · 59.92 s
+game-xvfb: ready on http://127.0.0.1:47811/status, 11.2s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-TE1-race.launch.game-xvfb.log)
+services: 1, ready: 1
+race game-xvfb: built in 1 s, started straight behind a hand-over whose port outlived its holder, stopped
+=== GO ===
+
+-- desktop[world] · exit=1 · 70.41 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-CAPTURE empty empty.png 1760x940
+SR-CAPTURE-STATUS empty llvmpipe (LLVM 20.1.2, 256 bits) · 6 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE dropped dropped.png 1760x940
+SR-CAPTURE-STATUS dropped llvmpipe (LLVM 20.1.2, 256 bits) · 8 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE running running.png 1760x940
+SR-CAPTURE-STATUS running llvmpipe (LLVM 20.1.2, 256 bits) · 3 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE DONE 3 /tmp/tmp.c4s7Op2wrM
+no `SR-CAPTURE-STATUS running` line in status.line's shape
+=== NO-GO: the world is not in the window ===
+
+== 2026-12-22T10:34:54-05:00 desktop[window] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+== 2026-12-22T10:34:54-05:00 desktop[race] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+== 2026-12-22T10:34:54-05:00 desktop[world] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+== 2026-12-22T10:34:54-05:00 desktop[port-taken] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+== 2026-12-22T10:34:54-05:00 desktop[launcher] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[launcher] · exit=0 · 3.37 s
+game-xvfb: ready on http://127.0.0.1:47811/status, 2.5s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/launcher.launch.game-xvfb.log)
+services: 1, ready: 1
+=== GO ===
+Sandbox Reactions is running. Press Enter to close it.
+game-xvfb: pid 2013635 stopped; its X server :100, pid 2013634 stopped
+services: 1, stopped: 1
+=== GO ===
+services: 1, ready: 0
+FAIL unknown service 'no-such-service'
+=== NO-GO: 1 failure(s) ===
+Sandbox Reactions did NOT start (launch.py start exit 1). The lines above say why; its log: milestones/m1/logs/launcher.launch.no-such-service.log
+Press Enter to close this window.
+launcher game-xvfb: built in 0 s, started, stopped, nothing left running, the decoy web server untouched, then stopped; a failed start said so
+=== GO ===
+
+-- desktop[race] · exit=0 · 16.59 s
+game-xvfb: ready on http://127.0.0.1:47811/status, 2.9s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-TE1-race.launch.game-xvfb.log)
+services: 1, ready: 1
+race game-xvfb: built in 0 s, started straight behind a hand-over whose port outlived its holder, stopped
+=== GO ===
+
+-- desktop[world] · exit=1 · 17.19 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-CAPTURE empty empty.png 1760x940
+SR-CAPTURE-STATUS empty llvmpipe (LLVM 20.1.2, 256 bits) · 8 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE dropped dropped.png 1760x940
+SR-CAPTURE-STATUS dropped llvmpipe (LLVM 20.1.2, 256 bits) · 12 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE running running.png 1760x940
+SR-CAPTURE-STATUS running llvmpipe (LLVM 20.1.2, 256 bits) · 13 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE DONE 3 /tmp/tmp.pipdO8de2p
+no `SR-CAPTURE-STATUS running` line in status.line's shape
+=== NO-GO: the world is not in the window ===
+
+-- desktop[window] · exit=0 · 19.05 s
+game-xvfb: ready on http://127.0.0.1:47811/status, 2.3s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-TE1.launch.game-xvfb.log)
+game-xvfb: pid 2014936 stopped; its X server :99, pid 2014935 stopped
+game-xvfb: log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-TE1.launch.game-xvfb.log
+services: 1, ready: 1, failures: 0
+boot game-xvfb: built in 0 s, booted and checked in 19 s
+=== GO ===
+
+-- desktop[port-taken] · exit=0 · 21.86 s
+SR-STATUS-PORT 47812
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+port-taken game-xvfb: built in 0 s, 47811 held, ready on 47812 as printed, stopped
+=== GO ===
+

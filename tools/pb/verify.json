@@ -1,23 +1,23 @@
 {
   "_note": "M0-TH's manifest. One scope per thing checkable today; each lot that builds a §5 surface adds its scopes (docs/agent/testing.md). Plants: tests/plants/<plant>.patch, or a command for a plant on a file that moves (plan_lint).",
-  "logs_dir": "milestones/m0/logs",
+  "logs_dir": "milestones/m1/logs",
   "jobs_cap": 8,
   "adapter_vars": ["SR_TEST_ADAPTER"],
   "scopes": {
     "plan_lint": {
       "desc": "the plan's structure: every block, Flow row, status word, budget (plan.py lint)",
-      "cmd": "{python} tools/pb/plan.py lint --plan milestones/m0/m0_implementation_plan.md",
+      "cmd": "{python} tools/pb/plan.py lint --plan milestones/m1/m1_implementation_plan.md",
       "count": "checks=(?P<n>\\d+)",
       "expected": 30,
       "timeout_s": 60,
       "paths": [
-        "milestones/m0/m0_implementation_plan.md",
-        "milestones/m0/m0_rules.md"
+        "milestones/m1/m1_implementation_plan.md",
+        "milestones/m1/m1_rules.md"
       ],
       "plants": [
         {
           "id": "plan-bad-status",
-          "patch": "{python} -S -c \"import pathlib;p=pathlib.Path('milestones/m0/m0_implementation_plan.md');t=p.read_text(encoding='utf-8');assert '- Status: DONE' in t;p.write_text(t.replace('- Status: DONE','- Status: WIBBLE',1),encoding='utf-8')\""
+          "patch": "{python} -S -c \"import pathlib;p=pathlib.Path('milestones/m1/m1_implementation_plan.md');t=p.read_text(encoding='utf-8');assert '- Status: TODO' in t;p.write_text(t.replace('- Status: TODO','- Status: WIBBLE',1),encoding='utf-8')\""
         }
       ]
     },
@@ -1286,7 +1286,8 @@
         "tests/plants/edit-carried-records-stale.patch",
         "tests/plants/edit-frame-waited.patch",
         "tests/plants/edit-hard-edge.patch",
-        "tests/plants/edit-stroke-disk-only.patch"
+        "tests/plants/edit-stroke-disk-only.patch",
+        "tests/plants/edit-share-ignored.patch"
       ],
       "plants": [
         {

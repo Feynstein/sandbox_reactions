@@ -154,6 +154,6 @@
     }
   },
   "pid_file": "tools/pb/.launch.pid.json",
-  "logs_dir": "milestones/m0/logs",
+  "logs_dir": "milestones/m1/logs",
   "deadline_s": 90
 }

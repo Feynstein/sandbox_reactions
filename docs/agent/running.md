@@ -18,7 +18,7 @@ opens no window on the lead's screen. `game` is the only service that asks (`--a
 (R4, §3.6). Not for agents: a visible window is the lead's to run and to watch.
 
 A launcher reads `launch.py start`'s exit status (M0-D129). On a failed start it says the game **did NOT start**, names the log
-(`milestones/m0/logs/launcher.launch.<service>.log`), asks Enter only to close the window, exits non-zero and does **not** call `stop`
+(`milestones/m1/logs/launcher.launch.<service>.log`), asks Enter only to close the window, exits non-zero and does **not** call `stop`
 (nothing started); it never says «Sandbox Reactions is running» then. The success path is unchanged. `start.bat` and `start.ps1`
 are NOT RUN on win-laptop yet (R15).
 

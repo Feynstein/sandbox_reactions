@@ -1,0 +1,95 @@
+M1-TB log · 2026-12-22T12:04:54-05:00 · linux-pc (laserax-ai) · written at the close of the measurements, not before them
+ok  R1a N milestones/m1/reports/spin_disk.md
+ok  R1b E* milestones/m1/reports/spin_disk.md
+ok  R2 N milestones/m1/reports/hole_look.md
+ok  R2 N milestones/m1/images/r2
+ok  R3 N milestones/m1/reports/speed.md
+ok  TJ1 N milestones/m1/reports/stop_or_go.md
+ok  T1 E crates/sr-app/src/ui/left.rs
+ok  T1 E crates/sr-app/src/desktop.rs
+ok  T1 E tools/pb/verify.json
+ok  T1 N tests/plants/tools-edge-in.patch
+ok  T1 N tests/plants/tools-edge-out.patch
+ok  T3 E crates/sr-app/src/ui/right.rs
+ok  T3 E crates/sr-app/src/strings.rs
+ok  T3 E crates/sr-app/tests/strings.rs
+ok  T3 N tests/plants/star-rate-still-as-zero.patch
+ok  T2 E crates/sr-physics/src/observe/tracker.rs
+ok  T2 E crates/sr-app/src/ui/right.rs
+ok  T2 E docs/agent/readouts.md
+ok  T8 E crates/sr-app/src/ui/right.rs
+ok  T8 E docs/agent/readouts.md
+ok  T8 N tests/plants/star-failed-at-once.patch
+ok  D1 E crates/sr-physics/src/observe/tracker.rs
+ok  D2 E crates/sr-physics/src/observe/translate.rs
+ok  D2 E crates/sr-physics/src/reference/hydro.rs
+ok  D2 E crates/sr-physics/src/reference/heat.rs
+ok  D2 E crates/sr-engine/shaders/hydro.wgsl
+ok  D2 E crates/sr-engine/shaders/heat.wgsl
+ok  D3 E crates/sr-physics/src/reference/hydro.rs
+ok  D3 E crates/sr-engine/shaders/hydro.wgsl
+ok  T4 E crates/sr-app/src/ui/left.rs
+ok  T4 E crates/sr-app/src/desktop.rs
+ok  T4 E docs/agent/physics.md
+ok  T4 N tests/plants/tools-heat-full-strength.patch
+ok  T5a E crates/sr-app/src/web.rs
+ok  T5a E crates/sr-app/src/desktop.rs
+ok  T5a E crates/sr-app/src/ui/right.rs
+ok  T5a E web/smoke.mjs
+ok  T5a E tests/web/check.sh
+ok  T5a E docs/agent/running.md
+ok  T5a N tests/plants/web-stage-unreported.patch
+ok  T5b N web/life.mjs
+ok  T5b E docs/agent/running.md
+ok  T6 N milestones/m1/reports/web_life.md
+ok  D6 E tests/plants/no-grav-work.patch
+ok  D6 E tests/plants/state-renorm-skip.patch
+ok  D6 E tests/plants/capture-paint-ignored.patch
+ok  D6 E tests/plants/capture-zoom-ignored.patch
+ok  TR1a E crates/sr-engine/tests/gpu/conservation.rs
+ok  TR1a E crates/sr-engine/tests/gpu/age.rs
+ok  TR1b E crates/sr-engine/tests/gpu/touch.rs
+ok  TR1b E crates/sr-engine/tests/gpu/fit.rs
+ok  TR1b E crates/sr-engine/tests/gpu/squeeze.rs
+ok  TR1b E crates/sr-engine/tests/gpu/endings.rs
+ok  TR1b E crates/sr-engine/tests/gpu/stages.rs
+ok  TR1b E milestones/m1/m1_rules.md
+ok  TV1 N milestones/m1/images/tv1
+ok  TV1 N milestones/m1/reports/review1.md
+ok  V1 N milestones/m1/reports/v1.md
+ok  TG1 E milestones/m1/m1_contrat.md
+ok  TG1 E milestones/m1/m1_rules.md
+ok  V2 N milestones/m1/reports/v2.md
+ok  TD N milestones/m1/reports/demo.md
+ok  TD N milestones/m1/images/td
+ok  TW N milestones/m1/reports/walk1.md
+ok  T7 E milestones.md
+ok  T7 E docs/agent/architecture.md
+ok  T7 E docs/agent/physics.md
+ok  T7 E docs/agent/readouts.md
+ok  T7 E docs/agent/running.md
+ok  T7 E docs/agent/testing.md
+ok  T7 E docs/agent/time_control.md
+ok  TZ N milestones/m2
+paths: 72 rows in run order, 56 distinct, 0 wrong
+
+--- verify.py list, stale plants
+capture · plant capture-paint-ignored · stale - tests/plants/capture-paint-ignored.patch: its anchor - the old lines of crates/sr-app/src/desktop.rs
+capture · plant capture-zoom-ignored · stale - tests/plants/capture-zoom-ignored.patch: its anchor - the old lines of crates/sr-app/src/desktop.rs @
+conservation · plant no-grav-work · stale - tests/plants/no-grav-work.patch: its anchor - the old lines of crates/sr-engine/shaders/hydro.wgsl @@ -1
+state · plant state-renorm-skip · stale - tests/plants/state-renorm-skip.patch: its anchor - the old lines of crates/sr-engine/shaders/floors.wgsl @
+--- sweep estimate, the seven long scopes
+stages · 2 arm(s) to run (2 plant(s), 1 at a time, ~53 min — basis: plant stage-hold-long's last arm on laserax-ai (2026-12-09); plant stage-hold-o
+endings · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~1 h 05 min — basis: last whole run of endings on laserax-ai (2026-12-08); pla
+touch · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~7 h 14 min — thin basis: last whole run of touch on laserax-ai (2026-12-08); on
+conservation · 6 arm(s) to run (the clean copy + 5 plant(s), 1 at a time, ~12 h 47 min — thin basis: last whole run of conservation on laserax-ai (
+age · 4 arm(s) to run (the clean copy + 3 plant(s), 1 at a time, ~8 h 42 min — thin basis: last whole run of age on laserax-ai (2026-12-08); one ca
+squeeze · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~2 h 42 min — thin basis: last whole run of squeeze on laserax-ai (2026-12-08)
+fit · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~4 h 35 min — thin basis: last whole run of fit on laserax-ai (2026-12-08); one ca
+eta: 332 unit(s) to run, 93 read and not run, ~41 h 50 min 
+--- rung_record.py report
+report: 5 DONE blocks · 3 class/rung rows · 2 session folder(s) (-home-ybelanger-private-sandbox-reactions, -home-ybelanger) · 0 block(s) with no session file readable · 0 block(s) priced from tokens (a session file with no cost line) · 0 priced from list prices · 2 D block(s) naming no cause 
+BUILD on Sonnet 5.6, high: 2 block(s) · first-try 2/2 · $0.54 per DONE block · n<10
+BUILD·E on Sonnet 5.6, medium: 1 block(s) · first-try 1/1 · $0.34 per DONE block · n<10
+PLAN on Opus 5.6, xhigh: 2 block(s) · first-try 2/2 · $4.38 per DONE block · above (usual)
+=== GO ===

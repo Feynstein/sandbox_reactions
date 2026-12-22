@@ -1,0 +1,441 @@
+==== 2026-12-22T10:59:37-05:00 desktop · clean: proven by M1-D4 2026-12-22T10:43:43-05:00 (fingerprint f9cc9dd80657) · a copy passed for M0-V16-lpc 2026-12-07T11:04:50-05:00
+==== 2026-12-22T10:48:39-05:00 desktop · plant port-handover-early · a fresh scratch copy of the tree
+planted port-handover-early: tests/plants/port-handover-early.patch -> tests/smoke.sh
+==== 2026-12-22T10:49:06-05:00 desktop · plant port-handover-early · tests/smoke.sh moved since its red: the whole scope
+== 2026-12-22T10:49:07-05:00 desktop[world] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[world] · exit=0 · 127.33 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-CAPTURE empty empty.png 1760x940
+SR-CAPTURE-STATUS empty llvmpipe (LLVM 20.1.2, 256 bits) · 8 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE dropped dropped.png 1760x940
+SR-CAPTURE-STATUS dropped llvmpipe (LLVM 20.1.2, 256 bits) · 8 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE running running.png 1760x940
+SR-CAPTURE-STATUS running llvmpipe (LLVM 20.1.2, 256 bits) · 4 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE DONE 3 /tmp/tmp.EPfCdzu4cT
+world drawn at s = 1 (1760x940); centre (20, 25, 38); 1 steps per frame; 4 fps at x1 (the box's window route)
+world game-xvfb: built in 69 s, the empty world on bg.space, the star drawn, steps per frame > 0
+=== GO ===
+
+== 2026-12-22T10:51:14-05:00 desktop[window] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[window] · exit=0 · 113.97 s
+game-xvfb: ready on http://127.0.0.1:47811/status, 2.3s (log /tmp/pb-redarm-os1wiazn/arm1/milestones/m1/logs/M1-TE1.launch.game-xvfb.log)
+game-xvfb: pid 2403543 stopped; its X server :99, pid 2403542 stopped
+game-xvfb: log /tmp/pb-redarm-os1wiazn/arm1/milestones/m1/logs/M1-TE1.launch.game-xvfb.log
+services: 1, ready: 1, failures: 0
+boot game-xvfb: built in 0 s, booted and checked in 114 s
+=== GO ===
+
+== 2026-12-22T10:53:08-05:00 desktop[race] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[race] · exit=1 · 143.63 s
+game-xvfb: port 47811 held by a process we did not start - not reusing it, nothing started
+services: 1, ready: 0
+FAIL game-xvfb: port 47811 held by a process we did not start - not reusing it, nothing started
+=== NO-GO: game-xvfb, started straight behind the hand-over, did not reach ready ===
+
+== 2026-12-22T10:55:32-05:00 desktop[port-taken] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[port-taken] · exit=0 · 140.98 s
+SR-STATUS-PORT 47812
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+port-taken game-xvfb: built in 0 s, 47811 held, ready on 47812 as printed, stopped
+=== GO ===
+
+== 2026-12-22T10:57:53-05:00 desktop[launcher] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[launcher] · exit=0 · 101.07 s
+game-xvfb: ready on http://127.0.0.1:47811/status, 2.1s (log /tmp/pb-redarm-os1wiazn/arm1/milestones/m1/logs/launcher.launch.game-xvfb.log)
+services: 1, ready: 1
+=== GO ===
+Sandbox Reactions is running. Press Enter to close it.
+game-xvfb: pid 2430078 stopped; its X server :99, pid 2430077 stopped
+services: 1, stopped: 1
+=== GO ===
+services: 1, ready: 0
+FAIL unknown service 'no-such-service'
+=== NO-GO: 1 failure(s) ===
+Sandbox Reactions did NOT start (launch.py start exit 1). The lines above say why; its log: milestones/m1/logs/launcher.launch.no-such-service.log
+Press Enter to close this window.
+launcher game-xvfb: built in 0 s, started, stopped, nothing left running, the decoy web server untouched, then stopped; a failed start said so
+=== GO ===
+
+==== 2026-12-22T10:48:39-05:00 desktop · plant status-never-ready · a fresh scratch copy of the tree
+planted status-never-ready: tests/plants/status-never-ready.patch -> crates/sr-app/src/desktop.rs
+==== 2026-12-22T10:49:06-05:00 desktop · plant status-never-ready · tests/smoke.sh moved since its red: the whole scope
+== 2026-12-22T10:49:06-05:00 desktop[world] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[world] · exit=0 · 105.33 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-CAPTURE empty empty.png 1760x940
+SR-CAPTURE-STATUS empty llvmpipe (LLVM 20.1.2, 256 bits) · 8 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE dropped dropped.png 1760x940
+SR-CAPTURE-STATUS dropped llvmpipe (LLVM 20.1.2, 256 bits) · 11 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE running running.png 1760x940
+SR-CAPTURE-STATUS running llvmpipe (LLVM 20.1.2, 256 bits) · 3 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE DONE 3 /tmp/tmp.OCDPXHiNqo
+world drawn at s = 1 (1760x940); centre (20, 25, 38); 1 steps per frame; 3 fps at x1 (the box's window route)
+world game-xvfb: built in 38 s, the empty world on bg.space, the star drawn, steps per frame > 0
+=== GO ===
+
+== 2026-12-22T10:50:51-05:00 desktop[window] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[window] · exit=1 · 111.26 s
+game-xvfb: not ready within 90s (log /tmp/pb-redarm-os1wiazn/arm2/milestones/m1/logs/M1-TE1.launch.game-xvfb.log)
+game-xvfb: pid 2381741 stopped; its X server :99, pid 2381740 stopped
+game-xvfb: log /tmp/pb-redarm-os1wiazn/arm2/milestones/m1/logs/M1-TE1.launch.game-xvfb.log
+services: 1, ready: 0, failures: 1
+FAIL game-xvfb: not ready within 90s (log /tmp/pb-redarm-os1wiazn/arm2/milestones/m1/logs/M1-TE1.launch.game-xvfb.log)
+=== NO-GO: launch.py smoke game-xvfb did not end GO ===
+
+== 2026-12-22T10:52:43-05:00 desktop[race] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[race] · exit=1 · 125.59 s
+game-xvfb: not ready within 90s (log /tmp/pb-redarm-os1wiazn/arm2/milestones/m1/logs/M1-TE1-race.launch.game-xvfb.log)
+services: 1, ready: 0
+FAIL game-xvfb: not ready within 90s (log /tmp/pb-redarm-os1wiazn/arm2/milestones/m1/logs/M1-TE1-race.launch.game-xvfb.log)
+=== NO-GO: game-xvfb, started straight behind the hand-over, did not reach ready ===
+
+== 2026-12-22T10:54:48-05:00 desktop[port-taken] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[port-taken] · exit=1 · 146.07 s
+SR-STATUS-PORT 47812
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+=== NO-GO: port-taken: no ready within 90 s (SR-STATUS-PORT 47812, last status booting) ===
+
+== 2026-12-22T10:57:14-05:00 desktop[launcher] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[launcher] · exit=1 · 131.13 s
+game-xvfb: not ready within 90s (log /tmp/pb-redarm-os1wiazn/arm2/milestones/m1/logs/launcher.launch.game-xvfb.log)
+services: 1, ready: 0
+FAIL game-xvfb: not ready within 90s (log /tmp/pb-redarm-os1wiazn/arm2/milestones/m1/logs/launcher.launch.game-xvfb.log)
+=== NO-GO: 1 failure(s) ===
+Sandbox Reactions did NOT start (launch.py start exit 1). The lines above say why; its log: milestones/m1/logs/launcher.launch.game-xvfb.log
+Press Enter to close this window.
+=== NO-GO: the launcher exited 1 ===
+
+==== 2026-12-22T10:48:39-05:00 desktop · plant launcher-no-stop · a fresh scratch copy of the tree
+planted launcher-no-stop: tests/plants/launcher-no-stop.patch -> start.sh, start.bat
+==== 2026-12-22T10:49:06-05:00 desktop · plant launcher-no-stop · tests/smoke.sh moved since its red: the whole scope
+== 2026-12-22T10:49:06-05:00 desktop[world] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[world] · exit=0 · 75.67 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-CAPTURE empty empty.png 1760x940
+SR-CAPTURE-STATUS empty llvmpipe (LLVM 20.1.2, 256 bits) · 8 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE dropped dropped.png 1760x940
+SR-CAPTURE-STATUS dropped llvmpipe (LLVM 20.1.2, 256 bits) · 12 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE running running.png 1760x940
+SR-CAPTURE-STATUS running llvmpipe (LLVM 20.1.2, 256 bits) · 2 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE DONE 3 /tmp/tmp.FKVbNqRsnJ
+world drawn at s = 1 (1760x940); centre (20, 25, 38); 1 steps per frame; 2 fps at x1 (the box's window route)
+world game-xvfb: built in 17 s, the empty world on bg.space, the star drawn, steps per frame > 0
+=== GO ===
+
+== 2026-12-22T10:50:21-05:00 desktop[window] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[window] · exit=0 · 15.94 s
+game-xvfb: ready on http://127.0.0.1:47811/status, 4.4s (log /tmp/pb-redarm-os1wiazn/arm3/milestones/m1/logs/M1-TE1.launch.game-xvfb.log)
+game-xvfb: pid 2371340 stopped; its X server :105, pid 2371328 stopped
+game-xvfb: log /tmp/pb-redarm-os1wiazn/arm3/milestones/m1/logs/M1-TE1.launch.game-xvfb.log
+services: 1, ready: 1, failures: 0
+boot game-xvfb: built in 7 s, booted and checked in 9 s
+=== GO ===
+
+== 2026-12-22T10:50:37-05:00 desktop[race] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[race] · exit=0 · 29.88 s
+game-xvfb: ready on http://127.0.0.1:47811/status, 4.6s (log /tmp/pb-redarm-os1wiazn/arm3/milestones/m1/logs/M1-TE1-race.launch.game-xvfb.log)
+services: 1, ready: 1
+race game-xvfb: built in 0 s, started straight behind a hand-over whose port outlived its holder, stopped
+=== GO ===
+
+== 2026-12-22T10:51:07-05:00 desktop[port-taken] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[port-taken] · exit=0 · 103.12 s
+SR-STATUS-PORT 47812
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+port-taken game-xvfb: built in 0 s, 47811 held, ready on 47812 as printed, stopped
+=== GO ===
+
+== 2026-12-22T10:52:50-05:00 desktop[launcher] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[launcher] · exit=1 · 136.01 s
+game-xvfb: ready on http://127.0.0.1:47811/status, 2.3s (log /tmp/pb-redarm-os1wiazn/arm3/milestones/m1/logs/launcher.launch.game-xvfb.log)
+services: 1, ready: 1
+=== GO ===
+Sandbox Reactions is running. Press Enter to close it.
+=== NO-GO: the launcher did not stop game-xvfb ===
+
+==== 2026-12-22T10:48:39-05:00 desktop · plant launcher-stop-all · a fresh scratch copy of the tree
+planted launcher-stop-all: tests/plants/launcher-stop-all.patch -> start.sh, start.bat
+==== 2026-12-22T10:49:06-05:00 desktop · plant launcher-stop-all · tests/smoke.sh moved since its red: the whole scope
+== 2026-12-22T10:49:06-05:00 desktop[world] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[world] · exit=0 · 115.16 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-CAPTURE empty empty.png 1760x940
+SR-CAPTURE-STATUS empty llvmpipe (LLVM 20.1.2, 256 bits) · 8 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE dropped dropped.png 1760x940
+SR-CAPTURE-STATUS dropped llvmpipe (LLVM 20.1.2, 256 bits) · 11 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE running running.png 1760x940
+SR-CAPTURE-STATUS running llvmpipe (LLVM 20.1.2, 256 bits) · 3 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE DONE 3 /tmp/tmp.VqsrvdCARe
+world drawn at s = 1 (1760x940); centre (20, 25, 38); 1 steps per frame; 3 fps at x1 (the box's window route)
+world game-xvfb: built in 48 s, the empty world on bg.space, the star drawn, steps per frame > 0
+=== GO ===
+
+== 2026-12-22T10:51:01-05:00 desktop[window] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[window] · exit=0 · 106.25 s
+game-xvfb: ready on http://127.0.0.1:47811/status, 2.3s (log /tmp/pb-redarm-os1wiazn/arm4/milestones/m1/logs/M1-TE1.launch.game-xvfb.log)
+game-xvfb: pid 2400656 stopped; its X server :99, pid 2400645 stopped
+game-xvfb: log /tmp/pb-redarm-os1wiazn/arm4/milestones/m1/logs/M1-TE1.launch.game-xvfb.log
+services: 1, ready: 1, failures: 0
+boot game-xvfb: built in 0 s, booted and checked in 107 s
+=== GO ===
+
+== 2026-12-22T10:52:48-05:00 desktop[race] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[race] · exit=0 · 136.03 s
+game-xvfb: ready on http://127.0.0.1:47811/status, 2.3s (log /tmp/pb-redarm-os1wiazn/arm4/milestones/m1/logs/M1-TE1-race.launch.game-xvfb.log)
+services: 1, ready: 1
+race game-xvfb: built in 0 s, started straight behind a hand-over whose port outlived its holder, stopped
+=== GO ===
+
+== 2026-12-22T10:55:04-05:00 desktop[port-taken] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[port-taken] · exit=0 · 133.18 s
+SR-STATUS-PORT 47812
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+port-taken game-xvfb: built in 0 s, 47811 held, ready on 47812 as printed, stopped
+=== GO ===
+
+== 2026-12-22T10:57:17-05:00 desktop[launcher] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[launcher] · exit=1 · 131.39 s
+game-xvfb: ready on http://127.0.0.1:47811/status, 2.3s (log /tmp/pb-redarm-os1wiazn/arm4/milestones/m1/logs/launcher.launch.game-xvfb.log)
+services: 1, ready: 1
+=== GO ===
+Sandbox Reactions is running. Press Enter to close it.
+headless-boot: nothing recorded
+game: nothing recorded
+game-xvfb: pid 2429445 stopped; its X server :99, pid 2429444 stopped
+game-offscreen: nothing recorded
+web: pid 2429387 stopped
+services: 5, stopped: 5
+=== GO ===
+headless-boot stopped
+game stopped
+game-xvfb stopped
+game-offscreen stopped
+web stopped
+services: 5, running: 0
+=== GO ===
+=== NO-GO: the launcher stopped a service it did not start (the decoy web server) ===
+
+==== 2026-12-22T10:48:39-05:00 desktop · plant launcher-decoy-left · a fresh scratch copy of the tree
+planted launcher-decoy-left: tests/plants/launcher-decoy-left.patch -> tests/smoke.sh
+==== 2026-12-22T10:49:06-05:00 desktop · plant launcher-decoy-left · tests/smoke.sh moved since its red: the whole scope
+== 2026-12-22T10:49:06-05:00 desktop[world] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[world] · exit=0 · 94.29 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-CAPTURE empty empty.png 1760x940
+SR-CAPTURE-STATUS empty llvmpipe (LLVM 20.1.2, 256 bits) · 8 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE dropped dropped.png 1760x940
+SR-CAPTURE-STATUS dropped llvmpipe (LLVM 20.1.2, 256 bits) · 12 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE running running.png 1760x940
+SR-CAPTURE-STATUS running llvmpipe (LLVM 20.1.2, 256 bits) · 3 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE DONE 3 /tmp/tmp.XrI5kEHQR1
+world drawn at s = 1 (1760x940); centre (20, 25, 38); 1 steps per frame; 3 fps at x1 (the box's window route)
+world game-xvfb: built in 27 s, the empty world on bg.space, the star drawn, steps per frame > 0
+=== GO ===
+
+== 2026-12-22T10:50:40-05:00 desktop[window] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[window] · exit=0 · 32.15 s
+game-xvfb: ready on http://127.0.0.1:47811/status, 4.8s (log /tmp/pb-redarm-os1wiazn/arm5/milestones/m1/logs/M1-TE1.launch.game-xvfb.log)
+game-xvfb: pid 2380180 stopped; its X server :99, pid 2380179 stopped
+game-xvfb: log /tmp/pb-redarm-os1wiazn/arm5/milestones/m1/logs/M1-TE1.launch.game-xvfb.log
+services: 1, ready: 1, failures: 0
+boot game-xvfb: built in 0 s, booted and checked in 32 s
+=== GO ===
+
+== 2026-12-22T10:51:12-05:00 desktop[race] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[race] · exit=0 · 113.18 s
+game-xvfb: ready on http://127.0.0.1:47811/status, 2.3s (log /tmp/pb-redarm-os1wiazn/arm5/milestones/m1/logs/M1-TE1-race.launch.game-xvfb.log)
+services: 1, ready: 1
+race game-xvfb: built in 0 s, started straight behind a hand-over whose port outlived its holder, stopped
+=== GO ===
+
+== 2026-12-22T10:53:05-05:00 desktop[port-taken] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[port-taken] · exit=0 · 136.06 s
+SR-STATUS-PORT 47812
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+port-taken game-xvfb: built in 0 s, 47811 held, ready on 47812 as printed, stopped
+=== GO ===
+
+== 2026-12-22T10:55:22-05:00 desktop[launcher] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[launcher] · exit=1 · 148.56 s
+game-xvfb: ready on http://127.0.0.1:47811/status, 2.3s (log /tmp/pb-redarm-os1wiazn/arm5/milestones/m1/logs/launcher.launch.game-xvfb.log)
+services: 1, ready: 1
+=== GO ===
+Sandbox Reactions is running. Press Enter to close it.
+game-xvfb: pid 2415804 stopped; its X server :99, pid 2415803 stopped
+services: 1, stopped: 1
+=== GO ===
+services: 1, ready: 0
+FAIL unknown service 'no-such-service'
+=== NO-GO: 1 failure(s) ===
+Sandbox Reactions did NOT start (launch.py start exit 1). The lines above say why; its log: milestones/m1/logs/launcher.launch.no-such-service.log
+Press Enter to close this window.
+=== NO-GO: the decoy web server on 47840 (pid 2415756) still bound 30 s after launch.py stop web - its record lost; stopped by the case ===
+
+==== 2026-12-22T10:48:39-05:00 desktop · plant launcher-start-ignored · a fresh scratch copy of the tree
+planted launcher-start-ignored: tests/plants/launcher-start-ignored.patch -> start.sh, start.bat
+==== 2026-12-22T10:49:05-05:00 desktop · plant launcher-start-ignored · tests/smoke.sh moved since its red: the whole scope
+== 2026-12-22T10:49:05-05:00 desktop[world] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[world] · exit=0 · 51.55 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-CAPTURE empty empty.png 1760x940
+SR-CAPTURE-STATUS empty llvmpipe (LLVM 20.1.2, 256 bits) · 8 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE dropped dropped.png 1760x940
+SR-CAPTURE-STATUS dropped llvmpipe (LLVM 20.1.2, 256 bits) · 12 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE running running.png 1760x940
+SR-CAPTURE-STATUS running llvmpipe (LLVM 20.1.2, 256 bits) · 3 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE DONE 3 /tmp/tmp.be6CkapEFh
+world drawn at s = 1 (1760x940); centre (20, 25, 38); 1 steps per frame; 3 fps at x1 (the box's window route)
+world game-xvfb: built in 9 s, the empty world on bg.space, the star drawn, steps per frame > 0
+=== GO ===
+
+== 2026-12-22T10:49:57-05:00 desktop[window] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[window] · exit=0 · 35.79 s
+game-xvfb: ready on http://127.0.0.1:47811/status, 5.0s (log /tmp/pb-redarm-os1wiazn/arm6/milestones/m1/logs/M1-TE1.launch.game-xvfb.log)
+game-xvfb: pid 2370481 stopped; its X server :105, pid 2370477 stopped
+game-xvfb: log /tmp/pb-redarm-os1wiazn/arm6/milestones/m1/logs/M1-TE1.launch.game-xvfb.log
+services: 1, ready: 1, failures: 0
+boot game-xvfb: built in 30 s, booted and checked in 6 s
+=== GO ===
+
+== 2026-12-22T10:50:33-05:00 desktop[race] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[race] · exit=0 · 19.56 s
+game-xvfb: ready on http://127.0.0.1:47811/status, 4.6s (log /tmp/pb-redarm-os1wiazn/arm6/milestones/m1/logs/M1-TE1-race.launch.game-xvfb.log)
+services: 1, ready: 1
+race game-xvfb: built in 0 s, started straight behind a hand-over whose port outlived its holder, stopped
+=== GO ===
+
+== 2026-12-22T10:50:52-05:00 desktop[port-taken] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[port-taken] · exit=0 · 112.79 s
+SR-STATUS-PORT 47812
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+port-taken game-xvfb: built in 0 s, 47811 held, ready on 47812 as printed, stopped
+=== GO ===
+
+== 2026-12-22T10:52:45-05:00 desktop[launcher] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[launcher] · exit=1 · 125.95 s
+game-xvfb: ready on http://127.0.0.1:47811/status, 2.3s (log /tmp/pb-redarm-os1wiazn/arm6/milestones/m1/logs/launcher.launch.game-xvfb.log)
+services: 1, ready: 1
+=== GO ===
+Sandbox Reactions is running. Press Enter to close it.
+game-xvfb: pid 2409529 stopped; its X server :99, pid 2409528 stopped
+services: 1, stopped: 1
+=== GO ===
+services: 1, ready: 0
+FAIL unknown service 'no-such-service'
+=== NO-GO: 1 failure(s) ===
+Sandbox Reactions is running. Press Enter to close it.
+services: 1, stopped: 0
+FAIL unknown service 'no-such-service'
+=== NO-GO: 1 failure(s) ===
+=== NO-GO: the launcher never said the game did not start ===
+
+==== 2026-12-22T10:48:39-05:00 desktop · plant port-no-fallback · a fresh scratch copy of the tree
+planted port-no-fallback: tests/plants/port-no-fallback.patch -> crates/sr-app/src/status.rs
+==== 2026-12-22T10:49:06-05:00 desktop · plant port-no-fallback · tests/smoke.sh moved since its red: the whole scope
+== 2026-12-22T10:49:06-05:00 desktop[world] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[world] · exit=0 · 121.82 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-CAPTURE empty empty.png 1760x940
+SR-CAPTURE-STATUS empty llvmpipe (LLVM 20.1.2, 256 bits) · 8 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE dropped dropped.png 1760x940
+SR-CAPTURE-STATUS dropped llvmpipe (LLVM 20.1.2, 256 bits) · 10 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE running running.png 1760x940
+SR-CAPTURE-STATUS running llvmpipe (LLVM 20.1.2, 256 bits) · 5 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE DONE 3 /tmp/tmp.OWDqMxWxOU
+world drawn at s = 1 (1760x940); centre (20, 25, 38); 1 steps per frame; 5 fps at x1 (the box's window route)
+world game-xvfb: built in 59 s, the empty world on bg.space, the star drawn, steps per frame > 0
+=== GO ===
+
+== 2026-12-22T10:51:08-05:00 desktop[window] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[window] · exit=0 · 104.62 s
+game-xvfb: ready on http://127.0.0.1:47811/status, 2.3s (log /tmp/pb-redarm-os1wiazn/arm7/milestones/m1/logs/M1-TE1.launch.game-xvfb.log)
+game-xvfb: pid 2401255 stopped; its X server :99, pid 2401251 stopped
+game-xvfb: log /tmp/pb-redarm-os1wiazn/arm7/milestones/m1/logs/M1-TE1.launch.game-xvfb.log
+services: 1, ready: 1, failures: 0
+boot game-xvfb: built in 0 s, booted and checked in 105 s
+=== GO ===
+
+== 2026-12-22T10:52:53-05:00 desktop[race] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[race] · exit=0 · 146.13 s
+game-xvfb: ready on http://127.0.0.1:47811/status, 2.3s (log /tmp/pb-redarm-os1wiazn/arm7/milestones/m1/logs/M1-TE1-race.launch.game-xvfb.log)
+services: 1, ready: 1
+race game-xvfb: built in 0 s, started straight behind a hand-over whose port outlived its holder, stopped
+=== GO ===
+
+== 2026-12-22T10:55:19-05:00 desktop[port-taken] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[port-taken] · exit=1 · 118.28 s
+SR-ERROR --status-port 47811: cannot listen on 127.0.0.1, nor on 47811–47830 (Address already in use (os error 98))
+=== NO-GO: port-taken: the game failed: SR-ERROR --status-port 47811: cannot listen on 127.0.0.1, nor on 47811–47830 (Address already in use (os error 98)) ===
+
+== 2026-12-22T10:57:17-05:00 desktop[launcher] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[launcher] · exit=0 · 133.72 s
+game-xvfb: ready on http://127.0.0.1:47811/status, 2.3s (log /tmp/pb-redarm-os1wiazn/arm7/milestones/m1/logs/launcher.launch.game-xvfb.log)
+services: 1, ready: 1
+=== GO ===
+Sandbox Reactions is running. Press Enter to close it.
+game-xvfb: pid 2429867 stopped; its X server :99, pid 2429866 stopped
+services: 1, stopped: 1
+=== GO ===
+services: 1, ready: 0
+FAIL unknown service 'no-such-service'
+=== NO-GO: 1 failure(s) ===
+Sandbox Reactions did NOT start (launch.py start exit 1). The lines above say why; its log: milestones/m1/logs/launcher.launch.no-such-service.log
+Press Enter to close this window.
+launcher game-xvfb: built in 0 s, started, stopped, nothing left running, the decoy web server untouched, then stopped; a failed start said so
+=== GO ===
+
+==== 2026-12-22T10:48:39-05:00 desktop · plant world-not-drawn · a fresh scratch copy of the tree
+planted world-not-drawn: tests/plants/world-not-drawn.patch -> crates/sr-app/src/desktop.rs
+==== 2026-12-22T10:49:07-05:00 desktop · plant world-not-drawn · tests/smoke.sh moved since its red: the whole scope
+== 2026-12-22T10:49:07-05:00 desktop[world] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[world] · exit=1 · 133.29 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-CAPTURE empty empty.png 1760x940
+SR-CAPTURE-STATUS empty llvmpipe (LLVM 20.1.2, 256 bits) · 8 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE dropped dropped.png 1760x940
+SR-CAPTURE-STATUS dropped llvmpipe (LLVM 20.1.2, 256 bits) · 8 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE running running.png 1760x940
+SR-CAPTURE-STATUS running llvmpipe (LLVM 20.1.2, 256 bits) · 4 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE DONE 3 /tmp/tmp.kaS6tYeFui
+running world: the centre (840, 480) is bg.space: the star is not drawn
+=== NO-GO: the world is not in the window ===
+
+== 2026-12-22T10:51:20-05:00 desktop[window] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[window] · exit=1 · 107.90 s
+game-xvfb: port 47811 held by a process we did not start - not reusing it, nothing started
+game-xvfb: log /tmp/pb-redarm-os1wiazn/arm8/milestones/m1/logs/M1-TE1.launch.game-xvfb.log
+services: 1, ready: 0, failures: 1
+FAIL game-xvfb: port 47811 held by a process we did not start - not reusing it, nothing started
+=== NO-GO: launch.py smoke game-xvfb did not end GO ===
+
+== 2026-12-22T10:53:08-05:00 desktop[race] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[race] · exit=0 · 156.11 s
+game-xvfb: ready on http://127.0.0.1:47811/status, 2.3s (log /tmp/pb-redarm-os1wiazn/arm8/milestones/m1/logs/M1-TE1-race.launch.game-xvfb.log)
+services: 1, ready: 1
+race game-xvfb: built in 0 s, started straight behind a hand-over whose port outlived its holder, stopped
+=== GO ===
+
+== 2026-12-22T10:55:44-05:00 desktop[port-taken] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[port-taken] · exit=0 · 130.92 s
+SR-STATUS-PORT 47812
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+port-taken game-xvfb: built in 0 s, 47811 held, ready on 47812 as printed, stopped
+=== GO ===
+
+== 2026-12-22T10:57:55-05:00 desktop[launcher] · task M1-TE1 · box laserax-ai :: bash tests/smoke.sh {case}
+-- desktop[launcher] · exit=0 · 101.60 s
+game-xvfb: ready on http://127.0.0.1:47811/status, 2.5s (log /tmp/pb-redarm-os1wiazn/arm8/milestones/m1/logs/launcher.launch.game-xvfb.log)
+services: 1, ready: 1
+=== GO ===
+Sandbox Reactions is running. Press Enter to close it.
+game-xvfb: pid 2430245 stopped; its X server :99, pid 2430244 stopped
+services: 1, stopped: 1
+=== GO ===
+services: 1, ready: 0
+FAIL unknown service 'no-such-service'
+=== NO-GO: 1 failure(s) ===
+Sandbox Reactions did NOT start (launch.py start exit 1). The lines above say why; its log: milestones/m1/logs/launcher.launch.no-such-service.log
+Press Enter to close this window.
+launcher game-xvfb: built in 0 s, started, stopped, nothing left running, the decoy web server untouched, then stopped; a failed start said so
+=== GO ===
+

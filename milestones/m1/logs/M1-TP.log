@@ -1,0 +1,328 @@
+M1-TP · linux-pc · 2026-12-22T11:09:19-05:00
+rung: model=claude-opus-5-6 level=xhigh plugin=installed
+## repo facts, re-measured 2026-12-22T11:09:19-05:00
+laserax-ai
+Ubuntu 24.04.5 LTS
+7.0.0-44-generic
+32
+Mem:             188          26          65           0          85         162
+index, name, memory.total [MiB], driver_version, utilization.gpu [%], memory.used [MiB]
+0, NVIDIA GeForce RTX 5090, 32607 MiB, 595.112.07, 0 %, 4 MiB
+1, Quadro RTX 4000, 8192 MiB, 595.112.07, 0 %, 235 MiB
+/dev/nvme0n1p2  937G  502G  388G  57% /
+5.5G	build
+5.6M	web/dist
+cargo 1.99.0 (5f94df478 2026-08-27)
+rustc 1.99.0 (b940084d7 2026-09-28)
+trunk 0.21.14
+Python 3.12.3
+v24.21.0
+11.19.0
+Google Chrome 159.0.8154.58 
+/home/ybelanger/.cargo/bin/cargo
+2.1.341 (Claude Code)
+DISPLAY= WAYLAND=
+## git
+origin	git@github.com:Feynstein/sandbox_reactions.git (fetch)
+origin	git@github.com:Feynstein/sandbox_reactions.git (push)
+## main...origin/main
+ M docs/agent/running.md
+ M docs/agent/testing.md
+e5280005 M1 plan: the disk after the clean-up, and the star states kept for M1
+3af13c4c M0 closed, M1 planned: spin and the black hole tried first (M0-TZ)
+5460dec9 Web build ready: web/dist at a35ba1cd, for ../tykun_games
+a35ba1cd M0 approved at walk 6: M0-D275 … M0-D278, M0-D281 … M0-D297, M0-T116 done, M0-TW walks 5–6
+b98a8466 M0-D274, M0-D279, M0-D280 done
+ab35a065 M0-D270 … M0-D273 done, M0-TW walks 3–4, M0-D274 … M0-D278 filed
+e52800054619c0032cb5998a387f1757860e7d07
+## contract
+-rw-rw-r-- 1 ybelanger ybelanger 412090 Dec 21 20:28 milestones/m0/m0_contrat.md
+architecture.md
+physics.md
+readouts.md
+running.md
+testing.md
+time_control.md
+74862
+Cargo.toml:wgpu = { version = "30.0", default-features = false, features = ["wgsl", "vulkan", "dx12", "metal", "webgpu"] }
+Cargo.toml:eframe = { version = "0.36", default-features = false, features = ["wgpu_no_default_features", "wayland", "x11", "default_fonts"] }
+AGENTS.md
+assets
+build
+Cargo.lock
+Cargo.toml
+CLAUDE.md
+crates
+docs
+GEMINI.md
+milestones
+milestones.md
+PLAYBOOK.md
+rust-toolchain.toml
+scenes
+start.bat
+start.ps1
+start.sh
+tests
+tools
+web
+## sweep eta 2026-12-22T11:09:42-05:00
+redarm: stopped by SIGTERM
+=== NO-GO: stopped by SIGTERM ===
+## kept star states 2026-12-22T11:11:32-05:00
+-rw-rw-r-- 1 ybelanger ybelanger 43520547 Dec 21 10:37 build/d276/giant2/dumps/s_8700.bin
+-rw-rw-r-- 1 ybelanger ybelanger  1229010 Dec 21 10:37 build/d276/giant2/dumps/s_8700.observers.json
+-rw-rw-r-- 1 ybelanger ybelanger 43520551 Dec 10 10:33 build/td/giant/dumps/s_25416.bin
+-rw-rw-r-- 1 ybelanger ybelanger  1266008 Dec 10 10:33 build/td/giant/dumps/s_25416.observers.json
+-rw-rw-r-- 1 ybelanger ybelanger 43520429 Dec  1 09:10 build/m0-t124/life/dumps/s_5000.bin
+-rw-rw-r-- 1 ybelanger ybelanger     9508 Dec  1 09:10 build/m0-t124/life/dumps/s_5000.observers.json
+-rw-rw-r-- 1 ybelanger ybelanger 43520431 Dec  1 09:18 build/m0-t124/life/dumps/s_68417.bin
+-rw-rw-r-- 1 ybelanger ybelanger    12775 Dec  1 09:18 build/m0-t124/life/dumps/s_68417.observers.json
+-rw-rw-r-- 1 ybelanger ybelanger 43520434 Dec 20 22:33 build/d285/massive/dumps/s_20000.bin
+-rw-rw-r-- 1 ybelanger ybelanger  1242142 Dec 20 22:33 build/d285/massive/dumps/s_20000.observers.json
+-rw-rw-r-- 1 ybelanger ybelanger 46080445 Dec 21 07:41 build/kept_d286_d287/d287/dumps/s_23700.bin
+-rw-rw-r-- 1 ybelanger ybelanger  1266709 Dec 21 07:41 build/kept_d286_d287/d287/dumps/s_23700.observers.json
+build/d296/gpu/life28400/dumps:
+s_23800.bin
+s_23800.observers.json
+s_23900.bin
+s_23900.observers.json
+s_24000.bin
+s_24000.observers.json
+s_24100.bin
+s_24100.observers.json
+s_24200.bin
+s_24200.observers.json
+s_24300.bin
+s_24300.observers.json
+s_24400.bin
+s_24400.observers.json
+s_24500.bin
+s_24500.observers.json
+s_24600.bin
+s_24600.observers.json
+s_24700.bin
+s_24700.observers.json
+s_24800.bin
+s_24800.observers.json
+s_24900.bin
+s_24900.observers.json
+s_25000.bin
+s_25000.observers.json
+s_25100.bin
+s_25100.observers.json
+s_25200.bin
+s_25200.observers.json
+s_25300.bin
+s_25300.observers.json
+s_25400.bin
+s_25400.observers.json
+s_25500.bin
+s_25500.observers.json
+s_25600.bin
+s_25600.observers.json
+s_25700.bin
+calibrate_runs
+calibration.partial.json
+d266
+d269
+d271
+d273
+d274
+d275
+d276
+d279
+d280
+d281
+d282
+d283
+d284
+d285
+d288
+d290
+d291
+d292
+d295
+d296
+kept_d286_d287
+m0-d163
+m0-d195
+m0-d199
+m0-d201
+m0-d203
+m0-d208
+m0-d212
+m0-d237
+m0-d248
+m0-d254
+m0-r16
+m0-t107
+m0-t124
+m0-t133
+m0-t99b-lpc
+m0-v15
+progress
+target
+td
+tm22
+toolchain-dist
+toolchain-trunk.log
+v9-sun-life
+web-build.result
+web-built.stamp
+web-npm.log
+web-trunk.log
+massive_disk.json
+spin.py
+spinread.py
+build
+d276-probe
+d276-probe.d
+d282-probe
+d282-probe.d
+d284-probe
+d284-probe.d
+d286-probe
+d286-probe.d
+d292-probe
+d292-probe.d
+d296-probe
+d296-probe.d
+deps
+examples
+incremental
+libsr_engine.d
+libsr_engine.rlib
+libsr_physics.d
+libsr_physics.rlib
+probe
+probe.d
+sandbox-reactions
+sandbox-reactions.d
+## step cost today, headless --timing, 3 x 200 steps 2026-12-22T11:12:10-05:00
+giant_5090 run 1 exit 0 load 167.66 step_ms_mean 18.4911 source gpu-timestamp steps 200 wall_s 6.346544875
+giant_5090 run 2 exit 0 load 152.45 step_ms_mean 18.1919 source gpu-timestamp steps 200 wall_s 5.815346846
+giant_5090 run 3 exit 0 load 172.51 step_ms_mean 18.1827 source gpu-timestamp steps 200 wall_s 5.923360129
+sun_5090 run 1 exit 0 load 166.86 step_ms_mean 2.7102 source gpu-timestamp steps 200 wall_s 2.843502084
+sun_5090 run 2 exit 0 load 163.19 step_ms_mean 2.6801 source gpu-timestamp steps 200 wall_s 2.329638252
+sun_5090 run 3 exit 0 load 158.77 step_ms_mean 2.6794 source gpu-timestamp steps 200 wall_s 2.7670378810000003
+giant_quadro run 1 exit 0 load 149.66 step_ms_mean 131.2859 source gpu-timestamp steps 200 wall_s 28.033686223
+giant_quadro run 2 exit 0 load 150.87 step_ms_mean 131.0292 source gpu-timestamp steps 200 wall_s 28.339206761
+giant_quadro run 3 exit 0 load 183.83 step_ms_mean 131.18 source gpu-timestamp steps 200 wall_s 28.324308787
+sun_quadro run 1 exit 0 load 177.04 step_ms_mean 6.5757 source gpu-timestamp steps 200 wall_s 3.152352849
+sun_quadro run 2 exit 0 load 169.35 step_ms_mean 6.4625 source gpu-timestamp steps 200 wall_s 2.8664064639999998
+sun_quadro run 3 exit 0 load 162.83 step_ms_mean 6.4614 source gpu-timestamp steps 200 wall_s 3.101417631
+laserax-ai-server
+NVIDIA GeForce RTX 3060, 595.112.07, 0 %
+NVIDIA GeForce RTX 4090, 595.112.07, 0 %
+/dev/nvme2n1p2  937G  407G  483G  46% /
+255ec37 2026-10-23
+## sweep eta, run again to its end 2026-12-22T11:15:35-05:00
+plan_lint · landing: 1 function plant(s) (~1.97 s — basis: last landing of plan_lint on laserax-ai (2026-12-22)) · 2 arm(s) to run (the clean copy + 1 plant(s), 2 at a time, ~0.23 s — thin basis: last whole run of plan_lint on laserax-ai (2026-12-22); one case of plan_lint: last run of plan_lint on laserax-ai (2026-12-22) (no arm of plant plan-bad-status with seconds on record))
+tools_selftest · proven by M0-D259 2026-12-13T19:35:37-05:00 (progress-step, redarm-runs-clean, redarm-stale-record, tools-selftest-arms-at-once, tools-selftest-launch-records, tools-selftest-scratch, tools-selftest-sigint) - not moved
+toolchain · 4 arm(s) to run (the clean copy + 3 plant(s), 4 at a time, ~0.19 s — basis: 4 units from 4 last-run records on laserax-ai (2026-11-30 to 2026-12-08))
+build · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~14 s — basis: last whole run of build on laserax-ai (2026-12-21); plant build-wasm-only's last arm on laserax-ai (2026-12-09))
+registry · 3 arm(s) to run (the clean copy + 2 plant(s), 1 at a time, ~7.71 s — thin basis: last whole run of registry on laserax-ai (2026-12-10); one case of registry: last run of registry on laserax-ai (2026-12-10) (no arm of plant registry-order-unchecked with seconds on record; no arm of plant registry-shares-unchecked with seconds on record))
+eos · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~5.04 s — thin basis: last whole run of eos on laserax-ai (2026-12-10); one case of eos: last run of eos on laserax-ai (2026-12-10) (no arm of plant eos-exponent with seconds on record))
+rates · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~4.94 s — thin basis: last whole run of rates on laserax-ai (2026-12-10); one case of rates: last run of rates on laserax-ai (2026-12-10) (no arm of plant rates-table-shift with seconds on record))
+burn_cell · proven by M0-D281 2026-12-20T18:46:12-05:00 (burn-clip-ln-f, burn-clock-off, nfe-draws-past-band, nfe-gpu-sub-cycled, nfe-sub-cycled, q-double) - not moved
+burn_order · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~2.83 s — thin basis: last whole run of burn_order on laserax-ai (2026-12-10); one case of burn_order: last run of burn_order on laserax-ai (2026-12-10) (no arm of plant swap-he-c with seconds on record))
+neutrino · proven by M0-D281 2026-12-20T18:47:19-05:00 (nfe-gate-off, nfe-gate-sigma, nfe-latch-last) - not moved
+sink · 7 arm(s) to run (the clean copy + 6 plant(s), 1 at a time, ~1 min — thin basis: last whole run of sink on laserax-ai (2026-12-10); one case of sink: last run of sink on laserax-ai (2026-12-10) (no arm of plant sink-latch-off with seconds on record; no arm of plant sink-momentum with seconds on record; no arm of plant sink-phi-skip with seconds on record; no arm of plant sink-pull-grid with seconds on record; no arm of plant sink-ye-filter-off with seconds on record; no arm of plant sink-ye-gate-035 with seconds on record))
+nu_heat · 4 arm(s) to run (the clean copy + 3 plant(s), 1 at a time, ~20 s — thin basis: last whole run of nu_heat on laserax-ai (2026-12-10); one case of nu_heat: last run of nu_heat on laserax-ai (2026-12-10) (no arm of plant nuheat-gpu-always-dispatch with seconds on record; no arm of plant nuheat-gpu-no-cap with seconds on record; no arm of plant nuheat-no-cap with seconds on record))
+summary · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~13 s — thin basis: last whole run of summary on laserax-ai (2026-12-10); one case of summary: last run of summary on laserax-ai (2026-12-10) (no arm of plant summary-skip-row with seconds on record))
+ledger · 4 arm(s) to run (the clean copy + 3 plant(s), 1 at a time, ~26 s — thin basis: last whole run of ledger on laserax-ai (2026-12-21); one case of ledger: last run of ledger on laserax-ai (2026-12-21) (no arm of plant held-core-gpu-whole-g with seconds on record; no arm of plant held-wall-gpu-unbooked with seconds on record; no arm of plant ledger-cell-grav-work with seconds on record)) · 3 plant(s) read and not run (vouched)
+preset_cloud · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~1 min — thin basis: last whole run of preset_cloud on laserax-ai (2026-12-10); one case of preset_cloud: last run of preset_cloud on laserax-ai (2026-12-10) (no arm of plant preset-uth-half with seconds on record))
+observe_run · 9 arm(s) to run (the clean copy + 8 plant(s), 1 at a time, ~12 min — thin basis: last whole run of observe_run on laserax-ai (2026-12-11); one case of observe_run: last run of observe_run on laserax-ai (2026-12-11) (no arm of plant age-not-carried with seconds on record; no arm of plant continue-ignited-left-out with seconds on record; no arm of plant continue-ledger-start-lost with seconds on record; no arm of plant dt-empty-box-unbounded with seconds on record; no arm of plant ending-any-object with seconds on record; no arm of plant lone-sink-left-out with seconds on record; no arm of plant until-never-met with seconds on record; no arm of plant wisp-cut-nominal with seconds on record))
+objects · 13 arm(s) to run (the clean copy + 12 plant(s), 1 at a time, ~1.48 s — thin basis: last whole run of objects on laserax-ai (2026-12-11); one case of objects: last run of objects on laserax-ai (2026-12-11) (no arm of plant centre-burning-from-block with seconds on record; no arm of plant centre-burning-unlit with seconds on record; no arm of plant identity-by-block with seconds on record; no arm of plant kinetic-t-radial with seconds on record; no arm of plant kinetic-t-required with seconds on record; no arm of plant light-to-heaviest with seconds on record; no arm of plant lone-sink-left-out with seconds on record; no arm of plant one-object with seconds on record; no arm of plant sink-not-carried with seconds on record; no arm of plant split-by-share with seconds on record; no arm of plant tau-deg-every-block with seconds on record; no arm of plant x-n-mean-centre-cell with seconds on record))
+classify · 26 arm(s) to run (the clean copy + 25 plant(s), 1 at a time, ~1 min — thin basis: last whole run of classify on laserax-ai (2026-12-11); one case of classify: last run of classify on laserax-ai (2026-12-11) (no arm of plant burn-rows-whole-object with seconds on record; no arm of plant burning-ladder-steps-down with seconds on record; no arm of plant classify-order with seconds on record; no arm of plant clock-follows-shown with seconds on record; no arm of plant core-collapse-any-mass with seconds on record; no arm of plant core-collapse-mass-only with seconds on record; no arm of plant core-collapse-x-n-rearmed with seconds on record; no arm of plant ending-hold-ten-tu with seconds on record; no arm of plant failed-star-unsettled with seconds on record; no arm of plant hold-tau-dyn with seconds on record; no arm of plant ignite-light-only with seconds on record; no arm of plant ignite-on-a-flash with seconds on record; no arm of plant iron-core-steps-back with seconds on record; no arm of plant main-sequence-light-window with seconds on record; no arm of plant neutron-star-old-row with seconds on record; no arm of plant neutron-star-without-collapse with seconds on record; no arm of plant remnant-steps-back-to-iron with seconds on record; no arm of plant remnant-unsettled with seconds on record; no arm of plant settled-no-rotation with seconds on record; no arm of plant snapshot-x-h-max-left-out with seconds on record; no arm of plant stage-steps-back with seconds on record; no arm of plant white-dwarf-any-mass with seconds on record; no arm of plant white-dwarf-centre-x-n with seconds on record; no arm of plant white-dwarf-hydrogen-unread with seconds on record; no arm of plant white-dwarf-virial-only with seconds on record))
+stage_order · 5 arm(s) to run (the clean copy + 4 plant(s), 1 at a time, ~7 min — thin basis: last whole run of stage_order on laserax-ai (2026-12-11); one case of stage_order: last run of stage_order on laserax-ai (2026-12-11) (no arm of plant failed-star-unsettled with seconds on record; no arm of plant main-sequence-light-window with seconds on record; no arm of plant stage-steps-back with seconds on record; no arm of plant stage-steps-back-failed-star with seconds on record))
+stages · 2 arm(s) to run (2 plant(s), 1 at a time, ~53 min — basis: plant stage-hold-long's last arm on laserax-ai (2026-12-09); plant stage-hold-one's last arm on laserax-ai (2026-12-09))
+endings · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~1 h 05 min — basis: last whole run of endings on laserax-ai (2026-12-08); plant fate-swap's last arm on laserax-ai (2026-12-09))
+touch · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~7 h 14 min — thin basis: last whole run of touch on laserax-ai (2026-12-08); one case of touch: last run of touch on laserax-ai (2026-12-08) (no arm of plant edit-ignored with seconds on record))
+conservation · 6 arm(s) to run (the clean copy + 5 plant(s), 1 at a time, ~12 h 47 min — thin basis: last whole run of conservation on laserax-ai (2026-12-08); one case of conservation: last run of conservation on laserax-ai (2026-12-08) (no arm of plant escaped-potential-unbooked with seconds on record; no arm of plant grav-net-self-force with seconds on record; no arm of plant ledger-w-start-phi with seconds on record; no arm of plant mid-predictor-sigma with seconds on record; no arm of plant no-grav-work with seconds on record))
+age · 4 arm(s) to run (the clean copy + 3 plant(s), 1 at a time, ~8 h 42 min — thin basis: last whole run of age on laserax-ai (2026-12-08); one case of age: last run of age on laserax-ai (2026-12-08) (no arm of plant age-burn-unbounded with seconds on record; no arm of plant burn-clock-skips-all with seconds on record; no arm of plant phi-unclamped with seconds on record))
+squeeze · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~2 h 42 min — thin basis: last whole run of squeeze on laserax-ai (2026-12-08); one case of squeeze: last run of squeeze on laserax-ai (2026-12-08) (no arm of plant q-h-tiny with seconds on record))
+fit · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~4 h 35 min — thin basis: last whole run of fit on laserax-ai (2026-12-08); one case of fit: last run of fit on laserax-ai (2026-12-08) (no arm of plant preset-wide with seconds on record))
+fps · 3 arm(s) to run (the clean copy + 2 plant(s), 1 at a time, ~51 min — basis: 3 units from 3 last-run records on laserax-ai (2026-12-07 to 2026-12-09))
+top_speed · 3 arm(s) to run (the clean copy + 2 plant(s), 1 at a time, ~27 min — basis: 3 units from 3 last-run records on laserax-ai (2026-12-07 to 2026-12-09))
+virial · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~7 min — thin basis: last whole run of virial on laserax-ai (2026-12-08); one case of virial: last run of virial on laserax-ai (2026-12-08) (no arm of plant pressure-scale with seconds on record))
+thermostat · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~0.23 s — thin basis: last whole run of thermostat on laserax-ai (2026-12-08); one case of thermostat: last run of thermostat on laserax-ai (2026-12-08) (no arm of plant thermo-tol-wide with seconds on record))
+ending · 3 arm(s) to run (the clean copy + 2 plant(s), 1 at a time, ~0.34 s — thin basis: last whole run of ending on laserax-ai (2026-12-11); one case of ending: last run of ending on laserax-ai (2026-12-11) (no arm of plant ending-band-swap with seconds on record; no arm of plant ending-remnant-names-mass with seconds on record))
+age_clock · 3 arm(s) to run (the clean copy + 2 plant(s), 1 at a time, ~0.35 s — thin basis: last whole run of age_clock on laserax-ai (2026-12-11); one case of age_clock: last run of age_clock on laserax-ai (2026-12-11) (no arm of plant age-burn-unbounded with seconds on record; no arm of plant age-unclamped-unit with seconds on record))
+multi · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~2 min — thin basis: last whole run of multi on laserax-ai (2026-12-10); one case of multi: last run of multi on laserax-ai (2026-12-10) (no arm of plant one-object with seconds on record))
+edits · proven by M0-D261 2026-12-13T22:15:53-05:00 (edit-frame-waited, edit-potential-no-self); M0-D277 2026-12-21T11:48:00-05:00 (edit-carried-records-stale, edit-hard-edge, edit-ignored, edit-no-refresh, edit-paused-queue-kept, edit-potential-unbooked, edit-share-ignored, edit-stroke-disk-only, edit-zero-vacuum) - not moved
+edits_file · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~28 s — thin basis: last whole run of edits_file on laserax-ai (2026-12-15); one case of edits_file: last run of edits_file on laserax-ai (2026-12-15) (no arm of plant edits-trigger-late with seconds on record))
+fft_twin · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~0.33 s — thin basis: last whole run of fft_twin on laserax-ai (2026-12-08); one case of fft_twin: last run of fft_twin on laserax-ai (2026-12-08) (no arm of plant fft-twiddle-sign with seconds on record))
+riemann · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~0.23 s — thin basis: last whole run of riemann on laserax-ai (2026-12-21); one case of riemann: last run of riemann on laserax-ai (2026-12-21) (no arm of plant riemann-gamma with seconds on record))
+face_work · proven by M0-D296 2026-12-21T15:33:06-05:00 (face-work-mass-share, near-hll-off, near-share-heat, near-share-mass) - not moved
+sheet · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~0.33 s — thin basis: last whole run of sheet on laserax-ai (2026-12-08); one case of sheet: last run of sheet on laserax-ai (2026-12-08) (no arm of plant sheet-ring-kernel with seconds on record))
+sod · 5 arm(s) to run (the clean copy + 4 plant(s), 1 at a time, ~48 s — thin basis: last whole run of sod on laserax-ai (2026-12-21); one case of sod: last run of sod on laserax-ai (2026-12-21) (no arm of plant hll-for-hllc with seconds on record; no arm of plant hll-hot-face-gpu with seconds on record; no arm of plant hll-hot-face-twin with seconds on record; no arm of plant hll-swap with seconds on record))
+edges · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~12 s — thin basis: last whole run of edges on laserax-ai (2026-12-21); one case of edges: last run of edges on laserax-ai (2026-12-21) (no arm of plant wall-copy with seconds on record))
+collapse · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~2.73 s — thin basis: last whole run of collapse on laserax-ai (2026-12-21); one case of collapse: last run of collapse on laserax-ai (2026-12-21) (no arm of plant grav-half with seconds on record))
+jeans · 3 arm(s) to run (the clean copy + 2 plant(s), 1 at a time, ~7.27 s — thin basis: last whole run of jeans on laserax-ai (2026-12-21); one case of jeans: last run of jeans on laserax-ai (2026-12-21) (no arm of plant face-work-heat-pays with seconds on record; no arm of plant no-pressure-flux with seconds on record))
+sun_burn · 3 arm(s) to run (the clean copy + 2 plant(s), 1 at a time, ~12 min — thin basis: last whole run of sun_burn on laserax-ai (2026-12-08); one case of sun_burn: last run of sun_burn on laserax-ai (2026-12-08) (no arm of plant burn-runaway with seconds on record; no arm of plant stall-constants with seconds on record))
+twin · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~4.44 s — thin basis: last whole run of twin on laserax-ai (2026-12-10); one case of twin: last run of twin on laserax-ai (2026-12-10) (no arm of plant twin-skip-floors with seconds on record))
+cpu_gpu · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~14 s — thin basis: last whole run of cpu_gpu on laserax-ai (2026-12-10); one case of cpu_gpu: last run of cpu_gpu on laserax-ai (2026-12-10) (no arm of plant cfl-gpu with seconds on record))
+heat_gauss · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~11 s — thin basis: last whole run of heat_gauss on laserax-ai (2026-12-10); one case of heat_gauss: last run of heat_gauss on laserax-ai (2026-12-10) (no arm of plant chi-scale with seconds on record))
+heat_implicit · 3 arm(s) to run (the clean copy + 2 plant(s), 1 at a time, ~12 s — thin basis: last whole run of heat_implicit on laserax-ai (2026-12-10); one case of heat_implicit: last run of heat_implicit on laserax-ai (2026-12-10) (no arm of plant solve-two-rounds with seconds on record; no arm of plant warm-no-reset with seconds on record))
+heat_limiter · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~8.65 s — thin basis: last whole run of heat_limiter on laserax-ai (2026-12-10); one case of heat_limiter: last run of heat_limiter on laserax-ai (2026-12-10) (no arm of plant limiter-off with seconds on record))
+heat_stiff · 9 arm(s) to run (the clean copy + 8 plant(s), 1 at a time, ~1 min — thin basis: last whole run of heat_stiff on laserax-ai (2026-12-10); one case of heat_stiff: last run of heat_stiff on laserax-ai (2026-12-10) (no arm of plant bound-u-squared with seconds on record; no arm of plant carry-commit-early with seconds on record; no arm of plant ceiling-unlimited with seconds on record; no arm of plant newton-one-pass with seconds on record; no arm of plant overflow-converged with seconds on record; no arm of plant ratio-unscaled with seconds on record; no arm of plant shift-every-heat-free with seconds on record; no arm of plant vcycle-carry-restart with seconds on record))
+heat_multigrid · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~7.24 s — thin basis: last whole run of heat_multigrid on laserax-ai (2026-12-10); one case of heat_multigrid: last run of heat_multigrid on laserax-ai (2026-12-10) (no arm of plant vcycle-no-coarse with seconds on record))
+radiation_force · 4 arm(s) to run (the clean copy + 3 plant(s), 1 at a time, ~20 s — thin basis: last whole run of radiation_force on laserax-ai (2026-12-10); one case of radiation_force: last run of radiation_force on laserax-ai (2026-12-10) (no arm of plant push-net-kept with seconds on record; no arm of plant push-uncapped with seconds on record; no arm of plant radforce-zero with seconds on record))
+grav_force · 5 arm(s) to run (the clean copy + 4 plant(s), 1 at a time, ~29 s — thin basis: last whole run of grav_force on laserax-ai (2026-12-10); one case of grav_force: last run of grav_force on laserax-ai (2026-12-10) (no arm of plant grav-kernel-diagonal with seconds on record; no arm of plant grav-kernel-exponent with seconds on record; no arm of plant grav-kernel-transposed with seconds on record; no arm of plant grav-vacuum-mask-off with seconds on record))
+grav_selfforce · 5 arm(s) to run (the clean copy + 4 plant(s), 1 at a time, ~9.34 s — thin basis: last whole run of grav_selfforce on laserax-ai (2026-12-10); one case of grav_selfforce: last run of grav_selfforce on laserax-ai (2026-12-10) (no arm of plant grav-gradient-backward with seconds on record; no arm of plant grav-kernel-shift with seconds on record; no arm of plant grav-ring-one-sided with seconds on record; no arm of plant grav-twin-ring-one-sided with seconds on record))
+fft · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~9.34 s — thin basis: last whole run of fft on laserax-ai (2026-12-10); one case of fft: last run of fft on laserax-ai (2026-12-10) (no arm of plant fft-gpu-bitreverse with seconds on record))
+time_control · proven by M0-D295 2026-12-21T13:59:29-05:00 (slowdown-auto-return, slowdown-supernova-no-takeover, slowdown-unclaimed-after-star, time-max-paced) - not moved
+strings · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~6.44 s — thin basis: last whole run of strings on laserax-ai (2026-12-16); one case of strings: last run of strings on laserax-ai (2026-12-16) (no arm of plant string-typo with seconds on record))
+formats · proven by M0-D272 2026-12-16T09:38:49-05:00 (format-age-no-hours, format-grouping, format-legend-uncapped, format-mass-no-floor, format-steps-plural, reading-uncapped) - not moved
+blackbody · proven by M0-D290 2026-12-21T11:32:20-05:00 (blackbody-matrix-transpose) - not moved
+adapter · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~5.84 s — thin basis: last whole run of adapter on laserax-ai (2026-12-10); one case of adapter: last run of adapter on laserax-ai (2026-12-10) (no arm of plant adapter-case with seconds on record))
+state · 3 arm(s) to run (the clean copy + 2 plant(s), 1 at a time, ~20 s — thin basis: last whole run of state on laserax-ai (2026-12-10); one case of state: last run of state on laserax-ai (2026-12-10) (no arm of plant state-inspect-row with seconds on record; no arm of plant state-renorm-skip with seconds on record))
+booking · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~3.73 s — thin basis: last whole run of booking on laserax-ai (2026-12-10); one case of booking: last run of booking on laserax-ai (2026-12-10) (no arm of plant booking-row-skip with seconds on record))
+floors · 3 arm(s) to run (the clean copy + 2 plant(s), 1 at a time, ~33 s — thin basis: last whole run of floors on laserax-ai (2026-12-17); one case of floors: last run of floors on laserax-ai (2026-12-17) (no arm of plant floors-no-cold-energy with seconds on record; no arm of plant hold-momentum-kept with seconds on record))
+dt · 4 arm(s) to run (the clean copy + 3 plant(s), 1 at a time, ~16 s — thin basis: last whole run of dt on laserax-ai (2026-12-10); one case of dt: last run of dt on laserax-ai (2026-12-10) (no arm of plant dt-cfl-one with seconds on record; no arm of plant dt-empty-box-unbounded with seconds on record; no arm of plant dt-last-scan-off with seconds on record))
+box · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~34 s — thin basis: last whole run of box on laserax-ai (2026-12-10); one case of box: last run of box on laserax-ai (2026-12-10) (no arm of plant margin-zero with seconds on record))
+latch · proven by M0-D289 2026-12-21T09:24:38-05:00 (latch-bench-carry-open, latch-off) - not moved
+bench · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~23 s — thin basis: last whole run of bench on laserax-ai (2026-12-10); one case of bench: last run of bench on laserax-ai (2026-12-10) (no arm of plant bench-no-render with seconds on record))
+warp · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~5 min — thin basis: last whole run of warp on laserax-ai (2026-12-10); one case of warp: last run of warp on laserax-ai (2026-12-10) (no arm of plant dt-from-frame with seconds on record))
+timing · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~38 s — thin basis: last whole run of timing on laserax-ai (2026-12-10); one case of timing: last run of timing on laserax-ai (2026-12-10) (no arm of plant timing-skip-pass with seconds on record))
+scene · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~23 s — thin basis: last whole run of scene on laserax-ai (2026-12-17); one case of scene: last run of scene on laserax-ai (2026-12-17) (no arm of plant scene-unknown-key with seconds on record))
+dump · 9 arm(s) to run (the clean copy + 8 plant(s), 1 at a time, ~8 min — thin basis: last whole run of dump on laserax-ai (2026-12-10); one case of dump: last run of dump on laserax-ai (2026-12-10) (no arm of plant dt-empty-box-unbounded with seconds on record; no arm of plant dump-channel-order with seconds on record; no arm of plant dump-flux-zero with seconds on record; no arm of plant dump-held-dropped with seconds on record; no arm of plant dump-sim-time-skip with seconds on record; no arm of plant dump-sinks-drop with seconds on record; no arm of plant headless-no-sinks with seconds on record; no arm of plant warm-rate-not-dumped with seconds on record))
+boot · 3 arm(s) to run (the clean copy + 2 plant(s), 3 at a time, ~37 s — thin basis: last whole run of boot on laserax-ai (2026-12-10); one case of boot: last run of boot on laserax-ai (2026-12-10) (no arm of plant git-dirty-mark-dropped with seconds on record; no arm of plant scene-refuse with seconds on record))
+desktop · proven by M1-TE1 2026-12-22T10:59:37-05:00 (launcher-decoy-left, launcher-no-stop, launcher-start-ignored, launcher-stop-all, port-handover-early, port-no-fallback, status-never-ready, world-not-drawn) - not moved
+web · 10 arm(s) to run (10 plant(s), 8 at a time, ~3 min — basis: 10 units from 10 last-run records on laserax-ai (2026-12-07 to 2026-12-07))
+capture · 10 arm(s) to run (the clean copy + 9 plant(s), 8 at a time, ~1 min — basis: 10 units from 10 last-run records on laserax-ai (2026-11-30 to 2026-12-11))
+measure_ui · 2 arm(s) to run (the clean copy + 1 plant(s), 2 at a time, ~13 s — basis: last whole run of measure_ui on laserax-ai (2026-12-10); plant measure-no-write's last arm on laserax-ai (2026-11-30))
+licences · 2 arm(s) to run (the clean copy + 1 plant(s), 2 at a time, ~0.40 s — basis: last whole run of licences on laserax-ai (2026-12-08); plant gpl-dep's last arm on laserax-ai (2026-12-09))
+watch_only · landing: 2 function plant(s) (~1.97 s — thin basis: last landing of plan_lint on laserax-ai (2026-12-22) (no landing of watch_only on record)) · 3 arm(s) to run (the clean copy + 2 plant(s), 3 at a time, ~0.23 s — thin basis: last whole run of watch_only on laserax-ai (2026-12-10); one case of watch_only: last run of watch_only on laserax-ai (2026-12-10) (no arm of plant calibration-in-step with seconds on record; no arm of plant stage-in-step with seconds on record))
+calibration · proven by M0-D260 2026-12-13T20:33:13-05:00 (calibration-lossy-parse, calibration-world-ignored, const-drift, render-reserve-required) - not moved
+calibrate_cold · 3 arm(s) to run (the clean copy + 2 plant(s), 1 at a time, ~7.71 s — thin basis: last whole run of calibrate_cold on laserax-ai (2026-12-10); one case of calibrate_cold: last run of calibrate_cold on laserax-ai (2026-12-10) (no arm of plant calibrate-base-world-kept with seconds on record; no arm of plant calibrate-cold-matter with seconds on record))
+cold_core · 4 arm(s) to run (the clean copy + 3 plant(s), 1 at a time, ~41 s — thin basis: last whole run of cold_core on laserax-ai (2026-12-10); one case of cold_core: last run of cold_core on laserax-ai (2026-12-10) (no arm of plant cold-exponent with seconds on record; no arm of plant cold-gpu-pressure with seconds on record; no arm of plant cold-scene-moved with seconds on record))
+held_core · 16 arm(s) to run (the clean copy + 15 plant(s), 1 at a time, ~49 min — thin basis: last whole run of held_core on laserax-ai (2026-12-21); one case of held_core: last run of held_core on laserax-ai (2026-12-21) (no arm of plant held-core-gpu-whole-g with seconds on record; no arm of plant held-wall-elastic with seconds on record; no arm of plant held-wall-gpu-elastic with seconds on record; no arm of plant held-wall-gpu-pressure-only with seconds on record; no arm of plant held-wall-pressure-only with seconds on record; no arm of plant held-wall-unbalanced with seconds on record; no arm of plant hold-constants-ignored with seconds on record; no arm of plant hold-iron-exact with seconds on record; no arm of plant hold-iron-gate with seconds on record; no arm of plant hold-iron-half with seconds on record; no arm of plant hold-iron-refused with seconds on record; no arm of plant hold-iron-ungated with seconds on record; no arm of plant near-hll-off with seconds on record; no arm of plant near-share-heat with seconds on record; no arm of plant neutron-hold-ungated with seconds on record)) · 2 plant(s) read and not run (vouched)
+calibrate_status · landing: 2 function plant(s) (~1.97 s — thin basis: last landing of plan_lint on laserax-ai (2026-12-22) (no landing of calibrate_status on record)) · 5 arm(s) to run (the clean copy + 4 plant(s), 5 at a time, ~0.23 s — thin basis: last whole run of calibrate_status on laserax-ai (2026-12-08); one case of calibrate_status: last run of calibrate_status on laserax-ai (2026-12-08) (no arm of plant calibrate-status-continued-total-steps with seconds on record; no arm of plant calibrate-status-flat-stale with seconds on record; no arm of plant calibrate-status-one-short with seconds on record; no arm of plant calibrate-status-wrong-stage with seconds on record))
+calibrate_bisect · 13 arm(s) to run (the clean copy + 12 plant(s), 1 at a time, ~26 min — thin basis: last whole run of calibrate_bisect on laserax-ai (2026-12-10); one case of calibrate_bisect: last run of calibrate_bisect on laserax-ai (2026-12-10) (no arm of plant bisect-tolerance with seconds on record; no arm of plant calibrate-checkpoint-on-the-tick with seconds on record; no arm of plant calibrate-checkpoint-step-unchecked with seconds on record; no arm of plant calibrate-checkpoint-without-observers with seconds on record; no arm of plant calibrate-heat-warnings-printed with seconds on record; no arm of plant calibrate-one-step-never with seconds on record; no arm of plant calibrate-progress-every-ignored with seconds on record; no arm of plant calibrate-progress-wrong-stage with seconds on record; no arm of plant calibrate-record-removed with seconds on record; no arm of plant calibrate-resume-any-mass with seconds on record; no arm of plant calibrate-up-until-ending with seconds on record; no arm of plant continue-until-unchecked with seconds on record))
+calibrate_order · proven by M0-D257 2026-12-13T20:24:56-05:00 (light-speed-200); M0-D260 2026-12-13T20:32:19-05:00 (calibrate-base-best-effort, calibrate-first-white-dwarf, calibrate-order-skip) - not moved
+readouts · proven by M0-D268 2026-12-14T15:50:43-05:00 (anchor-reverse, core-anchor-t-h) - not moved
+views · 6 arm(s) to run (the clean copy + 5 plant(s), 1 at a time, ~4 min — thin basis: last whole run of views on laserax-ai (2026-12-21); one case of views: last run of views on laserax-ai (2026-12-21) (no arm of plant views-colour-shift with seconds on record; no arm of plant views-emissivity-ignored with seconds on record; no arm of plant views-glow-setting-ignored with seconds on record; no arm of plant views-heat-linear with seconds on record; no arm of plant views-vacuum-black with seconds on record))
+extents · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~17 s — thin basis: last whole run of extents on laserax-ai (2026-12-10); one case of extents: last run of extents on laserax-ai (2026-12-10) (no arm of plant extents-vacuum-counted with seconds on record))
+glow · proven by M0-D290 2026-12-21T10:48:39-05:00 (glow-luminance, glow-ring-off, glow-threshold) - not moved
+frames · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~1 min — thin basis: last whole run of frames on laserax-ai (2026-12-21); one case of frames: last run of frames on laserax-ai (2026-12-21) (no arm of plant frames-off-by-one with seconds on record))
+ui_topbar · 4 arm(s) to run (the clean copy + 3 plant(s), 1 at a time, ~7.07 s — thin basis: last whole run of ui_topbar on laserax-ai (2026-12-10); one case of ui_topbar: last run of ui_topbar on laserax-ai (2026-12-10) (no arm of plant topbar-above-top with seconds on record; no arm of plant topbar-pause-width with seconds on record; no arm of plant topbar-paused-unmarked with seconds on record))
+ui_banner · proven by M0-D290 2026-12-21T11:16:44-05:00 (banner-bar-before-poll, banner-clear-in-flight, banner-iron-every-cut, banner-latch-says-collapse, banner-notice-tied-to-setting, banner-ring-restamped, banner-wrong-event) - not moved
+ui_theme · 5 arm(s) to run (the clean copy + 4 plant(s), 1 at a time, ~8.10 s — thin basis: last whole run of ui_theme on laserax-ai (2026-12-11); one case of ui_theme: last run of ui_theme on laserax-ai (2026-12-11) (no arm of plant theme-default-selection with seconds on record; no arm of plant theme-follows-system with seconds on record; no arm of plant theme-status-body-size with seconds on record; no arm of plant theme-web-not-installed with seconds on record))
+ui_world · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~0.63 s — thin basis: last whole run of ui_world on laserax-ai (2026-12-10); one case of ui_world: last run of ui_world on laserax-ai (2026-12-10) (no arm of plant clear-without-confirm with seconds on record))
+ui_tools · proven by M0-D294 2026-12-21T17:52:22-05:00 (tools-cell-divide-first, tools-hold-per-frame, tools-lists-neutron, tools-stroke-from-pointer, tools-stroke-head-lost, tools-stroke-tail-lost) - not moved
+ui_presets · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~2.83 s — thin basis: last whole run of ui_presets on laserax-ai (2026-12-10); one case of ui_presets: last run of ui_presets on laserax-ai (2026-12-10) (no arm of plant preset-no-disarm with seconds on record))
+ui_display · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~0.63 s — thin basis: last whole run of ui_display on laserax-ai (2026-12-10); one case of ui_display: last run of ui_display on laserax-ai (2026-12-10) (no arm of plant display-reset-wrong with seconds on record))
+ui_star · 5 arm(s) to run (the clean copy + 4 plant(s), 1 at a time, ~11 s — thin basis: last whole run of ui_star on laserax-ai (2026-12-15); one case of ui_star: last run of ui_star on laserax-ai (2026-12-15) (no arm of plant star-hole-surface with seconds on record; no arm of plant star-paused-edit-unread with seconds on record; no arm of plant star-rate-while-paused with seconds on record; no arm of plant star-share-first-mass with seconds on record))
+ui_legend · proven by M0-D278 2026-12-21T11:53:42-05:00 (legend-cursor-in-hole, legend-label-follows-mark, legend-label-over-title, legend-notices-stack, legend-pick-linear, legend-ticks-linear, legend-title-under-triangle) - not moved
+ui_zoom · proven by M0-D294 2026-12-21T17:52:52-05:00 (zoom-border-over-cells, zoom-cell-drifts, zoom-cell-edge-slips) - not moved
+ui_remnant · 2 arm(s) to run (the clean copy + 1 plant(s), 1 at a time, ~2.94 s — thin basis: last whole run of ui_remnant on laserax-ai (2026-12-15); one case of ui_remnant: last run of ui_remnant on laserax-ai (2026-12-15) (no arm of plant remnant-ring-unzoomed with seconds on record))
+ui_inspect · 4 arm(s) to run (the clean copy + 3 plant(s), 1 at a time, ~8.47 s — thin basis: last whole run of ui_inspect on laserax-ai (2026-12-21); one case of ui_inspect: last run of ui_inspect on laserax-ai (2026-12-21) (no arm of plant inspect-hole-unnamed with seconds on record; no arm of plant inspect-mix-four with seconds on record; no arm of plant inspect-reading-split with seconds on record))
+arm owed: 12 plant(s) · ~0.00 s — thin basis: the scope's mean plant arm on laserax-ai (12 of 12 with no seconds of its own on record)
+eta: 333 unit(s) to run, 93 read and not run, ~41 h 50 min — thin basis: 115 units from 114 last-run records on laserax-ai (2026-11-30 to 2026-12-22); one case of adapter: last run of adapter on laserax-ai (2026-12-10); one case of age: last run of age on laserax-ai (2026-12-08) and 72 more; last landing of plan_lint on laserax-ai (2026-12-22) (no arm of plant adapter-case with seconds on record; no arm of plant age-burn-unbounded with seconds on record; no arm of plant age-not-carried with seconds on record; no arm of plant age-unclamped-unit with seconds on record; no arm of plant bench-no-render with seconds on record; no arm of plant bisect-tolerance with seconds on record; no arm of plant booking-row-skip with seconds on record; no arm of plant bound-u-squared with seconds on record; no arm of plant burn-clock-skips-all with seconds on record; no arm of plant burn-rows-whole-object with seconds on record; no arm of plant burn-runaway with seconds on record; no arm of plant burning-ladder-steps-down with seconds on record; no arm of plant calibrate-base-world-kept with seconds on record; no arm of plant calibrate-checkpoint-on-the-tick with seconds on record; no arm of plant calibrate-checkpoint-step-unchecked with seconds on record; no arm of plant calibrate-checkpoint-without-observers with seconds on record; no arm of plant calibrate-cold-matter with seconds on record; no arm of plant calibrate-heat-warnings-printed with seconds on record; no arm of plant calibrate-one-step-never with seconds on record; no arm of plant calibrate-progress-every-ignored with seconds on record; no arm of plant calibrate-progress-wrong-stage with seconds on record; no arm of plant calibrate-record-removed with seconds on record; no arm of plant calibrate-resume-any-mass with seconds on record; no arm of plant calibrate-status-continued-total-steps with seconds on record; no arm of plant calibrate-status-flat-stale with seconds on record; no arm of plant calibrate-status-one-short with seconds on record; no arm of plant calibrate-status-wrong-stage with seconds on record; no arm of plant calibrate-up-until-ending with seconds on record; no arm of plant calibration-in-step with seconds on record; no arm of plant carry-commit-early with seconds on record; no arm of plant ceiling-unlimited with seconds on record; no arm of plant centre-burning-from-block with seconds on record; no arm of plant centre-burning-unlit with seconds on record; no arm of plant cfl-gpu with seconds on record; no arm of plant chi-scale with seconds on record; no arm of plant classify-order with seconds on record; no arm of plant clear-without-confirm with seconds on record; no arm of plant clock-follows-shown with seconds on record; no arm of plant cold-exponent with seconds on record; no arm of plant cold-gpu-pressure with seconds on record; no arm of plant cold-scene-moved with seconds on record; no arm of plant continue-ignited-left-out with seconds on record; no arm of plant continue-ledger-start-lost with seconds on record; no arm of plant continue-until-unchecked with seconds on record; no arm of plant core-collapse-any-mass with seconds on record; no arm of plant core-collapse-mass-only with seconds on record; no arm of plant core-collapse-x-n-rearmed with seconds on record; no arm of plant display-reset-wrong with seconds on record; no arm of plant dt-cfl-one with seconds on record; no arm of plant dt-empty-box-unbounded with seconds on record; no arm of plant dt-from-frame with seconds on record; no arm of plant dt-last-scan-off with seconds on record; no arm of plant dump-channel-order with seconds on record; no arm of plant dump-flux-zero with seconds on record; no arm of plant dump-held-dropped with seconds on record; no arm of plant dump-sim-time-skip with seconds on record; no arm of plant dump-sinks-drop with seconds on record; no arm of plant edit-ignored with seconds on record; no arm of plant edits-trigger-late with seconds on record; no arm of plant ending-any-object with seconds on record; no arm of plant ending-band-swap with seconds on record; no arm of plant ending-hold-ten-tu with seconds on record; no arm of plant ending-remnant-names-mass with seconds on record; no arm of plant eos-exponent with seconds on record; no arm of plant escaped-potential-unbooked with seconds on record; no arm of plant extents-vacuum-counted with seconds on record; no arm of plant face-work-heat-pays with seconds on record; no arm of plant failed-star-unsettled with seconds on record; no arm of plant fft-gpu-bitreverse with seconds on record; no arm of plant fft-twiddle-sign with seconds on record; no arm of plant floors-no-cold-energy with seconds on record; no arm of plant frames-off-by-one with seconds on record; no arm of plant git-dirty-mark-dropped with seconds on record; no arm of plant grav-gradient-backward with seconds on record; no arm of plant grav-half with seconds on record; no arm of plant grav-kernel-diagonal with seconds on record; no arm of plant grav-kernel-exponent with seconds on record; no arm of plant grav-kernel-shift with seconds on record; no arm of plant grav-kernel-transposed with seconds on record; no arm of plant grav-net-self-force with seconds on record; no arm of plant grav-ring-one-sided with seconds on record; no arm of plant grav-twin-ring-one-sided with seconds on record; no arm of plant grav-vacuum-mask-off with seconds on record; no arm of plant headless-no-sinks with seconds on record; no arm of plant held-core-gpu-whole-g with seconds on record; no arm of plant held-wall-elastic with seconds on record; no arm of plant held-wall-gpu-elastic with seconds on record; no arm of plant held-wall-gpu-pressure-only with seconds on record; no arm of plant held-wall-gpu-unbooked with seconds on record; no arm of plant held-wall-pressure-only with seconds on record; no arm of plant held-wall-unbalanced with seconds on record; no arm of plant hll-for-hllc with seconds on record; no arm of plant hll-hot-face-gpu with seconds on record; no arm of plant hll-hot-face-twin with seconds on record; no arm of plant hll-swap with seconds on record; no arm of plant hold-constants-ignored with seconds on record; no arm of plant hold-iron-exact with seconds on record; no arm of plant hold-iron-gate with seconds on record; no arm of plant hold-iron-half with seconds on record; no arm of plant hold-iron-refused with seconds on record; no arm of plant hold-iron-ungated with seconds on record; no arm of plant hold-momentum-kept with seconds on record; no arm of plant hold-tau-dyn with seconds on record; no arm of plant identity-by-block with seconds on record; no arm of plant ignite-light-only with seconds on record; no arm of plant ignite-on-a-flash with seconds on record; no arm of plant inspect-hole-unnamed with seconds on record; no arm of plant inspect-mix-four with seconds on record; no arm of plant inspect-reading-split with seconds on record; no arm of plant iron-core-steps-back with seconds on record; no arm of plant kinetic-t-radial with seconds on record; no arm of plant kinetic-t-required with seconds on record; no arm of plant ledger-cell-grav-work with seconds on record; no arm of plant ledger-w-start-phi with seconds on record; no arm of plant light-to-heaviest with seconds on record; no arm of plant limiter-off with seconds on record; no arm of plant lone-sink-left-out with seconds on record; no arm of plant main-sequence-light-window with seconds on record; no arm of plant margin-zero with seconds on record; no arm of plant mid-predictor-sigma with seconds on record; no arm of plant near-hll-off with seconds on record; no arm of plant near-share-heat with seconds on record; no arm of plant neutron-hold-ungated with seconds on record; no arm of plant neutron-star-old-row with seconds on record; no arm of plant neutron-star-without-collapse with seconds on record; no arm of plant newton-one-pass with seconds on record; no arm of plant no-grav-work with seconds on record; no arm of plant no-pressure-flux with seconds on record; no arm of plant nuheat-gpu-always-dispatch with seconds on record; no arm of plant nuheat-gpu-no-cap with seconds on record; no arm of plant nuheat-no-cap with seconds on record; no arm of plant one-object with seconds on record; no arm of plant overflow-converged with seconds on record; no arm of plant phi-unclamped with seconds on record; no arm of plant plan-bad-status with seconds on record; no arm of plant preset-no-disarm with seconds on record; no arm of plant preset-uth-half with seconds on record; no arm of plant preset-wide with seconds on record; no arm of plant pressure-scale with seconds on record; no arm of plant push-net-kept with seconds on record; no arm of plant push-uncapped with seconds on record; no arm of plant q-h-tiny with seconds on record; no arm of plant radforce-zero with seconds on record; no arm of plant rates-table-shift with seconds on record; no arm of plant ratio-unscaled with seconds on record; no arm of plant registry-order-unchecked with seconds on record; no arm of plant registry-shares-unchecked with seconds on record; no arm of plant remnant-ring-unzoomed with seconds on record; no arm of plant remnant-steps-back-to-iron with seconds on record; no arm of plant remnant-unsettled with seconds on record; no arm of plant riemann-gamma with seconds on record; no arm of plant scene-refuse with seconds on record; no arm of plant scene-unknown-key with seconds on record; no arm of plant settled-no-rotation with seconds on record; no arm of plant sheet-ring-kernel with seconds on record; no arm of plant shift-every-heat-free with seconds on record; no arm of plant sink-latch-off with seconds on record; no arm of plant sink-momentum with seconds on record; no arm of plant sink-not-carried with seconds on record; no arm of plant sink-phi-skip with seconds on record; no arm of plant sink-pull-grid with seconds on record; no arm of plant sink-ye-filter-off with seconds on record; no arm of plant sink-ye-gate-035 with seconds on record; no arm of plant snapshot-x-h-max-left-out with seconds on record; no arm of plant solve-two-rounds with seconds on record; no arm of plant split-by-share with seconds on record; no arm of plant stage-in-step with seconds on record; no arm of plant stage-steps-back with seconds on record; no arm of plant stage-steps-back-failed-star with seconds on record; no arm of plant stall-constants with seconds on record; no arm of plant star-hole-surface with seconds on record; no arm of plant star-paused-edit-unread with seconds on record; no arm of plant star-rate-while-paused with seconds on record; no arm of plant star-share-first-mass with seconds on record; no arm of plant state-inspect-row with seconds on record; no arm of plant state-renorm-skip with seconds on record; no arm of plant string-typo with seconds on record; no arm of plant summary-skip-row with seconds on record; no arm of plant swap-he-c with seconds on record; no arm of plant tau-deg-every-block with seconds on record; no arm of plant theme-default-selection with seconds on record; no arm of plant theme-follows-system with seconds on record; no arm of plant theme-status-body-size with seconds on record; no arm of plant theme-web-not-installed with seconds on record; no arm of plant thermo-tol-wide with seconds on record; no arm of plant timing-skip-pass with seconds on record; no arm of plant topbar-above-top with seconds on record; no arm of plant topbar-pause-width with seconds on record; no arm of plant topbar-paused-unmarked with seconds on record; no arm of plant twin-skip-floors with seconds on record; no arm of plant until-never-met with seconds on record; no arm of plant vcycle-carry-restart with seconds on record; no arm of plant vcycle-no-coarse with seconds on record; no arm of plant views-colour-shift with seconds on record; no arm of plant views-emissivity-ignored with seconds on record; no arm of plant views-glow-setting-ignored with seconds on record; no arm of plant views-heat-linear with seconds on record; no arm of plant views-vacuum-black with seconds on record; no arm of plant wall-copy with seconds on record; no arm of plant warm-no-reset with seconds on record; no arm of plant warm-rate-not-dumped with seconds on record; no arm of plant white-dwarf-any-mass with seconds on record; no arm of plant white-dwarf-centre-x-n with seconds on record; no arm of plant white-dwarf-hydrogen-unread with seconds on record; no arm of plant white-dwarf-virial-only with seconds on record; no arm of plant wisp-cut-nominal with seconds on record; no arm of plant x-n-mean-centre-cell with seconds on record; no landing of calibrate_status on record; no landing of watch_only on record) · mode redarm --moved · jobs 8 · nothing started
+=== GO ===
+## leftovers deleted on the lead's word 2026-12-22T11:23:35-05:00: hll-species-upwinded.patch, m0-d283_massive_iron_core_s20860.{bin,observers.json}
+## close 2026-12-22T11:26:46-05:00
+Verify 2: 3 sections

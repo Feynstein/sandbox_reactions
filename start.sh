@@ -7,7 +7,7 @@ asked=""; [ "$service" = "game" ] && asked="--asked"   # the double-click is the
 python3 tools/pb/launch.py start "$service" --task launcher $asked
 rc=$?
 if [ $rc -ne 0 ]; then   # a start that failed is not a game running: say so, name its log, and ask for Enter only to close this window (M0-D129)
-  echo "Sandbox Reactions did NOT start (launch.py start exit $rc). The lines above say why; its log: milestones/m0/logs/launcher.launch.$service.log"
+  echo "Sandbox Reactions did NOT start (launch.py start exit $rc). The lines above say why; its log: milestones/m1/logs/launcher.launch.$service.log"
   echo "Press Enter to close this window."
   read -r _
   exit $rc

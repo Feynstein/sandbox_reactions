@@ -7,14 +7,15 @@ lives in the current plan — `milestones/m1/m1_implementation_plan.md` today.
 | Milestone | Goal | Size | Status | Plan |
 |---|---|---|---|---|
 | M0 | The sandbox engine and a star's life — time control, desktop first, a web build kept alive | L | DONE 2026-12-21 — built, walked six times, **the lead approved its user gate** (milestones/m0/reports/walk6.md). Owed, not red, to M1-V1: 14 plant arms, the forced loop on the last tree | milestones/m0/m0_implementation_plan.md |
-| M1 | Spin and a black hole to look at, tried first and stopped if it costs too much; steadier readouts; the browser measured; more speed | L | TODO — planned 2026-12-21 (M0-TZ); next: M1-TE1 | milestones/m1/m1_implementation_plan.md |
-| M2 | Everyday matter and chemistry — sand, water, fire, acid, metals — with saving and sound | not sized | later; sooner if M1 stops the black hole (M1's R25) | none yet |
+| M1 | Spin and a black hole to look at, tried first and stopped if it costs too much; steadier readouts; the browser measured; more speed | L | IN PROGRESS — planned 2026-12-21 (M0-TZ), red-teamed 2026-12-22 (M1-TP); the next task is in its plan's Pipeline state | milestones/m1/m1_implementation_plan.md |
+| M2 | Everyday matter and chemistry — sand, water, fire, acid, metals — with saving, sound and the player's choice of a life's pace | not sized | later; sooner if M1 stops the black hole (M1's R25) | none yet |
 | M3 | Spinning remnants, jets, pairs of stars, and M0's star physics seen and not chased | not sized | later | none yet |
 | M4 | Electricity, radioactive decay, fission, X-rays | not sized | later | none yet |
 | M5 | The story mode | not sized | later | none yet |
-| M6 | Steam, and the Windows laptop back in use | not sized | later | none yet |
+| M6 | Steam, the world's size picked at the start by graphics card, and the Windows laptop back in use | not sized | later | none yet |
 
-The order of M2 to M6 is the lead's pick of 2026-12-21; which idea waits where: milestones/m1/reports/direction.md § 3.
+The order of M2 to M6 is the lead's pick of 2026-12-21; which idea waits where: milestones/m1/reports/direction.md § 3, its last two
+placed on 2026-12-22 (milestones/m1/reports/plan_redteam.md § Ruling).
 
 ## Lead worklist
 1. Done 2026-10-08 — the instruction files (AGENTS.md, CLAUDE.md, GEMINI.md) and the switch's
@@ -32,10 +33,10 @@ The order of M2 to M6 is the lead's pick of 2026-12-21; which idea waits where: 
 5. Done 2026-10-08 — the first session on win-laptop (M0-TE-win, then M0-TJ3: what runs where).
 6. Done 2026-12-21 — the commit gate: M0's work since 2026-12-17 pushed as a35ba1cd, on the lead's word (« commit and
    push for me »). Plant arms still owed: 12 by the harness's count, plus stage-hold-one and stage-hold-long.
-7. **Owed to you** — M1's Pipeline state, « Awaiting lead »: the linux-pc desk run (`--measure-ui 600`), one notch of a real mouse
-   wheel, and M0-D283's two small leftovers to delete. The disk is 77 % full since you had M0's old
-   run outputs and scratch copies deleted (2026-12-21); `build/` holds 5.5 GB. The Windows checks are dropped until Steam (your
-   « Pause it until Steam », 2026-12-21); M0's long runs move to M1-V1.
+7. **Owed to you, before the speed research (M1-R3)** — the linux-pc desk run (`--measure-ui 600`) and one notch of a real mouse
+   wheel (your pick, 2026-12-22); M1-R3 hands you the command. M0-D283's two leftovers were deleted on your word that day. The disk
+   is 57 % full, 388 GB free. The Windows checks are dropped until Steam (your « Pause it until Steam », 2026-12-21); M0's long
+   runs move to M1-V1, after M1-TR1a and M1-TR1b have made them short; each of those two asks one run of you, ~2 h 11 min and ~3 h 37 min.
 8. **Two small git leftovers**, yours or on your word: `.gitattributes` lacks a `*.cmd text eol=crlf` line, and ten files of
    `.pb-backup/` are tracked although the folder is ignored (`git rm --cached`).
 
@@ -115,3 +116,8 @@ The order of M2 to M6 is the lead's pick of 2026-12-21; which idea waits where: 
   then matter, jets, story, Steam; Windows paused until Steam (milestones/m1/reports/direction.md). M1's plan is written: 28 blocks,
   its first phase whole, one task-writing block for each later phase. M0 is closed (milestones/m0/tasks/M0-TZ.md). No code changed:
   the web build at a35ba1cd is still M0's last. Next: M1-TE1 (Sonnet 5.6, high).
+- 2026-12-22 · M1-TP: M1's plan red-teamed (milestones/m1/reports/plan_redteam.md). The lead kept the goal and size L, took the four
+  stop limits as proposed with the 10 days counted from Phase 2's first task, woke the task that shortens the 42 h check, and placed
+  the last two loose ideas: the world's size by graphics card in M6, the pace of a life in M2. After a stop: speed and browser, then
+  chemistry. Measured: the Giant with its black hole costs 131 ms a step on the Quadro RTX 4000, 18.2 ms on the RTX 5090, before
+  any spin. Next: M1-TC (Opus 5.6, xhigh).

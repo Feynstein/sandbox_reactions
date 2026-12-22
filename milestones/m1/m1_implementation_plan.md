@@ -14,40 +14,42 @@ Launch prompt: « Read milestones/m1/m1_implementation_plan.md and execute M1-<i
 are the task agent, not an orchestrator. Grep for your own heading first. »
 
 ## Resolve with the lead first
-For M1-TP, by the question tool, four per call at most:
-1. **The goal and the size class.** The paragraph above, and L.
-2. **R25's four limits.** M0-TZ proposed the numbers; the lead gave the idea, not the figures.
-3. **The sweep's cost.** The first phase-closing check re-arms every planted bug on record: about 42 h of runs on linux-pc, half of it
-   in two scopes. Recommended: M1-TR1 first, to make those arms short. Without it, M1-V1's sweep is the lead's 42 h run.
-4. **Two ideas with no place yet.** The world's size picked at the start by graphics card (proposed: M6) and the player's choice
-   of a life's pace (proposed: M2).
+Resolved by M1-TP, 2026-12-22, the answers verbatim in reports/plan_redteam.md § Ruling: the goal and size L stand · R25's limits are
+the lead's · M1-TR1 (cut by M1-TB into M1-TR1a and b) runs before M1-V1's sweep · the world's size by graphics card waits in M6, the pace of a life in M2.
 
 ## Flow
 | Task | Type | Goal | Order | Status |
 |---|---|---|---|---|
-| M1-TE1 | BUILD | The harness and the launchers write to M1's folders | FIRST | TODO |
-| M1-TP | PLAN + LEAD answers | Red-team the plan | AFTER M1-TE1 | TODO |
-| M1-TC | PLAN + LEAD answers | The M1 contract — what Phase 1 changes, on top of M0's | AFTER M1-TP | TODO |
-| M1-TB | PLAN | Task-size, token and rating pass | AFTER M1-TC | TODO |
-| M1-R1 | BUILD | Spin and the friction disk — what they take in this engine, and what they cost | AFTER M1-TB | TODO |
-| M1-R2 | BUILD | The black hole's look — bent light and a glowing disk in a flat world | AFTER M1-R1 | TODO |
+| M1-D4 | BUILD | The window check fails when the game runs one step a frame | FIRST | DONE (2026-12-22 10:42, started 10:41) |
+| M1-TE1 | BUILD | The harness and the launchers write to M1's folders | AFTER M1-D4 | DONE (2026-12-22 11:05, started 10:48) |
+| M1-TP | PLAN + LEAD answers | Red-team the plan | AFTER M1-TE1 | DONE (2026-12-22 11:26, started 11:09) |
+| M1-D5 | BUILD | One planted bug's file belongs to no scope, and the phase's long loop would end red on it | AFTER M1-TP | DONE (2026-12-22 11:33, started 11:32) |
+| M1-TC | PLAN + LEAD answers | The M1 contract — what Phase 1 changes, on top of M0's | AFTER M1-D5 | DONE (2026-12-22 11:46, started 11:38) |
+| M1-TB | PLAN | Task-size, token and rating pass | AFTER M1-TC | DONE (2026-12-22 12:05, started 11:58) |
+| M1-R1a | BUILD | Gas turning round the black hole — does a disk last, and what its friction costs | AFTER M1-TB | TODO |
+| M1-R1b | BUILD | The Giant spun from its birth — does it still leave a black hole with gas turning round it | AFTER M1-R1a | TODO |
+| M1-R2 | BUILD | The black hole's look — bent light and a glowing disk in a flat world | AFTER M1-R1b | TODO |
 | M1-R3 | BUILD | Where a frame's time goes, and what can be won | AFTER M1-R2 | TODO |
 | M1-TJ1 | PLAN + LEAD answers | Stop or go — spin and the black hole | AFTER M1-R3 | TODO |
 | M1-T1 | BUILD | Painting from and past the world's edge | AFTER M1-TJ1 | TODO |
-| M1-T2 | BUILD | «Surface» stops dropping to 10 K | AFTER M1-T1 | TODO |
-| M1-T3 | BUILD | The age line when a stage's clock stands still | AFTER M1-T2 | TODO |
-| M1-D1 | BUILD | «Mass» falls by a third in one read when a star's cloud splits | AFTER M1-T3 | TODO |
+| M1-T3 | BUILD | The age line when a stage's clock stands still | AFTER M1-T1 | TODO |
+| M1-T2 | BUILD | «Surface» stops dropping to 10 K | AFTER M1-T3 | TODO |
+| M1-T8 | BUILD | A just-painted stroke reads «Gas cloud» first | AFTER M1-T2 | TODO |
+| M1-D1 | BUILD | «Mass» falls by a third in one read when a star's cloud splits | AFTER M1-T8 | TODO |
 | M1-D2 | BUILD | «Core» swings by a factor of a hundred from one read to the next on a neutron star | AFTER M1-D1 | TODO |
 | M1-D3 | BUILD | One dark cell on the neutron star, a different one each time | AFTER M1-D2 | TODO |
 | M1-T4 | BUILD | A Heat and Cool gentle enough to use | AFTER M1-D3 | TODO |
-| M1-T5 | BUILD | A probe that plays a life in the browser and reads it | AFTER M1-T4 | TODO |
-| M1-T6 | BUILD | Three lives in Chrome, measured | AFTER M1-T5 | TODO |
-| M1-TR1 | BUILD | The sweep made short — the whole-life scopes' plants armed on short runs | AFTER M1-T6 | DEFERRED (wake: the lead's yes at M1-TP to § Resolve with the lead first, item 3) |
-| M1-TV1 | BUILD | UI/UX pass — the star panel, the edge and the tools | AFTER M1-TR1 | TODO |
+| M1-T5a | BUILD | The web page says what it is doing — step, time, stage and ending | AFTER M1-T4 | TODO |
+| M1-T5b | BUILD | A script that plays a life in the browser and reads it | AFTER M1-T5a | TODO |
+| M1-T6 | BUILD | Three lives in Chrome, measured | AFTER M1-T5b | TODO |
+| M1-D6 | BUILD | Four planted bugs no longer fit the code, and the phase's sweep would refuse them | AFTER M1-T6 | TODO |
+| M1-TR1a | BUILD | The sweep made short, 1 of 2 — `conservation` and `age` | AFTER M1-D6 | TODO |
+| M1-TR1b | BUILD | The sweep made short, 2 of 2 — `touch`, `fit`, `squeeze`, `endings` and `stages` | AFTER M1-TR1a | TODO |
+| M1-TV1 | BUILD | UI/UX pass — the star panel, the edge and the tools | AFTER M1-TR1b | TODO |
 | M1-V1 | CHECK | Validation — Phase 1, and what M0 left owed | AFTER M1-TV1 | TODO |
 | M1-TG1 | PLAN | Task generation — Phase 2: spin | AFTER the Phase 1 commit gate | TODO |
 | M1-TG2 | PLAN | Task generation — Phase 3: the glowing disk and the bent light | AFTER M1-TG1's phase | TODO |
-| M1-TG3 | PLAN | Task generation — Phase 4: speed and the browser | AFTER M1-TG2's phase, or M1-V1's gate on a stop | TODO |
+| M1-TG3 | PLAN | Task generation — Phase 4: speed and the browser | AFTER M1-TG2's phase, or a stop by R25 whenever it falls | TODO |
 | M1-V2 | CHECK | Validation — M1 whole, contract against code | AFTER Phase 4 | TODO |
 | M1-TD | BUILD | Show-off demo — what M1 added, staged | AFTER M1-V2 | TODO |
 | M1-TW | LEAD walk + CHECK scribe | Live walk — the user gate | AFTER the push that follows M1-V2 and M1-TD | TODO |
@@ -57,8 +59,8 @@ For M1-TP, by the question tool, four per call at most:
 ## Rules
 PLAYBOOK.md v13.1 + the instruction file bind every agent. Full text of every rule below: m1_rules.md. Header budget: 600 / 60.
 Full-loop budget: 10 min on linux-pc for the scopes that are not ⏱, the ⏱ ones reported beside it (R26). OPT modules: OPT-B, OPT-C.
-Grants (OPT-C): R2, R3, R4, each $0. Derogations, dated: none. Sizing bar: §2.1, named exceptions by id: none; E blocks: 0, M1-TB
-counts. Gates to builds: 11 to 17, one TG for each later phase among them. What a capture cannot show here: motion, timing, frame rate, input feel.
+Grants (OPT-C): R2, R3, R4, each $0. Derogations, dated: none. Sizing bar: §2.1, named exceptions by id: none; E blocks: 2, M1-D5
+and M1-T4 (M1-TB). Gates to builds: 11 to 24, one TG for each later phase among them. What a capture cannot show here: motion, timing, frame rate, input feel.
 
 | # | Rule (one line — the annex carries the text) |
 |---|---|
@@ -86,6 +88,8 @@ counts. Gates to builds: 11 to 17, one TG for each later phase among them. What 
   inheritance ledger (M0-TZ, 2026-12-21).
 - Every check owed on win-laptop since 2026-10-30 — N/A, superseded by the lead's "Pause it until Steam" (2026-12-21, reports/direction.md
   § 1, answer 4; R24). Not retired: the Windows routes in the code.
+- Eight passages of M0's contract (the press at the world's edge, Heat and Cool, «Surface», the age line, a failed star's first
+  10 t.u., the page's attributes, the string table, G-STR) — replaced by m1_contrat.md § 0.3 (M1-TC, 2026-12-22).
 Inherited debt (§2.4): none red. Owed, not red, all to M1-V1: 14 plant arms, M0's forced loop on its last tree, the two 'after'
 durations of the v13.1 runner.
 
@@ -94,11 +98,11 @@ Measured on linux-pc by M0-TZ, 2026-12-21, unless a line says otherwise.
 - Tracker: `milestones.md`. In this plan `reports/`, `tasks/`, `logs/` and `images/` sit under `milestones/m1/`; an M0 file is named by
   its whole path. Every command runs from the repo root.
 - Product: Sandbox Reactions, a falling-sand physics sandbox. The interface, plans and handoffs are in English.
-- Repo: remote `origin` = git@github.com:Feynstein/sandbox_reactions.git, branch `main`; pushed through 5460dec9.
+- Repo: remote `origin` = git@github.com:Feynstein/sandbox_reactions.git, branch `main`; pushed through e5280005 (2026-12-22).
 - Stack: Rust 1.99.0, wgpu 30, eframe 0.36 (egui). Crates: `sr-physics` (laws, the CPU twin, the observers), `sr-engine` (GPU
   passes, `shaders/`, headless), `sr-app` (window, web entry, panels). About 44,000 lines of Rust and WGSL.
-- Contracts: `m1_contrat.md` once M1-TC writes it. `milestones/m0/m0_contrat.md` is closed, read-only, and still the law wherever
-  M1's says nothing. It is about 412 KB: read it by section, never whole. The approved dependency table is its §1.2.
+- Contracts: `milestones/m1/m1_contrat.md`, read by the section your block names. `milestones/m0/m0_contrat.md` is closed, read-only,
+  and still the law wherever M1's says nothing. It is about 412 KB: read it by section, never whole. The approved dependency table is its §1.2.
 - Docs: docs/agent/{architecture,physics,readouts,running,testing,time_control}.md, aligned by M0-T116 on 2026-12-21.
 - linux-pc: hostname laserax-ai, Ubuntu 24.04.5, kernel 7.0.0-44, 32 threads, 188 GiB RAM; RTX 5090 32 GB and Quadro RTX 4000 8 GB
   (driver 595.112.07). Bash.
@@ -127,9 +131,15 @@ Measured on linux-pc by M0-TZ, 2026-12-21, unless a line says otherwise.
   `sleep 2`) · `review_page.py` and `capture_web.mjs` (the TV and TW blocks).
 
 ### Hazards (dated, root-caused — carried forward by TZ until retired with a reason)
-- 2026-12-21 · **The disk fills with runs: 77 % full, 211 GB free of 937**, 96 % before the lead had M0's run outputs and scratch copies
-  deleted that day (`build/` 168 GB → 5.5 GB). M0's records name dumps that are gone: their scripts, logs and tables stay, the few dumps M1
-  starts from too (M1-R1's and M1-D3's flags). `build/target/debug` went as well, so the first test run compiles it again. Read the
+- 2026-12-22 · **A new plant's patch goes in two places**: the scope's `plants` list and, where that scope names its patches one by one
+  (`objects`, `classify`, `ending`, `held_core`, `face_work`, `readouts`, `edits`), its `paths` too; else `anchor` reads it unclassified and
+  M1-V1's loop ends red (M1-D5). `ui_tools`, `ui_star`, `web` and `strings` take theirs by a glob: the name must fit it (`tools-*`,
+  `star-*`, `web-*`, `string-*`).
+- 2026-12-22 · **A plant goes stale when the code under it moves**: four did in M0 (M1-D6), and the sweep refuses such a plant. After
+  editing a file that patches name, `python3 tools/pb/verify.py list | grep " · stale - "` names yours in a second: re-cut it in the same task.
+- 2026-12-21 · **The disk fills with runs**: 57 % full, 388 GB free of 937 on 2026-12-22, but 96 % before the lead had M0's run outputs and
+  scratch copies deleted the day before (`build/` 168 GB → 5.5 GB). M0's records name dumps that are gone: their scripts, logs and tables stay, the few dumps M1
+  starts from too (M1-R1a's and M1-D3's flags). `build/target/debug` went as well, so the first test run compiles it again. Read the
   free space before a run that dumps; deleting is the lead's word.
 - 2026-12-21 · **A change to assets/physics.json makes the calibration stale**, and the engine then refuses to start. The file's hash is
   over the whole of elements, reactions and physics, so even a tool's strength counts. Recalibrating is hours, the lead's.
@@ -148,72 +158,139 @@ Measured on linux-pc by M0-TZ, 2026-12-21, unless a line says otherwise.
 - The six win-laptop hazards of 2026-10-08 sleep with R24: milestones/m0/m0_rules.md § Hazards: the six win-laptop entries.
 
 ## Pipeline state (a register of one-line pointers — never a handoff or a history)
-- Next task: M1-TE1 (Sonnet 5.6, high)
-- Counters: T=7 · D=3 · V=2 · Q=0 · TI=0 · TJ=1 · TV=1 · TC=0 · TR=1 · TM=0 · TG=3 · R=3 · TE=1 · TD=1
-- Open D/BLOCKED register: M1-D1 the mass jump · M1-D2 the core's swing · M1-D3 the neutron star's dark cell — all TODO, none blocks
-- Outstanding commit gates: M0's close and this plan (M0-TZ, 2026-12-21)
+- Next task: M1-R1a (Sonnet 5.6, high), after Phase 0's commit gate
+- Counters: T=8 · D=6 · V=2 · Q=0 · TI=0 · TJ=1 · TV=1 · TC=0 · TR=1 · TM=0 · TG=3 · R=3 · TE=1 · TD=1
+- Open D/BLOCKED register: M1-D1 the mass jump · M1-D2 the core's swing · M1-D3 the neutron star's dark cell · M1-D6 four planted bugs that no longer fit — TODO, none blocks before M1-TR1a
+- Outstanding commit gates: Phase 0's, due now (M0's close and this plan are pushed, e5280005)
 - Carryover: none
-- Awaiting lead: linux-pc desk run, from M0: `build/target/release/sandbox-reactions --adapter "Quadro RTX 4000" --measure-ui 600`, then a rebuild · one notch of a
-  real mouse wheel zooms by one step (5 s) ·
-  M0-D283's leftovers, refused to the agent: tests/plants/hll-species-upwinded.patch (untracked, unused) and `~/.cache/sandbox-reactions/dumps/m0-d283_*`
-- Model ratings: 2026-12-21 by M0-TZ, by type alone (the three D blocks: cause not measured) — M1-TB rates the rest
+- Awaiting lead: linux-pc, before M1-R3 (the lead's pick, 2026-12-22): the desk run and its rebuild, docs/agent/running.md § Measuring the UI · one notch of a real mouse wheel zooms by one step
+- Model ratings: 2026-12-22 by M1-TB, every open block (reports/size_pass.md § The rating)
 
 # Tasks
 
 # Phase 0 — the tools moved to M1, then the opening gates
 
-## M1-TE1 · The harness and the launchers write to M1's folders · **BUILD** · Sonnet 5.6, high · switch · (FIRST)
-- Status: TODO
+## M1-D4 · The window check fails when the game runs one step a frame · **BUILD** · Sonnet 5.6, high · switch · (FIRST)
+- Status: DONE (2026-12-22 10:42, started 10:41)
+- Blocks: M1-TE1 (its Verify 1 and 2 need `desktop` green) — so filed above it; ordering note: run this first, then M1-TE1 again
+- Caused by: M0-D264
+- Files: tests/smoke.sh (line 91) · crates/sr-app/src/strings.rs (lines 139–140) — both opened
+- Read: this file (rules + this task) + tests/smoke.sh:27-100 + crates/sr-app/src/strings.rs:139-140
+- Symptom: `desktop[world]` NO-GO, «the world is not in the window», on the current tree (M1-TE1, linux-pc, twice on 2026-12-22, load 65–97 then 17: `running … · 3 fps` then `13 fps · 1 step per frame`) · Repro: Verify 2 · Cause, measured: smoke.sh:91 matches `steps per frame` only; at 1 the app writes `status.line_one_step`, «1 step per frame», since M0-D264 (2026-12-14). Not load: all 219 `running` lines in M0's desktop logs read one step, and passed while they said «1 steps» (milestones/m0/logs/M0-D258.desktop.log); no `desktop` run is on record after 2026-12-14
+- Deliver: smoke.sh:91 accepts both status-line shapes, `steps per frame > 0` still required → Verify 1, 2
+- Verify: 1. `python3 -I -c "import re,pathlib;p=re.search(r're\.search\(r\"(\^SR-CAPTURE-STATUS running .*?)\", text', pathlib.Path('tests/smoke.sh').read_text(encoding='utf-8')).group(1);t='SR-CAPTURE-STATUS running a · 3 fps · 1 step per frame · 800 × 800 cells';assert re.search(p,t,re.M) and re.search(p,t.replace('1 step','2 steps'),re.M)"` · Pass: exit 0 · Fail: an assert, or the pattern is not found
+  2. `python3 tools/pb/verify.py desktop --case world --task M1-D4` · Pass: GO · Fail: NO-GO
+- Adversarial: a line with no step count, or `0 steps per frame`, must still fail the case.
+- Handoff: tests/smoke.sh:91 reads both status-line shapes (`steps? per frame`); the `steps < 1` refusal at :94 is unchanged.
+  Measured on laserax-ai: Verify 1 exit 0; six synthetic lines through the script's own lines pass or fail as expected (0 steps and no count fail); Verify 2 `desktop[world]` GO 54 s, 1 step per frame at 8 fps, load 56→71 (logs/M1-D4.log).
+  No deviation, no new plant, no finding. My last call is the claim, `verify.py desktop --claim`; a NO-GO reopens this block.
+  Ran on claude-sonnet-5-6, high. Next: M1-TE1 again (Sonnet 5.6, high).
+
+## M1-TE1 · The harness and the launchers write to M1's folders · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-D4)
+- Status: DONE (2026-12-22 11:05, started 10:48)
 - Read: this file (rules + this task) + tools/pb/verify.json (its head: `logs_dir` and the `plan_lint` scope) + docs/agent/testing.md (the rows `plan_lint`, `strings`)
 - Deliver: `logs_dir` → `milestones/m1/logs` in tools/pb/verify.json and tools/pb/launch.json, the log path printed by start.sh:10 and start.ps1:9, and the same line in tests/plants/launcher-start-ignored.patch, which patches start.sh → Verify 1, 2 · the log folder named in docs/agent/testing.md:27 and running.md:21 → none — read by M1-V1 · the `plan_lint` scope read on M1's plan and m1_rules.md, its plant's text changed to a status word M1's plan holds (today it needs a `DONE` block, and M1 has none yet) → Verify 1, 2 · the record carried: `milestones/m0/logs/loop_times.jsonl` copied to `milestones/m1/logs/`, M0's file left as it is → Verify 3 · the `strings` and any other scope that reads `milestones/m0/m0_contrat.md` left on it → none — M0's contract is still the law
 - Verify: 1. `python3 tools/pb/verify.py plan_lint desktop --task M1-TE1` · Pass: GO, its log under milestones/m1/logs/ · Fail: NO-GO, or a log under m0.
   2. `python3 tools/pb/verify.py --redarm plan_lint desktop --task M1-TE1` · Pass: every plant RED · Fail: GREEN, or the plant cannot land.
   3. `python3 tools/pb/verify.py report` · Pass: the `arms:` line reads as on M0's record (2026-12-21: added 36, owed 17, swept 5), and the complete loops are still listed · Fail: a report that starts from zero
 - Adversarial: with an empty record every past proof is lost, and M1-V1's sweep arms everything again. Compare `--redarm --moved --eta` before and after: the count to run must not rise.
-- Handoff: <placeholder>
+- Handoff: The harness and both launchers write under milestones/m1/: logs_dir (verify.json, launch.json), start.sh and start.ps1 (ps1 not run), the launcher-start-ignored plant, testing.md, running.md; plan_lint reads M1's plan and rules, its plant flips a TODO; M0's loop_times.jsonl copied.
+  Measured on linux-pc (laserax-ai): Verify 1 GO (plan_lint 96/0/0; desktop on M1-D4's run of the same bytes); Verify 2 plan_lint 1/1 RED, desktop 8/8 RED; Verify 3 added 36 · owed 17 · swept 5, 28 loops, as M0's.
+  Adversarial met: sweep units 335 before any edit, 330 now; no scope rose.
+  Deviations: Verify 2 run as two calls (--redarm takes one scope); desktop's arms took 11 min against a ~2 min estimate (queued on the port lock), let finish.
+  Not acted on: docs/agent/readouts.md:235 still names M0's loop_times.jsonl (outside Deliver:, fails no check). Detail: tasks/M1-TE1.md.
+  My last call is the claim, verify.py plan_lint desktop web --claim; a NO-GO reopens this block.
+  Ran on claude-sonnet-5-6, high. Next: M1-TP (Opus 5.6, xhigh).
 
 ## M1-TP · Red-team the plan · **PLAN + LEAD answers** · Opus 5.6, xhigh · switch · (AFTER M1-TE1)
-- Status: TODO
+- Status: DONE (2026-12-22 11:26, started 11:09)
 - Read: this file (whole) + m1_rules.md + reports/direction.md + milestones/m0/tasks/M0-TZ.md (the inheritance ledger) + milestones.md
 - Deliver: PLAYBOOK §2.1 step 1 → reports/plan_redteam.md: every Repo-facts line a finding rests on re-measured, the carry from M0 checked against the ledger's counts, the ratio of gates to builds → Verify 2 · § Resolve with the lead first put to the lead, four questions, the answers verbatim in the report and applied: R25's limits written as ruled, M1-TR1 woken or N/A, the two unplaced ideas placed in milestones.md → Verify 1
 - Verify: 1. `python3 tools/pb/plan.py lint --plan milestones/m1/m1_implementation_plan.md` · Pass: GO · Fail: NO-GO.
   2. `grep -cE "^## (Findings|The carry|Ruling)$" milestones/m1/reports/plan_redteam.md` · Pass: 3 · Fail: fewer
 - Adversarial: a plan that quietly keeps the black hole work alive past its limits. Read R25 as the lead would: could any block delay the stop?
-- Handoff: <placeholder>
+- Handoff: The plan is red-teamed and corrected; the record is reports/plan_redteam.md: 19 claims, 12 fixed, filed or flagged, the lead's eight answers verbatim (2026-12-22).
+  Ruled and applied: goal and size L kept; R25's four limits as proposed, its 10 days counted from M1-TG1, one +10 % over both phases, read before every black hole block and before each V's sweep; M1-TR1 woken; the two loose ideas in M6 and M2 (milestones.md); after a stop, speed and browser, then chemistry.
+  Measured on linux-pc, box loaded, cards idle: the Giant with its black hole costs 131 ms a step on the Quadro and 18.2 on the RTX 5090, before any spin; now in M1-R3's scope. The sweep's estimate, asked again: 41 h 50 min.
+  Changed in other blocks, with the lead's yes: M1-R1, M1-R3, M1-TJ1, M1-TG1 to TG3, M1-T7's checks, Phase 0's commit gate. Deleted on the lead's word: M0-D283's two leftovers.
+  Filed: M1-D5, a planted bug's file no scope names, which would end M1-V1's forced loop red. Deviation: M0-TZ's ledger counts 31 flags, the block has 32; the uncounted one is on M1-V1. Not re-measured: the live site's build.
+  Next teammate: M1-TB splits M1-TR1 (its flag). The lead's desk run and mouse wheel come before M1-R3.
+  Ran on model=claude-opus-5-6 level=xhigh. My last call is the claim, verify.py plan_lint --claim; a NO-GO reopens this block. Next: M1-D5 (Sonnet 5.6, medium).
 
-## M1-TC · The M1 contract — what Phase 1 changes, on top of M0's · **PLAN + LEAD answers** · Opus 5.6, xhigh · switch · (AFTER M1-TP)
-- Status: TODO
+## M1-D5 · One planted bug's file belongs to no scope, and the phase's long loop would end red on it · **BUILD** · Sonnet 5.6, medium · switch · (AFTER M1-TP)
+- Status: DONE (2026-12-22 11:33, started 11:32)
+- Sizing: E
+- Blocks: M1-V1 (its Verify 2 checks every path of the phase, and a path no scope names is NO-GO, as M0-D247 met it after hours of runs)
+- Caused by: M0-D262
+- Files: tools/pb/verify.json (the `edits` scope's `paths` and its plant list) — opened
+- Read: this file (rules + this task) + milestones/m0/m0_implementation_plan.md:3317-3322 (M0-D247)
+- Symptom: `anchor` reads `1 unclassified`: tests/plants/edit-share-ignored.patch · Repro: Verify 1 · Cause, measured: the `edits` scope lists eleven plants and names the files of ten in its `paths`; this one is missing, so a change to it moves no scope
+- Deliver: tests/plants/edit-share-ignored.patch added to the `edits` scope's `paths` in tools/pb/verify.json, nothing else → Verify 1, 2
+- Verify: 1. `python3 tools/pb/verify.py anchor --task M1-D5 | grep -c " 0 unclassified "` · Pass: 1 · Fail: 0. The call's own NO-GO on stale and never checked paths is not this block's: runs clear those.
+  2. `python3 tools/pb/verify.py edits --task M1-D5` · Pass: GO, at least 28 cases · Fail: NO-GO
+- Adversarial: a skip class would silence the line and hide the file. It is a live plant: it goes in its scope's paths.
+- Handoff: tests/plants/edit-share-ignored.patch is in the `edits` scope's `paths` (tools/pb/verify.json, that change only; the file's other uncommitted lines were there before this task). On linux-pc: anchor 0 unclassified (was 1); edits GO 28/28, 18 s. Deviation, declared: Verify 1's grep prints 2, not 1, while anchor ends NO-GO, because its NO-GO line repeats "0 unclassified"; read as met on the `anchor:` counts line.
+  Not acted on: anchor's 2 never checked and 61 stale paths (the block leaves them to runs); the edits plants were not re-armed (none added or changed), left to M1-V1. Log: logs/M1-D5.log. No agent commit.
+  Ran on model=claude-sonnet-5-6 level=medium. My last call is the claim, verify.py edits plan_lint --claim; a NO-GO reopens this block. Detail: tasks/M1-D5.md. Next: M1-TC (Opus 5.6, xhigh).
+
+## M1-TC · The M1 contract — what Phase 1 changes, on top of M0's · **PLAN + LEAD answers** · Opus 5.6, xhigh · switch · (AFTER M1-D5)
+- Status: DONE (2026-12-22 11:46, started 11:38)
 - Carried flags: · [M0-V17] M0's contract text, to correct here: §5's G-HEAT2 and G-STAGES rows lack their [M0-TJ4] and [M0-T103] marks (O1); §6.2.4's «the twin … never shipped» is false, the binary ships it — word it by the lead's ruling, «no CPU fallback in the game» (O2); the physics hash rests on serde_json's float parse (O3) · [M0-TW walk 4] a painted stroke reads «Failed star … Age: 120 million years» one second in, as §1.10.4's remnant clock specifies
 - Read: this file (rules + M1-T1 to M1-T5) + milestones/m0/m0_contrat.md §0.4, §0.5's [M0-D262], [M0-D267], [M0-D268], [M0-D277] and [M0-D293] lines, §1.9.2, §1.10.3, §1.10.4, §1.12, §3.5, §4.1, §4.6 + milestones/m0/reports/v17.md § Observations
 - Deliver: m1_contrat.md (new): §0 how it sits on M0's contract, with one line for each passage it replaces, then the clause each of M1-T1 to M1-T5 builds from, M1-T5's page attributes and every new string, exact → Verify 1 · four questions to the lead, answers verbatim beside their clause: (1) what «Surface» shows in a frame where no light is read, (2) the words of the age line while a stage's clock stands, (3) how strong Heat and Cool are, from a table of what one second and one tap do, (4) what a just-painted stroke is called → Verify 1
 - Verify: 1. `grep -cE "^## §(0|1|2|3|4|5) " milestones/m1/m1_contrat.md` · Pass: 6 · Fail: fewer, or a clause of M1-T1 to M1-T5 missing from it
 - Adversarial: a clause that restates M0's in new words forks the law. M1's contract only adds or replaces, and names the passage.
-- Handoff: <placeholder>
+- Handoff: The M1 contract exists, m1_contrat.md: the lead's four answers verbatim (§0.2), the eight M0 passages it replaces (§0.3), three corrections to M0's text (§0.4), a clause for each of M1-T1 to M1-T5, two new strings, the guarantees each block arms (§5). Verify 1: 6, PASS on linux-pc.
+  Ruled, all as recommended: «Surface: no light» · «Age stands still until the next stage» · Heat and Cool at a quarter of today · a fresh stroke reads «Gas cloud» for its first 10 units of game time.
+  Filed: M1-T8 after M1-T3, because the fourth answer had no block to build it (display only, right.rs alone).
+  Assumed, reversible by one edit (§0.5): slowdown=off in the page's address and the attribute srEnding, both for M1-T5; without the first, a life at Max drops to ×1 at its first light and stays there. Flagged to M1-T5, M1-T1 and M1-TB.
+  Declared override: §0.3's eight passages, mirrored in Superseded. No code and no asset changed; the strength table is arithmetic, checked against M0-D262's window readings; the new strings' widths come from the font file, not the window (M1-TV1 sees them).
+  Not settled: why a burning star's light reads 0, M1-T2's to measure; §1.3 says what it may change.
+  Ran on model=claude-opus-5-6 level=xhigh. Detail: tasks/M1-TC.md. My last call is the claim, verify.py plan_lint --claim; a NO-GO reopens this block. Next: M1-TB (Opus 5.6, xhigh).
 
 ## M1-TB · Task-size, token and rating pass · **PLAN** · Opus 5.6, xhigh · switch · (AFTER M1-TC)
-- Status: TODO
+- Status: DONE (2026-12-22 12:05, started 11:58)
+- Carried flags: [M1-TP, 2026-12-22] M1-TR1 is woken (the lead, 2026-12-22) and too big as written: seven scopes, 14 plants, seven test files. Split it: conservation and age (8 plants, 21 h 29 min of the sweep) in one block, touch, fit, squeeze, endings and stages (6 plants, 16 h 29 min) in the other · [M1-TC, 2026-12-22] M1-TC filed M1-T8 after M1-T3 (the lead's answer on a fresh stroke's name had no builder): one file, two cases, one plant. Rated Sonnet 5.6, high by its type alone; rate and size it with the rest
 - Read: this file (whole) + PLAYBOOK.md §0 (the rubric) and §2.1 (TB) + milestones/m0/reports/size_pass.md §4
 - Deliver: PLAYBOOK §2.1 step 2 over Phases 0 and 1 → reports/size_pass.md: every `Deliver:` path grep-verified and counted, splits applied, `E` blocks marked, every open block rated by the rubric with its reason named, the `Gate rung:` line → Verify 1 (the edits); the report → none — the record M1-TG1 reads
 - Verify: 1. `python3 tools/pb/plan.py lint --plan milestones/m1/m1_implementation_plan.md` · Pass: GO · Fail: NO-GO
 - Adversarial: a pass that finds nothing because it opened nothing. The count of paths verified is in the report.
-- Handoff: <placeholder>
+- Handoff: Phases 0 and 1 are sized and every open block is rated; the record is reports/size_pass.md. 72 Deliver: paths checked against the disk, 0 wrong. Verify 1, the plan lint: GO on linux-pc.
+  With the lead's yes, one call of the question tool: M1-R1, M1-T5 and M1-TR1 cut in two (a and b); M1-T3 moved before M1-T2, which uses a string only M1-T3 makes legal; M1-T8 added to M1-TV1 and M1-V1; two Hazards lines on planted bugs.
+  M1-TR1's «under 8 h» could not be met: the healthy runs alone take 11 h 34 min one after the other. The lead now makes them side by side at M1-TR1a (~2 h 11 min) and M1-TR1b (~3 h 37 min), and the sweep reads them. Not proven: that short runs turn all 14 plants red.
+  Filed: M1-D6, four planted bugs that no longer fit the code and that M1-V1's sweep would refuse; it runs before M1-TR1a.
+  Ratings: M1-T2 up to Opus 5.6, high (a defect whose cause is not measured); M1-T4 down to Sonnet 5.6, medium (an edit job). Ladder re-read today, unchanged. Gate rung: keep Opus 5.6, xhigh, on a record of two gate blocks.
+  Authoring defect, 3 splits found: blocks were sized alone, not for what they need from later ones; flagged to M1-TG1. Block names in m1_contrat.md follow the T5 split, no clause changed.
+  Ran on model=claude-opus-5-6 level=xhigh. Phase 0's commit gate is now the lead's. My last call is the claim, verify.py plan_lint --claim; a NO-GO reopens this block. Next: M1-R1a (Sonnet 5.6, high).
+
+> **Commit gate (lead) — Phase 0** (the arms owed stay owed to M1-V1): `git add -A && git commit -m "M1 Phase 0: the tools moved, the plan red-teamed, the contract" && git push`
 
 # Phase 1 — the black hole tried on paper and decided, and the walks' flaws fixed
 
-## M1-R1 · Spin and the friction disk — what they take in this engine, and what they cost · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-TB)
+## M1-R1a · Gas turning round the black hole — does a disk last, and what its friction costs · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-TB)
 - Status: TODO
-- Carried flags: [M0-TZ, 2026-12-21] star states kept for M1 when M0's runs were deleted (each a .bin with its .observers.json; for M1-R1, R2, R3): the Giant with its black hole, build/d276/giant2/dumps/s_8700 (young, 2026-12-21) and build/td/giant/dumps/s_25416 (old, 2026-12-10, before M0-D285's gas flow); the Sun-like early and mid-life, build/m0-t124/life/dumps/s_5000 and s_68417; the ends of the Massive and the Sun-like, build/td/{massive,sun}/dumps; the Massive before its fall, build/d285/massive/dumps/s_20000
+- Carried flags: [M0-TZ, 2026-12-21] star states kept for M1 when M0's runs were deleted (each a .bin with its .observers.json; for M1-R1a, R2, R3): the Giant with its black hole, build/d276/giant2/dumps/s_8700 (young, 2026-12-21) and build/td/giant/dumps/s_25416 (old, 2026-12-10, before M0-D285's gas flow); the Sun-like early and mid-life, build/m0-t124/life/dumps/s_5000 and s_68417; the ends of the Massive and the Sun-like, build/td/{massive,sun}/dumps; the Massive before its fall, build/d285/massive/dumps/s_20000 · [M1-TP, 2026-12-22] rotation_jets.md was measured at c_sb 400; assets/physics.json holds 12,800 today, so its speeds against light and its jet costs are stale. In M0-R14's lives, 1 % of rotational support removed the Massive's neutron star and 20 % stopped the collapse; the Giant was never spun
 - Ask (verbatim): the lead, 2026-10-15: "in M1 id like to maybe try and do the light bending effect of a black hole and the light emission from friction in the accretion disk. Lets see if we can reproduce the kind of look there is in the movie "interstellar". Gravity lensing and all. ahh. its true that we're not in 3D... hum maybe we could only do the friction in the accretion disk or something... lets tell TZ about that so that he can write R tasks so we can figure out what well do." — then, on the friction heat: "alright lets tell TZ I want that after a research task" — 2026-12-21: "I'd like to try the spin and black hole pi if it degrades performance or takes too long to build, we quickly move to everyday chemistry stuff."
 - Read: this file (rules + this task) + milestones/m0/reports/rotation_jets.md + milestones/m0/m0_contrat.md §1.4.1, §2.3, §2.6, §2.9 + docs/agent/physics.md § Gas flow and § Sinks + milestones/m0/tasks/M0-R14_probe/
-- Deliver: reports/spin_disk.md, from runs of ≤ 10 min each in a scratch copy, no product code changed → Verify 1: **Measured** — gas set turning round the Giant's black hole: does a disk last, how many cells wide, how fast it drains or heats with no friction law at all, and the step's cost today on the RTX 5090 and the Quadro, on R25's dumps → Verify 2. **Candidates** — a friction law for a thin sheet (constant or α), solved explicitly with its limit on Δt or implicitly beside P5, then the angular momentum ledger, spin at the drop, a Stir tool and a view that shows motion, from M0-R14's S1 to S5. **Cost** — each candidate in ms a step and in blocks, read against R25 → Verify 2
+- Deliver: reports/spin_disk.md, from runs of ≤ 10 min each in a scratch copy, no product code changed → Verify 1: **Measured** — gas set turning round the Giant's black hole: does a disk last, how many cells wide, how fast it drains or heats with no friction law at all, and the step's cost today on the RTX 5090 and the Quadro, on R25's dumps → Verify 2. The star spun from its birth is M1-R1b's. **Candidates** — a friction law for a thin sheet (constant or α), solved explicitly with its limit on Δt or implicitly beside P5, then the angular momentum ledger, spin at the drop, a Stir tool and a view that shows motion, from M0-R14's S1 to S5. **Cost** — each candidate in ms a step and in blocks, read against R25 → Verify 2
 - Verify: 1. `grep -cE "^## (Problem|Measured|Candidates|Cost|Recommendation)$" milestones/m1/reports/spin_disk.md` · Pass: 5 · Fail: fewer.
   2. `grep -cE "^\|.*(RTX 5090|Quadro RTX 4000).*ms" milestones/m1/reports/spin_disk.md` · Pass: ≥ 4, a figure for each card today and with friction · Fail: fewer · Refusal: a card busy with another project's run — NOT RUN, named
 - Adversarial: the scheme's own smearing already acts like friction. Measure it with the law off first, or the law gets the credit.
 - Handoff: <placeholder>
 
-## M1-R2 · The black hole's look — bent light and a glowing disk in a flat world · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-R1)
+## M1-R1b · The Giant spun from its birth — does it still leave a black hole with gas turning round it · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-R1a)
 - Status: TODO
-- Ask (verbatim): M1-R1's, whose first sentence is this block's.
+- Read: this file (rules + this task) + reports/spin_disk.md + milestones/m0/reports/rotation_jets.md + milestones/m0/tasks/M0-R14_probe/
+- Deliver: reports/spin_disk.md gains § Spun from the start, from runs of ≤ 10 min each in a scratch copy, no product code changed: the Giant's cloud given a slow spin at the start, three strengths, 1 % of support the largest, each run to its ending (about 3 min each on the RTX 5090), beside the same cloud with no spin: does it still leave a black hole, how much gas turns round it, for how long? → Verify 1 · the line «Reached in play:» in that report's § Recommendation: yes, no, or only with spin given to the gas later → Verify 2
+- Verify: 1. `grep -cE "^\| β [0-9.]+ \|.*(black hole|no black hole)" milestones/m1/reports/spin_disk.md` · Pass: ≥ 4, the cloud with no spin and one row for each strength · Fail: fewer.
+  2. `sed -n '/^## Recommendation/,/^## /p' milestones/m1/reports/spin_disk.md | grep -c "Reached in play:"` · Pass: 1 · Fail: 0
+- Adversarial: M0-R14 measured the Massive alone: 1 % took its neutron star away. A disk that only a dump set turning by hand can show is not one a player will meet; say so in the first line.
+- Handoff: <placeholder>
+
+## M1-R2 · The black hole's look — bent light and a glowing disk in a flat world · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-R1b)
+- Status: TODO
+- Carried flags: [M1-TP, 2026-12-22] at the sandbox's own scale (G 1, c_sb 12,800) the Giant's hole, 6,881 sb, has 2GM/c² = 0.0001 cell, and light passing 10 cells away bends by 0.00002 rad: nothing a screen can show. The gas is swallowed within 2 cells (r_acc). So any visible bending is drawn at a chosen scale, and the report says so
+- Ask (verbatim): M1-R1a's, whose first sentence is this block's.
 - Read: this file (rules + this task) + reports/spin_disk.md + milestones/m0/reports/black_hole.md + milestones/m0/m0_contrat.md §1.11 + crates/sr-engine/shaders/{render,glow}.wgsl
 - Deliver: reports/hole_look.md → Verify 1: what bending light around a hole means for a sheet seen from above, with its formula and source, then two to four looks — at least one seen from above and one tilted, as the lead picked for jets in M0-R14 — each saying which part is physics and which is drawing, its cost a frame on the Quadro, its blocks · one still picture of each look, made in a scratch copy from a real dump of the Giant's hole, in images/r2/ → Verify 2
 - Verify: 1. `grep -cE "^## (Problem|Looks|Physics and drawing|Cost|Recommendation)$" milestones/m1/reports/hole_look.md` · Pass: 5 · Fail: fewer.
@@ -223,9 +300,9 @@ Measured on linux-pc by M0-TZ, 2026-12-21, unless a line says otherwise.
 
 ## M1-R3 · Where a frame's time goes, and what can be won · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-R2)
 - Status: TODO
-- Carried flags: · [M0-TW walk 1] an empty world at Max runs 8 to 10 frames a second, 84 steps a frame, about 110 ms: the step cost the controller times leaves out the overhead around each step; ×0.1 runs at ×0.08 with no «running» note; the same star at Max runs half as fast in a game left open for hours · [M0-V16] on the Quadro a frame costs about 13 ms beyond its steps (about 2.4 on the RTX 5090), its cause not separated · [M0-TJ2] the lead: «maybe later in another milestone will we optimize further but not now» — the levers M0-T124 named, the box cut to the star among them (−39.9 ms a step early in a life); shortcut jumps; the gravity cadence
+- Carried flags: · [M0-TW walk 1] an empty world at Max runs 8 to 10 frames a second, 84 steps a frame, about 110 ms: the step cost the controller times leaves out the overhead around each step; ×0.1 runs at ×0.08 with no «running» note; the same star at Max runs half as fast in a game left open for hours · [M0-V16] on the Quadro a frame costs about 13 ms beyond its steps (about 2.4 on the RTX 5090), its cause not separated · [M0-TJ2] the lead: «maybe later in another milestone will we optimize further but not now» — the levers M0-T124 named, the box cut to the star among them (−39.9 ms a step early in a life); shortcut jumps; the gravity cadence · [M1-TP, 2026-12-22] before the first run, hand the lead the desk run and wait for its number («Before the speed research (Recommended)», 2026-12-22): the command and the rebuild are in docs/agent/running.md § Measuring the UI; and one notch of a real mouse wheel, which must zoom by one step · [M1-TP, 2026-12-22] measured 2026-12-22 on linux-pc, 200 steps from each dump: the Giant with its black hole 18.2 ms a step on the RTX 5090 and 131 ms on the Quadro (heat 69, gas flow 51); the Sun-like mid-life 2.68 and 6.46. The Giant's active box is the whole 800 × 800 world, the Sun-like's 144 × 144 · [M1-TB, 2026-12-22] the third slowness, half the speed in a game left open for hours, needs a run of hours: hand the lead the command, or write what the source reading ruled out. The other two are read off the same frame split
 - Read: this file (rules + this task) + milestones/m0/reports/top_speed.md § Routed + milestones/m0/reports/v16.md § Frame figures + docs/agent/time_control.md + milestones/m0/reports/walk1.md (TW-W9, TW-W16, TW-W27)
-- Deliver: reports/speed.md → Verify 1: the frame's time split pass by pass, steps and the rest, on the RTX 5090 and the Quadro, for an empty world at Max and the Sun-like mid-life at ×0.1, ×1 and Max, then the cause of each of the three flagged slownesses, or what was ruled out → Verify 1 · a table of levers — gain in ms, blocks, and whether it changes the physics → Verify 2. A lever that changes the physics is marked «asks the lead»
+- Deliver: reports/speed.md → Verify 1: the frame's time split pass by pass, steps and the rest, on the RTX 5090 and the Quadro, for an empty world at Max, the Sun-like mid-life at ×0.1, ×1 and Max, and the Giant with its black hole at ×1 and Max (R25's dump), then the cause of each of the three flagged slownesses, or what was ruled out → Verify 1 · a table of levers — gain in ms, blocks, and whether it changes the physics → Verify 2. A lever that changes the physics is marked «asks the lead»
 - Verify: 1. `grep -cE "^## (Problem|Measured|Causes|Levers|Recommendation)$" milestones/m1/reports/speed.md` · Pass: 5 · Fail: fewer.
   2. `sed -n '/^## Levers/,/^## /p' milestones/m1/reports/speed.md | grep -cE "^\|.*(changes nothing|asks the lead)"` · Pass: ≥ 4 · Fail: fewer
 - Adversarial: a timing read while another project uses the card. Record the card's load beside every figure, and repeat the one that decides.
@@ -234,7 +311,7 @@ Measured on linux-pc by M0-TZ, 2026-12-21, unless a line says otherwise.
 ## M1-TJ1 · Stop or go — spin and the black hole · **PLAN + LEAD answers** · Opus 5.6, xhigh · switch · (AFTER M1-R3)
 - Status: TODO
 - Read: this file (rules + this task + Phases 2 to 4) + reports/{spin_disk,hole_look,speed}.md + m1_rules.md § R25
-- Deliver: reports/stop_or_go.md: R25's four limits, each beside the research's number, then the pictures, from which the lead picks a look and says go or stop → Verify 2 · **go** — the date written into R25 as the start of its build time, M1-TG1 and M1-TG2 flagged with the look and the friction law → Verify 1 · **stop** — M1-TG1 and M1-TG2 N/A by R25, the next milestone's line in milestones.md brought forward → Verify 1
+- Deliver: reports/stop_or_go.md: R25's four limits, each beside the research's number, then the pictures, from which the lead picks a look and says go or stop → Verify 2 · **go** — M1-TG1 and M1-TG2 flagged with the look and the friction law, R25's 10 days starting only at M1-TG1 → Verify 1 · **stop** — R25's stop: M1-TG1 and M1-TG2 N/A, the plan goes on at M1-T1 and then M1-TG3, M2's line in milestones.md brought forward → Verify 1
 - Verify: 1. `python3 tools/pb/plan.py lint --plan milestones/m1/m1_implementation_plan.md` · Pass: GO · Fail: NO-GO.
   2. `grep -cE "^## (Numbers against R25|The lead's words|What follows)$" milestones/m1/reports/stop_or_go.md` · Pass: 3 · Fail: fewer
 - Adversarial: numbers read kindly. An estimate that sits under a limit only by its thin basis is told to the lead as over.
@@ -242,6 +319,7 @@ Measured on linux-pc by M0-TZ, 2026-12-21, unless a line says otherwise.
 
 ## M1-T1 · Painting from and past the world's edge · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-TJ1)
 - Status: TODO
+- Carried flags: [M1-TC, 2026-12-22] ui_tools' case a_still_press_is_unchanged_and_the_world_edge_still_ends_one asserts the old rule in its last lines (left.rs, near line 973): re-cut them to m1_contrat.md §1.1, keep its first half
 - Ask (verbatim): the lead, 2026-12-21, at M0-TW's walk 6: «M1 makes it paint (Recommended)» for a press begun outside the world, «Send to M1 (Recommended)» for a flick released past the edge
 - Read: this file (rules + this task) + m1_contrat.md (its clause) + milestones/m0/reports/walk6.md (TW6-W2, TW6-W3) + crates/sr-app/src/ui/left.rs:480-600 + crates/sr-app/src/desktop.rs:600-660
 - Deliver: a press begun on the black margin and dragged in paints from the cell where it enters → Verify 1 · a stroke released past the edge paints up to the edge → Verify 1 · in crates/sr-app/src/ui/left.rs and desktop.rs, two cases in the `ui_tools` scope, two plants tests/plants/tools-edge-in.patch and tools-edge-out.patch (new) with their entry in tools/pb/verify.json → Verify 2
@@ -250,27 +328,40 @@ Measured on linux-pc by M0-TZ, 2026-12-21, unless a line says otherwise.
 - Adversarial: a press on a panel dragged over the world must still paint nothing. Test it beside the margin's press.
 - Handoff: <placeholder>
 
-## M1-T2 · «Surface» stops dropping to 10 K · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-T1)
-- Status: TODO
-- Carried flags: · [M0-TW walks 1 to 6] «Surface: 10.0 K» for one read on a burning star, on 28 of 153 reads of the Massive in walk 6, and in walk 4 for eight reads in a row, exactly while a second object showed · [M0-TZ] source reading only: `surface_temperature_sb` gives 0 when the light is not positive and `surface_kelvin` floors that at 10 K (crates/sr-physics/src/observe/translate.rs:182, 213); the light outside every object goes whole to the nearest one (crates/sr-physics/src/observe/tracker.rs, `credit_light`), so a second object can take a star's halo light and leave it none
-- Read: this file (rules + this task) + m1_contrat.md (its clause) + milestones/m0/reports/walk4.md (TW4-W24, TW4-W26) + the two functions above + docs/agent/readouts.md § Objects
-- Deliver: the cause measured on a dump or a replay that shows the drop, one line in the handoff → none — evidence · the panel shows what the contract's clause says in such a frame, the fix in tracker.rs or in crates/sr-app/src/ui/right.rs, wherever the cause is → Verify 1 · a case with two objects and a halo, a plant (new) → Verify 2 · docs/agent/readouts.md's line → none — read by M1-V1
-- Verify: 1. `python3 tools/pb/verify.py objects ui_star --task M1-T2` · Pass: GO, one case more than 33 or 19 · Fail: NO-GO.
-  2. `python3 tools/pb/verify.py --redarm <the scope of the new plant> --task M1-T2` · Pass: RED · Fail: GREEN
-- Adversarial: hiding the zero instead of finding it. A star that truly stops shining, a cooling remnant, must still read cold.
-- Handoff: <placeholder>
+Ordering note (M1-TB, 2026-12-22): M1-T3 runs before M1-T2. It is the block that makes both of M1's new strings legal, and M1-T2 uses one.
 
-## M1-T3 · The age line when a stage's clock stands still · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-T2)
+## M1-T3 · The age line when a stage's clock stands still · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-T1)
 - Status: TODO
 - Carried flags: · [M0-TW walks 1 to 6] «1 s ≈ 0.00 milliseconds» while the age stands for minutes, from the iron core to the neutron star · [M0-TZ] source reading only: as specified — an iron core lasts about a day in the age table (crates/sr-physics/src/observe/age.rs, `tau_row`) and a timed stage stops at its end, so the rate is truly 0 and the words are what is wrong
 - Read: this file (rules + this task) + m1_contrat.md (the string) + crates/sr-app/src/ui/right.rs:85-120 + crates/sr-app/src/format.rs:125-150 + crates/sr-app/tests/strings.rs
-- Deliver: the contract's words in place of a rate that rounds to zero, in right.rs and crates/sr-app/src/strings.rs → Verify 1 · crates/sr-app/tests/strings.rs reads M1's string table on top of M0's, `strings`' paths with it → Verify 1 · a plant (new) → Verify 2
+- Deliver: the contract's words in place of a rate that rounds to zero, in right.rs → Verify 1 · both rows of m1_contrat.md §4.1 in crates/sr-app/src/strings.rs (`star.surface_dark` is used by M1-T2, right after) → Verify 1 · crates/sr-app/tests/strings.rs reads M1's string table on top of M0's, m1_contrat.md added to `strings`' paths → Verify 1 · a plant (new) → Verify 2
 - Verify: 1. `python3 tools/pb/verify.py ui_star strings formats --task M1-T3` · Pass: GO · Fail: NO-GO.
   2. `python3 tools/pb/verify.py --redarm ui_star --task M1-T3` · Pass: the new plant RED · Fail: GREEN
 - Adversarial: a paused game also has a rate of 0 and shows no such line today. Both cases, side by side.
 - Handoff: <placeholder>
 
-## M1-D1 · «Mass» falls by a third in one read when a star's cloud splits · **BUILD** · Opus 5.6, high · switch · (AFTER M1-T3)
+## M1-T2 · «Surface» stops dropping to 10 K · **BUILD** · Opus 5.6, high · switch · (AFTER M1-T3)
+- Status: TODO
+- Carried flags: · [M0-TW walks 1 to 6] «Surface: 10.0 K» for one read on a burning star, on 28 of 153 reads of the Massive in walk 6, and in walk 4 for eight reads in a row, exactly while a second object showed · [M0-TZ] source reading only: `surface_temperature_sb` gives 0 when the light is not positive and `surface_kelvin` floors that at 10 K (crates/sr-physics/src/observe/translate.rs:182, 213); the light outside every object goes whole to the nearest one (crates/sr-physics/src/observe/tracker.rs, `credit_light`), so a second object can take a star's halo light and leave it none
+- Read: this file (rules + this task) + m1_contrat.md (its clause) + milestones/m0/reports/walk4.md (TW4-W24, TW4-W26) + the two functions above + docs/agent/readouts.md § Objects
+- Deliver: the cause measured on a dump or a replay that shows the drop, one line in the handoff → none — evidence · the panel shows what the contract's clause says in such a frame, the fix in tracker.rs or in crates/sr-app/src/ui/right.rs, wherever the cause is → Verify 1 · a case with two objects and a halo, a plant (new) → Verify 2 · docs/agent/readouts.md's line → none — read by M1-V1
+- Verify: 1. `python3 tools/pb/verify.py objects ui_star strings --task M1-T2` · Pass: GO, one case more than `objects` or `ui_star` expected when this block started · Fail: NO-GO.
+  2. `python3 tools/pb/verify.py --redarm <the scope of the new plant> --task M1-T2` · Pass: RED · Fail: GREEN
+- Adversarial: hiding the zero instead of finding it. A star that truly stops shining, a cooling remnant, must still read cold.
+- Handoff: <placeholder>
+
+## M1-T8 · A just-painted stroke reads «Gas cloud» first · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-T2)
+- Status: TODO
+- Ask (verbatim): the lead, 2026-12-22, at M1-TC: «Gas cloud» at first (Recommended), shown as «It reads «Gas cloud» until it has stayed cold and still for 10 units of game time (about 8 seconds at ×1), then «Failed star». […] The age starts small too. Display only, no physics change.»
+- Carried flags: · [M0-TW walk 4] a painted stroke reads «Failed star: too light to ignite … Age: 120 million years» about one second in (walk4.md, TW4-W10) · [M1-TC] source reading only: `Stars::remnants` already keeps the sim time a remnant stage was first shown, but `Stars::update` banks the age before it updates that map
+- Read: this file (rules + this task) + m1_contrat.md §1.5 and its row in §5 + crates/sr-app/src/ui/right.rs:120-226 and 305-335
+- Deliver: the panel's stage and the age's stage by the contract's §1.5, in crates/sr-app/src/ui/right.rs alone → Verify 1 · a case that follows one light object through 9, 11 and 20 t.u., and one whose gas showed a collapse first → Verify 1 · a plant tests/plants/star-failed-at-once.patch (new) with its entry in tools/pb/verify.json → Verify 2 · docs/agent/readouts.md's line → none — read by M1-V1
+- Verify: 1. `python3 tools/pb/verify.py ui_star --task M1-T8` · Pass: GO, two cases more than `ui_star` expected when this block started · Fail: NO-GO.
+  2. `python3 tools/pb/verify.py --redarm ui_star --task M1-T8` · Pass: the new plant RED · Fail: GREEN
+- Adversarial: changing the tracker instead of the panel moves the calibration's endings and the ⏱ scopes. crates/sr-physics stays untouched.
+- Handoff: <placeholder>
+
+## M1-D1 · «Mass» falls by a third in one read when a star's cloud splits · **BUILD** · Opus 5.6, high · switch · (AFTER M1-T8)
 - Status: TODO
 - Blocks: nothing
 - Caused by: unknown
@@ -314,58 +405,94 @@ Measured on linux-pc by M0-TZ, 2026-12-21, unless a line says otherwise.
 - Adversarial: M0 fixed this family four times, and each fix moved the cold cell elsewhere. Look at every cell round the core, not at the one that was dark. After two failed tries, stop and tell the lead what it costs.
 - Handoff: <placeholder>
 
-## M1-T4 · A Heat and Cool gentle enough to use · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-D3)
+## M1-T4 · A Heat and Cool gentle enough to use · **BUILD** · Sonnet 5.6, medium · switch · (AFTER M1-D3)
 - Status: TODO
+- Sizing: E
 - Carried flags: · [M0-TW walk 3] one second of Heat takes a 3,960 K cell past 3.3 billion K, a 0.3 s tap takes a star's core from 1.44 to 87.1 million K; the lead, 2026-12-15: «Keep, tune in M1 (Recommended)» · [M0-TW walk 5] Heat along a fast stroke is invisible, +2 to 6 K
-- Read: this file (rules + this task) + m1_contrat.md (the strength the lead picked) + milestones/m0/tasks/M0-D262.md + crates/sr-app/src/ui/left.rs:465-600 + crates/sr-engine/src/step/edit.rs:320-345
-- Deliver: the ruled strength, without a changed key in assets/physics.json, which would make the calibration stale (Hazards) → Verify 1, 3 · the cases that hold the old figures brought to the new ones, a plant (new) → Verify 2 · docs/agent/physics.md § Player edits → none — read by M1-V1
+- Read: this file (rules + this task) + m1_contrat.md (the strength the lead picked) + milestones/m0/tasks/M0-D262.md + crates/sr-app/src/ui/left.rs:465-600 and 814-836 + crates/sr-app/src/desktop.rs:1395-1416 + crates/sr-engine/src/step/edit.rs:320-345
+- Deliver: the ruled strength, one constant and one function of the tool and its share in ui/left.rs, called in `Sim::edit` and `Sim::stroke` (desktop.rs) where the share goes to the engine, without a changed key in assets/physics.json, which would make the calibration stale (Hazards) → Verify 1, 3 · the case at left.rs:816 that holds the old figure brought to the new one, at 30, 60 and 390 frames a second, a plant tests/plants/tools-heat-full-strength.patch (new) → Verify 2 · docs/agent/physics.md § Player edits → none — read by M1-V1
 - Verify: 1. `python3 tools/pb/verify.py ui_tools edits --task M1-T4` · Pass: GO · Fail: NO-GO.
-  2. `python3 tools/pb/verify.py --redarm <the scope of the new plant> --task M1-T4` · Pass: RED · Fail: GREEN.
+  2. `python3 tools/pb/verify.py --redarm ui_tools --task M1-T4` · Pass: the new plant RED · Fail: GREEN.
   3. `git diff --stat -- assets/` · Pass: empty · Fail: any line
 - Adversarial: a hold must do the same at 30, 60 and 390 frames a second, as M0-D262 made it.
 - Handoff: <placeholder>
 
-## M1-T5 · A probe that plays a life in the browser and reads it · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-T4)
+## M1-T5a · The web page says what it is doing — step, time, stage and ending · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-T4)
 - Status: TODO
-- Read: this file (rules + this task) + m1_contrat.md (the page attributes) + docs/agent/running.md § The web build + web/smoke.mjs + crates/sr-app/src/web.rs + crates/sr-app/src/desktop.rs:405-440
-- Deliver: the page says what it is doing — step, sim time, the star's stage, frames a second — as attributes beside `srState`, in crates/sr-app/src/web.rs and desktop.rs → Verify 1 · web/life.mjs (new): opens the page with a preset at Max, writes one line every 5 s to a log, stops at the ending or at `--minutes`, says GO only when an ending was read → Verify 2 · a `life-start` case in tests/web/check.sh and tools/pb/verify.json, from the drop to the first light → Verify 1 · its plant (new) → Verify 3 · docs/agent/running.md → none — read by M1-V1
-- Verify: 1. `python3 tools/pb/verify.py web --task M1-T5` · Pass: GO, 7 cases · Fail: NO-GO.
-  2. `node web/life.mjs --preset giant --minutes 3` · Pass: a log whose step rises, and NO-GO for want of an ending · Fail: GO with no ending, or a step that stands.
-  3. `python3 tools/pb/verify.py --redarm web --task M1-T5` · Pass: the new plant RED · Fail: GREEN
+- Read: this file (rules + this task) + m1_contrat.md §3.1, §3.2 and G-LIFE's row in §5 + docs/agent/running.md § The web build + web/smoke.mjs + tests/web/check.sh + crates/sr-app/src/web.rs + crates/sr-app/src/desktop.rs:183-210 and 405-440 + crates/sr-app/src/ui/right.rs:60-80 and 305-335
+- Deliver: m1_contrat.md §3.1's five attributes beside `srState`, srEnding among them, in crates/sr-app/src/web.rs and desktop.rs, the stage's and the ending's ids read from ui/right.rs → Verify 1 · §3.2's URL parameter `slowdown=off` in the same two files, any other value an error that names it → Verify 1 · a `life-start` case, from the drop to the first light, in web/smoke.mjs, tests/web/check.sh and tools/pb/verify.json → Verify 1 · its plant tests/plants/web-stage-unreported.patch (new) → Verify 2 · docs/agent/running.md's attributes → none — read by M1-V1
+- Verify: 1. `python3 tools/pb/verify.py web --task M1-T5a` · Pass: GO, 7 cases · Fail: NO-GO.
+  2. `python3 tools/pb/verify.py --redarm web --task M1-T5a` · Pass: the new plant RED · Fail: GREEN
+- Adversarial: an attribute written once and never again reads as alive. The case reads `srStep` twice, 5 s apart, and it must have risen.
+- Handoff: <placeholder>
+
+## M1-T5b · A script that plays a life in the browser and reads it · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-T5a)
+- Status: TODO
+- Read: this file (rules + this task) + m1_contrat.md §3.1 to §3.3 + docs/agent/running.md § The web build + web/smoke.mjs + M1-T5a's handoff
+- Deliver: web/life.mjs (new) by m1_contrat.md §3.3: opens the page with a preset at Max, writes one line every 5 s to a log, stops at the ending or at `--minutes`, says GO only when an ending was read → Verify 1, 2 · its call in docs/agent/running.md → none — read by M1-V1
+- Verify: 1. `python3 tools/pb/launch.py start web && node web/life.mjs --preset giant --minutes 3 --log milestones/m1/logs/M1-T5b.life.log; python3 tools/pb/launch.py stop web` · Pass: the log's `step=` rises from line to line, and the verdict is NO-GO, `no ending in 3 min` · Fail: GO with no ending, or a step that stands. An ending inside the 3 minutes is GO, and the run is made again with `--minutes 1`.
+  2. `grep -cE "^life [0-9.]+ step=[0-9]+ time=[0-9.]+ fps=[0-9]+ stage=[a-z_]* ending=[a-z_-]+ visible=(yes|no)$" milestones/m1/logs/M1-T5b.life.log` · Pass: ≥ 12 · Fail: fewer
 - Adversarial: a hidden page may be slowed by Chrome itself, and that is not what a visitor sees. Say in the log whether the page was visible to Chrome, and on which card it drew.
 - Handoff: <placeholder>
 
-## M1-T6 · Three lives in Chrome, measured · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-T5)
+## M1-T6 · Three lives in Chrome, measured · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-T5b)
 - Status: TODO
-- Read: this file (rules + this task) + docs/agent/running.md § The web build + the log format M1-T5 left
+- Read: this file (rules + this task) + docs/agent/running.md § The web build + the log format M1-T5b left (m1_contrat.md §3.3)
 - Deliver: the lead's command for the three presets to their endings, one after the other, with its time from a 3-minute run → none — the lead's run, over 10 min [NOT RUN — for you] · reports/web_life.md: each life's ending, its wall time, frames a second early, mid-life and at the ending, beside the desktop's on the same card, and memory at the start and at the end → Verify 1 · each thing that is broken a D, each thing that is slow a flag to M1-TG3 → none — the lint reads them
 - Verify: 1. `grep -cE "^\| (Sun-like|Massive|Giant) " milestones/m1/reports/web_life.md` · Pass: 3, each with an ending or the reason it has none · Fail: fewer
 - Adversarial: a life that ends on the RTX 5090 says little about a visitor's PC. Read one life on the Quadro as well, or say it was not.
 - Handoff: <placeholder>
 
-## M1-TR1 · The sweep made short — the whole-life scopes' plants armed on short runs · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-T6)
-- Status: DEFERRED (wake: the lead's yes at M1-TP to § Resolve with the lead first, item 3)
-- Read: this file (rules + this task) + docs/agent/testing.md (the ⏱ rows) + m1_rules.md § R26 + milestones/m0/reports/test_time_1.md
-- Deliver: `conservation`, `age`, `touch`, `fit`, `squeeze`, `endings` and `stages`: each plant armed on the shortest run that turns it red — a dump and a window, or the one case it breaks — the clean arm and the scope itself unchanged → Verify 1, 2 · a plant that no short run turns red stays long, named with its time → none — the handoff
-- Verify: 1. `python3 tools/pb/verify.py --redarm --moved --eta --task M1-TR1` · Pass: under 8 h, against 41 h 52 min on 2026-12-21 · Fail: more.
-  2. for each plant made short, `python3 tools/pb/verify.py --redarm <scope> --task M1-TR1` · Pass: RED · Fail: GREEN; a run over 10 min is the lead's
+## M1-D6 · Four planted bugs no longer fit the code, and the phase's sweep would refuse them · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-T6)
+- Status: TODO
+- Blocks: M1-TR1a (`no-grav-work` is one of its eight plants)
+- Caused by: unknown — `no-grav-work` by a commit after b98a8466 (it fits there and not at a35ba1cd), the other three before b98a8466
+- Files: tests/plants/{no-grav-work,state-renorm-skip,capture-paint-ignored,capture-zoom-ignored}.patch, and the code each names: crates/sr-engine/shaders/hydro.wgsl:1273-1275, crates/sr-engine/shaders/floors.wgsl:123 and :298, crates/sr-app/src/desktop.rs:273-287 — all opened
+- Read: this file (rules + this task) + the four patches + the lines above
+- Symptom: M1-V1's sweep would end NO-GO, a stale plant being refused: the runner says `stale … its anchor occurs 0 times in the file … refused, never armed` for `conservation`'s no-grav-work, `state`'s state-renorm-skip and `capture`'s capture-paint-ignored and capture-zoom-ignored · Repro: Verify 1, which prints 9 on 2026-12-22 on linux-pc, each plant named more than once · Cause, measured: the lines round each planted change were edited since (hydro.wgsl's `face_work` calls carry more arguments; desktop.rs's `edit` takes a share). M0-D277, M0-D290 and M0-D293 saw the `capture` pair and left it
+- Deliver: the four patches re-cut on the code as it reads, each planting the same bug as before, and any other plant Verify 1 names by then → Verify 1, 2
+- Verify: 1. `python3 tools/pb/verify.py list | grep -c " · stale - "` · Pass: 0 · Fail: any other number.
+  2. `python3 tools/pb/verify.py --redarm state --task M1-D6`, then `capture` the same way · Pass: the three re-cut plants RED · Fail: GREEN, or a refusal. `no-grav-work` is armed by M1-TR1a.
+- Adversarial: a patch that lands but plants nothing, or another bug. Read each re-cut diff against the old one, removed line for removed line.
+- Handoff: <placeholder>
+
+## M1-TR1a · The sweep made short, 1 of 2 — `conservation` and `age` · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-D6)
+- Status: TODO
+- Carried flags: [M1-TB, 2026-12-22] the runner already takes a narrower run for a plant alone: its own `cmd` in tools/pb/verify.json (PLAYBOOK §A.2, «A plant's own `cmd`»), the scope's whole run kept for the healthy arm; no plant uses it yet. The healthy arm is 2 h 08 min for `conservation`, 2 h 11 min for `age` (M0-V16-r2's loop), so it runs once, before the plants, and the sweep reads that pass
+- Read: this file (rules + this task) + docs/agent/testing.md (the rows `conservation`, `age`) + m1_rules.md § R26 + milestones/m0/reports/test_time_1.md
+- Deliver: each of the eight plants of `conservation` (5) and `age` (3) armed on the shortest run that turns it red — a dump and a window, or the one case it breaks — through its own `cmd`, the scope's whole run unchanged → Verify 1, 2, 3 · a plant that no short run turns red stays long, named with its time → none — the handoff
+- Verify: 1. after the last edit, the lead's run, `python3 tools/pb/verify.py conservation age --force --task M1-TR1a` [NOT RUN — for you] ~2 h 11 min — basis: `age`, the longer of the two, took 7,832 s beside the others in M0-V16-r2's loop on linux-pc · Pass: GO, 7 and 4 cases · Fail: NO-GO, or fewer cases.
+  2. `python3 tools/pb/verify.py --redarm conservation --task M1-TR1a`, then `age` the same way · Pass: every plant RED · Fail: GREEN; an arm over 10 min is the lead's.
+  3. `python3 tools/pb/verify.py --redarm --moved --eta --task M1-TR1a | grep -E "^(conservation|age) "` · Pass: no healthy arm on either line, or no line at all, the plants proven · Fail: `the clean copy` still named
+- Pass: the eight arms of Verify 2 add up to under 2 h 20 min in logs/loop_times.jsonl, against 17 h 10 min for the same eight on 2026-12-22's estimate. Fail: more
 - Adversarial: a short run that goes red for another reason than the planted bug. The failing check must be the one the plant names.
 - Handoff: <placeholder>
 
-## M1-TV1 · UI/UX pass — the star panel, the edge and the tools · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-TR1)
+## M1-TR1b · The sweep made short, 2 of 2 — `touch`, `fit`, `squeeze`, `endings` and `stages` · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-TR1a)
+- Status: TODO
+- Carried flags: [M1-TB, 2026-12-22] `touch`, `fit` and `squeeze` have one command, so a plant narrows through its own `cmd`, as in M1-TR1a; `endings` and `stages` have cases, so a plant names its `case`, or a new short case, and a `cmd` is refused there. The healthy arms: 3 h 37 min `touch`, 2 h 18 min `fit`, 1 h 21 min `squeeze` (M0-V16-r2's loop); `stages`' own is proven
+- Read: this file (rules + this task) + M1-TR1a's handoff + docs/agent/testing.md (the rows `touch`, `fit`, `squeeze`, `endings`, `stages`) + m1_rules.md § R26
+- Deliver: each of the six plants — `edit-ignored`, `preset-wide`, `q-h-tiny`, `fate-swap`, `stage-hold-one`, `stage-hold-long` — armed on the shortest run that turns it red, the scopes' whole runs unchanged → Verify 1, 2, 3 · a plant that no short run turns red stays long, named with its time → none — the handoff · R26's last figures brought up to date in m1_rules.md → none — read by M1-V1
+- Verify: 1. after the last edit, the lead's run, `python3 tools/pb/verify.py touch fit squeeze endings stages --force --task M1-TR1b` [NOT RUN — for you] ~3 h 37 min — basis: M0-V16-r2's whole forced loop, these five side by side in it, on linux-pc · Pass: GO, 2, 3, 5, 8 and 3 cases · Fail: NO-GO, or fewer cases.
+  2. `python3 tools/pb/verify.py --redarm <scope> --task M1-TR1b`, once for each of the five · Pass: every plant RED · Fail: GREEN; an arm over 10 min is the lead's.
+  3. `python3 tools/pb/verify.py --redarm --moved --eta --task M1-TR1b | tail -2` · Pass: under 8 h, against 41 h 50 min on 2026-12-22 · Fail: more
+- Adversarial: a short run that goes red for another reason than the planted bug. The failing check must be the one the plant names.
+- Handoff: <placeholder>
+
+## M1-TV1 · UI/UX pass — the star panel, the edge and the tools · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-TR1b)
 - Status: TODO
 - Read: this file (rules + this task) + docs/agent/running.md § Captures + m1_contrat.md
-- Deliver: every state Phase 1 changed captured into images/tv1/ and looked at — a star with a second object beside it, an iron core's age line, strokes from and past each edge, one second and one tap of Heat, the neutron star at zoom 8 — each filed as a D, flagged for the lead or passed with one line → Verify 1 · a page with only the captures that need the lead's eyes, the remarks verbatim in reports/review1.md, then triaged → Verify 1
-- Verify: 1. `ls milestones/m1/images/tv1/*.png | wc -l` · Pass: ≥ 9, one for each state above, every one named in tasks/M1-TV1.md · Fail: fewer, or a capture with no verdict
+- Deliver: every state Phase 1 changed captured into images/tv1/ and looked at — a star with a second object beside it, an iron core's age line, a just-painted stroke at 5 and at 12 units of game time (its name and its age), strokes from and past each edge, one second and one tap of Heat, the neutron star at zoom 8 — each filed as a D, flagged for the lead or passed with one line → Verify 1 · a page with only the captures that need the lead's eyes, the remarks verbatim in reports/review1.md, then triaged → Verify 1
+- Verify: 1. `ls milestones/m1/images/tv1/*.png | wc -l` · Pass: ≥ 11, one for each state above, every one named in tasks/M1-TV1.md · Fail: fewer, or a capture with no verdict
 - Pass: every state captured, looked at and triaged. Fail: a state missing, or a remark not tied to a capture
 - Adversarial: the neutron star's dark cell and the core's swing move with time; one still that looks right proves nothing. Take five, spread over the life.
 - Handoff: <placeholder>
 
 ## M1-V1 · Validation — Phase 1, and what M0 left owed · **CHECK** · Opus 5.6, xhigh · switch · (AFTER M1-TV1)
 - Status: TODO
-- Carried flags: · [M0-TE-V13.1, M0-TW] owed from M0: 12 plant arms by the harness's count, plus `stage-hold-one` and `stage-hold-long`; M0's forced loop on its last tree (M0-V17-r2, never run) and `touch age` after M0-D270 — this block's sweep and forced loop discharge all four · [M0-TH-adopt-c] the v13.1 runner's 'after' durations, against M0-V16-r2's loop of 3 h 37 min and `endings`' red arm of 2 h 34 min
+- Carried flags: · [M0-TE-V13.1, M0-TW] owed from M0: 12 plant arms by the harness's count, plus `stage-hold-one` and `stage-hold-long`; M0's forced loop on its last tree (M0-V17-r2, never run) and `touch age` after M0-D270 — this block's sweep and forced loop discharge all four · [M0-TH-adopt-c] the v13.1 runner's 'after' durations, against M0-V16-r2's loop of 3 h 37 min and `endings`' red arm of 2 h 34 min · [M1-TB, 2026-12-22] the healthy runs of the seven whole-life scopes are made by the lead at M1-TR1a and M1-TR1b, touch and age after M0-D270 among them, so your sweep reads those passes and arms plants only. If one of those test files changed since, that scope runs its healthy arm again, up to 3 h 37 min for touch
 - Read: m1_contrat.md + the handoffs of M1-TE1 to M1-TV1 + the delivered files, each by the section it covers + PLAYBOOK.md §14.3 (the V template)
-- Deliver: reports/v1.md: contract against code for M1-T1 to M1-T6 and M1-D1 to M1-D3, each defect its own D → Verify 1 · the sweep, then the forced loop, both the lead's runs [NOT RUN — for you] → Verify 1, 2 · the phase's stubs, the header's budget, `rung_record.py report`'s table and `verify.py copies` → none — in the report and the lint
+- Deliver: reports/v1.md: contract against code for M1-T1 to M1-T6, M1-T8, M1-D1 to M1-D3 and M1-D6, each defect its own D → Verify 1 · the sweep, then the forced loop, both the lead's runs [NOT RUN — for you] → Verify 1, 2 · the phase's stubs, the header's budget, `rung_record.py report`'s table and `verify.py copies` → none — in the report and the lint
 - Verify: 1. `python3 tools/pb/verify.py --redarm --moved --task M1-V1` · Pass: GO and ` · 0 arms owed` · Fail: a GREEN plant, a D each.
   2. `python3 tools/pb/verify.py --all --force --phase M1-TE1 --task M1-V1` · Pass: GO, every scope present · Fail: NO-GO, a D each; R22 reads an outcome rounding moved
 - Done when: the verdict is recorded, its D's filed, the register updated, and the web build of the closed tree offered to the lead for the site (R20)
@@ -378,10 +505,12 @@ Measured on linux-pc by M0-TZ, 2026-12-21, unless a line says otherwise.
 
 ## M1-TG1 · Task generation — Phase 2: spin · **PLAN** · Opus 5.6, xhigh · switch · (AFTER the Phase 1 commit gate)
 - Status: TODO
-- Carried flags: · [M0-TB] two near-ceiling blocks of M0's first plan kept a part that had its own check, and two tuning blocks kept checks that needed the recalibration their own tuning forced: cut one notch smaller than the ceiling (milestones/m0/reports/size_pass.md §4) · [M0-R14] the order: the angular momentum ledger, spin at the drop, a Stir tool, a view and a readout that show it — off by default, the presets' endings and calibration untouched
+- Carried flags: · [M0-TB] two near-ceiling blocks of M0's first plan kept a part that had its own check, and two tuning blocks kept checks that needed the recalibration their own tuning forced: cut one notch smaller than the ceiling (milestones/m0/reports/size_pass.md §4) · [M0-R14] the order: the angular momentum ledger, spin at the drop, a Stir tool, a view and a readout that show it — off by default, the presets' endings and calibration untouched · [M1-TB, 2026-12-22] M1-TB found three blocks to cut in Phase 1 (R1, T5, TR1), each with two subjects or two kinds of file, and one order fault: M1-T2 needed a string only M1-T3 makes legal. Before you file, ask of every block: does it use a string, a scope or an attribute that a later block adds? And a time bar must count the healthy arm too: M1-TR1's «under 8 h» left out 11 h 30 min of them (reports/size_pass.md § Splits)
 - Read: this file (rules + Phases 1 to 3) + m1_rules.md § R25 + reports/{stop_or_go,spin_disk,size_pass}.md
-- Deliver: PLAYBOOK §2.2's TG for Phase 2 alone: its contract clauses in m1_contrat.md, its blocks sized to §2.1, its TV, and a closing V that reads R25's limits on the real build → Verify 1
-- Verify: 1. `python3 tools/pb/plan.py lint --plan milestones/m1/m1_implementation_plan.md` · Pass: GO · Fail: NO-GO
+- Deliver: first act, R25's end date written: this block's start day plus 10 → Verify 2 · PLAYBOOK §2.2's TG for Phase 2 alone: its contract clauses in m1_contrat.md, its blocks sized to §2.1, its TV, and a closing V that reads R25's four limits on the real build before its sweep → Verify 1 · every block's `Read:` names m1_rules.md § R25, and the first BUILD block keeps the base binary → Verify 3 · the blocks of Phases 2 and 3 counted against the days left, and where they do not fit the lead is told before anything is built → none — the lead's word
+- Verify: 1. `python3 tools/pb/plan.py lint --plan milestones/m1/m1_implementation_plan.md` · Pass: GO · Fail: NO-GO.
+  2. `grep -cE "^- \*\*End date:\*\* 20[0-9]{2}-[0-9]{2}-[0-9]{2}" milestones/m1/m1_rules.md` · Pass: 1, ten days after this block's start stamp · Fail: 0, or another date.
+  3. `sed -n '/^# Phase 2 /,/^# Phase 3 /p' milestones/m1/m1_implementation_plan.md | grep -E "^- Read:" | grep -vc "R25"` · Pass: 0 · Fail: any block that does not read R25
 - Adversarial: spin that changes a preset's ending without the player asking for it.
 - Handoff: <placeholder>
 
@@ -390,17 +519,18 @@ Measured on linux-pc by M0-TZ, 2026-12-21, unless a line says otherwise.
 ## M1-TG2 · Task generation — Phase 3: the glowing disk and the bent light · **PLAN** · Opus 5.6, xhigh · switch · (AFTER M1-TG1's phase)
 - Status: TODO
 - Read: this file (rules + Phases 2 and 3) + m1_rules.md § R25 + reports/{stop_or_go,spin_disk,hole_look}.md
-- Deliver: PLAYBOOK §2.2's TG for Phase 3 alone: the friction law with its oracle (R8), its heat in the ledger, the look the lead picked, their TV, and a closing V that reads R25's limits → Verify 1
-- Verify: 1. `python3 tools/pb/plan.py lint --plan milestones/m1/m1_implementation_plan.md` · Pass: GO · Fail: NO-GO
+- Deliver: PLAYBOOK §2.2's TG for Phase 3 alone: the friction law with its oracle (R8), its heat in the ledger, the look the lead picked, their TV, and a closing V that reads R25's four limits before its sweep, the +10 % over both phases together → Verify 1 · every block's `Read:` names m1_rules.md § R25 → Verify 2 · the blocks counted against the days left to R25's end date, and where they do not fit the lead is told before anything is built → none — the lead's word
+- Verify: 1. `python3 tools/pb/plan.py lint --plan milestones/m1/m1_implementation_plan.md` · Pass: GO · Fail: NO-GO.
+  2. `sed -n '/^# Phase 3 /,/^# Phase 4 /p' milestones/m1/m1_implementation_plan.md | grep -E "^- Read:" | grep -vc "R25"` · Pass: 0 · Fail: any block that does not read R25
 - Adversarial: a glow painted on rather than earned. The disk's colour comes from the friction's heat, or the block says it is drawing.
 - Handoff: <placeholder>
 
 # Phase 4 — speed and the browser
 
-## M1-TG3 · Task generation — Phase 4: speed and the browser · **PLAN** · Opus 5.6, xhigh · switch · (AFTER M1-TG2's phase, or M1-V1's gate on a stop)
+## M1-TG3 · Task generation — Phase 4: speed and the browser · **PLAN** · Opus 5.6, xhigh · switch · (AFTER M1-TG2's phase, or a stop by R25 whenever it falls)
 - Status: TODO
 - Read: this file (rules + Phases 1 and 4) + reports/{speed,web_life}.md + m1_rules.md § R20, § R26
-- Deliver: PLAYBOOK §2.2's TG for Phase 4 alone: one block for each lever that changes nothing in the physics, the best first, then the browser's faults, then each lever that changes the physics put to the lead with its gain, before its block → Verify 1
+- Deliver: PLAYBOOK §2.2's TG for Phase 4 alone: after a stop, R25's removal D first, if one was filed, then one block for each lever that changes nothing in the physics, the best first, then the browser's faults, then each lever that changes the physics put to the lead with its gain, before its block → Verify 1
 - Verify: 1. `python3 tools/pb/plan.py lint --plan milestones/m1/m1_implementation_plan.md` · Pass: GO · Fail: NO-GO
 - Adversarial: a gain measured on the RTX 5090 alone. The lead's target is a mid-range card: the Quadro decides.
 - Handoff: <placeholder>
@@ -437,9 +567,11 @@ Measured on linux-pc by M0-TZ, 2026-12-21, unless a line says otherwise.
 
 ## M1-T7 · Documentation — the tracker and the docs aligned with what shipped · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-TW)
 - Status: TODO
+- Carried flags: [M1-TP, 2026-12-22] docs/agent/readouts.md:235 names milestones/m0/logs/loop_times.jsonl; the harness writes M1's since M1-TE1 (its finding, not acted on)
 - Read: this file (rules + this task + the handoffs since M1-TE1) + docs/agent/ + milestones.md
-- Deliver: docs/agent/ and milestones.md say what M1 shipped, every name in them found in the code → Verify 1
-- Verify: 1. `python3 tools/pb/verify.py plan_lint strings --task M1-T7` · Pass: GO · Fail: NO-GO
+- Deliver: milestones.md's M1 row and worklist say what M1 shipped and what the walk found → Verify 1 · each of the six docs/agent pages re-read against the code it describes, one table row a page in tasks/M1-T7.md: the page, the code files opened, the names not found, what was fixed → Verify 2
+- Verify: 1. `grep -nE "^\| M1 \|.*DONE 20[0-9]{2}-" milestones.md` · Pass: the row reads the walk's verdict and its date · Fail: no line.
+  2. `grep -cE "^\| (architecture|physics|readouts|running|testing|time_control)\.md \|.*(crates|tests|web|tools)/" milestones/m1/tasks/M1-T7.md` · Pass: 6 · Fail: fewer, a page nobody checked
 - Adversarial: a page that describes the plan instead of the code. Grep each name it gives.
 - Handoff: <placeholder>
 

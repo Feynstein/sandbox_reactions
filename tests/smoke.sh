@@ -88,7 +88,7 @@ for name, (x, y) in {"centre": (cx, cy), "top-left cell": (x0, y0), "bottom-righ
 if running(cx, cy) == BG:
     sys.exit(f"running world: the centre ({cx}, {cy}) is bg.space: the star is not drawn")
 text = open(f"{d}/stdout.txt", encoding="utf-8").read()
-m = re.search(r"^SR-CAPTURE-STATUS running .* · (\d+) fps · (\d+) steps per frame · (\d+) × (\d+) cells$", text, re.M)
+m = re.search(r"^SR-CAPTURE-STATUS running .* · (\d+) fps · (\d+) steps? per frame · (\d+) × (\d+) cells$", text, re.M)
 if not m: sys.exit("no `SR-CAPTURE-STATUS running` line in status.line's shape")
 fps, steps, cw, ch = map(int, m.groups())
 if steps < 1: sys.exit(f"status.line reads {steps} steps per frame, expected > 0")

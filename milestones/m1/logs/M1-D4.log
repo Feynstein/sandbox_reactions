@@ -1,0 +1,29 @@
+M1-D4 · laserax-ai · 2026-12-22T10:41:25-05:00
+--- Verify 1
+exit 0
+--- adversarial (the script lines that judge the status line, on synthetic text)
+'1 step per frame': passes (expected pass)
+'2 steps per frame': passes (expected pass)
+'0 steps per frame': fails (expected fail)
+'0 step per frame': fails (expected fail)
+'steps per frame': fails (expected fail)
+'per frame': fails (expected fail)
+exit 0
+--- Verify 2
+progress: still running desktop[world] · elapsed 30 s · ETA ~29 s — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: scope desktop GO 54 s wall · 1/1 scopes · elapsed 55 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+desktop   1/0/0          54 s  GO
+logs: milestones/m1/logs/M1-D4.<scope>.log · record: loop_times.jsonl · tree e52800054619+446237a3f346
+verify: 1 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 54 s · mode case · PARTIAL, not the loop (--case world) · jobs 8 · box laserax-ai · python 3.12.3 · load 56.09->71.06
+=== GO ===
+progress: still running desktop[race] +1 · elapsed 30 s · ETA ~26 s — thin basis: as long again as the time so far for the 2 unit(s) running past their estimate
+progress: scope desktop GO 33 s wall · 1/1 scopes · elapsed 36 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+desktop   5/0/0         1 min  GO (1 case(s) already GO on these bytes — not re-run)
+logs: milestones/m1/logs/M1-D4.<scope>.log · record: loop_times.jsonl · tree e52800054619+b5f4c42ecdfc
+anchor: 167 path×scope entries moved by this run
+anchor: 494 paths checked · 20247 skipped (4 classes) · 2 never checked · 61 stale · 1 unclassified · 0 owed · 557 covered of 20805 visible
+uncommitted: 12 path(s) not committed (9 changed, 3 untracked)
+left to the V: boot (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: plan_lint (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+verify: 5 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 12 arms owed · 0 NOT RUN · 0 not impacted · 33 s + loop 1.45 s · mode claim · jobs 8 · box laserax-ai · python 3.12.3 · load 74.96->87.86 · base: M1-D4's start 2026-12-22T10:41:07-05:00
+=== GO ===

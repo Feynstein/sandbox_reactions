@@ -1,0 +1,6 @@
+== 2026-12-22T11:26:52-05:00 plan_lint · task M1-TP · box laserax-ai :: {python} tools/pb/plan.py lint --plan milestones/m1/m1_implementation_plan.md
+-- plan_lint · exit=0 · 0.11 s
+lint: checks=97 failed=0 warnings=1 · blocks=30 · flow_rows=30 · verify_fences=0 · history=0 · flow=per-task · header=159/600 · pipeline=9/60 · budgets=Rules · plan=499/4000 · ladder=8 rungs
+WARN: a line in 3 blocks (M1-TJ1 · M1-TG1 · M1-TG2): '- Verify: 1. `python3 tools/pb/plan.py lint --plan milestones/m1/m1_impl...' - state it once in Rules and cite it
+=== GO ===
+

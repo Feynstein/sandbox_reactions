@@ -52,24 +52,38 @@ anything irreversible is still asked every time (PLAYBOOK §13 OPT-C). Grants bu
 - **Both Linux boxes, one route each:** a check `laserax-ai-server` cannot run (`toolchain`, `desktop`, `web`, `capture`,
   `measure_ui`) runs on linux-pc.
 
-## R25 · Stop or go on spin and the black hole (the lead, 2026-12-21, at M0-TZ)
+## R25 · Stop or go on spin and the black hole (the lead, 2026-12-21, at M0-TZ; the limits ruled 2026-12-22, at M1-TP)
 - The lead: "I'd like to try the spin and black hole pi if it degrades performance or takes too long to build, we quickly move to
   everyday chemistry stuff."
-- **The limits — proposed by M0-TZ, not yet the lead's; M1-TP asks.**
+- **The limits — the lead's**, «The four proposed limits (Recommended)»:
 
 | Limit | Stop when | Read on |
 |---|---|---|
-| A step, with spin and friction on | more than +10 % | the Giant's dump with its black hole, 3 runs of 200 steps, medians, RTX 5090 and Quadro RTX 4000 |
-| A step, in a world where nothing spins | more than +2 % | the Sun-like mid-life dump, the same way |
-| Drawing the hole's look | more than +1 ms a frame | Quadro RTX 4000 |
-| Build time | not on screen 10 days after M1-TJ1's go | the plan's status stamps |
+| A step, with spin and friction on | more than +10 % | the Giant with its black hole, build/d276/giant2/dumps/s_8700.bin, on the RTX 5090 and the Quadro RTX 4000 |
+| A step, in a world where nothing spins | more than +2 % | the Sun-like mid-life, build/m0-t124/life/dumps/s_68417.bin, on the same two cards |
+| Drawing the hole's look | more than +1 ms a frame | the Quadro RTX 4000 |
+| Build time | not on screen 10 days after Phase 2's first task starts | the end date below |
 
-- **Why 10 days.** M0 closed about 7 blocks a day (550 blocks, 2026-10-08 to 2026-12-21), so 10 days is about 70 blocks, fixes
-  included, against the 12 or so builds M0-R14's list implies. A thin basis: M0-R14 counted jets, not this look.
-- **When it is read:** at M1-TJ1 from the research's numbers, then at each phase-closing V of Phases 2 and 3 on the real build.
-- **What a stop does.** The lead's words already give it, so no new ruling is needed: the block that reads a limit over says so to
-  the lead in the same turn, marks the black hole blocks left N/A with this rule as the reason, and the plan goes on at Phase 4. No
-  "make it faster first" block is filed. What was built stays only if it is off by default and costs nothing; else it is taken out.
+- **End date:** not set. M1-TG1 writes it here as its first act: the day of its own `started` stamp plus 10 calendar days («At its
+  first own task (Recommended)»). Once written it never moves: not for a D, a long run, a blocked task or a day off.
+- **On screen** means: the glowing disk round the Giant's black hole, in the look picked at M1-TJ1, in the game's own window, in a
+  capture the lead has seen.
+- **Against what.** The +10 % counts spin and friction together, once over Phases 2 and 3: both on against both off, same build, same
+  dump. The +2 % is the new build with both off against the build Phase 2 started from, whose binary Phase 2's first BUILD block
+  keeps in `build/r25/` before its first edit.
+- **How.** `headless --scene preset:<giant|sun> --load-dump <dump> --steps 200 --timing --adapter "<card>"`, 3 runs each way, taken in
+  turn, `step_ms_mean`'s medians. At M1-TP three runs of one build spread by up to 1.8 %, the first run the slow one; the medians hold.
+- **Before any spin** (M1-TP, 2026-12-22, linux-pc): the Giant 18.2 ms a step on the RTX 5090 and 131 ms on the Quadro, the Sun-like
+  2.68 and 6.46 ms. So +10 % is 1.8 and 13 ms, and +2 % is 0.05 and 0.13 ms.
+- **Who reads it, and when.** M1-TJ1, from the research's numbers. Then every block of Phases 2 and 3, before its first edit: today's
+  date against the end date, and the last figures on record against the limits. Then each phase-closing V of those phases, all four on
+  the real build, **before its sweep**.
+- **What a stop does.** The block that reads a limit over says so to the lead in the same turn and marks every black hole block left
+  N/A by this rule; any block type may write those marks. It files one D at the head of Phase 4 that takes out what was built, unless
+  that is off by default and costs nothing. No "make it faster first" block is filed. The plan goes on: Phase 1 to its end if
+  it is still open, then M1-TG3, «Speed and browser, then chemistry (Recommended)» (the lead, 2026-12-22), then M2.
+- **Why 10 days.** M0 closed 7.2 blocks a day (543 in 75 days), so 10 days is about 70 blocks, fixes included, against the 12 or so
+  builds M0-R14's list implies. A thin basis: M0-R14 counted jets, not this look.
 - **Spin changes how stars end** (M0-R14), so spin is off by default and the three presets keep their endings and their calibration.
 
 ## R26 · ⏱ runs and the loop's budget (M0-TZ, 2026-12-21; cheap to reverse)
