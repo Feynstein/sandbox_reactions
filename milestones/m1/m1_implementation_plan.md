@@ -127,8 +127,10 @@ Measured on linux-pc by M0-TZ, 2026-12-21, unless a line says otherwise.
   `sleep 2`) · `review_page.py` and `capture_web.mjs` (the TV and TW blocks).
 
 ### Hazards (dated, root-caused — carried forward by TZ until retired with a reason)
-- 2026-12-21 · **The disk is 96 % full: 44 GB free of 937.** `build/` holds 168 GB, 75 GB of it in d286 and d287, runs of closed
-  tasks. Read the free space before a big build or a run that dumps; deleting is the lead's word.
+- 2026-12-21 · **The disk fills with runs: 77 % full, 211 GB free of 937**, 96 % before the lead had M0's run outputs and scratch copies
+  deleted that day (`build/` 168 GB → 5.5 GB). M0's records name dumps that are gone: their scripts, logs and tables stay, the few dumps M1
+  starts from too (M1-R1's and M1-D3's flags). `build/target/debug` went as well, so the first test run compiles it again. Read the
+  free space before a run that dumps; deleting is the lead's word.
 - 2026-12-21 · **A change to assets/physics.json makes the calibration stale**, and the engine then refuses to start. The file's hash is
   over the whole of elements, reactions and physics, so even a tool's strength counts. Recalibrating is hours, the lead's.
 - 2026-12-21 · **The browser's canvas reads back blank** in a hidden Chrome (`page.screenshot`, `drawImage`): a capture cannot tell a
@@ -152,7 +154,7 @@ Measured on linux-pc by M0-TZ, 2026-12-21, unless a line says otherwise.
 - Outstanding commit gates: M0's close and this plan (M0-TZ, 2026-12-21)
 - Carryover: none
 - Awaiting lead: linux-pc desk run, from M0: `build/target/release/sandbox-reactions --adapter "Quadro RTX 4000" --measure-ui 600`, then a rebuild · one notch of a
-  real mouse wheel zooms by one step (5 s) · which run folders of `build/` may be deleted ·
+  real mouse wheel zooms by one step (5 s) ·
   M0-D283's leftovers, refused to the agent: tests/plants/hll-species-upwinded.patch (untracked, unused) and `~/.cache/sandbox-reactions/dumps/m0-d283_*`
 - Model ratings: 2026-12-21 by M0-TZ, by type alone (the three D blocks: cause not measured) — M1-TB rates the rest
 
@@ -200,6 +202,7 @@ Measured on linux-pc by M0-TZ, 2026-12-21, unless a line says otherwise.
 
 ## M1-R1 · Spin and the friction disk — what they take in this engine, and what they cost · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-TB)
 - Status: TODO
+- Carried flags: [M0-TZ, 2026-12-21] star states kept for M1 when M0's runs were deleted (each a .bin with its .observers.json; for M1-R1, R2, R3): the Giant with its black hole, build/d276/giant2/dumps/s_8700 (young, 2026-12-21) and build/td/giant/dumps/s_25416 (old, 2026-12-10, before M0-D285's gas flow); the Sun-like early and mid-life, build/m0-t124/life/dumps/s_5000 and s_68417; the ends of the Massive and the Sun-like, build/td/{massive,sun}/dumps; the Massive before its fall, build/d285/massive/dumps/s_20000
 - Ask (verbatim): the lead, 2026-10-15: "in M1 id like to maybe try and do the light bending effect of a black hole and the light emission from friction in the accretion disk. Lets see if we can reproduce the kind of look there is in the movie "interstellar". Gravity lensing and all. ahh. its true that we're not in 3D... hum maybe we could only do the friction in the accretion disk or something... lets tell TZ about that so that he can write R tasks so we can figure out what well do." — then, on the friction heat: "alright lets tell TZ I want that after a research task" — 2026-12-21: "I'd like to try the spin and black hole pi if it degrades performance or takes too long to build, we quickly move to everyday chemistry stuff."
 - Read: this file (rules + this task) + milestones/m0/reports/rotation_jets.md + milestones/m0/m0_contrat.md §1.4.1, §2.3, §2.6, §2.9 + docs/agent/physics.md § Gas flow and § Sinks + milestones/m0/tasks/M0-R14_probe/
 - Deliver: reports/spin_disk.md, from runs of ≤ 10 min each in a scratch copy, no product code changed → Verify 1: **Measured** — gas set turning round the Giant's black hole: does a disk last, how many cells wide, how fast it drains or heats with no friction law at all, and the step's cost today on the RTX 5090 and the Quadro, on R25's dumps → Verify 2. **Candidates** — a friction law for a thin sheet (constant or α), solved explicitly with its limit on Δt or implicitly beside P5, then the angular momentum ledger, spin at the drop, a Stir tool and a view that shows motion, from M0-R14's S1 to S5. **Cost** — each candidate in ms a step and in blocks, read against R25 → Verify 2
@@ -297,6 +300,7 @@ Measured on linux-pc by M0-TZ, 2026-12-21, unless a line says otherwise.
 
 ## M1-D3 · One dark cell on the neutron star, a different one each time · **BUILD** · Opus 5.6, high · switch · (AFTER M1-D2)
 - Status: TODO
+- Carried flags: [M0-TZ, 2026-12-21] tasks/M0-D292.md and M0-D296.md name build/d287, deleted on the lead's word. The one dump they start from is kept: build/kept_d286_d287/d287/dumps/s_23700.bin, with its observers file; M0-D296's life from there, every 100 steps, is in build/d296/gpu/life28400/dumps
 - Ask (verbatim): the lead, 2026-12-21, at M0-TW's walk 6: «Send to M1 (Recommended)»
 - Blocks: nothing
 - Caused by: unknown

@@ -33,7 +33,8 @@ The order of M2 to M6 is the lead's pick of 2026-12-21; which idea waits where: 
 6. Done 2026-12-21 — the commit gate: M0's work since 2026-12-17 pushed as a35ba1cd, on the lead's word (« commit and
    push for me »). Plant arms still owed: 12 by the harness's count, plus stage-hold-one and stage-hold-long.
 7. **Owed to you** — M1's Pipeline state, « Awaiting lead »: the linux-pc desk run (`--measure-ui 600`), one notch of a real mouse
-   wheel, and what may be deleted: the disk is 96 % full, with 168 GB in `build/`. The Windows checks are dropped until Steam (your
+   wheel, and M0-D283's two small leftovers to delete. The disk is 77 % full since you had M0's old
+   run outputs and scratch copies deleted (2026-12-21); `build/` holds 5.5 GB. The Windows checks are dropped until Steam (your
    « Pause it until Steam », 2026-12-21); M0's long runs move to M1-V1.
 8. **Two small git leftovers**, yours or on your word: `.gitattributes` lacks a `*.cmd text eol=crlf` line, and ten files of
    `.pb-backup/` are tracked although the folder is ignored (`git rm --cached`).
