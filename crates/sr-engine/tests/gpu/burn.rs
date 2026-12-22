@@ -532,7 +532,8 @@ mod cell {
     /// N_Fe in closed form (§0.5 [M0-R10], M0-D86): the iron block (pure Fe, Σ 400, T 1 — the cell drops to T_floor at once,
     /// where the sub-cycles' burn_dt spent MAX_ATTEMPTS, M0-R10 M1), every record enabled, over 20 steps of Δt 5.87 × 10⁻³:
     /// X_n within 10⁻⁹ of the marched law at each step and no sub-step taken; Fe → n mass for mass, ΣX = 1, X ≥ 0; the heat
-    /// booked in N alone is q ΔX_n Σ (q = −1.14 Q_H) with ΔX_n within 10⁻¹² and E gains it; the latch set. The same law on both sides of
+    /// booked in N alone is q ΔX_n Σ (q = −1.14 Q_H) with ΔX_n within 10⁻¹² — since [M0-D281] at most the cell's E, the heat
+    /// drawn down to the hold's band, 0 with the cold pressure off — and E gains it; the latch set. The same law on both sides of
     /// the limit b = Σ_N/Σ against a_Y (He 0.8 + Fe 0.2: a_Y = 0.4 = b at Σ 400, the kΔt branch; Σ 390 where the gate closes
     /// first, Σ 410 where the iron runs out first). After 10⁶ t.u. a gate-limited cell sits at Y_eΣ ≤ Σ_N (X_n = 1 − Σ_N/(y_Fe Σ)
     /// within 10⁻¹²) and an iron-limited one holds no iron: a second pass sets no latch and leaves either bit for bit.
@@ -571,9 +572,11 @@ mod cell {
                 let dn = xn - n0;
                 assert!(((fe0 - fe) - dn).abs() <= 1e-15, "{label}, step {step}: Fe lost {}, n gained {dn}", fe0 - fe);
                 assert!((sum_x(&st, 0) - 1.0).abs() <= 1e-12 && (0..NS).all(|s| st.get(4 + s, 0) >= 0.0), "{label}, step {step}: ΣX = {}", sum_x(&st, 0));
-                let (booked, want) = (pass.nuclear_total(n_group), q * dn * sigma);
+                // [M0-D281] the heat drawn down to the hold's band and no further: with the cold pressure off the band is 0, so the
+                // booking is q ΔX_n Σ where E (the cell's thermal energy) covers it, else −E — the iron block at T 1 books its E.
+                let (booked, want) = (pass.nuclear_total(n_group), (q * dn * sigma).max(-e0.max(0.0)));
                 // Graded in ΔX_n's own unit: the planes resolve ΔX_n to ~10⁻¹⁷, ~10⁻¹² of a late step's.
-                assert!((booked - want).abs() <= 1e-12 * (q * sigma).abs(), "{label}, step {step}: booked {booked}, q ΔX_n Σ {want}");
+                assert!((booked - want).abs() <= 1e-12 * (q * sigma).abs(), "{label}, step {step}: booked {booked}, max(q ΔX_n Σ, −E) {want}");
                 assert!((0..N_GROUPS).filter(|&g| g != n_group).all(|g| pass.nuclear_total(g) == 0.0), "{label}: another group booked");
                 assert!(((st.get(3, 0) - e0) - booked).abs() <= 1e-12 * (q * sigma).abs(), "{label}, step {step}: E gained {}, booked {booked}", st.get(3, 0) - e0);
             }
@@ -955,7 +958,8 @@ mod cell {
     /// N_Fe in closed form on the GPU (§0.5 [M0-R10], M0-D87): `n_fe_steps_in_closed_form`'s four cells, every record
     /// enabled, 20 passes of Δt 5.87 × 10⁻³ in f32 — X_n within 10⁻⁶ of the marched law and of the twin stepped beside it
     /// (G-REF) at each pass, no sub-step and no cell unfinished, Fe → n mass for mass and ΣX = 1 within 10⁻⁶, the heat booked
-    /// in N alone q ΔX_n Σ with ΔX_n within 10⁻⁶. The heat takes T to the floor in the first pass and P8 raises E there (M0-R5's
+    /// in N alone q ΔX_n Σ with ΔX_n within 10⁻⁶, at most the pass's E ([M0-D281]: drawn down to the band, 0 with the cold
+    /// pressure off). The heat takes T to the floor in the first pass and P8 raises E there (M0-R5's
     /// M4), so E is graded as T = T_floor, not as E plus the booking. After 10⁶ t.u. a gate-limited cell sits at the gate (X_n
     /// within 10⁻⁶ of 1 − Σ_N/(y_Fe Σ), Y_eΣ ≤ Σ_N as f32 resolves it) and an iron-limited one holds no iron; a second pass
     /// there takes no sub-step and moves nothing.
@@ -1003,7 +1007,9 @@ mod cell {
                 let pass = rig::booked(r.nuclear());
                 let booked = pass.nuclear_total(n_group) - booked_before;
                 booked_before = pass.nuclear_total(n_group);
-                assert!((booked - q * dn * sigma).abs() <= 1e-6 * (q * sigma).abs(), "{label}, step {step}: booked {booked}, q ΔX_n Σ {}", q * dn * sigma);
+                // [M0-D281] down to the band (0 with the cold pressure off) and no further: E before the pass is P8's T_floor.
+                let want = (q * dn * sigma).max(-prev.get(3, 0).max(0.0));
+                assert!((booked - want).abs() <= 1e-6 * (q * sigma).abs(), "{label}, step {step}: booked {booked}, max(q ΔX_n Σ, −E) {want}");
                 assert!((0..N_GROUPS).filter(|&g| g != n_group).all(|g| pass.nuclear_total(g) == 0.0), "{label}: another group booked");
                 assert!((temp(&now, 0) - t_floor).abs() <= 1e-5 * t_floor, "{label}, step {step}: T {} (the heat not taken)", temp(&now, 0));
                 prev = now;
@@ -1029,6 +1035,107 @@ mod cell {
             let again = r.pass(1.0);
             assert_eq!(again.substeps, 0, "{label}: a second pass sub-cycled");
             assert_eq!(r.planes().planes, st.planes, "{label}: a second pass on the limit moved the cell");
+        }
+    }
+
+    /// [M0-D281]'s cell: pure iron past N_Fe's gate (Σ 400, Y_eΣ 185.7 > Σ_N), the shipped constants with the cold pressure
+    /// on, at rest, every record enabled — at T_floor and at twice the hold's band (ε_th = 2 η_hold ε_cold).
+    fn band_cell(physics: &Physics, at_band: Option<f64>) -> State {
+        let eos = sr_physics::eos::Eos::from_physics(physics).unwrap();
+        let (sigma, x) = (400.0, x_of(&[("Fe", 1.0)]));
+        let cold = eos.eps_cold(sigma, elements().composition(&x).y_e, 0.0);
+        let eps_th = at_band.map_or(physics.get("t_floor").unwrap() * inv_mu(&x), |k| k * physics.get("eta_hold").unwrap() * cold);
+        let mut planes = vec![0.0; 4 + NS];
+        planes[0] = sigma;
+        planes[3] = sigma * (eps_th + cold);
+        planes[4..].copy_from_slice(&x);
+        State::new(1, 1, planes)
+    }
+
+    /// (ε_th, ε_cold) per unit mass of cell 0, at rest.
+    fn eps_of(physics: &Physics, st: &State) -> (f64, f64) {
+        let eos = sr_physics::eos::Eos::from_physics(physics).unwrap();
+        let x: [f64; NS] = std::array::from_fn(|s| st.get(4 + s, 0));
+        let cold = eos.eps_cold(st.get(0, 0), elements().composition(&x).y_e, x[elements().index_of("n").unwrap()]);
+        (st.get(3, 0) / st.get(0, 0) - cold, cold)
+    }
+
+    /// N_Fe draws its heat down to the hold's band and no further (§1.6.2's N_Fe row [M0-D281], §0.5 [M0-D281]): `band_cell`
+    /// at twice the band and at T_floor, one pass of Δt 5.87 × 10⁻³ on the twin. The mass converted is today's — X_n bit for bit
+    /// the pinned twin's, whose heat is booked whole —; the heat booked in N is Σ max(q ΔX_n, −max(ε_th' − η_hold ε_cold', 0)),
+    /// ε_th' = E/Σ − ε_cold' (ε_cold' of the converted fractions), and E gains it. Each cell's whole draw (−2.6 × 10⁵) would pass
+    /// the band, so each ends on it (ε_th = η_hold ε_cold' within 10⁻¹²): the converted fractions' cold energy sits ≈ 85 per unit
+    /// mass under the iron's, so even the cell at T_floor has room above the band (measured: ε_th' 85.2 over a band of 70.8). A
+    /// cell whose ε_th' is under the band would draw nothing and keep its E bit for bit (the arm kept for that reading).
+    #[test]
+    fn n_fe_draws_down_to_the_hold_band() {
+        let physics = Physics::shipped().unwrap();
+        let all = Reactions::shipped(&elements(), &physics).unwrap();
+        let (free, pinned) = (react(&physics, &all, false), react(&physics, &all, true));
+        let (eta, q, dt) = (physics.get("eta_hold").unwrap(), -1.14 * Q_H, 5.87e-3);
+        let n_group = GROUPS.iter().position(|g| *g == "N").unwrap();
+        for (label, at_band) in [("2× the band", Some(2.0)), ("T_floor", None)] {
+            let start = band_cell(&physics, at_band);
+            let (mut st, mut pin_st) = (start.clone(), start.clone());
+            let (e0, (eps0, cold0)) = (st.get(3, 0), eps_of(&physics, &start));
+            let pass = free.step(&mut st, dt);
+            pinned.step(&mut pin_st, dt);
+            let dn = frac(&st, "n", 0);
+            assert!(dn > 1e-3, "{label}: N_Fe converted {dn}: the case grades nothing");
+            assert_eq!(dn.to_bits(), frac(&pin_st, "n", 0).to_bits(), "{label}: X_n {dn}, today's (pinned, heat whole) {}", frac(&pin_st, "n", 0));
+            let (eps1, cold1) = eps_of(&physics, &st);
+            let eps_conv = e0 / 400.0 - cold1;
+            let room = (eps_conv - eta * cold1).max(0.0);
+            let want = 400.0 * (q * dn).max(-room);
+            let booked = pass.nuclear_total(n_group);
+            println!(
+                "SR-NFE-BAND {label}: ε_th {eps0:.6} → {eps1:.6} (band before {:.6}, after {:.6}), ε_cold {cold0:.3} → {cold1:.3}, ΔX_n {dn:.6}, whole draw {:.3}, booked {booked:.6} (want {want:.6})",
+                eta * cold0,
+                eta * cold1,
+                400.0 * q * dn
+            );
+            assert!((booked - want).abs() <= 1e-12 * (400.0 * q).abs(), "{label}: booked {booked}, Σ max(q ΔX_n, −room) {want}");
+            assert!((0..N_GROUPS).filter(|&g| g != n_group).all(|g| pass.nuclear_total(g) == 0.0), "{label}: another group booked");
+            assert!(((st.get(3, 0) - e0) - booked).abs() <= 1e-12 * (400.0 * q).abs(), "{label}: E gained {}, booked {booked}", st.get(3, 0) - e0);
+            if room > 0.0 {
+                assert!(400.0 * q * dn < -400.0 * room, "{label}: the whole draw {} does not reach the band: the case grades nothing", 400.0 * q * dn);
+                assert!((eps1 - eta * cold1).abs() <= 1e-12 * cold1, "{label}: ε_th {eps1}, the band η_hold ε_cold {}", eta * cold1);
+            } else {
+                assert_eq!((booked, st.get(3, 0).to_bits()), (0.0, e0.to_bits()), "{label}: a cell under the band drew {booked}");
+            }
+            assert!(room > 0.0, "{label}: no room above the band: the case grades nothing");
+        }
+    }
+
+    /// `n_fe_draws_down_to_the_hold_band` on the GPU (react.wgsl's EXACT record, [M0-D281]): the same two cells in f32, one
+    /// pass (P6 alone, then P8) — X_n within 10⁻⁶ of the twin's, the heat booked in N within 10⁻⁵ of the twin's whole-draw
+    /// scale of it, ε_th within 10⁻⁴ ε_cold of the twin's and of the band η_hold ε_cold of the GPU's own converted fractions
+    /// (f32's cold table: measured 1.2 × 10⁻³ against 0.07).
+    #[test]
+    fn gpu_n_fe_draws_down_to_the_hold_band() {
+        let gpu = super::super::device();
+        let physics = Physics::shipped().unwrap();
+        let all = Reactions::shipped(&elements(), &physics).unwrap();
+        let twin = react(&physics, &all, false);
+        let (eta, q, dt) = (physics.get("eta_hold").unwrap(), -1.14 * Q_H, 5.87e-3);
+        let n_group = GROUPS.iter().position(|g| *g == "N").unwrap();
+        for (label, at_band) in [("2× the band", Some(2.0)), ("T_floor", None)] {
+            let mut st = band_cell(&physics, at_band);
+            let r = rig::OnGpu::new(&gpu, &physics, &all, false, &st);
+            let report = r.pass(dt);
+            let tp = twin.step(&mut st, dt);
+            let now = r.planes();
+            assert_eq!((report.substeps, report.unfinished), (0, 0), "{label}: N_Fe sub-cycled on the GPU");
+            let (xn, xn_twin) = (frac(&now, "n", 0), frac(&st, "n", 0));
+            assert!((xn - xn_twin).abs() <= 1e-6, "{label}: GPU X_n {xn}, the twin's {xn_twin}");
+            let (booked, booked_twin) = (rig::booked(r.nuclear()).nuclear_total(n_group), tp.nuclear_total(n_group));
+            let scale = (400.0 * q * xn_twin).abs();
+            let (eps, (eps_twin, cold_twin)) = (eps_of(&physics, &now).0, eps_of(&physics, &st));
+            println!("SR-NFE-BAND GPU {label}: X_n {xn:.7} (twin {xn_twin:.7}), booked {booked:.4} (twin {booked_twin:.4}), ε_th {eps:.5} (twin {eps_twin:.5}, band {:.5})", eta * cold_twin);
+            assert!((booked - booked_twin).abs() <= 1e-5 * scale, "{label}: GPU booked {booked}, the twin's {booked_twin}");
+            assert!((eps - eps_twin).abs() <= 1e-4 * cold_twin, "{label}: GPU ε_th {eps}, the twin's {eps_twin}");
+            let (_, cold) = eps_of(&physics, &now);
+            assert!((eps - eta * cold).abs() <= 1e-4 * cold, "{label}: GPU ε_th {eps}, its band η_hold ε_cold {}", eta * cold);
         }
     }
 }

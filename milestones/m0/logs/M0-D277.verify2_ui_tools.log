@@ -1,0 +1,8 @@
+progress: still running redarm ui_tools: [3/3] · elapsed 30 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+progress: campaign ui_tools 3/3 plants · RED 3 · GREEN 0 · ERROR 0 · 30 s
+ui_tools · clean: proven by M0-D277 2026-12-21T11:41:58-05:00 (fingerprint 6e7414a8807b) · a copy passed for M0-D262 2026-12-14T00:18:49-05:00
+ui_tools · plant tools-lists-neutron · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-hold-per-frame · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-stroke-from-pointer · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+redarm: 3 plants · 3 red · 0 vouched · 0 green · 0 errors · scope ui_tools · 30 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-D277.ui_tools.redarm.log
+=== GO ===

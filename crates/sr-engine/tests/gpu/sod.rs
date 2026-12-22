@@ -705,3 +705,103 @@ fn gpu_a_thin_cell_beside_dense_gas_takes_no_leap() {
     println!("SR-SOD-THIN gpu: Δt {:.6e}, {} cells held after the step", report.dt, held.iter().filter(|&&m| m).count());
     assert_no_leap("gpu", &State::new(THIN, THIN, planes), &held, physics.get("sigma_vac").unwrap());
 }
+
+// ---- M0-D285: a composition contact at rest (§2.3.4 [M0-D285], HLLC) ----
+
+/// Steps both runs of the contact take: c·t ≈ 200 on the twin's strip, where today's HLL had widened the contact to 2
+/// cells with a 0.6–2.7 % pressure wiggle and 1 % c of motion (reports/contact_flux.md § 1, shell, 1000 steps).
+const CONTACT_STEPS: u64 = 1000;
+
+/// M0-D282's worst face, shell's contact: Σ 414, X_Fe 0.75, X_n 0.25 | Σ 264, X_Fe 0.32, X_Si 0.68 on a `width` ×
+/// `height` world, the jump on the face at width/2, at rest under one Π = 1.05 × the larger side's cold pressure (the
+/// shipped constants), each side's ε_th what makes it up. Returns the state and the largest sound speed √(2Π/Σ).
+fn shell_contact(width: usize, height: usize, physics: &Physics) -> (State, f64) {
+    let el = elements();
+    let eos = sr_physics::eos::Eos::from_physics(physics).unwrap();
+    let mut left = [0.0; 10];
+    left[8] = 0.75;
+    left[9] = 0.25;
+    let mut right = [0.0; 10];
+    right[8] = 0.32;
+    right[6] = 0.68;
+    let sides = [(414.0, left), (264.0, right)];
+    let cold = |s: f64, x: &[f64; 10]| eos.pi_e(s, el.composition(x).y_e) + eos.pi_n(s, x[9]);
+    let pi0 = 1.05 * sides.iter().map(|(s, x)| cold(*s, x)).fold(0.0, f64::max);
+    let n = width * height;
+    let mut planes = vec![0.0; COMPONENTS * n];
+    for i in 0..n {
+        let (s, x) = sides[usize::from(i % width >= width / 2)];
+        let eps_th = (pi0 - cold(s, &x)) / s;
+        planes[i] = s;
+        planes[3 * n + i] = s * (eps_th + eos.eps_cold(s, el.composition(&x).y_e, x[9]));
+        for (k, &xk) in x.iter().enumerate() {
+            planes[(4 + k) * n + i] = xk;
+        }
+    }
+    let c_max = sides.iter().map(|(s, _)| (2.0 * pi0 / s).sqrt()).fold(0.0, f64::max);
+    (State::new(width, height, planes), c_max)
+}
+
+/// The contact's worst drift from `start`: the largest |ΔX_i|, |Π/Π_start − 1| (Π from the planes through the full EOS,
+/// per cell) and |velocity|/`c_max` over every cell.
+fn contact_drift(start: &State, end: &State, physics: &Physics, c_max: f64) -> (f64, f64, f64) {
+    let el = elements();
+    let eos = sr_physics::eos::Eos::from_physics(physics).unwrap();
+    let pi = |st: &State, i: usize| {
+        let s = st.get(0, i);
+        let x: [f64; 10] = std::array::from_fn(|k| st.get(4 + k, i));
+        let (u, v) = (st.get(1, i) / s, st.get(2, i) / s);
+        let y_e = el.composition(&x).y_e;
+        eos.pi(s, st.get(3, i) / s - 0.5 * (u * u + v * v) - eos.eps_cold(s, y_e, x[9]), y_e, x[9])
+    };
+    let (mut dx, mut dpi, mut du) = (0.0f64, 0.0f64, 0.0f64);
+    for i in 0..start.cells() {
+        for k in 4..COMPONENTS {
+            dx = dx.max((end.get(k, i) - start.get(k, i)).abs());
+        }
+        dpi = dpi.max((pi(end, i) / pi(start, i) - 1.0).abs());
+        let s = end.get(0, i);
+        du = du.max(end.get(1, i).hypot(end.get(2, i)) / s / c_max);
+    }
+    (dx, dpi, du)
+}
+
+#[test]
+fn a_composition_contact_at_rest_stays_a_step() {
+    // HLLC carries mass, species and energy side K's together, so under one Π at rest nothing crosses and the jump stays
+    // a step to f64 rounding; HLL moved mass and energy across while the species stayed (M0-D282, M0-D284).
+    let physics = Physics::shipped().unwrap();
+    let hydro = twin_of(&physics);
+    let (start, c_max) = shell_contact(128, 4, &physics);
+    let mut st = start.clone();
+    for _ in 0..CONTACT_STEPS {
+        let dt = hydro.dt(&st, None);
+        hydro.step(&mut st, dt);
+    }
+    let (dx, dpi, du) = contact_drift(&start, &st, &physics, c_max);
+    println!("SR-SOD-CONTACT twin 128x4, {CONTACT_STEPS} steps: max |ΔX| {dx:.2e}, max |Π/Π0 − 1| {dpi:.2e}, max |u|/c {du:.2e}");
+    assert!(dx <= 1e-12, "the contact smears: |ΔX| {dx:e}");
+    assert!(dpi <= 1e-12, "the pressure moves: {dpi:e}");
+    assert!(du <= 1e-12, "the gas moves: |u|/c {du:e}");
+}
+
+#[test]
+fn gpu_a_composition_contact_at_rest_stays_a_step() {
+    // The twin's case on the GPU's P4, a 128 × 64 world (§2.8's least side), bounce walls; f32 bounds fixed before the
+    // first run: |Π/Π0 − 1| ≤ 1e-4, |u|/c ≤ 1e-4 — HLL's wiggle on the twin is 0.6 % at this step. |ΔX| ≤ 1e-4, first set
+    // at 1e-5: the RTX 5090 read 1.70e-5, in the contact's one left cell alone — f32's Π (cold energy minus the cells' E,
+    // 3.9e-6 here) sets s* to rounding's sign and the face trades side K's X back and forth (M0-D285).
+    let physics = Physics::shipped().unwrap();
+    let (exact, c_max) = shell_contact(128, 64, &physics);
+    let start = State::new(exact.width, exact.height, exact.planes.iter().map(|&v| f64::from(v as f32)).collect());
+    let run = gpu_run(&physics, &start, Until::Steps(CONTACT_STEPS));
+    println!("{}", run.adapter);
+    let (dx, dpi, du) = contact_drift(&start, &run.state, &physics, c_max);
+    println!(
+        "SR-SOD-CONTACT gpu 128x64, {} steps to t = {:.4}: max |ΔX| {dx:.2e}, max |Π/Π0 − 1| {dpi:.2e}, max |u|/c {du:.2e}",
+        run.steps, run.sim_time
+    );
+    assert!(dx <= 1e-4, "the contact smears: |ΔX| {dx:e}");
+    assert!(dpi <= 1e-4, "the pressure moves: {dpi:e}");
+    assert!(du <= 1e-4, "the gas moves: |u|/c {du:e}");
+}

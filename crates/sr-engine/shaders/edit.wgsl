@@ -12,6 +12,9 @@
 // (§1.3.4). `edit_finish` empties the queue and, for a Clear, removes the sinks.
 //
 // What each kind does to a cell (m0_contrat.md §1.12; all at rest, momentum density unchanged):
+// A brush record (paint, erase, heat, cool) acts on the cells within its radius of the segment from its stroke's start
+// (W_FX, W_FY: the last frame's cell of a held tool that moved, else its own cell) to its cell — a still frame's disk, a
+// moved one's capsule (§0.5 [M0-D277]); its share already spread over the swept cells (step/edit.rs `stroke_spread`).
 // - paint: inside the disk, ΔΣ = paint_sigma × share × the edge's fade (`paint_edge`, §0.5 [M0-D270]) of the species at
 //   T = paint_t, mixed by mass — the other tools act on the whole disk alike;
 // - drop: where the preset cloud's patch holds Σ_p, that mass at the cloud's temperature and composition, mixed likewise;
@@ -106,6 +109,9 @@ const W_PX: u32 = 5u;
 const W_SHARE: u32 = 5u;
 const W_PY: u32 = 6u;
 const W_PW: u32 = 7u;
+// A brush record's stroke start, the last frame's cell (§0.5 [M0-D277]); its own cell for a still frame.
+const W_FX: u32 = 6u;
+const W_FY: u32 = 7u;
 const W_PH: u32 = 8u;
 const W_POFF: u32 = 9u;
 const W_T: u32 = 10u;
@@ -128,12 +134,24 @@ fn edit_count() -> u32 {
 // The cells over which a paint fades out at the brush's edge; a brush too small for them fades over half its width.
 const PAINT_FADE: f32 = 3.0;
 
-// The share of a paint's ΔΣ a cell takes at squared distance `d2` from the centre of a brush of radius `r` (§0.5 [M0-D270]):
-// 1 inside, falling linearly over the last cells, never 0 within the disk. Dense gas ending in vacuum within one cell turned
-// its cold energy into heat in P4's fluxes, and the stroke's rim glowed (M0-D269).
-fn paint_edge(d2: i32, r: i32) -> f32 {
+// The share of a paint's ΔΣ a cell takes at squared distance `d2` from the centre of a brush of radius `r` (§0.5 [M0-D270]),
+// or from its stroke's segment ([M0-D277]): 1 inside, falling linearly over the last cells, never 0 within the disk. Dense
+// gas ending in vacuum within one cell turned its cold energy into heat in P4's fluxes, and the stroke's rim glowed (M0-D269).
+fn paint_edge(d2: f32, r: i32) -> f32 {
     let w = min(PAINT_FADE, 0.5 * (f32(r) + 1.0));
-    return clamp((f32(r) + 0.5 - sqrt(f32(d2))) / w, 0.0, 1.0);
+    return clamp((f32(r) + 0.5 - sqrt(d2)) / w, 0.0, 1.0);
+}
+
+// The squared distance from cell (px, py) to brush record k's segment, from its stroke start to its cell (§0.5 [M0-D277]):
+// the distance to the cell where the two are one, exactly dx² + dy² in f32 — a still frame's disk as before, bit for bit.
+fn swept_d2(k: u32, px: u32, py: u32) -> f32 {
+    let a = vec2<f32>(f32(word(k, W_FX)), f32(word(k, W_FY)));
+    let ab = vec2<f32>(f32(word(k, W_X)), f32(word(k, W_Y))) - a;
+    let ap = vec2<f32>(f32(px), f32(py)) - a;
+    let len2 = dot(ab, ab);
+    let t = select(clamp(dot(ap, ab) / len2, 0.0, 1.0), 0.0, len2 == 0.0);
+    let q = ap - t * ab;
+    return q.x * q.x + q.y * q.y;
 }
 
 @compute @workgroup_size(1)
@@ -157,9 +175,10 @@ fn edit_gate() {
         var hi = vec2<i32>(0, 0);
         if (kind == PAINT) {
             let c = vec2<i32>(i32(word(k, W_X)), i32(word(k, W_Y)));
+            let f = vec2<i32>(i32(word(k, W_FX)), i32(word(k, W_FY)));
             let r = i32(word(k, W_RADIUS));
-            lo = c - vec2<i32>(r, r);
-            hi = c + vec2<i32>(r, r);
+            lo = min(c, f) - vec2<i32>(r, r);
+            hi = max(c, f) + vec2<i32>(r, r);
         } else if (kind == DROP) {
             lo = vec2<i32>(i32(word(k, W_PX)), i32(word(k, W_PY)));
             hi = lo + vec2<i32>(i32(word(k, W_PW)), i32(word(k, W_PH))) - vec2<i32>(1, 1);
@@ -287,17 +306,17 @@ fn edit_cells(@builtin(global_invocation_id) id: vec3<u32>) {
     var cleared = false;
     for (var k = 0u; k < count; k++) {
         let kind = word(k, W_KIND);
-        let dx = i32(px) - i32(word(k, W_X));
-        let dy = i32(py) - i32(word(k, W_Y));
         let r = i32(word(k, W_RADIUS));
-        let inside = dx * dx + dy * dy <= r * r;
+        // Read for the brush kinds alone: a drop's words 6 and 7 are its patch's.
+        let d2 = swept_d2(k, px, py);
+        let inside = d2 <= f32(r * r);
         if (kind == PAINT && inside) {
             var xp = floor_hydrogen();
             let sp = word(k, W_SPECIES);
             for (var i = 0u; i < N_SPECIES; i++) {
                 xp[i] = select(0.0, 1.0, i == sp);
             }
-            let ds = params.paint_sigma * bitcast<f32>(word(k, W_SHARE)) * paint_edge(dx * dx + dy * dy, r);
+            let ds = params.paint_sigma * bitcast<f32>(word(k, W_SHARE)) * paint_edge(d2, r);
             let d = deposit(&c, ds, xp, params.paint_t * eos.inv_mu_coef[sp / 4u][sp % 4u]);
             mass.x += d.x;
             en[0] += d.y;

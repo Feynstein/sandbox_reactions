@@ -1,0 +1,149 @@
+==== 2026-12-21T15:33:06-05:00 face_work · clean: proven by M0-D296 2026-12-21T15:26:19-05:00 (fingerprint 3de5c3521721) · a copy passed for M0-D286 2026-12-21T02:27:43-05:00
+==== 2026-12-21T15:32:51-05:00 face_work · plant face-work-mass-share · a fresh scratch copy of the tree
+planted face-work-mass-share: tests/plants/face-work-mass-share.patch -> crates/sr-physics/src/reference/hydro.rs
+== 2026-12-21T15:32:52-05:00 face_work · task M0-D296 · box laserax-ai :: bash tests/cpu.sh sr-physics reference::hydro
+-- face_work · exit=101 · 2.52 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-0n7ge6b_/arm1/crates/sr-physics)
+    Finished `release` profile [optimized] target(s) in 2.46s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 6 tests
+test reference::hydro::tests::a_converging_face_beside_a_held_core_takes_hll_and_any_other_hllc ... ok
+test reference::hydro::tests::a_cost_beside_a_held_core_is_shared_by_mass_within_each_cells_heat ... ok
+test reference::hydro::tests::a_cost_beside_a_cold_cell_is_paid_by_its_hot_neighbour ... FAILED
+test reference::hydro::tests::a_cost_is_shared_by_heat_and_by_mass_when_neither_has_any ... FAILED
+test reference::hydro::tests::a_gain_is_shared_by_mass_whatever_the_heat ... ok
+test reference::hydro::tests::the_wedged_cold_cell_beside_a_held_core_keeps_its_heat ... ok
+
+failures:
+
+---- reference::hydro::tests::a_cost_beside_a_cold_cell_is_paid_by_its_hot_neighbour stdout ----
+
+thread 'reference::hydro::tests::a_cost_beside_a_cold_cell_is_paid_by_its_hot_neighbour' (1586848) panicked at crates/sr-physics/src/reference/hydro.rs:1197:9:
+assertion `left == right` failed: the cold dense cell (no heat above its floor) paid -0.05988023952095808
+  left: -0.05988023952095808
+ right: 0.0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- reference::hydro::tests::a_cost_is_shared_by_heat_and_by_mass_when_neither_has_any stdout ----
+
+thread 'reference::hydro::tests::a_cost_is_shared_by_heat_and_by_mass_when_neither_has_any' (1586850) panicked at crates/sr-physics/src/reference/hydro.rs:1206:9:
+by heat: -0.05988023952095808, -0.00011976047904191932
+
+
+failures:
+    reference::hydro::tests::a_cost_beside_a_cold_cell_is_paid_by_its_hot_neighbour
+    reference::hydro::tests::a_cost_is_shared_by_heat_and_by_mass_when_neither_has_any
+
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 236 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-21T15:32:55-05:00 face_work · plant near-hll-off · a fresh scratch copy of the tree
+planted near-hll-off: tests/plants/near-hll-off.patch -> crates/sr-physics/src/reference/hydro.rs, crates/sr-engine/shaders/hydro.wgsl
+== 2026-12-21T15:32:56-05:00 face_work · task M0-D296 · box laserax-ai :: bash tests/cpu.sh sr-physics reference::hydro
+-- face_work · exit=101 · 2.52 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-0n7ge6b_/arm2/crates/sr-physics)
+    Finished `release` profile [optimized] target(s) in 2.43s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 6 tests
+test reference::hydro::tests::a_cost_beside_a_cold_cell_is_paid_by_its_hot_neighbour ... ok
+test reference::hydro::tests::a_cost_beside_a_held_core_is_shared_by_mass_within_each_cells_heat ... ok
+test reference::hydro::tests::a_gain_is_shared_by_mass_whatever_the_heat ... ok
+test reference::hydro::tests::a_cost_is_shared_by_heat_and_by_mass_when_neither_has_any ... ok
+test reference::hydro::tests::a_converging_face_beside_a_held_core_takes_hll_and_any_other_hllc ... FAILED
+test reference::hydro::tests::the_wedged_cold_cell_beside_a_held_core_keeps_its_heat ... ok
+
+failures:
+
+---- reference::hydro::tests::a_converging_face_beside_a_held_core_takes_hll_and_any_other_hllc stdout ----
+
+thread 'reference::hydro::tests::a_converging_face_beside_a_held_core_takes_hll_and_any_other_hllc' (1587013) panicked at crates/sr-physics/src/reference/hydro.rs:1283:13:
+beside the core, component 0: 0.08121973473226873 against HLL's 0.7429646455628166
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    reference::hydro::tests::a_converging_face_beside_a_held_core_takes_hll_and_any_other_hllc
+
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 236 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-21T15:32:58-05:00 face_work · plant near-share-heat · a fresh scratch copy of the tree
+planted near-share-heat: tests/plants/near-share-heat.patch -> crates/sr-physics/src/reference/hydro.rs, crates/sr-engine/shaders/hydro.wgsl
+== 2026-12-21T15:33:00-05:00 face_work · task M0-D296 · box laserax-ai :: bash tests/cpu.sh sr-physics reference::hydro
+-- face_work · exit=101 · 2.47 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-0n7ge6b_/arm3/crates/sr-physics)
+    Finished `release` profile [optimized] target(s) in 2.42s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 6 tests
+test reference::hydro::tests::a_converging_face_beside_a_held_core_takes_hll_and_any_other_hllc ... ok
+test reference::hydro::tests::a_cost_beside_a_cold_cell_is_paid_by_its_hot_neighbour ... ok
+test reference::hydro::tests::a_cost_is_shared_by_heat_and_by_mass_when_neither_has_any ... ok
+test reference::hydro::tests::a_cost_beside_a_held_core_is_shared_by_mass_within_each_cells_heat ... FAILED
+test reference::hydro::tests::a_gain_is_shared_by_mass_whatever_the_heat ... ok
+test reference::hydro::tests::the_wedged_cold_cell_beside_a_held_core_keeps_its_heat ... FAILED
+
+failures:
+
+---- reference::hydro::tests::a_cost_beside_a_held_core_is_shared_by_mass_within_each_cells_heat stdout ----
+
+thread 'reference::hydro::tests::a_cost_beside_a_held_core_is_shared_by_mass_within_each_cells_heat' (1587159) panicked at crates/sr-physics/src/reference/hydro.rs:1255:13:
+heats (1, 1): the low cell paid 0.03 against 0.05988023952095808
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- reference::hydro::tests::the_wedged_cold_cell_beside_a_held_core_keeps_its_heat stdout ----
+
+thread 'reference::hydro::tests::the_wedged_cold_cell_beside_a_held_core_keeps_its_heat' (1587162) panicked at crates/sr-physics/src/reference/hydro.rs:1235:9:
+the wedged cell's energy moved 134.31787571999996 past its kinetic part 181.17715809165588
+
+
+failures:
+    reference::hydro::tests::a_cost_beside_a_held_core_is_shared_by_mass_within_each_cells_heat
+    reference::hydro::tests::the_wedged_cold_cell_beside_a_held_core_keeps_its_heat
+
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 236 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+
+==== 2026-12-21T15:33:02-05:00 face_work · plant near-share-mass · a fresh scratch copy of the tree
+planted near-share-mass: tests/plants/near-share-mass.patch -> crates/sr-physics/src/reference/hydro.rs, crates/sr-engine/shaders/hydro.wgsl
+== 2026-12-21T15:33:03-05:00 face_work · task M0-D296 · box laserax-ai :: bash tests/cpu.sh sr-physics reference::hydro
+-- face_work · exit=101 · 2.57 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-0n7ge6b_/arm4/crates/sr-physics)
+    Finished `release` profile [optimized] target(s) in 2.48s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 6 tests
+test reference::hydro::tests::a_converging_face_beside_a_held_core_takes_hll_and_any_other_hllc ... ok
+test reference::hydro::tests::a_cost_beside_a_cold_cell_is_paid_by_its_hot_neighbour ... ok
+test reference::hydro::tests::a_cost_is_shared_by_heat_and_by_mass_when_neither_has_any ... ok
+test reference::hydro::tests::a_cost_beside_a_held_core_is_shared_by_mass_within_each_cells_heat ... FAILED
+test reference::hydro::tests::a_gain_is_shared_by_mass_whatever_the_heat ... ok
+test reference::hydro::tests::the_wedged_cold_cell_beside_a_held_core_keeps_its_heat ... FAILED
+
+failures:
+
+---- reference::hydro::tests::a_cost_beside_a_held_core_is_shared_by_mass_within_each_cells_heat stdout ----
+
+thread 'reference::hydro::tests::a_cost_beside_a_held_core_is_shared_by_mass_within_each_cells_heat' (1587305) panicked at crates/sr-physics/src/reference/hydro.rs:1255:13:
+heats (0.01, 1): the low cell paid 0.05988023952095808 against 0.01
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- reference::hydro::tests::the_wedged_cold_cell_beside_a_held_core_keeps_its_heat stdout ----
+
+thread 'reference::hydro::tests::the_wedged_cold_cell_beside_a_held_core_keeps_its_heat' (1587308) panicked at crates/sr-physics/src/reference/hydro.rs:1235:9:
+the wedged cell's energy moved -3178.564114171387 past its kinetic part 181.17715809165588
+
+
+failures:
+    reference::hydro::tests::a_cost_beside_a_held_core_is_shared_by_mass_within_each_cells_heat
+    reference::hydro::tests::the_wedged_cold_cell_beside_a_held_core_keeps_its_heat
+
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 236 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+

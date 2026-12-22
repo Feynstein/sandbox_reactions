@@ -498,7 +498,7 @@ impl eframe::App for SandboxApp {
         let mut placed = None;
         let mut selected = None;
         let mut hovered = None;
-        let held = egui::CentralPanel::no_frame()
+        let button = egui::CentralPanel::no_frame()
             .frame(egui::Frame::NONE.fill(BG_SPACE))
             .show(ui, |ui| {
                 let area = ui.available_rect_before_wrap();
@@ -610,14 +610,11 @@ impl eframe::App for SandboxApp {
                     if !modal && response.clicked_by(egui::PointerButton::Primary) {
                         placed = response.interact_pointer_pos().and_then(cell_at);
                     }
-                    return None;
+                    return left::Button::default();
                 }
-                // A press held, or a tap shorter than a frame (a press and its release in the same frame: down by the frame's end no
-                // longer, but clicked, M0-D250); a click after a held press was painted by that press.
-                let held = response.is_pointer_button_down_on() && ui.input(|i| i.pointer.primary_down());
-                let tapped = response.clicked_by(egui::PointerButton::Primary) && ui.input(|i| i.pointer.button_pressed(egui::PointerButton::Primary));
-                let down = !modal && (held || tapped);
-                down.then(|| response.interact_pointer_pos().and_then(cell_at)).flatten()
+                // Where this frame's press went down, where the button is held and where it came up (§0.5 [M0-D293]) — a tap or a
+                // flick shorter than a frame is a press and a release at once (M0-D250).
+                if modal { left::Button::default() } else { left::Button::of(&response, cell_at) }
             })
             .inner;
         // The cell under the pointer is the inspector's (§4.6); a capture's scripted hover stands in for a pointer it has none of.
@@ -632,10 +629,13 @@ impl eframe::App for SandboxApp {
             let _ = self.sim.place(cell, now);
         }
         // A refused edit (the step's queue holds MAX_EDITS already) is asked again next frame, as the button is still held, its
-        // share owed to that frame (M0-D262).
-        if let Some(share) = self.hold.frame(now, held.is_some()) {
-            if self.sim.edit(held, share).is_err() {
+        // share owed to that frame (M0-D262) and its path swept by it (M0-D277): each frame sweeps from the last landed cell, the
+        // first from the press point, the last to the release point (M0-D293).
+        if let Some(left::Stroke { from, to, share }) = self.hold.stroke(now, button) {
+            if self.sim.stroke(to, from, share).is_err() {
                 self.hold.refused(share);
+            } else {
+                self.hold.landed(to);
             }
         }
         // A capture's `frames` count the frames the loop ran: a pass held by the frames in flight is not one (M0-D218).
@@ -1013,7 +1013,7 @@ mod sim {
     use std::collections::VecDeque;
 
     use eframe::{egui, egui_wgpu};
-    use sr_engine::render::{Display, Renderer, IMAGE_FORMAT};
+    use sr_engine::render::{ring_at, Display, Renderer, IMAGE_FORMAT};
     use sr_engine::scene::{Scene, Switches, TestSettings};
     use sr_engine::state::{Booking, Inspector, SideFields, State, WorldConfig};
     use sr_engine::step::boxfit::BoxMode;
@@ -1031,6 +1031,7 @@ mod sim {
     use super::StartError;
     use crate::ui::banner::{Banner, Frames, Pass};
     use crate::ui::display::{self, DisplayCommand};
+    use crate::ui::legend;
     use crate::ui::left::{self, Presets, Tools, Views};
     use crate::ui::right::{Asker, Cell, CellPanel, Reader, StarPanel};
     use crate::ui::topbar::{self, Command, Effect, WorldBar};
@@ -1348,9 +1349,10 @@ mod sim {
             &self.display
         }
 
-        /// The hovered cell as the inspector last read it, for the legend's cursor mark: none off the world or before a reply.
+        /// The hovered cell as the inspector last read it, for the legend's cursor mark: none off the world, before a reply, or
+        /// where the inspector names a black hole (§0.5 [M0-D278]).
         pub fn cursor_cell(&self) -> Option<Cell> {
-            self.hover.and(self.reading.clone())
+            legend::cursor_reading(self.frames.stars().holes(), self.hover, self.reading.as_ref()).cloned()
         }
 
         /// A control of the display section (ui::display): the renderer is handed the settings only when they changed.
@@ -1398,6 +1400,16 @@ mod sim {
         pub fn edit(&mut self, cell: Option<[u32; 2]>, share: f32) -> Result<(), sr_engine::step::edit::EditError> {
             match left::frame_edit(&self.tools, cell) {
                 Some(edit) => self.step.queue_held(&self.queue, &edit, share),
+                None => Ok(()),
+            }
+        }
+
+        /// One frame of the left button held on `cell` that moved from `from`, the press's last landed cell or its press point
+        /// (§0.5 [M0-D277], [M0-D293]): [`Sim::edit`]'s edit swept from `from` to `cell` (`Step::queue_stroke`), the frame's
+        /// share spread over the swept cells — a still disk where `from` is `cell`.
+        pub fn stroke(&mut self, cell: [u32; 2], from: [u32; 2], share: f32) -> Result<(), sr_engine::step::edit::EditError> {
+            match left::frame_edit(&self.tools, Some(cell)) {
+                Some(edit) => self.step.queue_stroke(&self.queue, &edit, from, share),
                 None => Ok(()),
             }
         }
@@ -1553,6 +1565,8 @@ mod sim {
                     self.frames_sent += 1;
                 }
             }
+            // The last supernova's light ring, on the wall clock whatever the rung or the pause (§1.11 [M0-D290]).
+            self.renderer.set_ring(self.frames.ring(now).and_then(|(centre, start)| ring_at(centre, now - start)));
             self.renderer.render(self.views.active(), self.alpha, &self.target, &mut encoder);
             self.queue.submit([encoder.finish()]);
             true

@@ -1,0 +1,12 @@
+--- a/crates/sr-engine/src/bench.rs
++++ b/crates/sr-engine/src/bench.rs
+@@ -466,7 +466,8 @@
+     // one step under the latch, each holding the carried step's continuation alone, so no new step begins — before the scan
+     // and the dump. They are not the run's frames (no record, no trace, the clock not fed); the sim time and the step count
+     // are theirs.
+-    if steps.is_some() {
++    // planted: the dump is taken where the run's last frame left it, a carried step's P5 in its rounds
++    if false && steps.is_some() {
+         let mut closing = 0u32;
+         while carried {
+             if closing >= CARRY_CLOSE_FRAMES {

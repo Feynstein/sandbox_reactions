@@ -1,0 +1,22 @@
+--- a/crates/sr-physics/src/reference/react.rs
++++ b/crates/sr-physics/src/reference/react.rs
+@@ -315,7 +315,7 @@
+                 if !self.test.pin_temperature && heat < 0.0 {
+                     let (_, y_e1) = self.comp(&x);
+                     let cold1 = self.eos.eps_cold(sigma, y_e1, x[ID_N]);
+-                    heat = heat.max(-(e_tot - cold1 - self.eta_hold * cold1).max(0.0));
++                    heat = heat.max(-(e_tot - cold1).max(0.0)); // planted: N_Fe draws past the hold's band, down to ε_th = 0
+                 }
+                 if !self.test.pin_temperature {
+                     e_tot += heat;
+--- a/crates/sr-engine/shaders/react.wgsl
++++ b/crates/sr-engine/shaders/react.wgsl
+@@ -594,7 +594,7 @@
+             // [M0-D281] drawn from ε_th only down to the hold's band, η_hold · ε_cold of the converted fractions (header).
+             if (!pin && heat < 0.0) {
+                 let cold1 = eps_cold(sigma, composition(cx).y_e, cx[ID_N]);
+-                heat = max(heat, -max(e_tot - cold1 - params.eta_hold * cold1, 0.0));
++                heat = max(heat, -max(e_tot - cold1, 0.0)); // planted: N_Fe draws past the hold's band, down to ε_th = 0
+             }
+             if (!pin) {
+                 e_tot += heat;

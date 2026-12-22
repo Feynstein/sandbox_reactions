@@ -1,0 +1,156 @@
+M0-D283 log — opened 2026-12-20T20:50:40-05:00 on laserax-ai
+--- [2026-12-20T20:52:35-05:00] release build with the fix
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 4.44s
+--- [2026-12-20T20:52:44-05:00] Repro on the fix -> build/d283/after
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=26000 sim_time=204.511876 until=none
+wall 118.152164977 s
+--- floor_added (ledger.booked[36]) and events, today vs fix
+today (M0-D281's Repro on the fix, build/d281/after — today's tree but for M0-D283): floor_added 21400-26000 6.700e+06; 21100-21400 9.115e+05; 21400-21600 1.840e+06; 21600-22400 3.479e+06; 22400-26000 1.381e+06
+  events: [('core_collapse', 21500, 181.724), ('supernova', 21600, 182.22)]
+fix (build/d283/after): floor_added 21400-26000 2.127e+05; 21100-21400 0.000e+00; 21400-21600 3.584e+03; 21600-22400 1.705e+05; 22400-26000 3.863e+04
+  events: [('core_collapse', 21100, 179.673), ('supernova', 21200, 180.199)]
+--- [2026-12-20T20:55:09-05:00] top k=1 dir=build/d283/after/dumps (M0-D275's probe binary, read only)
+run [("dir", "build/d283/after/dumps"), ("k", "1")]
+21100 t 179.673 S>=10  29 m  3714.0 Eth  480237.5 @floor  0 held  0 | (400,400) S440 T92.309 th/c0.100529 Xn0.27 Fe0.34 disk3837.0
+21200 t 180.199 S>=10  25 m  3832.2 Eth  485796.2 @floor  0 held  1 | (400,400) S649 T83.419 th/c0.100530 Xn0.58 Fe0.04H disk3840.8
+21300 t 180.716 S>=10  25 m  3836.2 Eth  330816.0 @floor  0 held  1 | (400,400) S649 T81.917 th/c0.101262 Xn0.61 Fe0.00H disk3844.3
+21400 t 181.231 S>=10  21 m  3809.6 Eth  248714.7 @floor  0 held  1 | (400,400) S649 T125.313 th/c0.155356 Xn0.62 Fe0.00H disk3847.7
+21500 t 181.752 S>=10  25 m  3838.7 Eth  195489.1 @floor  0 held  5 | (400,400) S621 T79.124 th/c0.100525 Xn0.60 Fe0.02H disk3851.2
+21600 t 182.288 S>=10  25 m  3844.2 Eth  161950.6 @floor  0 held  5 | (400,400) S621 T97.726 th/c0.124714 Xn0.60 Fe0.01H disk3854.6
+21700 t 182.809 S>=10  25 m  3848.3 Eth  214168.5 @floor  1 held  4 | (400,400) S621 T173.662 th/c0.221529 Xn0.60 Fe0.01 disk3857.9
+21800 t 183.301 S>=10  25 m  3851.7 Eth  329263.5 @floor  0 held  4 | (400,400) S621 T301.162 th/c0.386137 Xn0.60 Fe0.13 disk3861.0
+21900 t 183.791 S>=10  21 m  3805.0 Eth  427915.4 @floor  0 held  5 | (400,400) S693 T85.049 th/c0.099547 Xn0.60 Fe0.07H disk3864.0
+22000 t 184.310 S>=10  21 m  3806.9 Eth  351871.4 @floor  0 held  6 | (400,400) S693 T87.841 th/c0.105564 Xn0.65 Fe0.02H disk3867.1
+22100 t 184.819 S>=10  23 m  3815.9 Eth  390037.5 @floor  0 held  7 | (400,400) S693 T155.874 th/c0.187383 Xn0.65 Fe0.02H disk3870.1
+22200 t 185.340 S>=10  23 m  3816.4 Eth  355456.3 @floor  0 held  6 | (400,400) S607 T89.605 th/c0.118119 Xn0.62 Fe0.05H disk3873.2
+22300 t 185.862 S>=10  25 m  3844.3 Eth  391094.7 @floor  0 held  3 | (400,400) S551 T63.653 th/c0.089438 Xn0.60 Fe0.07H disk3876.1
+22400 t 186.374 S>=10  23 m  3837.2 Eth  445289.0 @floor  0 held  4 | (400,400) S551 T107.168 th/c0.150845 Xn0.60 Fe0.07H disk3878.9
+22500 t 186.879 S>=10  23 m  3862.6 Eth  509780.9 @floor  0 held  1 | (400,400) S663 T82.295 th/c0.100500 Xn0.60 Fe0.05H disk3881.6
+22600 t 187.378 S>=10  22 m  3868.6 Eth  506138.4 @floor  0 held  4 | (400,400) S663 T122.379 th/c0.149929 Xn0.61 Fe0.05H disk3884.2
+22700 t 187.893 S>=10  24 m  3847.4 Eth  396286.2 @floor  0 held  7 | (400,400) S616 T80.821 th/c0.104253 Xn0.60 Fe0.06H disk3886.8
+22800 t 188.407 S>=10  22 m  3834.3 Eth  436071.8 @floor  0 held  6 | (400,400) S616 T143.075 th/c0.184796 Xn0.60 Fe0.06H disk3889.4
+22900 t 188.926 S>=10  25 m  3858.6 Eth  363597.2 @floor  0 held  4 | (400,400) S566 T32.219 th/c0.044109 Xn0.58 Fe0.08H disk3891.9
+23000 t 189.424 S>=10  22 m  3867.8 Eth  650037.8 @floor  0 held  1 | (400,399) S605 T228.168 th/c0.294779 Xn0.57 Fe0.13 disk3894.3
+23100 t 189.913 S>=10  22 m  3881.6 Eth  569787.3 @floor  0 held  2 | (400,399) S741 T113.382 th/c0.129204 Xn0.63 Fe0.09H disk3896.5
+23200 t 190.413 S>=10  22 m  3882.9 Eth  452031.1 @floor  0 held  2 | (400,399) S677 T90.606 th/c0.110119 Xn0.61 Fe0.13H disk3898.8
+23300 t 190.915 S>=10  22 m  3873.5 Eth  398435.7 @floor  0 held  5 | (400,399) S677 T157.692 th/c0.191752 Xn0.61 Fe0.13H disk3901.0
+23400 t 191.426 S>=10  21 m  3875.0 Eth  435326.9 @floor  0 held  4 | (400,399) S645 T102.514 th/c0.129152 Xn0.60 Fe0.16H disk3903.2
+23500 t 191.918 S>=10  19 m  3876.5 Eth  606001.0 @floor  0 held  4 | (400,399) S801 T84.853 th/c0.090858 Xn0.62 Fe0.18H disk3905.3
+23600 t 192.417 S>=10  20 m  3878.2 Eth  424201.9 @floor  0 held  4 | (400,399) S801 T133.346 th/c0.143787 Xn0.64 Fe0.16H disk3907.3
+23700 t 192.924 S>=10  22 m  3896.2 Eth  334018.8 @floor  0 held  5 | (400,399) S728 T48.624 th/c0.056319 Xn0.63 Fe0.18H disk3909.4
+23800 t 193.434 S>=10  21 m  3889.4 Eth  323797.3 @floor  0 held  7 | (400,399) S728 T53.335 th/c0.061779 Xn0.63 Fe0.18H disk3911.4
+23900 t 193.936 S>=10  21 m  3892.6 Eth  326087.1 @floor  0 held  7 | (400,399) S728 T59.061 th/c0.068418 Xn0.63 Fe0.18H disk3913.4
+24000 t 194.435 S>=10  21 m  3896.3 Eth  331297.1 @floor  0 held  7 | (400,399) S728 T66.954 th/c0.077571 Xn0.63 Fe0.18H disk3915.4
+24100 t 194.933 S>=10  20 m  3888.2 Eth  332646.4 @floor  0 held  7 | (400,399) S728 T78.791 th/c0.091304 Xn0.63 Fe0.18H disk3917.3
+24200 t 195.428 S>=10  20 m  3890.7 Eth  341750.7 @floor  0 held  6 | (400,399) S728 T105.710 th/c0.122561 Xn0.63 Fe0.18H disk3919.2
+24300 t 195.918 S>=10  20 m  3897.8 Eth  355106.4 @floor  0 held  5 | (400,399) S688 T97.674 th/c0.118020 Xn0.62 Fe0.20 disk3921.0
+24400 t 196.415 S>=10  20 m  3898.5 Eth  365346.8 @floor  0 held  7 | (400,399) S681 T128.925 th/c0.157184 Xn0.62 Fe0.20H disk3922.8
+24500 t 196.915 S>=10  20 m  3892.2 Eth  328296.6 @floor  0 held  6 | (400,399) S654 T87.922 th/c0.110387 Xn0.61 Fe0.22H disk3924.6
+24600 t 197.409 S>=10  20 m  3896.5 Eth  330445.3 @floor  0 held  7 | (400,399) S654 T96.504 th/c0.121180 Xn0.61 Fe0.22H disk3926.4
+24700 t 197.907 S>=10  20 m  3896.0 Eth  350091.5 @floor  0 held  7 | (400,399) S654 T125.554 th/c0.157705 Xn0.61 Fe0.22H disk3928.2
+24800 t 198.404 S>=10  21 m  3913.2 Eth  328065.2 @floor  0 held  8 | (400,399) S630 T76.910 th/c0.099412 Xn0.61 Fe0.23H disk3929.9
+24900 t 198.905 S>=10  21 m  3907.7 Eth  332493.8 @floor  0 held  8 | (400,399) S630 T80.967 th/c0.104660 Xn0.61 Fe0.23H disk3931.6
+25000 t 199.411 S>=10  21 m  3910.8 Eth  334983.5 @floor  0 held  8 | (400,399) S630 T85.265 th/c0.110221 Xn0.61 Fe0.23H disk3933.3
+25100 t 199.922 S>=10  20 m  3905.5 Eth  316773.5 @floor  0 held 10 | (400,399) S630 T89.916 th/c0.116239 Xn0.61 Fe0.23H disk3935.0
+25200 t 200.429 S>=10  21 m  3920.6 Eth  304056.6 @floor  0 held  8 | (400,399) S630 T95.295 th/c0.123203 Xn0.61 Fe0.23H disk3936.7
+25300 t 200.943 S>=10  21 m  3924.7 Eth  291600.6 @floor  0 held 11 | (400,399) S630 T102.382 th/c0.132381 Xn0.61 Fe0.23H disk3938.3
+25400 t 201.464 S>=10  20 m  3915.9 Eth  305681.9 @floor  0 held 11 | (400,399) S630 T129.045 th/c0.166813 Xn0.61 Fe0.23H disk3940.0
+25500 t 201.982 S>=10  21 m  3915.6 Eth  319650.2 @floor  0 held  8 | (400,399) S610 T86.411 th/c0.114483 Xn0.60 Fe0.24H disk3941.7
+25600 t 202.493 S>=10  20 m  3903.9 Eth  307398.0 @floor  0 held  7 | (400,399) S610 T91.909 th/c0.121777 Xn0.60 Fe0.24H disk3943.3
+25700 t 203.012 S>=10  22 m  3920.9 Eth  330235.5 @floor  0 held  9 | (400,399) S610 T99.383 th/c0.131695 Xn0.60 Fe0.24H disk3944.9
+25800 t 203.519 S>=10  20 m  3920.1 Eth  311481.3 @floor  0 held 10 | (400,399) S610 T118.015 th/c0.156412 Xn0.60 Fe0.24H disk3946.5
+25900 t 204.019 S>=10  20 m  3929.8 Eth  432935.8 @floor  0 held  5 | (400,399) S721 T100.771 th/c0.116700 Xn0.60 Fe0.28H disk3948.0
+26000 t 204.512 S>=10  20 m  3935.2 Eth  349227.0 @floor  0 held  5 | (400,399) S721 T113.263 th/c0.131190 Xn0.60 Fe0.28H disk3949.4
+--- [2026-12-20T20:55:27-05:00] fix, 10-step dumps 21000-21300 -> build/d283/fine
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=21300 sim_time=180.715783 until=none
+{"detail":{"mass_sb":5988.414247516543},"kind":"core_collapse","object":1,"sim_time":179.24327361537144,"step":21020}
+run [("dir", "build/d283/fine/dumps"), ("k", "1")]
+21010 t 179.190 S>=10  45 m  3785.3 Eth  405792.3 @floor  0 held  0 | (400,400) S292 T134.593 th/c0.114374 Xn0.00 Fe0.66 disk3833.5
+21020 t 179.243 S>=10  45 m  3791.6 Eth  400681.6 @floor  0 held  0 | (400,400) S297 T117.914 th/c0.100535 Xn0.01 Fe0.63 disk3833.8
+21030 t 179.297 S>=10  45 m  3799.6 Eth  405318.6 @floor  0 held  0 | (400,400) S305 T115.203 th/c0.100537 Xn0.03 Fe0.60 disk3834.2
+21040 t 179.350 S>=10  45 m  3806.9 Eth  409650.9 @floor  0 held  0 | (400,400) S315 T111.943 th/c0.100542 Xn0.05 Fe0.57 disk3834.6
+21050 t 179.404 S>=10  44 m  3802.6 Eth  413561.5 @floor  0 held  0 | (400,400) S328 T108.669 th/c0.100541 Xn0.08 Fe0.54 disk3835.0
+21060 t 179.458 S>=10  41 m  3778.2 Eth  421717.1 @floor  0 held  0 | (400,400) S342 T105.216 th/c0.100537 Xn0.11 Fe0.51 disk3835.4
+21070 t 179.512 S>=10  40 m  3774.5 Eth  428949.4 @floor  0 held  0 | (400,400) S360 T100.939 th/c0.100535 Xn0.15 Fe0.47 disk3835.8
+21080 t 179.566 S>=10  37 m  3757.0 Eth  436848.9 @floor  0 held  0 | (400,400) S381 T97.213 th/c0.100531 Xn0.19 Fe0.43 disk3836.2
+21090 t 179.619 S>=10  37 m  3772.5 Eth  455839.1 @floor  0 held  0 | (400,400) S408 T94.846 th/c0.100531 Xn0.23 Fe0.39 disk3836.6
+21100 t 179.673 S>=10  29 m  3714.0 Eth  480237.5 @floor  0 held  0 | (400,400) S440 T92.309 th/c0.100529 Xn0.27 Fe0.34 disk3837.0
+21110 t 179.726 S>=10  25 m  3714.2 Eth  508147.8 @floor  0 held  0 | (400,400) S477 T91.010 th/c0.100529 Xn0.32 Fe0.30 disk3837.4
+21120 t 179.779 S>=10  25 m  3749.8 Eth  527559.2 @floor  0 held  0 | (400,400) S515 T90.643 th/c0.100539 Xn0.36 Fe0.26 disk3837.8
+21130 t 179.832 S>=10  25 m  3779.7 Eth  544808.3 @floor  0 held  0 | (400,400) S550 T89.126 th/c0.100539 Xn0.40 Fe0.21 disk3838.2
+21140 t 179.885 S>=10  25 m  3802.7 Eth  554451.3 @floor  0 held  0 | (400,400) S579 T89.136 th/c0.100543 Xn0.43 Fe0.19 disk3838.6
+21150 t 179.938 S>=10  25 m  3815.8 Eth  557642.0 @floor  0 held  0 | (400,400) S602 T88.909 th/c0.100546 Xn0.45 Fe0.16 disk3839.0
+21160 t 179.990 S>=10  25 m  3823.2 Eth  564453.2 @floor  0 held  0 | (400,400) S621 T88.388 th/c0.100544 Xn0.48 Fe0.14 disk3839.3
+21170 t 180.043 S>=10  25 m  3828.0 Eth  571013.8 @floor  0 held  0 | (400,400) S635 T87.924 th/c0.100544 Xn0.50 Fe0.12 disk3839.7
+21180 t 180.095 S>=10  25 m  3830.5 Eth  572733.9 @floor  0 held  0 | (400,400) S644 T87.391 th/c0.100538 Xn0.52 Fe0.10 disk3840.1
+21190 t 180.147 S>=10  25 m  3831.6 Eth  572937.2 @floor  0 held  1 | (400,400) S649 T86.193 th/c0.099776 Xn0.53 Fe0.09H disk3840.4
+21200 t 180.199 S>=10  25 m  3832.2 Eth  485796.2 @floor  0 held  1 | (400,400) S649 T83.419 th/c0.100530 Xn0.58 Fe0.04H disk3840.8
+21210 t 180.251 S>=10  25 m  3832.6 Eth  455229.6 @floor  0 held  1 | (400,400) S649 T82.487 th/c0.100531 Xn0.59 Fe0.02H disk3841.1
+21220 t 180.303 S>=10  25 m  3833.0 Eth  441993.0 @floor  0 held  1 | (400,400) S649 T82.063 th/c0.100531 Xn0.60 Fe0.01H disk3841.5
+21230 t 180.355 S>=10  25 m  3833.4 Eth  426993.9 @floor  0 held  1 | (400,400) S649 T81.820 th/c0.100524 Xn0.61 Fe0.01H disk3841.9
+21240 t 180.406 S>=10  25 m  3833.8 Eth  411723.6 @floor  0 held  1 | (400,400) S649 T81.668 th/c0.100521 Xn0.61 Fe0.01H disk3842.2
+21250 t 180.458 S>=10  25 m  3834.2 Eth  396874.5 @floor  0 held  1 | (400,400) S649 T81.565 th/c0.100520 Xn0.61 Fe0.00H disk3842.6
+21260 t 180.510 S>=10  25 m  3834.6 Eth  382674.0 @floor  0 held  1 | (400,400) S649 T81.487 th/c0.100517 Xn0.61 Fe0.00H disk3842.9
+21270 t 180.561 S>=10  25 m  3835.0 Eth  369027.9 @floor  0 held  1 | (400,400) S649 T81.430 th/c0.100517 Xn0.61 Fe0.00H disk3843.3
+21280 t 180.613 S>=10  25 m  3835.4 Eth  355859.4 @floor  0 held  1 | (400,400) S649 T81.386 th/c0.100520 Xn0.61 Fe0.00H disk3843.6
+21290 t 180.664 S>=10  25 m  3835.8 Eth  343095.9 @floor  0 held  1 | (400,400) S649 T81.348 th/c0.100520 Xn0.61 Fe0.00H disk3844.0
+21300 t 180.716 S>=10  25 m  3836.2 Eth  330816.0 @floor  0 held  1 | (400,400) S649 T81.917 th/c0.101262 Xn0.61 Fe0.00H disk3844.3
+--- [2026-12-20T20:56:05-05:00] species bounds after P8 (dumps) and the ring around the centre
+build/d281/after/dumps: 50 dumps, X over cells Σ ≥ 1e-4: min 0.000e+00 max 0.997397661, |ΣX−1| ≤ 2.4e-07
+build/d283/after/dumps: 50 dumps, X over cells Σ ≥ 1e-4: min 0.000e+00 max 0.731777787, |ΣX−1| ≤ 2.4e-07
+build/d283/fine/dumps: 30 dumps, X over cells Σ ≥ 1e-4: min 0.000e+00 max 0.801279426, |ΣX−1| ≤ 2.4e-07
+d281:
+21500: centre (400,400) Σ 478 X_n 0.40 | ring Σ 217–349, X_n 0.00–0.14, X_Fe 0.23–0.92
+22200: centre (400,400) Σ 716 X_n 0.66 | ring Σ 202–402, X_n 0.20–0.41, X_Fe 0.21–0.69
+d283:
+21500: centre (400,400) Σ 621 X_n 0.60 | ring Σ 229–405, X_n 0.50–0.52, X_Fe 0.10–0.12
+22200: centre (400,400) Σ 607 X_n 0.62 | ring Σ 220–366, X_n 0.55–0.58, X_Fe 0.08–0.10
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+  File "/tmp/claude-1000/s/673980004882/scratchpad/xread.py", line 6, in <module>
+    mode=sys.argv[1]
+         ~~~~~~~~^^^
+IndexError: list index out of range
+--- per species, max X over cells Σ ≥ 1e-4, and mass-weighted mean over Σ ≥ 1e-4
+m0-d237/21000: cells 640000 max H0.73 He0.32 C0.04 N0.32 O0.00 Ne0.00 Mg0.15 Si0.06 Fe1.00 n0.00 | mean H0.346 He0.114 C0.009 N0.090 O0.000 Ne0.000 Mg0.034 Si0.014 Fe0.392 n0.000
+d283/21010: cells 640000 max H0.73 He0.32 C0.02 N0.26 O0.00 Ne0.00 Mg0.10 Si0.04 Fe0.80 n0.00 | mean H0.346 He0.113 C0.010 N0.091 O0.000 Ne0.000 Mg0.034 Si0.014 Fe0.392 n0.000
+d283/21100: cells 640000 max H0.73 He0.32 C0.02 N0.18 O0.00 Ne0.00 Mg0.06 Si0.03 Fe0.59 n0.27 | mean H0.342 He0.101 C0.006 N0.106 O0.000 Ne0.000 Mg0.035 Si0.015 Fe0.294 n0.101
+d281/21100: cells 640000 max H0.73 He0.32 C0.04 N0.31 O0.00 Ne0.00 Mg0.14 Si0.06 Fe1.00 n0.00 | mean H0.341 He0.112 C0.009 N0.088 O0.000 Ne0.000 Mg0.033 Si0.014 Fe0.402 n0.000
+d283/26000: cells 640000 max H0.71 He0.32 C0.01 N0.07 O0.00 Ne0.00 Mg0.05 Si0.02 Fe0.35 n0.60 | mean H0.111 He0.045 C0.002 N0.039 O0.000 Ne0.000 Mg0.024 Si0.010 Fe0.257 n0.513
+d281/26000: cells 640000 max H0.71 He0.32 C0.01 N0.05 O0.00 Ne0.00 Mg0.03 Si0.01 Fe0.47 n0.59 | mean H0.107 He0.045 C0.002 N0.021 O0.000 Ne0.000 Mg0.010 Si0.004 Fe0.355 n0.456
+--- [2026-12-20T21:07:04-05:00] iron-core remake, stage 1: the Massive to core_collapse on the fix -> build/d283/massive
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=20896 sim_time=186.207792 until=met
+wall 313 s
+{"detail":{"by":"light","mass_sb":9632.420157086104},"kind":"ignition","object":1,"sim_time":3.9881920614279807,"step":673}
+{"detail":{"mass_sb":8296.517047549598},"kind":"core_collapse","object":1,"sim_time":186.20779174333438,"step":20896}
+--- [2026-12-20T21:12:23-05:00] iron-core remake, stage 2: s_20000 continued, 10-step dumps -> build/d283/massive10
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=20890 sim_time=186.181941 until=met
+wall 25 s
+{"detail":{"mass_sb":8297.17400004249},"kind":"core_collapse","object":1,"sim_time":186.18194075720385,"step":20890}
+run [("dump", "/home/ybelanger/.cache/sandbox-reactions/dumps/m0-d283_massive_iron_core_s20860.bin"), ("k", "1")]                 
+20860 t 186.052 S>=10 60 m 5767.8 Eth 1446614.7 @floor 0 held 0 | (399,400) S269 T403.486 th/c0.373649 Xn0.00 Fe0.79 disk5971.5 
+--- stage per dump (observers watch.ages[0][1][2]) on the fix
+build/d283/massive/dumps 1000:main_sequence → 14000:he_core → 15000:main_sequence → 16000:he_core → 19000:o_burn → 20896:core_collapse (last 20896)
+build/d283/massive10/dumps 20010:o_burn → 20160:si_burn → 20520:main_sequence → 20890:core_collapse (last 20890)
+build/d283/after/dumps 21100:core_collapse → 21200:supernova → 25300:neutron_star (last 26000)
+build/d281/after/dumps 21100:iron_core → 21500:core_collapse → 21600:supernova → 25800:neutron_star (last 26000)
+--- X_H at the densest cell and in its 5x5, fix (from scratch) vs today (M0-D237's run)
+d283/14000: centre (399,400) Σ 7.0 X_H 4.34e-01 X_He 2.92e-01 X_Fe 0.00 | 5x5 X_H 4.34e-01–4.44e-01
+d283/15000: centre (399,399) Σ 8.2 X_H 3.94e-01 X_He 1.41e-01 X_Fe 0.00 | 5x5 X_H 3.94e-01–4.04e-01
+d283/19000: centre (399,400) Σ 46.8 X_H 2.68e-01 X_He 2.42e-03 X_Fe 0.00 | 5x5 X_H 2.68e-01–2.73e-01
+d283/20500: centre (399,400) Σ 162.1 X_H 2.47e-01 X_He 5.52e-05 X_Fe 0.72 | 5x5 X_H 2.47e-01–2.48e-01
+d283/20860: centre (399,400) Σ 269.3 X_H 2.07e-01 X_He 1.74e-05 X_Fe 0.79 | 5x5 X_H 2.07e-01–2.11e-01
+m0-d237/14000: centre (400,400) Σ 37.7 X_H 8.32e-02 X_He 3.58e-03 X_Fe 0.00 | 5x5 X_H 8.32e-02–2.21e-01
+m0-d237/15000: centre (400,400) Σ 51.2 X_H 5.39e-02 X_He 2.92e-03 X_Fe 0.01 | 5x5 X_H 5.39e-02–2.02e-01
+m0-d237/19000: centre (400,400) Σ 177.9 X_H 2.50e-04 X_He 1.16e-06 X_Fe 1.00 | 5x5 X_H 2.50e-04–2.33e-01
+m0-d237/20500: centre (400,400) Σ 234.2 X_H 7.95e-02 X_He 2.51e-04 X_Fe 0.86 | 5x5 X_H 1.36e-03–2.81e-01
+m0-d237/21000: centre (400,400) Σ 287.1 X_H 1.07e-01 X_He 1.31e-04 X_Fe 0.84 | 5x5 X_H 1.56e-03–2.56e-01
+today (M0-D237's run, 100-step dumps): 100:protostar → 700:main_sequence → 10900:he_core → 11100:main_sequence → 11300:he_core → 11500:main_sequence → 11600:he_core → 11800:main_sequence → 11900:he_core → 14700:o_burn → 16200:si_burn → 16700:main_sequence → 17500:si_burn → 17600:iron_core → 21432:core_collapse (last 21432)
+today events: [('ignition', 680, 9632), ('core_collapse', 21432, 5809)]
+fix events: [('ignition', 673, 9632), ('core_collapse', 20896, 8297)]

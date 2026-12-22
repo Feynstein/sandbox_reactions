@@ -1,0 +1,446 @@
+==== 2026-12-20T22:23:03-05:00 sod · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai - one clean copy runs, and is recorded
+==== 2026-12-20T22:21:25-05:00 sod · clean · a fresh scratch copy of the tree
+== 2026-12-20T22:21:26-05:00 sod · task M0-D285 · box laserax-ai :: bash tests/gpu.sh sod physics
+-- sod · exit=0 · 18.10 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-yytu7aj4/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-yytu7aj4/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.55s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 19 tests
+test sod::a_composition_contact_at_rest_stays_a_step ... SR-SOD-CONTACT twin 128x4, 1000 steps: max |ΔX| 0.00e0, max |Π/Π0 − 1| 0.00e0, max |u|/c 0.00e0
+ok
+test sod::a_strip_laid_along_y_is_the_same_run ... SR-SOD-RUN twin 400x4 strip: 824 steps to t = 80
+SR-SOD-Y twin: the y-oriented strip within 0.00e0 of the x-oriented one
+ok
+test sod::a_thin_cell_beside_dense_gas_takes_no_leap ... SR-SOD-THIN build/m0-d155/s_3326.bin is not here (/tmp/pb-redarm-yytu7aj4/arm0/crates/sr-engine/../../build/m0-d155/s_3326.bin: No such file or directory (os error 2)): scenes/thin_cell.bin read as it is, not re-cut
+SR-SOD-THIN twin: the rule holds 1 cells of the cut, the life held 7; Δt 4.949983e-3
+SR-SOD-THIN twin: the thin cell Σ 6.1349e-3, m (-2.6427e-2, +7.8718e-2), E 1.2928e0, |v| 1.3535e1; the worst free cell (38, 35) |v| 4.0269e1, 1.128 × its neighbours' largest (bound 10; without the bracket 54.6 at the thin cell, M0-D155)
+ok
+test sod::gpu_a_composition_contact_at_rest_stays_a_step ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-CONTACT gpu 128x64, 1000 steps to t = 5.4118: max |ΔX| 1.70e-5, max |Π/Π0 − 1| 3.86e-6, max |u|/c 4.65e-7
+ok
+test sod::gpu_a_thin_cell_beside_dense_gas_takes_no_leap ... SR-SOD-THIN build/m0-d155/s_3326.bin is not here (/tmp/pb-redarm-yytu7aj4/arm0/crates/sr-engine/../../build/m0-d155/s_3326.bin: No such file or directory (os error 2)): scenes/thin_cell.bin read as it is, not re-cut
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-THIN gpu: Δt 4.949993e-3, 1 cells held after the step
+SR-SOD-THIN gpu: the thin cell Σ 6.1349e-3, m (-2.6427e-2, +7.8718e-2), E 1.2928e0, |v| 1.3535e1; the worst free cell (38, 35) |v| 4.0269e1, 1.128 × its neighbours' largest (bound 10; without the bracket 54.6 at the thin cell, M0-D155)
+ok
+test sod::gpu_every_row_is_the_same_gas ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-RUN gpu 400x64 world: 824 steps to t = 80.063417 (SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-ROWS gpu: every row within 3.28e-6 of row 0 (channel 0, row 12), |v| ≤ 3.98e-7
+ok
+test sod::gpu_mass_energy_and_the_walls_momentum_hold ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-CONS gpu: mass 1.409e-8, energy 1.824e-8 relative; momentum 4611.6528 for 4611.6528 (6.532e-9), y momentum 1.357e-5
+ok
+test sod::gpu_the_l1_density_error_is_within_two_percent ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-L1 gpu at t = 80.0634: worst row's Σ|ρ − ρ_exact| / Σρ_exact = 0.2871 % ≤ 2 %
+ok
+test sod::gpu_the_shock_is_within_one_cell ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-SHOCK gpu at t = 80.0634: worst row 29, numerical 357.052, exact 356.722, off 0.330 cells ≤ 1
+ok
+test sod::gpu_the_tube_laid_along_y_is_the_same_run ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-Y gpu: 824 steps, t = 80.063417 along y and 80.063417 along x, states within 3.87e-6
+ok
+test sod::gpu_with_cold_pressure_on_a_flow_conserves_and_stays_physical ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-COLD gpu: 972 steps to t = 20.0098, mass 1.352e-8, energy 4.043e-9 relative, momentum 90636.9412 for 90637.2286 (3.171e-6)
+ok
+test sod::mass_energy_and_the_walls_momentum_are_exact ... SR-SOD-CONS twin: mass 9.000000000000000e2 → 8.999999999999999e2, energy 8.800000011920929e2 → 8.800000011920932e2
+SR-SOD-CONS twin: momentum 287.9999995232 against the walls' (P_L − P_R) · t · 4 = 287.9999995232
+ok
+test sod::species_ride_the_mass_flux_and_change_nothing_else ... SR-SOD-SPECIES twin: ΣX_i − 1 within 2.4e-15, X_H in [0.00e0, 1.000000000000000], contact 262.234 for exact 260.805
+ok
+test sod::the_l1_density_error_is_within_two_percent ... SR-SOD-L1 twin: Σ|ρ − ρ_exact| / Σρ_exact = 0.2811 % ≤ 2 %
+ok
+test sod::the_mirrored_tube_gives_the_mirrored_run ... SR-SOD-MIRROR twin: the mirrored run within 3.66e-15 of the straight one
+ok
+test sod::the_scene_is_sods_tube ... ok
+test sod::the_shock_is_within_one_cell ... SR-SOD-SHOCK twin: numerical 356.944, exact 356.598, off 0.346 cells ≤ 1
+ok
+test sod::the_tall_scene_world_runs_as_its_strip ... SR-SOD-ROWS twin: 64 rows over 101 steps, every row within 7.99e-15 of the strip's
+ok
+test sod::with_cold_pressure_on_a_flow_conserves_and_stays_physical ... SR-SOD-COLD twin: Π 77.563 | 6.787 (cold 69.563 | 4.787), 972 steps, mass 2.00000000000000e3 → 2.00000000000000e3, momentum 5662.049117191 for 5662.049117191
+ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 587 filtered out; finished in 6.44s
+
+
+==== 2026-12-20T22:21:44-05:00 sod · plant hll-swap · a fresh scratch copy of the tree
+planted hll-swap: tests/plants/hll-swap.patch -> crates/sr-physics/src/reference/hydro.rs, crates/sr-engine/shaders/hydro.wgsl
+== 2026-12-20T22:21:45-05:00 sod · task M0-D285 · box laserax-ai :: bash tests/gpu.sh sod physics
+-- sod · exit=101 · 18.61 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-yytu7aj4/arm1/crates/sr-physics)
+warning: unused variable: `r`
+   --> crates/sr-physics/src/reference/hydro.rs:544:22
+    |
+544 |     fn hll(l: &Face, r: &Face, dir: usize) -> [f64; COMPONENTS] {
+    |                      ^ help: if this is intentional, prefix it with an underscore: `_r`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-yytu7aj4/arm1/crates/sr-engine)
+warning: `sr-physics` (lib) generated 1 warning (run `cargo fix --lib -p sr-physics` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 11.94s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 19 tests
+test sod::a_composition_contact_at_rest_stays_a_step ... SR-SOD-CONTACT twin 128x4, 1000 steps: max |ΔX| 0.00e0, max |Π/Π0 − 1| 0.00e0, max |u|/c 0.00e0
+ok
+test sod::a_strip_laid_along_y_is_the_same_run ... 
+thread 'sod::a_strip_laid_along_y_is_the_same_run' (1103987) panicked at crates/sr-physics/src/reference/hydro.rs:1082:13:
+Δt collapsed to 0.000000000748983361041794 at t = 1.0021312888299856 after 116 steps
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test sod::a_thin_cell_beside_dense_gas_takes_no_leap ... SR-SOD-THIN build/m0-d155/s_3326.bin is not here (/tmp/pb-redarm-yytu7aj4/arm1/crates/sr-engine/../../build/m0-d155/s_3326.bin: No such file or directory (os error 2)): scenes/thin_cell.bin read as it is, not re-cut
+SR-SOD-THIN twin: the rule holds 1 cells of the cut, the life held 7; Δt 4.949983e-3
+SR-SOD-THIN twin: the thin cell Σ 7.8927e-4, m (+1.9200e-2, +1.1977e-2), E 3.5715e-1, |v| 2.8672e1; the worst free cell (38, 35) |v| 4.2066e1, 1.125 × its neighbours' largest (bound 10; without the bracket 54.6 at the thin cell, M0-D155)
+ok
+test sod::gpu_a_composition_contact_at_rest_stays_a_step ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+
+thread 'sod::gpu_a_composition_contact_at_rest_stays_a_step' (1103993) panicked at crates/sr-engine/tests/gpu/sod.rs:392:9:
+non-finite state: Some(NonFinite { step: 320, x: 59, y: 0, channel: "energy" })
+FAILED
+test sod::gpu_a_thin_cell_beside_dense_gas_takes_no_leap ... SR-SOD-THIN build/m0-d155/s_3326.bin is not here (/tmp/pb-redarm-yytu7aj4/arm1/crates/sr-engine/../../build/m0-d155/s_3326.bin: No such file or directory (os error 2)): scenes/thin_cell.bin read as it is, not re-cut
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-THIN gpu: Δt 4.949993e-3, 4 cells held after the step
+SR-SOD-THIN gpu: the thin cell Σ 7.8926e-4, m (+1.9200e-2, +1.1977e-2), E 3.5715e-1, |v| 2.8672e1; the worst free cell (38, 35) |v| 4.2066e1, 1.125 × its neighbours' largest (bound 10; without the bracket 54.6 at the thin cell, M0-D155)
+ok
+test sod::gpu_every_row_is_the_same_gas ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+
+thread 'sod::gpu_every_row_is_the_same_gas' (1104011) panicked at crates/sr-engine/tests/gpu/sod.rs:392:9:
+non-finite state: Some(NonFinite { step: 320, x: 221, y: 0, channel: "x_H" })
+FAILED
+test sod::gpu_mass_energy_and_the_walls_momentum_hold ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+
+thread 'sod::gpu_mass_energy_and_the_walls_momentum_hold' (1104016) panicked at crates/sr-engine/tests/gpu/sod.rs:392:9:
+non-finite state: Some(NonFinite { step: 320, x: 221, y: 0, channel: "x_H" })
+FAILED
+test sod::gpu_the_l1_density_error_is_within_two_percent ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+
+thread 'sod::gpu_the_l1_density_error_is_within_two_percent' (1104021) panicked at crates/sr-engine/tests/gpu/sod.rs:392:9:
+non-finite state: Some(NonFinite { step: 320, x: 221, y: 0, channel: "x_H" })
+FAILED
+test sod::gpu_the_shock_is_within_one_cell ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+
+thread 'sod::gpu_the_shock_is_within_one_cell' (1104026) panicked at crates/sr-engine/tests/gpu/sod.rs:392:9:
+non-finite state: Some(NonFinite { step: 320, x: 221, y: 0, channel: "x_H" })
+FAILED
+test sod::gpu_the_tube_laid_along_y_is_the_same_run ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+
+thread 'sod::gpu_the_tube_laid_along_y_is_the_same_run' (1104031) panicked at crates/sr-engine/tests/gpu/sod.rs:392:9:
+non-finite state: Some(NonFinite { step: 320, x: 221, y: 0, channel: "x_H" })
+FAILED
+test sod::gpu_with_cold_pressure_on_a_flow_conserves_and_stays_physical ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+
+thread 'sod::gpu_with_cold_pressure_on_a_flow_conserves_and_stays_physical' (1104036) panicked at crates/sr-engine/tests/gpu/sod.rs:392:9:
+non-finite state: Some(NonFinite { step: 256, x: 230, y: 18, channel: "energy" })
+FAILED
+test sod::mass_energy_and_the_walls_momentum_are_exact ... 
+thread 'sod::mass_energy_and_the_walls_momentum_are_exact' (1104041) panicked at crates/sr-physics/src/reference/hydro.rs:1082:13:
+Δt collapsed to 0.000000000748983361041794 at t = 1.0021312888299856 after 116 steps
+FAILED
+test sod::species_ride_the_mass_flux_and_change_nothing_else ... 
+thread 'sod::species_ride_the_mass_flux_and_change_nothing_else' (1104042) panicked at crates/sr-physics/src/reference/hydro.rs:1082:13:
+Δt collapsed to 0.00000000029478248748762166 at t = 1.003127525063753 after 139 steps
+FAILED
+test sod::the_l1_density_error_is_within_two_percent ... 
+thread 'sod::the_l1_density_error_is_within_two_percent' (1104044) panicked at crates/sr-physics/src/reference/hydro.rs:1082:13:
+Δt collapsed to 0.000000000748983361041794 at t = 1.0021312888299856 after 116 steps
+FAILED
+test sod::the_mirrored_tube_gives_the_mirrored_run ... 
+thread 'sod::the_mirrored_tube_gives_the_mirrored_run' (1104045) panicked at crates/sr-physics/src/reference/hydro.rs:1082:13:
+Δt collapsed to 0.0000000004004484961485459 at t = 2.2823555317207935 after 134 steps
+FAILED
+test sod::the_scene_is_sods_tube ... ok
+test sod::the_shock_is_within_one_cell ... 
+thread 'sod::the_shock_is_within_one_cell' (1104047) panicked at crates/sr-physics/src/reference/hydro.rs:1082:13:
+Δt collapsed to 0.000000000748983361041794 at t = 1.0021312888299856 after 116 steps
+FAILED
+test sod::the_tall_scene_world_runs_as_its_strip ... 
+thread 'sod::the_tall_scene_world_runs_as_its_strip' (1104049) panicked at crates/sr-physics/src/reference/hydro.rs:1082:13:
+Δt collapsed to 0.00000000008501905455259569 at t = 1.0020353675150901 after 166 steps
+FAILED
+test sod::with_cold_pressure_on_a_flow_conserves_and_stays_physical ... 
+thread 'sod::with_cold_pressure_on_a_flow_conserves_and_stays_physical' (1104082) panicked at crates/sr-physics/src/reference/hydro.rs:1082:13:
+Δt collapsed to 0.0000000007388487356710203 at t = 0.2279529273120293 after 141 steps
+FAILED
+
+failures:
+
+failures:
+    sod::a_strip_laid_along_y_is_the_same_run
+    sod::gpu_a_composition_contact_at_rest_stays_a_step
+    sod::gpu_every_row_is_the_same_gas
+    sod::gpu_mass_energy_and_the_walls_momentum_hold
+    sod::gpu_the_l1_density_error_is_within_two_percent
+    sod::gpu_the_shock_is_within_one_cell
+    sod::gpu_the_tube_laid_along_y_is_the_same_run
+    sod::gpu_with_cold_pressure_on_a_flow_conserves_and_stays_physical
+    sod::mass_energy_and_the_walls_momentum_are_exact
+    sod::species_ride_the_mass_flux_and_change_nothing_else
+    sod::the_l1_density_error_is_within_two_percent
+    sod::the_mirrored_tube_gives_the_mirrored_run
+    sod::the_shock_is_within_one_cell
+    sod::the_tall_scene_world_runs_as_its_strip
+    sod::with_cold_pressure_on_a_flow_conserves_and_stays_physical
+
+test result: FAILED. 4 passed; 15 failed; 0 ignored; 0 measured; 587 filtered out; finished in 6.55s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-20T22:22:04-05:00 sod · plant hll-hot-face-twin · a fresh scratch copy of the tree
+planted hll-hot-face-twin: tests/plants/hll-hot-face-twin.patch -> crates/sr-physics/src/reference/hydro.rs
+== 2026-12-20T22:22:05-05:00 sod · task M0-D285 · box laserax-ai :: bash tests/gpu.sh sod physics
+-- sod · exit=101 · 18.26 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-yytu7aj4/arm2/crates/sr-physics)
+warning: unused variable: `hot`
+   --> crates/sr-physics/src/reference/hydro.rs:346:9
+    |
+346 |     let hot = |f: f64| {
+    |         ^^^ help: if this is intentional, prefix it with an underscore: `_hot`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-yytu7aj4/arm2/crates/sr-engine)
+warning: `sr-physics` (lib) generated 1 warning (run `cargo fix --lib -p sr-physics` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 11.75s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 19 tests
+test sod::a_composition_contact_at_rest_stays_a_step ... SR-SOD-CONTACT twin 128x4, 1000 steps: max |ΔX| 0.00e0, max |Π/Π0 − 1| 0.00e0, max |u|/c 0.00e0
+ok
+test sod::a_strip_laid_along_y_is_the_same_run ... SR-SOD-RUN twin 400x4 strip: 824 steps to t = 80
+SR-SOD-Y twin: the y-oriented strip within 0.00e0 of the x-oriented one
+ok
+test sod::a_thin_cell_beside_dense_gas_takes_no_leap ... SR-SOD-THIN build/m0-d155/s_3326.bin is not here (/tmp/pb-redarm-yytu7aj4/arm2/crates/sr-engine/../../build/m0-d155/s_3326.bin: No such file or directory (os error 2)): scenes/thin_cell.bin read as it is, not re-cut
+SR-SOD-THIN twin: the rule holds 1 cells of the cut, the life held 7; Δt 4.949983e-3
+SR-SOD-THIN twin: the thin cell Σ 1.4778e-3, m (-4.3519e-3, -6.2128e-1), E 1.8164e2, |v| 4.2041e2; the worst free cell (32, 32) |v| 4.2041e2, 11.066 × its neighbours' largest (bound 10; without the bracket 54.6 at the thin cell, M0-D155)
+
+thread 'sod::a_thin_cell_beside_dense_gas_takes_no_leap' (1104418) panicked at crates/sr-engine/tests/gpu/sod.rs:668:5:
+twin: cell (32, 32) at |v| 4.204086517340856e2, 11.06596604849169 × its neighbours' largest
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test sod::gpu_a_composition_contact_at_rest_stays_a_step ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-CONTACT gpu 128x64, 1000 steps to t = 5.4118: max |ΔX| 1.70e-5, max |Π/Π0 − 1| 3.86e-6, max |u|/c 4.65e-7
+ok
+test sod::gpu_a_thin_cell_beside_dense_gas_takes_no_leap ... SR-SOD-THIN build/m0-d155/s_3326.bin is not here (/tmp/pb-redarm-yytu7aj4/arm2/crates/sr-engine/../../build/m0-d155/s_3326.bin: No such file or directory (os error 2)): scenes/thin_cell.bin read as it is, not re-cut
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-THIN gpu: Δt 4.949993e-3, 1 cells held after the step
+SR-SOD-THIN gpu: the thin cell Σ 6.1349e-3, m (-2.6427e-2, +7.8718e-2), E 1.2928e0, |v| 1.3535e1; the worst free cell (38, 35) |v| 4.0269e1, 1.128 × its neighbours' largest (bound 10; without the bracket 54.6 at the thin cell, M0-D155)
+ok
+test sod::gpu_every_row_is_the_same_gas ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-RUN gpu 400x64 world: 824 steps to t = 80.063417 (SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-ROWS gpu: every row within 3.28e-6 of row 0 (channel 0, row 12), |v| ≤ 3.98e-7
+ok
+test sod::gpu_mass_energy_and_the_walls_momentum_hold ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-CONS gpu: mass 1.409e-8, energy 1.824e-8 relative; momentum 4611.6528 for 4611.6528 (6.532e-9), y momentum 1.357e-5
+ok
+test sod::gpu_the_l1_density_error_is_within_two_percent ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-L1 gpu at t = 80.0634: worst row's Σ|ρ − ρ_exact| / Σρ_exact = 0.2871 % ≤ 2 %
+ok
+test sod::gpu_the_shock_is_within_one_cell ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-SHOCK gpu at t = 80.0634: worst row 29, numerical 357.052, exact 356.722, off 0.330 cells ≤ 1
+ok
+test sod::gpu_the_tube_laid_along_y_is_the_same_run ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-Y gpu: 824 steps, t = 80.063417 along y and 80.063417 along x, states within 3.87e-6
+ok
+test sod::gpu_with_cold_pressure_on_a_flow_conserves_and_stays_physical ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-COLD gpu: 972 steps to t = 20.0098, mass 1.352e-8, energy 4.043e-9 relative, momentum 90636.9412 for 90637.2286 (3.171e-6)
+ok
+test sod::mass_energy_and_the_walls_momentum_are_exact ... SR-SOD-CONS twin: mass 9.000000000000000e2 → 8.999999999999999e2, energy 8.800000011920929e2 → 8.800000011920932e2
+SR-SOD-CONS twin: momentum 287.9999995232 against the walls' (P_L − P_R) · t · 4 = 287.9999995232
+ok
+test sod::species_ride_the_mass_flux_and_change_nothing_else ... SR-SOD-SPECIES twin: ΣX_i − 1 within 2.4e-15, X_H in [0.00e0, 1.000000000000000], contact 262.234 for exact 260.805
+ok
+test sod::the_l1_density_error_is_within_two_percent ... SR-SOD-L1 twin: Σ|ρ − ρ_exact| / Σρ_exact = 0.2811 % ≤ 2 %
+ok
+test sod::the_mirrored_tube_gives_the_mirrored_run ... SR-SOD-MIRROR twin: the mirrored run within 3.66e-15 of the straight one
+ok
+test sod::the_scene_is_sods_tube ... ok
+test sod::the_shock_is_within_one_cell ... SR-SOD-SHOCK twin: numerical 356.944, exact 356.598, off 0.346 cells ≤ 1
+ok
+test sod::the_tall_scene_world_runs_as_its_strip ... SR-SOD-ROWS twin: 64 rows over 101 steps, every row within 7.99e-15 of the strip's
+ok
+test sod::with_cold_pressure_on_a_flow_conserves_and_stays_physical ... SR-SOD-COLD twin: Π 77.563 | 6.787 (cold 69.563 | 4.787), 972 steps, mass 2.00000000000000e3 → 2.00000000000000e3, momentum 5662.049117191 for 5662.049117191
+ok
+
+failures:
+
+failures:
+    sod::a_thin_cell_beside_dense_gas_takes_no_leap
+
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 587 filtered out; finished in 6.43s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-20T22:22:23-05:00 sod · plant hll-hot-face-gpu · a fresh scratch copy of the tree
+planted hll-hot-face-gpu: tests/plants/hll-hot-face-gpu.patch -> crates/sr-engine/shaders/hydro.wgsl
+== 2026-12-20T22:22:24-05:00 sod · task M0-D285 · box laserax-ai :: bash tests/gpu.sh sod physics
+-- sod · exit=101 · 20.04 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-yytu7aj4/arm3/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-yytu7aj4/arm3/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.59s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 19 tests
+test sod::a_composition_contact_at_rest_stays_a_step ... SR-SOD-CONTACT twin 128x4, 1000 steps: max |ΔX| 0.00e0, max |Π/Π0 − 1| 0.00e0, max |u|/c 0.00e0
+ok
+test sod::a_strip_laid_along_y_is_the_same_run ... SR-SOD-RUN twin 400x4 strip: 824 steps to t = 80
+SR-SOD-Y twin: the y-oriented strip within 0.00e0 of the x-oriented one
+ok
+test sod::a_thin_cell_beside_dense_gas_takes_no_leap ... SR-SOD-THIN build/m0-d155/s_3326.bin is not here (/tmp/pb-redarm-yytu7aj4/arm3/crates/sr-engine/../../build/m0-d155/s_3326.bin: No such file or directory (os error 2)): scenes/thin_cell.bin read as it is, not re-cut
+SR-SOD-THIN twin: the rule holds 1 cells of the cut, the life held 7; Δt 4.949983e-3
+SR-SOD-THIN twin: the thin cell Σ 6.1349e-3, m (-2.6427e-2, +7.8718e-2), E 1.2928e0, |v| 1.3535e1; the worst free cell (38, 35) |v| 4.0269e1, 1.128 × its neighbours' largest (bound 10; without the bracket 54.6 at the thin cell, M0-D155)
+ok
+test sod::gpu_a_composition_contact_at_rest_stays_a_step ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-CONTACT gpu 128x64, 1000 steps to t = 5.4118: max |ΔX| 1.70e-5, max |Π/Π0 − 1| 3.86e-6, max |u|/c 4.65e-7
+ok
+test sod::gpu_a_thin_cell_beside_dense_gas_takes_no_leap ... SR-SOD-THIN build/m0-d155/s_3326.bin is not here (/tmp/pb-redarm-yytu7aj4/arm3/crates/sr-engine/../../build/m0-d155/s_3326.bin: No such file or directory (os error 2)): scenes/thin_cell.bin read as it is, not re-cut
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-THIN gpu: Δt 4.949993e-3, 1 cells held after the step
+SR-SOD-THIN gpu: the thin cell Σ 1.4779e-3, m (-4.3512e-3, -6.2125e-1), E 1.8163e2, |v| 4.2037e2; the worst free cell (32, 32) |v| 4.2037e2, 11.065 × its neighbours' largest (bound 10; without the bracket 54.6 at the thin cell, M0-D155)
+
+thread 'sod::gpu_a_thin_cell_beside_dense_gas_takes_no_leap' (1104903) panicked at crates/sr-engine/tests/gpu/sod.rs:668:5:
+gpu: cell (32, 32) at |v| 4.203661036988667e2, 11.064846067620042 × its neighbours' largest
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test sod::gpu_every_row_is_the_same_gas ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-RUN gpu 400x64 world: 824 steps to t = 80.063417 (SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-ROWS gpu: every row within 3.28e-6 of row 0 (channel 0, row 12), |v| ≤ 3.98e-7
+ok
+test sod::gpu_mass_energy_and_the_walls_momentum_hold ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-CONS gpu: mass 1.409e-8, energy 1.824e-8 relative; momentum 4611.6528 for 4611.6528 (6.532e-9), y momentum 1.357e-5
+ok
+test sod::gpu_the_l1_density_error_is_within_two_percent ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-L1 gpu at t = 80.0634: worst row's Σ|ρ − ρ_exact| / Σρ_exact = 0.2871 % ≤ 2 %
+ok
+test sod::gpu_the_shock_is_within_one_cell ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-SHOCK gpu at t = 80.0634: worst row 29, numerical 357.052, exact 356.722, off 0.330 cells ≤ 1
+ok
+test sod::gpu_the_tube_laid_along_y_is_the_same_run ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-Y gpu: 824 steps, t = 80.063417 along y and 80.063417 along x, states within 3.87e-6
+ok
+test sod::gpu_with_cold_pressure_on_a_flow_conserves_and_stays_physical ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-COLD gpu: 972 steps to t = 20.0098, mass 1.352e-8, energy 4.043e-9 relative, momentum 90636.9412 for 90637.2286 (3.171e-6)
+ok
+test sod::mass_energy_and_the_walls_momentum_are_exact ... SR-SOD-CONS twin: mass 9.000000000000000e2 → 8.999999999999999e2, energy 8.800000011920929e2 → 8.800000011920932e2
+SR-SOD-CONS twin: momentum 287.9999995232 against the walls' (P_L − P_R) · t · 4 = 287.9999995232
+ok
+test sod::species_ride_the_mass_flux_and_change_nothing_else ... SR-SOD-SPECIES twin: ΣX_i − 1 within 2.4e-15, X_H in [0.00e0, 1.000000000000000], contact 262.234 for exact 260.805
+ok
+test sod::the_l1_density_error_is_within_two_percent ... SR-SOD-L1 twin: Σ|ρ − ρ_exact| / Σρ_exact = 0.2811 % ≤ 2 %
+ok
+test sod::the_mirrored_tube_gives_the_mirrored_run ... SR-SOD-MIRROR twin: the mirrored run within 3.66e-15 of the straight one
+ok
+test sod::the_scene_is_sods_tube ... ok
+test sod::the_shock_is_within_one_cell ... SR-SOD-SHOCK twin: numerical 356.944, exact 356.598, off 0.346 cells ≤ 1
+ok
+test sod::the_tall_scene_world_runs_as_its_strip ... SR-SOD-ROWS twin: 64 rows over 101 steps, every row within 7.99e-15 of the strip's
+ok
+test sod::with_cold_pressure_on_a_flow_conserves_and_stays_physical ... SR-SOD-COLD twin: Π 77.563 | 6.787 (cold 69.563 | 4.787), 972 steps, mass 2.00000000000000e3 → 2.00000000000000e3, momentum 5662.049117191 for 5662.049117191
+ok
+
+failures:
+
+failures:
+    sod::gpu_a_thin_cell_beside_dense_gas_takes_no_leap
+
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 587 filtered out; finished in 8.36s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-20T22:22:44-05:00 sod · plant hll-for-hllc · a fresh scratch copy of the tree
+planted hll-for-hllc: tests/plants/hll-for-hllc.patch -> crates/sr-physics/src/reference/hydro.rs, crates/sr-engine/shaders/hydro.wgsl
+== 2026-12-20T22:22:45-05:00 sod · task M0-D285 · box laserax-ai :: bash tests/gpu.sh sod physics
+-- sod · exit=101 · 17.58 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-yytu7aj4/arm4/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-yytu7aj4/arm4/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.16s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 19 tests
+test sod::a_composition_contact_at_rest_stays_a_step ... SR-SOD-CONTACT twin 128x4, 1000 steps: max |ΔX| 4.95e-1, max |Π/Π0 − 1| 2.67e-2, max |u|/c 5.34e-3
+
+thread 'sod::a_composition_contact_at_rest_stays_a_step' (1105269) panicked at crates/sr-engine/tests/gpu/sod.rs:783:5:
+the contact smears: |ΔX| 4.9517599303271176e-1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test sod::a_strip_laid_along_y_is_the_same_run ... SR-SOD-RUN twin 400x4 strip: 824 steps to t = 80
+SR-SOD-Y twin: the y-oriented strip within 0.00e0 of the x-oriented one
+ok
+test sod::a_thin_cell_beside_dense_gas_takes_no_leap ... SR-SOD-THIN build/m0-d155/s_3326.bin is not here (/tmp/pb-redarm-yytu7aj4/arm4/crates/sr-engine/../../build/m0-d155/s_3326.bin: No such file or directory (os error 2)): scenes/thin_cell.bin read as it is, not re-cut
+SR-SOD-THIN twin: the rule holds 1 cells of the cut, the life held 7; Δt 4.949983e-3
+SR-SOD-THIN twin: the thin cell Σ 1.2089e-1, m (+9.8670e-1, +1.4389e-1), E 1.3887e1, |v| 8.2481e0; the worst free cell (38, 35) |v| 4.0254e1, 1.127 × its neighbours' largest (bound 10; without the bracket 54.6 at the thin cell, M0-D155)
+ok
+test sod::gpu_a_composition_contact_at_rest_stays_a_step ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-CONTACT gpu 128x64, 1000 steps to t = 5.4084: max |ΔX| 4.95e-1, max |Π/Π0 − 1| 2.67e-2, max |u|/c 5.34e-3
+
+thread 'sod::gpu_a_composition_contact_at_rest_stays_a_step' (1105290) panicked at crates/sr-engine/tests/gpu/sod.rs:804:5:
+the contact smears: |ΔX| 4.9532386660575867e-1
+FAILED
+test sod::gpu_a_thin_cell_beside_dense_gas_takes_no_leap ... SR-SOD-THIN build/m0-d155/s_3326.bin is not here (/tmp/pb-redarm-yytu7aj4/arm4/crates/sr-engine/../../build/m0-d155/s_3326.bin: No such file or directory (os error 2)): scenes/thin_cell.bin read as it is, not re-cut
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-THIN gpu: Δt 4.949993e-3, 1 cells held after the step
+SR-SOD-THIN gpu: the thin cell Σ 1.2089e-1, m (+9.8670e-1, +1.4389e-1), E 1.3887e1, |v| 8.2481e0; the worst free cell (38, 35) |v| 4.0254e1, 1.127 × its neighbours' largest (bound 10; without the bracket 54.6 at the thin cell, M0-D155)
+ok
+test sod::gpu_every_row_is_the_same_gas ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-RUN gpu 400x64 world: 824 steps to t = 80.006674 (SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-ROWS gpu: every row within 1.79e-6 of row 0 (channel 3, row 59), |v| ≤ 3.02e-7
+ok
+test sod::gpu_mass_energy_and_the_walls_momentum_hold ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-CONS gpu: mass 3.497e-9, energy 2.028e-8 relative; momentum 4608.3841 for 4608.3844 (6.944e-8), y momentum -1.282e-5
+ok
+test sod::gpu_the_l1_density_error_is_within_two_percent ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-L1 gpu at t = 80.0067: worst row's Σ|ρ − ρ_exact| / Σρ_exact = 0.3193 % ≤ 2 %
+ok
+test sod::gpu_the_shock_is_within_one_cell ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-SHOCK gpu at t = 80.0067: worst row 58, numerical 356.946, exact 356.611, off 0.335 cells ≤ 1
+ok
+test sod::gpu_the_tube_laid_along_y_is_the_same_run ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-Y gpu: 824 steps, t = 80.006676 along y and 80.006674 along x, states within 2.12e-6
+ok
+test sod::gpu_with_cold_pressure_on_a_flow_conserves_and_stays_physical ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SOD-COLD gpu: 972 steps to t = 20.0070, mass 6.666e-9, energy 1.401e-8 relative, momentum 90624.1960 for 90624.4824 (3.160e-6)
+ok
+test sod::mass_energy_and_the_walls_momentum_are_exact ... SR-SOD-CONS twin: mass 9.000000000000000e2 → 9.000000000000005e2, energy 8.800000011920929e2 → 8.800000011920927e2
+SR-SOD-CONS twin: momentum 287.9999995232 against the walls' (P_L − P_R) · t · 4 = 287.9999995232
+ok
+test sod::species_ride_the_mass_flux_and_change_nothing_else ... SR-SOD-SPECIES twin: ΣX_i − 1 within 1.6e-15, X_H in [0.00e0, 1.000000000000000], contact 262.252 for exact 260.805
+ok
+test sod::the_l1_density_error_is_within_two_percent ... SR-SOD-L1 twin: Σ|ρ − ρ_exact| / Σρ_exact = 0.3187 % ≤ 2 %
+ok
+test sod::the_mirrored_tube_gives_the_mirrored_run ... SR-SOD-MIRROR twin: the mirrored run within 0.00e0 of the straight one
+ok
+test sod::the_scene_is_sods_tube ... ok
+test sod::the_shock_is_within_one_cell ... SR-SOD-SHOCK twin: numerical 356.935, exact 356.598, off 0.337 cells ≤ 1
+ok
+test sod::the_tall_scene_world_runs_as_its_strip ... SR-SOD-ROWS twin: 64 rows over 101 steps, every row within 9.44e-15 of the strip's
+ok
+test sod::with_cold_pressure_on_a_flow_conserves_and_stays_physical ... SR-SOD-COLD twin: Π 77.563 | 6.787 (cold 69.563 | 4.787), 972 steps, mass 2.00000000000000e3 → 2.00000000000000e3, momentum 5662.049117191 for 5662.049117191
+ok
+
+failures:
+
+failures:
+    sod::a_composition_contact_at_rest_stays_a_step
+    sod::gpu_a_composition_contact_at_rest_stays_a_step
+
+test result: FAILED. 17 passed; 2 failed; 0 ignored; 0 measured; 587 filtered out; finished in 6.33s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

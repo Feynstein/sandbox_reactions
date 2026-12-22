@@ -1,0 +1,4 @@
+# M0-D293 | launch headless-boot | 2026-12-21T16:54:31-0500
+$ build/target/release/sandbox-reactions headless --scene preset:sun --steps 200 --out /tmp/pb-launch-headless-boot-7lxnb9dj
+SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=200 sim_time=3.530968 until=none

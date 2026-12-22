@@ -233,3 +233,148 @@ logs/M0-TW.walk4.xvfb{96..99}.log, logs/M0-TW.walk4.build.log, logs/M0-TW.walk4.
   walks): this route. M0-V12, M0-T90, M0-V13, M0-V17, M0-TD (twice): answered by walk 1 (§ Carried flags answered above), met
   again here in TW4-W14, W15, W17; start.sh and `--measure-ui 600` stay the lead's desk run. M0-D256: walk 2 (TW2-W12), not
   re-walked. M0-D271's «no timing fail» word: no timed suite ran here.
+
+# M0-TW — walk 5 (2026-12-21, linux-pc)
+
+## Route
+- The lead's word (2026-12-21): «do task TW, but do it like the same time we did it, have an opus agent at high walk it» — walk
+  4's route: the agent (Opus 5.5, high, launched by the scribe) drives every life to its end in private displays, journals, and
+  measures each finding once against the code; the forks and the gate are the lead's, asked later by the scribe. The walker
+  alone: no second readers, no sub-agents, no workflow.
+- Box: linux-pc (laserax-ai), RTX 5090 idle at the start (0 %, 4 MiB), status ports 47821–47824 free, no X lock on :96–:99.
+- Binary: `cargo build --release --locked -p sr-app` (2026-12-21 12:02, exit 0, 1 s — sr-app relinked over the 11:49:54
+  binary; logs/M0-TW.walk5.build.log), binary 12:02:31.
+- Displays: four private Xvfb (:97 UI items, :98 Sun-like, :99 Giant, :96 Massive; 1920 × 1080 × 24, -nolisten tcp), status
+  ports 47821–47824, `--adapter "RTX 5090"` (`SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA` in every
+  game's log, no SR-ERROR, no panic); all started and stopped by this task (PIDs in logs/M0-TW.walk5.log). Window, input and
+  layout as walk 4's; every press, release, right-click (none sent), wheel notch and key logged with its point (TW4-W9's gap closed).
+- Drivers (scratchpad, not kept): `w5.py` (start, stop, status, input, shot with OCR), `life.py` (walk 4's life driver plus a
+  rolling burst: ≈ 6 Hz from the late stages, the last 10 s kept in memory, saved at any late banner with every frame for 3 s
+  after it — M0-D290's ring), `strokes.py`/`strokes2.py` (TW5-W1–W3), `dab.py`/`ring.py`/`sym.py` (TW5-W5–W8, W18), `grid.py`/
+  `zoom.py` (the end probes), `ringscan.py` (the ring's radius by annulus means), `stages.py` (logs → first reads, the scan).
+- A start-up slip: the three life drivers shared one OCR temp file, so the first ≈ 40 s of OCR text (the drops, the ignition
+  banners) mixed the games' panels (12:05:30–12:06:18); the drivers were stopped and resumed without a new drop, the pictures
+  kept, and those shots re-OCR'd (the `re-OCR of …` lines in logs/M0-TW.walk5.log). The ignition steps are the status port's.
+
+## Sessions (wall clock, America/Toronto)
+| Game | Life | Wall | Images |
+|---|---|---|---|
+| 1 (:97) | M0-D277's strokes at walk 4's speeds and past them, Eraser and Heat on a fast path (x01–x07); walk 4's y01 hydrogen dab, the ring's hottest cell (y01_rim_*); the held iron dab (y03); the dab repeats and the pointer-to-cell scan (y04–y06) | 12:03–12:14, 12:43–13:05 | images/tw5/x*, y* |
+| 2 (:98) | Sun-like, clean, to «Ending: white dwarf» (169,431) and on to 216,083 (paused there) (D254, D271, D273, D265); end probe at z = 8 | 12:05–13:13 (unread 12:44–13:04, TW5-W23) | images/tw5/sun_* |
+| 3 (:99) | Giant to «Ending: black hole» (25,677), the supernova's ring in a burst (8,369); D278/D267 at z = 8 | 12:05–12:43 | images/tw5/giant_* |
+| 4 (:96) | Massive to «Ending: neutron star» (26,479), the supernova's ring in a burst (19,784), the core through the double collapse, the iron banner on the neutron star (24,621); the remnant at z = 1 and 8 | 12:05–12:43 | images/tw5/massive_* |
+
+images/tw5/ is git-ignored (202 MB, 801 pictures); logs: logs/M0-TW.walk5.log (every shot with its status and OCR, the probes, the inputs, the starts and stops),
+logs/M0-TW.walk5.{sun,giant,massive}.drive.log, logs/M0-TW.walk5.{g1,sun,giant,massive}.game.log, logs/M0-TW.walk5.xvfb{96..99}.log,
+logs/M0-TW.walk5.build.log.
+
+## The lead's answers (verbatim picks, 2026-12-21)
+1. Block of four: «Measure the cause first (Recommended)» (W13 → M0-D291) · «Measure the cause first (Recommended)» (W14 →
+   M0-D292) · «Fix in M0 (Recommended)» (W2 → M0-D293) · «Fix in M0 (Recommended)» (W19 → M0-D294).
+2. Block of two: «As specified (Recommended)» (W6 → a flag to M0-TZ) · the gate «Withhold, fix, walk again (Recommended)», shown
+   as «NO-GO: M0-TW stays BLOCKED; the four D's go above it; walk 6 re-walks them. The Massive alone (≈ 27 min) plus the UI items
+   would do.» — NO-GO.
+- The scribe's own checks before asking (the session's rung, Opus 5.5, xhigh): `cell_at`'s 30 offsets replayed in numpy (the
+  walker's list to the offset); time.rs:431–446, banner.rs:110–130, left.rs:485–543 and desktop.rs:605–630 read against W2, W13
+  and W19's causes; images/tw5/massive_ev03a (the iron banner under «Neutron star», ×0.1), giant_sn_ring_strip (the ring) and
+  massive_end_core_crops (the dark cell at z = 1 and 8) looked at — each as journalled.
+
+## What this walk did not prove
+- Motion, smoothness and input feel (static capture); the fps figures are NVIDIA presenting into a software X server, four games
+  on one RTX 5090. The supernova ring's smoothness: sampled at ≈ 6.7 Hz (9 frames over its 1.2 s), its radius by annulus means.
+- How a human hand presses and flicks (TW5-W2: xdotool's chains press and move in the same millisecond); the real mouse's wheel
+  notch on the lead's desktop (TW4-W7, still Awaiting lead (1)).
+- start.sh's own boot on the lead's desktop; `--measure-ui 600` (M0-V17's flag); Windows.
+- Why the Massive's cut at 24,621 belongs to an unbooked id (TW5-W13): the window shows the banner, not the cut's owners.
+- The stages suite on the HLLC tree (owed to the lead, Awaiting lead (12)/(14)): the three lives here are one run each (R22).
+
+## Deviations
+- Lives past R4's 10 minutes (the Sun-like 67 min, the Giant 35 min, the Massive 27 min) ran in private displays on the lead's
+  word «like the same time we did it», as walks 2–4; DEBUG lane, never acceptance.
+- No second readers: the lead's word named one Opus agent at high; the scribe's brief said alone.
+- The Massive and Giant games were stopped at 12:43 after their end probes, so the Sun-like ran its white dwarf alone on the card.
+- The OCR slip of the first 40 s (§ Route) — pictures unaffected, re-OCR'd.
+- The Sun-like's driver stopped at 171,846 on the big stars' «150 s past Ending» rule (my slip, TW5-W23) and the session dropped
+  at 12:54 on an API sign-in fault; on the lead's «carry on, restart the agent» the walk resumed at 13:04 (reads every 15 s from
+  204,304, paused at 216,083). The games left running across the drop were this task's own (the Sun-like, the paused UI game).
+- My TW5-W8 reading (an asymmetric iron dab) was the pointer's cell slip (TW5-W18 A, W19 F), found by repeating the dab.
+- (The scribe.) The walk was delegated: the instruction file's one-task-solo default (no sub-agents outside « you are an
+  orchestrator » or ultracode) set aside on the lead's own word naming the agent, its model and level; the scribe briefed it,
+  resumed it after the drop with its context (not a fresh agent), and kept the triage, the forks, the filing and the close.
+
+## Carried flags answered
+- M0-D277 (fast strokes): TW5-W1 (met: one band at 388–8,596 px/s), W2 (the head and tail), W3 (Eraser, Heat).
+- M0-D274/D279/D280/D288 (the dab's rim): TW5-W5 (met: ring's hottest 3,770 K = 8.3 sb ≤ 10 sb; walk 4 17–19 sb), W6 (the
+  look unchanged under Glow's 3,000 K), W7 (the iron dab: no blazing rim, 4.8 sb).
+- M0-D275/D281 (+D282–D287): TW5-W12 (met: «Core» never 10.0 K, lowest 37,700 K; the double collapse seen), W14 (one held cell
+  at the floor beside the centre, drawn dark).
+- M0-D290 / M0-D276 (the supernova's flash): TW5-W9 (Giant), W10 (Massive) — met; TW4-W14 answered.
+- M0-D265 (iron banner once per star): TW5-W13 on the Massive (an iron banner after the supernova); the Sun-like: none, TW5-W22.
+- M0-D278 / M0-D267 (the hole): TW5-W17 — met.
+- M0-D273 / M0-D271 / M0-D254 (the Sun-like's white dwarf): TW5-W21 (met: «White dwarf: cooling» and its ending throughout, «Core» never 10.0 K, drawn bright; 41 held cells, none at the floor but a thin moving rim cell).
+- Regression across the three lives: TW5-W11, W16, W20 — every ending reached, no panic, no NaN, no stuck stage.
+- M0-D272: TW5-W4. M0-D269 (the halo, not a finding): not journalled. M0-V12, M0-T90, M0-V13, M0-V17, M0-TD (twice), M0-D255,
+  M0-D256, M0-D270: answered by walks 1–4, not met again as findings; start.sh and `--measure-ui 600` stay the lead's desk run.
+  M0-D271's «no timing fail» word: no timed suite ran here.
+
+# M0-TW — walk 6 (2026-12-21, linux-pc) — the gate approved
+
+## Route
+- The lead's word (2026-12-21): «To task TW. You will do the walk for me and come up with the results. Like the other walks before
+  you.» — the agent (Opus 5.6, xhigh) walks it itself; no sub-agents, no workflow; the forks and the gate asked at the end.
+- Scope: walk 5's list (the Massive past its neutron star, the flicks, the pointer-to-cell map) and, beside it, the Giant and the
+  Sun-like again and walk 5's two dabs — M0-D296 changed the physics beside a held core after walk 5.
+- Box: linux-pc (laserax-ai), RTX 5090 idle at the start (0 %, 4 MiB); no X lock, ports 47821–47824 free.
+- Binary: rebuilt (17:58:32, exit 0) — the one on disk (16:54) predated M0-D294's left.rs and zoom.rs (17:51).
+- Drivers (scratchpad, not kept): walk 5's, found on disk and copied, with one stop rule per life (TW5-W23), an OCR temp file per
+  thread, and a remnant probe (pause, z = 8, 9 × 9 cells, zoom back, play, Max) at set ages; new: strokes6.py, cells6.py, reg6.py,
+  gridread.py (a probe as a table), scan.py (stages, step-backs, lost endings).
+
+## Sessions (wall clock, America/Toronto)
+| Game | Life | Wall | Images |
+|---|---|---|---|
+| 1 (:97) | flicks, Eraser, Heat, the world's edge (x01–x06); the two dabs' rows and columns; walk 5's H and Fe dabs (y01, y02); taps, z = 8, presets (r01–r06) | 17:59–18:05 | images/tw6/x*, y*, r* |
+| 2 (:98) | Sun-like to «Ending: white dwarf» (171,926) and on to 200,012; probes at 173,703 and 185,698 | 17:59–18:48 | images/tw6/sun_* |
+| 3 (:99) | Giant to «Ending: black hole» (25,666) and on to 27,701; the ring; probe at 11,640 | 17:59–18:30 | images/tw6/giant_* |
+| 4 (:96) | Massive to «Ending: neutron star» (26,703) and on to 34,015; the ring; probes at 24,595, 25,478, 26,776, 28,780, 31,282 | 17:59–18:30 | images/tw6/massive_* |
+
+images/tw6/ is git-ignored (196 MB, 756 pictures); logs: logs/M0-TW.walk6.log (every shot, probe, input, start and stop),
+logs/M0-TW.walk6.{g1,sun,giant,massive}.game.log, logs/M0-TW.walk6.xvfb{96..99}.log, logs/M0-TW.walk6.build.log.
+
+## The lead's answers (verbatim picks, 2026-12-21)
+One block of four: the gate «Approve (Recommended)» · the dark cell «Send to M1 (Recommended)» · the drag-in «M1 makes it paint
+(Recommended)» · the edge flick «Send to M1 (Recommended)». No «Fix in M0» picked, so nothing holds the gate.
+
+## What this walk did not prove
+- Motion, smoothness and input feel; a human hand's flick and the real mouse's wheel (TW4-W7); start.sh on the lead's desktop,
+  `--measure-ui 600`; Windows; display scales other than 1 (M0-D294's replay is synthetic).
+- The stages suite on M0-D296's tree (the lead's, Awaiting lead (15)): three lives here, one run each (R22).
+- Which pass floored the free cell beside the neutron star (TW6-W11); whether an unclaimed cut came and was booked in silence
+  (TW6-W10: the window shows no banner, M0-D295's replay shows the booking).
+
+## Deviations
+- Lives past R4's 10 minutes (49, 31 and 31 min) in private displays on the lead's word, as walks 2–5; DEBUG lane, never acceptance.
+- Two slips of mine, journalled: a crop that read every cell empty (TW6-W6), the Massive's frames before its supernova lost (W9).
+
+## Carried flags answered
+- Walk 5's walk-6 flag: the iron banner (TW6-W10, met), no held cell at 10.0 K (W11, met; a dark cell still seen), the ring and the
+  core (W8, met), the flicks (W1, met), rows 300 and 542–543 (W4, met).
+- M0-D265 (iron banner once per star): W10 (Massive none after the supernova), W14 (Sun-like none). M0-D273/D271/D254: W14.
+  M0-D278/D267: W7, W13. M0-D279/D280: W5. M0-D281: W8. M0-T90's presets: armed, refused near an edge, disarmed (W4).
+- The other flags were answered by walks 1–5; start.sh and `--measure-ui 600` stay the lead's desk run, carried to M0-TZ by the register.
+
+## After the gate — the stages suite (2026-12-21, the lead: «Run that for me»)
+- As registered, `verify.py stages --task M0-D296` ran nothing: skipped in 0.1 s on M0-D281's GO, because stages' `paths` hold no
+  engine or physics source. Run again with `--force`; a first try died at 2 min with a session drop (19:04), the second is the record.
+- 32 min, linux-pc, RTX 5090, tree b98a8466a98e+c64cc4c3fbef: **NO-GO 2/1.** Massive GO (575 s), Giant GO (233 s), Sun-like red
+  (1,906 s): it ends white_dwarf at 169,457 but never shows he_shell, which §5.2's sun row requires (logs/M0-D296.stages.log).
+- The same life as this walk's game 2: no «burning a helium shell» there either, nor in walk 5's; walks 2–4 showed it. This walk
+  read the missing label past without comparing it with the row — the suite caught it, not the journal. Centre readings before and
+  after M0-D285: M0-D297's Evidence.
+- The lead's picks: the missing stage «Make it optional (Recommended)» → M0-D297, in front of M0-T116; the gate «It stands
+  (Recommended)» — «M0-TW stays DONE».
+- Correction: the running report gave this run's length as 45 min; that is the three lives added up, side by side they took 32.
+- The skip reaches 12 scopes (stages, endings, touch, conservation, age, squeeze, fit, fps, top_speed, virial, thermostat, sun_burn):
+  no `paths` entry of theirs is engine or physics source, so an unforced run after a physics change can answer GO on old bytes. The
+  phase-closing loop is forced, so no phase closed on it. Awaiting lead (6) now carries `--force`; flagged to M0-TZ, no D filed (a
+  choice about every ⏱ scope's cost, `--changed` included — M1's planning).

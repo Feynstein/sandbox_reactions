@@ -1,0 +1,90 @@
+progress: scope build GO 4.63 s wall · 1/1 scopes · elapsed 5.41 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+edits     GO (already GO on these bytes at 2026-12-21T11:41:58-05:00 by M0-D277, fingerprint 40d1650b4596 — not re-run)
+ui_tools  GO (already GO on these bytes at 2026-12-21T11:41:58-05:00 by M0-D277, fingerprint 6e7414a8807b — not re-run)
+build     2/0/0        5.29 s  GO
+edits · red-arm proven by M0-D261 2026-12-13T22:15:53-05:00 (edit-frame-waited, edit-potential-no-self); M0-D277 2026-12-21T11:48:00-05:00 (edit-carried-records-stale, edit-hard-edge, edit-ignored, edit-no-refresh, edit-paused-queue-kept, edit-potential-unbooked, edit-share-ignored, edit-stroke-disk-only, edit-zero-vacuum) - not re-run
+touch · arm owed: 1 plant(s) landed, not armed — the phase-closing V arms them (§8)
+ui_tools · red-arm proven by M0-D277 2026-12-21T11:48:35-05:00 (tools-hold-per-frame, tools-lists-neutron, tools-stroke-from-pointer) - not re-run
+FLAG oracle: crates/sr-engine/tests/gpu/edit.rs changed since M0-D277's start - a test, case or check M0-D277's Deliver: does not name
+FLAG oracle: tests/plants/edit-hard-edge.patch changed since M0-D277's start - a test, case or check M0-D277's Deliver: does not name
+FLAG oracle: tests/plants/edit-ignored.patch changed since M0-D277's start - a test, case or check M0-D277's Deliver: does not name
+FLAG oracle: tests/plants/edit-stroke-disk-only.patch changed since M0-D277's start - a test, case or check M0-D277's Deliver: does not name
+FLAG oracle: tests/plants/tools-stroke-from-pointer.patch changed since M0-D277's start - a test, case or check M0-D277's Deliver: does not name
+FLAG oracle: tools/pb/verify.json changed since M0-D277's start - a test, case or check M0-D277's Deliver: does not name
+FLAG oracle: scope `edits` changed in tools/pb/verify.json - M0-D277's Deliver: names neither it nor the manifest
+FLAG oracle: scope `ui_tools` changed in tools/pb/verify.json - M0-D277's Deliver: names neither it nor the manifest
+logs: milestones/m0/logs/M0-D277.<scope>.log · record: loop_times.jsonl · tree b98a8466a98e+35cb1793e035
+anchor: 5 path×scope entries moved by this run
+anchor: 489 paths checked · 600 skipped (4 classes) · 2 never checked · 59 stale · 1 unclassified · 0 owed · 550 covered of 1151 visible
+uncommitted: 63 path(s) not committed (35 changed, 28 untracked)
+left to the V: adapter (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: bench (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: booking (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: boot (5 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: box (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: burn_cell (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: burn_order (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: calibrate_bisect (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: calibrate_cold (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: calibrate_order (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: calibration (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: capture (5 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: cold_core (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: collapse (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: cpu_gpu (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: desktop (5 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: dt (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: dump (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: edges (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: edits_file (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: extents (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: fft (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: floors (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: frames (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: glow (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: grav_force (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: grav_selfforce (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: heat_gauss (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: heat_implicit (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: heat_limiter (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: heat_multigrid (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: heat_stiff (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: held_core (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: jeans (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: latch (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ledger (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: measure_ui (5 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: multi (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: neutrino (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: nu_heat (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: observe_run (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: preset_cloud (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: radiation_force (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: readouts (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: scene (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: sink (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: sod (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: stage_order (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: state (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: strings (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: summary (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: timing (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: touch (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: twin (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_banner (5 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_display (4 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_inspect (4 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_legend (5 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_presets (5 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_remnant (5 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_star (4 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_theme (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_topbar (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_world (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_zoom (5 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: views (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: warp (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: watch_only (3 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: web (5 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+verify: 51 passed, 0 failed, 0 skipped · 3/3 scopes GO · 0 skipped · 0 owed · 11 arms owed · 2 not re-run · 0 NOT RUN · 0 not impacted · 4.72 s + loop 0.64 s · mode claim · jobs 8 · box laserax-ai · python 3.12.3 · load 11.44->10.77 · base: M0-D277's start 2026-12-21T11:33:59-05:00
+=== GO ===

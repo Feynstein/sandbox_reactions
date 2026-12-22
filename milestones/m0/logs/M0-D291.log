@@ -1,0 +1,65 @@
+M0-D291 log opened 2026-12-21T13:35:45-05:00 on laserax-ai (linux-pc)
+== build scratch probe 2026-12-21T13:36:16-05:00
+== run A: bench from build/d285/massive/dumps/s_19000.bin, max, slowdown on, --max-steps 7000 2026-12-21T13:36:44-05:00
+== run A (retry, --until ending): 2026-12-21T13:36:51-05:00
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+D291 RESTORED watch from build/d285/massive/dumps/s_19000.observers.json objects: {id=1 shown=Some("si_burn") raw=Some("main_sequence") m=7085.7 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(400,400) R=364.3}
+D291 IDS step=19001 sim=165.2422 ids=[1] objects: {id=1 shown=Some("si_burn") raw=Some("main_sequence") m=7085.2 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(400,400) R=364.3}
+D291 CUT step=19831 sim=170.1634 latch_after_step=Some(3) fresh=true banner_before=None banner_after=Some(IronBreakup) booked=[1] objects: {id=1 shown=Some("core_collapse") raw=Some("core_collapse") m=6633.4 sinks=0 sink_m=-0.0 L_N=-6.9888e3 c=(400,400) R=369.9}
+D291 EVENT step=19831 sim=170.1634 object=1 kind=core_collapse objects: {id=1 shown=Some("core_collapse") raw=Some("core_collapse") m=6633.4 sinks=0 sink_m=-0.0 L_N=-6.9888e3 c=(400,400) R=369.9}
+D291 EVENT step=19832 sim=170.1691 object=1 kind=supernova objects: {id=1 shown=Some("supernova") raw=Some("supernova") m=6632.9 sinks=0 sink_m=-0.0 L_N=-1.3426e5 c=(400,400) R=369.9}
+D291 CUT step=20557 sim=174.0197 latch_after_step=Some(1) fresh=false banner_before=Some(Supernova) banner_after=Some(Supernova) booked=[1] objects: {id=1 shown=Some("supernova") raw=Some("supernova") m=6276.4 sinks=0 sink_m=-0.0 L_N=-6.8242e5 c=(400,400) R=370.9}
+SR-BENCH DONE frames=7000 sim_time=180.975034 life_wall_s=126.029 until=unmet
+Command exited with non-zero status 2
+wall 70.35 s
+exit 2
+== run A2 (--until sim_time:215 --max-steps 40000): 2026-12-21T13:38:08-05:00
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+D291 RESTORED watch from build/d285/massive/dumps/s_19000.observers.json objects: {id=1 shown=Some("si_burn") raw=Some("main_sequence") m=7085.7 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(400,400) R=364.3}
+D291 IDS step=19001 sim=165.2422 ids=[1] objects: {id=1 shown=Some("si_burn") raw=Some("main_sequence") m=7085.2 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(400,400) R=364.3}
+D291 CUT step=19831 sim=170.1634 latch_after_step=Some(3) fresh=true banner_before=None banner_after=Some(IronBreakup) booked=[1] objects: {id=1 shown=Some("core_collapse") raw=Some("core_collapse") m=6633.4 sinks=0 sink_m=-0.0 L_N=-6.9888e3 c=(400,400) R=369.9}
+D291 EVENT step=19831 sim=170.1634 object=1 kind=core_collapse objects: {id=1 shown=Some("core_collapse") raw=Some("core_collapse") m=6633.4 sinks=0 sink_m=-0.0 L_N=-6.9888e3 c=(400,400) R=369.9}
+D291 EVENT step=19832 sim=170.1691 object=1 kind=supernova objects: {id=1 shown=Some("supernova") raw=Some("supernova") m=6632.9 sinks=0 sink_m=-0.0 L_N=-1.3426e5 c=(400,400) R=369.9}
+D291 CUT step=20557 sim=174.0197 latch_after_step=Some(1) fresh=false banner_before=Some(Supernova) banner_after=Some(Supernova) booked=[1] objects: {id=1 shown=Some("supernova") raw=Some("supernova") m=6276.4 sinks=0 sink_m=-0.0 L_N=-6.8242e5 c=(400,400) R=370.9}
+D291 CUT step=23168 sim=186.9627 latch_after_step=Some(1) fresh=true banner_before=Some(Supernova) banner_after=Some(Supernova) booked=[1, 4294967295] objects: {id=1 shown=Some("supernova") raw=Some("supernova") m=5280.8 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(400,400) R=352.9}
+D291 CUT step=25129 sim=196.2129 latch_after_step=Some(1) fresh=false banner_before=Some(Supernova) banner_after=Some(Supernova) booked=[1, 4294967295] objects: {id=1 shown=Some("neutron_star") raw=Some("neutron_star") m=4848.3 sinks=0 sink_m=-0.0 L_N=-7.1075e5 c=(400,400) R=301.1}
+D291 IDS step=25593 sim=198.3766 ids=[1, 2] objects: {id=1 shown=Some("neutron_star") raw=Some("neutron_star") m=4083.3 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(400,400) R=2.0} {id=2 shown=None raw=Some("cloud") m=626.1 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(800,0) R=919.0}
+D291 EVENT step=25984 sim=200.1821 object=1 kind=ending objects: {id=1 shown=Some("neutron_star") raw=Some("neutron_star") m=4066.2 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(400,400) R=2.0} {id=2 shown=Some("cloud") raw=Some("cloud") m=447.0 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(0,0) R=944.2}
+D291 CUT step=26144 sim=200.9274 latch_after_step=Some(1) fresh=false banner_before=Some(Supernova) banner_after=Some(Supernova) booked=[1, 4294967295] objects: {id=1 shown=Some("neutron_star") raw=Some("neutron_star") m=4064.9 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(402,400) R=2.0} {id=2 shown=Some("cloud") raw=Some("cloud") m=374.7 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(800,0) R=957.3}
+D291 IDS step=26638 sim=203.2448 ids=[1, 2, 3, 4] objects: {id=1 shown=Some("neutron_star") raw=Some("neutron_star") m=4065.1 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(402,400) R=2.0} {id=2 shown=Some("cloud") raw=Some("collapsing") m=34.2 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(800,0) R=238.9} {id=3 shown=None raw=Some("collapsing") m=34.4 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(0,0) R=239.1} {id=4 shown=None raw=Some("collapsing") m=68.5 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(800,800) R=790.3}
+D291 IDS step=26639 sim=203.2493 ids=[1, 2, 3, 4, 5] objects: {id=1 shown=Some("neutron_star") raw=Some("neutron_star") m=4065.1 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(402,400) R=2.0} {id=2 shown=Some("cloud") raw=Some("collapsing") m=34.1 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(800,0) R=238.3} {id=3 shown=None raw=Some("collapsing") m=34.2 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(0,0) R=238.1} {id=4 shown=None raw=Some("collapsing") m=34.1 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(800,800) R=238.0} {id=5 shown=None raw=Some("collapsing") m=34.1 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(0,800) R=238.0}
+D291 IDS step=26663 sim=203.3599 ids=[1, 2, 3] objects: {id=1 shown=Some("neutron_star") raw=Some("neutron_star") m=4065.2 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(402,400) R=2.0} {id=2 shown=Some("collapsing") raw=Some("collapsing") m=31.4 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(800,0) R=223.0} {id=3 shown=Some("collapsing") raw=Some("collapsing") m=31.6 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(0,0) R=222.7}
+D291 IDS step=26664 sim=203.3646 ids=[1, 3] objects: {id=1 shown=Some("neutron_star") raw=Some("neutron_star") m=4065.3 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(402,400) R=2.0} {id=3 shown=Some("collapsing") raw=Some("collapsing") m=31.5 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(0,0) R=222.5}
+D291 IDS step=26665 sim=203.3692 ids=[1] objects: {id=1 shown=Some("neutron_star") raw=Some("neutron_star") m=4065.2 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(402,400) R=2.0}
+SR-BENCH DONE frames=29559 sim_time=215.001531 life_wall_s=575.390 until=met
+wall 314.27 s
+exit 0
+== run B (flag-path bits; --until sim_time:215 --max-steps 40000): 2026-12-21T13:44:36-05:00
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+D291 RESTORED watch from build/d285/massive/dumps/s_19000.observers.json objects: {id=1 shown=Some("si_burn") raw=Some("main_sequence") m=7085.7 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(400,400) R=364.3}
+D291 CUTWHY step=19831 flag_bits=0x2 (1 sink,2 heat<0,4 heat clamped 0,8 dm<=0,16 substep,32 other) summary_nucN_sum=-1.2068e2 min=-1.2068e2 blocks_neg=1 sinks=0
+D291 CUT step=19831 sim=170.1634 latch_after_step=Some(131074) fresh=true banner_before=None banner_after=Some(IronBreakup) booked=[1] objects: {id=1 shown=Some("core_collapse") raw=Some("core_collapse") m=6633.4 sinks=0 sink_m=-0.0 L_N=-1.0484e4 c=(400,400) R=369.9}
+D291 EVENT step=19831 sim=170.1634 object=1 kind=core_collapse objects: {id=1 shown=Some("core_collapse") raw=Some("core_collapse") m=6633.4 sinks=0 sink_m=-0.0 L_N=-1.0484e4 c=(400,400) R=369.9}
+D291 EVENT step=19832 sim=170.1691 object=1 kind=supernova objects: {id=1 shown=Some("supernova") raw=Some("supernova") m=6632.9 sinks=0 sink_m=-0.0 L_N=-1.3426e5 c=(400,400) R=369.9}
+D291 CUTWHY step=20557 flag_bits=0x2 (1 sink,2 heat<0,4 heat clamped 0,8 dm<=0,16 substep,32 other) summary_nucN_sum=-3.4375e3 min=-3.4375e3 blocks_neg=1 sinks=0
+D291 CUT step=20557 sim=174.0197 latch_after_step=Some(131073) fresh=false banner_before=Some(Supernova) banner_after=Some(Supernova) booked=[1] objects: {id=1 shown=Some("supernova") raw=Some("supernova") m=6276.4 sinks=0 sink_m=-0.0 L_N=-6.8242e5 c=(400,400) R=370.9}
+D291 CUTWHY step=23168 flag_bits=0x4 (1 sink,2 heat<0,4 heat clamped 0,8 dm<=0,16 substep,32 other) summary_nucN_sum=0.0000e0 min=0.0000e0 blocks_neg=0 sinks=0
+D291 CUT step=23168 sim=186.9627 latch_after_step=Some(262145) fresh=true banner_before=Some(Supernova) banner_after=Some(Supernova) booked=[1, 4294967295] objects: {id=1 shown=Some("supernova") raw=Some("supernova") m=5280.8 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(400,400) R=352.9}
+D291 CUTWHY step=25129 flag_bits=0x2 (1 sink,2 heat<0,4 heat clamped 0,8 dm<=0,16 substep,32 other) summary_nucN_sum=-3.3577e3 min=-3.3577e3 blocks_neg=1 sinks=0
+D291 CUT step=25129 sim=196.2129 latch_after_step=Some(131073) fresh=false banner_before=Some(Supernova) banner_after=Some(Supernova) booked=[1, 4294967295] objects: {id=1 shown=Some("neutron_star") raw=Some("neutron_star") m=4848.3 sinks=0 sink_m=-0.0 L_N=-7.1075e5 c=(400,400) R=301.1}
+D291 EVENT step=25984 sim=200.1821 object=1 kind=ending objects: {id=1 shown=Some("neutron_star") raw=Some("neutron_star") m=4066.2 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(400,400) R=2.0} {id=2 shown=Some("cloud") raw=Some("cloud") m=447.0 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(0,0) R=944.2}
+D291 CUTWHY step=26144 flag_bits=0x4 (1 sink,2 heat<0,4 heat clamped 0,8 dm<=0,16 substep,32 other) summary_nucN_sum=0.0000e0 min=0.0000e0 blocks_neg=0 sinks=0
+D291 CUT step=26144 sim=200.9274 latch_after_step=Some(262145) fresh=false banner_before=Some(Supernova) banner_after=Some(Supernova) booked=[1, 4294967295] objects: {id=1 shown=Some("neutron_star") raw=Some("neutron_star") m=4064.9 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(402,400) R=2.0} {id=2 shown=Some("cloud") raw=Some("cloud") m=374.7 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(800,0) R=957.3}
+SR-BENCH DONE frames=29560 sim_time=215.001531 life_wall_s=577.063 until=met
+wall 326.79 s
+exit 0
+-- run B id changes (D291 IDS lines, truncated):
+D291 IDS step=19001 sim=165.2422 ids=[1] objects: {id=1 shown=Some("si_burn") raw=Some("main_sequence") m=7085.2 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(400,400) R=364.3}
+D291 IDS step=25593 sim=198.3766 ids=[1, 2] objects: {id=1 shown=Some("neutron_star") raw=Some("neutron_star") m=4083.3 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(400,400) R=2.0} {id=2 shown=None raw=Some("c
+D291 IDS step=26638 sim=203.2448 ids=[1, 2, 3, 4] objects: {id=1 shown=Some("neutron_star") raw=Some("neutron_star") m=4065.1 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(402,400) R=2.0} {id=2 shown=Some("clou
+D291 IDS step=26639 sim=203.2493 ids=[1, 2, 3, 4, 5] objects: {id=1 shown=Some("neutron_star") raw=Some("neutron_star") m=4065.1 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(402,400) R=2.0} {id=2 shown=Some("c
+D291 IDS step=26663 sim=203.3599 ids=[1, 2, 3] objects: {id=1 shown=Some("neutron_star") raw=Some("neutron_star") m=4065.2 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(402,400) R=2.0} {id=2 shown=Some("collaps
+D291 IDS step=26664 sim=203.3646 ids=[1, 3] objects: {id=1 shown=Some("neutron_star") raw=Some("neutron_star") m=4065.3 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(402,400) R=2.0} {id=3 shown=Some("collapsing
+D291 IDS step=26665 sim=203.3692 ids=[1] objects: {id=1 shown=Some("neutron_star") raw=Some("neutron_star") m=4065.2 sinks=0 sink_m=-0.0 L_N=0.0000e0 c=(402,400) R=2.0}
+== probe: scratch /home/ybelanger/private/sr-d291-scratch (bench.rs, watch.rs, time.rs print hooks; react.wgsl/latch.wgsl flag-path bits; bit-for-bit same steps as run A2); outputs build/d291/r19000/
+== claim 2026-12-21T13:52:41-05:00

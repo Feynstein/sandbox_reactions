@@ -1,0 +1,22 @@
+--- a/crates/sr-physics/src/reference/hydro.rs
++++ b/crates/sr-physics/src/reference/hydro.rs
+@@ -567,7 +567,7 @@
+         if s_r <= 0.0 {
+             return fr;
+         }
+-        if near && unl > unr {
++        if false && near && unl > unr {
+             let mut f = [0.0; COMPONENTS];
+             for c in 0..4 {
+                 f[c] = (s_r * fl[c] - s_l * fr[c] + s_l * s_r * (r.u[c] - l.u[c])) / (s_r - s_l);
+--- a/crates/sr-engine/shaders/hydro.wgsl
++++ b/crates/sr-engine/shaders/hydro.wgsl
+@@ -758,7 +758,7 @@
+     if (s_r <= 0.0) {
+         return fr;
+     }
+-    if (near && unl > unr) {
++    if (false && near && unl > unr) {
+         var g: array<f32, 14>;
+         for (var k = 0u; k < 4u; k++) {
+             g[k] = (s_r * fl[k] - s_l * fr[k] + s_l * s_r * (r.q[k] - l.q[k])) / (s_r - s_l);

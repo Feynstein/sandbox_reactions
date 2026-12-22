@@ -1,6 +1,6 @@
 --- a/crates/sr-app/src/ui/banner.rs
 +++ b/crates/sr-app/src/ui/banner.rs
-@@ -108,7 +108,8 @@
+@@ -112,7 +112,8 @@
          }
          self.fired.push((object, event));
          time.on_event(event);
@@ -9,4 +9,4 @@
 +        if event == Event::Ignition && time.slow_down() && time.banner() != Some(Event::Ignition) {
              self.notice_until = Some(wall + NOTICE_SECONDS);
          }
-     }
+         true

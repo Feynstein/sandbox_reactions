@@ -6,7 +6,7 @@ lives in the current plan — `milestones/m0/m0_implementation_plan.md` today.
 ## Milestones
 | Milestone | Goal | Size | Status | Plan |
 |---|---|---|---|---|
-| M0 | The sandbox engine and a star's life — time control, desktop first, a web build kept alive | L | IN PROGRESS — next: the Phase 2 commit gate, then M0-TE-win on win-laptop | milestones/m0/m0_implementation_plan.md |
+| M0 | The sandbox engine and a star's life — time control, desktop first, a web build kept alive | L | IN PROGRESS — built and walked: **the lead approved M0's user gate, 2026-12-21** (walk 6, milestones/m0/reports/walk6.md); docs aligned (M0-T116, 2026-12-21); next: M1's plan (M0-TZ), the lead's commit gate | milestones/m0/m0_implementation_plan.md |
 
 ## Lead worklist
 1. Done 2026-10-08 — the instruction files (AGENTS.md, CLAUDE.md, GEMINI.md) and the switch's
@@ -21,10 +21,11 @@ lives in the current plan — `milestones/m0/m0_implementation_plan.md` today.
    deploy (R20 in the M0 plan). Was: **Before the web release** — an AWS account for a small Lightsail
    box with a Lightsail CDN in front, and the AdSense H5 Games Ads application; the consent rules for
    ads to rule (milestones/m0/reports/web_hosting.md; the milestone placed by M0-TZ).
-5. **The first session on win-laptop** — push the Phase 2 commit gate from linux-pc first. On the
-   laptop: Git for Windows and Claude Code installed, the repo cloned from `origin`, then launch
-   M0-TE-win (it probes the laptop, installs what is missing, asks you for anything that needs an
-   administrator prompt), then M0-TJ3 (what runs where), then the Phase 2b commit gate.
+5. Done 2026-10-08 — the first session on win-laptop (M0-TE-win, then M0-TJ3: what runs where).
+6. **The commit gate is due** — M0's work since 2026-12-17 is uncommitted; it names the plant arms still owed
+   (the plan's Pipeline state, « Outstanding commit gates »).
+7. **Runs still owed to you** — the plan's Pipeline state, « Awaiting lead »: the linux-pc desk run and long
+   scope runs, and the win-laptop checks (nothing run there since 2026-10-30).
 
 ## Deltas
 - 2026-10-08 · Bootstrap under PLAYBOOK v12.2: this tracker, the M0 plan (size L), m0_rules.md,
@@ -85,3 +86,10 @@ lives in the current plan — `milestones/m0/m0_implementation_plan.md` today.
   milestones/m0/reports/rotation_jets.md.
 - **2026-11-30 · PLAYBOOK v13 propagated** — PLAYBOOK.md v13 written (byte-identical to canonical); AGENTS.md written from §C, CLAUDE.md and GEMINI.md set to `@AGENTS.md`; in milestones/m0/m0_implementation_plan.md: M0-TE-V13, M0-TH-adopt-b inserted after M0-T100. Committed and pushed by tools/propagate.py after the lead's go (19:43).
 - **2026-12-12 · PLAYBOOK v13.1 propagated** — PLAYBOOK.md v13.1 written (byte-identical to canonical); AGENTS.md written from §C, CLAUDE.md and GEMINI.md set to `@AGENTS.md`; in milestones/m0/m0_implementation_plan.md: M0-TE-V13.1, M0-TH-adopt-c inserted after M0-D256. Committed and pushed by tools/propagate.py after the lead's go (20:02).
+- 2026-12-10 · M0-V17, the final validation: **conformant** on linux-pc (RTX 5090), no defect filed; G-CAD is not
+  built in M0; win-laptop not re-run since 2026-10-30 (milestones/m0/reports/v17.md). The physics changed after it
+  (fixes through M0-D297), so its readings are of the 2026-12-10 tree.
+- 2026-12-11 → 2026-12-21 · M0-TW, the walk-through, six times over (milestones/m0/reports/walk1.md … walk6.md): the
+  first withheld the gate and its findings were fixed in M0; the sixth saw all three endings in the window and **the
+  lead approved** (2026-12-21). Sent to M1 and flagged to M0-TZ: a press begun outside the world paints nothing, a
+  flick released past the edge stops short, a dark cell at times on the neutron star, the late readouts' oddities.

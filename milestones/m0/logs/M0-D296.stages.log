@@ -1,0 +1,142 @@
+== 2026-12-21T19:02:01-05:00 stages[sun] · task M0-D296 · box laserax-ai :: bash tests/gpu.sh stages physics the_sun_like
+== 2026-12-21T19:02:01-05:00 stages[massive] · task M0-D296 · box laserax-ai :: bash tests/gpu.sh stages physics the_massive
+== 2026-12-21T19:02:01-05:00 stages[giant] · task M0-D296 · box laserax-ai :: bash tests/gpu.sh stages physics the_giant
+-- stages[sun] · exit=stopped by SIGTERM · 147.01 s
+(died of a native fault: signal 15 SIGTERM)
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on shared package cache
+    Blocking waiting for file lock on build directory
+    Finished `release` profile [optimized] target(s) in 0.12s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test stages::the_sun_like_preset_shows_its_stages_down_to_white_dwarf ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+sun step=65 t=1.54 shown=collapsing raw=collapsing M=3136.7 (m_up_sb 6252.3)
+sun step=705 t=9.24 shown=main_sequence raw=main_sequence M=3130.2 (m_up_sb 6252.3)
+
+-- stages[giant] · exit=stopped by SIGTERM · 147.01 s
+(died of a native fault: signal 15 SIGTERM)
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+    Finished `release` profile [optimized] target(s) in 0.12s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test stages::the_giant_preset_shows_its_stages_down_to_black_hole ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+giant step=33 t=0.26 shown=protostar raw=protostar M=18963.9 (m_up_sb 6252.3)
+giant step=785 t=4.04 shown=main_sequence raw=main_sequence M=18946.6 (m_up_sb 6252.3)
+giant step=1169 t=6.06 shown=he_core raw=he_core M=18933.1 (m_up_sb 6252.3)
+
+-- stages[massive] · exit=stopped by SIGTERM · 147.02 s
+(died of a native fault: signal 15 SIGTERM)
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Finished `release` profile [optimized] target(s) in 0.12s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test stages::the_massive_preset_shows_its_stages_down_to_neutron_star ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+massive step=33 t=0.30 shown=protostar raw=protostar M=9643.9 (m_up_sb 6252.3)
+massive step=721 t=4.25 shown=main_sequence raw=main_sequence M=9631.4 (m_up_sb 6252.3)
+
+== 2026-12-21T19:34:28-05:00 stages[sun] · task M0-D296 · box laserax-ai :: bash tests/gpu.sh stages physics the_sun_like
+== 2026-12-21T19:34:28-05:00 stages[massive] · task M0-D296 · box laserax-ai :: bash tests/gpu.sh stages physics the_massive
+== 2026-12-21T19:34:28-05:00 stages[giant] · task M0-D296 · box laserax-ai :: bash tests/gpu.sh stages physics the_giant
+-- stages[giant] · exit=0 · 233.69 s
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on shared package cache
+    Finished `release` profile [optimized] target(s) in 0.11s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test stages::the_giant_preset_shows_its_stages_down_to_black_hole ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+giant step=33 t=0.26 shown=protostar raw=protostar M=18963.9 (m_up_sb 6252.3)
+giant step=785 t=4.04 shown=main_sequence raw=main_sequence M=18946.6 (m_up_sb 6252.3)
+giant step=1169 t=6.06 shown=he_core raw=he_core M=18933.1 (m_up_sb 6252.3)
+giant step=6993 t=53.56 shown=o_burn raw=o_burn M=17364.6 (m_up_sb 6252.3)
+giant step=7457 t=56.71 shown=si_burn raw=si_burn M=17207.7 (m_up_sb 6252.3)
+giant step=8273 t=61.03 shown=core_collapse raw=core_collapse M=16966.1 (m_up_sb 6252.3)
+giant step=8274 t=61.04 shown=supernova raw=supernova M=16965.7 (m_up_sb 6252.3)
+giant step=8354 t=61.37 shown=black_hole raw=black_hole M=16935.6 (m_up_sb 6252.3)
+SR-HEADLESS DONE steps=8354 sim_time=61.371038 until=met
+giant shown (8354 steps, exit 0): [("protostar", 33), ("main_sequence", 785), ("he_core", 1169), ("o_burn", 6993), ("si_burn", 7457), ("core_collapse", 8273), ("supernova", 8274), ("black_hole", 8354)]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 611 filtered out; finished in 233.46s
+
+
+-- stages[massive] · exit=0 · 574.98 s
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+    Finished `release` profile [optimized] target(s) in 0.10s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test stages::the_massive_preset_shows_its_stages_down_to_neutron_star ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+massive step=33 t=0.30 shown=protostar raw=protostar M=9643.9 (m_up_sb 6252.3)
+massive step=721 t=4.25 shown=main_sequence raw=main_sequence M=9631.4 (m_up_sb 6252.3)
+massive step=10785 t=97.28 shown=he_core raw=he_core M=8990.0 (m_up_sb 6252.3)
+massive step=15457 t=141.11 shown=o_burn raw=o_burn M=8545.5 (m_up_sb 6252.3)
+massive step=17201 t=153.86 shown=si_burn raw=si_burn M=7960.0 (m_up_sb 6252.3)
+massive step=19201 t=166.55 shown=iron_core raw=iron_core M=6966.9 (m_up_sb 6252.3)
+massive step=19825 t=170.23 shown=core_collapse raw=core_collapse M=6627.6 (m_up_sb 6252.3)
+massive step=19826 t=170.24 shown=supernova raw=supernova M=6627.0 (m_up_sb 6252.3)
+massive step=23922 t=190.38 shown=neutron_star raw=neutron_star M=5096.6 (m_up_sb 6252.3)
+SR-HEADLESS DONE steps=23922 sim_time=190.383421 until=met
+massive shown (23922 steps, exit 0): [("protostar", 33), ("main_sequence", 721), ("he_core", 10785), ("o_burn", 15457), ("si_burn", 17201), ("iron_core", 19201), ("core_collapse", 19825), ("supernova", 19826), ("neutron_star", 23922)]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 611 filtered out; finished in 574.73s
+
+
+-- stages[sun] · exit=101 · 1905.92 s
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on shared package cache
+    Blocking waiting for file lock on build directory
+    Finished `release` profile [optimized] target(s) in 0.11s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test stages::the_sun_like_preset_shows_its_stages_down_to_white_dwarf ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+sun step=65 t=1.54 shown=collapsing raw=collapsing M=3136.7 (m_up_sb 6252.3)
+sun step=705 t=9.24 shown=main_sequence raw=main_sequence M=3130.2 (m_up_sb 6252.3)
+sun step=32001 t=360.61 shown=main_sequence raw=main_sequence
+sun step=64001 t=719.52 shown=main_sequence raw=main_sequence
+sun step=96001 t=1072.95 shown=main_sequence raw=main_sequence
+sun step=128001 t=1402.84 shown=main_sequence raw=main_sequence
+sun step=144049 t=1547.19 shown=he_core raw=he_core M=3026.0 (m_up_sb 6252.3)
+sun step=151249 t=1609.39 shown=o_burn raw=o_burn M=2827.3 (m_up_sb 6252.3)
+sun step=153585 t=1628.08 shown=si_burn raw=si_burn M=2743.5 (m_up_sb 6252.3)
+sun step=157649 t=1656.87 shown=iron_core raw=iron_core M=2708.0 (m_up_sb 6252.3)
+sun step=160001 t=1671.88 shown=iron_core raw=iron_core
+sun step=169457 t=1732.41 shown=white_dwarf raw=white_dwarf M=2722.8 (m_up_sb 6252.3)
+SR-HEADLESS DONE steps=169457 sim_time=1732.412874 until=met
+sun shown (169457 steps, exit 0): [("collapsing", 65), ("main_sequence", 705), ("he_core", 144049), ("o_burn", 151249), ("si_burn", 153585), ("iron_core", 157649), ("white_dwarf", 169457)]
+
+thread 'stages::the_sun_like_preset_shows_its_stages_down_to_white_dwarf' (3017894) panicked at crates/sr-engine/tests/gpu/stages.rs:198:9:
+sun: he_shell is missing, or comes before the stages ahead of it (searched from displayed #3); the run ended at step 169457 (exit 0); displayed stages with the step each first showed at: [("collapsing", 65), ("main_sequence", 705), ("he_core", 144049), ("o_burn", 151249), ("si_burn", 153585), ("iron_core", 157649), ("white_dwarf", 169457)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    stages::the_sun_like_preset_shows_its_stages_down_to_white_dwarf
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 611 filtered out; finished in 1905.65s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

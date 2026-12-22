@@ -1,0 +1,332 @@
+==== 2026-12-21T16:53:44-05:00 ui_tools · clean: proven by M0-D293 2026-12-21T16:53:08-05:00 (fingerprint c2be7cc1e605) · a copy passed for M0-D262 2026-12-14T00:18:49-05:00
+==== 2026-12-21T16:53:09-05:00 ui_tools · plant tools-lists-neutron · a fresh scratch copy of the tree
+planted tools-lists-neutron: tests/plants/tools-lists-neutron.patch -> crates/sr-app/src/ui/left.rs
+== 2026-12-21T16:53:10-05:00 ui_tools · task M0-D293 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::left::tools_tests
+-- ui_tools · exit=101 · 5.73 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-yqtc6bzx/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-yqtc6bzx/arm1/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-yqtc6bzx/arm1/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 5.63s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 25 tests
+test ui::left::tools_tests::a_change_of_tool_keeps_the_element_and_the_size ... ok
+test ui::left::tools_tests::a_held_button_queues_one_edit_per_frame_with_the_radius_and_species_of_that_frame ... ok
+test ui::left::tools_tests::a_hold_counts_its_wall_time_not_its_frames ... ok
+test ui::left::tools_tests::a_press_sweeps_each_frame_from_its_last_landed_cell ... ok
+test ui::left::tools_tests::a_stall_counts_its_cap_a_refused_share_is_owed_and_a_release_ends_the_press ... ok
+test ui::left::tools_tests::a_tool_or_element_change_leaves_the_view_alone ... ok
+test ui::left::tools_tests::each_tool_queues_its_own_edit_at_the_radius ... ok
+test ui::left::tools_tests::f1_to_f4_pick_the_views_and_nothing_else_does ... ok
+test ui::left::tools_tests::each_button_sends_its_own_view ... ok
+test ui::left::tools_tests::the_brackets_step_by_two_and_stop_at_the_ends ... ok
+test ui::left::tools_tests::a_view_switch_leaves_the_brush_the_element_and_the_size_alone ... ok
+test ui::left::tools_tests::the_keys_are_mapped_and_nothing_else_is ... ok
+test ui::left::tools_tests::the_pointer_maps_to_cells_and_the_outline_follows_the_cell ... ok
+test ui::left::tools_tests::the_list_is_the_nine_in_order_and_never_neutron_matter ... FAILED
+test ui::left::tools_tests::hydrogen_is_selected_at_first_and_neutron_matter_never_is ... FAILED
+test ui::left::tools_tests::one_tool_is_selected_and_it_follows_the_commands ... ok
+test ui::left::tools_tests::glow_is_active_at_first_and_one_view_is_selected_after_each_command ... ok
+test ui::left::tools_tests::the_texts_are_byte_exact ... ok
+test ui::left::tools_tests::the_slider_runs_1_to_40_from_8 ... ok
+test ui::left::tools_tests::the_swatches_are_the_registry_colours ... ok
+test ui::left::tools_tests::a_press_sweeps_from_the_cell_it_went_down_on ... ok
+test ui::left::tools_tests::a_release_in_motion_sweeps_to_the_cell_it_came_up_on ... ok
+test ui::left::tools_tests::the_views_texts_are_byte_exact ... ok
+test ui::left::tools_tests::a_flick_shorter_than_a_frame_sweeps_its_segment ... ok
+test ui::left::tools_tests::a_still_press_is_unchanged_and_the_world_edge_still_ends_one ... ok
+
+failures:
+
+---- ui::left::tools_tests::the_list_is_the_nine_in_order_and_never_neutron_matter stdout ----
+
+thread 'ui::left::tools_tests::the_list_is_the_nine_in_order_and_never_neutron_matter' (2062198) panicked at crates/sr-app/src/ui/left.rs:711:9:
+assertion `left == right` failed
+  left: ["Hydrogen", "Helium", "Carbon", "Oxygen", "Neon", "Magnesium", "Silicon", "Sulfur", "Iron", "Neutron matter"]
+ right: ["Hydrogen", "Helium", "Carbon", "Oxygen", "Neon", "Magnesium", "Silicon", "Sulfur", "Iron"]
+
+---- ui::left::tools_tests::hydrogen_is_selected_at_first_and_neutron_matter_never_is stdout ----
+
+thread 'ui::left::tools_tests::hydrogen_is_selected_at_first_and_neutron_matter_never_is' (2062194) panicked at crates/sr-app/src/ui/left.rs:741:9:
+assertion `left == right` failed
+  left: (9, ["Neutron matter"])
+ right: (8, ["Iron"])
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    ui::left::tools_tests::hydrogen_is_selected_at_first_and_neutron_matter_never_is
+    ui::left::tools_tests::the_list_is_the_nine_in_order_and_never_neutron_matter
+
+test result: FAILED. 23 passed; 2 failed; 0 ignored; 0 measured; 174 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-21T16:53:16-05:00 ui_tools · plant tools-hold-per-frame · a fresh scratch copy of the tree
+planted tools-hold-per-frame: tests/plants/tools-hold-per-frame.patch -> crates/sr-app/src/ui/left.rs
+== 2026-12-21T16:53:17-05:00 ui_tools · task M0-D293 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::left::tools_tests
+-- ui_tools · exit=101 · 5.68 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-yqtc6bzx/arm2/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-yqtc6bzx/arm2/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-yqtc6bzx/arm2/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 5.58s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 25 tests
+test ui::left::tools_tests::a_change_of_tool_keeps_the_element_and_the_size ... ok
+test ui::left::tools_tests::a_held_button_queues_one_edit_per_frame_with_the_radius_and_species_of_that_frame ... ok
+test ui::left::tools_tests::a_press_sweeps_each_frame_from_its_last_landed_cell ... ok
+test ui::left::tools_tests::a_hold_counts_its_wall_time_not_its_frames ... FAILED
+test ui::left::tools_tests::a_stall_counts_its_cap_a_refused_share_is_owed_and_a_release_ends_the_press ... FAILED
+test ui::left::tools_tests::a_tool_or_element_change_leaves_the_view_alone ... ok
+test ui::left::tools_tests::each_button_sends_its_own_view ... ok
+test ui::left::tools_tests::each_tool_queues_its_own_edit_at_the_radius ... ok
+test ui::left::tools_tests::f1_to_f4_pick_the_views_and_nothing_else_does ... ok
+test ui::left::tools_tests::hydrogen_is_selected_at_first_and_neutron_matter_never_is ... ok
+test ui::left::tools_tests::a_view_switch_leaves_the_brush_the_element_and_the_size_alone ... ok
+test ui::left::tools_tests::glow_is_active_at_first_and_one_view_is_selected_after_each_command ... ok
+test ui::left::tools_tests::the_keys_are_mapped_and_nothing_else_is ... ok
+test ui::left::tools_tests::the_brackets_step_by_two_and_stop_at_the_ends ... ok
+test ui::left::tools_tests::one_tool_is_selected_and_it_follows_the_commands ... ok
+test ui::left::tools_tests::the_pointer_maps_to_cells_and_the_outline_follows_the_cell ... ok
+test ui::left::tools_tests::the_list_is_the_nine_in_order_and_never_neutron_matter ... ok
+test ui::left::tools_tests::a_release_in_motion_sweeps_to_the_cell_it_came_up_on ... FAILED
+test ui::left::tools_tests::a_press_sweeps_from_the_cell_it_went_down_on ... ok
+test ui::left::tools_tests::the_swatches_are_the_registry_colours ... ok
+test ui::left::tools_tests::the_texts_are_byte_exact ... ok
+test ui::left::tools_tests::the_slider_runs_1_to_40_from_8 ... ok
+test ui::left::tools_tests::the_views_texts_are_byte_exact ... ok
+test ui::left::tools_tests::a_still_press_is_unchanged_and_the_world_edge_still_ends_one ... ok
+test ui::left::tools_tests::a_flick_shorter_than_a_frame_sweeps_its_segment ... ok
+
+failures:
+
+---- ui::left::tools_tests::a_hold_counts_its_wall_time_not_its_frames stdout ----
+
+thread 'ui::left::tools_tests::a_hold_counts_its_wall_time_not_its_frames' (2062470) panicked at crates/sr-app/src/ui/left.rs:817:13:
+30 fps: a 1-s hold is 30 shares, not 60 within one
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- ui::left::tools_tests::a_stall_counts_its_cap_a_refused_share_is_owed_and_a_release_ends_the_press stdout ----
+
+thread 'ui::left::tools_tests::a_stall_counts_its_cap_a_refused_share_is_owed_and_a_release_ends_the_press' (2062474) panicked at crates/sr-app/src/ui/left.rs:831:9:
+a 5-s stall counts 1, not 5 s
+
+---- ui::left::tools_tests::a_release_in_motion_sweeps_to_the_cell_it_came_up_on stdout ----
+
+thread 'ui::left::tools_tests::a_release_in_motion_sweeps_to_the_cell_it_came_up_on' (2062473) panicked at crates/sr-app/src/ui/left.rs:932:9:
+25 ms are 1.5 shares: [Some(Stroke { from: [100, 200], to: [100, 200], share: 1.0 }), Some(Stroke { from: [100, 200], to: [220, 206], share: 1.0 }), None, Some(Stroke { from: [400, 210], to: [400, 210], share: 1.0 })]
+
+
+failures:
+    ui::left::tools_tests::a_hold_counts_its_wall_time_not_its_frames
+    ui::left::tools_tests::a_release_in_motion_sweeps_to_the_cell_it_came_up_on
+    ui::left::tools_tests::a_stall_counts_its_cap_a_refused_share_is_owed_and_a_release_ends_the_press
+
+test result: FAILED. 22 passed; 3 failed; 0 ignored; 0 measured; 174 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-21T16:53:23-05:00 ui_tools · plant tools-stroke-from-pointer · a fresh scratch copy of the tree
+planted tools-stroke-from-pointer: tests/plants/tools-stroke-from-pointer.patch -> crates/sr-app/src/ui/left.rs
+== 2026-12-21T16:53:24-05:00 ui_tools · task M0-D293 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::left::tools_tests
+-- ui_tools · exit=101 · 5.73 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-yqtc6bzx/arm3/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-yqtc6bzx/arm3/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-yqtc6bzx/arm3/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 5.67s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 25 tests
+test ui::left::tools_tests::a_change_of_tool_keeps_the_element_and_the_size ... ok
+test ui::left::tools_tests::a_held_button_queues_one_edit_per_frame_with_the_radius_and_species_of_that_frame ... ok
+test ui::left::tools_tests::a_hold_counts_its_wall_time_not_its_frames ... ok
+test ui::left::tools_tests::a_press_sweeps_each_frame_from_its_last_landed_cell ... FAILED
+test ui::left::tools_tests::a_stall_counts_its_cap_a_refused_share_is_owed_and_a_release_ends_the_press ... ok
+test ui::left::tools_tests::a_tool_or_element_change_leaves_the_view_alone ... ok
+test ui::left::tools_tests::each_tool_queues_its_own_edit_at_the_radius ... ok
+test ui::left::tools_tests::f1_to_f4_pick_the_views_and_nothing_else_does ... ok
+test ui::left::tools_tests::each_button_sends_its_own_view ... ok
+test ui::left::tools_tests::hydrogen_is_selected_at_first_and_neutron_matter_never_is ... ok
+test ui::left::tools_tests::the_keys_are_mapped_and_nothing_else_is ... ok
+test ui::left::tools_tests::the_brackets_step_by_two_and_stop_at_the_ends ... ok
+test ui::left::tools_tests::a_view_switch_leaves_the_brush_the_element_and_the_size_alone ... ok
+test ui::left::tools_tests::the_pointer_maps_to_cells_and_the_outline_follows_the_cell ... ok
+test ui::left::tools_tests::glow_is_active_at_first_and_one_view_is_selected_after_each_command ... ok
+test ui::left::tools_tests::the_list_is_the_nine_in_order_and_never_neutron_matter ... ok
+test ui::left::tools_tests::one_tool_is_selected_and_it_follows_the_commands ... ok
+test ui::left::tools_tests::the_slider_runs_1_to_40_from_8 ... ok
+test ui::left::tools_tests::the_texts_are_byte_exact ... ok
+test ui::left::tools_tests::the_swatches_are_the_registry_colours ... ok
+test ui::left::tools_tests::the_views_texts_are_byte_exact ... ok
+test ui::left::tools_tests::a_release_in_motion_sweeps_to_the_cell_it_came_up_on ... FAILED
+test ui::left::tools_tests::a_flick_shorter_than_a_frame_sweeps_its_segment ... FAILED
+test ui::left::tools_tests::a_press_sweeps_from_the_cell_it_went_down_on ... FAILED
+test ui::left::tools_tests::a_still_press_is_unchanged_and_the_world_edge_still_ends_one ... ok
+
+failures:
+
+---- ui::left::tools_tests::a_press_sweeps_each_frame_from_its_last_landed_cell stdout ----
+
+thread 'ui::left::tools_tests::a_press_sweeps_each_frame_from_its_last_landed_cell' (2062781) panicked at crates/sr-app/src/ui/left.rs:858:9:
+assertion `left == right` failed: a flick of 60 cells sweeps from the last frame's cell
+  left: [70, 12]
+ right: [10, 10]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- ui::left::tools_tests::a_release_in_motion_sweeps_to_the_cell_it_came_up_on stdout ----
+
+thread 'ui::left::tools_tests::a_release_in_motion_sweeps_to_the_cell_it_came_up_on' (2062783) panicked at crates/sr-app/src/ui/left.rs:931:9:
+assertion `left == right` failed
+  left: [Some(([100, 200], [100, 200])), Some(([220, 206], [220, 206])), None, Some(([400, 210], [400, 210]))]
+ right: [Some(([100, 200], [100, 200])), Some(([100, 200], [220, 206])), None, Some(([400, 210], [400, 210]))]
+
+---- ui::left::tools_tests::a_flick_shorter_than_a_frame_sweeps_its_segment stdout ----
+
+thread 'ui::left::tools_tests::a_flick_shorter_than_a_frame_sweeps_its_segment' (2062778) panicked at crates/sr-app/src/ui/left.rs:950:9:
+assertion `left == right` failed
+  left: [Some(Stroke { from: [220, 206], to: [220, 206], share: 1.0 }), None]
+ right: [Some(Stroke { from: [100, 200], to: [220, 206], share: 1.0 }), None]
+
+---- ui::left::tools_tests::a_press_sweeps_from_the_cell_it_went_down_on stdout ----
+
+thread 'ui::left::tools_tests::a_press_sweeps_from_the_cell_it_went_down_on' (2062782) panicked at crates/sr-app/src/ui/left.rs:917:9:
+assertion `left == right` failed
+  left: [Some(([160, 203], [160, 203])), Some(([220, 206], [220, 206])), None]
+ right: [Some(([100, 200], [160, 203])), Some(([160, 203], [220, 206])), None]
+
+
+failures:
+    ui::left::tools_tests::a_flick_shorter_than_a_frame_sweeps_its_segment
+    ui::left::tools_tests::a_press_sweeps_each_frame_from_its_last_landed_cell
+    ui::left::tools_tests::a_press_sweeps_from_the_cell_it_went_down_on
+    ui::left::tools_tests::a_release_in_motion_sweeps_to_the_cell_it_came_up_on
+
+test result: FAILED. 21 passed; 4 failed; 0 ignored; 0 measured; 174 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-21T16:53:30-05:00 ui_tools · plant tools-stroke-head-lost · a fresh scratch copy of the tree
+planted tools-stroke-head-lost: tests/plants/tools-stroke-head-lost.patch -> crates/sr-app/src/ui/left.rs
+== 2026-12-21T16:53:31-05:00 ui_tools · task M0-D293 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::left::tools_tests
+-- ui_tools · exit=101 · 5.53 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-yqtc6bzx/arm4/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-yqtc6bzx/arm4/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-yqtc6bzx/arm4/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 5.44s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 25 tests
+test ui::left::tools_tests::a_change_of_tool_keeps_the_element_and_the_size ... ok
+test ui::left::tools_tests::a_held_button_queues_one_edit_per_frame_with_the_radius_and_species_of_that_frame ... ok
+test ui::left::tools_tests::a_hold_counts_its_wall_time_not_its_frames ... ok
+test ui::left::tools_tests::a_press_sweeps_each_frame_from_its_last_landed_cell ... ok
+test ui::left::tools_tests::a_stall_counts_its_cap_a_refused_share_is_owed_and_a_release_ends_the_press ... ok
+test ui::left::tools_tests::a_tool_or_element_change_leaves_the_view_alone ... ok
+test ui::left::tools_tests::each_tool_queues_its_own_edit_at_the_radius ... ok
+test ui::left::tools_tests::f1_to_f4_pick_the_views_and_nothing_else_does ... ok
+test ui::left::tools_tests::each_button_sends_its_own_view ... ok
+test ui::left::tools_tests::the_keys_are_mapped_and_nothing_else_is ... ok
+test ui::left::tools_tests::the_brackets_step_by_two_and_stop_at_the_ends ... ok
+test ui::left::tools_tests::hydrogen_is_selected_at_first_and_neutron_matter_never_is ... ok
+test ui::left::tools_tests::the_list_is_the_nine_in_order_and_never_neutron_matter ... ok
+test ui::left::tools_tests::a_view_switch_leaves_the_brush_the_element_and_the_size_alone ... ok
+test ui::left::tools_tests::the_pointer_maps_to_cells_and_the_outline_follows_the_cell ... ok
+test ui::left::tools_tests::one_tool_is_selected_and_it_follows_the_commands ... ok
+test ui::left::tools_tests::glow_is_active_at_first_and_one_view_is_selected_after_each_command ... ok
+test ui::left::tools_tests::the_swatches_are_the_registry_colours ... ok
+test ui::left::tools_tests::the_slider_runs_1_to_40_from_8 ... ok
+test ui::left::tools_tests::a_flick_shorter_than_a_frame_sweeps_its_segment ... FAILED
+test ui::left::tools_tests::the_texts_are_byte_exact ... ok
+test ui::left::tools_tests::the_views_texts_are_byte_exact ... ok
+test ui::left::tools_tests::a_release_in_motion_sweeps_to_the_cell_it_came_up_on ... FAILED
+test ui::left::tools_tests::a_press_sweeps_from_the_cell_it_went_down_on ... FAILED
+test ui::left::tools_tests::a_still_press_is_unchanged_and_the_world_edge_still_ends_one ... ok
+
+failures:
+
+---- ui::left::tools_tests::a_flick_shorter_than_a_frame_sweeps_its_segment stdout ----
+
+thread 'ui::left::tools_tests::a_flick_shorter_than_a_frame_sweeps_its_segment' (2063069) panicked at crates/sr-app/src/ui/left.rs:950:9:
+assertion `left == right` failed
+  left: [Some(Stroke { from: [220, 206], to: [220, 206], share: 1.0 }), None]
+ right: [Some(Stroke { from: [100, 200], to: [220, 206], share: 1.0 }), None]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- ui::left::tools_tests::a_release_in_motion_sweeps_to_the_cell_it_came_up_on stdout ----
+
+thread 'ui::left::tools_tests::a_release_in_motion_sweeps_to_the_cell_it_came_up_on' (2063074) panicked at crates/sr-app/src/ui/left.rs:937:90:
+called `Option::unwrap()` on a `None` value
+
+---- ui::left::tools_tests::a_press_sweeps_from_the_cell_it_went_down_on stdout ----
+
+thread 'ui::left::tools_tests::a_press_sweeps_from_the_cell_it_went_down_on' (2063073) panicked at crates/sr-app/src/ui/left.rs:917:9:
+assertion `left == right` failed
+  left: [Some(([160, 203], [160, 203])), Some(([160, 203], [220, 206])), None]
+ right: [Some(([100, 200], [160, 203])), Some(([160, 203], [220, 206])), None]
+
+
+failures:
+    ui::left::tools_tests::a_flick_shorter_than_a_frame_sweeps_its_segment
+    ui::left::tools_tests::a_press_sweeps_from_the_cell_it_went_down_on
+    ui::left::tools_tests::a_release_in_motion_sweeps_to_the_cell_it_came_up_on
+
+test result: FAILED. 22 passed; 3 failed; 0 ignored; 0 measured; 174 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-21T16:53:37-05:00 ui_tools · plant tools-stroke-tail-lost · a fresh scratch copy of the tree
+planted tools-stroke-tail-lost: tests/plants/tools-stroke-tail-lost.patch -> crates/sr-app/src/ui/left.rs
+== 2026-12-21T16:53:38-05:00 ui_tools · task M0-D293 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::left::tools_tests
+-- ui_tools · exit=101 · 5.73 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-yqtc6bzx/arm5/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-yqtc6bzx/arm5/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-yqtc6bzx/arm5/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 5.63s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 25 tests
+test ui::left::tools_tests::a_change_of_tool_keeps_the_element_and_the_size ... ok
+test ui::left::tools_tests::a_held_button_queues_one_edit_per_frame_with_the_radius_and_species_of_that_frame ... ok
+test ui::left::tools_tests::a_hold_counts_its_wall_time_not_its_frames ... ok
+test ui::left::tools_tests::a_press_sweeps_each_frame_from_its_last_landed_cell ... ok
+test ui::left::tools_tests::a_stall_counts_its_cap_a_refused_share_is_owed_and_a_release_ends_the_press ... ok
+test ui::left::tools_tests::a_tool_or_element_change_leaves_the_view_alone ... ok
+test ui::left::tools_tests::each_button_sends_its_own_view ... ok
+test ui::left::tools_tests::a_view_switch_leaves_the_brush_the_element_and_the_size_alone ... ok
+test ui::left::tools_tests::f1_to_f4_pick_the_views_and_nothing_else_does ... ok
+test ui::left::tools_tests::each_tool_queues_its_own_edit_at_the_radius ... ok
+test ui::left::tools_tests::a_press_sweeps_from_the_cell_it_went_down_on ... ok
+test ui::left::tools_tests::hydrogen_is_selected_at_first_and_neutron_matter_never_is ... ok
+test ui::left::tools_tests::a_release_in_motion_sweeps_to_the_cell_it_came_up_on ... FAILED
+test ui::left::tools_tests::glow_is_active_at_first_and_one_view_is_selected_after_each_command ... ok
+test ui::left::tools_tests::the_brackets_step_by_two_and_stop_at_the_ends ... ok
+test ui::left::tools_tests::the_keys_are_mapped_and_nothing_else_is ... ok
+test ui::left::tools_tests::one_tool_is_selected_and_it_follows_the_commands ... ok
+test ui::left::tools_tests::the_list_is_the_nine_in_order_and_never_neutron_matter ... ok
+test ui::left::tools_tests::the_pointer_maps_to_cells_and_the_outline_follows_the_cell ... ok
+test ui::left::tools_tests::the_swatches_are_the_registry_colours ... ok
+test ui::left::tools_tests::the_texts_are_byte_exact ... ok
+test ui::left::tools_tests::the_views_texts_are_byte_exact ... ok
+test ui::left::tools_tests::the_slider_runs_1_to_40_from_8 ... ok
+test ui::left::tools_tests::a_still_press_is_unchanged_and_the_world_edge_still_ends_one ... ok
+test ui::left::tools_tests::a_flick_shorter_than_a_frame_sweeps_its_segment ... ok
+
+failures:
+
+---- ui::left::tools_tests::a_release_in_motion_sweeps_to_the_cell_it_came_up_on stdout ----
+
+thread 'ui::left::tools_tests::a_release_in_motion_sweeps_to_the_cell_it_came_up_on' (2063342) panicked at crates/sr-app/src/ui/left.rs:931:9:
+assertion `left == right` failed
+  left: [Some(([100, 200], [100, 200])), None, None, Some(([400, 210], [400, 210]))]
+ right: [Some(([100, 200], [100, 200])), Some(([100, 200], [220, 206])), None, Some(([400, 210], [400, 210]))]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    ui::left::tools_tests::a_release_in_motion_sweeps_to_the_cell_it_came_up_on
+
+test result: FAILED. 24 passed; 1 failed; 0 ignored; 0 measured; 174 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+

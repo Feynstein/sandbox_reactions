@@ -1,0 +1,12 @@
+--- a/crates/sr-engine/shaders/edit.wgsl
++++ b/crates/sr-engine/shaders/edit.wgsl
+@@ -145,7 +145,8 @@
+ // The squared distance from cell (px, py) to brush record k's segment, from its stroke start to its cell (§0.5 [M0-D277]):
+ // the distance to the cell where the two are one, exactly dx² + dy² in f32 — a still frame's disk as before, bit for bit.
+ fn swept_d2(k: u32, px: u32, py: u32) -> f32 {
+-    let a = vec2<f32>(f32(word(k, W_FX)), f32(word(k, W_FY)));
++    // Planted: the stroke's start ignored — one disk a frame at the pointer, a fast stroke in beads (M0-D277's plant).
++    let a = vec2<f32>(f32(word(k, W_X)), f32(word(k, W_Y)));
+     let ab = vec2<f32>(f32(word(k, W_X)), f32(word(k, W_Y))) - a;
+     let ap = vec2<f32>(f32(px), f32(py)) - a;
+     let len2 = dot(ab, ab);

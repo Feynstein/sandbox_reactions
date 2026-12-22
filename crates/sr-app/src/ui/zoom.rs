@@ -329,6 +329,41 @@ mod zoom_tests {
         }
     }
 
+    /// M0-D294: at every z, panned about, at whole and fractional display scales, each pixel column and row of the viewport reads
+    /// the cell whose image holds it. The truth is counted in whole physical pixels: the image's corner is on one, a cell is a
+    /// whole number of them, and the window reports the pointer as a pixel over the scale, in f32.
+    #[test]
+    fn every_pixel_reads_the_cell_drawn_under_it() {
+        let world = WorldConfig::default();
+        for ppp in [1.0f32, 1.25, 1.5, 1.75, 2.0, 3.0] {
+            let vp = crate::ui::legend::layout(crate::desktop::default_centre(), (world.width, world.height), ppp).world;
+            let px = |v: f32| (v * ppp).round() as i64;
+            for z in 1..=MAX_Z {
+                for at in [[0, 0], [world.width / 2, world.height / 2], [251, 613], [world.width - 1, world.height - 1]] {
+                    let mut zoom = Zoom::home(world);
+                    zoom.centre_on(z, at, world);
+                    let image = zoom.image(vp, world, ppp);
+                    let per_cell = px(image.width()) / i64::from(world.width);
+                    assert_eq!(per_cell * i64::from(world.width), px(image.width()), "whole pixels a cell");
+                    let mid = vp.center();
+                    let columns: Vec<i64> = (px(vp.min.x)..px(vp.max.x))
+                        .filter(|&p| {
+                            let got = zoom.cell_at(egui::pos2(p as f32 / ppp, mid.y), vp, world, ppp);
+                            got.map(|c| i64::from(c[0])) != Some((p - px(image.min.x)) / per_cell)
+                        })
+                        .collect();
+                    let rows: Vec<i64> = (px(vp.min.y)..px(vp.max.y))
+                        .filter(|&p| {
+                            let got = zoom.cell_at(egui::pos2(mid.x, p as f32 / ppp), vp, world, ppp);
+                            got.map(|c| i64::from(c[1])) != Some((p - px(image.min.y)) / per_cell)
+                        })
+                        .collect();
+                    assert_eq!((columns, rows), (vec![], vec![]), "ppp {ppp}, z = {z}, about {at:?}: pixels that read another cell");
+                }
+            }
+        }
+    }
+
     #[test]
     fn centre_on_puts_the_cell_in_the_middle_as_far_as_the_world_allows() {
         let (world, vp, _) = view();

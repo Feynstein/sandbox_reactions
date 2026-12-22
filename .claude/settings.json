@@ -1,7 +1,7 @@
 {
   "availableModels": ["fable", "opus", "sonnet"],
   "env": {
-    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-sonnet-5-5"
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-sonnet-5-6"
   },
   "hooks": {
     "UserPromptSubmit": [

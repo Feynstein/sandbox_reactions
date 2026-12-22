@@ -1,0 +1,13 @@
+== 2026-12-21T02:27:35-05:00 face_work · task M0-D286 · box laserax-ai :: bash tests/cpu.sh sr-physics reference::hydro
+-- face_work · exit=0 · 0.11 s
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running unittests src/lib.rs (build/target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 3 tests
+test reference::hydro::tests::a_cost_beside_a_cold_cell_is_paid_by_its_hot_neighbour ... ok
+test reference::hydro::tests::a_cost_is_shared_by_heat_and_by_mass_when_neither_has_any ... ok
+test reference::hydro::tests::a_gain_is_shared_by_mass_whatever_the_heat ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 235 filtered out; finished in 0.00s
+
+

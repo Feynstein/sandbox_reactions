@@ -1,0 +1,697 @@
+M0-D287 log — linux-pc (laserax-ai), started 2026-12-21T06:24:55-05:00
+--- scratch copy 2026-12-21T06:25:28-05:00
+dest=/home/ybelanger/private/sr-d287-scratch · files=20644 · size=357M · linked=none · listed=git · excluded=12
+=== GO ===
+--- probe run 1 (scratch twin, disk_m900, base = tree) 2026-12-21T06:26:48-05:00
+    Finished `release` profile [optimized] target(s) in 12.12s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test held_core::d287_probe ... D287 span to 2000: floor 5.6141e1, cum ΣD -1.1653e4
+D287 span to 3000: floor 2.5260e1, cum ΣD -2.2493e4
+D287 span to 4000: floor 1.4023e1, cum ΣD -3.2867e4
+D287 span to 5000: floor 1.6310e1, cum ΣD -4.2870e4
+D287 span to 6000: floor 1.5298e1, cum ΣD -5.2520e4
+D287 span to 7000: floor 1.4848e1, cum ΣD -6.1874e4
+D287 span to 8000: floor 1.2794e1, cum ΣD -7.1110e4
+D287 span to 9000: floor 1.4011e1, cum ΣD -8.0175e4
+D287 span to 10000: floor 1.5554e1, cum ΣD -8.9027e4
+D287 M 900: floor 1.8424e2 over 1000–10000; ΣD -8.9027e4 (cost -8.9602e4, gain 5.7502e2, n 473804/175002); Σ Δt q Δφ -7.1686e1, Σ Δt ½(p_l+p_h) Δφ 8.8956e4; Σc 6.9246e2
+D287 held [(30, 30), (31, 30), (32, 30), (33, 30), (30, 31), (31, 31), (32, 31), (33, 31), (30, 32), (31, 32), (32, 32), (33, 32), (30, 33), (31, 33), (32, 33), (33, 33)]
+D287 cells: rest cost received -8.8910e4, rest gain received 5.7502e2, floor (per cell sum) 1.8424e2
+D287 cell (34,33) Σ     0.000 held false nb[x-x+y-y+] H... floor 4.0059e1 cost -1.1543e2 gain 6.6036e-3 c 2.306e1 u (+0.00e0,-2.83e0)
+D287 cell (30,29) Σ     0.000 held false nb[x-x+y-y+] ...H floor 3.8456e1 cost -9.6336e1 gain 4.1584e-3 c 1.968e1 u (+3.00e0,+0.00e0)
+D287 cell (33,34) Σ     0.001 held false nb[x-x+y-y+] ..H. floor 3.5958e1 cost -1.0461e2 gain 1.1135e-2 c 2.189e1 u (-3.12e0,+0.00e0)
+D287 cell (29,30) Σ     0.001 held false nb[x-x+y-y+] .H.. floor 2.5351e1 cost -7.0103e2 gain 3.1623e-9 c 5.829e1 u (+0.00e0,+3.24e0)
+D287 cell (29,33) Σ     0.344 held false nb[x-x+y-y+] .H.. floor 7.9945e0 cost -1.6600e3 gain 0.0000e0 c 1.250e2 u (+0.00e0,-6.21e-1)
+D287 cell (30,34) Σ     0.343 held false nb[x-x+y-y+] ..H. floor 5.1362e0 cost -1.6352e3 gain 0.0000e0 c 1.293e2 u (+7.06e-1,+0.00e0)
+D287 cell (34,32) Σ     1.925 held false nb[x-x+y-y+] H... floor 4.8173e0 cost -1.4466e4 gain 1.0313e2 c 2.372e1 u (+0.00e0,-1.74e0)
+D287 cell (33,29) Σ     0.350 held false nb[x-x+y-y+] ...H floor 4.4900e0 cost -1.5797e3 gain 0.0000e0 c 1.565e2 u (-5.50e-1,+0.00e0)
+D287 cell (34,29) Σ     0.097 held false nb[x-x+y-y+] .... floor 3.2850e0 cost -1.2434e2 gain 4.9190e0 c 3.847e1 u (-1.34e-1,+2.26e-1)
+D287 cell (32,35) Σ     0.000 held false nb[x-x+y-y+] .... floor 2.9148e0 cost -6.3762e0 gain 1.5221e-2 c 5.989e-1 u (+0.00e0,+0.00e0)
+D287 cell (31,29) Σ     1.925 held false nb[x-x+y-y+] ...H floor 2.7690e0 cost -1.4619e4 gain 1.0436e2 c 2.014e1 u (+1.88e0,+0.00e0)
+D287 cell (34,30) Σ     0.352 held false nb[x-x+y-y+] H... floor 2.5416e0 cost -1.6106e3 gain 0.0000e0 c 1.525e2 u (+0.00e0,+6.20e-1)
+D287 cell (29,34) Σ     0.080 held false nb[x-x+y-y+] .... floor 2.2860e0 cost -9.5103e1 gain 3.2013e0 c 2.393e1 u (+2.76e-1,-1.66e-1)
+D287 cell (32,34) Σ     1.899 held false nb[x-x+y-y+] ..H. floor 2.2575e0 cost -1.4543e4 gain 9.0857e1 c 2.260e1 u (-1.93e0,+0.00e0)
+D287 cell (35,32) Σ     0.000 held false nb[x-x+y-y+] .... floor 2.1382e0 cost -4.8948e0 gain 1.3329e-2 c 5.254e-1 u (+0.00e0,+0.00e0)
+D287 cell (31,28) Σ     0.000 held false nb[x-x+y-y+] .... floor 1.2096e0 cost -2.9431e0 gain 7.9673e-3 c 3.215e-1 u (+0.00e0,+0.00e0)
+D287 face x k 2243 (32, 34)→(33, 34): ΣD -8.4116e3 cost -8.4116e3 gain 0.0000e0 n 9000/0 qd 1.2290e0 pd 8.4129e3 c 2.189e1
+D287 face x k 1916 (30, 29)→(31, 29): ΣD -8.3599e3 cost -8.3599e3 gain 0.0000e0 n 9000/0 qd 4.0609e-1 pd 8.3603e3 c 1.968e1
+D287 face y k 2146 (34, 32)→(34, 33): ΣD -8.2390e3 cost -8.2390e3 gain 0.0000e0 n 9000/0 qd 6.3826e-1 pd 8.2397e3 c 2.304e1
+D287 face y k 2013 (29, 30)→(29, 31): ΣD -7.3231e3 cost -7.3231e3 gain 0.0000e0 n 9000/0 qd 9.5401e0 pd 7.3326e3 c 5.829e1
+D287 face y k 1887 (31, 28)→(31, 29): ΣD -6.3079e3 cost -6.3079e3 gain 0.0000e0 n 9000/0 qd -4.8349e0 pd 6.3031e3 c 3.197e-1
+D287 face x k 2115 (34, 32)→(35, 32): ΣD -6.2822e3 cost -6.2822e3 gain 0.0000e0 n 9000/0 qd -8.3357e0 pd 6.2738e3 c 5.179e-1
+D287 face y k 2272 (32, 34)→(32, 35): ΣD -6.1825e3 cost -6.1825e3 gain 0.0000e0 n 9000/0 qd -1.0064e1 pd 6.1725e3 c 5.939e-1
+D287 face x k 2044 (28, 31)→(29, 31): ΣD -5.6359e3 cost -5.6359e3 gain 0.0000e0 n 9000/0 qd 2.2389e-5 pd 5.6359e3 c 2.675e-6
+D287 face y k 2141 (29, 32)→(29, 33): ΣD -4.4606e3 cost -4.4606e3 gain 0.0000e0 n 9000/0 qd -1.8956e1 pd 4.4417e3 c 1.137e2
+D287 face x k 2241 (30, 34)→(31, 34): ΣD -3.9101e3 cost -3.9101e3 gain 0.0000e0 n 9000/0 qd -1.8668e1 pd 3.8914e3 c 1.162e2
+D287 face x k 1918 (32, 29)→(33, 29): ΣD -3.7220e3 cost -3.7220e3 gain 0.0000e0 n 9000/0 qd -1.5379e1 pd 3.7067e3 c 1.370e2
+D287 face y k 2018 (34, 30)→(34, 31): ΣD -3.6229e3 cost -3.6229e3 gain 0.0000e0 n 9000/0 qd -1.6766e1 pd 3.6061e3 c 1.328e2
+D287 face x k 2109 (28, 32)→(29, 32): ΣD -3.4301e3 cost -3.4301e3 gain 0.0000e0 n 9000/0 qd 1.5792e-5 pd 3.4301e3 c 1.451e-6
+D287 face y k 2271 (31, 34)→(31, 35): ΣD -3.1610e3 cost -3.1610e3 gain 0.0000e0 n 9000/0 qd 7.9239e0 pd 3.1689e3 c 1.899e0
+D287 face y k 1888 (32, 28)→(32, 29): ΣD -2.9938e3 cost -2.9938e3 gain 0.0000e0 n 9000/0 qd 3.6655e0 pd 2.9975e3 c 8.694e-1
+D287 face x k 2050 (34, 31)→(35, 31): ΣD -2.9440e3 cost -2.9440e3 gain 0.0000e0 n 9000/0 qd 6.2287e0 pd 2.9502e3 c 1.457e0
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 606 filtered out; finished in 59.42s
+
+--- probe run 2: maps, trace of x face k 2243 2026-12-21T06:29:13-05:00
+D287 map Σ (rows y 26..38, cols x 26..38; * held)
+D287   y 26:  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8
+D287   y 27:  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8
+D287   y 28:  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8
+D287   y 29:  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.01e-5   +1.92e0  +9.16e-1  +3.50e-1  +9.71e-2  +1.00e-8  +1.00e-8  +1.00e-8
+D287   y 30:  +1.00e-8  +1.00e-8  +1.00e-8  +7.00e-4*  +1.58e1*  +4.55e1*  +4.55e1*  +1.58e1  +3.52e-1  +1.00e-8  +1.00e-8  +1.00e-8
+D287   y 31:  +1.00e-8  +1.00e-8  +1.00e-8   +1.89e0*  +4.55e1*  +1.15e2*  +1.15e2*  +4.55e1  +9.13e-1  +1.00e-8  +1.00e-8  +1.00e-8
+D287   y 32:  +1.00e-8  +1.00e-8  +1.00e-8  +9.52e-1*  +4.55e1*  +1.15e2*  +1.15e2*  +4.55e1   +1.93e0  +1.00e-8  +1.00e-8  +1.00e-8
+D287   y 33:  +1.00e-8  +1.00e-8  +1.00e-8  +3.44e-1*  +1.58e1*  +4.55e1*  +4.55e1*  +1.58e1  +4.71e-4  +1.00e-8  +1.00e-8  +1.00e-8
+D287   y 34:  +1.00e-8  +1.00e-8  +1.00e-8  +8.01e-2  +3.43e-1  +9.70e-1   +1.90e0  +5.41e-4  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8
+D287   y 35:  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8
+D287   y 36:  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8
+D287   y 37:  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8  +1.00e-8
+D287 map u (rows y 26..38, cols x 26..38; * held)
+D287   y 26:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 27:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 28:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 29:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +3.00e0   +1.88e0   -1.04e0  -5.50e-1  -1.34e-1   +0.00e0   +0.00e0   +0.00e0
+D287   y 30:   +0.00e0   +0.00e0   +0.00e0   +0.00e0*  +0.00e0*  +0.00e0*  +0.00e0*  +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 31:   +0.00e0   +0.00e0   +0.00e0   +0.00e0*  +0.00e0*  +0.00e0*  +0.00e0*  +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 32:   +0.00e0   +0.00e0   +0.00e0   +0.00e0*  +0.00e0*  +0.00e0*  +0.00e0*  +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 33:   +0.00e0   +0.00e0   +0.00e0   +0.00e0*  +0.00e0*  +0.00e0*  +0.00e0*  +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 34:   +0.00e0   +0.00e0   +0.00e0  +2.76e-1  +7.06e-1   +1.18e0   -1.93e0   -3.12e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 35:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 36:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 37:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287 map v (rows y 26..38, cols x 26..38; * held)
+D287   y 26:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 27:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 28:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 29:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0  +2.26e-1   +0.00e0   +0.00e0   +0.00e0
+D287   y 30:   +0.00e0   +0.00e0   +0.00e0   +3.24e0*  +0.00e0*  +0.00e0*  +0.00e0*  +0.00e0  +6.20e-1   +0.00e0   +0.00e0   +0.00e0
+D287   y 31:   +0.00e0   +0.00e0   +0.00e0   +2.03e0*  +0.00e0*  +0.00e0*  +0.00e0*  +0.00e0   +1.09e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 32:   +0.00e0   +0.00e0   +0.00e0   -1.11e0*  +0.00e0*  +0.00e0*  +0.00e0*  +0.00e0   -1.74e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 33:   +0.00e0   +0.00e0   +0.00e0  -6.21e-1*  +0.00e0*  +0.00e0*  +0.00e0*  +0.00e0   -2.83e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 34:   +0.00e0   +0.00e0   +0.00e0  -1.66e-1   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 35:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 36:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 37:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287 map T_sb (rows y 26..38, cols x 26..38; * held)
+D287   y 26:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 27:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 28:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 29:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 30:   +0.00e0   +0.00e0   +0.00e0   +0.00e0*  +0.00e0*  +0.00e0*  +0.00e0*  +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 31:   +0.00e0   +0.00e0   +0.00e0   +0.00e0*  +0.00e0*  +0.00e0*  +0.00e0*  +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 32:   +0.00e0   +0.00e0   +0.00e0   +0.00e0*  +0.00e0*  +0.00e0*  +0.00e0*  +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 33:   +0.00e0   +0.00e0   +0.00e0   +0.00e0*  +0.00e0*  +0.00e0*  +0.00e0*  +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 34:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 35:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 36:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 37:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287 map x-face ΣD (face between x-1 and x; rows y)
+D287   y 26:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0 -3.97e-13   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 27:   +0.00e0   +0.00e0   +0.00e0   +0.00e0 +8.87e-10  -3.93e-6  +4.62e-9 +4.46e-10  +3.82e-9  -1.16e-8  +7.38e-9   +0.00e0
+D287   y 28:   +0.00e0   +0.00e0   +0.00e0  -1.74e-4  -6.28e-4  -3.58e-1  -1.11e-3  +2.59e-2  +5.75e-3  -5.04e-3  -9.08e-4  +1.66e-9
+D287   y 29:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   -5.64e1   -8.36e3   +1.62e2   -3.72e3   -6.59e2   -1.44e1  -1.88e-2  +1.31e-8
+D287   y 30:   +0.00e0   +0.00e0   +0.00e0   -1.16e2   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   -2.38e2  -2.23e-1 +5.46e-10
+D287   y 31:   +0.00e0   +0.00e0   +0.00e0   -5.64e3   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   -2.94e3  -8.67e-1  +3.70e-8
+D287   y 32:   +0.00e0   +0.00e0   +0.00e0   -3.43e3   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   -6.28e3  -6.61e-1  +8.88e-6
+D287   y 33:   +0.00e0   +0.00e0  -9.92e-5   -2.54e2   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   -1.72e1  -1.29e-2  +8.22e-9
+D287   y 34:   +0.00e0   +0.00e0  -2.50e-4   -1.28e1   -6.77e2   -3.91e3   +1.43e2   -8.41e3   -6.51e1  -8.31e-7  +3.53e-8   +0.00e0
+D287   y 35:   +0.00e0   +0.00e0  -8.65e-6  -2.02e-3  +7.88e-3  +1.05e-1  -2.32e-3  -7.26e-1  -1.62e-3  +7.76e-9   +0.00e0   +0.00e0
+D287   y 36:   +0.00e0   +0.00e0   +0.00e0  -2.27e-9  +1.22e-8 +7.72e-10  +1.20e-8  -7.40e-6  +4.67e-9   +0.00e0   +0.00e0   +0.00e0
+D287   y 37:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0 +7.21e-10   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287 map x-face Σqd
+D287   y 26:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0 -3.97e-13   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 27:   +0.00e0   +0.00e0   +0.00e0   +0.00e0  +6.79e-9  +2.25e-8  +9.18e-9  +1.52e-8  +4.70e-8  +4.35e-8  +1.99e-8   +0.00e0
+D287   y 28:   +0.00e0   +0.00e0   +0.00e0  -4.70e-4  -3.07e-3  -7.63e-3  -3.54e-3  -1.83e-1  -4.66e-3  +1.44e-3  -3.04e-7  +2.03e-8
+D287   y 29:   +0.00e0   +0.00e0   +0.00e0   +0.00e0  +1.73e-5  +4.06e-1  +1.50e-1   -1.54e1   -3.12e0  +2.61e-2  +2.77e-6  +1.54e-7
+D287   y 30:   +0.00e0   +0.00e0   +0.00e0  +1.14e-5   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +1.35e0  +6.96e-6  +2.30e-7
+D287   y 31:   +0.00e0   +0.00e0   +0.00e0  +2.24e-5   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +6.23e0  -3.86e-4  +3.50e-7
+D287   y 32:   +0.00e0   +0.00e0   +0.00e0  +1.58e-5   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   -8.34e0  -2.92e-4  -1.36e-6
+D287   y 33:   +0.00e0   +0.00e0  +5.39e-8  +5.79e-4   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0  +6.83e-2  -1.38e-5  +1.73e-7
+D287   y 34:   +0.00e0   +0.00e0  -4.47e-6  +1.31e-3   -1.69e0   -1.87e1  +1.52e-1   +1.23e0  +1.41e-5  +7.34e-6  +2.12e-7   +0.00e0
+D287   y 35:   +0.00e0   +0.00e0  -1.05e-5  -2.55e-3  -2.82e-2  -3.42e-1  -7.39e-3  -8.69e-3  -2.65e-5  +5.12e-8   +0.00e0   +0.00e0
+D287   y 36:   +0.00e0   +0.00e0   +0.00e0  +9.20e-9  +2.92e-8  +1.07e-8  +2.38e-8  +2.91e-8  +1.92e-8   +0.00e0   +0.00e0   +0.00e0
+D287   y 37:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0  +1.00e-9   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287 map y-face ΣD (face between y-1 and y; rows y)
+D287   y 26:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 27:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0  +6.12e-6   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 28:   +0.00e0   +0.00e0   +0.00e0  -4.92e-4  -4.16e-3  -4.09e-1  -5.22e-1  -1.35e-1  -1.56e-2  -2.95e-4   +0.00e0   +0.00e0
+D287   y 29:   +0.00e0   +0.00e0  -1.14e-8  +6.74e-4   -1.39e1   -6.31e3   -2.99e3   -2.34e2   -1.43e1  -5.81e-3 -4.91e-10   +0.00e0
+D287   y 30:   +0.00e0   +0.00e0   +0.00e0   -4.44e2   +0.00e0   +0.00e0   +0.00e0   +0.00e0   -6.67e2  +1.87e-2  -4.26e-9   +0.00e0
+D287   y 31:   +0.00e0   +0.00e0  +7.21e-8   -7.32e3   +0.00e0   +0.00e0   +0.00e0   +0.00e0   -3.62e3  +4.14e-2  +8.63e-9   +0.00e0
+D287   y 32:   +0.00e0   +0.00e0 +5.81e-12   +1.00e2   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +1.60e2  -1.22e-3  +3.36e-8   +0.00e0
+D287   y 33:   +0.00e0   +0.00e0  +1.10e-4   -4.46e3   +0.00e0   +0.00e0   +0.00e0   +0.00e0   -8.24e3  -6.21e-1  -1.42e-5 +9.25e-10
+D287   y 34:   +0.00e0  -3.29e-9  +1.94e-4   -7.70e2   +0.00e0   +0.00e0   +0.00e0   +0.00e0   -7.02e1  -3.72e-3  +1.17e-8   +0.00e0
+D287   y 35:   +0.00e0 -1.62e-10  +6.96e-4   -1.34e1   -2.46e2   -3.16e3   -6.18e3   -1.59e1  -7.54e-7  +3.73e-8   +0.00e0   +0.00e0
+D287   y 36:   +0.00e0  +8.07e-9  -6.99e-4  -1.45e-2  -2.30e-1   -1.11e0  -8.45e-1  -8.87e-3  +5.91e-9   +0.00e0   +0.00e0   +0.00e0
+D287   y 37:   +0.00e0   +0.00e0  +1.52e-9  -2.08e-9  +1.78e-8  +3.14e-8  +1.21e-5  +2.50e-9   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287 map y-face Σqd
+D287   y 26:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 27:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0  -8.58e-7   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 28:   +0.00e0   +0.00e0   +0.00e0  +9.40e-8  -6.16e-6  -1.13e-4  -1.69e-4  -3.91e-6  -3.74e-5  -4.91e-5   +0.00e0   +0.00e0
+D287   y 29:   +0.00e0   +0.00e0  +9.84e-9  +1.35e-3  +2.09e-2   -4.83e0   +3.67e0  +7.59e-1  +8.95e-3  -2.18e-3  +1.27e-8   +0.00e0
+D287   y 30:   +0.00e0   +0.00e0   +0.00e0  +1.97e-5   +0.00e0   +0.00e0   +0.00e0   +0.00e0   -3.09e0  -1.82e-2  +3.89e-8   +0.00e0
+D287   y 31:   +0.00e0   +0.00e0  +1.19e-6   +9.54e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   -1.68e1  -3.32e-1  +2.48e-8   +0.00e0
+D287   y 32:   +0.00e0   +0.00e0 +1.39e-11  -1.81e-1   +0.00e0   +0.00e0   +0.00e0   +0.00e0  +1.71e-1  -4.04e-3  +6.69e-8   +0.00e0
+D287   y 33:   +0.00e0   +0.00e0  +2.81e-4   -1.90e1   +0.00e0   +0.00e0   +0.00e0   +0.00e0  +6.38e-1  -1.88e-2  +4.38e-8  +1.28e-9
+D287   y 34:   +0.00e0 -4.70e-10  +1.12e-3   -3.41e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0  +1.39e-5  -2.02e-3  +4.38e-8   +0.00e0
+D287   y 35:   +0.00e0  +7.81e-9  +2.17e-3  +4.35e-2   +1.37e0   +7.92e0   -1.01e1  +3.40e-2  +7.42e-6  +1.43e-7   +0.00e0   +0.00e0
+D287   y 36:   +0.00e0  +1.89e-8  -1.24e-5  +3.27e-6  +3.63e-6  -5.04e-4  -2.05e-4  +5.57e-6  +7.85e-8   +0.00e0   +0.00e0   +0.00e0
+D287   y 37:   +0.00e0   +0.00e0  +1.77e-8  +5.32e-8  +1.60e-7  +2.56e-7  -1.44e-6  +7.72e-8   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287 map floor per cell
+D287   y 26:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0  -7.43e-7   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 27:   +0.00e0   +0.00e0   +0.00e0  -2.03e-6  -4.34e-6  +2.52e-4  -1.33e-4  -3.37e-6  -4.48e-5  -3.97e-5   +0.00e0   +0.00e0
+D287   y 28:   +0.00e0   +0.00e0  -8.55e-4  -1.92e-3  +1.32e-1   +1.21e0  +1.08e-1  +1.57e-1  +6.59e-3  +2.60e-4  -2.20e-6   +0.00e0
+D287   y 29:   +0.00e0   +0.00e0   +0.00e0  -1.57e-3   +3.85e1   +2.77e0   +0.00e0   +4.49e0   +3.28e0  +9.54e-3  -6.74e-6   +0.00e0
+D287   y 30:   +0.00e0   +0.00e0  -1.33e-5   +2.54e1   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +2.54e0  +1.88e-1  -1.72e-6   +0.00e0
+D287   y 31:   +0.00e0   +0.00e0  -2.86e-5   +1.11e0   +0.00e0  +1.96e-8  +1.96e-8   +0.00e0   +0.00e0  +2.04e-1  -2.72e-4   +0.00e0
+D287   y 32:   +0.00e0   +0.00e0  -1.27e-3   +0.00e0   +0.00e0  +1.96e-8  +1.96e-8   +0.00e0   +4.82e0   +2.14e0  +1.90e-3  -1.43e-6
+D287   y 33:   +0.00e0  -1.57e-7  -1.15e-3   +7.99e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +4.01e1  +3.37e-1  -5.32e-6   +0.00e0
+D287   y 34:   +0.00e0  -4.62e-6  +1.89e-4   +2.29e0   +5.14e0   +0.00e0   +2.26e0   +3.60e1  -6.32e-5  -2.56e-3   +0.00e0   +0.00e0
+D287   y 35:   +0.00e0  -8.33e-6  +2.97e-4  +1.56e-2  +5.51e-2  +2.47e-1   +2.91e0  +1.45e-2  -3.50e-6   +0.00e0   +0.00e0   +0.00e0
+D287   y 36:   +0.00e0   +0.00e0  -9.14e-6  -4.14e-6  -2.74e-6  -2.49e-4  +1.79e-4  -1.67e-6   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287   y 37:   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0  -1.41e-6   +0.00e0   +0.00e0   +0.00e0   +0.00e0   +0.00e0
+D287 trace 0: D -1.0357e0 c 5.796e-3 w 1.000 qd +3.8602e-2 pd +1.0743e0
+D287 trace 1: D -1.0401e0 c 5.685e-3 w 1.000 qd +3.7899e-2 pd +1.0780e0
+D287 trace 2: D -1.0443e0 c 5.569e-3 w 1.000 qd +3.7194e-2 pd +1.0815e0
+D287 trace 3: D -1.0477e0 c 5.457e-3 w 1.000 qd +3.6636e-2 pd +1.0844e0
+D287 trace 4: D -1.0507e0 c 5.358e-3 w 1.000 qd +3.6008e-2 pd +1.0867e0
+D287 trace 5: D -1.0534e0 c 5.261e-3 w 1.000 qd +3.5300e-2 pd +1.0887e0
+D287 trace 6: D -1.0559e0 c 5.158e-3 w 1.000 qd +3.4513e-2 pd +1.0904e0
+D287 trace 7: D -1.0582e0 c 5.048e-3 w 1.000 qd +3.3655e-2 pd +1.0919e0
+D287 trace 8: D -1.0606e0 c 4.929e-3 w 1.000 qd +3.2713e-2 pd +1.0933e0
+D287 trace 9: D -1.0582e0 c 4.947e-3 w 1.000 qd +3.0854e-2 pd +1.0891e0
+D287 trace 10: D -1.0528e0 c 4.951e-3 w 1.000 qd +2.8439e-2 pd +1.0812e0
+D287 trace 11: D -1.0481e0 c 4.790e-3 w 1.000 qd +2.6503e-2 pd +1.0746e0
+D287 trace 97: D -1.0353e0 c 3.487e-5 w 1.000 qd +2.0483e-4 pd +1.0355e0
+D287 trace 194: D -9.4013e-1 c 1.258e-2 w 1.000 qd +9.4729e-2 pd +1.0349e0
+D287 trace 291: D -8.1038e-1 c 2.803e-3 w 0.972 qd +3.7399e-2 pd +8.4778e-1
+D287 trace 388: D -8.8932e-1 c 4.578e-5 w 0.948 qd -8.8697e-2 pd +8.0062e-1
+D287 trace 485: D -9.1989e-1 c 2.780e-4 w 1.000 qd +8.0188e-4 pd +9.2070e-1
+D287 trace 582: D -9.6512e-1 c 2.914e-5 w 1.000 qd +1.2985e-4 pd +9.6525e-1
+D287 trace 679: D -1.0763e0 c 2.201e-6 w 1.000 qd +1.3379e-5 pd +1.0763e0
+D287 trace 776: D -6.6320e-1 c 5.683e-3 w 1.000 qd -8.5968e-2 pd +5.7723e-1
+D287 trace 873: D -1.2959e0 c 1.253e-3 w 1.000 qd +9.0672e-3 pd +1.3050e0
+D287 trace 970: D -7.9516e-1 c 1.699e-2 w 1.000 qd +7.7236e-2 pd +8.7239e-1
+D287 trace 1067: D -1.1951e0 c 1.450e-4 w 1.000 qd +9.3785e-4 pd +1.1960e0
+D287 trace 1164: D -7.3352e-1 c 8.160e-9 w 1.000 qd +7.0191e-10 pd +7.3352e-1
+D287 trace 1261: D -1.2581e0 c 1.406e-2 w 1.000 qd +1.1304e-1 pd +1.3712e0
+D287 trace 1358: D -1.1434e0 c 8.049e-6 w 1.000 qd +5.0532e-5 pd +1.1435e0
+D287 trace 1455: D -8.3304e-1 c 6.444e-3 w 0.983 qd -3.9820e-1 pd +4.3485e-1
+D287 trace 1552: D -1.1292e0 c 1.153e-3 w 1.000 qd +6.9564e-3 pd +1.1361e0
+D287 trace 1649: D -9.0831e-1 c 9.825e-3 w 1.000 qd +4.1248e-2 pd +9.4956e-1
+D287 trace 1746: D -9.0992e-1 c 5.269e-4 w 1.000 qd +1.9888e-3 pd +9.1190e-1
+D287 trace 1843: D -8.4608e-1 c 1.355e-4 w 1.000 qd +3.0059e-4 pd +8.4638e-1
+D287 trace 1940: D -9.4449e-1 c 3.561e-5 w 1.000 qd +1.7279e-4 pd +9.4466e-1
+D287 trace 2037: D -8.8469e-1 c 9.498e-9 w 1.000 qd +8.8557e-10 pd +8.8469e-1
+D287 trace 2134: D -1.0100e0 c 1.290e-2 w 1.000 qd +8.4278e-2 pd +1.0942e0
+D287 trace 2231: D -9.9304e-1 c 2.088e-5 w 1.000 qd +1.1166e-4 pd +9.9316e-1
+D287 trace 2328: D -5.9826e-1 c 1.062e-3 w 0.985 qd +2.1498e-4 pd +5.9848e-1
+D287 trace 2425: D -1.1633e0 c 2.578e-3 w 1.000 qd +1.6688e-2 pd +1.1800e0
+D287 trace 2522: D -1.0354e0 c 2.943e-6 w 1.000 qd +1.6767e-5 pd +1.0354e0
+D287 trace 2619: D -9.9712e-1 c 1.108e-3 w 0.958 qd -2.9765e-1 pd +6.9947e-1
+D287 trace 2716: D -1.1346e0 c 1.599e-4 w 1.000 qd +9.7121e-4 pd +1.1356e0
+D287 trace 2813: D -7.8654e-1 c 8.538e-9 w 1.000 qd +6.9944e-10 pd +7.8654e-1
+D287 trace 2910: D -1.1224e0 c 8.304e-3 w 1.000 qd +5.6449e-2 pd +1.1789e0
+D287 trace 3007: D -1.0829e0 c 5.618e-6 w 1.000 qd +3.3160e-5 pd +1.0829e0
+D287 trace 3104: D -6.9335e-1 c 4.863e-3 w 1.000 qd -6.8752e-3 pd +6.8648e-1
+D287 trace 3201: D -1.1739e0 c 2.763e-4 w 1.000 qd +1.7449e-3 pd +1.1757e0
+D287 trace 3298: D -8.4176e-1 c 9.748e-9 w 1.000 qd +1.2021e-9 pd +8.4176e-1
+D287 trace 3395: D -1.0753e0 c 1.300e-2 w 1.000 qd +9.0539e-2 pd +1.1658e0
+D287 trace 3492: D -1.0458e0 c 8.984e-6 w 1.000 qd +5.1649e-5 pd +1.0459e0
+D287 trace 3589: D -6.0333e-1 c 8.185e-3 w 1.000 qd +2.0431e-2 pd +6.2376e-1
+D287 trace 3686: D -1.1785e0 c 5.024e-4 w 1.000 qd +3.2190e-3 pd +1.1817e0
+D287 trace 3783: D -9.9986e-1 c 1.272e-8 w 1.000 qd +2.0181e-9 pd +9.9986e-1
+D287 trace 3880: D -9.4026e-1 c 1.729e-2 w 1.000 qd +1.1657e-1 pd +1.0568e0
+D287 trace 3977: D -1.0431e0 c 1.786e-5 w 1.000 qd +1.0195e-4 pd +1.0432e0
+D287 trace 4074: D -5.3746e-1 c 7.349e-3 w 1.000 qd +2.2641e-2 pd +5.6011e-1
+D287 trace 4171: D -1.2036e0 c 1.146e-3 w 1.000 qd +7.6993e-3 pd +1.2113e0
+D287 trace 4268: D -1.0325e0 c 1.205e-6 w 1.000 qd +7.1101e-6 pd +1.0326e0
+D287 trace 4365: D -7.5698e-1 c 1.902e-2 w 1.000 qd +8.4770e-2 pd +8.4175e-1
+D287 trace 4462: D -9.9684e-1 c 6.755e-5 w 1.000 qd +3.6286e-4 pd +9.9720e-1
+D287 trace 4559: D -7.5808e-1 c 7.517e-9 w 1.000 qd +6.8624e-11 pd +7.5808e-1
+D287 trace 4656: D -9.8405e-1 c 8.382e-3 w 1.000 qd +4.9633e-2 pd +1.0337e0
+D287 trace 4753: D -9.5903e-1 c 2.236e-5 w 1.000 qd +1.1646e-4 pd +9.5914e-1
+D287 trace 4850: D -7.3783e-1 c 6.670e-5 w 0.983 qd -1.0927e-1 pd +6.2856e-1
+D287 trace 4947: D -1.0070e0 c 4.231e-3 w 1.000 qd +2.4574e-2 pd +1.0316e0
+D287 trace 5044: D -9.7675e-1 c 1.563e-5 w 1.000 qd +8.2928e-5 pd +9.7683e-1
+D287 trace 5141: D -6.2629e-1 c 5.769e-3 w 1.000 qd +2.1438e-2 pd +6.4773e-1
+D287 trace 5238: D -1.0320e0 c 5.479e-4 w 1.000 qd +3.1796e-3 pd +1.0351e0
+D287 trace 5335: D -9.9887e-1 c 2.348e-6 w 1.000 qd +1.2753e-5 pd +9.9888e-1
+D287 trace 5432: D -7.7699e-1 c 2.016e-3 w 1.000 qd +6.1072e-4 pd +7.7760e-1
+D287 trace 5529: D -9.9309e-1 c 7.618e-5 w 1.000 qd +4.0152e-4 pd +9.9349e-1
+D287 trace 5626: D -9.7153e-1 c 1.053e-8 w 1.000 qd +1.1443e-9 pd +9.7153e-1
+D287 trace 5723: D -9.2613e-1 c 1.903e-3 w 1.000 qd +9.3271e-3 pd +9.3546e-1
+D287 trace 5820: D -9.7108e-1 c 1.625e-5 w 1.000 qd +8.1813e-5 pd +9.7116e-1
+D287 trace 5917: D -6.9028e-1 c 5.492e-4 w 1.000 qd -3.3129e-2 pd +6.5715e-1
+D287 trace 6014: D -9.9009e-1 c 7.367e-4 w 1.000 qd +3.9956e-3 pd +9.9409e-1
+D287 trace 6111: D -9.6305e-1 c 5.659e-6 w 1.000 qd +2.8073e-5 pd +9.6308e-1
+D287 trace 6208: D -7.0554e-1 c 4.929e-3 w 1.000 qd +1.5789e-2 pd +7.2133e-1
+D287 trace 6305: D -9.7726e-1 c 3.985e-4 w 1.000 qd +2.0911e-3 pd +9.7935e-1
+D287 trace 6402: D -9.4431e-1 c 5.444e-6 w 1.000 qd +2.6403e-5 pd +9.4434e-1
+D287 trace 6499: D -7.2826e-1 c 5.209e-3 w 1.000 qd +1.7756e-2 pd +7.4602e-1
+D287 trace 6596: D -9.7741e-1 c 2.864e-4 w 1.000 qd +1.4620e-3 pd +9.7887e-1
+D287 trace 6693: D -9.6029e-1 c 4.056e-6 w 1.000 qd +2.0036e-5 pd +9.6031e-1
+D287 trace 6790: D -7.4408e-1 c 4.029e-3 w 1.000 qd +1.2838e-2 pd +7.5691e-1
+D287 trace 6887: D -9.6976e-1 c 1.799e-4 w 1.000 qd +8.9581e-4 pd +9.7066e-1
+D287 trace 6984: D -9.6739e-1 c 2.683e-6 w 1.000 qd +1.3330e-5 pd +9.6740e-1
+D287 trace 7081: D -7.5790e-1 c 3.012e-3 w 1.000 qd +8.2162e-3 pd +7.6611e-1
+D287 trace 7178: D -9.5235e-1 c 1.162e-4 w 1.000 qd +5.5685e-4 pd +9.5291e-1
+D287 trace 7275: D -9.7007e-1 c 1.977e-6 w 1.000 qd +9.8101e-6 pd +9.7008e-1
+D287 trace 7372: D -7.7577e-1 c 2.445e-3 w 1.000 qd +6.1719e-3 pd +7.8195e-1
+D287 trace 7469: D -9.4048e-1 c 9.177e-5 w 1.000 qd +4.2755e-4 pd +9.4090e-1
+D287 trace 7566: D -9.7176e-1 c 1.736e-6 w 1.000 qd +8.5805e-6 pd +9.7177e-1
+D287 trace 7663: D -7.6834e-1 c 2.196e-3 w 1.000 qd +4.6267e-3 pd +7.7296e-1
+D287 trace 7760: D -9.0559e-1 c 1.193e-4 w 1.000 qd +5.2045e-4 pd +9.0611e-1
+D287 trace 7857: D -9.3871e-1 c 3.456e-6 w 1.000 qd +1.6040e-5 pd +9.3872e-1
+D287 trace 7954: D -7.5747e-1 c 4.359e-3 w 1.000 qd +1.3853e-2 pd +7.7133e-1
+D287 trace 8051: D -9.3941e-1 c 2.188e-4 w 1.000 qd +1.0136e-3 pd +9.4042e-1
+D287 trace 8148: D -9.5866e-1 c 5.000e-6 w 1.000 qd +2.3797e-5 pd +9.5868e-1
+D287 trace 8245: D -7.4376e-1 c 4.991e-3 w 1.000 qd +1.6806e-2 pd +7.6056e-1
+D287 trace 8342: D -9.3271e-1 c 4.135e-4 w 1.000 qd +1.9281e-3 pd +9.3464e-1
+D287 trace 8439: D -9.1746e-1 c 1.246e-5 w 1.000 qd +5.4729e-5 pd +9.1752e-1
+D287 trace 8536: D -8.7891e-1 c 2.209e-4 w 0.987 qd -8.3223e-2 pd +7.9568e-1
+D287 trace 8633: D -9.1373e-1 c 1.059e-3 w 1.000 qd +4.8201e-3 pd +9.1855e-1
+D287 trace 8730: D -9.0921e-1 c 3.472e-5 w 1.000 qd +1.4875e-4 pd +9.0935e-1
+D287 trace 8827: D -9.6780e-1 c 9.677e-7 w 1.000 qd +4.6172e-6 pd +9.6780e-1
+D287 trace 8924: D -7.8275e-1 c 1.928e-3 w 1.000 qd +5.0903e-3 pd +7.8784e-1
+== m900_base.log
+D287 M 900: floor 1.8424e2 over 1000–10000; ΣD -8.9027e4 (cost -8.9602e4, gain 5.7502e2, n 473804/175002); Σ Δt q Δφ -7.1686e1, Σ Δt ½(p_l+p_h) Δφ 8.8956e4; Σc 6.9246e2
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 606 filtered out; finished in 57.63s
+== m900_claim.log
+D287 M 900: floor 1.2055e3 over 1000–10000; ΣD -5.6943e4 (cost -5.9274e4, gain 2.3313e3, n 4216383/4025559); Σ Δt q Δφ -6.0055e2, Σ Δt ½(p_l+p_h) Δφ 5.6342e4; Σc 7.7122e3
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 606 filtered out; finished in 58.13s
+== m900_claimsig.log
+D287 M 900: floor 1.2066e3 over 1000–10000; ΣD -5.7137e4 (cost -5.9239e4, gain 2.1015e3, n 3935939/3526489); Σ Δt q Δφ -5.9662e2, Σ Δt ½(p_l+p_h) Δφ 5.6541e4; Σc 7.4712e3
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 606 filtered out; finished in 58.06s
+== m900_hllconv_claim.log
+D287 M 900: floor 1.2383e3 over 1000–10000; ΣD -5.6826e4 (cost -5.9813e4, gain 2.9865e3, n 5215313/5174053); Σ Δt q Δφ -6.6746e2, Σ Δt ½(p_l+p_h) Δφ 5.6159e4; Σc 8.1737e3
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 606 filtered out; finished in 63.68s
+== m900_hllconv.log
+D287 M 900: floor 3.3720e2 over 1000–10000; ΣD -8.6222e4 (cost -8.6643e4, gain 4.2030e2, n 645792/258920); Σ Δt q Δφ -1.2898e2, Σ Δt ½(p_l+p_h) Δφ 8.6093e4; Σc 8.4056e2
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 606 filtered out; finished in 57.70s
+== m900_hll.log
+D287 M 900: floor 1.1733e2 over 1000–10000; ΣD -9.7125e4 (cost -9.7127e4, gain 2.2360e0, n 427941/157039); Σ Δt q Δφ -5.2755e1, Σ Δt ½(p_l+p_h) Δφ 9.7072e4; Σc 7.8253e2
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 606 filtered out; finished in 57.53s
+== m900_nod.log
+D287 M 900: floor -1.0900e-4 over 1000–10000; ΣD -4.1062e3 (cost -1.7228e4, gain 1.3122e4, n 1043565/1116435); Σ Δt q Δφ -1.0775e0, Σ Δt ½(p_l+p_h) Δφ 4.1051e3; Σc 4.1067e3
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 606 filtered out; finished in 57.80s
+== m900_sig.log
+D287 M 900: floor 9.4160e2 over 1000–10000; ΣD -7.0883e4 (cost -7.1018e4, gain 1.3466e2, n 870295/417207); Σ Δt q Δφ -3.8018e2, Σ Δt ½(p_l+p_h) Δφ 7.0503e4; Σc 3.3171e3
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 606 filtered out; finished in 57.60s
+== m900_hll_sig.log
+D287 M 900: floor 4.0391e0 over 1000–10000; ΣD -1.1884e5 (cost -1.1884e5, gain 5.3855e-3, n 403922/172078); Σ Δt q Δφ -6.7736e-1, Σ Δt ½(p_l+p_h) Δφ 1.1884e5; Σc 2.4166e3
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 606 filtered out; finished in 57.43s
+== m900_hllconv_sig.log
+D287 M 900: floor 9.4033e2 over 1000–10000; ΣD -6.8937e4 (cost -6.9036e4, gain 9.9642e1, n 921432/372122); Σ Δt q Δφ -3.9274e2, Σ Δt ½(p_l+p_h) Δφ 6.8544e4; Σc 3.1064e3
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 606 filtered out; finished in 57.59s
+== m900_hllcomp_claim.log
+D287 M 900: floor 3.6463e0 over 1000–10000; ΣD -1.1643e5 (cost -1.1643e5, gain 4.1057e-3, n 402831/173169); Σ Δt q Δφ -3.2598e-1, Σ Δt ½(p_l+p_h) Δφ 1.1643e5; Σc 2.3771e3
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 606 filtered out; finished in 57.53s
+== m900_hllcomp.log
+D287 M 900: floor 1.0286e2 over 1000–10000; ΣD -1.0380e5 (cost -1.0380e5, gain 1.9288e0, n 413482/163926); Σ Δt q Δφ -4.6642e1, Σ Δt ½(p_l+p_h) Δφ 1.0376e5; Σc 7.8538e2
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 606 filtered out; finished in 57.49s
+== m900_hllcomp_sig.log
+D287 M 900: floor 4.0487e0 over 1000–10000; ΣD -1.1886e5 (cost -1.1886e5, gain 5.3107e-3, n 405030/170970); Σ Δt q Δφ -6.8249e-1, Σ Δt ½(p_l+p_h) Δφ 1.1886e5; Σc 2.4190e3
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 606 filtered out; finished in 57.50s
+[2026-12-21T06:51:12-05:00] scratch release build base (flux 0, mode 0)
+    Finished `release` profile [optimized] target(s) in 4.86s
+[2026-12-21T06:51:17-05:00] scratch release build claim (flux 0, mode 1)
+    Finished `release` profile [optimized] target(s) in 4.87s
+[2026-12-21T06:51:22-05:00] scratch release build hllcomp_heat (flux 3, mode 0)
+    Finished `release` profile [optimized] target(s) in 4.83s
+[2026-12-21T06:51:27-05:00] scratch release build hllcomp_sig (flux 3, mode 3)
+    Finished `release` profile [optimized] target(s) in 4.87s
+[2026-12-21T06:51:32-05:00] scratch release build hllcomp_claim (flux 3, mode 1)
+    Finished `release` profile [optimized] target(s) in 4.86s
+== hc_base.log
+thread 'held_core::disk_m900_rests_held' (1635594) panicked at crates/sr-engine/tests/gpu/held_core.rs:229:5:
+FAILED
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 2.757 / 2.862 / 6.624 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 8.080 sb; floor_added over steps 50–305 -2.3442 (bound 123; 12,343 before); Δ(E + W) -503.651, sim time 3.3138
+thread 'held_core::the_walks_dab_rests_on_its_held_core' (1635946) panicked at crates/sr-engine/tests/gpu/held_core.rs:888:5:
+FAILED
+test held_core::the_walks_iron_dab_rests_on_its_held_core ... SR-HELD-IRON-DAB twin: held 109 at step 0, 177 at 305 (d 7 held: true); the ring's hottest 2.263 sb (bound 4; 9.36 before M0-D280), rim d 7–9 (+x) 1.865 / 1.354 / 0.050 sb; floor_added over steps 50–305 2.3645 (bound 23; 2,297 before); Δ(E + W) -60.403, sim time 6.8124
+test result: FAILED. 12 passed; 2 failed; 0 ignored; 0 measured; 593 filtered out; finished in 155.66s
+== hc_claim.log
+thread 'held_core::disk_m900_rests_held' (1635600) panicked at crates/sr-engine/tests/gpu/held_core.rs:229:5:
+FAILED
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 2.739 / 2.891 / 6.664 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 8.077 sb; floor_added over steps 50–305 -2.3424 (bound 123; 12,343 before); Δ(E + W) -502.004, sim time 3.3137
+thread 'held_core::the_walks_dab_rests_on_its_held_core' (1635988) panicked at crates/sr-engine/tests/gpu/held_core.rs:888:5:
+FAILED
+test held_core::the_walks_iron_dab_rests_on_its_held_core ... SR-HELD-IRON-DAB twin: held 109 at step 0, 177 at 305 (d 7 held: true); the ring's hottest 4.763 sb (bound 4; 9.36 before M0-D280), rim d 7–9 (+x) 1.887 / 2.724 / 0.050 sb; floor_added over steps 50–305 113.6704 (bound 23; 2,297 before); Δ(E + W) +15.917, sim time 6.8124
+thread 'held_core::the_walks_iron_dab_rests_on_its_held_core' (1636112) panicked at crates/sr-engine/tests/gpu/held_core.rs:927:5:
+FAILED
+test result: FAILED. 11 passed; 3 failed; 0 ignored; 0 measured; 593 filtered out; finished in 160.38s
+== hc_hllcomp_claim.log
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 3.533 / 2.004 / 2.482 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 7.120 sb; floor_added over steps 50–305 0.0084 (bound 123; 12,343 before); Δ(E + W) -114.351, sim time 3.3585
+test held_core::the_walks_iron_dab_rests_on_its_held_core ... SR-HELD-IRON-DAB twin: held 109 at step 0, 177 at 305 (d 7 held: true); the ring's hottest 5.048 sb (bound 4; 9.36 before M0-D280), rim d 7–9 (+x) 1.714 / 0.931 / 0.050 sb; floor_added over steps 50–305 125.3054 (bound 23; 2,297 before); Δ(E + W) +4.323, sim time 6.8124
+thread 'held_core::the_walks_iron_dab_rests_on_its_held_core' (1636071) panicked at crates/sr-engine/tests/gpu/held_core.rs:927:5:
+FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 593 filtered out; finished in 155.16s
+== hc_hllcomp.log
+thread 'held_core::disk_m900_rests_held' (1635595) panicked at crates/sr-engine/tests/gpu/held_core.rs:229:5:
+FAILED
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 3.590 / 2.021 / 2.453 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 7.087 sb; floor_added over steps 50–305 -1.0543 (bound 123; 12,343 before); Δ(E + W) -115.797, sim time 3.3585
+test held_core::the_walks_iron_dab_rests_on_its_held_core ... SR-HELD-IRON-DAB twin: held 109 at step 0, 177 at 305 (d 7 held: true); the ring's hottest 3.116 sb (bound 4; 9.36 before M0-D280), rim d 7–9 (+x) 1.668 / 0.273 / 0.050 sb; floor_added over steps 50–305 0.5402 (bound 23; 2,297 before); Δ(E + W) -68.592, sim time 6.8124
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 593 filtered out; finished in 154.97s
+== hc_hllcomp_sig.log
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 3.398 / 1.892 / 2.506 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 7.040 sb; floor_added over steps 50–305 -0.0057 (bound 123; 12,343 before); Δ(E + W) -96.380, sim time 3.3585
+test held_core::the_walks_iron_dab_rests_on_its_held_core ... SR-HELD-IRON-DAB twin: held 109 at step 0, 177 at 305 (d 7 held: true); the ring's hottest 2.955 sb (bound 4; 9.36 before M0-D280), rim d 7–9 (+x) 1.734 / 0.065 / 0.050 sb; floor_added over steps 50–305 10.7476 (bound 23; 2,297 before); Δ(E + W) -63.391, sim time 6.8124
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 593 filtered out; finished in 152.78s
+== sod (twin hllcomp+sig, shader hllcomp+claim)
+thread 'sod::gpu_a_composition_contact_at_rest_stays_a_step' (1636305) panicked at crates/sr-engine/tests/gpu/sod.rs:804:5:
+FAILED
+thread 'sod::gpu_every_row_is_the_same_gas' (1636356) panicked at crates/sr-engine/tests/gpu/sod.rs:477:5:
+FAILED
+thread 'sod::gpu_the_tube_laid_along_y_is_the_same_run' (1636398) panicked at crates/sr-engine/tests/gpu/sod.rs:522:5:
+FAILED
+test result: FAILED. 16 passed; 3 failed; 0 ignored; 0 measured; 588 filtered out; finished in 23.99s
+== edges (twin hllcomp+sig, shader hllcomp+claim)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 600 filtered out; finished in 17.57s
+k 0.01: D287 M 900: floor 4.0550e0 over 1000–10000; ΣD -1.1886e5 
+k 0.03: D287 M 900: floor 8.1939e2 over 1000–10000; ΣD -1.1081e5 
+k 0.1: D287 M 900: floor 8.7689e2 over 1000–10000; ΣD -1.1065e5 
+k 0.3: D287 M 900: floor 1.1583e3 over 1000–10000; ΣD -7.4845e4 
+k 1.0: D287 M 900: floor 9.4397e2 over 1000–10000; ΣD -6.8180e4 
+side vac: D287 M 900: floor 9.4447e2 over 1000–10000; ΣD -6.9373e4 
+side gas: D287 M 900: floor 4.0530e0 over 1000–10000; ΣD -1.1885e5 
+side vac_k0.1: D287 M 900: floor 9.4532e2 over 1000–10000; ΣD -7.0904e4 
+--- [2026-12-21T06:51:56-05:00] sr.base headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/m0-d237/massive/dumps/s_21000.bin --continue --steps 26000 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d287/gpu/R_base --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=26000 sim_time=203.477560 until=none
+wall 467.54 s
+--- [2026-12-21T06:51:56-05:00] sr.claim headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/m0-d237/massive/dumps/s_21000.bin --continue --steps 26000 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d287/gpu/R_claim --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=26000 sim_time=208.221497 until=none
+wall 343.82 s
+--- [2026-12-21T06:51:56-05:00] sr.hllcomp_claim headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/m0-d237/massive/dumps/s_21000.bin --continue --steps 26000 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d287/gpu/R_hllcomp_claim --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=26000 sim_time=211.793874 until=none
+wall 322.22 s
+--- [2026-12-21T06:51:56-05:00] sr.hllcomp_heat headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/m0-d237/massive/dumps/s_21000.bin --continue --steps 26000 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d287/gpu/R_hllcomp_heat --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=26000 sim_time=203.829301 until=none
+wall 450.11 s
+--- [2026-12-21T06:51:56-05:00] sr.hllcomp_sig headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/m0-d237/massive/dumps/s_21000.bin --continue --steps 26000 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d287/gpu/R_hllcomp_sig --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=26000 sim_time=207.675679 until=none
+wall 381.63 s
+R_base: 21100-21400 0.000e+00 | 21400-21600 4.406e+03 | 21600-22400 6.296e+05 | 22400-26000 3.798e+06 | 21100-26000 4.432e+06 | events [('core_collapse', 21100), ('supernova', 21200)] | Δinvariant -1.896e+01 (-3.72e-06 |W|)
+after: 21100-21400 0.000e+00 | 21400-21600 4.406e+03 | 21600-22400 6.296e+05 | 22400-26000 3.798e+06 | 21100-26000 4.432e+06 | events [('core_collapse', 21100), ('supernova', 21200)] | Δinvariant -1.896e+01 (-3.72e-06 |W|)
+R_claim: 21100-21400 0.000e+00 | 21400-21600 0.000e+00 | 21600-22400 1.340e+06 | 22400-26000 1.279e+06 | 21100-26000 2.619e+06 | events [('core_collapse', 21100), ('supernova', 21200)] | Δinvariant +3.079e-01 (+5.89e-08 |W|)
+R_hllcomp_heat: 21100-21400 2.296e+06 | 21400-21600 1.202e+06 | 21600-22400 4.664e+05 | 22400-26000 1.295e+06 | 21100-26000 5.260e+06 | events [('core_collapse', 21100), ('supernova', 21200)] | Δinvariant -1.473e+01 (-3.05e-06 |W|)
+R_hllcomp_sig: 21100-21400 8.928e+05 | 21400-21600 2.759e+06 | 21600-22400 2.674e+06 | 22400-26000 1.070e+06 | 21100-26000 7.395e+06 | events [('core_collapse', 21400), ('supernova', 21500)] | Δinvariant -2.668e+00 (-5.85e-07 |W|)
+R_hllcomp_claim: 21100-21400 9.002e+05 | 21400-21600 1.206e+06 | 21600-22400 3.688e+06 | 22400-26000 1.975e+06 | 21100-26000 7.770e+06 | events [('core_collapse', 21400), ('supernova', 21500)] | Δinvariant -2.873e+00 (-6.29e-07 |W|)
+R0: 21100-21400 3.376e+04 | 21400-21600 6.678e+04 | 21600-22400 1.951e+06 | 22400-26000 5.467e+06 | 21100-26000 7.518e+06 | events [('core_collapse', 21100), ('supernova', 21200)] | Δinvariant -1.352e+01 (-2.68e-06 |W|)
+R_base s_26000 cmp-equal to build/d286/after (the tree's binary)
+[2026-12-21T07:00:32-05:00] scratch release build hllcompk_sig (flux 3, mode 3, k 0.01)
+    Finished `release` profile [optimized] target(s) in 4.98s
+[2026-12-21T07:00:37-05:00] scratch release build hllsame_sig (flux 4, mode 3, k 0.01)
+    Finished `release` profile [optimized] target(s) in 4.86s
+(the two builds above lacked D287_K: rebuilt)
+[2026-12-21T07:00:51-05:00] scratch release build hllcompk_sig (flux 3, mode 3, k 0.01)
+    Finished `release` profile [optimized] target(s) in 4.89s
+[2026-12-21T07:00:56-05:00] scratch release build hllsame_sig (flux 4, mode 3, k 0.01)
+    Finished `release` profile [optimized] target(s) in 4.90s
+== hc_hllcompk_sig.log
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 3.018 / 5.263 / 5.995 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 6.710 sb; floor_added over steps 50–305 -1.0948 (bound 123; 12,343 before); Δ(E + W) -229.963, sim time 3.3571
+thread 'held_core::the_walks_dab_rests_on_its_held_core' (1640935) panicked at crates/sr-engine/tests/gpu/held_core.rs:888:5:
+FAILED
+test held_core::the_walks_iron_dab_rests_on_its_held_core ... SR-HELD-IRON-DAB twin: held 109 at step 0, 177 at 305 (d 7 held: true); the ring's hottest 2.963 sb (bound 4; 9.36 before M0-D280), rim d 7–9 (+x) 1.760 / 0.411 / 0.050 sb; floor_added over steps 50–305 11.8245 (bound 23; 2,297 before); Δ(E + W) -60.282, sim time
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 593 filtered out; finished in 148.91s
+== hc_hllsamek_sig.log
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 3.018 / 5.263 / 5.995 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 6.710 sb; floor_added over steps 50–305 -1.0948 (bound 123; 12,343 before); Δ(E + W) -229.963, sim time 3.3571
+thread 'held_core::the_walks_dab_rests_on_its_held_core' (1640979) panicked at crates/sr-engine/tests/gpu/held_core.rs:888:5:
+FAILED
+test held_core::the_walks_iron_dab_rests_on_its_held_core ... SR-HELD-IRON-DAB twin: held 109 at step 0, 177 at 305 (d 7 held: true); the ring's hottest 2.808 sb (bound 4; 9.36 before M0-D280), rim d 7–9 (+x) 1.840 / 0.537 / 0.050 sb; floor_added over steps 50–305 13.2313 (bound 23; 2,297 before); Δ(E + W) -55.270, sim time
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 593 filtered out; finished in 151.59s
+D287 M 900: floor 4.0570e0 over 1000–10000; ΣD -1.1886e5 (cost -1.1886e5, gain 5.3361e-3, n 405643/170357); Σ Δt q Δφ -6.8697e-1, Σ Δt ½(p_l+p_h) Δφ 1.1886e5; Σc 2.4189e3
+D287 hist Δu/c in [1e-3, 1e-2): faces 80008, Σ|HLL mass diffusion| 1.226e7
+D287 hist Δu/c in [1e-2, 1e-1): faces 158596, Σ|HLL mass diffusion| 1.717e5
+D287 hist Δu/c in [1e-1, 1e0): faces 357364, Σ|HLL mass diffusion| 3.791e6
+D287 hist Δu/c in [1e0, 1e1): faces 2072, Σ|HLL mass diffusion| 1.179e1
+D287 span to 3000: floor -1.5710e-5, cum ΣD -1.8148e4
+D287 span to 4000: floor -1.5710e-5, cum ΣD -2.7222e4
+D287 span to 5000: floor -1.5710e-5, cum ΣD -3.6297e4
+D287 span to 6000: floor -1.5710e-5, cum ΣD -4.5372e4
+D287 span to 7000: floor -1.5710e-5, cum ΣD -5.4453e4
+D287 span to 8000: floor -1.5709e-5, cum ΣD -6.3552e4
+D287 span to 9000: floor -1.5708e-5, cum ΣD -7.2677e4
+D287 span to 10000: floor -1.5707e-5, cum ΣD -8.1837e4
+D287 M 900: floor -1.4138e-4 over 1000–10000; ΣD -8.1837e4 (cost -8.1837e4, gain 1.7610e-5, n 406205/169795); Σ Δt q Δφ -4.9353e-1, Σ Δt ½(p_l+p_h) Δφ 8.1837e4; Σc 4.5364e3
+[2026-12-21T07:07:25-05:00] scratch release build claimnc (flux 0, mode 4)
+    Finished `release` profile [optimized] target(s) in 5.77s
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 1.670 / 3.334 / 8.546 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 8.844 sb; floor_added over steps 50–305 74.5587 (bound 123; 12,343 before); Δ(E + W) -576.521, sim time 3.2957
+thread 'held_core::the_walks_dab_rests_on_its_held_core' (1643728) panicked at crates/sr-engine/tests/gpu/held_core.rs:888:5:
+FAILED
+test held_core::the_walks_iron_dab_rests_on_its_held_core ... SR-HELD-IRON-DAB twin: held 109 at step 0, 177 at 305 (d 7 held: true); the ring's hottest 3.946 sb (bound 4; 9.36 before M0-D280), rim d 7–9 (+x) 1.871 / 1.684 / 0.050 sb; floor_added over steps 50–305 56.3269 (bound 23; 2,297 before); Δ(E + W) -21.415, sim time
+thread 'held_core::the_walks_iron_dab_rests_on_its_held_core' (1643832) panicked at crates/sr-engine/tests/gpu/held_core.rs:928:5:
+FAILED
+test result: FAILED. 12 passed; 2 failed; 0 ignored; 0 measured; 593 filtered out; finished in 155.89s
+--- [2026-12-21T07:01:11-05:00] sr.hllcompk_sig headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/m0-d237/massive/dumps/s_21000.bin --continue --steps 26000 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d287/gpu/R_hllcompk_sig --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=26000 sim_time=204.179953 until=none
+wall 630.79 s
+--- [2026-12-21T07:01:11-05:00] sr.hllsame_sig headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/m0-d237/massive/dumps/s_21000.bin --continue --steps 26000 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d287/gpu/R_hllsame_sig --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=26000 sim_time=203.581161 until=none
+wall 674.85 s
+--- [2026-12-21T07:01:11-05:00] sr.base headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/d285/massive/dumps/s_20000.bin --continue --steps 25640 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d287/gpu/L_base --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=25640 sim_time=198.595915 until=none
+wall 761.24 s
+--- [2026-12-21T07:01:11-05:00] sr.claim headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/d285/massive/dumps/s_20000.bin --continue --steps 25640 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d287/gpu/L_claim --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=25640 sim_time=203.439729 until=none
+wall 499.86 s
+--- [2026-12-21T07:10:16-05:00] sr.claimnc headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/d285/massive/dumps/s_20000.bin --continue --steps 25640 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d287/gpu/L_claimnc --adapter 'RTX 5090' (cwd scratch)
+--- [2026-12-21T07:01:11-05:00] sr.hllcomp_heat headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/d285/massive/dumps/s_20000.bin --continue --steps 25640 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d287/gpu/L_hllcomp_heat --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=25640 sim_time=199.181140 until=none
+wall 682.02 s
+--- [2026-12-21T07:01:11-05:00] sr.hllcompk_sig headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/d285/massive/dumps/s_20000.bin --continue --steps 25640 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d287/gpu/L_hllcompk_sig --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=25640 sim_time=199.118851 until=none
+wall 669.22 s
+--- [2026-12-21T07:01:11-05:00] sr.hllsame_sig headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/d285/massive/dumps/s_20000.bin --continue --steps 25640 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d287/gpu/L_hllsame_sig --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=25640 sim_time=198.541283 until=none
+wall 716.63 s
+D287 M 900: floor 1.1882e1 over 1000–10000; ΣD -7.1791e4 (cost -7.1802e4, gain 1.1114e1, n 408480/179464); Σ Δt q Δφ 1.6218e0, Σ Δt ½(p_l+p_h) Δφ 7.1792e4; Σc 3.3630e3
+thread 'held_core::disk_m900_rests_held' (1645008) panicked at crates/sr-engine/tests/gpu/held_core.rs:229:5:
+FAILED
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 1.850 / 3.687 / 8.488 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 8.805 sb; floor_added over steps 50–305 171.3549 (bound 123; 12,343 before); Δ(E + W) -444.800, sim time 3.3023
+thread 'held_core::the_walks_dab_rests_on_its_held_core' (1645341) panicked at crates/sr-engine/tests/gpu/held_core.rs:888:5:
+FAILED
+test held_core::the_walks_iron_dab_rests_on_its_held_core ... SR-HELD-IRON-DAB twin: held 109 at step 0, 177 at 305 (d 7 held: true); the ring's hottest 2.604 sb (bound 4; 9.36 before M0-D280), rim d 7–9 (+x) 2.018 / 2.334 / 0.050 sb; floor_added over steps 50–305 23.4920 (bound 23; 2,297 before); Δ(E + W) -49.159, sim time
+thread 'held_core::the_walks_iron_dab_rests_on_its_held_core' (1645462) panicked at crates/sr-engine/tests/gpu/held_core.rs:928:5:
+FAILED
+test result: FAILED. 11 passed; 3 failed; 0 ignored; 0 measured; 593 filtered out; finished in 165.78s
+--- [2026-12-21T07:01:11-05:00] sr.hllcompk_sig headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/m0-d237/massive/dumps/s_21000.bin --continue --steps 26000 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d287/gpu/R_hllcompk_sig --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=26000 sim_time=204.179953 until=none
+wall 630.79 s
+--- [2026-12-21T07:01:11-05:00] sr.hllsame_sig headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/m0-d237/massive/dumps/s_21000.bin --continue --steps 26000 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d287/gpu/R_hllsame_sig --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=26000 sim_time=203.581161 until=none
+wall 674.85 s
+--- [2026-12-21T07:01:11-05:00] sr.base headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/d285/massive/dumps/s_20000.bin --continue --steps 25640 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d287/gpu/L_base --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=25640 sim_time=198.595915 until=none
+wall 761.24 s
+--- [2026-12-21T07:01:11-05:00] sr.claim headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/d285/massive/dumps/s_20000.bin --continue --steps 25640 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d287/gpu/L_claim --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=25640 sim_time=203.439729 until=none
+wall 499.86 s
+--- [2026-12-21T07:10:16-05:00] sr.claimnc headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/d285/massive/dumps/s_20000.bin --continue --steps 25640 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d287/gpu/L_claimnc --adapter 'RTX 5090' (cwd scratch)
+--- [2026-12-21T07:01:11-05:00] sr.hllcomp_heat headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/d285/massive/dumps/s_20000.bin --continue --steps 25640 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d287/gpu/L_hllcomp_heat --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=25640 sim_time=199.181140 until=none
+wall 682.02 s
+--- [2026-12-21T07:01:11-05:00] sr.hllcompk_sig headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/d285/massive/dumps/s_20000.bin --continue --steps 25640 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d287/gpu/L_hllcompk_sig --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=25640 sim_time=199.118851 until=none
+wall 669.22 s
+--- [2026-12-21T07:01:11-05:00] sr.hllsame_sig headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/d285/massive/dumps/s_20000.bin --continue --steps 25640 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d287/gpu/L_hllsame_sig --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=25640 sim_time=198.541283 until=none
+wall 716.63 s
+R_hllcompk_sig: 21100-21400 1.468e+06 | 21400-21600 7.699e+05 | 21600-22400 2.655e+06 | 22400-26000 1.214e+06 | 21100-26000 6.107e+06 | events [('core_collapse', 21200), ('supernova', 21300)] | Δinvariant -1.413e+01 (-3.06e-06 |W|)
+R_hllsame_sig: 21100-21400 3.363e+04 | 21400-21600 6.964e+04 | 21600-22400 1.543e+06 | 22400-26000 5.105e+06 | 21100-26000 6.752e+06 | events [('core_collapse', 21100), ('supernova', 21200)] | Δinvariant -9.599e+00 (-1.90e-06 |W|)
+L_base: 20100-20700 2.901e+04 | 20700-25600 1.768e+06 | 20100-25600 1.797e+06 | events [('core_collapse', 20400), ('supernova', 20500)] | Δinvariant -1.298e+01 (-2.57e-06 |W|)
+L1: 20100-20700 2.901e+04 | 20700-25600 1.768e+06 | 20100-25600 1.797e+06 | events [('core_collapse', 20400), ('supernova', 20500)] | Δinvariant -1.298e+01 (-2.57e-06 |W|)
+L_claim: 20100-20700 0.000e+00 | 20700-25600 3.648e+06 | 20100-25600 3.648e+06 | events [('core_collapse', 20100), ('supernova', 20200), ('ending', 25640)] | Δinvariant -2.705e+00 (-5.27e-07 |W|)
+L_hllcomp_heat: 20100-20700 2.104e+06 | 20700-25600 7.215e+05 | 20100-25600 2.825e+06 | events [('core_collapse', 20600), ('supernova', 20700)] | Δinvariant -2.443e+01 (-5.11e-06 |W|)
+L_hllcompk_sig: 20100-20700 3.433e+06 | 20700-25600 8.337e+05 | 20100-25600 4.267e+06 | events [('core_collapse', 20300), ('supernova', 20400)] | Δinvariant -1.431e+01 (-2.88e-06 |W|)
+L_hllsame_sig: 20100-20700 9.717e+05 | 20700-25600 1.450e+07 | 20100-25600 1.547e+07 | events [('core_collapse', 20700), ('supernova', 20800)] | Δinvariant -2.106e+01 (-4.39e-06 |W|)
+D287 M 900: floor 1.7842e2 over 1000–10000; ΣD -4.9793e4 (cost -4.9793e4, gain 1.0837e-6, n 505462/214538); Σ Δt q Δφ -3.9067e1, Σ Δt ½(p_l+p_h) Δφ 4.9754e4; Σc 6.0749e3
+thread 'held_core::a_free_cell_stops_at_a_held_wall' (1646025) panicked at crates/sr-engine/tests/gpu/held_core.rs:415:5:
+FAILED
+thread 'held_core::disk_m900_rests_held' (1646386) panicked at crates/sr-engine/tests/gpu/held_core.rs:229:5:
+FAILED
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 8.392 / 4.925 / 3.786 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 10.332 sb; floor_added over steps 50–305 -1.7059 (bound 123; 12,343 before); Δ(E + W) -586.738, sim time 3.3249
+thread 'held_core::the_walks_dab_rests_on_its_held_core' (1646697) panicked at crates/sr-engine/tests/gpu/held_core.rs:888:5:
+FAILED
+test held_core::the_walks_iron_dab_rests_on_its_held_core ... SR-HELD-IRON-DAB twin: held 109 at step 0, 169 at 305 (d 7 held: true); the ring's hottest 3.446 sb (bound 4; 9.36 before M0-D280), rim d 7–9 (+x) 1.784 / 1.956 / 0.050 sb; floor_added over steps 50–305 17.0490 (bound 23; 2,297 before); Δ(E + W) -15.844, sim time
+test result: FAILED. 11 passed; 3 failed; 0 ignored; 0 measured; 593 filtered out; finished in 143.78s
+--- [2026-12-21T07:10:16-05:00] sr.claimnc headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/m0-d237/massive/dumps/s_21000.bin --continue --steps 26000 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d287/gpu/R_claimnc --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=26000 sim_time=201.775880 until=none
+wall 423.78 s
+--- [2026-12-21T07:10:16-05:00] sr.claimnc headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/d285/massive/dumps/s_20000.bin --continue --steps 25640 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d287/gpu/L_claimnc --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=25640 sim_time=196.481494 until=none
+wall 442.06 s
+== sod, shader hllcomp k 0.01 + Σ (twin HLLC: env unset)
+test sod::a_composition_contact_at_rest_stays_a_step ... SR-SOD-CONTACT twin 128x4, 1000 steps: max |ΔX| 0.00e0, max |Π/Π0 − 1| 0.00e0, max |u|/c 0.00e0
+SR-SOD-Y twin: the y-oriented strip within 0.00e0 of the x-oriented one
+SR-SOD-CONTACT gpu 128x64, 1000 steps to t = 5.4118: max |ΔX| 1.70e-5, max |Π/Π0 − 1| 3.86e-6, max |u|/c 4.65e-7
+SR-SOD-ROWS gpu: every row within 5.25e-6 of row 0 (channel 0, row 48), |v| ≤ 4.26e-7
+SR-SOD-Y gpu: 826 steps, t = 80.047712 along y and 80.047707 along x, states within 5.25e-6
+test sod::the_tall_scene_world_runs_as_its_strip ... SR-SOD-ROWS twin: 64 rows over 101 steps, every row within 7.99e-15 of the strip's
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 588 filtered out; finished in 9.10s
+R_claimnc: 21100-21400 1.103e+05 | 21400-21600 6.148e+05 | 21600-22400 1.957e+06 | 22400-26000 4.075e+05 | 21100-26000 3.090e+06 | events [('core_collapse', 21100), ('supernova', 21200)] | Δinvariant -6.694e-03 (-1.18e-09 |W|)
+L_claimnc: 20100-20700 2.410e+05 | 20700-25600 3.099e+06 | 20100-25600 3.340e+06 | events [('core_collapse', 20100), ('supernova', 20200)] | Δinvariant -1.370e+01 (-2.58e-06 |W|)
+== base: shader const D287_FLUX: u32 = 0u; const D287_MODE: u32 = 0u; const D287_K: f32 = 0.0; , twin env D287_NONE=1
+SR-HELD-REF disk M 1800, step 200: relative L1 Σ 0.000e0, E 1.802e-6 (band 1e-3); held 12, 0 cells held on one side only; held momentum GPU [-1.4210854715202004e-14, -5.329070518200751e-15] (Σ|slot| 3.7750e-7), twin [7.767742939755776e-24, 1.0469004627624257e-23]
+SR-HELD-CORE-GPU disk M 1800: held 12 at step 50, 12 at 10000 (M0-R11: 12); floor_added -6.1762e-4 over 1000–10000; KE 0.0000e0 → 0.0000e0; held momentum (0.0000e0, 0.0000e0); momentum drift 0.000e0 of Σm|u| 0.0000e0; held cells moving 0
+SR-HELD-REF disk M 900, step 200: relative L1 Σ 7.608e-5, E 4.912e-6 (band 1e-3); held 16, 0 cells held on one side only; held momentum GPU [-0.035294532775878906, -0.09957146644592285] (Σ|slot| 5.5381e3), twin [0.04751528244588431, 0.05562210038828254]
+thread 'held_core::gpu_disk_m900_rests_held' (1647733) panicked at crates/sr-engine/tests/gpu/held_core.rs:1079:5:
+FAILED
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 603 filtered out; finished in 20.08s
+SR-JEANS end: step 173, t = 3.1701, Σ_max 113.466: 1 object(s) of mass 3351.4 (at most 1 in any summary); largest secondary peak 0.0000 of Σ_max at the end, 1.0000 in any summary
+SR-JEANS step     0 t   0.0000: Σmax    1.014, J 0.1286 at (63, 63), 0 object(s) of mass -0.0, secondary peak 0.9987 of Σmax
+SR-JEANS step    73 t   1.9935: Σmax    2.032, J 0.1278 at (62, 62), 1 object(s) of mass 3351.6, secondary peak 0.9688 of Σmax
+SR-JEANS step   153 t   3.0417: Σmax   23.904, J 0.1202 at (63, 64), 1 object(s) of mass 3351.5, secondary peak 1.0000 of Σmax
+SR-JEANS step   173 t   3.1701: Σmax  113.466, J 0.1222 at (70, 64), 1 object(s) of mass 3351.4, secondary peak 0.0000 of Σmax
+SR-JEANS reach: Σ_max 113.466 at the end (largest 113.466) after 173 steps, t = 3.1701 (start 0.9998, target 100.0); 28 summaries
+SR-JEANS ripple: worst |Σ'/Σ − (1 + 0.01(cos 3θ + cos 5θ))| = 5.77e-8, mass 3351.648 → 3351.648
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 601 filtered out; finished in 2.38s
+== claimnc: shader const D287_FLUX: u32 = 0u; const D287_MODE: u32 = 4u; const D287_K: f32 = 0.0; , twin env D287_MODE=claimnc
+SR-HELD-REF disk M 1800, step 200: relative L1 Σ 0.000e0, E 1.802e-6 (band 1e-3); held 12, 0 cells held on one side only; held momentum GPU [-1.4210854715202004e-14, -5.329070518200751e-15] (Σ|slot| 3.7750e-7), twin [7.767742939755776e-24, 1.0469004627624257e-23]
+SR-HELD-CORE-GPU disk M 1800: held 12 at step 50, 12 at 10000 (M0-R11: 12); floor_added -6.2286e-4 over 1000–10000; KE 0.0000e0 → 0.0000e0; held momentum (0.0000e0, 0.0000e0); momentum drift 0.000e0 of Σm|u| 0.0000e0; held cells moving 0
+SR-HELD-REF disk M 900, step 200: relative L1 Σ 3.789e-8, E 9.812e-7 (band 1e-3); held 16, 0 cells held on one side only; held momentum GPU [-9.72747802734375e-5, 0.0001316070556640625] (Σ|slot| 4.6178e3), twin [-1.4008426649572692e-9, -3.532270808313809e-10]
+SR-HELD-CORE-GPU disk M 900: held 16 at step 50, 16 at 10000 (M0-R11: 16); floor_added 4.6898e-5 over 1000–10000; KE 1.5162e1 → 1.5496e1; held momentum (3.0090e-2, -2.6794e-2); momentum drift 4.195e-2 of Σm|u| 1.9900e1; held cells moving 0
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 603 filtered out; finished in 19.94s
+SR-JEANS end: step 165, t = 3.1720, Σ_max 111.301: 1 object(s) of mass 3351.2 (at most 1 in any summary); largest secondary peak 0.0000 of Σ_max at the end, 1.0000 in any summary
+SR-JEANS step     0 t   0.0000: Σmax    1.014, J 0.1286 at (63, 63), 0 object(s) of mass -0.0, secondary peak 0.9987 of Σmax
+SR-JEANS step    73 t   2.1212: Σmax    2.320, J 0.2016 at (99, 58), 1 object(s) of mass 3351.5, secondary peak 0.9624 of Σmax
+SR-JEANS step   153 t   3.0987: Σmax   38.355, J 0.7001 at (85, 65), 1 object(s) of mass 3351.2, secondary peak 0.0000 of Σmax
+SR-JEANS step   165 t   3.1720: Σmax  111.301, J 0.8653 at (82, 64), 1 object(s) of mass 3351.2, secondary peak 0.0000 of Σmax
+SR-JEANS reach: Σ_max 111.301 at the end (largest 111.301) after 165 steps, t = 3.1720 (start 0.9998, target 100.0); 27 summaries
+thread 'jeans::the_jeans_number_never_rises_a_hundredth_above_its_start' (1648171) panicked at crates/sr-engine/tests/gpu/jeans.rs:487:5:
+FAILED
+thread 'jeans::the_jeans_number_stays_within_a_quarter_everywhere_in_every_summary' (1648172) panicked at crates/sr-engine/tests/gpu/jeans.rs:438:5:
+FAILED
+SR-JEANS ripple: worst |Σ'/Σ − (1 + 0.01(cos 3θ + cos 5θ))| = 5.77e-8, mass 3351.648 → 3351.648
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 601 filtered out; finished in 2.37s
+== hllcompk_sig: shader const D287_FLUX: u32 = 3u; const D287_MODE: u32 = 3u; const D287_K: f32 = 0.01; , twin env D287_MODE=sig D287_FLUX=hllcomp D287_K=0.01
+SR-HELD-REF disk M 1800, step 200: relative L1 Σ 0.000e0, E 1.802e-6 (band 1e-3); held 12, 0 cells held on one side only; held momentum GPU [-1.4210854715202004e-14, -5.329070518200751e-15] (Σ|slot| 3.7750e-7), twin [5.131104737243e-24, 1.0443155233481974e-23]
+SR-HELD-CORE-GPU disk M 1800: held 12 at step 50, 12 at 10000 (M0-R11: 12); floor_added -6.1738e-4 over 1000–10000; KE 0.0000e0 → 0.0000e0; held momentum (0.0000e0, 0.0000e0); momentum drift 0.000e0 of Σm|u| 0.0000e0; held cells moving 0
+SR-HELD-REF disk M 900, step 200: relative L1 Σ 4.370e-8, E 9.725e-7 (band 1e-3); held 16, 0 cells held on one side only; held momentum GPU [-2.6226043701171875e-5, 9.1552734375e-5] (Σ|slot| 4.9839e3), twin [-2.084180242194829e-13, 8.736751192365872e-14]
+SR-HELD-CORE-GPU disk M 900: held 16 at step 50, 16 at 10000 (M0-R11: 16); floor_added 4.0463e0 over 1000–10000; KE 3.8023e1 → 3.7845e1; held momentum (-5.2145e0, 3.4290e-1); momentum drift 5.226e0 of Σm|u| 3.1146e1; held cells moving 0
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 603 filtered out; finished in 11.91s
+SR-JEANS end: step 163, t = 3.1705, Σ_max 114.364: 1 object(s) of mass 3351.6 (at most 1 in any summary); largest secondary peak 0.0000 of Σ_max at the end, 1.0000 in any summary
+SR-JEANS step     0 t   0.0000: Σmax    1.014, J 0.1286 at (63, 63), 0 object(s) of mass -0.0, secondary peak 0.9987 of Σmax
+SR-JEANS step    73 t   2.1776: Σmax    2.476, J 0.1277 at (62, 65), 1 object(s) of mass 3351.6, secondary peak 0.9589 of Σmax
+SR-JEANS step   153 t   3.1125: Σmax   46.645, J 0.1138 at (63, 63), 1 object(s) of mass 3351.6, secondary peak 0.0000 of Σmax
+SR-JEANS step   163 t   3.1705: Σmax  114.364, J 0.1270 at (70, 64), 1 object(s) of mass 3351.6, secondary peak 0.0000 of Σmax
+SR-JEANS reach: Σ_max 114.364 at the end (largest 114.364) after 163 steps, t = 3.1705 (start 0.9998, target 100.0); 26 summaries
+SR-JEANS ripple: worst |Σ'/Σ − (1 + 0.01(cos 3θ + cos 5θ))| = 5.77e-8, mass 3351.648 → 3351.648
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 601 filtered out; finished in 0.35s
+== near_sig (k 0.01)
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 1.609 / 2.969 / 6.996 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 7.741 sb; floor_added over steps 50–305 -2.0658 (bound 123; 12,343 before); Δ(E + W) -457.566, sim time 3.3185
+thread 'held_core::the_walks_dab_rests_on_its_held_core' (1649824) panicked at crates/sr-engine/tests/gpu/held_core.rs:888:5:
+FAILED
+test held_core::the_walks_iron_dab_rests_on_its_held_core ... SR-HELD-IRON-DAB twin: held 109 at step 0, 177 at 305 (d 7 held: true); the ring's hottest 2.810 sb (bound 4; 9.36 before M0-D280), rim d 7–9 (+x) 1.869 / 0.538 / 0.050 sb; floor_added over steps 50–305 12.9903 (bound 23; 2,297 before); Δ(E + W) -55.702, sim time
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 593 filtered out; finished in 145.90s
+== near_heat (k 0.01)
+thread 'held_core::disk_m900_rests_held' (1649487) panicked at crates/sr-engine/tests/gpu/held_core.rs:229:5:
+FAILED
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 1.563 / 1.843 / 6.551 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 7.818 sb; floor_added over steps 50–305 -1.8830 (bound 123; 12,343 before); Δ(E + W) -519.612, sim time 3.3110
+thread 'held_core::the_walks_dab_rests_on_its_held_core' (1649823) panicked at crates/sr-engine/tests/gpu/held_core.rs:888:5:
+FAILED
+test held_core::the_walks_iron_dab_rests_on_its_held_core ... SR-HELD-IRON-DAB twin: held 109 at step 0, 177 at 305 (d 7 held: true); the ring's hottest 2.846 sb (bound 4; 9.36 before M0-D280), rim d 7–9 (+x) 1.839 / 1.197 / 0.050 sb; floor_added over steps 50–305 0.6199 (bound 23; 2,297 before); Δ(E + W) -68.933, sim time 
+test result: FAILED. 12 passed; 2 failed; 0 ignored; 0 measured; 593 filtered out; finished in 146.11s
+[2026-12-21T07:23:24-05:00] scratch release build near_sig (flux 5, mode 3, k 0.01)
+    Finished `release` profile [optimized] target(s) in 4.87s
+D287 M 900: floor 4.0705e0 over 1000–10000; ΣD -1.1886e5 (cost -1.1886e5, gain 5.3834e-3, n 404654/171346); Σ Δt q Δφ -6.9427e-1, Σ Δt ½(p_l+p_h) Δφ 1.1886e5; Σc 2.4187e3
+R_near_sig: 21100-21400 3.664e+02 | 21400-21600 0.000e+00 | 21600-22400 2.204e+05 | 22400-26000 1.765e+06 | 21100-26000 1.986e+06 | events [('core_collapse', 21100), ('supernova', 21200)] | Δinvariant -7.582e+00 (-1.50e-06 |W|)
+L_near_sig: 20100-20700 9.914e+05 | 20700-25600 3.733e+06 | 20100-25600 4.725e+06 | events [('core_collapse', 20700), ('supernova', 20800)] | Δinvariant -1.000e+01 (-2.09e-06 |W|)
+[2026-12-21T07:27:44-05:00] scratch release build near_nearsig (flux 5, mode 6, k 0.01)
+    Finished `release` profile [optimized] target(s) in 4.93s
+D287 M 900: floor 4.0705e0 over 1000–10000; ΣD -1.1886e5 (cost -1.1886e5, gain 5.3834e-3, n 404654/171346); Σ Δt q Δφ -6.9427e-1, Σ Δt ½(p_l+p_h) Δφ 1.1886e5; Σc 2.4187e3
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 1.512 / 1.744 / 6.542 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 7.827 sb; floor_added over steps 50–305 -1.9096 (bound 123; 12,343 before); Δ(E + W) -517.640, sim time 3.3112
+thread 'held_core::the_walks_dab_rests_on_its_held_core' (1653142) panicked at crates/sr-engine/tests/gpu/held_core.rs:888:5:
+FAILED
+test held_core::the_walks_iron_dab_rests_on_its_held_core ... SR-HELD-IRON-DAB twin: held 109 at step 0, 177 at 305 (d 7 held: true); the ring's hottest 2.852 sb (bound 4; 9.36 before M0-D280), rim d 7–9 (+x) 1.870 / 0.532 / 0.050 sb; floor_added over steps 50–305 10.6310 (bound 23; 2,297 before); Δ(E + W) -58.475, sim time
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 593 filtered out; finished in 147.08s
+R_near_nearsig: 21100-21400 4.367e+03 | 21400-21600 0.000e+00 | 21600-22400 5.346e+05 | 22400-26000 2.665e+06 | 21100-26000 3.204e+06 | events [('core_collapse', 21100), ('supernova', 21200)] | Δinvariant -1.632e+01 (-3.20e-06 |W|)
+L_near_nearsig: 20100-20700 1.173e+04 | 20700-25600 2.857e+06 | 20100-25600 2.869e+06 | events [('core_collapse', 20500), ('supernova', 20600)] | Δinvariant -1.701e+01 (-3.37e-06 |W|)
+near_nearsig k 0.0: D287 M 900: floor 4.0714e0 over 1000–10000; ΣD -1.1886e5 
+near_nearsig k 0.03: D287 M 900: floor 8.1939e2 over 1000–10000; ΣD -1.1081e5 
+near_nearsig k 0.1: D287 M 900: floor 8.7689e2 over 1000–10000; ΣD -1.1065e5 
+== near_nearsig_k0: shader const D287_FLUX: u32 = 5u; const D287_MODE: u32 = 6u; const D287_K: f32 = 0.0; , twin env D287_MODE=nearsig D287_FLUX=hllnear D287_K=0.0
+-- held_core::
+SR-HELD-CORE-GPU disk M 1800: held 12 at step 50, 12 at 10000 (M0-R11: 12); floor_added -6.1738e-4 over 1000–10000; KE 0.0000e0 → 0.0000e0; held momentum (0.0000e0, 0.0000e0); momentum drift 0.000e0 of Σm|u| 0.0000e0; held cells moving 0
+SR-HELD-CORE-GPU disk M 900: held 16 at step 50, 16 at 10000 (M0-R11: 16); floor_added 4.0482e0 over 1000–10000; KE 3.8022e1 → 3.7845e1; held momentum (-2.7156e0, 3.4058e-1); momentum drift 2.737e0 of Σm|u| 3.1146e1; held cells moving 0
+SR-HELD-DAB GPU "NVIDIA GeForce RTX 5090": held 109 at step 305; rim d 7–9 (+x) 1.825 / 2.283 / 6.408 sb (bound 4), the ring's hottest 7.697 sb; over steps 50–305 floor_added -1.7199, created -0.9759 (Δ(E + W) -502.2250, left 501.2491; bound 123 each; 12,
+thread 'held_core::gpu_the_walks_dab_rests_on_its_held_core' (1655283) panicked at crates/sr-engine/tests/gpu/held_core.rs:1743:5:
+FAILED
+SR-HELD-IRON-DAB GPU "NVIDIA GeForce RTX 5090": held 177 at step 305; the ring's hottest 2.853 sb (bound 4; 9.36 before M0-D280), rim d 7–9 (+x) 1.785 / 0.094 / 0.050 sb; over steps 50–305 floor_added 9.8965 (bound 23; 2,297 before), created 9.8488 (Δ(E +
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 1.824 / 2.282 / 6.409 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 7.696 sb; floor_added over steps 50–305 -1.7
+thread 'held_core::the_walks_dab_rests_on_its_held_core' (1655318) panicked at crates/sr-engine/tests/gpu/held_core.rs:888:5:
+FAILED
+test held_core::the_walks_iron_dab_rests_on_its_held_core ... SR-HELD-IRON-DAB twin: held 109 at step 0, 177 at 305 (d 7 held: true); the ring's hottest 2.852 sb (bound 4; 9.36 before M0-D280), rim d 7–9 (+x) 1.811 / 0.097 / 0.050 sb; floor_added over steps 
+test result: FAILED. 31 passed; 2 failed; 0 ignored; 0 measured; 574 filtered out; finished in 180.76s
+-- jeans::
+SR-JEANS end: step 173, t = 3.1701, Σ_max 113.466: 1 object(s) of mass 3351.4 (at most 1 in any summary); largest secondary peak 0.0000 of Σ_max at the end, 1.0000 in any summary
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 601 filtered out; finished in 0.32s
+-- sod::
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 588 filtered out; finished in 6.65s
+== near_nearsig_k01: shader const D287_FLUX: u32 = 5u; const D287_MODE: u32 = 6u; const D287_K: f32 = 0.01; , twin env D287_MODE=nearsig D287_FLUX=hllnear D287_K=0.01
+-- held_core::
+SR-HELD-CORE-GPU disk M 1800: held 12 at step 50, 12 at 10000 (M0-R11: 12); floor_added -6.1738e-4 over 1000–10000; KE 0.0000e0 → 0.0000e0; held momentum (0.0000e0, 0.0000e0); momentum drift 0.000e0 of Σm|u| 0.0000e0; held cells moving 0
+SR-HELD-CORE-GPU disk M 900: held 16 at step 50, 16 at 10000 (M0-R11: 16); floor_added 4.0463e0 over 1000–10000; KE 3.8023e1 → 3.7845e1; held momentum (-5.2145e0, 3.4290e-1); momentum drift 5.226e0 of Σm|u| 3.1146e1; held cells moving 0
+SR-HELD-DAB GPU "NVIDIA GeForce RTX 5090": held 109 at step 305; rim d 7–9 (+x) 1.512 / 1.747 / 6.546 sb (bound 4), the ring's hottest 7.826 sb; over steps 50–305 floor_added -1.9073, created -1.1873 (Δ(E + W) -517.8328, left 516.6454; bound 123 each; 12,
+thread 'held_core::gpu_the_walks_dab_rests_on_its_held_core' (1656733) panicked at crates/sr-engine/tests/gpu/held_core.rs:1743:5:
+FAILED
+SR-HELD-IRON-DAB GPU "NVIDIA GeForce RTX 5090": held 177 at step 305; the ring's hottest 2.853 sb (bound 4; 9.36 before M0-D280), rim d 7–9 (+x) 1.842 / 0.527 / 0.050 sb; over steps 50–305 floor_added 10.6653 (bound 23; 2,297 before), created 10.6130 (Δ(E
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 1.512 / 1.744 / 6.542 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 7.827 sb; floor_added over steps 50–305 -1.9
+thread 'held_core::the_walks_dab_rests_on_its_held_core' (1656750) panicked at crates/sr-engine/tests/gpu/held_core.rs:888:5:
+FAILED
+test held_core::the_walks_iron_dab_rests_on_its_held_core ... SR-HELD-IRON-DAB twin: held 109 at step 0, 177 at 305 (d 7 held: true); the ring's hottest 2.852 sb (bound 4; 9.36 before M0-D280), rim d 7–9 (+x) 1.870 / 0.532 / 0.050 sb; floor_added over steps 
+test result: FAILED. 31 passed; 2 failed; 0 ignored; 0 measured; 574 filtered out; finished in 183.06s
+-- jeans::
+SR-JEANS end: step 173, t = 3.1701, Σ_max 113.466: 1 object(s) of mass 3351.4 (at most 1 in any summary); largest secondary peak 0.0000 of Σ_max at the end, 1.0000 in any summary
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 601 filtered out; finished in 0.32s
+-- sod::
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 588 filtered out; finished in 6.62s
+[2026-12-21T07:39:31-05:00] scratch release build near_nearsig_k0 (flux 5, mode 6, k 0.0)
+    Finished `release` profile [optimized] target(s) in 4.87s
+R_near_nearsig_k0: 21100-21400 4.367e+03 | 21400-21600 0.000e+00 | 21600-22400 9.347e+05 | 22400-26000 2.048e+06 | 21100-26000 2.987e+06 | events [('core_collapse', 21100), ('supernova', 21200)] | Δinvariant -1.161e+01 (-2.28e-06 |W|)
+L_near_nearsig_k0: 20100-20700 1.173e+04 | 20700-25600 3.085e+06 | 20100-25600 3.097e+06 | events [('core_collapse', 20500), ('supernova', 20600)] | Δinvariant -1.089e+01 (-2.16e-06 |W|)
+--- tree: gpu_disk_m900_rests_held 2026-12-21T07:43:25-05:00
+SR-HELD-REF disk M 900, step 200: relative L1 Σ 7.608e-5, E 4.912e-6 (band 1e-3); held 16, 0 cells held on one side only; held momentum GPU [-0.035294532775878906, -0.09957146644592285] (Σ|slot| 5.5
+thread 'held_core::gpu_disk_m900_rests_held' (1658657) panicked at crates/sr-engine/tests/gpu/held_core.rs:1079:5:
+non-finite state: Some(NonFinite { step: 1920, x: 29, y: 33, channel: "energy" })
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 604 filtered out; finished in 7.44s
+== near_sig k 0.01 GPU disk + jeans
+SR-HELD-CORE-GPU disk M 1800: held 12 at step 50, 12 at 10000 (M0-R11: 12); floor_added -6.1738e-4 over 1000–10000; KE 0.0000e0 → 0.0000e0; held momentum (0.0000e0, 0.0000e0); momentum drift 0.000
+SR-HELD-CORE-GPU disk M 900: held 16 at step 50, 16 at 10000 (M0-R11: 16); floor_added 4.0463e0 over 1000–10000; KE 3.8023e1 → 3.7845e1; held momentum (-5.2145e0, 3.4290e-1); momentum drift 5.226e
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 603 filtered out; finished in 14.01s
+SR-JEANS end: step 173, t = 3.1650, Σ_max 106.034: 1 object(s) of mass 3351.4 (at most 1 in any summary); largest secondary peak 0.0000 of Σ_max at the end, 1.0000 in any summary
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 601 filtered out; finished in 0.34s
+[2026-12-21T07:57:45-05:00] the lead's pick: «Near-core HLL + Σ (Recommended)» — building in the tree
+[2026-12-21T07:59:19-05:00] face_work scope (tree twin)
+test reference::hydro::tests::a_cost_beside_a_cold_cell_is_paid_by_its_hot_neighbour ... ok
+test reference::hydro::tests::a_converging_face_beside_a_held_core_takes_hll_and_any_other_hllc ... ok
+test reference::hydro::tests::a_cost_beside_a_held_core_is_shared_by_mass_whatever_the_heat ... ok
+test reference::hydro::tests::a_gain_is_shared_by_mass_whatever_the_heat ... ok
+test reference::hydro::tests::a_cost_is_shared_by_heat_and_by_mass_when_neither_has_any ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 235 filtered out; finished in 0.00s
+== sod
+== riemann
+== edges

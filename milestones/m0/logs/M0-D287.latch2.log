@@ -1,0 +1,8 @@
+latch     NO-GO (still failing since 2026-12-21T08:07:22-05:00 by M0-D287, fingerprint 95f7b14dc500 — not re-run: a file it stands on changed, or `--force`, runs it)
+logs: milestones/m0/logs/M0-D287.<scope>.log · record: loop_times.jsonl · tree b98a8466a98e+fbc428d13a6c
+anchor: 0 path×scope entries moved by this run
+anchor: 373 paths checked · 593 skipped (4 classes) · 155 never checked · 17 stale · 1 unclassified · 0 owed · 545 covered of 1139 visible
+FAILED:
+  latch: still failing since 2026-12-21T08:07:22-05:00 by M0-D287 - not re-run (a file it stands on changed, or `--force`, runs it) · log milestones/m0/logs/M0-D287.latch.log
+verify: 6 passed, 1 failed, 0 skipped · 0/1 scopes GO · 0 skipped · 0 owed · 1 still failing · 0 NOT RUN · 0 not impacted · 0.10 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 4.45->4.45
+=== NO-GO: latch: still failing since 2026-12-21T08:07:22-05:00 by M0-D287 - not re-run (a file it stands on changed, or `--force`, runs it) · log milestones/m0/logs/M0-D287.latch.log ===

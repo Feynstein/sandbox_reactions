@@ -1,0 +1,211 @@
+# M0-D294 · linux-pc · 2026-12-21T17:51:16-05:00 · opus-5-6 high
+## f32 replay of cell_at (numpy, scratchpad map.py/map2.py): wrong pixels, true cell from integer physical pixels
+1 1 1 3200 {'old': 120, 'mul': 0, 'mul64': 0, 'phys': 0}
+1 1 2 38400 {'old': 956, 'mul': 0, 'mul64': 0, 'phys': 0}
+1 1 3 38400 {'old': 616, 'mul': 0, 'mul64': 0, 'phys': 0}
+1 1 5 38400 {'old': 264, 'mul': 0, 'mul64': 0, 'phys': 0}
+1 1 7 38400 {'old': 248, 'mul': 0, 'mul64': 0, 'phys': 0}
+1 1 8 38400 {'old': 168, 'mul': 0, 'mul64': 0, 'phys': 0}
+1 2 1 6400 {'old': 120, 'mul': 0, 'mul64': 0, 'phys': 0}
+1 2 2 76800 {'old': 980, 'mul': 0, 'mul64': 0, 'phys': 0}
+1 2 3 76800 {'old': 692, 'mul': 0, 'mul64': 0, 'phys': 0}
+1 2 5 76800 {'old': 368, 'mul': 0, 'mul64': 0, 'phys': 0}
+1 2 7 76800 {'old': 244, 'mul': 0, 'mul64': 0, 'phys': 0}
+1 2 8 76800 {'old': 148, 'mul': 0, 'mul64': 0, 'phys': 0}
+1 3 1 9600 {'old': 120, 'mul': 0, 'mul64': 0, 'phys': 0}
+1 3 2 115200 {'old': 920, 'mul': 0, 'mul64': 0, 'phys': 0}
+1 3 3 115200 {'old': 496, 'mul': 0, 'mul64': 0, 'phys': 0}
+1 3 5 115200 {'old': 308, 'mul': 0, 'mul64': 0, 'phys': 0}
+1 3 7 115200 {'old': 200, 'mul': 0, 'mul64': 0, 'phys': 0}
+1 3 8 115200 {'old': 108, 'mul': 0, 'mul64': 0, 'phys': 0}
+1.25 1 1 3200 {'old': 793, 'mul': 785, 'mul64': 1594, 'phys': 0}
+1.25 1 2 38400 {'old': 3229, 'mul': 2695, 'mul64': 8299, 'phys': 0}
+1.25 1 3 38400 {'old': 2464, 'mul': 2018, 'mul64': 6038, 'phys': 0}
+1.25 1 5 38400 {'old': 301, 'mul': 37, 'mul64': 1832, 'phys': 0}
+1.25 1 7 38400 {'old': 724, 'mul': 635, 'mul64': 2519, 'phys': 0}
+1.25 1 8 38400 {'old': 757, 'mul': 671, 'mul64': 2390, 'phys': 0}
+1.25 2 1 6400 {'old': 656, 'mul': 641, 'mul64': 1594, 'phys': 0}
+1.25 2 2 76800 {'old': 3062, 'mul': 2418, 'mul64': 8531, 'phys': 0}
+1.25 2 3 76800 {'old': 1962, 'mul': 1549, 'mul64': 5412, 'phys': 0}
+1.25 2 5 76800 {'old': 268, 'mul': 0, 'mul64': 2140, 'phys': 0}
+1.25 2 7 76800 {'old': 902, 'mul': 778, 'mul64': 2508, 'phys': 0}
+1.25 2 8 76800 {'old': 715, 'mul': 708, 'mul64': 2490, 'phys': 0}
+1.25 3 1 9600 {'old': 375, 'mul': 295, 'mul64': 1319, 'phys': 0}
+1.25 3 2 115200 {'old': 2670, 'mul': 2196, 'mul64': 6983, 'phys': 0}
+1.25 3 3 115200 {'old': 1192, 'mul': 1308, 'mul64': 4449, 'phys': 0}
+1.25 3 5 115200 {'old': 342, 'mul': 22, 'mul64': 1865, 'phys': 0}
+1.25 3 7 115200 {'old': 652, 'mul': 552, 'mul64': 2145, 'phys': 0}
+1.25 3 8 115200 {'old': 534, 'mul': 347, 'mul64': 1599, 'phys': 0}
+1.5 1 1 3200 {'old': 502, 'mul': 487, 'mul64': 795, 'phys': 0}
+1.5 1 2 38400 {'old': 3931, 'mul': 3930, 'mul64': 4778, 'phys': 0}
+1.5 1 3 38400 {'old': 3034, 'mul': 3199, 'mul64': 5376, 'phys': 0}
+1.5 1 5 38400 {'old': 1804, 'mul': 1871, 'mul64': 1896, 'phys': 0}
+1.5 1 7 38400 {'old': 831, 'mul': 790, 'mul64': 1938, 'phys': 0}
+1.5 1 8 38400 {'old': 915, 'mul': 927, 'mul64': 1207, 'phys': 0}
+1.5 2 1 6400 {'old': 273, 'mul': 174, 'mul64': 539, 'phys': 0}
+1.5 2 2 76800 {'old': 561, 'mul': 202, 'mul64': 160, 'phys': 0}
+1.5 2 3 76800 {'old': 687, 'mul': 116, 'mul64': 3907, 'phys': 0}
+1.5 2 5 76800 {'old': 20, 'mul': 0, 'mul64': 0, 'phys': 0}
+1.5 2 7 76800 {'old': 350, 'mul': 154, 'mul64': 828, 'phys': 0}
+1.5 2 8 76800 {'old': 72, 'mul': 59, 'mul64': 27, 'phys': 0}
+1.5 3 1 9600 {'old': 277, 'mul': 218, 'mul64': 1544, 'phys': 0}
+1.5 3 2 115200 {'old': 1064, 'mul': 181, 'mul64': 4335, 'phys': 0}
+1.5 3 3 115200 {'old': 743, 'mul': 55, 'mul64': 2843, 'phys': 0}
+1.5 3 5 115200 {'old': 404, 'mul': 41, 'mul64': 2209, 'phys': 0}
+1.5 3 7 115200 {'old': 214, 'mul': 25, 'mul64': 1765, 'phys': 0}
+1.5 3 8 115200 {'old': 172, 'mul': 0, 'mul64': 1623, 'phys': 0}
+1.75 1 1 3200 {'old': 476, 'mul': 541, 'mul64': 1151, 'phys': 0}
+1.75 1 2 38400 {'old': 4353, 'mul': 4861, 'mul64': 9099, 'phys': 0}
+1.75 1 3 38400 {'old': 3624, 'mul': 3913, 'mul64': 7173, 'phys': 0}
+1.75 1 5 38400 {'old': 1774, 'mul': 1784, 'mul64': 4811, 'phys': 0}
+1.75 1 7 38400 {'old': 1214, 'mul': 1258, 'mul64': 2119, 'phys': 0}
+1.75 1 8 38400 {'old': 1120, 'mul': 1297, 'mul64': 2538, 'phys': 0}
+1.75 2 1 6400 {'old': 397, 'mul': 556, 'mul64': 913, 'phys': 0}
+1.75 2 2 76800 {'old': 1795, 'mul': 2113, 'mul64': 4595, 'phys': 0}
+1.75 2 3 76800 {'old': 2281, 'mul': 2774, 'mul64': 7072, 'phys': 0}
+1.75 2 5 76800 {'old': 2199, 'mul': 2312, 'mul64': 5620, 'phys': 0}
+1.75 2 7 76800 {'old': 164, 'mul': 3, 'mul64': 1228, 'phys': 0}
+1.75 2 8 76800 {'old': 337, 'mul': 390, 'mul64': 964, 'phys': 0}
+1.75 3 1 9600 {'old': 1289, 'mul': 1398, 'mul64': 2186, 'phys': 0}
+1.75 3 2 115200 {'old': 7399, 'mul': 8195, 'mul64': 14142, 'phys': 0}
+1.75 3 3 115200 {'old': 3468, 'mul': 3593, 'mul64': 4567, 'phys': 0}
+1.75 3 5 115200 {'old': 4007, 'mul': 4094, 'mul64': 6247, 'phys': 0}
+1.75 3 7 115200 {'old': 1503, 'mul': 1375, 'mul64': 2606, 'phys': 0}
+1.75 3 8 115200 {'old': 1978, 'mul': 2249, 'mul64': 3831, 'phys': 0}
+2 1 1 3200 {'old': 120, 'mul': 0, 'mul64': 0, 'phys': 0}
+2 1 2 38400 {'old': 892, 'mul': 0, 'mul64': 0, 'phys': 0}
+2 1 3 38400 {'old': 656, 'mul': 0, 'mul64': 0, 'phys': 0}
+2 1 5 38400 {'old': 280, 'mul': 0, 'mul64': 0, 'phys': 0}
+2 1 7 38400 {'old': 212, 'mul': 0, 'mul64': 0, 'phys': 0}
+2 1 8 38400 {'old': 252, 'mul': 0, 'mul64': 0, 'phys': 0}
+2 2 1 6400 {'old': 120, 'mul': 0, 'mul64': 0, 'phys': 0}
+2 2 2 76800 {'old': 936, 'mul': 0, 'mul64': 0, 'phys': 0}
+2 2 3 76800 {'old': 548, 'mul': 0, 'mul64': 0, 'phys': 0}
+2 2 5 76800 {'old': 352, 'mul': 0, 'mul64': 0, 'phys': 0}
+2 2 7 76800 {'old': 232, 'mul': 0, 'mul64': 0, 'phys': 0}
+2 2 8 76800 {'old': 156, 'mul': 0, 'mul64': 0, 'phys': 0}
+2 3 1 9600 {'old': 120, 'mul': 0, 'mul64': 0, 'phys': 0}
+2 3 2 115200 {'old': 1080, 'mul': 0, 'mul64': 0, 'phys': 0}
+2 3 3 115200 {'old': 608, 'mul': 0, 'mul64': 0, 'phys': 0}
+2 3 5 115200 {'old': 340, 'mul': 0, 'mul64': 0, 'phys': 0}
+2 3 7 115200 {'old': 280, 'mul': 0, 'mul64': 0, 'phys': 0}
+2 3 8 115200 {'old': 192, 'mul': 0, 'mul64': 0, 'phys': 0}
+2.25 1 1 3200 {'old': 620, 'mul': 502, 'mul64': 1053, 'phys': 0}
+2.25 1 2 38400 {'old': 648, 'mul': 342, 'mul64': 1389, 'phys': 0}
+2.25 1 3 38400 {'old': 717, 'mul': 437, 'mul64': 680, 'phys': 0}
+2.25 1 5 38400 {'old': 307, 'mul': 236, 'mul64': 542, 'phys': 0}
+2.25 1 7 38400 {'old': 1, 'mul': 0, 'mul64': 0, 'phys': 0}
+2.25 1 8 38400 {'old': 68, 'mul': 25, 'mul64': 39, 'phys': 0}
+2.25 2 1 6400 {'old': 370, 'mul': 287, 'mul64': 822, 'phys': 0}
+2.25 2 2 76800 {'old': 613, 'mul': 309, 'mul64': 560, 'phys': 0}
+2.25 2 3 76800 {'old': 417, 'mul': 147, 'mul64': 346, 'phys': 0}
+2.25 2 5 76800 {'old': 353, 'mul': 219, 'mul64': 561, 'phys': 0}
+2.25 2 7 76800 {'old': 0, 'mul': 1, 'mul64': 2, 'phys': 0}
+2.25 2 8 76800 {'old': 61, 'mul': 36, 'mul64': 10, 'phys': 0}
+2.25 3 1 9600 {'old': 271, 'mul': 178, 'mul64': 718, 'phys': 0}
+2.25 3 2 115200 {'old': 690, 'mul': 204, 'mul64': 444, 'phys': 0}
+2.25 3 3 115200 {'old': 580, 'mul': 0, 'mul64': 2325, 'phys': 0}
+2.25 3 5 115200 {'old': 20, 'mul': 0, 'mul64': 0, 'phys': 0}
+2.25 3 7 115200 {'old': 625, 'mul': 530, 'mul64': 1066, 'phys': 0}
+2.25 3 8 115200 {'old': 95, 'mul': 60, 'mul64': 14, 'phys': 0}
+2.5 1 1 3200 {'old': 793, 'mul': 785, 'mul64': 1594, 'phys': 0}
+2.5 1 2 38400 {'old': 2915, 'mul': 2441, 'mul64': 8419, 'phys': 0}
+2.5 1 3 38400 {'old': 2264, 'mul': 1947, 'mul64': 5741, 'phys': 0}
+2.5 1 5 38400 {'old': 320, 'mul': 0, 'mul64': 2282, 'phys': 0}
+2.5 1 7 38400 {'old': 888, 'mul': 784, 'mul64': 2493, 'phys': 0}
+2.5 1 8 38400 {'old': 871, 'mul': 621, 'mul64': 2188, 'phys': 0}
+2.5 2 1 6400 {'old': 656, 'mul': 641, 'mul64': 1594, 'phys': 0}
+2.5 2 2 76800 {'old': 3353, 'mul': 2856, 'mul64': 9581, 'phys': 0}
+2.5 2 3 76800 {'old': 2124, 'mul': 1725, 'mul64': 5279, 'phys': 0}
+2.5 2 5 76800 {'old': 308, 'mul': 0, 'mul64': 2156, 'phys': 0}
+2.5 2 7 76800 {'old': 799, 'mul': 696, 'mul64': 2762, 'phys': 0}
+2.5 2 8 76800 {'old': 605, 'mul': 538, 'mul64': 2161, 'phys': 0}
+2.5 3 1 9600 {'old': 375, 'mul': 295, 'mul64': 1319, 'phys': 0}
+2.5 3 2 115200 {'old': 2647, 'mul': 2031, 'mul64': 7185, 'phys': 0}
+2.5 3 3 115200 {'old': 1453, 'mul': 1398, 'mul64': 4947, 'phys': 0}
+2.5 3 5 115200 {'old': 276, 'mul': 5, 'mul64': 1616, 'phys': 0}
+2.5 3 7 115200 {'old': 681, 'mul': 476, 'mul64': 2121, 'phys': 0}
+2.5 3 8 115200 {'old': 625, 'mul': 423, 'mul64': 1629, 'phys': 0}
+3 1 1 3200 {'old': 502, 'mul': 487, 'mul64': 795, 'phys': 0}
+3 1 2 38400 {'old': 3513, 'mul': 3455, 'mul64': 4778, 'phys': 0}
+3 1 3 38400 {'old': 2821, 'mul': 2884, 'mul64': 4827, 'phys': 0}
+3 1 5 38400 {'old': 1797, 'mul': 1919, 'mul64': 1920, 'phys': 0}
+3 1 7 38400 {'old': 811, 'mul': 816, 'mul64': 1911, 'phys': 0}
+3 1 8 38400 {'old': 958, 'mul': 948, 'mul64': 1177, 'phys': 0}
+3 2 1 6400 {'old': 273, 'mul': 174, 'mul64': 539, 'phys': 0}
+3 2 2 76800 {'old': 653, 'mul': 286, 'mul64': 450, 'phys': 0}
+3 2 3 76800 {'old': 629, 'mul': 88, 'mul64': 4347, 'phys': 0}
+3 2 5 76800 {'old': 26, 'mul': 0, 'mul64': 0, 'phys': 0}
+3 2 7 76800 {'old': 245, 'mul': 441, 'mul64': 1628, 'phys': 0}
+3 2 8 76800 {'old': 78, 'mul': 67, 'mul64': 3, 'phys': 0}
+3 3 1 9600 {'old': 277, 'mul': 218, 'mul64': 1544, 'phys': 0}
+3 3 2 115200 {'old': 896, 'mul': 65, 'mul64': 2840, 'phys': 0}
+3 3 3 115200 {'old': 489, 'mul': 27, 'mul64': 2748, 'phys': 0}
+3 3 5 115200 {'old': 239, 'mul': 29, 'mul64': 2340, 'phys': 0}
+3 3 7 115200 {'old': 188, 'mul': 0, 'mul64': 2144, 'phys': 0}
+3 3 8 115200 {'old': 180, 'mul': 0, 'mul64': 1321, 'phys': 0}
+5184000 pixels, wrong 0 worst slip in cells 0.0003662109375 tolerance 0.00390625
+   Compiling sr-app v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 1.78s
+     Running unittests src/main.rs (build/target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 13 tests
+test ui::zoom::zoom_tests::centre_on_puts_the_cell_in_the_middle_as_far_as_the_world_allows ... ok
+test ui::zoom::zoom_tests::a_brush_at_z_eight_edits_the_cell_the_zoom_names ... ok
+test ui::zoom::zoom_tests::a_drag_moves_the_world_with_the_pointer ... ok
+test ui::zoom::zoom_tests::at_z_one_the_mapping_is_todays ... ok
+test ui::zoom::zoom_tests::home_returns_to_the_whole_world_and_is_the_default ... ok
+test ui::zoom::zoom_tests::nothing_outside_the_viewport_or_the_world_is_a_cell ... ok
+test ui::zoom::zoom_tests::the_image_always_covers_the_viewport ... ok
+test ui::zoom::zoom_tests::the_image_corner_sits_on_a_physical_pixel ... ok
+test ui::zoom::zoom_tests::the_wheel_keeps_the_cell_under_the_cursor ... ok
+test ui::zoom::zoom_tests::the_wheel_sums_points_into_steps_and_a_line_is_a_step ... ok
+test ui::zoom::zoom_tests::the_world_has_a_one_pixel_edge_line_outside_its_cells ... ok
+test ui::zoom::zoom_tests::z_stops_at_one_and_eight ... ok
+test ui::zoom::zoom_tests::every_pixel_reads_the_cell_drawn_under_it ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 188 filtered out; finished in 0.01s
+
+test ui::left::tools_tests::the_texts_are_byte_exact ... ok
+test ui::left::tools_tests::the_views_texts_are_byte_exact ... ok
+test ui::left::tools_tests::the_pointer_maps_to_cells_and_the_outline_follows_the_cell ... ok
+test ui::left::tools_tests::a_flick_shorter_than_a_frame_sweeps_its_segment ... ok
+test ui::left::tools_tests::a_still_press_is_unchanged_and_the_world_edge_still_ends_one ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 175 filtered out; finished in 0.00s
+
+## verify.py ui_tools ui_zoom
+progress: scope ui_tools GO 0.17 s wall · 1/2 scopes · elapsed 0.54 s · ETA ~1.45 s — basis: last run of ui_tools on laserax-ai (2026-12-21); last run of ui_zoom on laserax-ai (2026-12-11)
+progress: scope ui_zoom GO 0.22 s wall · 2/2 scopes · elapsed 0.59 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+ui_tools  26/0/0       0.16 s  GO
+ui_zoom   13/0/0       0.21 s  GO
+logs: milestones/m0/logs/M0-D294.<scope>.log · record: loop_times.jsonl · tree b98a8466a98e+4954afeaf47a
+anchor: 305 path×scope entries moved by this run
+anchor: 496 paths checked · 608 skipped (4 classes) · 2 never checked · 59 stale · 1 unclassified · 0 owed · 557 covered of 1166 visible
+verify: 39 passed, 0 failed, 0 skipped · 2/2 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 0.32 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 0.17->0.17
+=== GO ===
+## verify.py --redarm ui_tools
+progress: still running redarm ui_tools: plant tools-stroke-tail-lost · elapsed 30 s · ETA ~2.51 s — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: campaign ui_tools 6/6 plants · RED 6 · GREEN 0 · ERROR 0 · 42 s
+ui_tools · clean: proven by M0-D294 2026-12-21T17:51:39-05:00 (fingerprint 6a3aa490e8f3) · a copy passed for M0-D262 2026-12-14T00:18:49-05:00
+ui_tools · plant tools-lists-neutron · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-hold-per-frame · RED (proven: 3 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-stroke-from-pointer · RED (proven: 4 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-stroke-head-lost · RED (proven: 3 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-stroke-tail-lost · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-cell-divide-first · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+redarm: 6 plants · 6 red · 0 vouched · 0 green · 0 errors · scope ui_tools · 42 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-D294.ui_tools.redarm.log
+=== GO ===
+## verify.py --redarm ui_zoom
+progress: still running redarm · elapsed 30 s · ETA ~30 s — thin basis: as long again as the time so far (no unit is open yet)
+progress: campaign ui_zoom 3/3 plants · RED 3 · GREEN 0 · ERROR 0 · 30 s
+ui_zoom · clean · GO
+ui_zoom · plant zoom-cell-drifts · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/zoom.rs moved since its red
+ui_zoom · plant zoom-border-over-cells · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/zoom.rs moved since its red
+ui_zoom · plant zoom-cell-edge-slips · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+redarm: 3 plants · 3 red · 0 vouched · 0 green · 0 errors · scope ui_zoom · 30 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-D294.ui_zoom.redarm.log
+=== GO ===
+z=1 s=1 ppp 1 wrong of 3200 with the tolerance: 0
+z=1 s=1 ppp 1.25 wrong of 3200 with the tolerance: 0
+z=1 s=1 ppp 1.5 wrong of 3200 with the tolerance: 0
+z=1 s=1 ppp 1.75 wrong of 3200 with the tolerance: 0

@@ -246,6 +246,11 @@ impl Stars {
             .collect();
     }
 
+    /// The last frame's sinks as the inspector reads them, for the legend's cursor mark (§0.5 [M0-D278]).
+    pub fn holes(&self) -> &[Hole] {
+        &self.holes
+    }
+
     /// The inspector's panel for the cell under the cursor (§4.6): `inspect.black_hole` inside a sink's radius, whatever the
     /// cell itself holds — its own gas is vacuum, the mass is the sink's (§0.5 [M0-D267]) —, else `reading`, the engine's last
     /// reply, through [`inspect_view`]; `inspect.empty` with no cell hovered.

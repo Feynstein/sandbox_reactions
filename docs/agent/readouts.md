@@ -3,7 +3,7 @@
 Written by M0-T64 (2026-10-16) from `milestones/m0/m0_contrat.md` §1.9, §2.9, §2.12.2, §3.3 and the handoffs of
 M0-T56–M0-T63. The contract owns every number, threshold, formula and string; this page names the parts and points to
 the section that fixes them, never a value §1.9, §2.7 or `assets/calibration.json` holds. What waits for later lots is
-said where it comes up: the mass and temperature translations (§1.10.1–§1.10.3) are § Translations (M0-T69, M0-T71); the predicted ending (§1.9.5) is § The predicted ending (M0-T72); the age clock (§1.10.4) is § The age clock (M0-T73); the number formats (§4.12) are § Number formats (M0-T75); the selected star (§1.9.6) and the readout panel are not built yet — the drawing lots own them.
+said where it comes up: the mass and temperature translations (§1.10.1–§1.10.3) are § Translations (M0-T69, M0-T71); the predicted ending (§1.9.5) is § The predicted ending (M0-T72); the age clock (§1.10.4) is § The age clock (M0-T73); the number formats (§4.12) are § Number formats (M0-T75); the selected star (§1.9.6) and the readout panel are `crates/sr-app/src/ui/right.rs` (`running.md` § Tools and presets).
 
 The one rule (I2, G-WATCH): **observers watch, never drive.** Everything here reads what a step produced and changes
 nothing in it. The boundary is in `docs/agent/architecture.md` § The observer boundary.
@@ -36,7 +36,7 @@ nothing in it. The boundary is in `docs/agent/architecture.md` § The observer b
 - **The accumulators** (radiated, nuclear by group, neutrino lost and deposited) are cleared at the *next* frame's start,
   so the booking holds them between frames; a frame that the latch stopped is summarised as the state stands; a cell with no
   φ reads as 0. The reasons are in `milestones/m0/tasks/M0-T56.md`.
-- **Cost, unmeasured:** the whole world's blocks buffer is copied each frame (2.9 MB at 600 × 400); it is outside the frame's
+- **Cost, unmeasured:** the whole world's blocks buffer is copied each frame; it is outside the frame's
   cost and nothing has priced it.
 
 ## The ledger (§2.9, M0-T57)
@@ -53,7 +53,7 @@ nothing in it. The boundary is in `docs/agent/architecture.md` § The observer b
   (mass and momentum to the limits in `docs/agent/testing.md`'s row); the **energy drift is reported there, never graded**
   — G-CONS grades it over whole lives (M0-T106). Momentum in a `leave` world with gravity is graded wider than the ideal,
   because gravity is a source term (M0-V7 observation 1) and a vacuum reset books its momentum nowhere (§2.7 [M0-T19]).
-- **Open:** `take_booked` reads a chunk's booking whole (22 MB); the GPU partial reduction that replaces it is flagged to
+- **Open:** `take_booked` reads a chunk's booking whole; the GPU partial reduction that replaces it is flagged to
   M0-T18 and is not here.
 
 ## Objects (§1.9.2, M0-T58)
@@ -189,8 +189,8 @@ them; nothing a step computes depends on one. They live in `sr_physics::observe:
   extended (a power law below M_ign and above M_BH; the O–Si segment above T_Si). A midpoint therefore reads the *geometric* mean of the real
   ends, never the linear one — the check `readouts` makes.
 - **The anchors' values are the contract's and calibration's** — read `MASS_SUNS`, `TEMP_KELVIN`, §1.10 and `assets/calibration.json`; this page
-  copies none. The scope `readouts` (`testing.md`) runs on `Calibration::test_calibration`, and its real-calibration case stays **NOT PROVEN**
-  until M0-V9's run writes `assets/calibration.json`.
+  copies none. The scope `readouts` (`testing.md`) runs on `Calibration::test_calibration`; its real-calibration case reads
+  `assets/calibration.json`.
 - **Where it is read.** summary.json's `mass_suns` is the Watch's `MassScale` (M0-D103); in the engine `calibrate` reads the scales too (the preset
   masses, the Sun-like T_eff check), and the game's readout panel holds `Translations`. The age clock (§1.10.4) is § The age clock (M0-T73).
 
@@ -203,16 +203,20 @@ star, below 8 white dwarf, below 25 supernova then neutron star, else black hole
 (`fate.*`, `ending.*`); the text lives in `sr-app`'s strings. Display only; summary.json's `predicted_ending` and `ending` write the keys' ids
 without the prefix (M0-D103).
 
+**The panel's line reads further** (`Predictor::shown_readout`, §0.5 [M0-D253], the lead: «Remnant names it»): a remnant stage names its
+own remnant, the supernova stage names what the mass at core collapse pointed to, and a star that has ignited is never a failed star.
+
 ## The age clock (§1.10.4; M0-T73)
 `sr_physics::observe::age::AgeClock` (built from calibration: `from_calibration`, or `new((M_ign, M_Ch, M_up, M_BH), stage_durations_sb)`): `update(now, wall, &objects, |id| shown_stage)`
-once per summary, `age(id)` in years, `rate(id, wall)` the "1 s ≈ …" figure. Per object the age is a **running sum** of `max(Δφ, 0) · τ_s(M_suns)` for the stage it *shows* (`StageTracker::stage(id).shown`;
-none shown yet → the age waits), so it never decreases and never jumps (G-AGE); a mass change moves τ_s for the Δφ still to come only. φ: a stage with a fuel (main_sequence H, he_core He, c_burn C,
-ne_burn Ne, o_burn O, si_burn Si) = (X_f,c,start − X_f,c) / (X_f,c,start − 10⁻³), clamped to [0, 1], fuel painted back in raising the start; any other stage sums Δt / its `stage_durations_sb` duration
+once per summary, `age(id)` in years, `rate(id, wall)` the "1 s ≈ …" figure. Per object the age is a **running sum** of `max(Δφ, 0) · τ_s(M_suns)` for the stage it shows — or, where the ladder holds the display above the stage the centre still
+burns, that burning stage (`ObjectStage::burning`, §0.5 [M0-D228]; none shown yet → the age waits), so it never decreases and never jumps (G-AGE); a mass change moves τ_s for the Δφ still to come only. φ: a stage with a fuel (main_sequence H, he_core He, c_burn C,
+ne_burn Ne, o_burn O, si_burn Si) counts the fuel the reactions burned (§0.5 [M0-D256]): each frame Δφ = b / (X_f,c,start − 10⁻³), b the fall of
+X_f,c bounded by what the reactions spend of it, so dilution and painted fuel add nothing until it burns; any other stage sums Δt / its `stage_durations_sb` duration
 (log-log in mass, held beyond its pairs, 10 t.u. unmeasured; capped at 1); the four remnant stages add 10⁸ years per t.u. τ_s is §1.10.4's table, log-log in Suns, held under 1 and over 25 (`collapsing` on
 the cloud's row). A stage that ends is banked up to the frame that ends it; a stage entered again goes on from where it stood. The rate is the age gained over the last wall second up to the `wall` asked (0 when
 paused). summary.json's `age_years` is the Watch's clock (M0-D103): updated every frame, its instants the frames' sim times (it reads no wall
-time — its rate is never read there); `snapshot` / `restore` carry each object's age, last frame and shown stage and each stage's φ and fuel
-start (not the rate's samples) in the observers' snapshot. Display only (G-WATCH).
+time — its rate is never read there); `snapshot` / `restore` carry each object's age, last frame and shown stage and each stage's φ, fuel
+start, abundance and spending (not the rate's samples) in the observers' snapshot. Display only (G-WATCH).
 
 ## Number formats (§4.12; M0-T75; `crates/sr-app/src/format.rs`)
 Every number the app shows becomes text here, through the string table's templates (§4.1) — no caller formats a number itself. English: "," groups thousands, "." is the decimal point.
@@ -223,7 +227,7 @@ The rules (significant digits, the unit ladders, the cut-offs) are §4.12's; the
 - **The boundary reads the rounded value (declared at M0-T75, cheap to reverse).** A unit or notation switch is decided after rounding to the digits shown, so 999,999 K reads "1.00 million K", never
   "1,000 thousand"; the same for ages and the inspector's scientific cut-offs.
 - **Grouping applies to every fixed number**; ladder rungs print as written (×1000, not ×1,000). Zero reads "0.00"; a NaN or an infinity prints as Rust writes it — a bug upstream, not a state.
-- **Not wired yet.** The module sits under `allow(dead_code)` until the readout panel, the inspector, the top bar and the status line call it (the drawing lots). Display only (G-WATCH).
+- **Where it is called.** The readout panel, the inspector, the legend, the top bar and the status line. Display only (G-WATCH).
 
 ## Stages over a life
 Written by M0-T108 (2026-12-01) from contract §1.9.3–§1.9.5, §5.1, §5.2, §5.4 and the handoffs of M0-T98b, M0-T99b, M0-T100,
@@ -252,15 +256,18 @@ squeezed as it is; read the scopes for what a life shows now.
 | `virial` | G-VIR (§5.1) | GO 1/0 — residual +0.815 % at 20 τ_dyn after ignition | 2026-11-30, M0-T100, logs/M0-T100.virial.log |
 | `thermostat` | G-THERMO (§5.1 as §0.5 [M0-T101]) | GO 2/0 — the kick at X_H,c 0.5 back in the band at 0.75 t.u., +0.54 % at 3 τ_KH | 2026-11-30, M0-T101-r2 (the lead's), logs/M0-T101-r2.thermostat.log |
 Since the 2026-11-27/28 runs M0-D228–M0-D232 changed the tree (the age clock's stage, the age grader, the runner's progress):
-`stages`, `endings`, `touch`, `conservation`, `squeeze` and `fit` are read again by M0-V16's forced loop. laserax-ai-server's
+`stages`, `endings`, `touch`, `conservation`, `squeeze` and `fit` were read again after those runs (M0-V16, `reports/v17.md`; `stages` GO 3/0
+again 2026-12-21, M0-D297): the newest verdict of each is in `loop_times.jsonl`. laserax-ai-server's
 RTX 4090 last read them at M0-V15 (2026-11-26): `stages` and `endings` NO-GO with 0 cases (the 21,600 s cap shared by every
 life, reports/v15.md), `touch`, `conservation`, `age`, `squeeze` and `fit` GO; `virial` and `thermostat` did not exist yet.
 win-laptop has run none of the nine (R15, owed).
 
 **The stages shown** (the heaviest object's displayed stage, each at the step it first showed — `stages`, 2026-11-28, RTX 5090):
-- **Sun-like** — collapsing (65) → main_sequence (705) → he_core (135,761) → o_burn (147,873) → si_burn (151,585) → he_shell
-  (152,865) ⇄ si_burn, three swaps to 154,369 → iron_core (156,225) → white_dwarf (169,457). **Not shown:** cloud, protostar,
-  h_shell, planetary_nebula — each parenthesised in §5.2's row, so the row holds. **Shown though a real 1-Sun star never burns them:**
+- **Sun-like** (`stages --case sun`, 2026-12-21, RTX 5090, M0-D297; logs/M0-D297.stages.log) — collapsing (65) → main_sequence
+  (705) → he_core (144,049) → o_burn (151,249) → si_burn (153,585) → iron_core (157,649) → white_dwarf (169,457). **Not shown:**
+  cloud, protostar, h_shell, (he_shell), planetary_nebula — each parenthesised in §5.2's row, so the row holds; he_shell since
+  §0.5 [M0-D297]: it showed from 152,865 until M0-D285 … M0-D287, and since then a trace of oxygen and silicon stays in the
+  centre, si_burn showing up to iron_core. **Shown though a real 1-Sun star never burns them:**
   o_burn, si_burn, iron_core — §5.2 lets other stages fall between; seen since M0-T103 (tasks/M0-T103.md) and M0-D227's ladder
   (tasks/M0-D227.md), no D filed. The age clock banks these as main_sequence (§0.5 [M0-D228]: the burn the centre still runs).
 - **Massive** — protostar (33) → main_sequence (721) → he_core (10,913; the "Supergiant" label, its mass above m_up_sb) → o_burn
@@ -278,7 +285,3 @@ Giant 2.1. G-SQUEEZE grades the order only.
 27,458 · Giant black_hole 25,426 · the clouds — under M_ign failed_star 2,241, over it white_dwarf 143,041; under M_up white_dwarf
 53,217, over it neutron_star 31,251; under M_BH neutron_star 24,274, over it black_hole 25,202. Every drop read a sure fate (no
 close call) and the stand-ins were off (summary.json's `standins`).
-
-## What is not here yet
-The selected star (§1.9.6), the labels (§4.6) and the
-readout panel (the drawing lots). When they land their sections go on this page; a number that calibration holds is pointed to, never copied.

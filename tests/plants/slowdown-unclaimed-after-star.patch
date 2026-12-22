@@ -1,0 +1,15 @@
+--- a/crates/sr-physics/src/time.rs
++++ b/crates/sr-physics/src/time.rs
+@@ -435,11 +435,7 @@
+             owners = objects.iter().filter(|o| o.sinks > 0).map(|o| o.id).collect();
+         }
+         if owners.is_empty() {
+-            let first = self.cut.is_empty();
+-            if !self.cut.contains(&UNCLAIMED) {
+-                self.cut.push(UNCLAIMED);
+-            }
+-            return first;
++            owners.push(UNCLAIMED);
+         }
+         let mut fresh = false;
+         for id in owners {

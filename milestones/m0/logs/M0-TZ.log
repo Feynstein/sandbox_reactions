@@ -1,0 +1,11 @@
+# M0-TZ 2026-12-21T21:57:27-05:00 laserax-ai — readiness question before the lead's go: verify.py web on today's tree
+progress: still running web[preset] +5 · elapsed 30 s · ETA ~29 s — thin basis: as long again as the time so far for the 6 unit(s) running past their estimate
+progress: still running web[no-webgpu] +1 · elapsed 1 min · ETA ~59 s — thin basis: as long again as the time so far for the 2 unit(s) running past their estimate
+progress: scope web GO 1 min wall · 1/1 scopes · elapsed 1 min · ETA ~0.00 s — basis: nothing to run on laserax-ai
+web       6/0/0         5 min  GO
+logs: milestones/m0/logs/M0-TZ.<scope>.log · record: loop_times.jsonl · tree b98a8466a98e+416206cbddb0
+anchor: 51 path×scope entries moved by this run
+anchor: 496 paths checked · 612 skipped (4 classes) · 2 never checked · 59 stale · 1 unclassified · 0 owed · 557 covered of 1170 visible
+verify: 6 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 1 min · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 26.1->33.54
+=== GO ===
+exit 0

@@ -273,7 +273,8 @@ pub fn execute(args: &Args) -> Result<Run, Fail> {
 /// run stops at exactly that many steps run — the last frame's plan is cut to what is left, the count is the frames' own
 /// reports' (a latch's cut frame counts the steps it ran) — and the state is dumped after them (`dump_state`, §3.1), so two
 /// runs under different clocks can be compared bit for bit. `args.frames` or `args.until` stays the cap: a run that meets
-/// it first stops short, and the dump says at which step.
+/// it first stops short, and the dump says at which step — after the step its last frame left carried over has ended (P5's
+/// carry, §0.5 [M0-TJ4] (6); M0-D289), outside the run's frames.
 pub fn execute_steps(args: &Args, steps: Option<u64>) -> Result<(Run, Option<Dump>), Fail> {
     execute_traced(args, steps).map(|(run, dump, _)| (run, dump))
 }
@@ -294,6 +295,10 @@ pub struct Trace {
 pub fn execute_traced(args: &Args, steps: Option<u64>) -> Result<(Run, Option<Dump>, Vec<Trace>), Fail> {
     execute_traced_pinned(args, steps, None)
 }
+
+/// The closing frames a carried step may take before the run ends a GPU error (M0-D289): a bare run's own ceiling per step
+/// (`Step::run`, two submissions per slot of P5's rounds), far past what the ceiling lets a step use.
+const CARRY_CLOSE_FRAMES: u32 = 2 * crate::step::heat::SLOTS as u32;
 
 /// [`execute_traced`] with c_step pinned (M0-D244, G-LATCH; library-only): with `step_ms` given every frame read back feeds the
 /// clock that cost per step instead of the card's own (§1.8.3), so N_max — and the frames' plans — are the same on any card
@@ -384,7 +389,7 @@ pub fn execute_traced_pinned(args: &Args, steps: Option<u64>, step_ms: Option<f6
     let mut records: Vec<FrameRec> = Vec::new();
     let mut traces: Vec<Trace> = Vec::new();
     let (mut steps_total, mut sim_time, mut last_steps_begun, mut met) = (0u64, start_sim, 0u64, false);
-    let mut steps_run = 0u64;
+    let (mut steps_run, mut carried) = (0u64, false);
     let mut pace_s = 1.0 / f64::from(time.f_target());
     loop {
         let done = match args.frames {
@@ -430,6 +435,7 @@ pub fn execute_traced_pinned(args: &Args, steps: Option<u64>, step_ms: Option<f6
         steps_total += u64::from(plan.steps);
         for frame in read {
             let r = &frame.report;
+            carried = r.carried;
             if let Some(t) = traces.last_mut() {
                 (t.steps_run, t.latch_fired, t.steps_begun) = (r.steps_run, r.latch_fired, r.steps);
             }
@@ -451,6 +457,39 @@ pub fn execute_traced_pinned(args: &Args, steps: Option<u64>, step_ms: Option<f6
             }
             if args.until.is_some_and(|u| watch.holds(u, &fresh)) {
                 met = true;
+            }
+        }
+    }
+
+    // [M0-D289] A dump is taken at a step's end only (§0.5 [M0-TJ4] (6)): a run that met its `--frames` or `--until` cap on a
+    // frame whose step's P5 is still in its rounds (latch.wgsl's `latch_carry`, heat live) ends that step first — frames of
+    // one step under the latch, each holding the carried step's continuation alone, so no new step begins — before the scan
+    // and the dump. They are not the run's frames (no record, no trace, the clock not fed); the sim time and the step count
+    // are theirs.
+    if steps.is_some() {
+        let mut closing = 0u32;
+        while carried {
+            if closing >= CARRY_CLOSE_FRAMES {
+                return Err(Fail { code: EXIT_GPU, line: format!("SR-ERROR step {last_steps_begun}'s P5 still carried after {closing} closing frames") });
+            }
+            closing += 1;
+            let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("bench.carry") });
+            step.encode_frame(&FramePlan { steps: 1, slow_down: false }, &mut encoder);
+            queue.submit([encoder.finish()]);
+            let mut read = Vec::new();
+            for _ in 0..1000 {
+                device.poll(wgpu::PollType::wait_indefinitely()).map_err(|e| Fail { code: EXIT_GPU, line: format!("SR-ERROR GPU error ending a carried step: {e}") })?;
+                read = step.poll_frames(device);
+                if !read.is_empty() {
+                    break;
+                }
+            }
+            if read.is_empty() {
+                return Err(Fail { code: EXIT_GPU, line: "SR-ERROR GPU error: a carried step's closing frame was never read back".to_string() });
+            }
+            for frame in read {
+                let r = &frame.report;
+                (sim_time, last_steps_begun, carried) = (r.sim_time, r.steps, r.carried);
             }
         }
     }

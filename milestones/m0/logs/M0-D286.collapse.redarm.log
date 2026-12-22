@@ -1,0 +1,49 @@
+==== 2026-12-21T02:33:07-05:00 collapse · clean: proven by M0-D286 2026-12-21T02:32:51-05:00 (fingerprint 87ce6f5b9baa) · a copy passed for M0-V16-r2 2026-12-09T20:47:16-05:00
+==== 2026-12-21T02:32:52-05:00 collapse · plant grav-half · a fresh scratch copy of the tree
+planted grav-half: tests/plants/grav-half.patch -> crates/sr-physics/src/reference/hydro.rs, crates/sr-engine/shaders/hydro.wgsl
+== 2026-12-21T02:32:53-05:00 collapse · task M0-D286 · box laserax-ai :: bash tests/gpu.sh collapse physics
+-- collapse · exit=101 · 14.11 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-sbhdkkk0/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-sbhdkkk0/arm1/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 10.93s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 6 tests
+test collapse::gpu_half_mass_radius_at_0_8_of_the_free_fall_time ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-COLL gpu: t = 2.54282 (0.80411 t_ff), r50/r50(0) = 0.77320, homologous 0.52182, error +48.174 % (64 steps in the run; SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA)
+
+thread 'collapse::gpu_half_mass_radius_at_0_8_of_the_free_fall_time' (1538692) panicked at crates/sr-engine/tests/gpu/collapse.rs:143:5:
+gpu: r50 ratio 0.7732046948384134 against 0.5218210332953346 at 0.8041104956408933 t_ff: 48.174 % > 3 %
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test collapse::gpu_half_mass_radius_at_half_the_free_fall_time ... SR-COLL gpu: t = 1.59643 (0.50484 t_ff), r50/r50(0) = 0.91785, homologous 0.83343, error +10.129 % (64 steps in the run; SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA)
+
+thread 'collapse::gpu_half_mass_radius_at_half_the_free_fall_time' (1538715) panicked at crates/sr-engine/tests/gpu/collapse.rs:143:5:
+gpu: r50 ratio 0.9178486172469139 against 0.8334306798794755 at 0.5048360544014385 t_ff: 10.129 % > 3 %
+FAILED
+test collapse::the_oracle_gives_the_contracts_numbers ... ok
+test collapse::the_scene_is_a_cold_maclaurin_disk_with_only_the_cold_pressure_off ... SR-COLL scene: 5024 cells, mass 3351.648 (2πΣc a²/3 = 3351.032), t_ff 3.1623
+ok
+test collapse::twin_half_mass_radius_at_0_8_of_the_free_fall_time ... SR-COLL twin: t = 2.52982 (0.80000 t_ff), r50/r50(0) = 0.77575, homologous 0.52796, error +46.933 % (64 steps in the run)
+
+thread 'collapse::twin_half_mass_radius_at_0_8_of_the_free_fall_time' (1538718) panicked at crates/sr-engine/tests/gpu/collapse.rs:143:5:
+twin: r50 ratio 0.7757530381291594 against 0.5279639105098981 at 0.8000000000000002 t_ff: 46.933 % > 3 %
+FAILED
+test collapse::twin_half_mass_radius_at_half_the_free_fall_time ... SR-COLL twin: t = 1.58114 (0.50000 t_ff), r50/r50(0) = 0.91934, homologous 0.83681, error +9.863 % (64 steps in the run)
+
+thread 'collapse::twin_half_mass_radius_at_half_the_free_fall_time' (1538719) panicked at crates/sr-engine/tests/gpu/collapse.rs:143:5:
+twin: r50 ratio 0.9193413431044151 against 0.8368060145916074 at 0.5 t_ff: 9.863 % > 3 %
+FAILED
+
+failures:
+
+failures:
+    collapse::gpu_half_mass_radius_at_0_8_of_the_free_fall_time
+    collapse::gpu_half_mass_radius_at_half_the_free_fall_time
+    collapse::twin_half_mass_radius_at_0_8_of_the_free_fall_time
+    collapse::twin_half_mass_radius_at_half_the_free_fall_time
+
+test result: FAILED. 2 passed; 4 failed; 0 ignored; 0 measured; 600 filtered out; finished in 3.08s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

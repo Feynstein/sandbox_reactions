@@ -34,25 +34,24 @@ sr-engine: `state` (§2.2) · `grav` (§1.4) · `hydro` (§2.3) · `heat` (§2.4
 `ledger` (§2.9) · `headless`, `bench`, `calibrate` (§3). sr-physics: `units`, `registry`, `eos`, `rates`, `time` (§1.8),
 `reference`, `observe`.
 
-Built through M0-T26 (2026-10-11):
-| Module | File | Built by |
-|---|---|---|
-| `gpu` — adapter choice, the device | `crates/sr-engine/src/gpu.rs` | M0-T2, M0-T23 (timestamps where offered) |
-| `state` — the cell state, the side fields, the booking layout | `crates/sr-engine/src/state.rs` | M0-T3, M0-T18 |
-| `step` — the pass slots, the dispatch lists, the EOS on the GPU, the cost per step | `crates/sr-engine/src/step/mod.rs`, `shaders/floors.wgsl`, `shaders/eos.wgsl` | M0-T3, M0-T19, M0-T23 |
-| `step::dt` — P1, P9's Δt and the non-finite guard | `crates/sr-engine/src/step/dt.rs`, `shaders/reduce.wgsl` | M0-T20, M0-D18 |
-| `step::boxfit` — the active box (the contract's `boxfit`) | `crates/sr-engine/src/step/boxfit.rs`, `shaders/reduce.wgsl` | M0-T21 |
-| `step::latch` — a frame of steps, the latch (the contract's `latch`) | `crates/sr-engine/src/step/latch.rs`, `shaders/latch.wgsl` | M0-T22, M0-T23, M0-T26 |
-| `scene` — scene files | `crates/sr-engine/src/scene.rs` | M0-T25 |
-| `dump` — state dumps | `crates/sr-engine/src/dump.rs` | M0-T26 |
-| `headless` | `crates/sr-engine/src/headless.rs` | M0-T4, M0-T20, M0-T23, M0-T25, M0-T26, M0-T82 (frames) |
-| `render` — the blackbody table, the cell image, the glow (§ Rendering) | `crates/sr-engine/src/render.rs`, `shaders/render.wgsl`, `shaders/glow.wgsl` | M0-T79, M0-T80, M0-T81 |
-| sr-physics `units`, `registry`, `eos`, `time` | `crates/sr-physics/src/*.rs` | M0-T10–M0-T12, M0-T24 |
+| Module | File |
+|---|---|
+| `gpu` — adapter choice, the device | `crates/sr-engine/src/gpu.rs` |
+| `state` — the cell state, the side fields, the booking layout | `crates/sr-engine/src/state.rs` |
+| `step` — the pass slots, the dispatch lists, the EOS on the GPU, P8, the cost per step | `crates/sr-engine/src/step/mod.rs`, `shaders/floors.wgsl`, `shaders/eos.wgsl` |
+| `step::dt` · `step::boxfit` — P1, P9's Δt, the non-finite guard · the active box | `step/dt.rs`, `step/boxfit.rs`, `shaders/reduce.wgsl` |
+| `step::latch` — a frame of steps, the latch | `step/latch.rs`, `shaders/latch.wgsl` |
+| `step::edit` — P0, the player's tools | `step/edit.rs`, `shaders/edit.wgsl` |
+| `step::fft` · `step::grav` — P2 | `step/fft.rs`, `step/grav.rs`, `shaders/fft.wgsl`, `shaders/grav.wgsl` |
+| `step::sinks` · `step::hydro` · `step::heat` · `step::react` · `step::nuheat` — P3 to P7 | the `.rs` of each in `step/`, `shaders/{sinks,hydro,heat,react,nuheat}.wgsl` |
+| `summary` — the block summary · `ledger` · `watch` — the observers' hand-over | `summary.rs` (`shaders/summary.wgsl`), `ledger.rs`, `watch.rs` |
+| `render` — the blackbody table, the cell image, the glow (§ Rendering) | `render.rs`, `shaders/render.wgsl`, `shaders/glow.wgsl` |
+| `scene` · `dump` · `headless` · `bench` · `calibrate` — files and commands | the `.rs` of each in `crates/sr-engine/src/` |
+| sr-physics `units`, `registry`, `eos`, `rates`, `time`, `reference`, `observe`, `calibration` | `crates/sr-physics/src/` |
 
 `boxfit` and `latch` sit under `step::` because both rewrite how a step's dispatches are sized; the contract names them as
-modules and the names are kept. Every other module lands with the lot the plan names for its pass, and fills the slot
-that is already there — no reordering. **No `Engine` type yet** (§3.1's API): today a caller drives `Step`'s methods
-directly (M0-T22's deviation); the app wires none of this until M0-T84.
+modules and the names are kept. **There is no `Engine` type** (§3.1's API): the app, headless and bench drive `Step`'s
+methods directly (M0-T22's deviation).
 
 ## One step — the pass order and the dispatch lists (§1.3.2)
 `step::Pass` is the contract's P0–P9 (`Pass::ORDER`; `Pass::label` gives "P0 edits" … "P9 reductions"). A `Step` holds one
@@ -65,19 +64,19 @@ otherwise the whole step is one compute pass, the same dispatches in the same or
 
 | Pass | Role (the contract's row has the formulas) | Dispatches today |
 |---|---|---|
-| P0 edits | the player's queued edits at the step boundary; the box re-fit; ledger entries (§1.12) | the box's `box_gate`, `box_cells`, `box_fit` (sized by the edit gate — zero when no edit flagged); the edit pass itself lands with its lot (§1.12) |
+| P0 edits | the player's queued edits at the step boundary; the box re-fit; ledger entries (§1.12) | when the step takes edits (`Step::with_edits`): `edit_gate`, `edit_sigma_before`, `edit_cells`, `edit_sigma_delta`, `edit_finish`; then the box's `box_gate`, `box_cells`, `box_fit` (sized by the edit gate — zero when no edit flagged) |
 | P1 Δt | the step's Δt is the reduction P9 made at the end of the step before (§2.3.3) | `dt_advance` |
-| P2 gravity | the potential by FFT convolution over the box, on a cadence; sinks' potentials added (§1.4) | when the step runs gravity (`Passes`): `grav_rows` (one workgroup a world row), `grav_columns` (fixed, the padded width), `conv_rows_inverse` (a workgroup a world row), `grav_gradient` (box tiles, indirect), and in a step that runs P3 a fifth, `grav_sinks` (box tiles, indirect: the sinks' potentials and pulls, M0-T52a) — every step, the cadence is not built |
+| P2 gravity | the potential by FFT convolution over the box, on a cadence; sinks' potentials added (§1.4) | when the step runs gravity (`Passes`): the pull's four, g of all but the held cells (§1.4.2 [M0-D149]) — `grav_rows_pull`, `grav_columns`, `grav_rows_inverse`, `grav_gradient_pull` — then φ's: `grav_rows`, `grav_columns`, `grav_rows_inverse`, `grav_gradient`; in a step that runs P3 a ninth, `grav_sinks` (box tiles, indirect: the sinks' potentials and pulls, M0-T52a); with edits, their potential-energy chain (`grav_rows_edit` … `grav_edit_after`, §2.9 [M0-D109]) — every step, the cadence is not built |
 | P3 sinks | formation and accretion, then the sinks' kick-drift (§2.6) | when the step runs sinks (`Step::with_sinks`; headless builds it from the scene's `sinks` switch, M0-D47): `sink_candidates` (box tiles, indirect), `sink_update` (fixed, one workgroup), `sink_pull` (box tiles, indirect), `sink_kick_drift` (fixed, one workgroup), `sink_pull` again (box tiles, indirect) and `sink_kick_merge` (fixed, one workgroup) — the motion of §0.5 [M0-V7], M0-D46; `sink_latch` last (fixed, one invocation — built once the step's latch exists, a formation sets the flag there) |
-| P4 hydro | the flux scheme with the gravity source, the radiation force and the edge ghosts (§2.3, §2.8) | when the step runs hydro (`Passes`): `hydro_update` (box tiles, indirect: one workgroup an 8 × 8 tile, predicted faces exchanged in workgroup memory; binds WebGPU's 8 storage buffers), `hydro_edges` (fixed, one invocation a boundary face; binds 7), `hydro_commit` (box tiles, indirect) |
-| P5 heat | flux-limited diffusion; radiated energy counted; the flux kept for the next step's P4 (§2.4) | when the step runs heat (`Step::with_heat`): `heat_cells` (box tiles, indirect), `heat_law` (box tiles), `heat_open` (fixed, one invocation — the latch reaches the chain through it), `heat_round` × `SLOTS` (chained: each sized by a word the round before wrote, so a converged step's later rounds have no workgroups; a step records only the first `Step::heat_rounds` of them), `heat_close` (box tiles), `heat_sum` (fixed, one workgroup), `heat_apply` (box tiles); around them `latch_hold` before P0 and `heat_park`, `latch_carry` after the rounds (fixed, one invocation each — a step still in its rounds is carried into the next submission, M0-T121) |
+| P4 hydro | the flux scheme with the gravity source, the radiation force and the edge ghosts (§2.3, §2.8) | when the step runs hydro (`Passes`): with P2, `hydro_update_mid`, `hydro_mid` and P2's chains again at the half step (§1.4.2 [M0-D183]); `hydro_update` (box tiles, indirect: one workgroup an 8 × 8 tile, predicted faces exchanged in workgroup memory; binds WebGPU's 8 storage buffers), `hydro_edges` (fixed, one invocation a boundary face; binds 7), `hydro_net`, `hydro_push_sum`, `hydro_commit` (box tiles, indirect), `hydro_settle` — the momentum net the update left, summed and given back (§1.4.2 [M0-D194], [M0-D212], §2.4.4 [M0-D184]) |
+| P5 heat | flux-limited diffusion; radiated energy counted; the flux kept for the next step's P4 (§2.4) | when the step runs heat (`Step::with_heat`): `heat_cells` (box tiles, indirect), `heat_law` (box tiles), `heat_open` (fixed, one invocation — the latch reaches the chain through it), `heat_round` × `SLOTS` (chained: each sized by a word the round before wrote, so a converged step's later rounds have no workgroups; a step records only the first `Step::heat_rounds` of them), `heat_close`, `heat_limit` (box tiles), `heat_sum` (fixed, one workgroup), `heat_apply` (box tiles); around them `latch_hold` before P0 and `heat_park`, `latch_carry` after the rounds (fixed, one invocation each — a step still in its rounds is carried into the next submission, M0-T121) |
 | P6 reactions | every enabled registry record and neutrino cooling, sub-cycled per cell; the latch flag (§2.5, §1.8.5) | when the step runs reactions (`Step::with_reactions`): `react_begin` (fixed, one invocation), `react_cells` (box tiles, indirect), `react_latch` (fixed, one invocation — built once the step's latch exists; the test hook `set_latch_hook` sets the flag there too) |
 | P7 neutrino heating | the neutrino share deposited through a kernel (§2.5.4) | when the step runs neutrino heating (`Step::with_neutrino_heating`; headless builds it with `reactions` and `neutrinos` both on, S_ν being P6's, M0-D47): `nu_tiles` (box tiles, indirect), `nu_gate` (fixed, one workgroup — the sum of S_ν over the tiles opens or closes the chain), then chained on it: `conv_rows`, `nu_columns`, `conv_rows_inverse` (a workgroup a world row, a column, a world row), `nu_deposit` (box tiles), `nu_share` (one workgroup), `nu_apply` (box tiles); `nu_close` last (fixed, one invocation) — zero chained dispatches when ΣS_ν = 0 |
-| P8 floors | vacuum reset, temperature floor, species renormalised; ledger floor terms (§2.7) | `floor_cells`, then `renormalise_species` (both box-sized) |
+| P8 floors | vacuum reset, temperature floor, species renormalised; ledger floor terms (§2.7) | `floor_cells`, then `renormalise_species` (both box-sized; the held core's hold runs in them, §2.7 [M0-TG2]) |
 | P9 reductions | the next Δt, the non-finite guard, the per-cell frame accumulators (§2.3.3, §3.3, §1.9.1) | `dt_cells` (box-sized), `dt_partials`; `guard_scan`, `guard_stamp` on the guard's steps; the re-fit `box_cells`, `box_fit` on the re-fit's steps; under a frame, or on a step with P5, `latch_check` last |
 
-- **Before step 0**: the box is fit to the initial state, then P9's Δt reduction runs over it, recorded once as a compute
-  pass labelled "P9 reductions (initial state)" — so step 0 runs on the initial state's Δt and step n on the value P9
+- **Before step 0**: the box is fit to the initial state, P8's hold runs on it (`hold_cells`), then P2 and P9's Δt
+  reduction, recorded once as a compute pass labelled "P9 reductions (initial state)" — so step 0 runs on the initial state's Δt and step n on the value P9
   made at the end of step n − 1 (§1.3.2 P1).
 - **On a schedule, after P9**: the non-finite guard on step indices that `dt::GUARD_EVERY` divides (§1.3.2 P9, §3.3's
   exit 5 — the first NaN or Inf by step, cell and channel, read from the bits, never a float comparison; P8 leaves a cell
@@ -119,7 +118,7 @@ Beside the state, never part of it (`state.rs`):
   each, with the one pass that writes it (`Term::writer`) and whether the block summary sums it as an accumulator. The
   state-derived ledger terms (grid mass, kinetic, thermal, cold, W, the sinks) are not here: they come from the state and
   the block summary. `BOOK_GROUPS` tiles `TERMS` in order into one buffer per writer pass, so a pass binds only its own
-  (P0 binds two: the tools' mass and energy); a compile-time assertion holds the tiling, the one writer per buffer and the
+  (P0 binds two: the tools' mass and energy; P8 two likewise); a compile-time assertion holds the tiling, the one writer per buffer and the
   largest world inside WebGPU's default binding size.
 
 ```
@@ -131,7 +130,10 @@ Beside the state, never part of it (`state.rs`):
  booking.heat               P5      one per cell          radiated (accumulator)
  booking.reactions          P6      one per cell          nuclear.<each group> · neutrino_lost (accumulators)
  booking.neutrino_heating   P7      one per cell          neutrino_deposited (accumulator)
- booking.floors             P8      one per cell          mass.vacuum_reset · energy.floor_added
+ booking.floors             P8      one per cell          mass.vacuum_reset · energy.floor_added · held.mom_x · mom_y
+ booking.held               P4      one per cell          held.spared.mom_x · mom_y
+ booking.edit_potential     P2      one per cell          energy.edit_potential
+ booking.vacuum_reset_mom   P8      one per cell          vacuum_reset.mom_x · mom_y
 ```
 (`TERMS` is the list; §2.9's `nuclear_released` is the sum of the nuclear groups.)
 - **A slot has one writer invocation per dispatch**, which adds its value to it — a read-modify-write of its own slot,
@@ -140,8 +142,7 @@ Beside the state, never part of it (`state.rs`):
 - **Summed in f64 in one order**: `Booking::readback`, then `book_totals` — term by term, row by row (`Domain::rows`: a
   world row each for cells, a side each for faces), slot by slot — so the same planes give the same bits. The ledger
   (§2.9, its lot) and the block summary (§1.9.1) read the totals; nothing in the step reads them back.
-- `Booking::clear` empties every term (the ledger restarts, §2.9's Clear world). Today P8 is the only pass that books
-  (`vacuum_reset`, `floor_added`, M0-T19); the other writers land with their passes.
+- `Booking::clear` empties every term (the ledger restarts, §2.9's Clear world).
 
 ## The active box (§1.3.3, `step::boxfit`)
 The bounding box of non-vacuum cells, grown, rounded out and clamped to the world as §1.3.3 says — empty when no cell is
@@ -151,15 +152,15 @@ non-vacuum. Built on the GPU and never read back to size a dispatch:
   order and writes three things — **the box record** (x0, y0, w, h, the FFT size per axis, the step it was fit on, and
   whether it fits; bound as a uniform, `BoxFit::active`), **the indirect sizes** of every box-sized dispatch
   (`BoxFit::args`: 8 × 8 tiles at `ARGS_TILES`, 256-cell workgroups at `ARGS_CELLS`) and **the FFT size per axis**
-  gravity's lot will read (§1.3.3's rule).
+  gravity reads (§1.3.3's rule).
 - **When**: before step 0, after P9 on `REFIT_EVERY`'s steps, and in P0 when an edit lands outside the box — P0's edit
   pass sets `BoxFit::edit_flag`'s word (`atomicOr`), `box_gate` turns it into the scan's and the fit's sizes (zero when
   unset), and `box_fit` clears it.
-- **Inside the box**: P8's two dispatches and `dt_cells` today; every later pass runs inside it too (plus its ghost
+- **Inside the box**: every pass runs inside it (plus its ghost
   cells). Outside it cells are vacuum and static — never floored, never reduced. The re-fit's scan and the guard read the
   whole world. An empty box gives zero-sized dispatches and Δt = the largest f32 (M0-T21's default).
 - **`BoxMode::WholeWorld`** holds the box at the world: the switch tests use to compare the two (G-BOX's conservation
-  half lands with M0-T39). `Step::read_box` reads the record for tests and headless only.
+  half is the `box` scope's conservation cases, M0-T39). `Step::read_box` reads the record for tests and headless only.
 
 ## A frame and the latch (§1.8.3, §1.8.5, §1.8.7, `step::latch`)
 - **A frame** is `Step::encode_frame(&FramePlan { steps, slow_down }, encoder)`: N steps in one encoder, one submission,
@@ -189,9 +190,9 @@ non-vacuum. Built on the GPU and never read back to size a dispatch:
   summary all read that clock.
 - **Frames or bare steps, not both**: after a stopped frame the CPU's step count runs ahead of the GPU's, so a run uses
   one or the other (M0-T22). Headless runs bare steps (`Step::run`) today.
-- **Proof today**: the `latch` scope grades the mechanism on a test hook (`set_latch_hook`, a box-sized probe). **G-LATCH
-  is NOT PROVEN (synthetic)** — its contract scenario (the Massive preset from an iron-core dump, §5.3) arrives with
-  M0-T111; until then no page or verdict calls the latch's collapse catch proven.
+- **Proof**: the `latch` scope grades the mechanism on a test hook (`set_latch_hook`, a box-sized probe) and, since M0-T111,
+  G-LATCH's contract scenario (§5.3) — the Massive preset from an iron-core dump (`time_control.md` § The bench and the
+  frame budget).
 
 ## The files — scene, dump, summary (§2.12; tests and headless runs only, never a save format, §2.13)
 | File | Schema | Code | Written · read by |
@@ -205,9 +206,9 @@ non-vacuum. Built on the GPU and never read back to size a dispatch:
   keys only, through `Physics::with` (the shipped file's bounds); a scene with overrides never writes calibration
   (`Scene::writes_calibration`). An object's `x`, `y` are points in cell units, cells sampled at their centres; objects add
   where they overlap; a `--world` resize keeps them about the world's centre; an object off the world is an `SR-WARN`
-  (M0-T25's defaults, `milestones/m0/tasks/M0-T25.md`). Presets are scenes too (`Scene::preset`; every preset is the
-  Sun-like disk until M0-T74). The scene's edge and switches are recorded in the summary; the edge mode is P4's since M0-T35
-  (`Step::set_edge_mode`), the `gravity` and `hydro` switches build P2 and P4, the others wait for their passes (M0-T37).
+  (M0-T25's defaults, `milestones/m0/tasks/M0-T25.md`). Presets are scenes too (`Scene::preset`: the three clouds, `sun`,
+  `massive`, `giant`). The scene's edge and switches are recorded in the summary; the edge mode is P4's since M0-T35
+  (`Step::set_edge_mode`), the switches build their passes (`running.md` § The binary).
 - **Dump.** The magic, a little-endian u32 header length, the JSON header, then §2.2's channels as little-endian f32
   planes in §2.2's order, row-major — the state's canonical form, so `load_dump` → `dump_state` is bit for bit. The
   header's `step` is the steps run since the scene (the next step's index); `resume` carries what no cell holds and a
@@ -221,7 +222,7 @@ non-vacuum. Built on the GPU and never read back to size a dispatch:
   §2.6 allows. serde_json parses floats best-effort, so `sim_time` is re-read from its own token (M0-T26).
 - **Summary.** Every §2.12.2 key, filled as the blocks that compute it land: today `tool`, `git`, `adapter`, `scene`,
   `world` {width, height, edge}, `steps`, `wall_s` and `until` (`steps:N`); `sim_time` is the Δt record's clock at
-  the run's end (a dump's start included), as the final dump and the DONE line write it (M0-D21); `ledger` (M0-T57), `events`, `objects` and `until` (M0-T60) are filled by the observers (`docs/agent/readouts.md`), with `DIR/events.jsonl` beside; `mass_suns`, `predicted_ending`, `ending` and `age_years` are left out of an object until M0-T69, M0-T72 and M0-T73.
+  the run's end (a dump's start included), as the final dump and the DONE line write it (M0-D21); `ledger` (M0-T57), `events`, `objects` and `until` (M0-T60) are filled by the observers (`docs/agent/readouts.md`), with `DIR/events.jsonl` beside; an object's `mass_suns`, `predicted_ending`, `ending` and `age_years` come from the embedded calibration (M0-D103).
   `timing` holds {per_pass_ms, step_ms_mean, source} — `source` added beyond §2.12.2's object by M0-T23 (additive; a PLAN
   task may fold it in).
 
@@ -241,8 +242,8 @@ non-vacuum. Built on the GPU and never read back to size a dispatch:
   engine's business; upload, readback and dumps go through the canonical form only.
 - **The frame loop** (`sr_physics::time`, pure logic, §1.8) decides how many steps a frame runs; the step never learns why.
 - **Headless** (`sr_engine::headless`, §3.3) runs the same `Step` with no surface: a scene (or a dump) in, `summary.json`
-  and dumps out (§2.12). The desktop and web entries will run it inside eframe's frame loop (M0-T84). Nothing in the step
-  differs between them.
+  and dumps out (§2.12). The desktop and web entries run it inside eframe's frame loop (`desktop.rs` `mod sim`). Nothing in
+  the step differs between them.
 - **The web entry** is the same `SandboxApp` as the desktop (§3.5); only the runner, the canvas and the readiness signal
   differ (`web.rs`, `srState`).
 
@@ -251,7 +252,7 @@ The picture of the world is a W × H RGBA8 **cell image** — one texel per cell
 by a compute pass from the state, never from a copy of it on the CPU. `Renderer::new` is built once for a world (the state,
 the previous state, the EOS tables, §1.10.2's eight temperature anchors, the species colours); `render(view, alpha, target,
 encoder)` records the passes into the caller's encoder and `target` (a storage texture of the world's size, `IMAGE_FORMAT`).
-The quad that draws the texture to the window at an integer scale is the app's (M0-T84), not this page's yet.
+The app draws that texture to the window at an integer scale (`desktop.rs`), with a 1-px line at the world's edge (§0.5 [M0-D251]).
 - **The four views** (`View`: Glow, Heat, Element, Density) are one entry point and a `view` word. Glow is the default and the
   only one with the glow passes; Heat and Density are the §4.11 sequential maps over log₁₀ T_K and log₁₀ Σ; Element blends
   the species colours (§1.5) by mass fraction. Maps interpolate in linear RGB. A cell below Σ_vac is bg.space in every view
@@ -270,6 +271,7 @@ The quad that draws the texture to the window at an integer scale is the app's (
   pass to a half-resolution texture, a horizontal and a vertical Gaussian blur, a composite that upsamples and adds into
   `target`. The other views write straight into `target`. Numbers: §1.11, §4.11. The bright pass keeps a cell whose brightest
   channel is above 0.8 (§0.5 [M0-D112]), so every cell hotter than ~3,400 K blooms, the table's end colour and matter past the table included.
+  At a supernova the composite also adds a ring of white light that grows from its object for about a second (§1.11 [M0-D290]; `Renderer::set_ring`, `ring_at`).
 - **Fit to view** (M0-T127a, §1.11 [M0-R12]): `Renderer::fit_range(queue, view)` runs `extent_bins` (render.wgsl) once — the current state's
   cells with Σ ≥ Σ_vac into 1,024 bins by atomics, of log₁₀ T_K over 1–10 (Heat) or log₁₀ Σ over −6–4 (Density), a cell past the span in
   its end bin — and reads the bins back once, waited for; `extent_from_bins` gives L (the 0.5th percentile's bin, lower edge), H (the highest
@@ -289,7 +291,8 @@ The quad that draws the texture to the window at an integer scale is the app's (
   the step in its name, byte for byte the image of the dump of that step. A run with frames needs a calibration (exit 6).
 - **What is proven** (testing.md: `blackbody`, `views`, `glow`, `frames`): the table against external anchors, the views
   against a CPU formula written from the contract, the glow against a CPU model of its passes, the frames against the dumps.
-  All on synthetic worlds — a real star's image and the bloom's cost at the world's size are NOT PROVEN.
+  The scopes use synthetic worlds; real stars were seen in the walks (M0-TW). The bloom's cost at the world's size is not
+  measured.
 
 ## The observer boundary (§1.9, I2) — labels watch, never drive
 Everything that names or explains the star — blocks, objects, stages, events, the predicted ending, the readouts, the

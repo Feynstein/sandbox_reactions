@@ -1,0 +1,12 @@
+--- a/crates/sr-engine/shaders/glow.wgsl
++++ b/crates/sr-engine/shaders/glow.wgsl
+@@ -119,7 +119,8 @@
+     let halo = mix(top, bottom, t.y);
+     let base = textureLoad(full_in, p, 0).rgb;
+     var rgb = clamp(base + INTENSITY * halo, vec3<f32>(0.0), vec3<f32>(1.0));
+-    if (ring.peak > 0.0) {
++    // Planted: the ring is never drawn — its peak read with the wrong sign (M0-D290's plant).
++    if (ring.peak < 0.0) {
+         let d = length(vec2<f32>(p) + vec2<f32>(0.5) - ring.centre) - ring.radius;
+         rgb = clamp(rgb + vec3<f32>(ring.peak * exp(-d * d / (2.0 * ring.width * ring.width))), vec3<f32>(0.0), vec3<f32>(1.0));
+     }

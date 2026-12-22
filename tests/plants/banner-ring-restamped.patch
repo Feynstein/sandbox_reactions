@@ -1,0 +1,12 @@
+--- a/crates/sr-app/src/ui/banner.rs
++++ b/crates/sr-app/src/ui/banner.rs
+@@ -193,7 +193,8 @@
+     /// ring started there would end before it was drawn). A later supernova replaces it; a Clear removes it.
+     pub fn ring(&mut self, now: f64) -> Option<([f64; 2], f64)> {
+         let (centre, start) = self.ring.as_mut()?;
+-        Some((*centre, *start.get_or_insert(now)))
++        // Planted: the start restamped by every frame, as a start read at read-back trails it (the ring never ages, M0-D290's plant).
++        Some((*centre, *start.insert(now)))
+     }
+ 
+     /// Books a supernova's light ring at `centre`, its start left to the next frame (`ring`).

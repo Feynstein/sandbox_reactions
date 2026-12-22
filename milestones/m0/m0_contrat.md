@@ -1912,7 +1912,8 @@ access date; "my arithmetic" and "opinion" keep the research reports' meaning.
     disk's rim (Σg/Π ≈ 27, its scale height far under a cell) off the vacuum's cap on its slope: 652 of floor on the twin,
     645 on the GPU, against G-REST's 10; Σ·(Π_ghost/Π)^⅔ kept the disk and left the dab 582. The lead at
     M0-D274, 2026-12-17: «Balance the held wall (Recommended)»; at M0-D279, 2026-12-17: the rim ≤ 4 sb, «≤ 4 sb, print ring
-    (Recommended)», and the energy created ≤ 123, «≤ 123 created (Recommended)», for the pick's «rim ≤ 2 sandbox units» and
+    (Recommended)» ([M0-D288] the ring's hottest ≤ 10 sb in its place, §0.5 [M0-D288]), and the energy created ≤ 123, «≤ 123
+    created (Recommended)», for the pick's «rim ≤ 2 sandbox units» and
     «within 1 % of radiated». The iron dab's wall cell (Σ 12 Fe; floor beside held 4,131 → 2,568) is a second mechanism,
     filed (M0-D280).
   - [M0-D280] §2.7 [M0-TG2]'s «A cell is held when Σ ≥ σ_hold and ε_th ≤ η_hold · ε_cold» for a free cell on a held
@@ -1937,6 +1938,187 @@ access date; "my arithmetic" and "opinion" keep the research reports' meaning.
     9.9999, at step 1 and put its rim at 6.2 sb, past [M0-D279]'s 4. The lead at M0-D280, 2026-12-17: «Hold thin cold
     layers (Recommended)»; the iron case's bound «≤ 4 sb, as the H dab (Recommended)» on the ring's hottest, and the
     block's floor ≤ 1 % of today's (≤ 23).
+  - [M0-D281] §1.6.2's N_Fe row (q −1.14 Q_H per unit mass converted, its heat taken whole) · **N_Fe draws its heat from ε_th
+    only down to the hold's band, ε_th = η_hold · ε_cold of the fractions after the conversion: the heat taken is
+    max(q ΔX_Fe, −max(ε_th' − η_hold ε_cold', 0)), ε_th' = E/Σ − ½|u|² − ε_cold'; the rest of the cost is neither taken nor
+    booked (`nuclear.N` books what was drawn, so §2.9's invariant holds); the mass converted is the closed form's as before, a
+    cell at or under the band draws nothing; with T pinned the heat is booked whole as before; the stop is the band itself (a
+    stop 10⁻³ under it moved nothing: the burning after N_Fe in the same pass leaves the cell ≈ 0.4 % over); the twin's
+    `React::burn`, react.wgsl's EXACT record (η_hold in ReactParams' last header word). `burn_cell` 20 → 22 cases (one iron
+    cell past the gate at T_floor and at twice the band, twin and GPU), the closed-form cases' heat oracle max(q ΔX_n Σ, −E);
+    plant `nfe-draws-past-band`** · measured by M0-D281 (linux-pc, the RTX 5090 and the twin, tasks/M0-D281.md): on M0-D275's
+    Repro (the Massive from build/m0-d237's s_21000) the centre no longer touches P8's floor — it sits at the band (ε_th/ε_cold
+    0.100, T 80–120) while it neutronizes; floor_added over 21,400–26,000 2.23 × 10⁷ → 6.70 × 10⁶ (30 %; 36 % on a second run,
+    R22), what is left P4's pump below the adiabat on the free iron cells beside the centre (their disk over m_ch_sb, not
+    held; react ≥ 0 on every floored dense cell, the twin's split), filed; `nuclear` over the window −1.52 × 10⁷ → −5.4 × 10⁵.
+    The collapse is shallower first: Σ_c at core_collapse + 120 378 against 665 — the core squeezes to Σ 492 (21,490), bounces
+    warm to Σ ≈ 380 for ~350 steps and collapses again to Σ 737 at 21,900 (X_n 0.66), held from 22,130 at T 85 (ε_th the band),
+    3–8 cells held to 26,000. The lead at M0-D275, 2026-12-20: «Stop N_Fe at hold band»; at M0-D281, 2026-12-20: «Accept,
+    stages decides», the floor bound read as N_Fe's share, «N_Fe's share, file a D», and burn_cell's closed-form oracle
+    amended, «I amend the oracle».
+  - [M0-D285] §2.3.4's «HLL fluxes with Davis wave speeds» and «species advected with the mass flux» · **Toro's HLLC: the
+    same Davis speeds S_L, S_R; the contact speed s* = (Π_R − Π_L + m_L u_L − m_R u_R)/(m_L − m_R), m_K = Σ_K(S_K − u_K); K = L
+    when s* ≥ 0, else R; F = F_K + S_K(U*_K − U_K), U*_K = m_K/(S_K − s*)·[1, s*, u_t,K, E_K/Σ_K + (s* − u_K)(s* + Π_K/m_K)]
+    (supersonic faces F_L or F_R as before); a species flux is F_Σ · X_K (F_Σ has s*'s sign, so X_K is its upwind side):
+    mass, species and energy cross a face together, side K's; on every face — free, the leave edge's (its clamp to outflow
+    as before) and the held wall's, where against the mirror s* = 0 and the normal-momentum flux is HLL's Π + Σu_n² + S·Σu_n
+    exactly (the wall's words stand); the twin's `Hydro::hll` and hydro.wgsl's `hll` (the name kept). `sod` 17 → 19 cases (a
+    composition contact at rest, twin and GPU), plant `hll-for-hllc`** · measured by M0-D284 (reports/contact_flux.md) and
+    M0-D285 (linux-pc, the RTX 5090 and the twin, tasks/M0-D285.md): under one Π, shell's contact (Σ 414, X_Fe 0.75, X_n 0.25 |
+    Σ 264, X_Fe 0.32, X_Si 0.68) stays a step — the twin's X, Π and u unchanged to the bit after 1000 steps, the GPU's within
+    1.7 × 10⁻⁵, 3.9 × 10⁻⁶, 4.7 × 10⁻⁷ c; HLL moved mass and energy across it while the species stayed and floored it alone
+    (0.6–2.7 % of Π, 1 % c; M0-D282's mechanism); the Massive's life reaches iron_core (19,784) and collapses at 20,640; on
+    M0-D275's Repro floor_added 21,100–21,600 2.75 × 10⁶ → 1.0 × 10⁵, 22,400–26,000 1.38 × 10⁶ → 5.47 × 10⁶ (M0-D286). held_core
+    reads 29/4 on the build — disk_m900's floor 4.05 → 942 (bound 10), the walk's dab rim at d 9 2.43 → 6.86 sb (bound 4), twin
+    and GPU alike, the held wall on HLL alone leaving 928: the free faces beside the held core, handed to M0-D286. The lead at
+    M0-D284, 2026-12-20: «HLLC, filed as a D (Recommended)»; at M0-D285: «Close, hand to D286 (Recommended)».
+  - [M0-D286] §0.5 [M0-D68]'s «D + c, or a gain, is shared by w_i = Σ_i/(Σ_i + Σ_j)» · **a gain is shared by Σ as before; what
+    is left of a cost after the relative motion (D + c < 0) is shared by the two cells' heat above their floors at the step's
+    start, A = Σ(ε_th − T_floor/μ) ≥ 0, w_i = A_i/(A_i + A_j), by Σ when both are 0; the twin's `face_work` (its cells' A
+    computed once a step) and hydro.wgsl's `face_work` with `heat_at`; scope `face_work` (3 twin cases), plant
+    `face-work-mass-share`** · measured by M0-D286 (linux-pc, the RTX 5090 and the twin, reports/face_work_share.md): on HLLC's
+    trajectory the dense cold free cells beside the held core paid a D share 10–40× the heat they held, and the cost alone made
+    the in-tree disk_m900's floor (942; dropped, −0.95); by heat the Repro's floor_added 21,100–26,000 7.52 × 10⁶ → 4.43 × 10⁶,
+    the life's from s_20000 20,100–25,600 1.12 × 10⁷ → 1.80 × 10⁶, disk_m900 942 → 184, the energy invariant within 4 × 10⁻⁶
+    |W| as before, jeans GO (J × 1.0000 — the relative motion paying first, §0.5 [M0-D68]'s objection to heat shares does not
+    return); cap (¼ of A per face) 66 % and 49 %, the relative motion's whole kinetic energy 40 % and 54 % (its collapse 1,300
+    steps later), one-sided shares 2–5× the floor, Σu·g (no D) +24.7 |W| over 5,000 steps. held_core stays 29/4: disk_m900 184
+    (bound 10) and the dab's rim at d 9 6.62 sb (bound 4, not this term — 5.7–6.9 under every form), handed to M0-D287 and
+    M0-D288. The lead at M0-D286, 2026-12-21: «Heat share + 2 Ds (Recommended)».
+  - [M0-D287] §2.3.4's «HLLC fluxes» [M0-D285] and §0.5 [M0-D286]'s heat share, on the faces beside a held core · **a face is
+    «near» when it is between two free cells and either has a held face-neighbour (four-neighbour: x ± 1, y ± 1); a near face
+    whose normal velocities converge (u_n,L > u_n,R, the predicted face states, no threshold) takes HLL — mass, momentum and
+    energy (S_R F_L − S_L F_R + S_L S_R (U_R − U_L))/(S_R − S_L), the species F_Σ · X of the upwind side — and any other face
+    HLLC as before; a near face's cost rest (D + c < 0) is shared by Σ, w_i = Σ_i/(Σ_i + Σ_j), every other face's by heat as
+    §0.5 [M0-D286]; the held wall's flux and the leave edge's unchanged; the twin's `beside` / `hll(…, near)` /
+    `face_work(…, near)` and hydro.wgsl's `beside_held` / `hll(…, near)` / `face_work(…, near)`; scope `face_work` 3 → 5 twin
+    cases, plants `near-hll-off`, `near-share-heat` (in `face_work` and `held_core`)** · measured by M0-D287 (linux-pc, the RTX
+    5090 and the twin, reports/resting_disk_face_work.md): on disk_m900 the ring of free cells beside the held core stood at
+    HLLC's stagnation (q ≈ 0) while the predictor's half kick claimed ½Δt(p_l + p_h)Δφ — Σ Δt q Δφ −72 against +8.90 × 10⁴ over
+    the run, a cost on the worst faces in 9,000 of 9,000 steps, the heat share landing it on the thin corner cells P8 refilled;
+    shares alone fixed it only by dropping §0.5 [M0-D68]'s relative motion (jeans J 0.865). On the build disk_m900 4.07 (twin)
+    / 4.05 (GPU, which went non-finite at step 1,920 before), disk_m1800 −6.2 × 10⁻⁴; the Repro's floor_added 21,100–26,000
+    4.43 × 10⁶ → 2.99 × 10⁶, the life's from s_20000 20,100–25,600 1.80 × 10⁶ → 3.10 × 10⁶ (the sum 98 %), the energy
+    invariant within 2.3 × 10⁻⁶ |W|; jeans and sod bit for bit (no held core); HLL everywhere brought M0-D282's contact floor
+    back (Repro 138–175 %). held_core 31/2: the dab's rim at d 9 6.41 sb (bound 4), M0-D288's. The lead at M0-D287,
+    2026-12-21: «Near-core HLL + Σ (Recommended)».
+  - [M0-D288] §0.5 [M0-D279]'s dab bound «the rim ≤ 4 sb» (the rim d 7–9 on the +x axis at step 305) · **held_core's two
+    walk's-dab cases (twin and GPU) grade the ring's hottest gas cell, 6.5 ≤ d < 9.5 and Σ ≥ Σ_vac, at step 305 ≤ 10 sb; the
+    rim d 7–9 is printed; the energy bounds (floor_added and created ≤ 123) and the iron dab's ring ≤ 4 sb unchanged; no
+    physics changed** · measured by M0-D288 (linux-pc, the twin and the RTX 5090, reports/dab_rim_envelope.md): d 9 is the
+    base of the fallback's shock-heated envelope — the gas the painted edge threw out (u +10 at step 25) falls back and stops
+    at d 10 (u −5.45 → +0.35 over steps 121–195), P4 heating it +22.7 over steps 50–305 (HLL +0.08) and P5 carrying 8.8 of
+    it into d 9 (HLL 0.7); P6 and P8 nothing, floor_added −1.72, created −1.02. HLL's diffusion had conducted that heat into
+    the layer below and kept the envelope's base at d 10; HLLC keeps the contact at d 8½. The ring holds less heat under the
+    tree than under HLL (U_th 1,297 against 1,476, ⟨T⟩_m 4.06 against 4.47, hottest 7.70 against 7.87); the axis's three
+    cells read where the base lands (HLL on every converging face passes at k 0, fails at k 0.01). HLL on every converging
+    face passes the dab and brings M0-D282's contact floor back at the collapse (the Repro's first 300 steps 2.30 × 10⁶
+    against 4.4 × 10³, 149 % over 21,100–26,000). Ring's hottest: 7.696 (twin and GPU), HLL 7.874, 19.7 before M0-D279,
+    19.2 / 19.3 with plant `held-wall-unbalanced`. The lead at M0-D288, 2026-12-21: «Ring's hottest ≤ 10 sb (Recommended)».
+  - [M0-D290] §1.11's Glow bullet, «hot matter glows and a supernova flashes» on the bloom alone · **a supernova's light ring:
+    the Glow view's composite adds white light peak · exp(−(d − r)² / 2w²) to each channel, d the cell centre's distance from
+    the ring's centre, clamped to 1, after the bloom; started by each object's first `supernova` event (the slow-down's
+    booking, `banner::Frames`, whatever the slow-down setting) at that object's centre c (the Tracker's), on the wall clock
+    from the first frame drawn after the event is read back; with u = age / 1.2 s: r = 160 cells · (1 − (1 − u)²), w = 3 + 3u
+    cells, peak = min(1, 2(1 − u)) — none before and from u = 1 on. Drawn in the world's image, so through the zoom; the Glow
+    view only (the other views, the Glow cell image and headless frames byte for byte as before; none set, the glow byte for
+    byte). Wall time, not sim time: a pause, the rung and the ×0.1 slow-down neither stop nor slow it; a second supernova
+    replaces it, started anew at its own centre; a Clear removes it. render.rs `Ring`, `ring_at`, `RING_*`,
+    `Renderer::set_ring`; glow.wgsl `ring`; scopes `glow` (3 cases), `blackbody` (1), `ui_banner` (2); plants
+    `glow-ring-off`, `banner-ring-restamped`** · measured by M0-D276 (linux-pc, RTX 5090, tasks/M0-D276.md): every star cell
+    is at 10⁵–10¹² K, so the Glow image follows Σ alone and a supernova, which raises T, changes neither brightness nor colour;
+    the world's light flat across the event (Massive 8,954.5 → 8,956.0). By M0-D290 (linux-pc, RTX 5090, the window under a
+    private Xvfb): the ring seen beyond both stars, the Massive r 12–40 → 40–80 → 80–120 → 120–170 at +0.0 / 0.19 / 0.41 /
+    0.61 s, fading by +1.0 s, gone at +1.18 s; the Giant's past its disc (tasks/M0-D290.md). A start read at the read-back's
+    time trailed by the frame before it — seconds while a capture's forced 256-step chunks ran — and ended the ring undrawn:
+    the start is the drawing frame's. The lead at M0-D276, 2026-12-21: «Light ring (Recommended)» — «A ring of light drawn over
+    the Glow image, expanding from the collapsed core for about 1 s of wall time, keyed to the supernova event.»
+  - [M0-D277] §1.12's «inside the brush disk …, each frame the button is held adds» — the Brush, and the Eraser, Heat and
+    Cool, which share the disk — read as one disk a frame at the pointer · **while the button is held, each frame's tool
+    covers its path: the cells within the radius r of the segment from the press's last landed cell to this frame's (a
+    capsule; the distance d of [M0-D270]'s fade read from that segment); a press's first frame, a tap ([M0-D250]) and a still
+    pointer a disk as before, bit for bit; a refused frame's path joins the next frame's; a release, or the pointer leaving
+    the world, ends the press. The frame's share ([M0-D262]) is spread over the swept cells, never multiplied: a Paint, a Heat
+    or a Cool stands for share × s, s = Σ_disk w / Σ_capsule w over the unclipped shapes, w the cell's fade e for a Paint and 1
+    for Heat and Cool — so a Paint stroke's total ΔΣ is the still press's and the paint per real second held is unchanged;
+    the Eraser takes the whole capsule. A script's `paint` stays one still disk a cell. `Step::queue_stroke(queue, edit,
+    from, share)` (record words 6, 7: the stroke's start, its own cell for `queue_held`), `edit::stroke_spread`, edit.wgsl
+    `swept_d2`; `left::Hold::stroke_from` / `landed`, desktop.rs `Sim::stroke`. `edits` 25 → 28 cases, `ui_tools` 20 → 21;
+    plants `edit-stroke-disk-only`, `tools-stroke-from-pointer`** · measured at M0-TW's walk 4 (reports/walk4.md TW4-W5;
+    linux-pc, RTX 5090, paused at 120 fps, hydrogen, size 8, xdotool): 365 px/s a continuous band, 1,806 px/s 22 discs in 16
+    runs with 3–15 px gaps, 3,302 px/s 12 isolated discs — at 60 fps a radius-8 stroke broke above ≈ 1,000 px/s. By M0-D277
+    (linux-pc, RTX 5090): a two-frame radius-8 stroke 60 cells apart swept 1,160 cells, none unpainted, s = 0.154, its swept
+    frame's paint 3.062567 against the still press's 3.062567; a still press's planes and booking the same bits before and
+    after the change (fingerprint 1c9411bece61162a). The lead at M0-TW, 2026-12-16: «Join the discs in M0 (Recommended)» —
+    «A small D: each frame paints along the segment from last frame's cell to this one (a contract line for §1.12's «each
+    frame»). Walk 5 checks a fast flick.»
+  - [M0-D278] §4.2's `legend.cursor` «with the inspector's temperature … or density; none over vacuum, outside the world or in
+    the Element view», read on the cell's own reply inside a sink's accretion radius · **no cursor mark and no label where the
+    inspector reads `inspect.black_hole` (§0.5 [M0-D267]: a cell whose centre is within a sink's accretion radius, the sinks
+    of the last frame read back), whatever the cell's gas reads; every other cell as before. One test for both: legend.rs
+    `cursor_reading` on ui::remnant `hole_at` over right.rs `Stars::holes`, desktop.rs `cursor_cell`. `ui_legend` 28 → 29
+    cases; plant `legend-cursor-in-hole`** · measured at M0-TW's walk 4 (reports/walk4.md TW4-W18; linux-pc, RTX 5090, the
+    Giant's black hole at z = 8): over its 8 gas cells the legend read «Cursor: 12,400–22,100 K» beside the inspector's
+    «Black hole · 13.8 Suns»; probe_1 the same at 13.2 million K beside «Black hole · 8.94 Suns». The lead at M0-TW,
+    2026-12-16: «No reading inside the hole (Recommended)» — «A small D: the legend shows no cursor mark where the inspector
+    shows the black hole, as it already does over vacuum.»
+  - [M0-D295] §0.5 [M0-D265]'s «else to no object, booked once as one more star's» (an unclaimed cut slowing the first time,
+    whenever it comes) · **a cut no object claims (no L_N < 0, no sink) is booked to no object as before, but sets ×0.1 and
+    shows `banner.iron_breakup` only when no earlier cut of the world was booked at all — after any star's own cut an
+    unclaimed one never slows; claimed cuts unchanged (an object no earlier cut booked still slows); a Clear starts the book
+    again; the latch, the core collapse and the supernova unchanged. Edge case, accepted: a second star whose first cut is
+    clamped by [M0-D281]'s band gets no iron slow-down. `IronCuts::book` (host only; `Feed::cut` and bench.rs's `Feed`
+    unchanged). `time_control` 26 → 27 cases (`an_unclaimed_cut_slows_only_as_the_worlds_first`; the sink-holder case's
+    unclaimed tail now asserts no slow); plant `slowdown-unclaimed-after-star`** · measured by M0-D291 (linux-pc, RTX 5090,
+    tasks/M0-D291.md): the Massive replayed from build/d285's s_19000 cut at 19,831 (L_N −1.05 × 10⁴ on id 1, fresh), 20,557,
+    23,168, 25,129 and 26,144; at 23,168 and 26,144 the flag came only from cells where N_Fe moved mass at [M0-D281]'s band and
+    drew no heat, so every L_N read 0, no sink stood, the cut was booked to no object and 23,168 slowed (walk 5: «iron is
+    breaking up in the core» on the neutron star at ×0.1, reports/walk5.md TW5-W13). By M0-D295 (the same replay, the fix
+    ported): both `fresh = false`, the cut steps unchanged. The lead at M0-D291, 2026-12-21: «Unclaimed slows first only
+    (Recommended)», shown as «In time.rs, IronCuts::book: a cut no object claims slows only when no earlier cut was booked at
+    all, so after a star's own cut an unclaimed one never slows. Host only: one case and a plant, plus a §0.5 line. Edge case:
+    a second star whose first cut is band-clamped gets no iron slow-down.»
+  - [M0-D296] §0.5 [M0-D287]'s «a near face's cost rest (D + c < 0) is shared by Σ, w_i = Σ_i/(Σ_i + Σ_j)» · **on a near face
+    a cost's rest R = −(D + c) is shared by Σ with each cell paying at most its cap k_i = A_i + max(½Δt·p_i·Δφ, 0) — its heat
+    above its floor at the step's start (§0.5 [M0-D286]'s A) plus what its own half-step momentum was credited on the face
+    — the overflow to the other: the low cell pays clamp(w·R, R − k_h, k_l) while R ≤ k_l + k_h, else k_l + w(R − k_l −
+    k_h), the high cell the rest of R; a gain and every face away from the core as before; the twin's `face_work(…, near)`
+    and hydro.wgsl's `face_work(…, near)`; scope `face_work` 5 → 6 twin cases (`the_wedged_cold_cell_beside_a_held_core_
+    keeps_its_heat` on M0-D292's measured face, `a_cost_beside_a_held_core_is_shared_by_mass_within_each_cells_heat`),
+    plant `near-share-mass` (new), `near-share-heat` and `face-work-mass-share` re-cut** · measured by M0-D292 (linux-pc,
+    the RTX 5090 and the twin, tasks/M0-D292.md): on [M0-D287]'s life a cold iron cell wedged between two held cells, its
+    momentum zeroed by the sticky walls, paid w ≈ 0.77 of what its infalling neighbours' half-step momenta were credited
+    (A 0 against their 2–3 × 10⁴), sat at T_floor in 19 of 26 dumps and took ~96 % of the world's floor rate. By M0-D296
+    (linux-pc, the RTX 5090 and the twin, tasks/M0-D296.md): the lead's pick at M0-D292, «Heat first, then mass», brought
+    the resting disk's thin ring cells back to the floor — disk_m900 87.9 twin / 89.3 GPU (bound 10; ¼ of A per face 88.2)
+    — so the lead took the capped Σ share at M0-D296: disk_m900 4.05 twin and GPU, held_core 33/0, sod 19/0, jeans 6/0; the
+    Repro crop's floor over 100 steps 1.96 × 10⁵ → 2.96 × 10³; the life from 23,700 to 28,400 1.46 × 10⁶ of floor against
+    4.55 × 10⁶, the wedged cell held warm (T 100–160), no cell beside the core at T_floor. The lead at M0-D292, 2026-12-21:
+    «Heat first, then mass (Recommended)»; at M0-D296, 2026-12-21: «Capped Σ share (Recommended)».
+  - [M0-D293] §0.5 [M0-D277]'s «from the press's last landed cell to this frame's», «a press's first frame, a tap ([M0-D250])
+    … a disk as before» and «a release … ends the press» · **a press covers its whole path, press point to release point: its
+    first frame sweeps from the cell the button went down on, the frame it comes up in from the last landed cell to the cell
+    it came up on, with that frame's share ([M0-D262]) — nothing when that is the last landed cell —, a press and its release
+    in one frame from the one to the other, share 1. A still press and a tap at one point as before, bit for bit; the Brush,
+    the Eraser, Heat and Cool alike; the pointer leaving the world still ends the press, and a press begun outside the world,
+    or come back into it, starts at its own cell. `left::Button::of` (the press and the release read from the pass's own
+    events), `left::Hold::stroke`, `left::Stroke`. `ui_tools` 21 → 25 cases; plants `tools-stroke-head-lost`,
+    `tools-stroke-tail-lost`, `tools-stroke-from-pointer` re-cut** · measured at M0-TW's walk 5 (reports/walk5.md TW5-W2;
+    linux-pc, RTX 5090, paused, hydrogen, size 8, xdotool): 720-px strokes with no pause at either end lost 20 px of their
+    head at 1,830 px/s and 72 px of it, 112 px of their tail, at 8,596 px/s, a 4-ms flick painted nothing; the same strokes
+    with a 50-ms pause at both ends painted whole. The lead at M0-TW, 2026-12-21: «Fix in M0 (Recommended)» — «A small D: the
+    first frame sweeps from the press point and the release frame sweeps to the release point, so the whole path is painted.»
+  - [M0-D297] §5.2 G-STAGES' sun row as [M0-T103] reads it, its he_shell required · **the sun's row reads (cloud), (collapsing),
+    (protostar), main_sequence, (h_shell), he_core, (he_shell), (planetary_nebula), white_dwarf** — no other row, no stage of
+    §1.9.3 and no physics touched; he_shell shown stays accepted · measured on linux-pc's RTX 5090: the Sun-like on M0-D296's tree
+    (2026-12-21, logs/M0-D296.stages.log) shows collapsing 65, main_sequence 705, he_core 144,049, o_burn 151,249, si_burn
+    153,585, iron_core 157,649, white_dwarf 169,457 and never he_shell, where M0-D281's (2026-12-20) showed it from 152,865; the
+    centre's three largest shares, read every ~12 s in M0-TW's walks (logs/M0-TW.walk2.log … walk6.log): before M0-D285, on every
+    read showing he_shell, iron 99.6–99.9 % and no second species; after M0-D285 … M0-D287, si_burn still shown up to iron_core,
+    iron 97.4–98.0 % with oxygen 1.04–1.44 % (walk 5), iron 96.3–97.3 % with oxygen 1.45–1.95 % and silicon 0.6–0.8 % (walk 6),
+    then iron 100 % at iron_core. Read, not measured: the centre burns that trace, so §1.9.3's si_burn row, above he_shell's, keeps
+    matching; M0-D285 as the cause is read from the order of the lives, not bisected. A check loosened on the lead's word, at
+    M0-TW, 2026-12-21: «Make it optional (Recommended)»; offered and not picked: «Measure the cause first», «Bring the stage back».
 - **0.6 Arithmetic corrections:** none.
 - **0.7 Words.** *cell* — one square of the ~~600 × 400~~ [M0-D203] 800 × 800 world (§2.8); *step* — one pass sequence P0–P9
   (§1.3.2); *rung* — a speed setting (§1.8); *object* — a connected body of gas (§1.9.2); *star* —
@@ -2039,7 +2221,7 @@ exact potential at a unit square's centre from its own uniform mass, ∫∫_{[�
 error). Computed by a zero-padded FFT convolution over the box (Hockney–Eastwood, SM-E8), radix-2
 sizes (§1.3.3). g = −∇φ by central differences. P4 adds the momentum source Σg and the energy source
 Σu·g, time-centred on the predictor's half-step velocity. [M0-D183] The momentum source is Σ_src,mid·g_mid and the energy source
-§0.5 [M0-D64]/[M0-D68]'s face work across φ_mid: Σ_src,mid is ~~Σ_src at the predictor's half step~~ [M0-D192] ½(Σⁿ + Σⁿ⁺¹), the
+§0.5 [M0-D64]/[M0-D68]'s face work [M0-D286] (a cost's rest shared by heat, §0.5 [M0-D286]; [M0-D287] by Σ on a face with a free cell beside a held core on either side, §0.5 [M0-D287]; [M0-D296] there each cell at most its heat plus its own claim, the overflow to the other, §0.5 [M0-D296]) across φ_mid: Σ_src,mid is ~~Σ_src at the predictor's half step~~ [M0-D192] ½(Σⁿ + Σⁿ⁺¹), the
 midpoint of the step's own mass update by its HLL fluxes (§0.5 [M0-D192]) (its Σ where ≥ Σ_vac, else 0; a
 held cell's own Σ), φ_mid = K ∗ Σ_src,mid plus the sinks' §1.4.3 as P2 added them, g_mid = −∇φ_mid — solved in P4 after the
 predictor, so the masses that pull are the masses pulled and the pairs' pulls cancel — [M0-D194] what f32 leaves of their net,
@@ -2116,7 +2298,7 @@ holds it). Chemistry later adds records, never code (B23).
 | Mg_burn | O | Mg → Si | 1; [1] | (T_O, 30, 1) | 1/12.6 | SP-E3, Table 12.1's "O, Mg" fuel |
 | Si_burn | Si | Si → Fe | 1; [1] | (T_Si, 30, 1) | 1/33 | SP-E3 (1.9 × 10¹⁷ erg/g), SP-E21 |
 | S_burn | Si | S → Fe | 1; [1] | (T_Si, 30, 1) | 1/33 | SP-E3, the "Si, S" fuel |
-| N_Fe | N | Fe → n | 0; [1] | f ≡ 1; gate Σ_g = Σ_N, p = 1 | −1.14 (K8, not tuned) [M0-T131]: §0.5 [M0-R13]'s ratio bound (the collapse's P4 heat ÷ N_Fe's in [7.5, 30]) is withdrawn for M0 — the ratio reads 0.08 here; the bound's window breaks the lives (§0.5 [M0-T131]) | SM-E24: an iron core's photodisintegration absorbs ~2 × 10⁵² erg ≈ 7.2 × 10¹⁸ erg/g for a ~1.4-Sun core, against H's 6.3 × 10¹⁸ (my arithmetic) |
+| N_Fe | N | Fe → n | 0; [1] | f ≡ 1; gate Σ_g = Σ_N, p = 1 | −1.14 (K8, not tuned) [M0-T131]: §0.5 [M0-R13]'s ratio bound (the collapse's P4 heat ÷ N_Fe's in [7.5, 30]) is withdrawn for M0 — the ratio reads 0.08 here; the bound's window breaks the lives (§0.5 [M0-T131]); [M0-D281] its heat is drawn from ε_th only down to the hold's band, ε_th = η_hold · ε_cold (§2.7; ε_cold of the fractions after the conversion), the rest of the cost neither taken nor booked — the mass converted is the law's, a cell at or under the band draws nothing (§0.5 [M0-D281]) | SM-E24: an iron core's photodisintegration absorbs ~2 × 10⁵² erg ≈ 7.2 × 10¹⁸ erg/g for a ~1.4-Sun core, against H's 6.3 × 10¹⁸ (my arithmetic) |
 
 Split-product shares (Ne 0.8 / Mg 0.2, O 0.4 / Mg 0.6, Si 0.7 / S 0.3) are opinion: they keep the
 ladder's products (SP-E3) with mass conserved, and are not tuned. ν = 30 for C, Ne, O and Si is a
@@ -2195,7 +2377,7 @@ the last 60 frames ÷ their wall time. [M0-TJ2] At Max the readout always shows 
 
 **1.8.5 Pause, step, the slow-down and its latch.** Pause stops stepping. Step: while paused, exactly
 one step; while running, it pauses. The automatic slow-down (B11), setting "Slow down for big
-events", on by default: ignition (§1.9.4) → ×1; core collapse (the latch) → ×0.1 [M0-D252: its banner names the iron breaking up; «core collapse» is the stage's] [M0-D265: once per star]; supernova
+events", on by default: ignition (§1.9.4) → ×1; core collapse (the latch) → ×0.1 [M0-D252: its banner names the iron breaking up; «core collapse» is the stage's] [M0-D265: once per star] [M0-D295: an unclaimed cut only as the world's first]; supernova
 (§1.9.4) → ×0.1 — only ever slower, never faster; the rung stays where the slow-down put it until
 the player changes it (no auto-return, D8), and the banner (§4.3) shows until then. The latch (a
 u32 flag): set in P6 when any cell's N_Fe rate is > 0, and in P3 when a sink forms; armed when
@@ -2374,7 +2556,9 @@ between the listed masses, held constant beyond them:
   blackbody colour or white (reports/display_range.md § Evidence).
 - **Glow** (the Glow view only): bright pass on luminance > 0.8 at half resolution, a separable
   9-tap Gaussian (σ = 3 px at half resolution), upsampled and added at intensity 0.6 (§4.11) — hot
-  matter glows and a supernova flashes (B12).
+  matter glows ~~and a supernova flashes~~ (B12). [M0-D290] A supernova flashes as a ring of white light expanding from its
+  object's centre over the glow, for 1.2 s of wall time (§0.5 [M0-D290]: the radius to 160 cells, the width, the peak and its
+  fade; pause, slow-down, a second supernova and Clear).
 - **Heat view**: the sequential map of §4.11 over log₁₀ T_K from 1 to 10. **Element view**: the
   mass-fraction-weighted blend of the species colours (§1.5) in linear RGB, times a visibility
   clamp((log₁₀ Σ + 6) / 8, 0.15, 1); vacuum black. **Density view**: the sequential map of §4.11 over
@@ -2448,9 +2632,9 @@ buffers per shader stage (TW-E15), which binds native builds too (§6.2.2). Not 
 - **2.3.4 Scheme** (SM M3): finite volume, MUSCL-Hancock with the monotonised-central slope limiter
   on primitive variables (Σ, u, v, Π, X_i) — [M0-D155] save the thermal bracket: a slope whose either face would hold Π/Σ
   above 2 × the largest of its three cells' (HOT_FACE) takes Σ and Π flat on that axis, since Σ and Π limited apart put a
-  dense cell's face beside thin gas at the thin cell's Σ and a third of its own Π (M0-D155) —; HLL fluxes with Davis wave speeds S_L = min(u_L − c_L,
+  dense cell's face beside thin gas at the thin cell's Σ and a third of its own Π (M0-D155) —; ~~HLL~~ [M0-D285] HLLC fluxes ([M0-D287] HLL on a converging free face, u_n,L > u_n,R, with a free cell beside a held core on either side, §0.5 [M0-D287]) with Davis wave speeds S_L = min(u_L − c_L,
   u_R − c_R), S_R = max(u_L + c_L, u_R + c_R); unsplit (both directions' fluxes from the half-step
-  states); species advected with the mass flux; the gravity source of §1.4.2 and the radiation force
+  states); species advected with the mass flux [M0-D285] at the contact speed s*'s side K's X_i (§0.5 [M0-D285]); the gravity source of §1.4.2 and the radiation force
   of §2.4.4. [M0-D195] The f32 rounding of each cell's Σ update, summed exactly over the box with what the edges let out,
   is given back each step to every free cell in proportion to its Σ, what f32 does not keep carried to the next step
   (§0.5 [M0-D195]).
@@ -2458,7 +2642,7 @@ buffers per shader stage (TW-E15), which binds native builds too (§6.2.2). Not 
   no flux difference, no gravity source, no radiation force — and books `held` (§2.9) the momentum its flux
   differences and Σg·Δt would have given it ([M0-D149] g the pull of all but the held cells, §1.4.2 [M0-D149]). A face between two held cells, or between a held cell and the world's
   edge, carries nothing (nothing escapes from a held cell). A face between a held and a free cell is a reflecting
-  wall: HLL between the free side's predicted face state and its mirror (the normal velocity negated), the mass,
+  wall: HLL [M0-D285] (the face flux, HLLC, whose s* is 0 against the mirror, so the same flux) between the free side's predicted face state and its mirror (the normal velocity negated), the mass,
   energy and species fluxes set to exactly 0, so the normal-momentum flux is HLL's Π + Σu_n² + S·Σu_n — never §2.8's
   bounce flux, Π alone, under which gravity drove a free cell into the wall without bound (M0-R11). The free cell
   keeps ~~its own slopes~~ [M0-D279] its Σg kick, and on a held face-neighbour's axis its slopes read its hydrostatic ghost in
@@ -3096,7 +3280,7 @@ colour and brightness"`, `legend.heat = "Temperature"`, `legend.density = "Densi
   billion K, logarithmic, as the cell image draws a Σ = 1 cell at the current S (the glow not added); Heat and Density: the map
   over the view's range; Element: the ten species' swatches with their `element.*` names — then the marks: the Glow setting (a
   `accent` triangle and line, `legend.white`) and the hovered cell's value (`text.primary`, `legend.cursor` with the inspector's
-  temperature — [M0-D264] a reading, capped as the inspector caps it (§4.12) — or density; none over vacuum, outside the world or in the Element view). [M0-D263] Fixed places: the title and
+  temperature — [M0-D264] a reading, capped as the inspector caps it (§4.12) — or density; none over vacuum, [M0-D278] where the inspector names a black hole (§4.6), outside the world or in the Element view). [M0-D263] Fixed places: the title and
   the two labels on the strip's text row, the title at its left edge, `legend.white`'s label 16 px after the title,
   `legend.cursor`'s in a slot at the row's right end sized for the widest the view reads; the triangles in a mark row of their
   own under the text, the only thing that moves. [M0-T132] In the Glow view the bar
@@ -3367,7 +3551,7 @@ over 10 minutes on ~~the Quadro~~ [M0-D240] the card that runs it (§6.4). A row
 - **G-STAGES · the visible life** (B4–B6). The displayed stage ids contain these as a subsequence,
   in this order (parenthesised ones may be missing; other stages may appear between): sun — ~~cloud,
   (collapsing), protostar, main_sequence, h_shell, he_core, he_shell, planetary_nebula, white_dwarf~~ [M0-T103] (cloud),
-  (collapsing), (protostar), main_sequence, (h_shell), he_core, he_shell, (planetary_nebula), white_dwarf;
+  (collapsing), (protostar), main_sequence, (h_shell), he_core, ~~he_shell~~ [M0-D297] (he_shell), (planetary_nebula), white_dwarf;
   massive — ~~cloud~~ [M0-T103] (cloud), (collapsing), protostar, main_sequence, (h_shell), he_core, ~~c_burn, ne_burn and
   o_burn in either order~~ [M0-D169] (c_burn), (ne_burn) and o_burn in either order, si_burn, iron_core, core_collapse, supernova, neutron_star — its h_shell
   and he_core labels the "Supergiant" ones (§1.9.3); giant — ~~cloud~~ [M0-T103] (cloud), (collapsing), protostar,

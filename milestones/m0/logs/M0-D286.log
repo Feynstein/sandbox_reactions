@@ -1,0 +1,299 @@
+M0-D286 started 2026-12-20T23:39:29-05:00 on laserax-ai
+[2026-12-20T23:44:34-05:00] twin windows: build/d286/win.sh {R,L} <step> <mode>, 15 windows x 7 modes, xargs -P 24 (linux-pc laserax-ai, CPU f64)
+floor_added over the crop, 96 steps: window | base | heat | cap | rel1 | caprel | down | up
+R 21800 | 2.22e+05 | 5.99e+03 | 3.99e+04 | 1.06e+05 | 1.53e+04 | 7.19e+05 | 3.33e+05
+R 22200 | 2.21e+05 | 3.76e+03 | 4.76e+03 | 1.18e+05 | 2.87e+03 | 1.57e+06 | 1.75e+05
+R 22600 | 2.49e+05 | 2.9e+04 | 2.6e+04 | 1.8e+05 | 9.1e+04 | 8.21e+05 | 5.67e+05
+R 23000 | 5.41e+05 | 1.94e+05 | 1.75e+05 | 1.51e+05 | 1.11e+05 | 7.76e+05 | 5.77e+05
+R 23500 | 4.75e+03 | 124 | 1.69e+03 | 1.91e+04 | 1.47e+04 | 4.62e+05 | 3.24e+05
+R 24000 | 1.52e+05 | 1.22e+05 | 1.44e+05 | 2.16e+05 | 1.11e+04 | 6.96e+05 | 5.46e+05
+R 24600 | 8.11e+04 | 3.32e+04 | 4.25e+04 | 6.19e+04 | 3.42e+04 | 4.87e+05 | 5.76e+05
+L 20200 | 2.52e+05 | 0 | 0 | 1.23e+05 | 0 | 9.9e+04 | 5.57e+04
+L 21200 | 3.21e+05 | 8.09e+04 | 7.17e+04 | 2.15e+05 | 9.91e+04 | 5.28e+05 | 7.11e+05
+L 21800 | 6.33e+04 | 5.13e+03 | 6.14e+03 | 8.05e+04 | 2.24e+04 | 8.21e+05 | 2.33e+05
+L 22400 | 1.25e+05 | 8.27e+04 | 4.64e+04 | 1.87e+05 | 1.68e+05 | 1.17e+06 | 6.28e+05
+L 22800 | 1.97e+05 | 2.16e+04 | 3.35e+04 | 1.63e+05 | 3.2e+04 | 1.52e+06 | 1.79e+05
+L 23600 | 2.54e+04 | 3.63e+04 | 1.46e+05 | 3.42e+04 | 1.73e+04 | 9.54e+05 | 1.75e+05
+L 24400 | 1.73e+04 | 1.28e+04 | 1.39e+04 | 8.01e+03 | 4.65e+03 | 4.85e+05 | 2.3e+05
+L 25200 | 5.87e+04 | 3.52e+04 | 3.83e+04 | 6.71e+04 | 4.05e+04 | 2.53e+05 | 2.75e+05
+sum R | 1.47e+06 (100 %) | 3.88e+05 (26 %) | 4.34e+05 (30 %) | 8.51e+05 (58 %) | 2.8e+05 (19 %) | 5.53e+06 (376 %) | 3.1e+06 (211 %)
+sum L | 1.06e+06 (100 %) | 2.75e+05 (26 %) | 3.56e+05 (34 %) | 8.77e+05 (83 %) | 3.84e+05 (36 %) | 5.83e+06 (551 %) | 2.49e+06 (235 %)
+
+SPLIT (base, floored S>=10): window | cells | heat at start | D share | floor | p4-nonad
+R 21800 | 8 | +1.2709e5 | -3.6437e6 | -3.6437e6 | +2.1871e5 | -6.9712e5
+R 22200 | 8 | +4.1743e4 | -2.4524e6 | -2.4524e6 | +2.0816e5 | -4.8611e5
+R 22600 | 3 | +4.8520e4 | -1.9896e6 | -1.9896e6 | +2.2077e5 | -4.5499e5
+R 23000 | 5 | +9.8453e4 | -3.8830e6 | -3.8830e6 | +5.1242e5 | -1.3773e6
+R 23500 | 4 | +1.3243e4 | -4.9114e5 | -4.9114e5 | +5.0731e3 | -1.3174e7
+R 24000 | 7 | +5.5856e4 | -1.5773e6 | -1.5773e6 | +1.4340e5 | -1.4983e6
+R 24600 | 8 | +2.2406e4 | -9.7572e5 | -9.7572e5 | +5.0617e4 | +1.8240e8
+L 20200 | 15 | +1.5212e5 | -8.1356e5 | -8.2262e5 | +2.5404e5 | -5.0620e5
+L 21200 | 11 | +7.6428e4 | -2.6310e6 | -2.6310e6 | +3.0971e5 | +7.2371e4
+L 21800 | 9 | +3.4181e4 | -1.5769e6 | -1.5769e6 | +6.0987e4 | -1.2208e7
+L 22400 | 6 | +1.3070e5 | -3.0847e6 | -3.0847e6 | +1.1982e5 | -5.0248e5
+L 22800 | 9 | +3.1327e4 | -2.1460e6 | -2.1460e6 | +1.6936e5 | -1.1936e7
+L 23600 | 6 | +1.4539e2 | -9.7454e5 | -9.7454e5 | +3.0593e4 | -4.2203e5
+L 24400 | 1 | +2.6430e-2 | -4.8448e5 | -4.8448e5 | +2.0517e4 | -2.6426e5
+L 25200 | 5 | +2.6332e4 | -9.6471e5 | -9.6471e5 | +6.1626e4 | -4.3747e6
+[2026-12-20T23:53:15-05:00] scratch /home/ybelanger/private/sr-d286-scratch twin face_work what-ifs (D286_MODE): base disk_m900
+test held_core::disk_m900_rests_held ... SR-HELD-CORE disk M 900: held 16 at step 0, 16 at 10000 (M0-R11: 16); floor_added 9.4160e2 over 1000–10000; KE 2.4678e1 → 3.1719e0; held momentum (6.0574e-3, 1.5748e-2); momentum drift 1.713e-3 of Σm|u| 8.9341e0; held cells moving 0
+thread 'held_core::disk_m900_rests_held' (1285839) panicked at crates/sr-engine/tests/gpu/held_core.rs:229:5:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 605 filtered out; finished in 111.55s
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+== base.disk_m1800_rests_held.out
+test held_core::disk_m1800_rests_held ... SR-HELD-CORE disk M 1800: held 12 at step 0, 12 at 10000 (M0-R11: 12); floor_added -6.1759e-4 over 1000–10000; KE 0.0000e0 → 0.0000e0; held momentum (3.8775e-22, 5.1712e-22); momentum drift 6.463e-22 of Σm|u| 0.0000e0; held cells moving 0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 605 filtered out; finished in 125.32s
+== base.disk_m900_rests_held.out
+test held_core::disk_m900_rests_held ... SR-HELD-CORE disk M 900: held 16 at step 0, 16 at 10000 (M0-R11: 16); floor_added 9.4160e2 over 1000–10000; KE 2.4678e1 → 3.1719e0; held momentum (6.0574e-3, 1.5748e-2); momentum drift 1.713e-3 of Σm|u| 8.9341e0; held cells moving 0
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 605 filtered out; finished in 115.29s
+== base.the_walks_dab_rests_on_its_held_core.out
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 2.614 / 2.743 / 6.863 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 8.084 sb; floor_added over steps 50–305 -2.3111 (bound 123; 12,343 before); Δ(E + W) -443.572, sim time 3.3211
+the rim d 7–9 at [2.614372891909767, 2.7433785351770155, 6.863200737745492] sb (bound 4)
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 605 filtered out; finished in 39.12s
+== cap.disk_m1800_rests_held.out
+test held_core::disk_m1800_rests_held ... SR-HELD-CORE disk M 1800: held 12 at step 0, 12 at 10000 (M0-R11: 12); floor_added -6.1759e-4 over 1000–10000; KE 0.0000e0 → 0.0000e0; held momentum (3.8775e-22, 5.1712e-22); momentum drift 6.463e-22 of Σm|u| 0.0000e0; held cells moving 0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 605 filtered out; finished in 127.16s
+== cap.disk_m900_rests_held.out
+test held_core::disk_m900_rests_held ... SR-HELD-CORE disk M 900: held 16 at step 0, 16 at 10000 (M0-R11: 16); floor_added 2.1290e2 over 1000–10000; KE 6.4551e1 → 2.1131e1; held momentum (-9.7422e-3, 1.7415e0); momentum drift 3.833e-7 of Σm|u| 2.2618e1; held cells moving 0
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 605 filtered out; finished in 122.48s
+== caprel.disk_m1800_rests_held.out
+test held_core::disk_m1800_rests_held ... SR-HELD-CORE disk M 1800: held 12 at step 0, 12 at 10000 (M0-R11: 12); floor_added -4.7322e-4 over 1000–10000; KE 0.0000e0 → 0.0000e0; held momentum (3.8775e-22, 5.1712e-22); momentum drift 6.463e-22 of Σm|u| 0.0000e0; held cells moving 0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 605 filtered out; finished in 132.92s
+== caprel.disk_m900_rests_held.out
+test held_core::disk_m900_rests_held ... SR-HELD-CORE disk M 900: held 16 at step 0, 16 at 10000 (M0-R11: 16); floor_added 8.8258e2 over 1000–10000; KE 2.5792e1 → 7.0736e0; held momentum (-2.3631e-1, -2.5007e0); momentum drift 1.209e-1 of Σm|u| 1.0696e1; held cells moving 0
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 605 filtered out; finished in 126.02s
+== caprel.the_walks_dab_rests_on_its_held_core.out
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 3.543 / 2.513 / 6.055 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 7.756 sb; floor_added over steps 50–305 -2.2387 (bound 123; 12,343 before); Δ(E + W) -423.416, sim time 3.3221
+the rim d 7–9 at [3.5433618621944625, 2.5129914808091094, 6.0549585196361395] sb (bound 4)
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 605 filtered out; finished in 40.50s
+== cap.the_walks_dab_rests_on_its_held_core.out
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 2.720 / 2.858 / 6.708 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 8.082 sb; floor_added over steps 50–305 -2.3843 (bound 123; 12,343 before); Δ(E + W) -491.292, sim time 3.3146
+the rim d 7–9 at [2.719519832495724, 2.8581410598881796, 6.708276285645143] sb (bound 4)
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 605 filtered out; finished in 32.42s
+== heat.disk_m1800_rests_held.out
+test held_core::disk_m1800_rests_held ... SR-HELD-CORE disk M 1800: held 12 at step 0, 12 at 10000 (M0-R11: 12); floor_added -6.1759e-4 over 1000–10000; KE 0.0000e0 → 0.0000e0; held momentum (3.8775e-22, 5.1712e-22); momentum drift 6.463e-22 of Σm|u| 0.0000e0; held cells moving 0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 605 filtered out; finished in 136.77s
+== heat.disk_m900_rests_held.out
+test held_core::disk_m900_rests_held ... SR-HELD-CORE disk M 900: held 16 at step 0, 16 at 10000 (M0-R11: 16); floor_added 1.8424e2 over 1000–10000; KE 3.5947e1 → 1.6294e1; held momentum (-2.0068e-1, -4.3574e-1); momentum drift 2.850e-3 of Σm|u| 1.9517e1; held cells moving 0
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 605 filtered out; finished in 130.20s
+== heat.the_walks_dab_rests_on_its_held_core.out
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 2.757 / 2.862 / 6.624 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 8.080 sb; floor_added over steps 50–305 -2.3442 (bound 123; 12,343 before); Δ(E + W) -503.651, sim time 3.3138
+the rim d 7–9 at [2.7566028668611153, 2.8617432461951786, 6.624030901173004] sb (bound 4)
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 605 filtered out; finished in 42.18s
+== rel1.disk_m1800_rests_held.out
+test held_core::disk_m1800_rests_held ... SR-HELD-CORE disk M 1800: held 12 at step 0, 12 at 10000 (M0-R11: 12); floor_added -4.7322e-4 over 1000–10000; KE 0.0000e0 → 0.0000e0; held momentum (3.8775e-22, 5.1712e-22); momentum drift 6.463e-22 of Σm|u| 0.0000e0; held cells moving 0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 605 filtered out; finished in 123.64s
+== rel1.disk_m900_rests_held.out
+test held_core::disk_m900_rests_held ... SR-HELD-CORE disk M 900: held 16 at step 0, 16 at 10000 (M0-R11: 16); floor_added 6.4833e2 over 1000–10000; KE 1.9998e1 → 1.7717e0; held momentum (-4.9502e-3, 2.4492e-2); momentum drift 2.589e-2 of Σm|u| 6.2916e0; held cells moving 0
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 605 filtered out; finished in 128.33s
+== rel1.the_walks_dab_rests_on_its_held_core.out
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 3.460 / 2.250 / 5.708 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 7.712 sb; floor_added over steps 50–305 -2.3307 (bound 123; 12,343 before); Δ(E + W) -336.954, sim time 3.3311
+the rim d 7–9 at [3.4604585504356606, 2.250164387520119, 5.707574159126464] sb (bound 4)
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 605 filtered out; finished in 39.89s
+== nocost.disk_m900_rests_held.out
+test held_core::disk_m900_rests_held ... SR-HELD-CORE disk M 900: held 16 at step 0, 16 at 10000 (M0-R11: 16); floor_added -9.5037e-1 over 1000–10000; KE 8.2699e0 → 6.2679e1; held momentum (-2.4021e0, -3.6228e0); momentum drift 5.309e0 of Σm|u| 3.5428e1; held cells moving 0
+== nocost.the_walks_dab_rests_on_its_held_core.out
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 3.421 / 3.368 / 6.789 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 8.017 sb; floor_added over steps 50–305 -2.5756 (bound 123; 12,343 before); Δ(E + W) +20.647, sim time 3.3199
+== nod.disk_m900_rests_held.out
+test held_core::disk_m900_rests_held ... SR-HELD-CORE disk M 900: held 16 at step 0, 16 at 10000 (M0-R11: 16); floor_added -1.0900e-4 over 1000–10000; KE 6.5691e0 → 6.0858e0; held momentum (-1.8587e-12, 3.6991e-13); momentum drift 1.540e-14 of Σm|u| 9.4458e0; held cells moving 0
+== nod.the_walks_dab_rests_on_its_held_core.out
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 1.339 / 0.416 / 6.906 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 8.502 sb; floor_added over steps 50–305 87.4701 (bound 123; 12,343 before); Δ(E + W) -2082.189, sim time 3.3586
+[2026-12-21T00:01:49-05:00] scratch release build, shader D286_MODE=0
+    Finished `release` profile [optimized] target(s) in 39.99s
+[2026-12-21T00:02:29-05:00] scratch release build, shader D286_MODE=1
+    Finished `release` profile [optimized] target(s) in 7.54s
+[2026-12-21T00:02:36-05:00] scratch release build, shader D286_MODE=2
+    Finished `release` profile [optimized] target(s) in 7.63s
+[2026-12-21T00:02:44-05:00] scratch release build, shader D286_MODE=6
+    Finished `release` profile [optimized] target(s) in 7.07s
+--- [2026-12-21T00:03:00-05:00] mode0 Repro: sr.mode0 headless --scene preset:massive --load-dump build/m0-d237/massive/dumps/s_21000.bin --continue --steps 26000 --dump-every 100 --out build/d286/gpu/R0 --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=26000 sim_time=203.926682 until=none
+real	2m14.958s
+--- [2026-12-21T00:07:44-05:00] mode1 L: sr.mode1 headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/d285/massive/dumps/s_20000.bin --continue --steps 25640 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d286/gpu/L1 --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=25640 sim_time=198.595915 until=none
+real	6m16.880s
+--- [2026-12-21T00:10:31-05:00] mode2 L: sr.mode2 headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/d285/massive/dumps/s_20000.bin --continue --steps 25640 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d286/gpu/L2 --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=25640 sim_time=198.581274 until=none
+real	4m11.353s
+--- [2026-12-21T00:12:13-05:00] mode6 L: sr.mode6 headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/d285/massive/dumps/s_20000.bin --continue --steps 25640 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d286/gpu/L6 --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=25640 sim_time=203.403859 until=none
+real	2m10.678s
+--- [2026-12-21T00:05:35-05:00] mode1 R: sr.mode1 headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/m0-d237/massive/dumps/s_21000.bin --continue --steps 26000 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d286/gpu/R1 --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=26000 sim_time=203.477560 until=none
+real	6m38.184s
+--- [2026-12-21T00:05:35-05:00] mode2 R: sr.mode2 headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/m0-d237/massive/dumps/s_21000.bin --continue --steps 26000 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d286/gpu/R2 --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=26000 sim_time=203.443008 until=none
+real	4m56.017s
+--- [2026-12-21T00:05:35-05:00] mode6 R: sr.mode6 headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/m0-d237/massive/dumps/s_21000.bin --continue --steps 26000 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d286/gpu/R6 --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=26000 sim_time=207.295081 until=none
+real	2m8.832s
+GPU Repro (from d237 s_21000), floor_added per span:
+  base(build): 21100-21400 3.376e+04 | 21400-21600 6.678e+04 | 21600-22400 1.951e+06 | 22400-26000 5.467e+06 | 21400-26000 7.484e+06 | events [('ignition', 680), ('core_collapse', 21100), ('supernova', 21200)]
+  heat: 21100-21400 0.000e+00 | 21400-21600 4.406e+03 | 21600-22400 6.296e+05 | 22400-26000 3.798e+06 | 21400-26000 4.432e+06 | events [('ignition', 680), ('core_collapse', 21100), ('supernova', 21200)]
+  cap: 21100-21400 2.373e+03 | 21400-21600 1.158e+03 | 21600-22400 5.608e+05 | 22400-26000 4.368e+06 | 21400-26000 4.930e+06 | events [('ignition', 680), ('core_collapse', 21100), ('supernova', 21200)]
+  Σu·g (no D): 21100-21400 0.000e+00 | 21400-21600 0.000e+00 | 21600-22400 0.000e+00 | 22400-26000 0.000e+00 | 21400-26000 0.000e+00 | events [('ignition', 680), ('core_collapse', 22300), ('supernova', 22400), ('ending', 25100)]
+HLLC life (from build/d285/massive s_20000), floor_added per span:
+  base(life2): 20100-20700 9.914e+05 | 20700-25600 1.024e+07 | 20100-25600 1.123e+07 | events [('ignition', 689), ('core_collapse', 20700), ('supernova', 20800)]
+  heat: 20100-20700 2.901e+04 | 20700-25600 1.768e+06 | 20100-25600 1.797e+06 | events [('ignition', 689), ('core_collapse', 20400), ('supernova', 20500)]
+  cap: 20100-20700 2.250e+03 | 20700-25600 5.528e+06 | 20100-25600 5.530e+06 | events [('ignition', 689), ('core_collapse', 20400), ('supernova', 20500)]
+  Σu·g (no D): 20100-20700 0.000e+00 | 20700-25600 0.000e+00 | 20100-25600 0.000e+00 | events [('ignition', 689), ('core_collapse', 21700), ('supernova', 21800), ('ending', 24200)]
+ledger keys sample: ['booked', 'last', 'neutrino_deposited', 'neutrino_lost', 'nuclear', 'radiated', 'start']
+energy invariant drift (ledger last.energy.invariant), and |W| at the span start:
+  R base: Δinvariant -1.352e+01 (-2.68e-06 |W|) | Δfloor 7.518e+06 | |W| 5.050e+06
+  R heat: Δinvariant -1.896e+01 (-3.72e-06 |W|) | Δfloor 4.432e+06 | |W| 5.098e+06
+  R cap: Δinvariant -2.583e+01 (-5.14e-06 |W|) | Δfloor 4.933e+06 | |W| 5.030e+06
+  R Σu·g: Δinvariant +8.558e+07 (+2.47e+01 |W|) | Δfloor 0.000e+00 | |W| 3.471e+06
+  L base: Δinvariant -2.308e+01 (-4.81e-06 |W|) | Δfloor 1.123e+07 | |W| 4.795e+06
+  L heat: Δinvariant -1.298e+01 (-2.57e-06 |W|) | Δfloor 1.797e+06 | |W| 5.043e+06
+  L cap: Δinvariant -1.375e+01 (-2.72e-06 |W|) | Δfloor 5.530e+06 | |W| 5.051e+06
+  L Σu·g: Δinvariant +8.825e+07 (+2.47e+01 |W|) | Δfloor 0.000e+00 | |W| 3.571e+06
+[2026-12-21T00:15:49-05:00] scratch release build, shader D286_MODE=3
+    Finished `release` profile [optimized] target(s) in 3.89s
+[2026-12-21T00:15:53-05:00] scratch release build, shader D286_MODE=4
+    Finished `release` profile [optimized] target(s) in 3.91s
+--- [2026-12-21T00:16:05-05:00] mode3 R: sr.mode3 headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/m0-d237/massive/dumps/s_21000.bin --continue --steps 26000 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d286/gpu/R3 --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=26000 sim_time=208.722722 until=none
+real	4m29.444s
+--- [2026-12-21T00:16:05-05:00] mode4 R: sr.mode4 headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/m0-d237/massive/dumps/s_21000.bin --continue --steps 26000 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d286/gpu/R4 --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=26000 sim_time=208.398646 until=none
+real	4m26.464s
+--- [2026-12-21T00:16:05-05:00] mode3 L: sr.mode3 headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/d285/massive/dumps/s_20000.bin --continue --steps 25640 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d286/gpu/L3 --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=25640 sim_time=199.837978 until=none
+real	5m43.916s
+--- [2026-12-21T00:16:05-05:00] mode4 L: sr.mode4 headless --scene preset:massive --load-dump /home/ybelanger/private/sandbox_reactions/build/d285/massive/dumps/s_20000.bin --continue --steps 25640 --dump-every 100 --out /home/ybelanger/private/sandbox_reactions/build/d286/gpu/L4 --adapter 'RTX 5090' (cwd scratch)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=25640 sim_time=199.179382 until=none
+real	5m31.827s
+[2026-12-21T00:21:54-05:00] scratch jeans scope, shader D286_MODE=1: bash tests/gpu.sh jeans physics
+SR-JEANS end: step 173, t = 3.1701, Σ_max 113.466: 1 object(s) of mass 3351.4 (at most 1 in any summary); largest secondary peak 0.0000 of Σ_max at the end, 1.0000 in any summary
+SR-JEANS step     0 t   0.0000: Σmax    1.014, J 0.1286 at (63, 63), 0 object(s) of mass -0.0, secondary peak 0.9987 of Σmax
+SR-JEANS step    73 t   1.9935: Σmax    2.032, J 0.1278 at (62, 62), 1 object(s) of mass 3351.6, secondary peak 0.9688 of Σmax
+SR-JEANS step   153 t   3.0417: Σmax   23.904, J 0.1202 at (63, 64), 1 object(s) of mass 3351.5, secondary peak 1.0000 of Σmax
+SR-JEANS step   173 t   3.1701: Σmax  113.466, J 0.1222 at (70, 64), 1 object(s) of mass 3351.4, secondary peak 0.0000 of Σmax
+SR-JEANS reach: Σ_max 113.466 at the end (largest 113.466) after 173 steps, t = 3.1701 (start 0.9998, target 100.0); 28 summaries
+test jeans::the_jeans_number_never_rises_a_hundredth_above_its_start ... SR-JEANS adiabat: J at the start 0.1286, worst 0.1286 (×1.0000, bound ×1.01) at step 1, cell (63, 63), Σ_max then 1.013
+test jeans::the_jeans_number_stays_within_a_quarter_everywhere_in_every_summary ... SR-JEANS J: worst 0.1286 (bound 0.25) at step 1, t = 0.0712, cell (63, 63), Σ_max then 1.013; over 28 summaries
+test jeans::the_jeans_number_the_peak_finder_and_the_object_count_see_what_they_must ... SR-JEANS checks: J(1, 2) = 0.25, peaks and objects counted on synthetic planes (NOT PROVEN on the star)
+test jeans::the_scene_is_the_disk_cloud_at_five_hundredths_of_w_with_a_deterministic_one_percent_ripple ... SR-JEANS scene: central Σ 0.9998, W -264177.50, U_th 13208.96, U_th/|W| 0.050000
+SR-JEANS ripple: worst |Σ'/Σ − (1 + 0.01(cos 3θ + cos 5θ))| = 5.77e-8, mass 3351.648 → 3351.648
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 600 filtered out; finished in 1.84s
+real	0m13.073s
+[2026-12-21T00:22:08-05:00] scratch jeans scope, shader D286_MODE=2: bash tests/gpu.sh jeans physics
+SR-JEANS end: step 173, t = 3.1650, Σ_max 106.033: 1 object(s) of mass 3351.4 (at most 1 in any summary); largest secondary peak 0.0000 of Σ_max at the end, 1.0000 in any summary
+SR-JEANS step     0 t   0.0000: Σmax    1.014, J 0.1286 at (63, 63), 0 object(s) of mass -0.0, secondary peak 0.9987 of Σmax
+SR-JEANS step    73 t   1.9782: Σmax    2.002, J 0.1278 at (62, 65), 1 object(s) of mass 3351.6, secondary peak 0.9696 of Σmax
+SR-JEANS step   153 t   3.0344: Σmax   22.977, J 0.1205 at (63, 64), 1 object(s) of mass 3351.5, secondary peak 1.0000 of Σmax
+SR-JEANS step   173 t   3.1650: Σmax  106.033, J 0.1246 at (70, 64), 1 object(s) of mass 3351.4, secondary peak 0.0000 of Σmax
+SR-JEANS reach: Σ_max 106.033 at the end (largest 106.033) after 173 steps, t = 3.1650 (start 0.9998, target 100.0); 28 summaries
+test jeans::the_jeans_number_never_rises_a_hundredth_above_its_start ... SR-JEANS adiabat: J at the start 0.1286, worst 0.1286 (×1.0000, bound ×1.01) at step 1, cell (63, 63), Σ_max then 1.013
+test jeans::the_jeans_number_stays_within_a_quarter_everywhere_in_every_summary ... SR-JEANS J: worst 0.1286 (bound 0.25) at step 1, t = 0.0712, cell (63, 63), Σ_max then 1.013; over 28 summaries
+test jeans::the_jeans_number_the_peak_finder_and_the_object_count_see_what_they_must ... SR-JEANS checks: J(1, 2) = 0.25, peaks and objects counted on synthetic planes (NOT PROVEN on the star)
+test jeans::the_scene_is_the_disk_cloud_at_five_hundredths_of_w_with_a_deterministic_one_percent_ripple ... SR-JEANS scene: central Σ 0.9998, W -264177.50, U_th 13208.96, U_th/|W| 0.050000
+SR-JEANS ripple: worst |Σ'/Σ − (1 + 0.01(cos 3θ + cos 5θ))| = 5.77e-8, mass 3351.648 → 3351.648
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 600 filtered out; finished in 1.97s
+real	0m13.078s
+[2026-12-21T00:22:27-05:00] scratch jeans scope, shader D286_MODE=0
+SR-JEANS end: step 173, t = 3.1650, Σ_max 106.034: 1 object(s) of mass 3351.4 (at most 1 in any summary); largest secondary peak 0.0000 of Σ_max at the end, 1.0000 in any summary
+test jeans::the_jeans_number_never_rises_a_hundredth_above_its_start ... SR-JEANS adiabat: J at the start 0.1286, worst 0.1286 (×1.0000, bound ×1.01) at step 1, cell (63, 63), Σ_max then 1.013
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 600 filtered out; finished in 1.68s
+R: candidate | 21100-21400 | 21400-26000 | 21100-26000 | Δinvariant/|W| | events
+  base | 3.376e+04 | 7.484e+06 | 7.518e+06 (100 %) | -2.68e-06 | [('core_collapse', 21100), ('supernova', 21200)]
+  heat | 0.000e+00 | 4.432e+06 | 4.432e+06 (59 %) | -3.72e-06 | [('core_collapse', 21100), ('supernova', 21200)]
+  cap | 2.373e+03 | 4.930e+06 | 4.933e+06 (66 %) | -5.14e-06 | [('core_collapse', 21100), ('supernova', 21200)]
+  rel1 | 0.000e+00 | 2.998e+06 | 2.998e+06 (40 %) | -5.47e-07 | [('core_collapse', 22400), ('supernova', 22500)]
+  caprel | 0.000e+00 | 3.642e+06 | 3.642e+06 (48 %) | -6.27e-07 | [('core_collapse', 22700), ('supernova', 22800)]
+  Σu·g | 0.000e+00 | 0.000e+00 | 0.000e+00 (0 %) | +2.47e+01 | [('core_collapse', 22300), ('supernova', 22400), ('ending', 25100)]
+L: candidate | 20100-20700 | 20700-25600 | 20100-25600 | Δinvariant/|W| | events
+  base | 9.914e+05 | 1.024e+07 | 1.123e+07 (100 %) | -4.81e-06 | [('core_collapse', 20700), ('supernova', 20800)]
+  heat | 2.901e+04 | 1.768e+06 | 1.797e+06 (16 %) | -2.57e-06 | [('core_collapse', 20400), ('supernova', 20500)]
+  cap | 2.250e+03 | 5.528e+06 | 5.530e+06 (49 %) | -2.72e-06 | [('core_collapse', 20400), ('supernova', 20500)]
+  rel1 | 2.778e+05 | 5.753e+06 | 6.031e+06 (54 %) | -2.64e-06 | [('core_collapse', 21000), ('supernova', 21100)]
+  caprel | 0.000e+00 | 6.305e+06 | 6.305e+06 (56 %) | -3.61e-06 | [('core_collapse', 21000), ('supernova', 21100)]
+  Σu·g | 0.000e+00 | 0.000e+00 | 0.000e+00 (0 %) | +2.47e+01 | [('core_collapse', 21700), ('supernova', 21800), ('ending', 24200)]
+[2026-12-21T02:25:12-05:00] scratch: twin D286_MODE=heat, shader mode 0: gpu_disk_m900_agrees_with_the_twin_at_step_200
+test held_core::gpu_disk_m900_agrees_with_the_twin_at_step_200 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HELD-REF disk M 900, step 200: relative L1 Σ 6.620e-5, E 1.290e-5 (band 1e-3); held 16, 0 cells held on one side only; held momentum GPU [0.00024175643920898438, 3.3855438232421875e-5] (Σ|slot| 5.5472e3), twin [0.04751528244588431, 0.05562210038828254]
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 605 filtered out; finished in 3.17s
+[2026-12-21T02:25:26-05:00] scratch: twin D286_MODE=heat, shader mode 1: gpu_disk_m900_agrees_with_the_twin_at_step_200
+test held_core::gpu_disk_m900_agrees_with_the_twin_at_step_200 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HELD-REF disk M 900, step 200: relative L1 Σ 7.608e-5, E 4.912e-6 (band 1e-3); held 16, 0 cells held on one side only; held momentum GPU [-0.035294532775878906, -0.09957146644592285] (Σ|slot| 5.5381e3), twin [0.04751528244588431, 0.05562210038828254]
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 605 filtered out; finished in 3.31s
+[2026-12-21T02:26:25-05:00] tree: twin unit tests: bash tests/cpu.sh sr-physics reference::hydro
+test reference::hydro::tests::a_gain_is_shared_by_mass_whatever_the_heat ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 235 filtered out; finished in 0.00s
+
+[2026-12-21T02:26:47-05:00] tree: build scope + held_core disk cases + jeans
+anchor: 374 paths checked · 591 skipped (4 classes) · 152 never checked · 16 stale · 1 unclassified · 0 owed · 542 covered of 1134 visible
+verify: 2 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 7.33 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 0.87->2.16
+=== GO ===
+[2026-12-21T02:27:35-05:00] verify.py face_work + --redarm face_work
+verify: 3 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 0.21 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 1.44->1.44
+=== GO ===
+face_work · clean · GO
+face_work · plant face-work-mass-share · RED (proven: 2 failed) · re-armed: (a) no red proof yet
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope face_work · 7.80 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-D286.face_work.redarm.log
+=== GO ===
+[2026-12-21T02:28:02-05:00] verify.py held_core (heat share in the tree)
+anchor: 0 path×scope entries moved by this run
+anchor: 375 paths checked · 591 skipped (4 classes) · 152 never checked · 16 stale · 1 unclassified · 0 owed · 543 covered of 1135 visible
+FAILED:
+  held_core: 4 failed · log milestones/m0/logs/M0-D286.held_core.log
+verify: 29 passed, 4 failed, 0 skipped · 0/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 4 min · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 0.98->1.09
+=== NO-GO: held_core: 4 failed · log milestones/m0/logs/M0-D286.held_core.log ===
+[2026-12-21T02:31:44-05:00] verify.py jeans ledger collapse sod edges riemann burn_cell latch
+FAILED:
+  collapse · plant grav-half · stale - tests/plants/grav-half.patch: its anchor - the old lines of crates/sr-engine/shaders/hydro.wgsl @@ -407,7 +407,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+  ledger · plant ledger-cell-grav-work · stale - tests/plants/ledger-cell-grav-work.patch: its anchor - the old lines of crates/sr-engine/shaders/hydro.wgsl @@ -1117,20 +1117,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+verify: 83 passed, 0 failed, 0 skipped · 8/8 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 25 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 1.0->2.14
+=== NO-GO: collapse · plant grav-half · stale - tests/plants/grav-half.patch: its anchor - the old lines of crates/sr-engine/shaders/hydro.wgsl @@ -407,7 +407,7 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads); ledger · plant ledger-cell-grav-work · stale - tests/plants/ledger-cell-grav-work.patch: its anchor -... ===
+[2026-12-21T02:32:35-05:00] re-cut grav-half and ledger-cell-grav-work; verify collapse ledger, then --redarm each
+verify: 14 passed, 0 failed, 0 skipped · 2/2 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 16 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 1.41->1.35
+=== GO ===
+progress: campaign collapse 1/1 plants · RED 1 · GREEN 0 · ERROR 0 · 16 s
+collapse · plant grav-half · RED (proven: 4 failed) · re-armed: (b) crates/sr-engine/shaders/hydro.wgsl moved since its red
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope collapse · 16 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-D286.collapse.redarm.log
+=== GO ===
+progress: still running redarm ledger: plant ledger-cell-grav-work · elapsed 30 s · ETA ~1 min — thin basis: one case of ledger: last run of ledger on laserax-ai (2026-12-21) (no arm of plant grav-ring-one-sided with seconds on record; no arm of plant held-core-gpu-whole-g with seconds on record; no arm of plant held-wall-gpu-unbooked with seconds on record; no arm of plant ledger-cell-grav-work with seconds on record; no arm of plant ledger-no-escaped with seconds on record; no arm of plant ledger-no-held with seconds on record)
+progress: still running redarm ledger: plant grav-ring-one-sided · elapsed 1 min · ETA ~59 s — thin basis: one case of ledger: last run of ledger on laserax-ai (2026-12-21) (no arm of plant grav-ring-one-sided with seconds on record; no arm of plant held-core-gpu-whole-g with seconds on record; no arm of plant held-wall-gpu-unbooked with seconds on record; no arm of plant ledger-cell-grav-work with seconds on record; no arm of plant ledger-no-escaped with seconds on record; no arm of plant ledger-no-held with seconds on record)
+progress: still running redarm ledger: plant ledger-no-held · elapsed 2 min · ETA ~41 s — thin basis: one case of ledger: last run of ledger on laserax-ai (2026-12-21) (no arm of plant grav-ring-one-sided with seconds on record; no arm of plant held-core-gpu-whole-g with seconds on record; no arm of plant held-wall-gpu-unbooked with seconds on record; no arm of plant ledger-cell-grav-work with seconds on record; no arm of plant ledger-no-escaped with seconds on record; no arm of plant ledger-no-held with seconds on record)
+progress: still running redarm ledger: plant held-core-gpu-whole-g · elapsed 2 min · ETA ~23 s — thin basis: one case of ledger: last run of ledger on laserax-ai (2026-12-21) (no arm of plant grav-ring-one-sided with seconds on record; no arm of plant held-core-gpu-whole-g with seconds on record; no arm of plant held-wall-gpu-unbooked with seconds on record; no arm of plant ledger-cell-grav-work with seconds on record; no arm of plant ledger-no-escaped with seconds on record; no arm of plant ledger-no-held with seconds on record)
+progress: still running redarm ledger: plant held-wall-gpu-unbooked · elapsed 3 min · ETA ~4.54 s — thin basis: one case of ledger: last run of ledger on laserax-ai (2026-12-21) (no arm of plant grav-ring-one-sided with seconds on record; no arm of plant held-core-gpu-whole-g with seconds on record; no arm of plant held-wall-gpu-unbooked with seconds on record; no arm of plant ledger-cell-grav-work with seconds on record; no arm of plant ledger-no-escaped with seconds on record; no arm of plant ledger-no-held with seconds on record)
+progress: campaign ledger 6/6 plants · RED 6 · GREEN 0 · ERROR 0 · 3 min
+ledger · plant ledger-no-escaped · RED (proven: 4 failed) · re-armed: (c) the scope's check changed since its red - its entry or the runner
+ledger · plant ledger-cell-grav-work · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/shaders/hydro.wgsl moved since its red
+ledger · plant grav-ring-one-sided · RED (proven: 1 failed) · re-armed: (c) the scope's check changed since its red - its entry or the runner
+ledger · plant ledger-no-held · RED (proven: 3 failed) · re-armed: (c) the scope's check changed since its red - its entry or the runner
+ledger · plant held-core-gpu-whole-g · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/shaders/hydro.wgsl moved since its red
+ledger · plant held-wall-gpu-unbooked · RED (proven: 2 failed) · re-armed: (b) crates/sr-engine/shaders/hydro.wgsl moved since its red
+redarm: 6 plants · 6 red · 0 vouched · 0 green · 0 errors · scope ledger · 3 min · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-D286.ledger.redarm.log
+=== GO ===
+    Finished `release` profile [optimized] target(s) in 0.06s
+--- [2026-12-21T02:36:02-05:00] tree build: headless --scene preset:massive --load-dump build/m0-d237/massive/dumps/s_21000.bin --continue --steps 26000 --dump-every 100 --out build/d286/after --adapter 'RTX 5090'
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=26000 sim_time=203.477560 until=none
+real	2m36.015s
+BITEQUAL to scratch heat (R1)
+[2026-12-21T02:39:43-05:00] claim: verify.py face_work held_core jeans ledger collapse sod edges riemann burn_cell latch build --claim
+left to the V: ui_tools (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_topbar (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_world (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_zoom (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: views (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: warp (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: watch_only (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: web (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+FAILED:
+  held_core: still failing since 2026-12-21T02:31:39-05:00 by M0-D286 - not re-run (a file it stands on changed, or `--force`, runs it) · log milestones/m0/logs/M0-D286.held_core.log
+verify: 117 passed, 4 failed, 0 skipped · 10/11 scopes GO · 0 skipped · 0 owed · 7 arms owed · 10 not re-run · 1 still failing · 0 NOT RUN · 0 not impacted · 0.09 s + loop 0.44 s · mode claim · jobs 8 · box laserax-ai · python 3.12.3 · load 0.44->0.44 · base: M0-D286's start 2026-12-20T23:39:25-05:00
+=== NO-GO: held_core: still failing since 2026-12-21T02:31:39-05:00 by M0-D286 - not re-run (a file it stands on changed, or `--force`, runs it) · log milestones/m0/logs/M0-D286.held_core.log ===

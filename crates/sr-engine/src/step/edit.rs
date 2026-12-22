@@ -98,6 +98,47 @@ impl std::fmt::Display for EditError {
 
 impl std::error::Error for EditError {}
 
+/// The squared distance from the cell at offset `p` to the segment from offset 0 to `ab` (in cells, f64): edit.wgsl's
+/// `swept_d2` (§0.5 [M0-D277]) — the distance to the start where the segment is a point.
+fn swept_d2(p: [f64; 2], ab: [f64; 2]) -> f64 {
+    let len2 = ab[0] * ab[0] + ab[1] * ab[1];
+    let t = if len2 == 0.0 { 0.0 } else { ((p[0] * ab[0] + p[1] * ab[1]) / len2).clamp(0.0, 1.0) };
+    let q = [p[0] - t * ab[0], p[1] - t * ab[1]];
+    q[0] * q[0] + q[1] * q[1]
+}
+
+/// The share of a Paint's ΔΣ a cell at squared distance `d2` from the brush's centre — or from its stroke's segment — takes
+/// at radius `r` (§0.5 [M0-D270]), edit.wgsl's `paint_edge`: 0 outside the disk (d² > r²), else clamp((r + ½ − d)/w, 0, 1),
+/// w = min(3, (r + 1)/2).
+pub fn paint_edge(d2: f64, r: u32) -> f64 {
+    let r = f64::from(r);
+    if d2 > r * r {
+        return 0.0;
+    }
+    ((r + 0.5 - d2.sqrt()) / (0.5 * (r + 1.0)).min(3.0)).clamp(0.0, 1.0)
+}
+
+/// How much of a frame's share each cell of a stroke takes (§0.5 [M0-D277]): the disk of radius `r` swept from `from` to `to`
+/// covers more cells than the still disk, and the frame's share is spread over them — the still disk's weight over the
+/// capsule's, each cell weighing its [`paint_edge`] for a Paint (`paint` true) and 1 for Heat and Cool, the world's edges
+/// ignored. So a Paint stroke's total ΔΣ is the still press's, and Heat's dose summed over the cells the still disk's. 1 for a
+/// still frame.
+pub fn stroke_spread(paint: bool, r: u32, from: [u32; 2], to: [u32; 2]) -> f64 {
+    let weight = |d2: f64| if paint { paint_edge(d2, r) } else { f64::from(u8::from(d2 <= f64::from(r * r))) };
+    let ab = [i64::from(to[0]) - i64::from(from[0]), i64::from(to[1]) - i64::from(from[1])];
+    let sum = |ab: [i64; 2]| -> f64 {
+        let ri = i64::from(r);
+        let (x0, x1) = (ab[0].min(0) - ri, ab[0].max(0) + ri);
+        let (y0, y1) = (ab[1].min(0) - ri, ab[1].max(0) + ri);
+        let abf = [ab[0] as f64, ab[1] as f64];
+        (y0..=y1).flat_map(|y| (x0..=x1).map(move |x| [x as f64, y as f64])).map(|p| weight(swept_d2(p, abf))).sum()
+    };
+    if ab == [0, 0] {
+        return 1.0;
+    }
+    sum([0, 0]) / sum(ab)
+}
+
 impl Edit {
     /// The preset `preset` at mass `mass` (sandbox units, §2.10: the app's choice, not this module's) centred on `cell`, or
     /// [`EditError::NoRoom`] when any of its cells would fall outside the world (§1.12).
@@ -289,6 +330,21 @@ impl Step {
     /// hold of the same wall time does the same at any frame rate, the app giving each drawn frame its own wall-clock share.
     /// The other kinds ignore it. A share that is negative or not finite is [`EditError::Invalid`].
     pub fn queue_held(&self, queue: &wgpu::Queue, edit: &Edit, share: f32) -> Result<(), EditError> {
+        self.queue_record(queue, edit, None, share)
+    }
+
+    /// [`Step::queue_held`] for a held tool that moved since the last frame (§0.5 [M0-D277]): the Brush's, the Eraser's, Heat's
+    /// or Cool's disk swept from `from`, the last frame's cell, to the edit's cell — every cell within the radius of that
+    /// segment, a capsule, the Brush's fade read from the segment ([`paint_edge`]) — so consecutive frames' disks leave no gap
+    /// at any pointer speed. The frame's share is spread over the swept cells, never multiplied: a Paint, a Heat or a Cool
+    /// stands for share × [`stroke_spread`], the still disk's weight over the capsule's, so a Paint's total ΔΣ is the still
+    /// press's. `from` equal to the edit's cell is [`Step::queue_held`], bit for bit. The other kinds ignore `from`; a `from`
+    /// outside the world is [`EditError::Invalid`].
+    pub fn queue_stroke(&self, queue: &wgpu::Queue, edit: &Edit, from: [u32; 2], share: f32) -> Result<(), EditError> {
+        self.queue_record(queue, edit, Some(from), share)
+    }
+
+    fn queue_record(&self, queue: &wgpu::Queue, edit: &Edit, from: Option<[u32; 2]>, share: f32) -> Result<(), EditError> {
         if !(share.is_finite() && share >= 0.0) {
             return Err(EditError::Invalid(format!("share {share} is not a held time")));
         }
@@ -305,8 +361,14 @@ impl Step {
             if species >= N_SPECIES {
                 return Err(EditError::Invalid(format!("species {species} is not in the registry")));
             }
+            let from = from.unwrap_or(*cell);
+            if !in_world(&from) {
+                return Err(EditError::Invalid(format!("stroke start ({}, {}) is outside the {}×{} world", from[0], from[1], world.width, world.height)));
+            }
+            // A still frame keeps the share's bits (§0.5 [M0-D277]); a moved one spreads it over the swept cells.
+            let share = if from == *cell { share } else { (f64::from(share) * stroke_spread(kind == 1, radius, from, *cell)) as f32 };
             let mut r = [0u32; RECORD_WORDS];
-            r[..6].copy_from_slice(&[kind, cell[0], cell[1], radius, species as u32, share.to_bits()]);
+            r[..8].copy_from_slice(&[kind, cell[0], cell[1], radius, species as u32, share.to_bits(), from[0], from[1]]);
             Ok(r)
         };
         let mut patch_cells = 0;

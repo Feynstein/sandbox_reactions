@@ -49,6 +49,8 @@
 // 0), c = b − a_Y, k = A Σ^a/b; the heat q ΔX_Fe into the energy and group N at once. A cell the closed form leaves within
 // LAND_ULPS f32 ulps of its limit lands on it: gate-limited, nudged until Y_eΣ ≤ Σ_N as `rate_g` reads it (so the next
 // pass's rate is 0); iron-limited, all its iron. The step is no sub-step: the counters count the sub-cycles alone.
+// [M0-D281] Its heat is drawn from ε_th only down to the hold's band, ε_th = η_hold · ε_cold of the fractions after the
+// conversion: max(q ΔX_Fe, −max(ε_th' − η_hold ε_cold', 0)), the rest neither taken nor booked (the twin's); pinned, whole.
 //
 // `react_begin` clears the step's counters; `react_cells` burns and adds to the counters with u32 atomics (order-free, never
 // a float, §1.3.4) — the state and the booking each have one writer invocation per slot.
@@ -105,7 +107,8 @@ struct ReactParams {
     a_nu: f32,
     t_nu: f32,
     m_nu: f32,
-    _b: u32,
+    // §2.7's η_hold: [M0-D281] N_Fe draws its heat down to η_hold · ε_cold and no further.
+    eta_hold: f32,
     recs: array<Record, 16>,
     // ln f of record r at node i: entry 256 r + i, four to a vec4.
     ln_f: array<vec4<f32>, 1024>,
@@ -587,7 +590,12 @@ fn react_cells(@builtin(global_invocation_id) id: vec3<u32>) {
         latched = true;
         let dm = nfe_exact(r, sigma, dt);
         if (dm > 0.0) {
-            let heat = rec.coef.z * dm;
+            var heat = rec.coef.z * dm;
+            // [M0-D281] drawn from ε_th only down to the hold's band, η_hold · ε_cold of the converted fractions (header).
+            if (!pin && heat < 0.0) {
+                let cold1 = eps_cold(sigma, composition(cx).y_e, cx[ID_N]);
+                heat = max(heat, -max(e_tot - cold1 - params.eta_hold * cold1, 0.0));
+            }
             if (!pin) {
                 e_tot += heat;
             }

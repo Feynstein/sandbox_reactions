@@ -1,0 +1,73 @@
+# 2026-12-21T19:34:28-05:00 laserax-ai: python3 tools/pb/verify.py stages --force --task M0-D296 (the lead: «Run that for me»; first forced try killed at 2 min by a session drop, 19:04)
+progress: still running stages[sun] +2 · elapsed 30 s · ETA ~7 min — basis: 3 units from 3 last-run records on laserax-ai (2026-11-26 to 2026-12-20)
+progress: still running stages[sun] +2 · elapsed 1 min · ETA ~7 min — basis: 3 units from 3 last-run records on laserax-ai (2026-11-26 to 2026-12-20)
+progress: still running stages[sun] +2 · elapsed 2 min · ETA ~6 min — basis: 3 units from 3 last-run records on laserax-ai (2026-11-26 to 2026-12-20)
+progress: still running stages[sun] +2 · elapsed 2 min · ETA ~6 min — basis: 3 units from 3 last-run records on laserax-ai (2026-11-26 to 2026-12-20)
+progress: still running stages[sun] +2 · elapsed 3 min · ETA ~6 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] +2 · elapsed 3 min · ETA ~6 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] +2 · elapsed 4 min · ETA ~6 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] +1 · elapsed 4 min · ETA ~6 min — basis: 3 units from 3 last-run records on laserax-ai (2026-11-26 to 2026-12-20)
+progress: still running stages[sun] +1 · elapsed 5 min · ETA ~6 min — basis: 3 units from 3 last-run records on laserax-ai (2026-11-26 to 2026-12-20)
+progress: still running stages[sun] +1 · elapsed 5 min · ETA ~5 min — basis: 3 units from 3 last-run records on laserax-ai (2026-11-26 to 2026-12-20)
+progress: still running stages[sun] +1 · elapsed 6 min · ETA ~5 min — basis: 3 units from 3 last-run records on laserax-ai (2026-11-26 to 2026-12-20)
+progress: still running stages[sun] +1 · elapsed 6 min · ETA ~4 min — basis: 3 units from 3 last-run records on laserax-ai (2026-11-26 to 2026-12-20)
+progress: still running stages[sun] +1 · elapsed 7 min · ETA ~4 min — basis: 3 units from 3 last-run records on laserax-ai (2026-11-26 to 2026-12-20)
+progress: still running stages[sun] +1 · elapsed 7 min · ETA ~7 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] +1 · elapsed 8 min · ETA ~7 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] +1 · elapsed 8 min · ETA ~7 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] +1 · elapsed 9 min · ETA ~7 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] +1 · elapsed 9 min · ETA ~7 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] +1 · elapsed 10 min · ETA ~7 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 10 min · ETA ~4 min — basis: 3 units from 3 last-run records on laserax-ai (2026-11-26 to 2026-12-20)
+progress: still running stages[sun] · elapsed 11 min · ETA ~3 min — basis: 3 units from 3 last-run records on laserax-ai (2026-11-26 to 2026-12-20)
+progress: still running stages[sun] · elapsed 11 min · ETA ~3 min — basis: 3 units from 3 last-run records on laserax-ai (2026-11-26 to 2026-12-20)
+progress: still running stages[sun] · elapsed 12 min · ETA ~2 min — basis: 3 units from 3 last-run records on laserax-ai (2026-11-26 to 2026-12-20)
+progress: still running stages[sun] · elapsed 12 min · ETA ~2 min — basis: 3 units from 3 last-run records on laserax-ai (2026-11-26 to 2026-12-20)
+progress: still running stages[sun] · elapsed 13 min · ETA ~1 min — basis: 3 units from 3 last-run records on laserax-ai (2026-11-26 to 2026-12-20)
+progress: still running stages[sun] · elapsed 13 min · ETA ~55 s — basis: 3 units from 3 last-run records on laserax-ai (2026-11-26 to 2026-12-20)
+progress: still running stages[sun] · elapsed 14 min · ETA ~25 s — basis: 3 units from 3 last-run records on laserax-ai (2026-11-26 to 2026-12-20)
+progress: still running stages[sun] · elapsed 14 min · ETA ~14 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 15 min · ETA ~14 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 15 min · ETA ~15 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 16 min · ETA ~15 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 16 min · ETA ~16 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 17 min · ETA ~16 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 17 min · ETA ~17 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 18 min · ETA ~17 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 18 min · ETA ~18 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 19 min · ETA ~18 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 19 min · ETA ~19 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 20 min · ETA ~19 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 20 min · ETA ~20 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 21 min · ETA ~20 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 21 min · ETA ~21 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 22 min · ETA ~21 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 22 min · ETA ~22 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 23 min · ETA ~22 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 23 min · ETA ~23 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 24 min · ETA ~23 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 24 min · ETA ~24 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 25 min · ETA ~24 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 25 min · ETA ~25 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 26 min · ETA ~25 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 26 min · ETA ~26 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 27 min · ETA ~26 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 27 min · ETA ~27 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 28 min · ETA ~27 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 28 min · ETA ~28 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 29 min · ETA ~28 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 29 min · ETA ~29 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 30 min · ETA ~29 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 30 min · ETA ~30 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 31 min · ETA ~30 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 31 min · ETA ~31 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running stages[sun] · elapsed 32 min · ETA ~31 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: scope stages NO-GO 32 min wall · 1/1 scopes · elapsed 32 min · ETA ~0.00 s — basis: nothing to run on laserax-ai
+stages    2/1/0        45 min  NO-GO
+logs: milestones/m0/logs/M0-D296.<scope>.log · record: loop_times.jsonl · tree b98a8466a98e+c64cc4c3fbef
+anchor: 4 path×scope entries moved by this run
+anchor: 493 paths checked · 610 skipped (4 classes) · 6 never checked · 58 stale · 1 unclassified · 0 owed · 557 covered of 1168 visible
+FAILED:
+  stages: stages[sun]: 1 failed · log milestones/m0/logs/M0-D296.stages.log
+verify: 2 passed, 1 failed, 0 skipped · 0/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 32 min · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 0.48->35.01
+=== NO-GO: stages: stages[sun]: 1 failed · log milestones/m0/logs/M0-D296.stages.log ===

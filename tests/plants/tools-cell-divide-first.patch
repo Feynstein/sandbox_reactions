@@ -1,0 +1,16 @@
+--- a/crates/sr-app/src/ui/left.rs
++++ b/crates/sr-app/src/ui/left.rs
+@@ -608,9 +608,10 @@
+     if !rect.contains(pos) || rect.width() <= 0.0 || rect.height() <= 0.0 {
+         return None;
+     }
+-    // The product before the division: exact wherever a pixel's offset is a whole number of points.
+-    let x = ((pos.x - rect.min.x) * world.width as f32 / rect.width() + CELL_EDGE_SLIP).floor() as u32;
+-    let y = ((pos.y - rect.min.y) * world.height as f32 / rect.height() + CELL_EDGE_SLIP).floor() as u32;
++    // Planted: the division before the product, no slip allowed (M0-D133's mapping): 30 columns and 30 rows read the cell before.
++    let _ = CELL_EDGE_SLIP;
++    let x = ((pos.x - rect.min.x) / rect.width() * world.width as f32).floor() as u32;
++    let y = ((pos.y - rect.min.y) / rect.height() * world.height as f32).floor() as u32;
+     (x < world.width && y < world.height).then_some([x, y])
+ }
+ 

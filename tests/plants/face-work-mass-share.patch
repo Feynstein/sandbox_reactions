@@ -1,0 +1,11 @@
+--- a/crates/sr-physics/src/reference/hydro.rs
++++ b/crates/sr-physics/src/reference/hydro.rs
+@@ -1175,7 +1175,7 @@
+         let pay = if cost <= kl + kh { (w * cost).min(kl).max(cost - kh) } else { kl + w * (cost - kl - kh) };
+         [-pay, pay - cost]
+     } else {
+-        let w = if rest < 0.0 && al + ah > 0.0 { al / (al + ah) } else { w };
++        let w = if rest < 0.0 && al + ah > 0.0 && al < 0.0 { al / (al + ah) } else { w };
+         [w * rest, (1.0 - w) * rest]
+     };
+     [kick, own_l + rl + el, own_h + rh + eh]

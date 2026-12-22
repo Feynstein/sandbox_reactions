@@ -1,0 +1,12 @@
+--- a/crates/sr-app/src/ui/left.rs
++++ b/crates/sr-app/src/ui/left.rs
+@@ -600,7 +600,8 @@
+ 
+ /// How far short of a cell's edge, in cells, the pointer still reads that cell (M0-D294): a pixel on the edge, its position
+ /// rounded to f32 in points, lands up to 0.0004 of a cell under it. No whole pixel lies this close without being on the edge.
+-const CELL_EDGE_SLIP: f32 = 1.0 / 256.0;
++// Planted: no slip allowed — at a fractional display scale a cell's first pixel reads the cell before (M0-D294's plant).
++const CELL_EDGE_SLIP: f32 = 0.0;
+ 
+ /// The world cell under `pos` when the world's image fills `rect` (§1.11), none outside it: every pixel its own cell's, the
+ /// first of a cell included ([`CELL_EDGE_SLIP`]).

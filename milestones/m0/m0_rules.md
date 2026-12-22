@@ -549,6 +549,7 @@ the lead with the new evidence, never applies it. Started by M0-TB, 2026-10-08.
   `CLAUDE_EFFORT=xhigh`), `rung_record.py now` → `model=claude-opus-5-5 level=xhigh plugin=installed`; `RUNGS` holds
   every rung of the 2026-12-13 ladder (the 8, and Haiku 5.5, high beside them — the switch's table read that day);
   `switch.mjs` is unchanged at v13.1 (the copy equals its marker), so the install is current.
+  Re-probed 2026-12-21 by M0-TM22: Claude Code 2.1.353 (`AI_AGENT=claude-code_2-1-353_agent`, `CLAUDECODE=1`, `CLAUDE_EFFORT=xhigh`), `rung_record.py now` → `model=claude-opus-5-5 level=xhigh plugin=installed` (the launch, before the rename); the switch `pb-switch@pb` 12.3.14 at user scope (`~/.claude/plugins/installed_plugins.json`, updated 2026-12-21T20:52:46Z; `~/.claude/plugins/cache/pb/pb-switch/12.3.14/`) — the playbook's 12.3.13 plus `Opus 5.6, max|xhigh|high` → `claude-opus-5-6` and `Sonnet 5.6, high|medium` → `claude-sonnet-5-6`, the 5.5 rows kept; the project's `tools/pb/switch.mjs` stays the playbook's, never rebuilt or reinstalled from (it would drop the 5.6 rows).
 
 ### Toolchains on win-laptop
 - Toolchains on win-laptop (M0-TE-win, 2026-10-08, logs/M0-TE-win.log): present — Python 3.13.14 as `python3` (Hazards:

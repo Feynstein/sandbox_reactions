@@ -1,0 +1,49 @@
+# M0-D288 log — linux-pc (laserax-ai), 2026-12-21T09:26:14-05:00
+## Repro: bash tests/gpu.sh held_core physics the_walks_dab
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 1.824 / 2.282 / 6.409 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 7.696 sb; floor_added over steps 50–305 -1.7204 (bound 123; 12,343 before); Δ(E + W) -502.432, sim time 3.3137
+
+thread 'held_core::the_walks_dab_rests_on_its_held_core' (1717043) panicked at crates/sr-engine/tests/gpu/held_core.rs:888:5:
+the rim d 7–9 at [1.824187862889687, 2.2824375954724054, 6.408906549061538] sb (bound 4)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    held_core::the_walks_dab_rests_on_its_held_core
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 605 filtered out; finished in 14.93s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+real	0m15.004s
+user	0m14.940s
+sys	0m0.053s
+## probe (scratch /home/ybelanger/private/sr-d288-scratch, build/d288/gpu-probe): d288_probe, D288_FLUX tree|hll|conv
+D288 H flux="conv": rim d 7–9 3.527 / 1.973 / 2.459 sb, ring 7.012; floor 166.9223
+D288 H flux="hll": rim d 7–9 3.158 / 1.753 / 2.398 sb, ring 7.874; floor 136.2048
+D288 H flux="": rim d 7–9 1.824 / 2.282 / 6.409 sb, ring 7.696; floor 361.9269
+conv: SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 3.527 / 1.973 / 2.459 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 7.012 sb; floor_added over steps 50–305 -1.0715 (bound 123; 12,343 before); Δ(E + W) -112.774, sim time 3.3585
+hll: SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 3.158 / 1.753 / 2.398 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 7.874 sb; floor_added over steps 50–305 -0.8767 (bound 123; 12,343 before); Δ(E + W) -72.672, sim time 3.3584
+tree: SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 1.824 / 2.282 / 6.409 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 7.696 sb; floor_added over steps 50–305 -1.7204 (bound 123; 12,343 before); Δ(E + W) -502.432, sim time 3.3137
+vac:0.3: SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 1.693 / 1.928 / 6.229 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 7.709 sb; floor_added over steps 50–305 -1.3840 (bound 123; 12,343 before); Δ(E + W) -491.885, sim time 3.3143
+vac:1: SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 1.607 / 2.143 / 7.324 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 7.921 sb; floor_added over steps 50–305 -1.4641 (bound 123; 12,343 before); Δ(E + W) -411.975, sim time 3.3310
+vac:2: SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 2.690 / 6.325 / 6.699 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 6.918 sb; floor_added over steps 50–305 -1.2665 (bound 123; 12,343 before); Δ(E + W) -174.074, sim time 3.3585
+vac:4: SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 3.478 / 1.955 / 2.478 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 7.027 sb; floor_added over steps 50–305 -0.9146 (bound 123; 12,343 before); Δ(E + W) -114.330, sim time 3.3585
+## GPU conv (scratch hydro.wgsl D288_CONV=true): gpu_the_walks_dab, RTX 5090
+SR-HELD-DAB GPU "NVIDIA GeForce RTX 5090": held 109 at step 305; rim d 7–9 (+x) 3.487 / 1.889 / 2.390 sb (bound 4), the ring's hottest 7.118 sb; over steps 50–305 floor_added -1.0574, created -0.2311 (Δ(E + W) -115.9208, left 115.6898; bound 123 each; 12,339 and 12,340 before M0-D279), sim time 3.358458253555
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 606 filtered out; finished in 5.86s
+R_conv: 21100-21400 2.296e+06 | 21400-21600 1.202e+06 | 21600-22400 7.507e+05 | 22400-26000 1.887e+05 | 21100-26000 4.438e+06 | events [('core_collapse', 21100), ('supernova', 21200)] | Δinvariant +7.987e-01 (+1.66e-07 |W|)
+R_near_nearsig_k0: 21100-21400 4.367e+03 | 21400-21600 0.000e+00 | 21600-22400 9.347e+05 | 22400-26000 2.048e+06 | 21100-26000 2.987e+06 | events [('core_collapse', 21100), ('supernova', 21200)] | Δinvariant -1.161e+01 (-2.28e-06 |W|)
+L_conv: 20100-20700 2.104e+06 | 20700-25600 1.138e+06 | 20100-25600 3.242e+06 | events [('core_collapse', 20600), ('supernova', 20700)] | Δinvariant -4.869e+00 (-1.02e-06 |W|)
+L_near_nearsig_k0: 20100-20700 1.173e+04 | 20700-25600 3.085e+06 | 20100-25600 3.097e+06 | events [('core_collapse', 20500), ('supernova', 20600)] | Δinvariant -1.089e+01 (-2.16e-06 |W|)
+unbal gpu: SR-HELD-DAB GPU "NVIDIA GeForce RTX 5090": held 109 at step 305; rim d 7–9 (+x) 17.846 / 18.968 / 17.188 sb (bound 4), the ring's hottest 20.038 sb; over steps 50–305 floor_added 12223.1933, created 12223.9286 (Δ(E + W) +10732.8376, left 1491.0910; bound 123 each; 12,339 and 12,340 b
+unbal twin: SR-HELD-DAB twin: held 109 at step 0, 109 at 305; rim d 7–9 (+x) 17.422 / 16.093 / 13.675 sb (bound 4; 18.2 / 19.0 / 17.0 before M0-D279), the ring's hottest 19.202 sb; floor_added over steps 50–305 6701.6795 (bound 123; 12,343 before); Δ(E + W) +6051.550, sim time 3.2826
+unbal gpu (clean): SR-HELD-DAB GPU "NVIDIA GeForce RTX 5090": held 109 at step 305; rim d 7–9 (+x) 17.397 / 16.059 / 13.640 sb (bound 4), the ring's hottest 19.255 sb; over steps 50–305 floor_added 6719.5683, created 6720.2663 (Δ(E + W) +6068.0255, left 652.2407; bound 123 each; 12,339 and 12,3
+tree s100: ring max 3.53 <T>m 1.75 | env max infall 4.21 · s150: ring max 8.63 <T>m 3.19 | env max infall 7.51 · s200: ring max 9.67 <T>m 3.48 | env max infall 7.02 · s250: ring max 8.51 <T>m 3.65 | env max infall 7.53 · s305: ring max 7.70 <T>m 4.06 | env max infall 8.17
+hll s100: ring max 4.34 <T>m 1.69 | env max infall 3.80 · s150: ring max 4.84 <T>m 3.08 | env max infall 7.74 · s200: ring max 7.65 <T>m 3.85 | env max infall 7.30 · s250: ring max 6.88 <T>m 4.07 | env max infall 7.91 · s305: ring max 7.87 <T>m 4.47 | env max infall 8.66
+conv s100: ring max 3.91 <T>m 1.68 | env max infall 3.80 · s150: ring max 6.00 <T>m 3.17 | env max infall 7.35 · s200: ring max 7.96 <T>m 4.06 | env max infall 7.05 · s250: ring max 6.61 <T>m 4.02 | env max infall 7.73 · s305: ring max 7.01 <T>m 4.35 | env max infall 8.99

@@ -1,0 +1,12 @@
+--- a/crates/sr-app/src/ui/left.rs
++++ b/crates/sr-app/src/ui/left.rs
+@@ -537,7 +537,8 @@
+             *self = Hold { cell: button.pressed, ..Hold::default() };
+         }
+         let tail = button.released.filter(|&up| button.pressed.is_some() || self.cell.is_some_and(|last| last != up));
+-        let to = button.held.or(tail);
++        // Planted: a release after a held frame paints nothing — a flick's tail lost (M0-D293's plant).
++        let to = button.held.or(tail.filter(|_| button.pressed.is_some()));
+         let share = self.frame(now, to.is_some())?;
+         let stroke = to.map(|to| Stroke { from: self.stroke_from(to), to, share });
+         if button.held.is_none() {

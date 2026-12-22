@@ -1,0 +1,35 @@
+progress: scope ledger GO 6.53 s wall · 1/1 scopes · elapsed 6.89 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+ledger    8/0/0        6.53 s  GO
+logs: milestones/m0/logs/M0-D287.<scope>.log · record: loop_times.jsonl · tree b98a8466a98e+fbc428d13a6c
+anchor: 3 path×scope entries moved by this run
+anchor: 374 paths checked · 593 skipped (4 classes) · 154 never checked · 17 stale · 1 unclassified · 0 owed · 545 covered of 1139 visible
+verify: 8 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 6.62 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 8.05->7.03
+=== GO ===
+n (bound 1e-3); radiated 2.1724e5, floor_added -9.4690e0, escaped 2.1091e2, ΔW -4.9472e5
+ok
+test ledger::a_snapshot_from_before_the_hold_restores_with_the_held_terms_zero ... ok
+test ledger::bounce_500_steps_the_mass_and_the_momentum_hold ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=3.653459 until=none
+bounce: steps 1..500, mass drift 4.731e-8, momentum drift 6.644e-9 of Σm|u| = 3.541e3, energy drift 4.969e-6 (reported), escaped 0, taken back 4.128e-3 (reported)
+ok
+test ledger::gas_driven_against_a_held_block_books_held_and_the_momentum_holds ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=5.277374 until=none
+SR-LEDGER-HELD wall: held (7.5422e2, 8.5651e-2) = 3.031e-1 of Σm|u| 2.4884e3, escaped [-45.84968088453706,2.097194066158433]; vacuum_reset 2.121e-2 × u_max 22.515 → bound 1.929e-4; mass drift 5.955e-11, momentum drift 4.306e-9 of Σm|u|
+ok
+test ledger::leave_500_steps_collapsing_with_mass_leaving_the_mass_holds_and_the_escaped_term_is_in_it ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=3.674871 until=none
+leave: escaped mass 9.049684e0 of 1.017499e3 (8.894e-3), momentum escaped Array [Number(149.05804259379403), Number(-0.0005014281028047109)], mass drift 2.504e-9, momentum drift 5.322e-9 of Σm|u| = 3.544e3, energy drift 4.736e-6 (reported), escaped energy 9.200040e1, taken back 5.908502e-3 = 1.667e-6 of Σm|u| (band 1e-4)
+ok
+test ledger::leave_500_steps_without_gravity_the_momentum_holds_to_what_a_vacuum_reset_removes ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=15.924653 until=none
+leave without gravity: escaped mass 2.856273e2 of 1.017169e3, escaped x momentum 1.303303e3, vacuum_reset 1.963e-2 × u_max 7.003 → bound 8.810e-5; mass drift 1.031e-8, momentum drift 7.348e-8 of Σm|u| = 1.578e3
+ok
+test ledger::the_held_disk_writes_the_ledgers_held_into_summary_json ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1000 sim_time=8.487118 until=none
+SR-LEDGER-HELD disk M 900: steps 1..1000, held (-1.8826e-3, 4.9944e-3) = 1.710e-4 of Σm|u| 3.1221e1; grid (1.8461e-3, -5.2001e-3); invariant drift 6.708e-6 of Σm|u| with held (band 1e-3), 1.768e-4 without; snapshot's held (0.0000e0, 0.0000e0) + spared (-1.8826e-3, 4.9944e-3)
+ok
+test ledger::the_terms_and_the_invariants_on_a_hand_made_summary ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 598 filtered out; finished in 6.37s
+
+

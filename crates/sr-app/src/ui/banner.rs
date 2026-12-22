@@ -103,17 +103,19 @@ impl Feed {
     }
 
     /// An event of the Tracker, as the observers' `kind` writes it, for `object`, read back at egui time `wall`. An ignition
-    /// the slow-down's banner does not name starts the notice, whatever the setting.
-    pub fn event(&mut self, time: &mut TimeControl, object: u32, kind: &str, wall: f64) {
-        let Some(event) = slow_down_event(kind) else { return };
+    /// the slow-down's banner does not name starts the notice, whatever the setting. True when this call booked it — its first
+    /// sight for the object.
+    pub fn event(&mut self, time: &mut TimeControl, object: u32, kind: &str, wall: f64) -> bool {
+        let Some(event) = slow_down_event(kind) else { return false };
         if self.fired.contains(&(object, event)) {
-            return;
+            return false;
         }
         self.fired.push((object, event));
         time.on_event(event);
         if event == Event::Ignition && time.banner() != Some(Event::Ignition) {
             self.notice_until = Some(wall + NOTICE_SECONDS);
         }
+        true
     }
 
     /// A frame the latch cut, after which the Tracker reads `objects`: the iron slow-down (`latch`) when the cut belongs to a
@@ -163,6 +165,9 @@ pub struct Frames {
     events: Feed,
     /// The objects of the world as the right panel reads them, and the selection (ui::right).
     stars: Stars,
+    /// The last supernova's light ring (§1.11 [M0-D290]): its object's centre (cells), and the egui time of the first frame that
+    /// asked for it (`ring`) — none until then.
+    ring: Option<([f64; 2], Option<f64>)>,
 }
 
 impl Frames {
@@ -178,7 +183,22 @@ impl Frames {
             watch: Watch::new(physics, world_width, 0.0),
             events: Feed::new(),
             stars: Stars::new(physics, cal, world_width, 0.0)?,
+            ring: None,
         })
+    }
+
+    /// The light ring of the last supernova booked (§1.11 [M0-D290]) for a frame drawn at egui time `now` (s): its object's
+    /// centre in cells, and its start on the wall clock — the `now` of the first frame that asks after the booking, never the
+    /// read-back's time, which trails by the frame before it (seconds, where a frame near a core collapse takes that long, so a
+    /// ring started there would end before it was drawn). A later supernova replaces it; a Clear removes it.
+    pub fn ring(&mut self, now: f64) -> Option<([f64; 2], f64)> {
+        let (centre, start) = self.ring.as_mut()?;
+        Some((*centre, *start.get_or_insert(now)))
+    }
+
+    /// Books a supernova's light ring at `centre`, its start left to the next frame (`ring`).
+    fn book_ring(&mut self, centre: [f64; 2]) {
+        self.ring = Some((centre, None));
     }
 
     /// The objects of the world and the selection.
@@ -207,6 +227,7 @@ impl Frames {
         self.world += 1;
         self.stars.restart(self.sim_time);
         self.events = Feed::new();
+        self.ring = None;
     }
 
     /// The ignition notice at egui time `now` (`Feed::notice`).
@@ -254,7 +275,13 @@ impl Frames {
             self.events.cut(time, self.watch.objects());
         }
         for event in fresh {
-            self.events.event(time, event.object, event.kind, wall);
+            let booked = self.events.event(time, event.object, event.kind, wall);
+            // The supernova's light ring starts at its object's centre, once per object as its banner is (§1.11 [M0-D290]).
+            if booked && event.kind == "supernova" {
+                if let Some(centre) = self.watch.objects().iter().find(|o| o.id == event.object).map(|o| o.centre) {
+                    self.book_ring(centre);
+                }
+            }
         }
         self.stars.update(&frame.summary, at, wall);
     }
@@ -341,6 +368,31 @@ mod tests {
         feed.event(&mut time, 1, "supernova", 0.0);
         assert_eq!(value(&time), 0.1);
         assert_eq!(text(&time).as_deref(), Some("Slowed down: supernova — press + to speed up again"));
+    }
+
+    #[test]
+    fn a_supernova_is_booked_once_per_object_whatever_the_setting() {
+        // What starts the light ring (§1.11 [M0-D290]): the first sight of each object's supernova, the slow-down on or off.
+        let (mut time, mut feed) = (clock(5), Feed::new());
+        time.set_slow_down(false);
+        assert!(feed.event(&mut time, 1, "supernova", 0.0), "the first sight books it");
+        assert!(!feed.event(&mut time, 1, "supernova", 0.5), "the same object's again does not");
+        assert!(feed.event(&mut time, 2, "supernova", 1.0), "another object's does");
+        assert!(!feed.event(&mut time, 3, "sink_formed", 1.0) && !feed.event(&mut time, 3, "ending", 1.0), "not a slow-down event");
+    }
+
+    #[test]
+    fn the_ring_starts_at_the_first_frame_that_draws_it_and_a_clear_ends_it() {
+        // §1.11 [M0-D290]: the read-back's time trails by a frame, seconds near a core collapse (M0-D290's window run).
+        let mut frames = Frames::new(&physics(), &calibration(), 600).unwrap();
+        assert_eq!(frames.ring(1.0), None, "none before a supernova");
+        frames.book_ring([400.5, 400.5]);
+        assert_eq!(frames.ring(10.0), Some(([400.5, 400.5], 10.0)), "the first frame after the booking starts it");
+        assert_eq!(frames.ring(10.5), Some(([400.5, 400.5], 10.0)), "later frames keep its start: it ages on the wall clock");
+        frames.book_ring([100.5, 200.5]);
+        assert_eq!(frames.ring(30.0), Some(([100.5, 200.5], 30.0)), "a second supernova replaces it, started anew");
+        frames.clear();
+        assert_eq!(frames.ring(31.0), None, "a Clear removes it");
     }
 
     #[test]

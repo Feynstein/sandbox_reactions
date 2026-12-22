@@ -1,0 +1,32 @@
+ui_tools  GO (already GO on these bytes at 2026-12-21T17:51:39-05:00 by M0-D294, fingerprint 6a3aa490e8f3 — not re-run)
+ui_zoom   GO (already GO on these bytes at 2026-12-21T17:51:39-05:00 by M0-D294, fingerprint 6a044453953f — not re-run)
+ui_tools · red-arm proven by M0-D294 2026-12-21T17:52:22-05:00 (tools-cell-divide-first, tools-hold-per-frame, tools-lists-neutron, tools-stroke-from-pointer, tools-stroke-head-lost, tools-stroke-tail-lost) - not re-run
+ui_zoom · red-arm proven by M0-D294 2026-12-21T17:52:52-05:00 (zoom-border-over-cells, zoom-cell-drifts, zoom-cell-edge-slips) - not re-run
+FLAG oracle: tests/plants/tools-cell-divide-first.patch changed since M0-D294's start - a test, case or check M0-D294's Deliver: does not name
+FLAG oracle: tests/plants/zoom-cell-edge-slips.patch changed since M0-D294's start - a test, case or check M0-D294's Deliver: does not name
+FLAG oracle: tools/pb/verify.json changed since M0-D294's start - a test, case or check M0-D294's Deliver: does not name
+FLAG oracle: scope `ui_tools` changed in tools/pb/verify.json - M0-D294's Deliver: names neither it nor the manifest
+FLAG oracle: scope `ui_zoom` changed in tools/pb/verify.json - M0-D294's Deliver: names neither it nor the manifest
+logs: milestones/m0/logs/M0-D294.<scope>.log · record: loop_times.jsonl · tree b98a8466a98e+338a252db41f
+anchor: 0 path×scope entries moved by this run
+anchor: 496 paths checked · 609 skipped (4 classes) · 2 never checked · 59 stale · 1 unclassified · 0 owed · 557 covered of 1167 visible
+uncommitted: 86 path(s) not committed (42 changed, 44 untracked)
+left to the V: boot (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: build (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: capture (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: desktop (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: measure_ui (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: plan_lint (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_banner (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_display (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_inspect (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_legend (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_presets (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_remnant (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_star (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_theme (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_topbar (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_world (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: web (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+verify: 39 passed, 0 failed, 0 skipped · 2/2 scopes GO · 0 skipped · 0 owed · 12 arms owed · 2 not re-run · 0 NOT RUN · 0 not impacted · 0.11 s + loop 0.45 s · mode claim · jobs 8 · box laserax-ai · python 3.12.3 · load 3.9->3.75 · base: M0-D294's start 2026-12-21T17:49:59-05:00
+=== GO ===

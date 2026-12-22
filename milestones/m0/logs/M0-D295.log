@@ -1,0 +1,13 @@
+M0-D295 log opened 2026-12-21T13:59:48-05:00 on laserax-ai (linux-pc)
+== Verify 3: port to /home/ybelanger/private/sr-d291-scratch time.rs, build 2026-12-21T13:59:48-05:00
+   Compiling sr-physics v0.0.0 (/home/ybelanger/private/sr-d291-scratch/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sr-d291-scratch/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/home/ybelanger/private/sr-d291-scratch/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 7.72s
+== run: bench from build/d285/massive/dumps/s_19000.bin, max, slowdown on, --max-steps 40000 2026-12-21T14:00:01-05:00
+exit=0
+D291 CUT step=19831 sim=170.1634 latch_after_step=Some(131074) fresh=true banner_before=None banner_after=Some(IronBreakup) booked=[1]
+D291 CUT step=20557 sim=174.0197 latch_after_step=Some(131073) fresh=false banner_before=Some(Supernova) banner_after=Some(Supernova) booked=[1]
+D291 CUT step=23168 sim=186.9627 latch_after_step=Some(262145) fresh=false banner_before=Some(Supernova) banner_after=Some(Supernova) booked=[1, 4294967295]
+D291 CUT step=25129 sim=196.2129 latch_after_step=Some(131073) fresh=false banner_before=Some(Supernova) banner_after=Some(Supernova) booked=[1, 4294967295]
+D291 CUT step=26144 sim=200.9274 latch_after_step=Some(262145) fresh=false banner_before=Some(Supernova) banner_after=Some(Supernova) booked=[1, 4294967295]

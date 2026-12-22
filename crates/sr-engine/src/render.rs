@@ -20,6 +20,10 @@
 //! The glow: for the Glow view, [`Renderer::render`] draws the cell image into an image of its own, then runs shaders/glow.wgsl's
 //! passes over it — a bright pass on the brightest channel > 0.8 at half resolution, a separable 9-tap Gaussian (σ = 3 texels), the result
 //! upsampled and added at 0.6 — into the caller's target. The other views never go through them.
+//!
+//! The supernova's light ring ([`Ring`], [`ring_at`], [`Renderer::set_ring`]; §1.11 [M0-D290]): the glow's composite adds a ring
+//! of white light about a centre, of a radius, a width and a peak — none set, nothing is added and the image is byte for byte
+//! the glow's. The app starts it at a `supernova` event, at its object's centre, and reads [`ring_at`] on the wall clock.
 
 use sr_physics::observe::translate::TEMP_KELVIN;
 use sr_physics::registry::Elements;
@@ -248,6 +252,48 @@ fn display_words(display: &Display, kappa0: f64, dimming: &[f32]) -> Vec<u32> {
     words
 }
 
+/// The supernova's light ring (§1.11 [M0-D290]) lasts this long, in wall seconds — «about 1 s», the lead's word.
+pub const RING_SECONDS: f64 = 1.2;
+/// Its radius at its end, in cells: past the Giant's white disc (r ≈ 120 cells over the bright pass, M0-D276).
+pub const RING_END_RADIUS: f64 = 160.0;
+/// Its width (the Gaussian's σ across the ring, in cells) at its start and at its end, linear in between.
+pub const RING_WIDTH: [f64; 2] = [3.0, 6.0];
+/// Its peak, added to each channel of the Glow image at the ring's middle (clamped to 1, as the bloom is).
+pub const RING_PEAK: f64 = 1.0;
+
+/// The light ring as one frame draws it (§1.11 [M0-D290]): about `centre` (cells, the image's x and y), the added light
+/// `peak` · exp(−(d − `radius`)² / 2`width`²) in each channel at a cell's centre d cells from it.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Ring {
+    pub centre: [f64; 2],
+    pub radius: f64,
+    pub width: f64,
+    pub peak: f64,
+}
+
+/// The ring `age` wall seconds after the supernova at `centre` (§1.11 [M0-D290]), with u = age / [`RING_SECONDS`]: the radius
+/// [`RING_END_RADIUS`] · (1 − (1 − u)²) — out of the core fast, slowing as it spreads —, the width from [`RING_WIDTH`]'s first
+/// to its second, the peak [`RING_PEAK`] · min(1, 2(1 − u)) — full over the first half, faded out linearly over the second.
+/// `None` before the event (age < 0) and from its end on (u ≥ 1).
+pub fn ring_at(centre: [f64; 2], age: f64) -> Option<Ring> {
+    let u = age / RING_SECONDS;
+    if !(0.0..1.0).contains(&u) {
+        return None;
+    }
+    Some(Ring {
+        centre,
+        radius: RING_END_RADIUS * (1.0 - (1.0 - u) * (1.0 - u)),
+        width: RING_WIDTH[0] + (RING_WIDTH[1] - RING_WIDTH[0]) * u,
+        peak: RING_PEAK * (2.0 * (1.0 - u)).min(1.0),
+    })
+}
+
+/// The ring uniform's words (glow.wgsl `RingU`): centre x, y, radius, width, peak, three words of padding — all zero for none.
+fn ring_words(ring: Option<Ring>) -> Vec<u32> {
+    let r = ring.unwrap_or(Ring { centre: [0.0; 2], radius: 0.0, width: 1.0, peak: 0.0 });
+    [r.centre[0], r.centre[1], r.radius, r.width, r.peak, 0.0, 0.0, 0.0].map(|v| (v as f32).to_bits()).to_vec()
+}
+
 /// The four views of the cell image (§1.11); the discriminant is the shader's `view` word.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum View {
@@ -312,6 +358,8 @@ struct Glow {
     blur_h: (wgpu::ComputePipeline, wgpu::BindGroup),
     blur_v: (wgpu::ComputePipeline, wgpu::BindGroup),
     composite: wgpu::ComputePipeline,
+    /// The light ring's uniform (glow.wgsl `ring`), its peak 0 while none is set.
+    ring: wgpu::Buffer,
 }
 
 impl Glow {
@@ -338,6 +386,7 @@ impl Glow {
             blur_h: pass("glow_blur_h", &[entry(1, tex(&half_a)), entry(2, tex(&half_b))]),
             blur_v: pass("glow_blur_v", &[entry(1, tex(&half_b)), entry(2, tex(&half_a))]),
             composite: compute_pipeline(device, &module, "glow_composite"),
+            ring: init_buffer(device, "glow.ring", wgpu::BufferUsages::UNIFORM, &ring_words(None)),
             cells,
             half_a,
         }
@@ -359,6 +408,7 @@ impl Glow {
                 entry(0, wgpu::BindingResource::TextureView(&self.cells)),
                 entry(1, wgpu::BindingResource::TextureView(&self.half_a)),
                 entry(3, wgpu::BindingResource::TextureView(target)),
+                entry(4, self.ring.as_entire_binding()),
             ],
         });
         let mut pass = encoder.begin_compute_pass(&wgpu::ComputePassDescriptor { label: Some("glow.composite"), timestamp_writes: None });
@@ -384,6 +434,7 @@ pub struct Renderer {
     display_buf: wgpu::Buffer,
     extent: (wgpu::ComputePipeline, wgpu::BindGroup),
     glow: Glow,
+    ring: Option<Ring>,
     width: u32,
     height: u32,
 }
@@ -453,6 +504,7 @@ impl Renderer {
             display_buf,
             extent: (extent_pipeline, extent_eos),
             glow: Glow::new(device, world.width, world.height),
+            ring: None,
             width: world.width,
             height: world.height,
         }
@@ -467,6 +519,15 @@ impl Renderer {
         }
         self.display_buf = init_buffer(&self.device, "render.display", wgpu::BufferUsages::UNIFORM, &display_words(&display, self.kappa0, &self.dimming));
         self.display = display;
+    }
+
+    /// Sets the supernova's light ring (§1.11 [M0-D290]) the Glow view draws from the next [`Renderer::render`] on; `None`
+    /// draws none, the glow byte for byte. The uniform is rebuilt only when the ring changed.
+    pub fn set_ring(&mut self, ring: Option<Ring>) {
+        if ring != self.ring {
+            self.glow.ring = init_buffer(&self.device, "glow.ring", wgpu::BufferUsages::UNIFORM, &ring_words(ring));
+            self.ring = ring;
+        }
     }
 
     /// Records the image of `view` into `target` (a view of an [`IMAGE_FORMAT`] storage texture of the world's size): the
@@ -696,6 +757,21 @@ mod tests {
             assert!(t[0] < 0.5 && t[t.len() - 1] == 1.0, "S = {s}: ends {} … {}", t[0], t[t.len() - 1]);
             assert!(dimming(s, s) > 0.99 && dimming(s / 1.0e4, s) < 0.5, "S = {s}");
         }
+    }
+
+    #[test]
+    fn the_ring_runs_from_the_core_past_the_giant_and_fades_on_wall_time() {
+        let c = [400.0, 400.0];
+        assert_eq!(ring_at(c, -0.01), None, "none before the event");
+        assert_eq!(ring_at(c, RING_SECONDS), None, "none from its end on");
+        let start = ring_at(c, 0.0).unwrap();
+        assert!(start.radius == 0.0 && start.peak == RING_PEAK && start.centre == c, "{start:?}");
+        let end = ring_at(c, RING_SECONDS * 0.999).unwrap();
+        assert!(end.radius > 120.0, "past the Giant's disc by its end: {end:?}");
+        let ages: Vec<f64> = (0..100).map(|i| RING_SECONDS * i as f64 / 100.0).collect();
+        let rings: Vec<Ring> = ages.iter().map(|&a| ring_at(c, a).unwrap()).collect();
+        assert!(rings.windows(2).all(|w| w[1].radius > w[0].radius && w[1].peak <= w[0].peak && w[1].width >= w[0].width));
+        assert_eq!(ring_at(c, 0.5 * RING_SECONDS).unwrap().peak, RING_PEAK, "full over the first half");
     }
 
     #[test]

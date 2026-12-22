@@ -1,0 +1,164 @@
+==== 2026-12-21T17:52:52-05:00 ui_zoom · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai - one clean copy runs, and is recorded
+==== 2026-12-21T17:52:22-05:00 ui_zoom · clean · a fresh scratch copy of the tree
+== 2026-12-21T17:52:23-05:00 ui_zoom · task M0-D294 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::zoom::zoom_tests
+-- ui_zoom · exit=0 · 5.88 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-frbhcinl/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-frbhcinl/arm0/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-frbhcinl/arm0/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 5.80s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 13 tests
+test ui::zoom::zoom_tests::a_brush_at_z_eight_edits_the_cell_the_zoom_names ... ok
+test ui::zoom::zoom_tests::at_z_one_the_mapping_is_todays ... ok
+test ui::zoom::zoom_tests::centre_on_puts_the_cell_in_the_middle_as_far_as_the_world_allows ... ok
+test ui::zoom::zoom_tests::a_drag_moves_the_world_with_the_pointer ... ok
+test ui::zoom::zoom_tests::home_returns_to_the_whole_world_and_is_the_default ... ok
+test ui::zoom::zoom_tests::nothing_outside_the_viewport_or_the_world_is_a_cell ... ok
+test ui::zoom::zoom_tests::the_image_always_covers_the_viewport ... ok
+test ui::zoom::zoom_tests::the_image_corner_sits_on_a_physical_pixel ... ok
+test ui::zoom::zoom_tests::the_wheel_keeps_the_cell_under_the_cursor ... ok
+test ui::zoom::zoom_tests::the_wheel_sums_points_into_steps_and_a_line_is_a_step ... ok
+test ui::zoom::zoom_tests::the_world_has_a_one_pixel_edge_line_outside_its_cells ... ok
+test ui::zoom::zoom_tests::z_stops_at_one_and_eight ... ok
+test ui::zoom::zoom_tests::every_pixel_reads_the_cell_drawn_under_it ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 188 filtered out; finished in 0.01s
+
+
+==== 2026-12-21T17:52:29-05:00 ui_zoom · plant zoom-cell-drifts · a fresh scratch copy of the tree
+planted zoom-cell-drifts: tests/plants/zoom-cell-drifts.patch -> crates/sr-app/src/ui/zoom.rs
+== 2026-12-21T17:52:31-05:00 ui_zoom · task M0-D294 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::zoom::zoom_tests
+-- ui_zoom · exit=101 · 6.18 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-frbhcinl/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-frbhcinl/arm1/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-frbhcinl/arm1/crates/sr-app)
+warning: unused variable: `viewport`
+  --> crates/sr-app/src/ui/zoom.rs:51:57
+   |
+51 |     pub fn step(&mut self, steps: i32, pos: egui::Pos2, viewport: egui::Rect, world: WorldConfig) {
+   |                                                         ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_viewport`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-app` (bin "sandbox-reactions" test) generated 1 warning (run `cargo fix --bin "sandbox-reactions" -p sr-app --tests` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 6.08s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 13 tests
+test ui::zoom::zoom_tests::a_drag_moves_the_world_with_the_pointer ... ok
+test ui::zoom::zoom_tests::at_z_one_the_mapping_is_todays ... ok
+test ui::zoom::zoom_tests::a_brush_at_z_eight_edits_the_cell_the_zoom_names ... ok
+test ui::zoom::zoom_tests::centre_on_puts_the_cell_in_the_middle_as_far_as_the_world_allows ... ok
+test ui::zoom::zoom_tests::home_returns_to_the_whole_world_and_is_the_default ... ok
+test ui::zoom::zoom_tests::nothing_outside_the_viewport_or_the_world_is_a_cell ... ok
+test ui::zoom::zoom_tests::the_image_always_covers_the_viewport ... ok
+test ui::zoom::zoom_tests::the_image_corner_sits_on_a_physical_pixel ... ok
+test ui::zoom::zoom_tests::the_wheel_sums_points_into_steps_and_a_line_is_a_step ... ok
+test ui::zoom::zoom_tests::the_world_has_a_one_pixel_edge_line_outside_its_cells ... ok
+test ui::zoom::zoom_tests::the_wheel_keeps_the_cell_under_the_cursor ... FAILED
+test ui::zoom::zoom_tests::z_stops_at_one_and_eight ... ok
+test ui::zoom::zoom_tests::every_pixel_reads_the_cell_drawn_under_it ... ok
+
+failures:
+
+---- ui::zoom::zoom_tests::the_wheel_keeps_the_cell_under_the_cursor stdout ----
+
+thread 'ui::zoom::zoom_tests::the_wheel_keeps_the_cell_under_the_cursor' (2489609) panicked at crates/sr-app/src/ui/zoom.rs:194:13:
+assertion `left == right` failed: z = 2
+  left: Some([275, 225])
+ right: Some([150, 50])
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    ui::zoom::zoom_tests::the_wheel_keeps_the_cell_under_the_cursor
+
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 188 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-21T17:52:37-05:00 ui_zoom · plant zoom-border-over-cells · a fresh scratch copy of the tree
+planted zoom-border-over-cells: tests/plants/zoom-border-over-cells.patch -> crates/sr-app/src/ui/zoom.rs
+== 2026-12-21T17:52:38-05:00 ui_zoom · task M0-D294 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::zoom::zoom_tests
+-- ui_zoom · exit=101 · 6.08 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-frbhcinl/arm2/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-frbhcinl/arm2/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-frbhcinl/arm2/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 5.99s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 13 tests
+test ui::zoom::zoom_tests::a_drag_moves_the_world_with_the_pointer ... ok
+test ui::zoom::zoom_tests::at_z_one_the_mapping_is_todays ... ok
+test ui::zoom::zoom_tests::centre_on_puts_the_cell_in_the_middle_as_far_as_the_world_allows ... ok
+test ui::zoom::zoom_tests::a_brush_at_z_eight_edits_the_cell_the_zoom_names ... ok
+test ui::zoom::zoom_tests::home_returns_to_the_whole_world_and_is_the_default ... ok
+test ui::zoom::zoom_tests::nothing_outside_the_viewport_or_the_world_is_a_cell ... ok
+test ui::zoom::zoom_tests::the_image_always_covers_the_viewport ... ok
+test ui::zoom::zoom_tests::the_image_corner_sits_on_a_physical_pixel ... ok
+test ui::zoom::zoom_tests::the_wheel_keeps_the_cell_under_the_cursor ... ok
+test ui::zoom::zoom_tests::the_wheel_sums_points_into_steps_and_a_line_is_a_step ... ok
+test ui::zoom::zoom_tests::z_stops_at_one_and_eight ... ok
+test ui::zoom::zoom_tests::the_world_has_a_one_pixel_edge_line_outside_its_cells ... FAILED
+test ui::zoom::zoom_tests::every_pixel_reads_the_cell_drawn_under_it ... ok
+
+failures:
+
+---- ui::zoom::zoom_tests::the_world_has_a_one_pixel_edge_line_outside_its_cells stdout ----
+
+thread 'ui::zoom::zoom_tests::the_world_has_a_one_pixel_edge_line_outside_its_cells' (2489979) panicked at crates/sr-app/src/ui/zoom.rs:292:13:
+(439, 43) is on the line
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    ui::zoom::zoom_tests::the_world_has_a_one_pixel_edge_line_outside_its_cells
+
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 188 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-21T17:52:44-05:00 ui_zoom · plant zoom-cell-edge-slips · a fresh scratch copy of the tree
+planted zoom-cell-edge-slips: tests/plants/zoom-cell-edge-slips.patch -> crates/sr-app/src/ui/left.rs
+== 2026-12-21T17:52:45-05:00 ui_zoom · task M0-D294 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::zoom::zoom_tests
+-- ui_zoom · exit=101 · 6.08 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-frbhcinl/arm3/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-frbhcinl/arm3/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-frbhcinl/arm3/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 6.01s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 13 tests
+test ui::zoom::zoom_tests::a_drag_moves_the_world_with_the_pointer ... ok
+test ui::zoom::zoom_tests::at_z_one_the_mapping_is_todays ... ok
+test ui::zoom::zoom_tests::centre_on_puts_the_cell_in_the_middle_as_far_as_the_world_allows ... ok
+test ui::zoom::zoom_tests::a_brush_at_z_eight_edits_the_cell_the_zoom_names ... ok
+test ui::zoom::zoom_tests::the_image_always_covers_the_viewport ... ok
+test ui::zoom::zoom_tests::the_image_corner_sits_on_a_physical_pixel ... ok
+test ui::zoom::zoom_tests::home_returns_to_the_whole_world_and_is_the_default ... ok
+test ui::zoom::zoom_tests::the_wheel_keeps_the_cell_under_the_cursor ... ok
+test ui::zoom::zoom_tests::the_wheel_sums_points_into_steps_and_a_line_is_a_step ... ok
+test ui::zoom::zoom_tests::nothing_outside_the_viewport_or_the_world_is_a_cell ... ok
+test ui::zoom::zoom_tests::the_world_has_a_one_pixel_edge_line_outside_its_cells ... ok
+test ui::zoom::zoom_tests::z_stops_at_one_and_eight ... ok
+test ui::zoom::zoom_tests::every_pixel_reads_the_cell_drawn_under_it ... FAILED
+
+failures:
+
+---- ui::zoom::zoom_tests::every_pixel_reads_the_cell_drawn_under_it stdout ----
+
+thread 'ui::zoom::zoom_tests::every_pixel_reads_the_cell_drawn_under_it' (2490348) panicked at crates/sr-app/src/ui/zoom.rs:361:21:
+assertion `left == right` failed: ppp 1.25, z = 1, about [0, 0]: pixels that read another cell
+  left: ([651, 652, 656, 657, 661, 662, 666, 667, 671, 672, 676, 677, 681, 682, 686, 687, 691, 692, 696, 697, 701, 702, 706, 707, 711, 712, 716, 717, 721, 722, 726, 727, 731, 732, 736, 737, 741, 742, 746, 747, 751, 752, 756, 757, 761, 762, 766, 767, 771, 772, 776, 777, 781, 782, 786, 787, 791, 792, 796, 797, 801, 802, 806, 807, 811, 812, 816, 817, 821, 822, 826, 827, 831, 832, 836, 837, 841, 842, 846, 847, 851, 852, 856, 857, 861, 862, 866, 867, 871, 872, 876, 877, 881, 882, 886, 887, 891, 892, 896, 897, 901, 902, 906, 907, 911, 912, 916, 917, 921, 922, 926, 927, 931, 932, 936, 937, 941, 942, 946, 947, 951, 952, 956, 957, 961, 962, 966, 967, 971, 972, 976, 977, 981, 982, 986, 987, 991, 992, 996, 997, 1001, 1002, 1006, 1007, 1011, 1012, 1016, 1017, 1021, 1022, 1026, 1027, 1031, 1032, 1036, 1037, 1041, 1042, 1046, 1047, 1051, 1052, 1056, 1057, 1062, 1067, 1072, 1077, 1082, 1087, 1092, 1097, 1102, 1107, 1112, 1117, 1122, 1127, 1132, 1137, 1142, 1147, 1152, 1157, 1162, 1167, 1172, 1177, 1182, 1187, 1192, 1197, 1202, 1207, 1212, 1217, 1222, 1227, 1232, 1237, 1242, 1247, 1252, 1257, 1262, 1267, 1272, 1277, 1282, 1284, 1287, 1289, 1292, 1294, 1297, 1299, 1302, 1304, 1307, 1309, 1312, 1314, 1317, 1319, 1322, 1324, 1327, 1329, 1332, 1334, 1337, 1339, 1342, 1344, 1347, 1349, 1352, 1354, 1357, 1359, 1362, 1364, 1367, 1369, 1372, 1374, 1377, 1379, 1382, 1384, 1387, 1389, 1392, 1394, 1397, 1399, 1402, 1404, 1407, 1409, 1412, 1414, 1417, 1419, 1422, 1424, 1427, 1429, 1432, 1434, 1437, 1439, 1442, 1444, 1447, 1449], [157, 159, 163, 164, 168, 169, 173, 174, 178, 179, 183, 184, 188, 189, 193, 194, 198, 199, 203, 204, 208, 209, 213, 214, 218, 219, 223, 224, 228, 229, 233, 234, 238, 239, 243, 244, 248, 249, 253, 254, 258, 263, 268, 273, 278, 283, 288, 293, 298, 303, 308, 313, 318, 321, 323, 326, 328, 331, 333, 336, 338, 341, 343, 346, 348, 351, 353, 356, 358, 361, 366, 371, 376, 381, 386, 391, 396, 401, 406, 411, 416, 421, 426, 431, 436, 441, 446, 451, 456, 461, 466, 471, 476, 481, 486, 491, 496, 501, 506, 511, 516, 521, 526, 531, 536, 541, 546, 551, 556, 561, 642, 647, 652, 657, 662, 667, 672, 677, 682, 687, 692, 697, 702, 707, 712, 717, 722, 727, 732, 737, 742, 747, 752, 757, 762, 767, 772, 777, 782, 787, 792, 797, 802, 807, 812, 817, 822, 827, 832, 837, 842, 847, 852, 857, 862, 867, 872, 877, 882, 887, 892, 897, 902, 907, 912, 917, 922, 927, 932, 937, 942, 947, 952])
+ right: ([], [])
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    ui::zoom::zoom_tests::every_pixel_reads_the_cell_drawn_under_it
+
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 188 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+

@@ -475,14 +475,77 @@ pub const HOLD_STALL_S: f64 = 0.1;
 /// The held button's clock (§0.5 [M0-D262]): the share, in 1/60-s frames, that each drawn frame's edit stands for — the first
 /// frame of a press one (a tap is one 60-Hz frame at any rate), each later frame its wall-clock Δ since the last × 60,
 /// clamped at [`HOLD_STALL_S`]. A share the engine refused (its queue full) is owed to the next frame of the same press, so
-/// a hold's total follows its wall time on a 30-Hz, a 60-Hz and a 390-Hz screen alike.
+/// a hold's total follows its wall time on a 30-Hz, a 60-Hz and a 390-Hz screen alike. And the path's (§0.5 [M0-D277]): the
+/// cell the press's last landed edit stood on, which this frame's edit sweeps from ([`Hold::stroke_from`]), so a fast stroke
+/// leaves no gap between frames — from the cell the press went down on to the one it came up on (§0.5 [M0-D293],
+/// [`Hold::stroke`]).
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Hold {
     last: Option<f64>,
     owed: f32,
+    cell: Option<[u32; 2]>,
+}
+
+/// What the left button did on the world in one pass, in world cells — none where it did not, or outside the world.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Button {
+    /// Where the pass's last press went down.
+    pub pressed: Option<[u32; 2]>,
+    /// Where the pointer stands, the button still down at the pass's end.
+    pub held: Option<[u32; 2]>,
+    /// Where the button came up, no press after it.
+    pub released: Option<[u32; 2]>,
+}
+
+impl Button {
+    /// The pass's left button on the world's `response`, `cell_at` its pointer → cell map. The press and the release are read
+    /// from the pass's own events: egui keeps a press's origin only until its release and calls no drag shorter than a pass
+    /// anything. Nothing but the Clear dialog (the caller's to ask) lies over the world, so a press inside it is the world's.
+    pub fn of(response: &egui::Response, cell_at: impl Fn(egui::Pos2) -> Option<[u32; 2]>) -> Button {
+        let (pressed, released, down, at) = response.ctx.input(|i| {
+            let (mut pressed, mut released) = (None, None);
+            for event in &i.events {
+                if let egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed: down, .. } = event {
+                    (pressed, released) = if *down { (Some(*pos), None) } else { (pressed, Some(*pos)) };
+                }
+            }
+            (pressed, released, i.pointer.primary_down(), i.pointer.interact_pos())
+        });
+        let pressed = pressed.and_then(&cell_at);
+        // egui drops the held flag for a pass that saw a release, even when a new press followed it.
+        let held = down && (response.is_pointer_button_down_on() || pressed.is_some());
+        Button { pressed, held: at.filter(|_| held).and_then(&cell_at), released: released.and_then(&cell_at) }
+    }
+}
+
+/// One frame's edit of a press (§0.5 [M0-D277], [M0-D293]): the tool swept from `from` to `to`, a still disk where they are
+/// one, standing for `share` 1/60-s frames of the hold.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Stroke {
+    pub from: [u32; 2],
+    pub to: [u32; 2],
+    pub share: f32,
 }
 
 impl Hold {
+    /// The edit this pass's `button` asks for at egui time `now`, none when the press paints nothing (§0.5 [M0-D293]): a press's
+    /// first frame sweeps from the cell it went down on, each later one from the last landed cell, and the frame it comes up in
+    /// to the release cell with that frame's share — nothing if the pointer has not left the last landed cell, as a still press
+    /// ends. A press and its release in one pass sweep press → release, one share. A release ends the press, landed or not.
+    pub fn stroke(&mut self, now: f64, button: Button) -> Option<Stroke> {
+        if button.pressed.is_some() {
+            *self = Hold { cell: button.pressed, ..Hold::default() };
+        }
+        let tail = button.released.filter(|&up| button.pressed.is_some() || self.cell.is_some_and(|last| last != up));
+        let to = button.held.or(tail);
+        let share = self.frame(now, to.is_some())?;
+        let stroke = to.map(|to| Stroke { from: self.stroke_from(to), to, share });
+        if button.held.is_none() {
+            *self = Hold::default();
+        }
+        stroke
+    }
+
     /// This frame's share at egui time `now` (seconds) with the left button `down` on the world; none when it is not, which
     /// ends the press.
     pub fn frame(&mut self, now: f64, down: bool) -> Option<f32> {
@@ -498,9 +561,26 @@ impl Hold {
         Some(share as f32 + std::mem::take(&mut self.owed))
     }
 
-    /// The engine refused the edit of this frame's `share`: it is owed to the next frame of the press.
+    /// The engine refused the edit of this frame's `share`: it is owed to the next frame of the press, if it has one.
     pub fn refused(&mut self, share: f32) {
-        self.owed = share;
+        if self.last.is_some() {
+            self.owed = share;
+        }
+    }
+
+    /// Where this frame's edit on `cell` sweeps from (§0.5 [M0-D277]): the cell of the press's last landed edit, before
+    /// one the cell the press went down on ([`Hold::stroke`]), or `cell` itself where neither is known (the pointer came back
+    /// into the world with the button down) — a still disk, as a tap and a still pointer paint.
+    pub fn stroke_from(&self, cell: [u32; 2]) -> [u32; 2] {
+        self.cell.unwrap_or(cell)
+    }
+
+    /// The engine took this frame's edit on `cell`: the next frame sweeps from it. A refused edit leaves the last cell, so the
+    /// next frame's stroke covers the refused frame's path too; a release forgets it ([`Hold::frame`]).
+    pub fn landed(&mut self, cell: [u32; 2]) {
+        if self.last.is_some() {
+            self.cell = Some(cell);
+        }
     }
 }
 
@@ -518,13 +598,19 @@ pub fn frame_edit(tools: &Tools, cell: Option<[u32; 2]>) -> Option<Edit> {
     })
 }
 
-/// The world cell under `pos` when the world's image fills `rect` (§1.11), none outside it.
+/// How far short of a cell's edge, in cells, the pointer still reads that cell (M0-D294): a pixel on the edge, its position
+/// rounded to f32 in points, lands up to 0.0004 of a cell under it. No whole pixel lies this close without being on the edge.
+const CELL_EDGE_SLIP: f32 = 1.0 / 256.0;
+
+/// The world cell under `pos` when the world's image fills `rect` (§1.11), none outside it: every pixel its own cell's, the
+/// first of a cell included ([`CELL_EDGE_SLIP`]).
 pub fn cell_at(pos: egui::Pos2, rect: egui::Rect, world: WorldConfig) -> Option<[u32; 2]> {
     if !rect.contains(pos) || rect.width() <= 0.0 || rect.height() <= 0.0 {
         return None;
     }
-    let x = ((pos.x - rect.min.x) / rect.width() * world.width as f32).floor() as u32;
-    let y = ((pos.y - rect.min.y) / rect.height() * world.height as f32).floor() as u32;
+    // The product before the division: exact wherever a pixel's offset is a whole number of points.
+    let x = ((pos.x - rect.min.x) * world.width as f32 / rect.width() + CELL_EDGE_SLIP).floor() as u32;
+    let y = ((pos.y - rect.min.y) * world.height as f32 / rect.height() + CELL_EDGE_SLIP).floor() as u32;
     (x < world.width && y < world.height).then_some([x, y])
 }
 
@@ -758,6 +844,137 @@ mod tools_tests {
         assert_eq!(hold.frame(29.0, true), Some(0.0), "a clock going back counts nothing");
     }
 
+    /// M0-D277 (walk 4, TW4-W5: a fast flick painted beads): each frame of a press sweeps from the cell of its last landed edit
+    /// — the first frame from its own cell, a still disk — a refused frame's path joining the next frame's, a release (and a
+    /// new press) forgetting it.
+    #[test]
+    fn a_press_sweeps_each_frame_from_its_last_landed_cell() {
+        let mut hold = Hold::default();
+        let frame = |hold: &mut Hold, now: f64, cell: [u32; 2], lands: bool| -> [u32; 2] {
+            hold.frame(now, true).expect("held");
+            let from = hold.stroke_from(cell);
+            if lands {
+                hold.landed(cell);
+            }
+            from
+        };
+        assert_eq!(frame(&mut hold, 1.0, [10, 10], true), [10, 10], "a press's first frame: a still disk");
+        assert_eq!(frame(&mut hold, 1.016, [10, 10], true), [10, 10], "a still pointer: a still disk");
+        assert_eq!(frame(&mut hold, 1.033, [70, 12], true), [10, 10], "a flick of 60 cells sweeps from the last frame's cell");
+        assert_eq!(frame(&mut hold, 1.05, [130, 14], false), [70, 12], "refused");
+        assert_eq!(frame(&mut hold, 1.066, [190, 16], true), [70, 12], "the refused frame's path joins the next frame's");
+        assert_eq!(hold.frame(1.083, false), None, "released");
+        assert_eq!(hold, Hold::default(), "a release forgets the last cell");
+        assert_eq!(frame(&mut hold, 2.0, [5, 5], true), [5, 5], "a new press starts still, never from the last press's cell");
+    }
+
+    /// The strokes a press asks for, pass by pass: egui itself fed each pass's `(time, events)` with no window, the world drawn
+    /// where the default window draws it, read as the window reads it ([`Button::of`], [`Hold::stroke`]), every edit landing.
+    fn strokes(passes: &[(f64, Vec<egui::Event>)]) -> Vec<Option<Stroke>> {
+        let (world, rect) = crate::ui::legend::default_view();
+        let ctx = egui::Context::default();
+        let mut hold = Hold::default();
+        let mut pass = |time: f64, events: Vec<egui::Event>| {
+            let mut stroke = None;
+            let screen_rect = Some(egui::Rect::from_min_max(egui::Pos2::ZERO, rect.max + egui::vec2(300.0, 100.0)));
+            let _ = ctx.run_ui(egui::RawInput { screen_rect, time: Some(time), events, ..Default::default() }, |ui| {
+                let response = ui.interact(rect, egui::Id::new("world"), egui::Sense::click_and_drag());
+                stroke = hold.stroke(time, Button::of(&response, |p| cell_at(p, rect, world)));
+                if let Some(s) = stroke {
+                    hold.landed(s.to);
+                }
+            });
+            stroke
+        };
+        // egui gives a press to what the pass before it drew.
+        assert_eq!(pass(0.0, Vec::new()), None);
+        passes.iter().map(|(time, events)| pass(*time, events.clone())).collect()
+    }
+
+    /// The middle of `cell` on the default window's world.
+    fn over(cell: [u32; 2]) -> egui::Pos2 {
+        let (world, rect) = crate::ui::legend::default_view();
+        rect.min + egui::vec2(cell[0] as f32 + 0.5, cell[1] as f32 + 0.5) * (rect.width() / world.width as f32)
+    }
+
+    fn moved(cell: [u32; 2]) -> egui::Event {
+        egui::Event::PointerMoved(over(cell))
+    }
+
+    fn left_button(cell: [u32; 2], pressed: bool) -> egui::Event {
+        egui::Event::PointerButton { pos: over(cell), button: egui::PointerButton::Primary, pressed, modifiers: Default::default() }
+    }
+
+    /// `(from, to)` of each pass's stroke.
+    fn paths(strokes: &[Option<Stroke>]) -> Vec<Option<([u32; 2], [u32; 2])>> {
+        strokes.iter().map(|s| s.map(|s| (s.from, s.to))).collect()
+    }
+
+    const A: [u32; 2] = [100, 200];
+    const B: [u32; 2] = [160, 203];
+    const C: [u32; 2] = [220, 206];
+
+    /// M0-D293 (walk 5, TW5-W2: a flick lost up to 72 px of its head): the pointer is 60 cells past the press point by the end of
+    /// the press's first frame, and that frame sweeps them.
+    #[test]
+    fn a_press_sweeps_from_the_cell_it_went_down_on() {
+        let got = strokes(&[(1.0, vec![moved(A), left_button(A, true), moved(B)]), (1.016, vec![moved(C)]), (1.033, vec![left_button(C, false)])]);
+        assert_eq!(paths(&got), [Some((A, B)), Some((B, C)), None]);
+        assert_eq!(got[0].unwrap().share, 1.0, "a press's first frame is one 60-Hz frame, however far it moved");
+    }
+
+    /// M0-D293 (TW5-W2: up to 112 px of its tail): the button comes up 60 cells past the last held frame, and the release frame
+    /// sweeps to it — not to where the pointer went after it — with its own wall time, the hold's paint per second unchanged.
+    #[test]
+    fn a_release_in_motion_sweeps_to_the_cell_it_came_up_on() {
+        let got = strokes(&[
+            (1.0, vec![moved(A), left_button(A, true)]),
+            (1.025, vec![moved(B), left_button(C, false), moved([300, 210])]),
+            (1.05, vec![moved([400, 210])]),
+            (2.0, vec![left_button([400, 210], true)]),
+        ]);
+        assert_eq!(paths(&got), [Some((A, A)), Some((A, C)), None, Some(([400, 210], [400, 210]))]);
+        assert!((got[1].unwrap().share - 1.5).abs() < 1e-3, "25 ms are 1.5 shares: {got:?}");
+        // A press the engine refused all along still sweeps its whole path when it ends; one that ended keeps nothing.
+        let mut hold = Hold::default();
+        let first = hold.stroke(1.0, Button { pressed: Some(A), held: Some(B), ..Default::default() }).unwrap();
+        hold.refused(first.share);
+        let end = hold.stroke(1.025, Button { released: Some(C), ..Default::default() }).unwrap();
+        assert_eq!((end.from, end.to), (A, C));
+        assert!((end.share - 2.5).abs() < 1e-3, "the refused share is owed to the release: {}", end.share);
+        hold.refused(end.share);
+        hold.landed(C);
+        assert_eq!(hold, Hold::default(), "the press is over");
+    }
+
+    /// M0-D293 (TW5-W2: a 4-ms flick painted nothing): a press and its release in one frame sweep press → release, and a tap at
+    /// one point (M0-D250) stays one still disk.
+    #[test]
+    fn a_flick_shorter_than_a_frame_sweeps_its_segment() {
+        let flick = strokes(&[(1.0, vec![moved(A), left_button(A, true), moved(B), left_button(C, false)]), (1.016, vec![])]);
+        assert_eq!(flick, [Some(Stroke { from: A, to: C, share: 1.0 }), None]);
+        let tap = strokes(&[(1.0, vec![moved(A), left_button(A, true), left_button(A, false)]), (1.016, vec![])]);
+        assert_eq!(tap, [Some(Stroke { from: A, to: A, share: 1.0 }), None]);
+        // A press right after a release, in the same frame, starts a stroke of its own.
+        let again = strokes(&[(1.0, vec![moved(A), left_button(A, true)]), (1.016, vec![left_button(A, false), moved(B), left_button(B, true), moved(C)])]);
+        assert_eq!(paths(&again), [Some((A, A)), Some((B, C))]);
+    }
+
+    /// M0-D293: a still press paints what it painted — a still disk a frame, its wall time in shares, nothing in the release
+    /// frame — and a press that began outside the world, or came back into it, starts at its own cell.
+    #[test]
+    fn a_still_press_is_unchanged_and_the_world_edge_still_ends_one() {
+        let still = strokes(&[(1.0, vec![moved(A), left_button(A, true)]), (1.025, vec![]), (1.05, vec![]), (1.075, vec![left_button(A, false)]), (1.1, vec![])]);
+        assert_eq!(paths(&still), [Some((A, A)), Some((A, A)), Some((A, A)), None, None]);
+        let shares: Vec<f32> = still.iter().flatten().map(|s| s.share).collect();
+        let mut hold = Hold::default();
+        let want: Vec<f32> = [1.0, 1.025, 1.05].iter().map(|&t| hold.frame(t, true).unwrap()).collect();
+        assert_eq!(shares, want);
+        let outside = egui::Event::PointerMoved(crate::ui::legend::default_view().1.min - egui::vec2(0.0, 20.0));
+        let back = strokes(&[(1.0, vec![moved(A), left_button(A, true)]), (1.016, vec![outside.clone()]), (1.033, vec![moved(C)]), (1.05, vec![outside, left_button(C, false)])]);
+        assert_eq!(paths(&back), [Some((A, A)), None, Some((C, C)), None], "leaving the world ends the press");
+    }
+
     #[test]
     fn the_pointer_maps_to_cells_and_the_outline_follows_the_cell() {
         // The default world where the default window draws it, s points a cell (M0-D204).
@@ -773,6 +990,18 @@ mod tools_tests {
         tools.apply(Command::SetRadius(10));
         let (centre, radius) = outline(&tools, rect, world, [300, 200]);
         assert_eq!((centre, radius), (rect.min + egui::vec2(300.5, 200.5) * s, 10.5 * s));
+    }
+
+    /// M0-D294: in the default window (z = 1) each of the world's columns and rows of pixels reads its own cell, none the one before.
+    #[test]
+    fn every_pixel_reads_its_own_cell() {
+        let (world, rect) = crate::ui::legend::default_view();
+        let s = (rect.width() / world.width as f32) as u32;
+        assert_eq!(rect.size(), egui::vec2((world.width * s) as f32, (world.height * s) as f32), "whole pixels a cell");
+        let wrong = |size: u32, read: &dyn Fn(f32) -> Option<u32>| -> Vec<u32> { (0..size * s).filter(|&px| read(px as f32) != Some(px / s)).collect() };
+        let columns = wrong(world.width, &|px| cell_at(rect.min + egui::vec2(px, 0.0), rect, world).map(|c| c[0]));
+        let rows = wrong(world.height, &|px| cell_at(rect.min + egui::vec2(0.0, px), rect, world).map(|c| c[1]));
+        assert_eq!((columns, rows), (vec![], vec![]), "pixel columns and rows that read another cell");
     }
 
     fn views_of(views: &Views) -> ViewsSection {

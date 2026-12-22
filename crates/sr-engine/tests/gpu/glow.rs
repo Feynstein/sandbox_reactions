@@ -5,9 +5,13 @@
 //! 9-tap Gaussian of σ = 3 half-resolution texels (weights exp(−k²/2σ²) normalised over k = −4…4, zero outside), the halo
 //! upsampled bilinearly (clamped at the edges) and added at 0.6, clamped to 1. A channel must land within one level of the 8-bit
 //! image of the model. The worlds are hand-made, 64 × 64 (`NOT PROVEN (synthetic)` for a star's glow): the passes are proven.
+//!
+//! M0-D290 — the supernova's light ring (§1.11 [M0-D290]; `Renderer::set_ring`, `render::ring_at`): the ring's light
+//! peak · exp(−(d − radius)² / 2 width²), d from the cell's centre, added to the glow image and clamped, graded against the same
+//! kind of CPU model; none before the event or past its end, and none set, the glow byte for byte; the other views untouched.
 
 use sr_engine::gpu::Gpu;
-use sr_engine::render::{Renderer, View, IMAGE_FORMAT};
+use sr_engine::render::{ring_at, Renderer, Ring, View, IMAGE_FORMAT, RING_SECONDS};
 use sr_engine::state::{State as GpuState, WorldConfig};
 use sr_engine::step::EosGpu;
 use sr_physics::calibration::{physics_hash, Calibration};
@@ -349,4 +353,77 @@ fn dense_cold_gas_does_not_bloom() {
     let top = (0..CELLS).map(|c| brightest(rgb(&base, c))).fold(0.0, f64::max);
     assert!(top > 0.1 && top < 0.4, "the premise: the world is the haze, lit but dim (peak channel {top:.3})");
     assert_eq!(rig.image(View::Glow, true), base, "the haze does not bloom: the glow image is the cell image, byte for byte");
+}
+
+/// A ring well inside the 64 × 64 world, about a point off the cell grid's centres.
+const RING: Ring = Ring { centre: [30.3, 33.6], radius: 18.0, width: 3.0, peak: 0.9 };
+
+/// The model of the ring over `glow` (the image with no ring), in levels (0…255, unrounded): each channel plus the ring's light,
+/// clamped to 1.
+fn ring_model(glow: &Image, ring: &Ring) -> Vec<[f64; 3]> {
+    (0..CELLS)
+        .map(|c| {
+            let (x, y) = ((c % N) as f64 + 0.5, (c / N) as f64 + 0.5);
+            let d = ((x - ring.centre[0]).powi(2) + (y - ring.centre[1]).powi(2)).sqrt() - ring.radius;
+            let add = ring.peak * (-d * d / (2.0 * ring.width * ring.width)).exp();
+            std::array::from_fn(|k| 255.0 * (rgb(glow, c)[k] + add).clamp(0.0, 1.0))
+        })
+        .collect()
+}
+
+/// A dim world with a hot block at the centre: the ring crosses the dark around it.
+fn ring_world() -> Vec<(usize, f64, f64)> {
+    let mut cells = hot(block(28, 30, 6, 6));
+    cells.extend((0..CELLS).filter(|c| c % 5 == 0).map(|c| (c, 0.02, 2_000.0)));
+    cells
+}
+
+#[test]
+fn the_ring_adds_its_light_at_its_radius_and_follows_the_model() {
+    let mut rig = setup(&ring_world());
+    let glow = rig.image(View::Glow, true);
+    rig.renderer.set_ring(Some(RING));
+    let got = rig.image(View::Glow, true);
+    let want = ring_model(&glow, &RING);
+    let (d, c) = worst(&got, &want);
+    assert!(d <= LEVEL, "cell {c} is off by {d:.3} levels: got {:?}, model {:.2?}, glow {:?}", got[c], want[c], glow[c]);
+    // The ring is brighter than the image under it at its radius, all the way round; its centre and the corners are untouched.
+    for k in 0..16 {
+        let a = std::f64::consts::TAU * k as f64 / 16.0;
+        let (x, y) = ((RING.centre[0] + RING.radius * a.cos()) as usize, (RING.centre[1] + RING.radius * a.sin()) as usize);
+        let (on, under) = (brightest(rgb(&got, idx(x, y))), brightest(rgb(&glow, idx(x, y))));
+        assert!(on > under + 0.3 && on > 0.8, "cell ({x}, {y}) on the ring: {on:.3} over {under:.3} under it");
+    }
+    for (x, y) in [(30, 33), (0, 0), (63, 63)] {
+        assert_eq!(got[idx(x, y)], glow[idx(x, y)], "cell ({x}, {y}) is far from the ring and must not change");
+    }
+}
+
+#[test]
+fn no_ring_before_the_event_after_its_end_or_once_removed() {
+    let mut rig = setup(&ring_world());
+    let glow = rig.image(View::Glow, true);
+    let centre = RING.centre;
+    for age in [-0.05, RING_SECONDS, RING_SECONDS + 3.0] {
+        rig.renderer.set_ring(ring_at(centre, age));
+        assert_eq!(rig.image(View::Glow, true), glow, "{age} s after the event: no ring, the glow byte for byte");
+    }
+    // The premise: halfway through it is drawn; removed, the glow comes back byte for byte.
+    rig.renderer.set_ring(ring_at(centre, 0.05 * RING_SECONDS));
+    assert_ne!(rig.image(View::Glow, true), glow, "just after the event, the ring shows");
+    rig.renderer.set_ring(None);
+    assert_eq!(rig.image(View::Glow, true), glow, "none set: the glow byte for byte");
+}
+
+#[test]
+fn the_ring_is_the_glow_views_alone() {
+    let mut rig = setup(&ring_world());
+    rig.renderer.set_ring(Some(RING));
+    for view in [View::Heat, View::Element, View::Density] {
+        assert_eq!(rig.image(view, true), rig.image(view, false), "{view:?} is the cell image alone: no ring reaches it");
+    }
+    // And the cell image of the Glow view itself (what headless frames and the glow read) carries none.
+    let cells = rig.image(View::Glow, false);
+    rig.renderer.set_ring(None);
+    assert_eq!(rig.image(View::Glow, false), cells, "the Glow view's cell image is the same with the ring set or not");
 }

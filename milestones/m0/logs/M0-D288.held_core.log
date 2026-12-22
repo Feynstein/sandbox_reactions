@@ -1,0 +1,121 @@
+# M0-D288 held_core 2026-12-21T10:00:05-05:00 linux-pc
+== 2026-12-21T10:00:06-05:00 held_core · task M0-D288 · box laserax-ai :: bash tests/gpu.sh held_core physics
+progress: still running held_core · elapsed 30 s · ETA ~3 min — basis: last run of held_core on laserax-ai (2026-12-21)
+progress: still running held_core · elapsed 1 min · ETA ~2 min — basis: last run of held_core on laserax-ai (2026-12-21)
+progress: still running held_core · elapsed 2 min · ETA ~2 min — basis: last run of held_core on laserax-ai (2026-12-21)
+progress: still running held_core · elapsed 2 min · ETA ~1 min — basis: last run of held_core on laserax-ai (2026-12-21)
+progress: still running held_core · elapsed 3 min · ETA ~45 s — basis: last run of held_core on laserax-ai (2026-12-21)
+progress: still running held_core · elapsed 3 min · ETA ~15 s — basis: last run of held_core on laserax-ai (2026-12-21)
+progress: still running held_core · elapsed 4 min · ETA ~3 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+-- held_core · exit=0 · 223.94 s
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 7.28s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 33 tests
+test held_core::a_free_cell_stops_at_a_held_wall ... SR-HELD-STICKY into the wall [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; away [0.8399672616934207, 0.8399672616934207, 0.8399672616934207, 0.8399672616934207]; held [4.6401309532263175, -2.220446049250313e-16]; momentum drift [0.0, 5.7999728770280635e-18]; E moved 7.963e-16
+ok
+test held_core::a_held_core_books_none_of_its_own_pull ... SR-HELD-OWN-PULL held [0.0, 0.0]; P2's whole field summed over the core [1.5134560271690134e-12, -4.483524662646232e-12]
+ok
+test held_core::a_held_core_books_the_free_gas_pull_as_its_reaction ... SR-HELD-GAS-PULL-N minus the core's pull on the gas's Σⁿ [1.0128070249707597, 0.3840593557936977]
+SR-HELD-GAS-PULL held [1.013194249591746, 0.38420861445412785]; minus the core's pull on the gas [1.0131942496117663, 0.3842086144604783] (off 1.938e-11)
+ok
+test held_core::a_held_wall_reflects_and_passes_nothing ... SR-HELD-WALL Δp of the free cell -2.000000e-1 (Δt 1.3896e-1); held [0.2013896478273191, 0.0]; momentum drift [0.0, 0.0] of 8.0139e-1
+ok
+test held_core::a_neutron_core_is_held_under_m_tov_sb ... SR-HELD-NEUTRON twin: disks [0.95, 1.05, 0.95, 0.95] of m_tov_sb 4853.17 → mask [true, false, false, true] (2 held)
+SR-HELD-NEUTRON twin: disks [0.95, 1.05, 0.95, 1.05] of m_tov_sb 4853.17 → mask [true, false, false, false] (1 held)
+ok
+test held_core::an_iron_core_is_held_under_m_ch_sb ... SR-HELD-IRON twin: disks [0.95, 1.05, 1.05, 1.05, 0.95, 1.05] of m_ch_sb 3216.42 → mask [true, false, true, false, true, true] (4 held)
+SR-HELD-IRON twin: disks [0.95, 1.05, 1.05, 1.05, 1.05, 1.05] of m_ch_sb 3216.42 → mask [true, false, true, false, false, false] (2 held)
+ok
+test held_core::disk_m1800_rests_held ... SR-HELD-CORE disk M 1800: held 12 at step 0, 12 at 10000 (M0-R11: 12); floor_added -6.1736e-4 over 1000–10000; KE 0.0000e0 → 0.0000e0; held momentum (3.8775e-22, 5.1712e-22); momentum drift 6.463e-22 of Σm|u| 0.0000e0; held cells moving 0
+ok
+test held_core::disk_m900_rests_held ... SR-HELD-CORE disk M 900: held 16 at step 0, 16 at 10000 (M0-R11: 16); floor_added 4.0714e0 over 1000–10000; KE 3.8026e1 → 3.7841e1; held momentum (-2.0556e-5, 5.9740e-5); momentum drift 4.588e-9 of Σm|u| 3.1145e1; held cells moving 0
+ok
+test held_core::gpu_a_free_cell_stops_at_a_held_wall_as_the_twins ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HELD-STICKY-GPU into the wall [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; away [0.83996695, 0.83996695, 0.83996695, 0.83996695]; held GPU [4.640132308006287, 0.0], twin [4.640130953667008, 0.0] (off 2.919e-7); drift [6.20881716410319e-9, 0.0]; free E off the twin's by 6.382e-8
+ok
+test held_core::gpu_a_held_core_books_none_of_its_own_pull ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HELD-OWN-PULL-GPU held [0.0, 0.0]; Σ Σ·g over the core, P2's whole field [-0.1319580078125, 0.0203857421875]
+ok
+test held_core::gpu_a_held_core_books_the_free_gas_pull_as_the_twins ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HELD-GAS-PULL-GPU held [1.0131948292255402, 0.3842090032994747]; twin [1.0131942495917463, 0.3842086144541282] (off 6.441e-7, band 1e-4)
+ok
+test held_core::gpu_a_held_edge_cell_lets_nothing_escape ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HELD-EDGE-GPU 0 held slots booked, 63 of the free cells' y = 0 slots booked
+ok
+test held_core::gpu_a_held_wall_reflects_as_the_twins ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HELD-WALL-GPU Δp of the free cells -3.200000e0; held GPU [3.2026171386241913, 0.0], twin [3.2026159217068018, 0.0] (off 3.800e-7); drift [6.208817071584606e-9, 0.0] of 9.6000e0
+ok
+test held_core::gpu_a_neutron_core_is_held_under_m_tov_sb ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HELD-NEUTRON GPU: masks [true, false, false, true] (2 held) then [true, false, false, false] (1 held), m_tov_sb 4853.17
+ok
+test held_core::gpu_an_iron_core_is_held_under_m_ch_sb ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HELD-IRON GPU: masks [true, false, true, false, true, true] (4 held) then [true, false, true, false, false, false] (2 held), m_ch_sb 3216.42
+ok
+test held_core::gpu_an_overridden_sigma_hold_reaches_the_twin_and_the_gpu ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HELD-KEYS disk M 900, step 1: shipped σ_hold 10 → held twin 16, GPU 16 (0 on one side only); sigma_hold 1.1497e3 (10 × the densest Σ 1.1497e2) → twin 0, GPU 0 (0)
+ok
+test held_core::gpu_clear_leaves_p4_no_stale_wall ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HELD-CLEAR-GPU 16 held before the Clear; 9 of the core's cells moving after it; 0 values differ
+ok
+test held_core::gpu_disk_m1800_agrees_with_the_twin_at_step_200 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HELD-REF disk M 1800, step 200: relative L1 Σ 0.000e0, E 1.802e-6 (band 1e-3); held 12, 0 cells held on one side only; held momentum GPU [-1.4210854715202004e-14, -5.329070518200751e-15] (Σ|slot| 3.7750e-7), twin [7.767742939755776e-24, 1.0469004627624257e-23]
+ok
+test held_core::gpu_disk_m1800_rests_held ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HELD-CORE-GPU disk M 1800: held 12 at step 50, 12 at 10000 (M0-R11: 12); floor_added -6.1738e-4 over 1000–10000; KE 0.0000e0 → 0.0000e0; held momentum (0.0000e0, 0.0000e0); momentum drift 0.000e0 of Σm|u| 0.0000e0; held cells moving 0
+ok
+test held_core::gpu_disk_m900_agrees_with_the_twin_at_step_200 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HELD-REF disk M 900, step 200: relative L1 Σ 4.063e-8, E 9.720e-7 (band 1e-3); held 16, 0 cells held on one side only; held momentum GPU [-0.00014591217041015625, 5.626678466796875e-5] (Σ|slot| 4.9839e3), twin [-1.4515448821825834e-13, 6.897463807215302e-14]
+ok
+test held_core::gpu_disk_m900_rests_held ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HELD-CORE-GPU disk M 900: held 16 at step 50, 16 at 10000 (M0-R11: 16); floor_added 4.0474e0 over 1000–10000; KE 3.8023e1 → 3.7845e1; held momentum (-5.1532e0, 1.8044e-1); momentum drift 5.156e0 of Σm|u| 3.1146e1; held cells moving 0
+ok
+test held_core::gpu_iron_under_m_ch_sb_is_held_either_side_of_n_fe ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HELD-IRON-ITEM1 GPU: masks [true, true, true, true, true] (5 held) then [true, true, true, true, true] (5 held)
+ok
+test held_core::gpu_no_work_crosses_a_held_wall_and_the_kick_is_booked ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HELD-WORK-GPU the wall's neighbours' E off the twin's by 1.563e-7 (band 1e-5; E moved by up to 1.351e-2); held GPU [-12.52549897134304, -2.518296241760254e-6], twin [-12.525486789914785, 7.549516567451064e-15] (off 9.931e-7)
+ok
+test held_core::gpu_nothing_crosses_a_held_cell_either_way ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HELD-NO-INFLOW-GPU columns [40]: held GPU [1153.2276315689087, 0.0], twin [1153.2276946714235, 0.0] (off 5.472e-8); drift [5.960464477539063e-9, 0.0] of 4.8000e3
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HELD-NO-INFLOW-GPU columns [40, 41]: held GPU [1153.2279062271118, 0.0], twin [1153.227694671424, 0.0] (off 1.834e-7); drift [7.152557373046875e-8, 0.0] of 3.8400e3
+ok
+test held_core::gpu_the_remnant_window_shines_on_its_own_heat ... SR-HELD-WINDOW scenes/remnant_window.bin is the cut of build/v9-sun-life/dumps/s_450000.bin
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=10000 sim_time=5361.814890 until=none
+SR-HELD-WINDOW GPU "NVIDIA GeForce RTX 5090": floor_added 5.4570e1 of radiated 1.3229e5 = 0.04 % over 10000 steps (bound 15 %; M0-R11's twin 3.8 %); halves 0.02 % and 0.57 % (2.492e1/1.271e5, 2.965e1/5.234e3); held 47 at step 460000; the energy invariant -1.5940e3 of |W| 3.4219e5
+ok
+test held_core::gpu_the_walks_dab_rests_on_its_held_core ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=305 sim_time=3.313459 until=none
+SR-HELD-DAB GPU "NVIDIA GeForce RTX 5090": held 109 at step 305; the ring's hottest 7.696 sb (bound 10), rim d 7–9 (+x) 1.825 / 2.284 / 6.408 sb; over steps 50–305 floor_added -1.7206, created -1.0212 (Δ(E + W) -502.2799, left 501.2587; bound 123 each; 12,339 and 12,340 before M0-D279), sim time 3.3134594159200788
+ok
+test held_core::gpu_the_walks_iron_dab_rests_on_its_held_core ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=305 sim_time=6.812411 until=none
+SR-HELD-IRON-DAB GPU "NVIDIA GeForce RTX 5090": held 177 at step 305; the ring's hottest 2.853 sb (bound 4; 9.36 before M0-D280), rim d 7–9 (+x) 1.784 / 0.092 / 0.050 sb; over steps 50–305 floor_added 9.8972 (bound 23; 2,297 before), created 9.8740 (Δ(E + W) -60.4901, left 70.3641), sim time 6.812410866841674
+ok
+test held_core::gravity_kick_on_a_held_cell_is_booked ... SR-HELD-GRAVITY Δt g M 5.779016e-2 (the held column's share 3.728397e-2); held [-0.39020877553406264, 7.105427357601002e-15]; drift [3.9863411106788465e-14, 1.6617759328853985e-13]
+ok
+test held_core::iron_under_m_ch_sb_is_held_either_side_of_n_fe ... SR-HELD-IRON-ITEM1 twin: disk 1826.5 of m_ch_sb 3216.42; iron held at Σ 310.2 and 379.1, C/O and C/O with X_Fe 9e-4 held, kept at X_Fe 1.1e-3
+ok
+test held_core::nothing_crosses_a_held_cell_either_way ... SR-HELD-NO-INFLOW held [73.80265325786802, 0.0]; momentum drift [0.0, 0.0] of 3.7380e2
+ok
+test held_core::the_hold_has_its_hysteresis ... ok
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; the ring's hottest 7.696 sb (bound 10; 19.7 before M0-D279), rim d 7–9 (+x) 1.824 / 2.282 / 6.409 sb; floor_added over steps 50–305 -1.7204 (bound 123; 12,343 before); Δ(E + W) -502.432, sim time 3.3137
+ok
+test held_core::the_walks_iron_dab_rests_on_its_held_core ... SR-HELD-IRON-DAB twin: held 109 at step 0, 177 at 305 (d 7 held: true); the ring's hottest 2.852 sb (bound 4; 9.36 before M0-D280), rim d 7–9 (+x) 1.811 / 0.097 / 0.050 sb; floor_added over steps 50–305 9.9014 (bound 23; 2,297 before); Δ(E + W) -60.662, sim time 6.8124
+ok
+
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 573 filtered out; finished in 216.38s
+
+
+progress: scope held_core GO 4 min wall · 1/1 scopes · elapsed 4 min · ETA ~0.00 s — basis: nothing to run on laserax-ai
+held_core  33/0/0        4 min  GO
+logs: milestones/m0/logs/M0-D288.<scope>.log · record: loop_times.jsonl · tree b98a8466a98e+bad2dee20bbc
+anchor: 152 path×scope entries moved by this run
+anchor: 488 paths checked · 596 skipped (4 classes) · 2 never checked · 56 stale · 1 unclassified · 0 owed · 546 covered of 1143 visible
+verify: 33 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 4 min · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 0.11->19.81
+=== GO ===

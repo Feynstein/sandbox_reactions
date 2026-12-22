@@ -49,7 +49,13 @@
 //! d = Y_e − b and E = e^{−k(b − a_Y)Δt}, Y_e − b = d E/(1 + d (1 − E)/(b − a_Y)) ((1 − E)/(b − a_Y) → kΔt as b → a_Y). It is
 //! evaluated as the drop ΔY_e = u v φ/(1 + w φ) — u = Y_e − b, v = Y_e − a_Y, w the one of them that decays (u where b ≥ a_Y,
 //! the gate closes; v where b < a_Y, the iron runs out), φ = (1 − e^{−k|b − a_Y|Δt})/|b − a_Y| — so no exponential grows and
-//! no difference cancels. X_Fe falls by ΔY_e/y_Fe and X_n gains it; its heat q ΔX_Fe enters the energy and `nuclear.N` at once.
+//! no difference cancels. X_Fe falls by ΔY_e/y_Fe and X_n gains it; its heat q ΔX_Fe enters the energy and `nuclear.N` at once
+//! — [M0-D281] drawn from ε_th only down to the hold's band, ε_th = η_hold · ε_cold of the fractions after the conversion
+//! (§2.7's `eta_hold`): the heat taken is max(q ΔX_Fe, −max(ε_th' − η_hold ε_cold', 0)), ε_th' = e_tot − ε_cold', the rest of
+//! the cost neither taken nor booked, so a cell at or under the band draws nothing and a free collapsing core reaches the hold
+//! warm instead of at P8's floor (M0-D275). The stop is the band itself: the hold's own test (ε_th ≤ η_hold ε_cold after P8)
+//! takes the cell once a step leaves it under — the burning after N_Fe in the same pass leaves it ~0.4 % over, and a stop
+//! 10⁻³ under the band moved nothing (M0-D281). With T pinned the heat is booked whole, as before.
 //! A gap left under f64's resolution of Y_e lands the cell on its limit: at Y_eΣ ≤ Σ_N, the gate shut, or with no iron. No
 //! sub-step is spent on it, so burn_dt's T limit (which at T_floor predicted h ≈ 7.6 × 10⁻⁹ against a T-free rate, M0-R10 M1)
 //! never reads it.
@@ -170,6 +176,8 @@ pub struct React {
     burn_dt: f64,
     /// §2.5.2 [M0-D165]'s K_burn: the burn clock slows where the heating passes ε_th c_s / K_burn (0: off).
     burn_k: f64,
+    /// §2.7's η_hold (`eta_hold`): [M0-D281] N_Fe draws its heat down to η_hold · ε_cold and no further.
+    eta_hold: f64,
     a_nu: f64,
     t_nu: f64,
     m_nu: f64,
@@ -256,6 +264,7 @@ impl React {
             burn_dx: get("burn_dx"),
             burn_dt: get("burn_dt"),
             burn_k: get("burn_k"),
+            eta_hold: get("eta_hold"),
             a_nu: get("a_nu"),
             t_nu: get("t_nu"),
             m_nu: get("m_nu"),
@@ -301,7 +310,13 @@ impl React {
             cell.nfe = w_nfe > 0.0;
             if cell.nfe {
                 let dm = self.nfe_exact(nfe, sigma, &mut x, dt);
-                let heat = self.recs[nfe.rec].q * dm;
+                let mut heat = self.recs[nfe.rec].q * dm;
+                // [M0-D281] the heat is drawn from ε_th only down to the hold's band, η_hold · ε_cold of the converted fractions.
+                if !self.test.pin_temperature && heat < 0.0 {
+                    let (_, y_e1) = self.comp(&x);
+                    let cold1 = self.eos.eps_cold(sigma, y_e1, x[ID_N]);
+                    heat = heat.max(-(e_tot - cold1 - self.eta_hold * cold1).max(0.0));
+                }
                 if !self.test.pin_temperature {
                     e_tot += heat;
                 }

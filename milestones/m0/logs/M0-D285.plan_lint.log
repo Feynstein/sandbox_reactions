@@ -1,0 +1,8 @@
+== 2026-12-20T22:50:38-05:00 plan_lint · task M0-D285 · box laserax-ai :: {python} tools/pb/plan.py lint --plan milestones/m0/m0_implementation_plan.md
+-- plan_lint · exit=0 · 0.12 s
+lint: checks=1098 failed=0 warnings=3 · blocks=538 · flow_rows=538 · verify_fences=2 · history=0 · flow=per-task · header=665/600 · pipeline=9/60 · budgets=Rules · plan=4273/4000 · ladder=8 rungs
+WARN: a line in 3 blocks (M0-D276 · M0-D277 · M0-D278): '- Carried flags: [M0-D271, 2026-12-15] The lead, 2026-12-15, mid-M0-D271...' - state it once in Rules and cite it
+WARN: `Deliver:` items no Verify step names (write `→ Verify <n>`, a step the block has, or `→ none — <why>`): M0-D283 6 · M0-D286 3
+WARN: plan 4273 lines > 4000 (§2.4): a plan past the mark closes at its next gate - its open blocks move to the next milestone's first phase
+=== GO ===
+

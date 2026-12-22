@@ -1,0 +1,7 @@
+progress: scope plan_lint GO 0.12 s wall · 1/1 scopes · elapsed 0.56 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+plan_lint  1118/0/0     0.11 s  GO
+logs: milestones/m0/logs/M0-TM22.<scope>.log · record: loop_times.jsonl · tree b98a8466a98e+b426ac299308
+anchor: 2 path×scope entries moved by this run
+anchor: 493 paths checked · 606 skipped (4 classes) · 2 never checked · 58 stale · 1 unclassified · 0 owed · 553 covered of 1160 visible
+verify: 1118 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 0.23 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 2.66->3.65
+=== GO ===

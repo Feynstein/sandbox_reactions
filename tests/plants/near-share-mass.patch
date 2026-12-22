@@ -1,0 +1,22 @@
+--- a/crates/sr-physics/src/reference/hydro.rs
++++ b/crates/sr-physics/src/reference/hydro.rs
+@@ -1172,7 +1172,7 @@
+         // [M0-D296] Beside a held core: by Σ, each cell at most its heat and what its own momentum claimed on this face,
+         // the overflow to the other; what neither can pay, past both, by Σ (§0.5 [M0-D296]).
+         let (cost, kl, kh) = (-rest, al + own_l.max(0.0), ah + own_h.max(0.0));
+-        let pay = if cost <= kl + kh { (w * cost).min(kl).max(cost - kh) } else { kl + w * (cost - kl - kh) };
++        let pay = if cost <= kl + kh { w * cost } else { kl + w * (cost - kl - kh) };
+         [-pay, pay - cost]
+     } else {
+         let w = if rest < 0.0 && al + ah > 0.0 { al / (al + ah) } else { w };
+--- a/crates/sr-engine/shaders/hydro.wgsl
++++ b/crates/sr-engine/shaders/hydro.wgsl
+@@ -489,7 +489,7 @@
+         let kh = ah + max(own_h, 0.0);
+         var pay = kl + w * (cost - kl - kh);
+         if (cost <= kl + kh) {
+-            pay = max(min(w * cost, kl), cost - kh);
++            pay = w * cost;
+         }
+         rl = -pay;
+         rh = pay - cost;

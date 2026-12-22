@@ -1,0 +1,6 @@
+lint: checks=1114 failed=0 warnings=1 · blocks=549 · flow_rows=549 · verify_fences=2 · history=0 · flow=per-task · header=676/600 · pipeline=9/60 · budgets=Rules · plan=4491/4000 · ladder=8 rungs
+WARN: plan 4491 lines > 4000 (§2.4): a plan past the mark closes at its next gate - its open blocks move to the next milestone's first phase
+=== GO ===
+lint: checks=1117 failed=0 warnings=1 · blocks=550 · flow_rows=550 · verify_fences=2 · history=0 · flow=per-task · header=677/600 · pipeline=9/60 · budgets=Rules · plan=4513/4000 · ladder=8 rungs
+WARN: plan 4513 lines > 4000 (§2.4): a plan past the mark closes at its next gate - its open blocks move to the next milestone's first phase
+=== GO ===

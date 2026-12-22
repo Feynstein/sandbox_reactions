@@ -18,7 +18,7 @@ use sr_engine::gpu::Gpu;
 use sr_engine::scene::{Object, Scene, UNIT_MASS};
 use sr_engine::state::{book_totals, Booking, SideFields, State, WorldConfig, N_CHANNELS, TERMS};
 use sr_engine::step::boxfit::{BoxMode, BoxReport};
-use sr_engine::step::edit::{Edit, EditError, MAX_EDITS};
+use sr_engine::step::edit::{stroke_spread, Edit, EditError, MAX_EDITS};
 use sr_engine::step::latch::FramePlan;
 use sr_engine::step::sinks::SinkSetup;
 use sr_engine::step::{EosGpu, Passes, Step};
@@ -1090,6 +1090,183 @@ fn a_held_tool_acts_per_second_held_at_60_and_390_fps() {
         println!("held 1 s at {fps} fps: ε_th × {heat:.6} against × {want_heat:.6}, Σ + {painted:.6} against + {want_paint:.6}");
         assert!(close(heat, want_heat, 1e-3), "{fps} fps: ε_th × {heat} after 1 s held, against heat_factor^60 = {want_heat}");
         assert!(close(painted, want_paint, 1e-3), "{fps} fps: Σ + {painted} after 1 s held, against 60 × paint_sigma = {want_paint}");
+    }
+}
+
+// M0-D277 (§0.5 [M0-D277]) — a fast stroke painted beads: one disk a frame at the pointer, so a radius-8 stroke broke above
+// ≈ 1,000 px/s at 60 fps (walk 4, reports/walk4.md TW4-W5). A held tool that moved sweeps its disk from the last frame's cell
+// to this one (`Step::queue_stroke`), the frame's share spread over the swept cells (`stroke_spread`).
+
+const W128: WorldConfig = WorldConfig { width: 128, height: 128 };
+
+/// The squared distance from cell (x, y) to the segment `from` → `to`, in f64: the distance to `from` where they are one.
+fn stroke_d2(x: u32, y: u32, from: [u32; 2], to: [u32; 2]) -> f64 {
+    let (ax, ay) = (f64::from(from[0]), f64::from(from[1]));
+    let (abx, aby) = (f64::from(to[0]) - ax, f64::from(to[1]) - ay);
+    let (px, py) = (f64::from(x) - ax, f64::from(y) - ay);
+    let len2 = abx * abx + aby * aby;
+    let t = if len2 == 0.0 { 0.0 } else { ((px * abx + py * aby) / len2).clamp(0.0, 1.0) };
+    (px - t * abx).powi(2) + (py - t * aby).powi(2)
+}
+
+/// Whether (x, y) lies within `r` of the stroke — none for a cell within 10⁻³ of its edge, where f32 and f64 may differ.
+fn in_stroke(x: u32, y: u32, from: [u32; 2], to: [u32; 2], r: u32) -> Option<bool> {
+    let (d2, r2) = (stroke_d2(x, y, from, to), f64::from(r * r));
+    ((d2 - r2).abs() > 1e-3).then_some(d2 <= r2)
+}
+
+/// The paint share e of (x, y) in a stroke of radius `r` (§0.5 [M0-D270] read from the segment, [M0-D277]).
+fn stroke_edge(x: u32, y: u32, from: [u32; 2], to: [u32; 2], r: u32) -> f64 {
+    let (d2, rf) = (stroke_d2(x, y, from, to), f64::from(r));
+    if d2 > rf * rf {
+        return 0.0;
+    }
+    ((rf + 0.5 - d2.sqrt()) / (0.5 * (rf + 1.0)).min(3.0)).clamp(0.0, 1.0)
+}
+
+/// M0-D277: a two-frame Brush stroke whose cells lie 60 apart — the press's first frame still at `from`, the second swept
+/// from `from` to `to` — leaves no cell within the radius of the path unpainted, each cell ΔΣ = paint_sigma × (e of the still
+/// disk + spread × e of the swept one) within 1e-6, Σ and momentum beyond it bit-identical (P8 floors E everywhere); and the swept frame's total ΔΣ is the
+/// still press's (`mass.painted`, within 1e-4): a fast stroke spreads the frame's paint, it does not multiply it (M0-D262).
+#[test]
+fn a_two_frame_stroke_paints_its_whole_path_and_spreads_the_still_press_paint() {
+    let c = constants();
+    let (from, to, r) = ([34u32, 60u32], [94u32, 67u32], 8u32);
+    let paint = |sweep: bool| -> (Vec<f32>, Vec<f32>, f64) {
+        let before = floor_field(W128, &c);
+        let rig = Rig::new(&c, W128, &before, true, false);
+        let held = |cell: [u32; 2]| Edit::Paint { cell, radius: r, species: SP_H };
+        rig.step.queue_held(&rig.gpu.queue, &held(from), 1.0).unwrap();
+        if sweep {
+            rig.step.queue_stroke(&rig.gpu.queue, &held(to), from, 1.0).unwrap();
+        }
+        rig.run(1);
+        let after = rig.planes();
+        let _ = assert_balanced(&rig, &before, &after, rig.booked("mass.painted"), &["energy.tools.painted"], "stroke");
+        (before, after, rig.booked("mass.painted"))
+    };
+    let (_, _, still) = paint(false);
+    let (before, after, both) = paint(true);
+    let full = c.get("paint_sigma");
+    let spread = f64::from((stroke_spread(true, r, from, to)) as f32);
+    let (mut swept, mut gaps) = (0, Vec::new());
+    for y in 0..W128.height {
+        for x in 0..W128.width {
+            let got = read(&after, W128, x, y).sigma - read(&before, W128, x, y).sigma;
+            match (in_stroke(x, y, from, to, r), in_disk(x, y, (from[0], from[1]), r)) {
+                (Some(false), false) => {
+                    for ch in [0, 1, 2] {
+                        assert_eq!(bits(&before, W128, x, y, ch), bits(&after, W128, x, y, ch), "({x}, {y}) channel {ch} beyond the stroke");
+                    }
+                }
+                (Some(true), _) => {
+                    swept += 1;
+                    if got <= 0.0 {
+                        gaps.push((x, y));
+                    }
+                    let want = full * (paint_edge(x, y, (from[0], from[1]), r) + spread * stroke_edge(x, y, from, to, r));
+                    assert!((got - want).abs() < 1e-6, "({x}, {y}): ΔΣ {got} against {want}");
+                }
+                _ => {}
+            }
+        }
+    }
+    let swept_paint = both - still;
+    println!(
+        "stroke {from:?} → {to:?}, radius {r}: {swept} cells swept, spread {spread:.6}; painted {swept_paint:.6e} against the still press's {still:.6e}"
+    );
+    assert!(gaps.is_empty(), "{} cells of the path unpainted, the first {:?}", gaps.len(), &gaps[..gaps.len().min(8)]);
+    assert!(swept > 60 * 2 * r as usize, "the stroke swept {swept} cells");
+    assert!(close(swept_paint, still, 1e-4), "the swept frame painted {swept_paint}, the still press {still}");
+}
+
+/// M0-D277: the Eraser, Heat and Cool sweep the same path — every cell within the radius of the segment erased to the floor
+/// state, or its ε_th × heat_factor / cool_factor raised to the spread share (THERMAL_TOL), each frame's dose spread as the
+/// Brush's paint; Σ and momentum beyond the stroke bit-identical.
+#[test]
+fn the_eraser_heat_and_cool_sweep_the_same_path() {
+    let c = constants();
+    let (from, to, r) = ([20u32, 30u32], [44u32, 34u32], 4u32);
+    let floor = floor_field(W64, &c);
+    for (tool, edit) in [("erase", Edit::Erase { cell: to, radius: r }), ("heat", Edit::Heat { cell: to, radius: r }), ("cool", Edit::Cool { cell: to, radius: r })] {
+        let before = warm_gas(&c);
+        let rig = Rig::new(&c, W64, &before, true, false);
+        rig.step.queue_stroke(&rig.gpu.queue, &edit, from, 1.0).unwrap();
+        rig.run(1);
+        let after = rig.planes();
+        let share = f64::from(stroke_spread(false, r, from, to) as f32);
+        let factor = match tool {
+            "heat" => c.get("heat_factor").powf(share),
+            "cool" => c.get("cool_factor").powf(share),
+            _ => 0.0,
+        };
+        let mut swept = 0;
+        for y in 0..W64.height {
+            for x in 0..W64.width {
+                match in_stroke(x, y, from, to, r) {
+                    Some(false) => {
+                        for ch in [0, 1, 2] {
+                            assert_eq!(bits(&before, W64, x, y, ch), bits(&after, W64, x, y, ch), "{tool}: ({x}, {y}) channel {ch} beyond the stroke");
+                        }
+                    }
+                    Some(true) => {
+                        swept += 1;
+                        let (b, a) = (read(&before, W64, x, y), read(&after, W64, x, y));
+                        if tool == "erase" {
+                            assert_eq!(bits(&after, W64, x, y, 0), bits(&floor, W64, x, y, 0), "erase: ({x}, {y}) Σ {} not the floor", a.sigma);
+                        } else {
+                            let want = eps_th(&c, &b) * factor;
+                            assert!(thermal_close(&a, want, &c), "{tool}: ({x}, {y}) ε_th {} against {want}", eps_th(&c, &a));
+                        }
+                    }
+                    None => {}
+                }
+            }
+        }
+        println!("{tool} stroke {from:?} → {to:?}, radius {r}: {swept} cells swept, share {share:.6}");
+        assert!(swept > 24 * 2 * r as usize, "{tool}: the stroke swept {swept} cells");
+    }
+}
+
+/// FNV-1a over the planes' bits: a still press's fingerprint on this adapter.
+fn fingerprint(p: &[f32]) -> u64 {
+    p.iter().fold(0xcbf2_9ce4_8422_2325u64, |h, v| (h ^ u64::from(v.to_bits())).wrapping_mul(0x0100_0000_01b3))
+}
+
+/// M0-D277: a stroke that did not move is the held press, bit for bit — the Brush, the Eraser, Heat and Cool queued through
+/// `queue_stroke` from their own cell leave the planes and the booking `queue_held` leaves, and the spread of a still frame
+/// is exactly 1. The planes' fingerprint is printed: the same before and after M0-D277's shader on one adapter is a press as
+/// it was (tasks/M0-D277.md).
+#[test]
+fn a_still_stroke_is_the_held_press_bit_for_bit() {
+    let c = constants();
+    let edits = [
+        (Edit::Paint { cell: [30, 34], radius: 6, species: SP_C }, 1.0f32),
+        (Edit::Heat { cell: [36, 30], radius: 5 }, 0.75),
+        (Edit::Paint { cell: [26, 28], radius: 8, species: SP_H }, 2.5),
+        (Edit::Cool { cell: [24, 40], radius: 3 }, 1.0),
+        (Edit::Erase { cell: [44, 44], radius: 2 }, 1.0),
+    ];
+    let run = |stroke: bool| -> (Vec<f32>, Vec<f32>) {
+        let rig = Rig::new(&c, W64, &warm_gas(&c), true, false);
+        for (edit, share) in &edits {
+            let cell = match edit {
+                Edit::Paint { cell, .. } | Edit::Erase { cell, .. } | Edit::Heat { cell, .. } | Edit::Cool { cell, .. } => *cell,
+                _ => unreachable!(),
+            };
+            let queued = if stroke { rig.step.queue_stroke(&rig.gpu.queue, edit, cell, *share) } else { rig.step.queue_held(&rig.gpu.queue, edit, *share) };
+            queued.unwrap();
+        }
+        rig.run(1);
+        (rig.planes(), rig.booking.readback(&rig.gpu.device, &rig.gpu.queue))
+    };
+    let (held, held_book) = run(false);
+    let (still, still_book) = run(true);
+    println!("still press fingerprint: planes {:016x}, booking {:016x}", fingerprint(&held), fingerprint(&held_book));
+    assert!(held.iter().zip(&still).all(|(a, b)| a.to_bits() == b.to_bits()), "a still stroke's planes differ from the held press's");
+    assert!(held_book.iter().zip(&still_book).all(|(a, b)| a.to_bits() == b.to_bits()), "a still stroke's booking differs");
+    for (paint, r) in [(true, 1), (true, 8), (false, 40)] {
+        assert_eq!(stroke_spread(paint, r, [5, 7], [5, 7]).to_bits(), 1f64.to_bits(), "a still frame's spread is 1");
     }
 }
 

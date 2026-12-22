@@ -1,0 +1,8 @@
+progress: campaign time_control 4/4 plants · RED 4 · GREEN 0 · ERROR 0 · 21 s
+time_control · clean: proven by M0-D295 2026-12-21T13:59:05-05:00 (fingerprint 7e5bad59e1d6) · a copy passed for M0-D265 2026-12-14T14:56:26-05:00
+time_control · plant slowdown-auto-return · RED (proven: 1 failed) · re-armed: (b) crates/sr-physics/src/time.rs moved since its red
+time_control · plant slowdown-supernova-no-takeover · RED (proven: 1 failed) · re-armed: (b) crates/sr-physics/src/time.rs moved since its red
+time_control · plant time-max-paced · RED (proven: 2 failed) · re-armed: (b) crates/sr-physics/src/time.rs moved since its red
+time_control · plant slowdown-unclaimed-after-star · RED (proven: 2 failed) · re-armed: (a) no red proof yet
+redarm: 4 plants · 4 red · 0 vouched · 0 green · 0 errors · scope time_control · 21 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-D295.time_control.redarm.log
+=== GO ===

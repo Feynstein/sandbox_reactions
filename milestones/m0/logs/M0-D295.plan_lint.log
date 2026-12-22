@@ -1,0 +1,4 @@
+lint: checks=1114 failed=0 warnings=2 · blocks=547 · flow_rows=547 · verify_fences=2 · history=0 · flow=per-task · header=674/600 · pipeline=9/60 · budgets=Rules · plan=4442/4000 · ladder=8 rungs
+WARN: a line in 3 blocks (M0-D292 · M0-D293 · M0-D294): '- Carried flags: [M0-D271, 2026-12-15] The lead, 2026-12-15, mid-M0-D271...' - state it once in Rules and cite it
+WARN: plan 4442 lines > 4000 (§2.4): a plan past the mark closes at its next gate - its open blocks move to the next milestone's first phase
+=== GO ===

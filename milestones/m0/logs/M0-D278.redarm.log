@@ -1,0 +1,12 @@
+progress: still running redarm ui_legend: plant legend-pick-linear · elapsed 30 s · ETA ~6.90 s — thin basis: one case of ui_legend: last run of ui_legend on laserax-ai (2026-12-21) (no arm of plant legend-cursor-in-hole with seconds on record; no arm of plant legend-label-follows-mark with seconds on record; no arm of plant legend-label-over-title with seconds on record; no arm of plant legend-notices-stack with seconds on record; no arm of plant legend-pick-linear with seconds on record; no arm of plant legend-ticks-linear with seconds on record; no arm of plant legend-title-under-triangle with seconds on record)
+progress: campaign ui_legend 7/7 plants · RED 7 · GREEN 0 · ERROR 0 · 49 s
+ui_legend · clean: proven by M0-D278 2026-12-21T11:52:47-05:00 (fingerprint 96cc0947c858) · a copy passed for M0-D263 2026-12-14T05:18:51-05:00
+ui_legend · plant legend-ticks-linear · RED (proven: 6 failed) · re-armed: (b) crates/sr-app/src/ui/legend.rs moved since its red
+ui_legend · plant legend-label-over-title · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/legend.rs moved since its red
+ui_legend · plant legend-notices-stack · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/legend.rs moved since its red
+ui_legend · plant legend-cursor-in-hole · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+ui_legend · plant legend-pick-linear · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/legend.rs moved since its red
+ui_legend · plant legend-title-under-triangle · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/legend.rs moved since its red
+ui_legend · plant legend-label-follows-mark · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/legend.rs moved since its red
+redarm: 7 plants · 7 red · 0 vouched · 0 green · 0 errors · scope ui_legend · 49 s · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-D278.ui_legend.redarm.log
+=== GO ===

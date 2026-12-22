@@ -1,0 +1,148 @@
+== M0-D289 log, opened 2026-12-21T09:18:34-05:00 on linux-pc
+== probe: carried frames on the latch off case, 2026-12-21T09:18:39-05:00
+test latch::with_the_slow_down_off_the_frames_run_whole_through_the_collapse_and_stay_at_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+D289-PROBE frame 15 planned 3 steps_run 1 steps_begun 21438 carried true slow_down false latch None sim_time 181.39603820675984
+D289-PROBE frame 35 planned 3 steps_run 0 steps_begun 21495 carried true slow_down false latch None sim_time 181.69457337027416
+D289-PROBE frame 36 planned 3 steps_run 1 steps_begun 21496 carried true slow_down false latch None sim_time 181.69977683061734
+D289-PROBE frame 42 planned 3 steps_run 1 steps_begun 21512 carried true slow_down false latch None sim_time 181.78065971890464
+D289-PROBE frame 43 planned 3 steps_run 1 steps_begun 21513 carried true slow_down false latch None sim_time 181.78588034026325
+D289-PROBE frame 57 planned 3 steps_run 1 steps_begun 21553 carried true slow_down false latch None sim_time 181.99715538183227
+D289-PROBE frame 58 planned 2 steps_run 1 steps_begun 21554 carried true slow_down false latch None sim_time 182.00241605564952
+D289-PROBE frame 97 planned 3 steps_run 1 steps_begun 21643 carried true slow_down false latch None sim_time 182.4606221006252
+D289-PROBE frame 98 planned 3 steps_run 0 steps_begun 21643 carried true slow_down false latch None sim_time 182.4606221006252
+D289-PROBE frame 99 planned 3 steps_run 1 steps_begun 21644 carried true slow_down false latch None sim_time 182.4658271134831
+D289-PROBE frame 131 planned 2 steps_run 1 steps_begun 21709 carried true slow_down false latch None sim_time 182.805910453666
+D289-PROBE frame 132 planned 2 steps_run 1 steps_begun 21710 carried true slow_down false latch None sim_time 182.8112871889025
+D289-PROBE frame 133 planned 2 steps_run 1 steps_begun 21711 carried true slow_down false latch None sim_time 182.8166626500897
+D289-PROBE frame 137 planned 2 steps_run 1 steps_begun 21718 carried true slow_down false latch None sim_time 182.85422851517797
+D289-PROBE frame 156 planned 1 steps_run 0 steps_begun 21737 carried true slow_down false latch None sim_time 182.95564775448292
+D289-PROBE frame 179 planned 1 steps_run 0 steps_begun 21759 carried true slow_down false latch None sim_time 183.07161005493253
+D289-PROBE frame 181 planned 1 steps_run 0 steps_begun 21760 carried true slow_down false latch None sim_time 183.0769108333625
+D289-PROBE frame 202 planned 1 steps_run 0 steps_begun 21780 carried true slow_down false latch None sim_time 183.18277913238853
+D289-PROBE frame 207 planned 1 steps_run 0 steps_begun 21784 carried true slow_down false latch None sim_time 183.2041308679618
+D289-PROBE frame 210 planned 1 steps_run 0 steps_begun 21786 carried true slow_down false latch None sim_time 183.21480354852974
+D289-PROBE frame 215 planned 1 steps_run 0 steps_begun 21790 carried true slow_down false latch None sim_time 183.2361360634677
+D289-PROBE frame 280 planned 2 steps_run 1 steps_begun 21859 carried true slow_down false latch None sim_time 183.5957624767907
+D289-PROBE frame 281 planned 2 steps_run 1 steps_begun 21860 carried true slow_down false latch None sim_time 183.60089099407196
+D289-PROBE frame 292 planned 1 steps_run 0 steps_begun 21874 carried true slow_down false latch None sim_time 183.67138094408438
+D289-PROBE frame 309 planned 1 steps_run 0 steps_begun 21890 carried true slow_down false latch None sim_time 183.74827945418656
+D289-PROBE frame 320 planned 1 steps_run 0 steps_begun 21900 carried true slow_down false latch None sim_time 183.7962160636671
+D289-PROBE frame 329 planned 1 steps_run 0 steps_begun 21908 carried true slow_down false latch None sim_time 183.833979785908
+D289-PROBE frame 334 planned 1 steps_run 0 steps_begun 21912 carried true slow_down false latch None sim_time 183.85274110734463
+D289-PROBE frame 343 planned 1 steps_run 0 steps_begun 21924 carried true slow_down false latch None sim_time 183.91127366106957
+D289-PROBE frame 364 planned 1 steps_run 0 steps_begun 21944 carried true slow_down false latch None sim_time 184.0114566362463
+D289-PROBE frame 369 planned 1 steps_run 0 steps_begun 21948 carried true slow_down false latch None sim_time 184.03133958717808
+D289-PROBE frame 387 planned 1 steps_run 0 steps_begun 21965 carried true slow_down false latch None sim_time 184.11772298486903
+D289-PROBE frame 389 planned 1 steps_run 0 steps_begun 21966 carried true slow_down false latch None sim_time 184.1228996515274
+D289-PROBE frame 397 planned 1 steps_run 0 steps_begun 21973 carried true slow_down false latch None sim_time 184.15907828509808
+D289-PROBE frame 400 planned 1 steps_run 0 steps_begun 21975 carried true slow_down false latch None sim_time 184.16936026047915
+thread 'latch::with_the_slow_down_off_the_frames_run_whole_through_the_collapse_and_stay_at_max' (1712879) panicked at crates/sr-engine/src/step/latch.rs:471:9:
+assertion `left == right` failed: a dump at a step's end only: a step's P5 is carried over (§0.5 [M0-TJ4] (6))
+  left: 1
+ right: 0
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 605 filtered out; finished in 16.01s
+== the case on the fix, 2026-12-21T09:19:41-05:00
+warning: value assigned to `steps_run` is never read
+warning: `sr-engine` (lib) generated 1 warning
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 605 filtered out; finished in 15.35s
+== verify.py latch, 2026-12-21T09:20:36-05:00
+progress: scope latch GO 28 s wall · 1/1 scopes · elapsed 28 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+latch     7/0/0          28 s  GO
+logs: milestones/m0/logs/M0-D289.<scope>.log · record: loop_times.jsonl · tree b98a8466a98e+62eac3075527
+anchor: 134 path×scope entries moved by this run
+anchor: 375 paths checked · 594 skipped (4 classes) · 154 never checked · 17 stale · 1 unclassified · 0 owed · 546 covered of 1141 visible
+verify: 7 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 28 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 0.32->1.3
+=== GO ===
+== verify.py --redarm latch, 2026-12-21T09:21:07-05:00
+progress: still running redarm latch: clean · elapsed 30 s · ETA ~1 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm latch: plant latch-off · elapsed 1 min · ETA ~57 s — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm latch: plant latch-off · elapsed 2 min · ETA ~1 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm latch: plant latch-off · elapsed 2 min · ETA ~2 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm latch: plant latch-off · elapsed 3 min · ETA ~2 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm latch: plant latch-off · elapsed 3 min · ETA ~3 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm latch: plant latch-bench-carry-open · elapsed 4 min · ETA ~30 s — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: campaign latch 2/2 plants · RED 2 · GREEN 0 · ERROR 0 · 4 min
+latch · clean · GO
+latch · plant latch-off · RED (proven: 6 failed) · re-armed: (c) the scope's check changed since its red - its entry or the runner
+latch · plant latch-bench-carry-open · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+redarm: 2 plants · 2 red · 0 vouched · 0 green · 0 errors · scope latch · 4 min · 1 arm(s) at a time · box laserax-ai · log milestones/m0/logs/M0-D289.latch.redarm.log
+=== GO ===
+== claim, 2026-12-21T09:25:26-05:00
+latch     GO (already GO on these bytes at 2026-12-21T09:21:05-05:00 by M0-D289, fingerprint 1ea8e5b6d518 — not re-run)
+latch · red-arm proven by M0-D289 2026-12-21T09:24:38-05:00 (latch-bench-carry-open, latch-off) - not re-run
+FLAG oracle: tests/plants/latch-bench-carry-open.patch changed since M0-D289's start - a test, case or check M0-D289's Deliver: does not name
+FLAG oracle: tools/pb/verify.json changed since M0-D289's start - a test, case or check M0-D289's Deliver: does not name
+FLAG oracle: scope `latch` changed in tools/pb/verify.json - M0-D289's Deliver: names neither it nor the manifest
+logs: milestones/m0/logs/M0-D289.<scope>.log · record: loop_times.jsonl · tree b98a8466a98e+a8d9af0def52
+anchor: 0 path×scope entries moved by this run
+anchor: 375 paths checked · 595 skipped (4 classes) · 154 never checked · 17 stale · 1 unclassified · 0 owed · 546 covered of 1142 visible
+uncommitted: 40 path(s) not committed (21 changed, 19 untracked)
+left to the V: adapter (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: bench (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: booking (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: boot (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: box (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: build (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: burn_cell (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: burn_order (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: calibrate_bisect (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: calibrate_cold (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: calibrate_order (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: calibration (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: capture (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: cold_core (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: collapse (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: cpu_gpu (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: desktop (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: dt (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: dump (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: edges (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: edits (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: edits_file (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: extents (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: fft (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: floors (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: frames (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: glow (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: grav_force (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: grav_selfforce (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: heat_gauss (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: heat_implicit (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: heat_limiter (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: heat_multigrid (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: heat_stiff (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: held_core (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: jeans (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ledger (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: measure_ui (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: multi (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: neutrino (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: nu_heat (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: observe_run (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: plan_lint (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: preset_cloud (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: radiation_force (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: readouts (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: scene (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: sink (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: sod (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: stage_order (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: state (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: summary (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: timing (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: twin (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_banner (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_display (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_inspect (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_legend (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_presets (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_remnant (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_star (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_tools (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_zoom (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: views (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: warp (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: web (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+verify: 7 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 10 arms owed · 1 not re-run · 0 NOT RUN · 0 not impacted · 0.09 s + loop 0.36 s · mode claim · jobs 8 · box laserax-ai · python 3.12.3 · load 0.36->0.36 · base: M0-D289's start 2026-12-21T09:17:36-05:00
+=== GO ===

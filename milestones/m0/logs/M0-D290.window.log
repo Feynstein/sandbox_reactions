@@ -1,0 +1,14 @@
+[M0-D290] 2026-12-21T10:51:11-05:00 smoke: xvfb-run RTX 5090 capture smoke.json
+SR-CAPTURE paused paused.png 1760x940
+SR-CAPTURE-STATUS paused NVIDIA GeForce RTX 5090 · 6 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE running running.png 1760x940
+SR-CAPTURE-STATUS running NVIDIA GeForce RTX 5090 · 13 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE DONE 2 build/d290/smoke
+[M0-D290] 2026-12-21T10:51:41-05:00 giant: xvfb-run RTX 5090 --capture build/d290/giant.json --out build/d290/giant
+[M0-D290] 2026-12-21T10:55:02-05:00 giant2: xvfb-run RTX 5090 --capture build/d290/giant2.json --out build/d290/giant2
+[M0-D290] 2026-12-21T10:57:56-05:00 massive: xvfb-run RTX 5090 --capture build/d290/massive.json --out build/d290/massive
+[M0-D290] 2026-12-21T11:03:52-05:00 massive2: xvfb-run RTX 5090 --capture build/d290/massive2.json --out build/d290/massive2
+[M0-D290] 2026-12-21T11:10:34-05:00 massive3 (DEBUG build, RING_SECONDS = 60, restored after): xvfb-run RTX 5090 --capture build/d290/massive3.json --out build/d290/massive3
+[M0-D290] 2026-12-21T11:16:51-05:00 massive4 (shipped build, the stamp fix): xvfb-run RTX 5090 --capture build/d290/massive4.json --out build/d290/massive4
+[M0-D290] 2026-12-21T11:20:57-05:00 massive5 (shipped build; forced steps drained, then the clock at x10, slow-down off): xvfb-run RTX 5090 --capture build/d290/massive5.json --out build/d290/massive5
+[M0-D290] 2026-12-21T11:26:33-05:00 giant3 (shipped build; drained, then x10, slow-down off): xvfb-run RTX 5090 --capture build/d290/giant3.json --out build/d290/giant3

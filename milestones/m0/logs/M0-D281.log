@@ -1,0 +1,564 @@
+=== M0-D281 log opened 2026-12-20T18:19:56-05:00 on laserax-ai ===
+--- Repro on the fix 2026-12-20T18:20:56-05:00
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=26000 sim_time=204.032771 until=none
+wall 120.66 s
+--- top dir=build/d275/gpu k=1 (2026-12-20T18:23:04-05:00)
+run [("dir", "build/d275/gpu/dumps"), ("k", "1")]
+21100 t 179.658 S>=10  45 m  3802.2 Eth  430980.4 @floor  2 held  0 | (400,400) S294 T275.096 th/c2.3e-1 Xn0.00 Fe0.88
+21200 t 180.176 S>=10  45 m  3815.9 Eth  429190.9 @floor  1 held  0 | (400,400) S301 T290.442 th/c2.4e-1 Xn0.00 Fe0.90
+21300 t 180.692 S>=10  45 m  3823.8 Eth  426969.9 @floor  1 held  0 | (400,400) S306 T298.123 th/c2.4e-1 Xn0.00 Fe0.91
+21400 t 181.207 S>=10  45 m  3829.7 Eth  424383.0 @floor  1 held  0 | (400,400) S312 T297.543 th/c2.3e-1 Xn0.00 Fe0.91
+21500 t 181.719 S>=10  23 m  3794.8 Eth  137638.9 @floor  2 held  1 | (400,400) S665 T0.051 th/c6.1e-5 Xn0.57 Fe0.23H
+21600 t 182.232 S>=10  24 m  3805.1 Eth  224463.3 @floor  1 held  2 | (400,400) S665 T51.135 th/c6.3e-2 Xn0.60 Fe0.20H
+21700 t 182.734 S>=10  26 m  3812.7 Eth  326288.4 @floor  1 held  2 | (400,400) S665 T83.609 th/c1.0e-1 Xn0.60 Fe0.20H
+21800 t 183.244 S>=10  26 m  3819.4 Eth  353920.6 @floor  0 held  1 | (400,401) S634 T101.366 th/c1.3e-1 Xn0.55 Fe0.31H
+21900 t 183.729 S>=10  23 m  3834.8 Eth  349607.7 @floor  1 held  1 | (400,400) S642 T4.186 th/c5.2e-3 Xn0.59 Fe0.19H
+22000 t 184.243 S>=10  25 m  3844.1 Eth  482583.1 @floor  0 held  1 | (400,400) S642 T86.890 th/c1.1e-1 Xn0.59 Fe0.19H
+22100 t 184.756 S>=10  23 m  3853.0 Eth  257454.3 @floor  1 held  1 | (400,400) S676 T0.050 th/c6.0e-5 Xn0.61 Fe0.18H
+22200 t 185.263 S>=10  23 m  3849.2 Eth  219713.5 @floor  1 held  2 | (400,400) S676 T10.873 th/c1.3e-2 Xn0.61 Fe0.18H
+22300 t 185.777 S>=10  22 m  3853.5 Eth  158635.7 @floor  1 held  2 | (400,400) S676 T26.126 th/c3.2e-2 Xn0.61 Fe0.18H
+22400 t 186.288 S>=10  22 m  3856.7 Eth  158149.1 @floor  1 held  3 | (400,400) S676 T26.961 th/c3.3e-2 Xn0.61 Fe0.18H
+22500 t 186.798 S>=10  22 m  3862.5 Eth  130722.1 @floor  2 held  3 | (400,400) S676 T27.050 th/c3.3e-2 Xn0.61 Fe0.18H
+22600 t 187.303 S>=10  22 m  3866.1 Eth  117229.1 @floor  1 held  3 | (400,400) S676 T27.043 th/c3.3e-2 Xn0.61 Fe0.18H
+22700 t 187.804 S>=10  22 m  3869.1 Eth  128329.0 @floor  3 held  3 | (400,400) S676 T27.039 th/c3.3e-2 Xn0.61 Fe0.18H
+22800 t 188.304 S>=10  21 m  3861.3 Eth  143558.4 @floor  0 held  3 | (400,400) S676 T27.044 th/c3.3e-2 Xn0.61 Fe0.18H
+22900 t 188.803 S>=10  22 m  3872.3 Eth  171888.9 @floor  2 held  3 | (400,400) S676 T27.148 th/c3.3e-2 Xn0.61 Fe0.18H
+23000 t 189.300 S>=10  22 m  3874.7 Eth  186879.0 @floor  3 held  3 | (400,400) S676 T27.834 th/c3.4e-2 Xn0.61 Fe0.18H
+23100 t 189.801 S>=10  22 m  3873.8 Eth  170527.9 @floor  1 held  3 | (400,400) S676 T29.105 th/c3.5e-2 Xn0.61 Fe0.18H
+23200 t 190.313 S>=10  21 m  3871.2 Eth  146827.0 @floor  2 held  3 | (400,400) S676 T30.568 th/c3.7e-2 Xn0.61 Fe0.18H
+23300 t 190.819 S>=10  21 m  3879.8 Eth  137521.4 @floor  1 held  4 | (400,400) S676 T32.106 th/c3.9e-2 Xn0.61 Fe0.18H
+23400 t 191.324 S>=10  21 m  3885.8 Eth  152008.9 @floor  1 held  4 | (400,400) S676 T33.766 th/c4.1e-2 Xn0.61 Fe0.18H
+23500 t 191.833 S>=10  20 m  3883.4 Eth  152605.5 @floor  0 held  4 | (400,400) S676 T36.049 th/c4.4e-2 Xn0.61 Fe0.18H
+23600 t 192.340 S>=10  19 m  3881.7 Eth  165918.9 @floor  1 held  4 | (400,400) S676 T38.915 th/c4.7e-2 Xn0.61 Fe0.18H
+23700 t 192.845 S>=10  19 m  3881.4 Eth  170861.9 @floor  0 held  4 | (400,400) S676 T43.316 th/c5.3e-2 Xn0.61 Fe0.18H
+23800 t 193.348 S>=10  19 m  3887.5 Eth  188638.5 @floor  0 held  4 | (400,400) S676 T50.695 th/c6.1e-2 Xn0.61 Fe0.18H
+23900 t 193.849 S>=10  19 m  3886.2 Eth  207150.5 @floor  1 held  4 | (400,400) S676 T68.819 th/c8.4e-2 Xn0.61 Fe0.18H
+24000 t 194.350 S>=10  19 m  3892.9 Eth  264629.4 @floor  2 held  4 | (400,400) S676 T112.248 th/c1.4e-1 Xn0.61 Fe0.18H
+24100 t 194.850 S>=10  19 m  3892.2 Eth  227066.7 @floor  0 held  4 | (400,400) S712 T0.052 th/c6.1e-5 Xn0.62 Fe0.17H
+24200 t 195.355 S>=10  19 m  3893.5 Eth  226907.3 @floor  1 held  4 | (400,400) S712 T0.797 th/c9.3e-4 Xn0.62 Fe0.17H
+24300 t 195.843 S>=10  19 m  3899.1 Eth  305746.3 @floor  1 held  3 | (400,400) S712 T2.612 th/c3.1e-3 Xn0.62 Fe0.17H
+24400 t 196.337 S>=10  18 m  3889.9 Eth  166820.9 @floor  1 held  4 | (400,400) S712 T2.994 th/c3.5e-3 Xn0.62 Fe0.17H
+24500 t 196.825 S>=10  19 m  3901.4 Eth  169838.0 @floor  2 held  4 | (400,400) S712 T3.482 th/c4.1e-3 Xn0.62 Fe0.17H
+24600 t 197.314 S>=10  20 m  3917.8 Eth  199794.2 @floor  1 held  4 | (400,400) S712 T3.839 th/c4.5e-3 Xn0.62 Fe0.17H
+24700 t 197.804 S>=10  20 m  3918.9 Eth  198763.0 @floor  0 held  4 | (400,400) S712 T4.177 th/c4.9e-3 Xn0.62 Fe0.17H
+24800 t 198.289 S>=10  20 m  3919.2 Eth  198858.8 @floor  0 held  4 | (400,400) S712 T4.549 th/c5.3e-3 Xn0.62 Fe0.17H
+24900 t 198.778 S>=10  20 m  3912.2 Eth  205677.8 @floor  0 held  3 | (400,400) S712 T5.066 th/c5.9e-3 Xn0.62 Fe0.17H
+25000 t 199.269 S>=10  18 m  3903.4 Eth  224360.0 @floor  0 held  4 | (400,400) S712 T7.597 th/c8.9e-3 Xn0.62 Fe0.17H
+25100 t 199.753 S>=10  18 m  3910.0 Eth  209460.5 @floor  1 held  4 | (400,400) S712 T9.235 th/c1.1e-2 Xn0.62 Fe0.17H
+25200 t 200.245 S>=10  17 m  3909.3 Eth  202944.1 @floor  0 held  4 | (400,400) S712 T10.088 th/c1.2e-2 Xn0.62 Fe0.17H
+25300 t 200.743 S>=10  17 m  3911.9 Eth  191284.8 @floor  0 held  4 | (400,400) S712 T10.657 th/c1.2e-2 Xn0.62 Fe0.17H
+25400 t 201.239 S>=10  18 m  3920.4 Eth  188050.4 @floor  0 held  4 | (400,400) S712 T11.159 th/c1.3e-2 Xn0.62 Fe0.17H
+25500 t 201.730 S>=10  18 m  3920.2 Eth  187665.8 @floor  0 held  4 | (400,400) S712 T11.755 th/c1.4e-2 Xn0.62 Fe0.17H
+25600 t 202.219 S>=10  18 m  3917.4 Eth  210385.6 @floor  0 held  4 | (400,400) S712 T12.493 th/c1.5e-2 Xn0.62 Fe0.17H
+25700 t 202.708 S>=10  18 m  3918.1 Eth  238752.5 @floor  0 held  3 | (400,400) S712 T13.754 th/c1.6e-2 Xn0.62 Fe0.17H
+25800 t 203.199 S>=10  19 m  3927.0 Eth  229569.9 @floor  0 held  4 | (400,400) S712 T14.774 th/c1.7e-2 Xn0.62 Fe0.17H
+25900 t 203.691 S>=10  19 m  3925.8 Eth  213056.3 @floor  0 held  4 | (400,400) S712 T15.925 th/c1.9e-2 Xn0.62 Fe0.17H
+26000 t 204.181 S>=10  19 m  3924.2 Eth  224468.0 @floor  0 held  4 | (400,400) S712 T17.021 th/c2.0e-2 Xn0.62 Fe0.17H
+--- top dir=build/d281/after k=1 (2026-12-20T18:23:12-05:00)
+run [("dir", "build/d281/after/dumps"), ("k", "1")]
+21100 t 179.658 S>=10  45 m  3802.2 Eth  430980.4 @floor  2 held  0 | (400,400) S294 T275.096 th/c2.3e-1 Xn0.00 Fe0.88
+21200 t 180.176 S>=10  45 m  3815.9 Eth  429190.9 @floor  1 held  0 | (400,400) S301 T290.442 th/c2.4e-1 Xn0.00 Fe0.90
+21300 t 180.692 S>=10  45 m  3823.8 Eth  426969.9 @floor  1 held  0 | (400,400) S306 T298.123 th/c2.4e-1 Xn0.00 Fe0.91
+21400 t 181.207 S>=10  45 m  3829.7 Eth  424383.0 @floor  1 held  0 | (400,400) S312 T297.543 th/c2.3e-1 Xn0.00 Fe0.91
+21500 t 181.724 S>=10  25 m  3768.2 Eth  443387.1 @floor  0 held  0 | (400,400) S478 T433.326 th/c5.6e-1 Xn0.40 Fe0.43
+21600 t 182.220 S>=10  37 m  3814.1 Eth  533092.2 @floor  2 held  0 | (400,400) S379 T472.034 th/c6.7e-1 Xn0.35 Fe0.57
+21700 t 182.720 S>=10  35 m  3797.6 Eth  539129.3 @floor  1 held  0 | (400,400) S384 T437.613 th/c5.8e-1 Xn0.32 Fe0.58
+21800 t 183.219 S>=10  32 m  3778.4 Eth  531802.1 @floor  1 held  0 | (400,400) S394 T391.875 th/c4.8e-1 Xn0.28 Fe0.59
+21900 t 183.724 S>=10  21 m  3842.8 Eth  261713.7 @floor  0 held  0 | (400,400) S737 T90.822 th/c1.0e-1 Xn0.66 Fe0.08
+22000 t 184.207 S>=10  24 m  3849.6 Eth  599663.5 @floor  0 held  0 | (400,400) S556 T297.856 th/c4.2e-1 Xn0.60 Fe0.24
+22100 t 184.702 S>=10  21 m  3850.1 Eth  323902.7 @floor  0 held  0 | (400,400) S715 T85.255 th/c1.0e-1 Xn0.66 Fe0.12
+22200 t 185.210 S>=10  23 m  3855.3 Eth  356361.9 @floor  1 held  1 | (400,400) S716 T117.868 th/c1.4e-1 Xn0.66 Fe0.11H
+22300 t 185.712 S>=10  22 m  3847.7 Eth  308492.3 @floor  0 held  2 | (400,400) S630 T87.808 th/c1.1e-1 Xn0.66 Fe0.11H
+22400 t 186.204 S>=10  21 m  3855.1 Eth  325276.5 @floor  0 held  2 | (400,400) S582 T105.466 th/c1.5e-1 Xn0.66 Fe0.11H
+22500 t 186.702 S>=10  20 m  3841.4 Eth  364336.6 @floor  1 held  2 | (400,399) S625 T82.128 th/c1.0e-1 Xn0.55 Fe0.09
+22600 t 187.209 S>=10  21 m  3853.9 Eth  283263.6 @floor  0 held  3 | (400,399) S660 T85.897 th/c1.1e-1 Xn0.62 Fe0.03H
+22700 t 187.713 S>=10  22 m  3864.6 Eth  315244.9 @floor  0 held  3 | (400,399) S660 T149.654 th/c1.8e-1 Xn0.62 Fe0.03H
+22800 t 188.218 S>=10  22 m  3869.3 Eth  293907.8 @floor  0 held  3 | (400,399) S687 T76.672 th/c9.2e-2 Xn0.63 Fe0.04H
+22900 t 188.729 S>=10  22 m  3870.6 Eth  286763.9 @floor  0 held  3 | (400,399) S687 T132.105 th/c1.6e-1 Xn0.63 Fe0.04H
+23000 t 189.240 S>=10  22 m  3871.5 Eth  278146.6 @floor  0 held  3 | (400,399) S640 T104.904 th/c1.3e-1 Xn0.63 Fe0.04H
+23100 t 189.729 S>=10  20 m  3869.7 Eth  256613.0 @floor  0 held  3 | (400,399) S636 T94.075 th/c1.2e-1 Xn0.63 Fe0.04H
+23200 t 190.220 S>=10  18 m  3859.0 Eth  483472.7 @floor  0 held  3 | (400,399) S702 T125.221 th/c1.5e-1 Xn0.60 Fe0.09
+23300 t 190.716 S>=10  19 m  3870.3 Eth  378826.6 @floor  0 held  4 | (400,399) S714 T111.577 th/c1.3e-1 Xn0.62 Fe0.08H
+23400 t 191.212 S>=10  18 m  3870.5 Eth  368451.4 @floor  0 held  4 | (400,399) S669 T96.933 th/c1.2e-1 Xn0.62 Fe0.08H
+23500 t 191.704 S>=10  17 m  3868.1 Eth  389199.4 @floor  0 held  4 | (400,399) S661 T77.626 th/c9.6e-2 Xn0.62 Fe0.09H
+23600 t 192.188 S>=10  16 m  3861.6 Eth  389307.8 @floor  0 held  4 | (400,399) S661 T128.591 th/c1.6e-1 Xn0.62 Fe0.09H
+23700 t 192.672 S>=10  17 m  3873.0 Eth  328924.7 @floor  0 held  4 | (400,399) S663 T115.881 th/c1.4e-1 Xn0.62 Fe0.09H
+23800 t 193.162 S>=10  16 m  3871.2 Eth  296568.2 @floor  0 held  4 | (400,399) S663 T84.271 th/c1.0e-1 Xn0.62 Fe0.09H
+23900 t 193.648 S>=10  16 m  3875.6 Eth  287752.3 @floor  0 held  4 | (400,399) S663 T128.333 th/c1.6e-1 Xn0.62 Fe0.09H
+24000 t 194.134 S>=10  16 m  3882.3 Eth  246787.4 @floor  0 held  4 | (400,399) S651 T55.865 th/c7.0e-2 Xn0.62 Fe0.09H
+24100 t 194.629 S>=10  20 m  3894.0 Eth  227568.5 @floor  1 held  3 | (400,399) S651 T60.121 th/c7.6e-2 Xn0.62 Fe0.09H
+24200 t 195.120 S>=10  20 m  3880.9 Eth  263605.1 @floor  0 held  4 | (400,399) S651 T75.373 th/c9.5e-2 Xn0.62 Fe0.09H
+24300 t 195.617 S>=10  20 m  3901.6 Eth  293269.8 @floor  0 held  4 | (400,399) S651 T99.977 th/c1.3e-1 Xn0.62 Fe0.09H
+24400 t 196.108 S>=10  20 m  3906.1 Eth  349290.9 @floor  0 held  4 | (400,399) S667 T179.733 th/c2.2e-1 Xn0.61 Fe0.10
+24500 t 196.603 S>=10  20 m  3905.0 Eth  346729.7 @floor  0 held  4 | (400,399) S679 T163.854 th/c2.0e-1 Xn0.60 Fe0.15H
+24600 t 197.101 S>=10  20 m  3906.7 Eth  446324.9 @floor  0 held  5 | (400,399) S724 T225.535 th/c2.6e-1 Xn0.58 Fe0.21
+24700 t 197.591 S>=10  19 m  3901.1 Eth  430834.5 @floor  0 held  4 | (400,399) S675 T164.597 th/c2.0e-1 Xn0.57 Fe0.28H
+24800 t 198.092 S>=10  19 m  3902.4 Eth  396346.9 @floor  0 held  3 | (400,399) S756 T71.484 th/c7.9e-2 Xn0.58 Fe0.30H
+24900 t 198.585 S>=10  19 m  3902.7 Eth  337769.0 @floor  0 held  4 | (400,399) S756 T77.223 th/c8.5e-2 Xn0.58 Fe0.30H
+25000 t 199.087 S>=10  21 m  3917.9 Eth  353136.6 @floor  0 held  5 | (400,399) S756 T83.331 th/c9.2e-2 Xn0.58 Fe0.30H
+25100 t 199.592 S>=10  18 m  3901.5 Eth  333375.6 @floor  0 held  7 | (400,399) S756 T90.495 th/c1.0e-1 Xn0.58 Fe0.30H
+25200 t 200.091 S>=10  19 m  3910.5 Eth  294379.3 @floor  0 held  7 | (400,399) S756 T100.091 th/c1.1e-1 Xn0.58 Fe0.30H
+25300 t 200.596 S>=10  17 m  3899.8 Eth  324888.0 @floor  0 held  6 | (400,399) S756 T138.839 th/c1.5e-1 Xn0.58 Fe0.30H
+25400 t 201.080 S>=10  18 m  3914.6 Eth  326345.4 @floor  0 held  7 | (400,399) S719 T92.980 th/c1.1e-1 Xn0.58 Fe0.32H
+25500 t 201.569 S>=10  17 m  3907.1 Eth  306946.6 @floor  0 held  8 | (400,399) S719 T97.695 th/c1.1e-1 Xn0.58 Fe0.32H
+25600 t 202.063 S>=10  17 m  3907.3 Eth  304921.0 @floor  0 held  8 | (400,399) S719 T104.495 th/c1.2e-1 Xn0.58 Fe0.32H
+25700 t 202.559 S>=10  17 m  3903.7 Eth  316084.8 @floor  0 held  8 | (400,399) S719 T127.987 th/c1.5e-1 Xn0.58 Fe0.32H
+25800 t 203.055 S>=10  18 m  3911.9 Eth  380460.0 @floor  0 held  6 | (400,399) S763 T107.561 th/c1.2e-1 Xn0.57 Fe0.38
+25900 t 203.542 S>=10  20 m  3921.1 Eth  357977.1 @floor  0 held  5 | (400,399) S812 T86.809 th/c9.1e-2 Xn0.59 Fe0.36H
+26000 t 204.033 S>=10  20 m  3931.8 Eth  316467.8 @floor  0 held  8 | (400,399) S812 T89.896 th/c9.5e-2 Xn0.59 Fe0.36H
+--- ledger floor_added (booked[36]) and nuclear, cumulative
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+TypeError: must be real number, not str
+--- ledger floor_added (booked[36]) and nuclear, cumulative
+before 21400 floor 3.7446e+06 nuclear 2.7355e+07
+before 21500 floor 9.0455e+06 nuclear 2.0942e+07
+before 21600 floor 1.2220e+07 nuclear 1.7594e+07
+before 22000 floor 1.4117e+07 nuclear 1.6680e+07
+before 24000 floor 2.1959e+07 nuclear 1.2124e+07
+before 26000 floor 2.6028e+07 nuclear 1.2161e+07
+before floor 21400->26000: 2.2283e+07  nuclear: -1.5194e+07
+after 21400 floor 3.7446e+06 nuclear 2.7355e+07
+after 21500 floor 5.2504e+06 nuclear 2.5596e+07
+after 21600 floor 5.5844e+06 nuclear 2.5852e+07
+after 22000 floor 7.9781e+06 nuclear 2.3753e+07
+after 24000 floor 1.0079e+07 nuclear 2.5053e+07
+after 26000 floor 1.0445e+07 nuclear 2.6817e+07
+after floor 21400->26000: 6.7000e+06  nuclear: -5.3728e+05
+--- probe (fixed sr-physics) dump=build/d275/s_21430.bin crop=336,336,128 steps=80 every=8 rmax=6 hold=shipped cells=64,64 (2026-12-20T18:24:28-05:00)
+run [("cells", "64,64"), ("crop", "336,336,128"), ("dump", "build/d275/s_21430.bin"), ("every", "8"), ("hold", "shipped"), ("rmax", "6"), ("steps", "80")]
+dump step 21430 held-in-dump 0 hold rule shipped
+step +8 dt 0.00520 floor_added 2.6525e4 held 0 (2 s)
+  centre (64,64) S 315.806 X_Fe 0.901 X_O 0.010 X_Si 0.001 X_n 0.004 mu 1.636 eps_cold 778.2251 eps_th 163.59632 T 267.6021 th/cold 2.10e-1 |u| 0.028 held false | pre-P8 eps +163.59632 | window rates: p4-euler +4.676e1 p4-nonad +2.032e2 p5 +5.360e1 react -6.856e2 floor +0.000e0
+  cell (64,64) S 315.81 T 267.6021 th/c 2.10e-1 Xn 0.004 Fe 0.901 |u| 0.028 held false | p4-eul +4.676e1 p4-nonad +2.032e2 p5 +5.360e1 react -6.856e2 floor +0.000e0 pre-P8 +267.602
+  band(S)      cells  mass     T_mean  T_min   T_max   @floor  th/cold  X_Fe  |u|   held |  p4-euler  p4-nonad    (grav)     (rad)       p5+       p5-     react     floor | pre-P8 eps<floor
+     10-inf        45  3831.62 172.792   0.050 399.388      2   2.1e-1 0.654  2.01     0 |   -7.68e2   +7.79e2   +0.00e0   +7.41e0   +2.03e2   -4.62e2   +2.62e1   +1.68e2 | 2
+      2-5           4     9.25  65.752  56.511  75.356      0    3.5e0 0.556  4.69     0 |   +3.67e3   -4.07e3   +0.00e0   +1.01e1   +3.93e2   +0.00e0  +4.38e-1   +0.00e0 | 0
+   0.05-0.5         1     0.07  44.616  44.616  44.616      0    6.6e1 0.000 12.09     0 |   +2.52e3   -4.69e2   +0.00e0   +2.23e1   +0.00e0   -2.03e3  +5.33e-2   +0.00e0 | 0
+step +16 dt 0.00537 floor_added 7.0367e4 held 0 (5 s)
+  centre (64,64) S 325.703 X_Fe 0.867 X_O 0.015 X_Si 0.003 X_n 0.029 mu 1.596 eps_cold 767.8437 eps_th 77.45090 T 123.6475 th/cold 1.01e-1 |u| 0.330 held false | pre-P8 eps +77.45090 | window rates: p4-euler +1.191e2 p4-nonad +2.689e3 p5 +2.161e2 react -5.063e3 floor +0.000e0
+  cell (64,64) S 325.70 T 123.6475 th/c 1.01e-1 Xn 0.029 Fe 0.867 |u| 0.330 held false | p4-eul +1.191e2 p4-nonad +2.689e3 p5 +2.161e2 react -5.063e3 floor +0.000e0 pre-P8 +123.648
+  band(S)      cells  mass     T_mean  T_min   T_max   @floor  th/cold  X_Fe  |u|   held |  p4-euler  p4-nonad    (grav)     (rad)       p5+       p5-     react     floor | pre-P8 eps<floor
+     10-inf        45  3832.05 152.956   0.050 371.854      3   1.9e-1 0.652  2.29     0 |   -7.51e2   +7.92e2   +0.00e0   +7.11e0   +1.84e2   -4.36e2   -3.51e2   +2.70e2 | 3
+      2-5           4     9.12  64.875  56.085  74.115      0    3.5e0 0.555  4.76     0 |   +3.79e3   -4.20e3   +0.00e0   +1.02e1   +3.92e2   +0.00e0  +4.24e-1   +0.00e0 | 0
+   0.05-0.5         1     0.07  43.905  43.905  43.905      0    6.7e1 0.000 12.27     0 |   +2.36e3   -4.20e2   +0.00e0   +2.29e1   +0.00e0   -1.97e3  +5.13e-2   +0.00e0 | 0
+step +24 dt 0.00533 floor_added 1.6530e5 held 0 (7 s)
+  centre (64,64) S 348.546 X_Fe 0.776 X_O 0.025 X_Si 0.007 X_n 0.098 mu 1.493 eps_cold 732.7468 eps_th 73.64381 T 109.9413 th/cold 1.01e-1 |u| 0.658 held false | pre-P8 eps +73.64381 | window rates: p4-euler +1.382e2 p4-nonad +8.478e3 p5 +2.384e2 react -8.943e3 floor +0.000e0
+  cell (64,64) S 348.55 T 109.9413 th/c 1.01e-1 Xn 0.098 Fe 0.776 |u| 0.658 held false | p4-eul +1.382e2 p4-nonad +8.478e3 p5 +2.384e2 react -8.943e3 floor +0.000e0 pre-P8 +109.941
+  band(S)      cells  mass     T_mean  T_min   T_max   @floor  th/cold  X_Fe  |u|   held |  p4-euler  p4-nonad    (grav)     (rad)       p5+       p5-     react     floor | pre-P8 eps<floor
+     10-inf        45  3832.62 136.649   0.050 326.461      3   1.7e-1 0.646  2.85     0 |   -2.09e2   +3.66e2   +0.00e0   +6.21e0   +1.32e2   -3.58e2   -7.38e2   +5.80e2 | 3
+      2-5           4     8.87  62.243  55.231  69.956      0    3.5e0 0.551  4.95     0 |   +3.91e3   -4.31e3   +0.00e0   +1.00e1   +3.66e2   +0.00e0  +3.86e-1   +0.00e0 | 0
+   0.05-0.5         1     0.07  44.906  44.906  44.906      0    7.0e1 0.000 12.46     0 |   +2.38e3   -4.11e2   +0.00e0   +2.54e1   +0.00e0   -1.93e3  +5.08e-2   +0.00e0 | 0
+step +32 dt 0.00528 floor_added 3.0239e5 held 0 (9 s)
+  centre (64,64) S 370.572 X_Fe 0.693 X_O 0.034 X_Si 0.011 X_n 0.161 mu 1.409 eps_cold 705.7606 eps_th 70.92189 T 99.9097 th/cold 1.00e-1 |u| 1.170 held false | pre-P8 eps +70.92189 | window rates: p4-euler +5.062e1 p4-nonad +1.270e4 p5 +3.836e1 react -1.286e4 floor +0.000e0
+  cell (64,64) S 370.57 T 99.9097 th/c 1.00e-1 Xn 0.161 Fe 0.693 |u| 1.170 held false | p4-eul +5.062e1 p4-nonad +1.270e4 p5 +3.836e1 react -1.286e4 floor +0.000e0 pre-P8 +99.910
+  band(S)      cells  mass     T_mean  T_min   T_max   @floor  th/cold  X_Fe  |u|   held |  p4-euler  p4-nonad    (grav)     (rad)       p5+       p5-     react     floor | pre-P8 eps<floor
+     10-inf        40  3786.15 118.874   0.050 282.436      4   1.4e-1 0.639  3.55     0 |   +4.10e1   +2.20e2   +0.00e0   +5.51e0   +9.34e1   -2.81e2   -1.19e3   +8.57e2 | 4
+      5-10          5    47.60  89.093  77.149  94.456      0    1.3e0 0.693  4.95     0 |   -5.59e2   +4.62e2   +0.00e0   +1.29e1   +7.47e1   -8.73e1   +4.96e0   +0.00e0 | 0
+      2-5           2     4.24  58.636  53.650  64.213      0    3.4e0 0.497  5.66     0 |   +3.81e3   -4.14e3   +0.00e0   +9.29e0   +2.81e2   +0.00e0  +3.63e-1   +0.00e0 | 0
+    0.5-2           2     3.81  58.033  54.147  62.291      0    3.7e0 0.587  5.53     0 |   +4.42e3   -4.94e3   +0.00e0   +1.02e1   +4.68e2   +0.00e0  +2.65e-1   +0.00e0 | 0
+   0.05-0.5         1     0.07  44.701  44.701  44.701      0    7.3e1 0.000 12.85     0 |   +2.29e3   -4.02e2   +0.00e0   +3.06e1   +0.00e0   -1.90e3  +5.22e-2   +0.00e0 | 0
+step +40 dt 0.00520 floor_added 5.2787e5 held 0 (11 s)
+  centre (64,64) S 413.900 X_Fe 0.581 X_O 0.044 X_Si 0.016 X_n 0.251 mu 1.311 eps_cold 685.7614 eps_th 68.90272 T 90.3484 th/cold 1.00e-1 |u| 1.896 held false | pre-P8 eps +68.90272 | window rates: p4-euler +1.051e2 p4-nonad +1.760e4 p5 -9.792e1 react -1.765e4 floor +0.000e0
+  cell (64,64) S 413.90 T 90.3484 th/c 1.00e-1 Xn 0.251 Fe 0.581 |u| 1.896 held false | p4-eul +1.051e2 p4-nonad +1.760e4 p5 -9.792e1 react -1.765e4 floor +0.000e0 pre-P8 +90.348
+  band(S)      cells  mass     T_mean  T_min   T_max   @floor  th/cold  X_Fe  |u|   held |  p4-euler  p4-nonad    (grav)     (rad)       p5+       p5-     react     floor | pre-P8 eps<floor
+     10-inf        38  3779.52 110.091   0.050 250.447      5   1.3e-1 0.629  4.49     0 |   +3.57e2   +1.37e2   +0.00e0   +4.71e0   +7.71e1   -2.34e2   -1.87e3   +1.44e3 | 5
+      5-10          7    56.34  77.489  72.322  84.905      0    1.3e0 0.602  6.21     0 |   -1.30e3   +1.00e3   +0.00e0   +1.13e1   +2.61e2   -7.62e1   +2.79e0   +0.00e0 | 0
+    0.5-2           4     6.27  53.553  50.555  58.688      0    4.0e0 0.515  6.99     0 |   +4.69e3   -5.29e3   +0.00e0   +9.94e0   +5.34e2   +0.00e0  +2.36e-1   +0.00e0 | 0
+   0.05-0.5         1     0.06  43.790  43.790  43.790      0    7.6e1 0.000 13.70     0 |   +2.14e3   -5.50e2   +0.00e0   +4.10e1   +0.00e0   -1.62e3  +4.56e-2   +0.00e0 | 0
+step +48 dt 0.00514 floor_added 8.6040e5 held 0 (13 s)
+  centre (64,64) S 456.487 X_Fe 0.488 X_O 0.051 X_Si 0.018 X_n 0.331 mu 1.240 eps_cold 674.1125 eps_th 88.38321 T 109.5631 th/cold 1.31e-1 |u| 2.227 held false | pre-P8 eps +88.38321 | window rates: p4-euler +1.073e2 p4-nonad +2.354e4 p5 -1.984e2 react -2.298e4 floor +0.000e0
+  cell (64,64) S 456.49 T 109.5631 th/c 1.31e-1 Xn 0.331 Fe 0.488 |u| 2.227 held false | p4-eul +1.073e2 p4-nonad +2.354e4 p5 -1.984e2 react -2.298e4 floor +0.000e0 pre-P8 +109.563
+  band(S)      cells  mass     T_mean  T_min   T_max   @floor  th/cold  X_Fe  |u|   held |  p4-euler  p4-nonad    (grav)     (rad)       p5+       p5-     react     floor | pre-P8 eps<floor
+     10-inf        32  3745.83 107.730   0.050 238.839      5   1.2e-1 0.614  4.84     0 |   +4.67e2   +2.36e2   +0.00e0   +4.49e0   +7.79e1   -2.84e2   -2.66e3   +2.20e3 | 5
+      5-10         11    84.39  87.247  67.169 104.736      0    1.5e0 0.556  9.57     0 |   -7.10e2   -2.79e2   +0.00e0   +2.83e1   +9.78e2   -5.78e0   +7.39e0   +0.00e0 | 0
+      2-5           2     8.35  81.854  79.151  84.247      0    2.5e0 0.781 12.34     0 |   +8.42e2   -2.13e3   +0.00e0   +3.03e1   +1.32e3   +0.00e0  +8.75e-1   +0.00e0 | 0
+    0.5-2           4     3.90  53.481  49.442  61.055      0    5.6e0 0.466  9.10     0 |   +7.35e3   -8.33e3   +0.00e0   +1.36e1   +1.02e3   +0.00e0  +1.88e-1 +6.78e-13 | 0
+   0.05-0.5         1     0.06  44.544  44.544  44.544      0    8.7e1 0.000 15.27     0 |   +2.06e3   -8.16e2   +0.00e0   +5.44e1   +0.00e0   -1.22e3  +4.12e-2   +0.00e0 | 0
+step +56 dt 0.00512 floor_added 1.1197e6 held 0 (15 s)
+  centre (64,64) S 483.103 X_Fe 0.431 X_O 0.054 X_Si 0.019 X_n 0.386 mu 1.201 eps_cold 665.2748 eps_th 221.40520 T 265.8008 th/cold 3.33e-1 |u| 1.714 held false | pre-P8 eps +221.40520 | window rates: p4-euler +7.666e1 p4-nonad +2.050e4 p5 -4.187e2 react -1.693e4 floor +0.000e0
+  cell (64,64) S 483.10 T 265.8008 th/c 3.33e-1 Xn 0.386 Fe 0.431 |u| 1.714 held false | p4-eul +7.666e1 p4-nonad +2.050e4 p5 -4.187e2 react -1.693e4 floor +0.000e0 pre-P8 +265.801
+  band(S)      cells  mass     T_mean  T_min   T_max   @floor  th/cold  X_Fe  |u|   held |  p4-euler  p4-nonad    (grav)     (rad)       p5+       p5-     react     floor | pre-P8 eps<floor
+     10-inf        27  3734.34 125.226   0.050 265.801      3   1.5e-1 0.589  4.78     0 |   +5.23e2   +1.37e2   +0.00e0   +4.71e0   +1.03e2   -3.73e2   -1.66e3   +1.72e3 | 3
+      5-10         11    81.30  86.440  68.136  96.550      0    1.5e0 0.511 11.12     0 |   -1.53e2   -7.85e2   +0.00e0   +3.88e1   +8.58e2   +0.00e0   +7.62e0   +0.00e0 | 0
+      2-5           7    25.24  82.045  69.952  94.476      0    2.6e0 0.699 12.62     0 |   -2.05e3   +6.72e2   +0.00e0   +5.43e1   +1.30e3   +0.00e0   +1.90e0   +0.00e0 | 0
+    0.5-2           2     1.58  51.252  50.400  52.291      0    7.9e0 0.326 10.39     0 |   +1.83e4   -1.96e4   +0.00e0   +1.34e1   +1.47e3   +0.00e0  +2.22e-1   +0.00e0 | 0
+   0.05-0.5         2     0.36  61.087  60.242  61.472      0    3.4e1 0.636 15.84     0 |   +1.04e3   -3.32e3   +0.00e0   +6.23e1   +2.33e3   +0.00e0  +4.23e-2 +5.39e-14 | 0
+step +64 dt 0.00494 floor_added 1.3028e6 held 0 (18 s)
+  centre (64,64) S 490.836 X_Fe 0.409 X_O 0.060 X_Si 0.020 X_n 0.408 mu 1.186 eps_cold 660.3592 eps_th 298.37033 T 353.9796 th/cold 4.52e-1 |u| 0.700 held false | pre-P8 eps +298.37033 | window rates: p4-euler -4.348e1 p4-nonad +1.086e4 p5 -7.988e2 react -8.111e3 floor +0.000e0
+  cell (64,64) S 490.84 T 353.9796 th/c 4.52e-1 Xn 0.408 Fe 0.409 |u| 0.700 held false | p4-eul -4.348e1 p4-nonad +1.086e4 p5 -7.988e2 react -8.111e3 floor +0.000e0 pre-P8 +353.980
+  band(S)      cells  mass     T_mean  T_min   T_max   @floor  th/cold  X_Fe  |u|   held |  p4-euler  p4-nonad    (grav)     (rad)       p5+       p5-     react     floor | pre-P8 eps<floor
+     10-inf        25  3752.70 139.635   0.050 353.980      3   1.7e-1 0.571  3.78     0 |   +4.07e2   +4.58e1   +0.00e0   +7.34e0   +1.48e2   -4.52e2   -1.02e3   +1.23e3 | 3
+      5-10          8    56.61  86.241  74.181  92.883      0    1.6e0 0.480 11.20     0 |   +1.24e3   -1.85e3   +0.00e0   +3.74e1   +5.87e2   -5.09e0   +5.88e0 +2.05e-12 | 0
+      2-5           8    27.12  77.995  68.838  86.188      0    2.8e0 0.551 12.67     0 |   -9.78e5   +9.76e5   +0.00e0   +5.35e1   +1.39e3   +0.00e0   +1.77e0 -3.82e-13 | 0
+    0.5-2           4     5.82  72.468  69.514  73.690      0    5.9e0 0.725 12.58     0 |   -5.58e2   -1.29e3   +0.00e0   +6.37e1   +1.75e3   +0.00e0  +3.47e-1   +0.00e0 | 0
+   0.05-0.5         3     0.84  53.384  52.236  60.113      0    1.7e1 0.274 12.83     0 |   +2.74e6   -2.75e6   +0.00e0   +3.22e1   +2.19e3   +0.00e0  +1.88e-1 -3.37e-13 | 0
+step +72 dt 0.00480 floor_added 1.4476e6 held 0 (20 s)
+  centre (64,64) S 471.997 X_Fe 0.441 X_O 0.043 X_Si 0.016 X_n 0.400 mu 1.198 eps_cold 640.7605 eps_th 372.11380 T 445.6897 th/cold 5.81e-1 |u| 0.178 held false | pre-P8 eps +372.11380 | window rates: p4-euler -5.091e2 p4-nonad +3.965e3 p5 -1.498e3 react -5.821e1 floor +0.000e0
+  cell (64,64) S 472.00 T 445.6897 th/c 5.81e-1 Xn 0.400 Fe 0.441 |u| 0.178 held false | p4-eul -5.091e2 p4-nonad +3.965e3 p5 -1.498e3 react -5.821e1 floor +0.000e0 pre-P8 +445.690
+  band(S)      cells  mass     T_mean  T_min   T_max   @floor  th/cold  X_Fe  |u|   held |  p4-euler  p4-nonad    (grav)     (rad)       p5+       p5-     react     floor | pre-P8 eps<floor
+     10-inf        25  3770.90 169.663   0.050 445.690      2   2.1e-1 0.569  2.94     0 |   +1.93e2   -1.06e2   +0.00e0   +9.72e0   +2.33e2   -4.90e2   -1.96e2   +9.99e2 | 2
+      5-10          7    43.95  78.032  70.503  83.679      0    1.6e0 0.474 10.93     0 |   +1.63e3   -2.17e3   +0.00e0   +3.14e1   +4.16e2   -5.03e1   +3.66e0   +0.00e0 | 0
+      2-5           5    17.07  68.238  64.373  70.798      0    2.5e0 0.455  9.64     0 |   -3.61e5   +3.60e5   +0.00e0   +2.37e1   +9.98e2   -3.95e1   +1.17e0   +0.00e0 | 0
+    0.5-2           8    11.01  68.163  60.108  73.635      0    5.4e0 0.708 13.89     0 |   +4.24e2   -2.14e3   +0.00e0   +6.62e1   +1.50e3   +0.00e0  +3.36e-1 +7.38e-14 | 0
+   0.05-0.5         2     0.44  50.157  49.573  50.989      0    2.6e1 0.231 12.71     0 |   +9.43e5   -9.45e5   +0.00e0   +3.76e1   +2.01e3   +0.00e0  +1.39e-1   +0.00e0 | 0
+step +80 dt 0.00480 floor_added 1.5512e6 held 0 (22 s)
+  centre (64,64) S 445.906 X_Fe 0.488 X_O 0.023 X_Si 0.005 X_n 0.391 mu 1.211 eps_cold 613.0597 eps_th 387.14120 T 468.9064 th/cold 6.31e-1 |u| 0.432 held false | pre-P8 eps +387.14120 | window rates: p4-euler -6.952e2 p4-nonad +3.088e3 p5 -2.325e3 react +3.247e2 floor +0.000e0
+  cell (64,64) S 445.91 T 468.9064 th/c 6.31e-1 Xn 0.391 Fe 0.488 |u| 0.432 held false | p4-eul -6.952e2 p4-nonad +3.088e3 p5 -2.325e3 react +3.247e2 floor +0.000e0 pre-P8 +468.906
+  band(S)      cells  mass     T_mean  T_min   T_max   @floor  th/cold  X_Fe  |u|   held |  p4-euler  p4-nonad    (grav)     (rad)       p5+       p5-     react     floor | pre-P8 eps<floor
+     10-inf        25  3768.46 189.504   0.050 468.906      2   2.4e-1 0.574  2.22     0 |   +5.38e0   -1.90e2   +0.00e0   +1.18e1   +2.97e2   -5.29e2   +9.77e1   +7.18e2 | 2
+      5-10          8    51.24  72.514  63.205  80.229      0    1.5e0 0.482  9.60     0 |   +1.73e3   -2.10e3   +0.00e0   +1.81e1   +3.82e2   -1.00e2   +2.24e0 +1.54e-12 | 0
+      2-5           6    16.70  65.313  57.942  74.943      0    2.8e0 0.484  9.19     0 |   +9.32e2   -1.93e3   +0.00e0   +2.53e1   +9.19e2   +0.00e0  +7.03e-1 -1.51e-12 | 0
+    0.5-2           5     6.43  69.339  62.178  74.279      0    5.6e0 0.748 10.97     0 |   +1.96e3   -2.67e3   +0.00e0   +5.99e1   +7.51e2   -2.08e1  +1.67e-1   +0.00e0 | 0
+   0.05-0.5         3     0.81  55.926  46.011  61.497      0    2.0e1 0.569 12.14     0 |   +2.01e3   -3.84e3   +0.00e0   +4.86e1   +1.82e3   +0.00e0  +5.30e-2   +0.00e0 | 0
+--- probe + floor-cell listing, dump=build/d275/s_21430.bin crop=336,336,128 steps=48 every=8 rmax=6 (2026-12-20T18:25:25-05:00)
+run [("cells", "64,64"), ("crop", "336,336,128"), ("dump", "build/d275/s_21430.bin"), ("every", "8"), ("hold", "shipped"), ("rmax", "6"), ("steps", "48")]
+dump step 21430 held-in-dump 0 hold rule shipped
+step +8 dt 0.00520 floor_added 2.6525e4 held 0 (2 s)
+  centre (64,64) S 315.806 X_Fe 0.901 X_O 0.010 X_Si 0.001 X_n 0.004 mu 1.636 eps_cold 778.2251 eps_th 163.59632 T 267.6021 th/cold 2.10e-1 |u| 0.028 held false | pre-P8 eps +163.59632 | window rates: p4-euler +4.676e1 p4-nonad +2.032e2 p5 +5.360e1 react -6.856e2 floor +0.000e0
+  cell (64,64) S 315.81 T 267.6021 th/c 2.10e-1 Xn 0.004 Fe 0.901 |u| 0.028 held false | p4-eul +4.676e1 p4-nonad +2.032e2 p5 +5.360e1 react -6.856e2 floor +0.000e0 pre-P8 +267.602
+  band(S)      cells  mass     T_mean  T_min   T_max   @floor  th/cold  X_Fe  |u|   held |  p4-euler  p4-nonad    (grav)     (rad)       p5+       p5-     react     floor | pre-P8 eps<floor
+    floor-cell (63,63) S 197.1 Xn 0.000 Fe 0.317 th/c 6.38e-3 held false | last step: pre-P6 eps +4.623 pre-P8 eps +4.623 cold 724.6 | window per mass: p4-eul +3.422e1 p4-nonad -1.534e2 p5 +9.809e1 react +0.000e0 floor +9.604e-4
+    floor-cell (64,63) S 250.2 Xn 0.000 Fe 0.310 th/c 4.93e-5 held false | last step: pre-P6 eps -7.329 pre-P8 eps -7.329 cold 872.5 | window per mass: p4-eul +4.830e1 p4-nonad -1.444e3 p5 +2.335e2 react +0.000e0 floor +1.162e3
+    floor-cell (65,63) S 193.8 Xn 0.000 Fe 0.253 th/c 6.02e-5 held false | last step: pre-P6 eps -9.656 pre-P8 eps -9.656 cold 752.1 | window per mass: p4-eul -6.160e-1 p4-nonad -1.926e3 p5 +1.103e2 react +0.000e0 floor +1.816e3
+     10-inf        45  3831.62 172.792   0.050 399.388      2   2.1e-1 0.654  2.01     0 |   -7.68e2   +7.79e2   +0.00e0   +7.41e0   +2.03e2   -4.62e2   +2.62e1   +1.68e2 | 2
+      2-5           4     9.25  65.752  56.511  75.356      0    3.5e0 0.556  4.69     0 |   +3.67e3   -4.07e3   +0.00e0   +1.01e1   +3.93e2   +0.00e0  +4.38e-1   +0.00e0 | 0
+   0.05-0.5         1     0.07  44.616  44.616  44.616      0    6.6e1 0.000 12.09     0 |   +2.52e3   -4.69e2   +0.00e0   +2.23e1   +0.00e0   -2.03e3  +5.33e-2   +0.00e0 | 0
+step +16 dt 0.00537 floor_added 7.0367e4 held 0 (5 s)
+  centre (64,64) S 325.703 X_Fe 0.867 X_O 0.015 X_Si 0.003 X_n 0.029 mu 1.596 eps_cold 767.8437 eps_th 77.45090 T 123.6475 th/cold 1.01e-1 |u| 0.330 held false | pre-P8 eps +77.45090 | window rates: p4-euler +1.191e2 p4-nonad +2.689e3 p5 +2.161e2 react -5.063e3 floor +0.000e0
+  cell (64,64) S 325.70 T 123.6475 th/c 1.01e-1 Xn 0.029 Fe 0.867 |u| 0.330 held false | p4-eul +1.191e2 p4-nonad +2.689e3 p5 +2.161e2 react -5.063e3 floor +0.000e0 pre-P8 +123.648
+  band(S)      cells  mass     T_mean  T_min   T_max   @floor  th/cold  X_Fe  |u|   held |  p4-euler  p4-nonad    (grav)     (rad)       p5+       p5-     react     floor | pre-P8 eps<floor
+    floor-cell (63,63) S 197.3 Xn 0.000 Fe 0.319 th/c 5.88e-5 held false | last step: pre-P6 eps -2.272 pre-P8 eps -2.272 cold 724.1 | window per mass: p4-eul +6.188e1 p4-nonad -3.491e2 p5 +8.428e1 react +0.000e0 floor +9.450e1
+    floor-cell (64,63) S 249.9 Xn 0.000 Fe 0.312 th/c 4.93e-5 held false | last step: pre-P6 eps -21.016 pre-P8 eps -21.016 cold 870.7 | window per mass: p4-eul +7.252e1 p4-nonad -2.692e3 p5 +1.456e2 react +0.000e0 floor +2.474e3
+    floor-cell (65,63) S 193.5 Xn 0.000 Fe 0.254 th/c 6.02e-5 held false | last step: pre-P6 eps -12.444 pre-P8 eps -12.444 cold 750.9 | window per mass: p4-eul +6.543e-1 p4-nonad -2.154e3 p5 +9.008e1 react +0.000e0 floor +2.064e3
+    floor-cell (67,63) S 21.6 Xn 0.000 Fe 0.381 th/c 7.44e-1 held false | last step: pre-P6 eps +84.792 pre-P8 eps +85.194 cold 114.5 | window per mass: p4-eul -1.476e5 p4-nonad +1.476e5 p5 -9.539e1 react +7.549e1 floor +2.186e-11
+     10-inf        45  3832.05 152.956   0.050 371.854      3   1.9e-1 0.652  2.29     0 |   -7.51e2   +7.92e2   +0.00e0   +7.11e0   +1.84e2   -4.36e2   -3.51e2   +2.70e2 | 3
+      2-5           4     9.12  64.875  56.085  74.115      0    3.5e0 0.555  4.76     0 |   +3.79e3   -4.20e3   +0.00e0   +1.02e1   +3.92e2   +0.00e0  +4.24e-1   +0.00e0 | 0
+   0.05-0.5         1     0.07  43.905  43.905  43.905      0    6.7e1 0.000 12.27     0 |   +2.36e3   -4.20e2   +0.00e0   +2.29e1   +0.00e0   -1.97e3  +5.13e-2   +0.00e0 | 0
+step +24 dt 0.00533 floor_added 1.6530e5 held 0 (7 s)
+  centre (64,64) S 348.546 X_Fe 0.776 X_O 0.025 X_Si 0.007 X_n 0.098 mu 1.493 eps_cold 732.7468 eps_th 73.64381 T 109.9413 th/cold 1.01e-1 |u| 0.658 held false | pre-P8 eps +73.64381 | window rates: p4-euler +1.382e2 p4-nonad +8.478e3 p5 +2.384e2 react -8.943e3 floor +0.000e0
+  cell (64,64) S 348.55 T 109.9413 th/c 1.01e-1 Xn 0.098 Fe 0.776 |u| 0.658 held false | p4-eul +1.382e2 p4-nonad +8.478e3 p5 +2.384e2 react -8.943e3 floor +0.000e0 pre-P8 +109.941
+  band(S)      cells  mass     T_mean  T_min   T_max   @floor  th/cold  X_Fe  |u|   held |  p4-euler  p4-nonad    (grav)     (rad)       p5+       p5-     react     floor | pre-P8 eps<floor
+    floor-cell (63,63) S 197.0 Xn 0.000 Fe 0.323 th/c 5.88e-5 held false | last step: pre-P6 eps -6.378 pre-P8 eps -6.378 cold 721.0 | window per mass: p4-eul +1.550e2 p4-nonad -1.127e3 p5 +6.713e1 react +0.000e0 floor +9.049e2
+    floor-cell (64,63) S 251.8 Xn 0.000 Fe 0.315 th/c 4.90e-5 held false | last step: pre-P6 eps -37.498 pre-P8 eps -37.498 cold 873.8 | window per mass: p4-eul +1.742e2 p4-nonad -6.177e3 p5 +5.611e1 react +0.000e0 floor +5.946e3
+    floor-cell (65,63) S 192.4 Xn 0.000 Fe 0.256 th/c 6.05e-5 held false | last step: pre-P6 eps -16.728 pre-P8 eps -16.728 cold 746.5 | window per mass: p4-eul +6.988e1 p4-nonad -2.972e3 p5 +5.773e1 react +0.000e0 floor +2.844e3
+     10-inf        45  3832.62 136.649   0.050 326.461      3   1.7e-1 0.646  2.85     0 |   -2.09e2   +3.66e2   +0.00e0   +6.21e0   +1.32e2   -3.58e2   -7.38e2   +5.80e2 | 3
+      2-5           4     8.87  62.243  55.231  69.956      0    3.5e0 0.551  4.95     0 |   +3.91e3   -4.31e3   +0.00e0   +1.00e1   +3.66e2   +0.00e0  +3.86e-1   +0.00e0 | 0
+   0.05-0.5         1     0.07  44.906  44.906  44.906      0    7.0e1 0.000 12.46     0 |   +2.38e3   -4.11e2   +0.00e0   +2.54e1   +0.00e0   -1.93e3  +5.08e-2   +0.00e0 | 0
+step +32 dt 0.00528 floor_added 3.0239e5 held 0 (9 s)
+  centre (64,64) S 370.572 X_Fe 0.693 X_O 0.034 X_Si 0.011 X_n 0.161 mu 1.409 eps_cold 705.7606 eps_th 70.92189 T 99.9097 th/cold 1.00e-1 |u| 1.170 held false | pre-P8 eps +70.92189 | window rates: p4-euler +5.062e1 p4-nonad +1.270e4 p5 +3.836e1 react -1.286e4 floor +0.000e0
+  cell (64,64) S 370.57 T 99.9097 th/c 1.00e-1 Xn 0.161 Fe 0.693 |u| 1.170 held false | p4-eul +5.062e1 p4-nonad +1.270e4 p5 +3.836e1 react -1.286e4 floor +0.000e0 pre-P8 +99.910
+  band(S)      cells  mass     T_mean  T_min   T_max   @floor  th/cold  X_Fe  |u|   held |  p4-euler  p4-nonad    (grav)     (rad)       p5+       p5-     react     floor | pre-P8 eps<floor
+    floor-cell (63,63) S 198.4 Xn 0.000 Fe 0.330 th/c 5.84e-5 held false | last step: pre-P6 eps -10.598 pre-P8 eps -10.598 cold 721.2 | window per mass: p4-eul +2.709e2 p4-nonad -2.042e3 p5 +6.949e1 react +0.000e0 floor +1.701e3
+    floor-cell (64,63) S 255.7 Xn 0.000 Fe 0.318 th/c 4.84e-5 held false | last step: pre-P6 eps -49.399 pre-P8 eps -49.399 cold 882.1 | window per mass: p4-eul +2.368e2 p4-nonad -8.674e3 p5 +7.636e1 react +0.000e0 floor +8.361e3
+    floor-cell (65,63) S 193.2 Xn 0.000 Fe 0.260 th/c 6.03e-5 held false | last step: pre-P6 eps -22.148 pre-P8 eps -22.148 cold 746.5 | window per mass: p4-eul +1.614e2 p4-nonad -3.896e3 p5 +4.996e1 react +0.000e0 floor +3.684e3
+    floor-cell (63,64) S 273.3 Xn 0.000 Fe 0.637 th/c 4.43e-5 held false | last step: pre-P6 eps -6.417 pre-P8 eps -6.417 cold 782.8 | window per mass: p4-eul +4.389e2 p4-nonad -1.936e3 p5 +3.096e2 react +2.807e0 floor +2.052e2
+     10-inf        40  3786.15 118.874   0.050 282.436      4   1.4e-1 0.639  3.55     0 |   +4.10e1   +2.20e2   +0.00e0   +5.51e0   +9.34e1   -2.81e2   -1.19e3   +8.57e2 | 4
+      5-10          5    47.60  89.093  77.149  94.456      0    1.3e0 0.693  4.95     0 |   -5.59e2   +4.62e2   +0.00e0   +1.29e1   +7.47e1   -8.73e1   +4.96e0   +0.00e0 | 0
+      2-5           2     4.24  58.636  53.650  64.213      0    3.4e0 0.497  5.66     0 |   +3.81e3   -4.14e3   +0.00e0   +9.29e0   +2.81e2   +0.00e0  +3.63e-1   +0.00e0 | 0
+    0.5-2           2     3.81  58.033  54.147  62.291      0    3.7e0 0.587  5.53     0 |   +4.42e3   -4.94e3   +0.00e0   +1.02e1   +4.68e2   +0.00e0  +2.65e-1   +0.00e0 | 0
+   0.05-0.5         1     0.07  44.701  44.701  44.701      0    7.3e1 0.000 12.85     0 |   +2.29e3   -4.02e2   +0.00e0   +3.06e1   +0.00e0   -1.90e3  +5.22e-2   +0.00e0 | 0
+step +40 dt 0.00520 floor_added 5.2787e5 held 0 (11 s)
+  centre (64,64) S 413.900 X_Fe 0.581 X_O 0.044 X_Si 0.016 X_n 0.251 mu 1.311 eps_cold 685.7614 eps_th 68.90272 T 90.3484 th/cold 1.00e-1 |u| 1.896 held false | pre-P8 eps +68.90272 | window rates: p4-euler +1.051e2 p4-nonad +1.760e4 p5 -9.792e1 react -1.765e4 floor +0.000e0
+  cell (64,64) S 413.90 T 90.3484 th/c 1.00e-1 Xn 0.251 Fe 0.581 |u| 1.896 held false | p4-eul +1.051e2 p4-nonad +1.760e4 p5 -9.792e1 react -1.765e4 floor +0.000e0 pre-P8 +90.348
+  band(S)      cells  mass     T_mean  T_min   T_max   @floor  th/cold  X_Fe  |u|   held |  p4-euler  p4-nonad    (grav)     (rad)       p5+       p5-     react     floor | pre-P8 eps<floor
+    floor-cell (63,63) S 200.5 Xn 0.000 Fe 0.337 th/c 5.79e-5 held false | last step: pre-P6 eps -7.954 pre-P8 eps -7.954 cold 722.5 | window per mass: p4-eul +3.703e2 p4-nonad -2.204e3 p5 +7.337e1 react +0.000e0 floor +1.760e3
+    floor-cell (64,63) S 263.5 Xn 0.000 Fe 0.322 th/c 4.73e-5 held false | last step: pre-P6 eps -66.772 pre-P8 eps -66.772 cold 899.5 | window per mass: p4-eul +3.632e2 p4-nonad -1.151e4 p5 +1.029e2 react +0.000e0 floor +1.104e4
+    floor-cell (65,63) S 195.5 Xn 0.000 Fe 0.265 th/c 5.97e-5 held false | last step: pre-P6 eps -21.746 pre-P8 eps -21.746 cold 750.1 | window per mass: p4-eul +2.676e2 p4-nonad -4.648e3 p5 +5.163e1 react +0.000e0 floor +4.328e3
+    floor-cell (63,64) S 286.4 Xn 0.000 Fe 0.641 th/c 4.28e-5 held false | last step: pre-P6 eps -19.770 pre-P8 eps -19.770 cold 809.1 | window per mass: p4-eul +6.341e2 p4-nonad -3.584e3 p5 +2.517e2 react +0.000e0 floor +2.698e3
+    floor-cell (65,64) S 281.9 Xn 0.000 Fe 0.628 th/c 4.35e-5 held false | last step: pre-P6 eps -19.836 pre-P8 eps -19.836 cold 808.7 | window per mass: p4-eul +5.492e2 p4-nonad -2.899e3 p5 +1.438e2 react +0.000e0 floor +2.028e3
+    floor-cell (62,65) S 81.6 Xn 0.000 Fe 0.855 th/c 4.19e-1 held false | last step: pre-P6 eps +115.628 pre-P8 eps +116.253 cold 277.2 | window per mass: p4-eul +2.017e2 p4-nonad +1.066e2 p5 -4.865e2 react +1.219e2 floor +5.014e-11
+     10-inf        38  3779.52 110.091   0.050 250.447      5   1.3e-1 0.629  4.49     0 |   +3.57e2   +1.37e2   +0.00e0   +4.71e0   +7.71e1   -2.34e2   -1.87e3   +1.44e3 | 5
+      5-10          7    56.34  77.489  72.322  84.905      0    1.3e0 0.602  6.21     0 |   -1.30e3   +1.00e3   +0.00e0   +1.13e1   +2.61e2   -7.62e1   +2.79e0   +0.00e0 | 0
+    0.5-2           4     6.27  53.553  50.555  58.688      0    4.0e0 0.515  6.99     0 |   +4.69e3   -5.29e3   +0.00e0   +9.94e0   +5.34e2   +0.00e0  +2.36e-1   +0.00e0 | 0
+   0.05-0.5         1     0.06  43.790  43.790  43.790      0    7.6e1 0.000 13.70     0 |   +2.14e3   -5.50e2   +0.00e0   +4.10e1   +0.00e0   -1.62e3  +4.56e-2   +0.00e0 | 0
+step +48 dt 0.00514 floor_added 8.6040e5 held 0 (13 s)
+  centre (64,64) S 456.487 X_Fe 0.488 X_O 0.051 X_Si 0.018 X_n 0.331 mu 1.240 eps_cold 674.1125 eps_th 88.38321 T 109.5631 th/cold 1.31e-1 |u| 2.227 held false | pre-P8 eps +88.38321 | window rates: p4-euler +1.073e2 p4-nonad +2.354e4 p5 -1.984e2 react -2.298e4 floor +0.000e0
+  cell (64,64) S 456.49 T 109.5631 th/c 1.31e-1 Xn 0.331 Fe 0.488 |u| 2.227 held false | p4-eul +1.073e2 p4-nonad +2.354e4 p5 -1.984e2 react -2.298e4 floor +0.000e0 pre-P8 +109.563
+  band(S)      cells  mass     T_mean  T_min   T_max   @floor  th/cold  X_Fe  |u|   held |  p4-euler  p4-nonad    (grav)     (rad)       p5+       p5-     react     floor | pre-P8 eps<floor
+    floor-cell (63,63) S 204.7 Xn 0.000 Fe 0.344 th/c 5.70e-5 held false | last step: pre-P6 eps -8.567 pre-P8 eps -8.567 cold 729.7 | window per mass: p4-eul +4.332e2 p4-nonad -1.935e3 p5 +7.935e1 react +0.000e0 floor +1.422e3
+    floor-cell (64,63) S 275.5 Xn 0.008 Fe 0.317 th/c 4.65e-5 held false | last step: pre-P6 eps -82.451 pre-P8 eps -78.698 cold 916.5 | window per mass: p4-eul +4.996e2 p4-nonad -1.555e4 p5 +1.397e2 react +2.505e2 floor +1.466e4
+    floor-cell (65,63) S 199.9 Xn 0.000 Fe 0.270 th/c 5.87e-5 held false | last step: pre-P6 eps -22.673 pre-P8 eps -22.673 cold 759.8 | window per mass: p4-eul +3.479e2 p4-nonad -4.553e3 p5 +5.765e1 react +0.000e0 floor +4.147e3
+    floor-cell (63,64) S 304.5 Xn 0.013 Fe 0.632 th/c 4.22e-5 held false | last step: pre-P6 eps -30.562 pre-P8 eps -22.921 cold 828.0 | window per mass: p4-eul +7.994e2 p4-nonad -6.587e3 p5 +2.630e2 react +4.011e2 floor +5.123e3
+    floor-cell (65,64) S 301.9 Xn 0.015 Fe 0.610 th/c 4.27e-5 held false | last step: pre-P6 eps -31.770 pre-P8 eps -24.680 cold 834.3 | window per mass: p4-eul +6.872e2 p4-nonad -6.289e3 p5 +1.695e2 react +4.373e2 floor +4.995e3
+     10-inf        32  3745.83 107.730   0.050 238.839      5   1.2e-1 0.614  4.84     0 |   +4.67e2   +2.36e2   +0.00e0   +4.49e0   +7.79e1   -2.84e2   -2.66e3   +2.20e3 | 5
+      5-10         11    84.39  87.247  67.169 104.736      0    1.5e0 0.556  9.57     0 |   -7.10e2   -2.79e2   +0.00e0   +2.83e1   +9.78e2   -5.78e0   +7.39e0   +0.00e0 | 0
+      2-5           2     8.35  81.854  79.151  84.247      0    2.5e0 0.781 12.34     0 |   +8.42e2   -2.13e3   +0.00e0   +3.03e1   +1.32e3   +0.00e0  +8.75e-1   +0.00e0 | 0
+    0.5-2           4     3.90  53.481  49.442  61.055      0    5.6e0 0.466  9.10     0 |   +7.35e3   -8.33e3   +0.00e0   +1.36e1   +1.02e3   +0.00e0  +1.88e-1 +6.78e-13 | 0
+   0.05-0.5         1     0.06  44.544  44.544  44.544      0    8.7e1 0.000 15.27     0 |   +2.06e3   -8.16e2   +0.00e0   +5.44e1   +0.00e0   -1.22e3  +4.12e-2   +0.00e0 | 0
+--- [2026-12-20T18:26:05-05:00] fix, 10-step dumps over the collapse
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=22000 sim_time=184.207133 until=none
+run [("dir", "build/d281/fine/dumps"), ("k", "1")]
+21410 t 181.258 S>=10  45 m  3830.2 Eth  423896.1 @floor  1 held  0 | (400,400) S313 T296.830 th/c2.3e-1 Xn0.00 Fe0.91
+21420 t 181.309 S>=10  45 m  3830.7 Eth  423385.8 @floor  1 held  0 | (400,400) S314 T296.017 th/c2.3e-1 Xn0.00 Fe0.91
+21430 t 181.361 S>=10  45 m  3831.2 Eth  422729.7 @floor  1 held  0 | (400,400) S314 T294.404 th/c2.3e-1 Xn0.00 Fe0.91
+21440 t 181.413 S>=10  45 m  3831.7 Eth  409043.0 @floor  0 held  0 | (400,400) S317 T252.793 th/c2.0e-1 Xn0.01 Fe0.90
+21450 t 181.466 S>=10  45 m  3832.3 Eth  348434.9 @floor  1 held  0 | (400,400) S338 T116.495 th/c1.0e-1 Xn0.06 Fe0.82
+21460 t 181.519 S>=10  43 m  3814.4 Eth  296548.0 @floor  1 held  0 | (400,400) S365 T102.078 th/c1.0e-1 Xn0.15 Fe0.71
+21470 t 181.572 S>=10  38 m  3779.5 Eth  267178.4 @floor  2 held  0 | (400,400) S414 T90.351 th/c1.0e-1 Xn0.25 Fe0.58
+21480 t 181.623 S>=10  32 m  3755.0 Eth  275396.3 @floor  2 held  0 | (400,400) S466 T144.536 th/c1.8e-1 Xn0.35 Fe0.47
+21490 t 181.674 S>=10  26 m  3745.6 Eth  367558.2 @floor  0 held  0 | (400,400) S492 T293.629 th/c3.7e-1 Xn0.40 Fe0.42
+21500 t 181.724 S>=10  25 m  3768.2 Eth  443387.1 @floor  0 held  0 | (400,400) S478 T433.326 th/c5.6e-1 Xn0.40 Fe0.43
+21510 t 181.772 S>=10  25 m  3768.4 Eth  521308.8 @floor  1 held  0 | (400,400) S446 T468.915 th/c6.3e-1 Xn0.39 Fe0.49
+21520 t 181.820 S>=10  26 m  3754.4 Eth  522533.8 @floor  1 held  0 | (400,400) S416 T468.906 th/c6.6e-1 Xn0.38 Fe0.53
+21530 t 181.869 S>=10  28 m  3744.0 Eth  516719.7 @floor  1 held  0 | (400,400) S395 T473.337 th/c6.8e-1 Xn0.37 Fe0.54
+21540 t 181.918 S>=10  33 m  3777.3 Eth  521201.1 @floor  1 held  0 | (400,400) S384 T477.739 th/c6.9e-1 Xn0.36 Fe0.55
+21550 t 181.968 S>=10  36 m  3802.3 Eth  528924.4 @floor  1 held  0 | (400,400) S378 T482.724 th/c7.0e-1 Xn0.36 Fe0.56
+21560 t 182.018 S>=10  37 m  3810.9 Eth  532940.2 @floor  1 held  0 | (400,400) S376 T483.526 th/c7.1e-1 Xn0.35 Fe0.57
+21570 t 182.068 S>=10  37 m  3810.9 Eth  531536.1 @floor  0 held  0 | (400,400) S375 T477.936 th/c7.0e-1 Xn0.35 Fe0.57
+21580 t 182.119 S>=10  37 m  3811.7 Eth  529950.3 @floor  2 held  0 | (400,400) S376 T475.633 th/c6.9e-1 Xn0.35 Fe0.57
+21590 t 182.169 S>=10  37 m  3813.0 Eth  531579.9 @floor  1 held  0 | (400,400) S378 T474.179 th/c6.8e-1 Xn0.35 Fe0.57
+21600 t 182.220 S>=10  37 m  3814.1 Eth  533092.2 @floor  2 held  0 | (400,400) S379 T472.034 th/c6.7e-1 Xn0.35 Fe0.57
+21610 t 182.270 S>=10  37 m  3814.5 Eth  533736.8 @floor  0 held  0 | (400,400) S380 T469.427 th/c6.7e-1 Xn0.34 Fe0.57
+21620 t 182.320 S>=10  36 m  3804.8 Eth  533321.5 @floor  1 held  0 | (400,400) S381 T466.041 th/c6.6e-1 Xn0.34 Fe0.57
+21630 t 182.370 S>=10  36 m  3805.1 Eth  534357.8 @floor  1 held  0 | (400,400) S381 T463.380 th/c6.5e-1 Xn0.34 Fe0.58
+21640 t 182.420 S>=10  36 m  3805.4 Eth  535594.0 @floor  2 held  0 | (400,400) S382 T460.314 th/c6.4e-1 Xn0.34 Fe0.58
+21650 t 182.470 S>=10  36 m  3805.6 Eth  536413.8 @floor  0 held  0 | (400,400) S382 T456.678 th/c6.3e-1 Xn0.33 Fe0.58
+21660 t 182.520 S>=10  36 m  3805.9 Eth  537181.8 @floor  0 held  0 | (400,400) S383 T453.123 th/c6.2e-1 Xn0.33 Fe0.58
+21670 t 182.570 S>=10  36 m  3806.2 Eth  537960.1 @floor  0 held  0 | (400,400) S383 T449.349 th/c6.1e-1 Xn0.33 Fe0.58
+21680 t 182.620 S>=10  36 m  3806.6 Eth  538633.5 @floor  0 held  0 | (400,400) S383 T445.531 th/c6.0e-1 Xn0.32 Fe0.58
+21690 t 182.670 S>=10  35 m  3797.1 Eth  538799.5 @floor  2 held  0 | (400,400) S384 T441.628 th/c5.9e-1 Xn0.32 Fe0.58
+21700 t 182.720 S>=10  35 m  3797.6 Eth  539129.3 @floor  1 held  0 | (400,400) S384 T437.613 th/c5.8e-1 Xn0.32 Fe0.58
+21710 t 182.770 S>=10  35 m  3798.2 Eth  539318.7 @floor  0 held  0 | (400,400) S385 T433.465 th/c5.7e-1 Xn0.31 Fe0.59
+21720 t 182.820 S>=10  35 m  3799.0 Eth  539460.1 @floor  2 held  0 | (400,400) S386 T429.188 th/c5.6e-1 Xn0.31 Fe0.59
+21730 t 182.870 S>=10  35 m  3799.9 Eth  539644.0 @floor  1 held  0 | (400,400) S386 T424.925 th/c5.5e-1 Xn0.31 Fe0.59
+21740 t 182.920 S>=10  34 m  3790.9 Eth  539357.9 @floor  0 held  0 | (400,400) S387 T420.601 th/c5.4e-1 Xn0.30 Fe0.59
+21750 t 182.970 S>=10  34 m  3791.9 Eth  539150.6 @floor  0 held  0 | (400,400) S388 T416.111 th/c5.3e-1 Xn0.30 Fe0.59
+21760 t 183.019 S>=10  33 m  3783.5 Eth  538159.8 @floor  1 held  0 | (400,400) S389 T411.480 th/c5.2e-1 Xn0.30 Fe0.59
+21770 t 183.069 S>=10  33 m  3784.8 Eth  537388.1 @floor  0 held  0 | (400,400) S390 T406.883 th/c5.1e-1 Xn0.29 Fe0.59
+21780 t 183.119 S>=10  33 m  3785.9 Eth  536162.7 @floor  1 held  0 | (400,400) S392 T402.115 th/c5.0e-1 Xn0.29 Fe0.59
+21790 t 183.169 S>=10  33 m  3787.1 Eth  534437.3 @floor  1 held  0 | (400,400) S393 T397.119 th/c4.9e-1 Xn0.29 Fe0.59
+21800 t 183.219 S>=10  32 m  3778.4 Eth  531802.1 @floor  1 held  0 | (400,400) S394 T391.875 th/c4.8e-1 Xn0.28 Fe0.59
+21810 t 183.269 S>=10  32 m  3779.9 Eth  529332.2 @floor  2 held  0 | (400,400) S396 T386.300 th/c4.7e-1 Xn0.28 Fe0.59
+21820 t 183.319 S>=10  32 m  3781.7 Eth  526283.3 @floor  1 held  0 | (400,400) S397 T380.298 th/c4.6e-1 Xn0.28 Fe0.58
+21830 t 183.368 S>=10  32 m  3784.4 Eth  523101.9 @floor  0 held  0 | (400,400) S399 T373.851 th/c4.4e-1 Xn0.27 Fe0.58
+21840 t 183.418 S>=10  31 m  3777.8 Eth  499468.6 @floor  1 held  0 | (400,400) S403 T323.570 th/c3.8e-1 Xn0.27 Fe0.57
+21850 t 183.471 S>=10  29 m  3765.9 Eth  330007.3 @floor  1 held  0 | (400,400) S449 T83.521 th/c1.0e-1 Xn0.33 Fe0.50
+21860 t 183.524 S>=10  25 m  3779.9 Eth  259988.8 @floor  2 held  0 | (400,400) S532 T79.751 th/c1.0e-1 Xn0.45 Fe0.35
+21870 t 183.575 S>=10  25 m  3827.5 Eth  251098.9 @floor  0 held  0 | (400,400) S631 T82.566 th/c1.0e-1 Xn0.55 Fe0.22
+21880 t 183.626 S>=10  23 m  3833.2 Eth  187683.2 @floor  1 held  0 | (400,400) S685 T84.664 th/c1.0e-1 Xn0.60 Fe0.15
+21890 t 183.675 S>=10  21 m  3832.7 Eth  176787.2 @floor  3 held  0 | (400,400) S731 T87.715 th/c1.0e-1 Xn0.63 Fe0.10
+21900 t 183.724 S>=10  21 m  3842.8 Eth  261713.7 @floor  0 held  0 | (400,400) S737 T90.822 th/c1.0e-1 Xn0.66 Fe0.08
+21910 t 183.773 S>=10  21 m  3842.1 Eth  389312.9 @floor  1 held  0 | (400,400) S671 T177.059 th/c2.2e-1 Xn0.66 Fe0.08
+21920 t 183.822 S>=10  21 m  3829.3 Eth  449193.2 @floor  2 held  0 | (400,400) S624 T212.443 th/c2.8e-1 Xn0.66 Fe0.08
+21930 t 183.871 S>=10  22 m  3832.1 Eth  495228.9 @floor  1 held  0 | (400,400) S597 T241.711 th/c3.3e-1 Xn0.66 Fe0.08
+21940 t 183.919 S>=10  23 m  3840.8 Eth  530526.3 @floor  2 held  0 | (400,400) S578 T263.169 th/c3.7e-1 Xn0.66 Fe0.09
+21950 t 183.967 S>=10  23 m  3840.7 Eth  554038.2 @floor  1 held  0 | (400,400) S567 T279.707 th/c4.0e-1 Xn0.65 Fe0.11
+21960 t 184.015 S>=10  24 m  3850.6 Eth  566256.6 @floor  0 held  0 | (400,400) S559 T290.654 th/c4.1e-1 Xn0.65 Fe0.15
+21970 t 184.063 S>=10  24 m  3850.6 Eth  575787.9 @floor  1 held  0 | (400,400) S555 T296.169 th/c4.2e-1 Xn0.64 Fe0.18
+21980 t 184.111 S>=10  24 m  3850.7 Eth  587498.6 @floor  0 held  0 | (400,400) S554 T298.899 th/c4.3e-1 Xn0.63 Fe0.21
+21990 t 184.159 S>=10  24 m  3850.6 Eth  597162.3 @floor  1 held  0 | (400,400) S554 T299.734 th/c4.3e-1 Xn0.62 Fe0.23
+22000 t 184.207 S>=10  24 m  3849.6 Eth  599663.5 @floor  0 held  0 | (400,400) S556 T297.856 th/c4.2e-1 Xn0.60 Fe0.24
+--- [2026-12-20T18:26:52-05:00] fix, 10-step dumps 22000-22300
+SR-HEADLESS DONE steps=22300 sim_time=185.712031 until=none
+run [("dir", "build/d281/fine2/dumps"), ("k", "1")]
+22010 t 184.255 S>=10  25 m  3858.9 Eth  595254.4 @floor  1 held  0 | (400,400) S557 T293.736 th/c4.1e-1 Xn0.59 Fe0.26
+22020 t 184.304 S>=10  25 m  3859.2 Eth  590910.7 @floor  1 held  0 | (400,400) S560 T288.425 th/c3.9e-1 Xn0.57 Fe0.27
+22030 t 184.352 S>=10  24 m  3850.4 Eth  587201.7 @floor  1 held  0 | (400,400) S565 T283.132 th/c3.8e-1 Xn0.56 Fe0.27
+22040 t 184.400 S>=10  24 m  3851.7 Eth  581084.2 @floor  1 held  0 | (400,400) S569 T275.571 th/c3.6e-1 Xn0.54 Fe0.28
+22050 t 184.449 S>=10  24 m  3852.2 Eth  494496.9 @floor  1 held  0 | (400,400) S584 T172.115 th/c2.2e-1 Xn0.54 Fe0.27
+22060 t 184.498 S>=10  23 m  3843.9 Eth  343630.6 @floor  2 held  0 | (400,400) S642 T81.570 th/c1.0e-1 Xn0.58 Fe0.22
+22070 t 184.549 S>=10  21 m  3834.9 Eth  331585.6 @floor  1 held  0 | (400,400) S685 T83.807 th/c1.0e-1 Xn0.62 Fe0.17
+22080 t 184.600 S>=10  21 m  3844.9 Eth  327120.3 @floor  1 held  0 | (400,400) S705 T84.780 th/c1.0e-1 Xn0.64 Fe0.14
+22090 t 184.651 S>=10  21 m  3848.2 Eth  322161.6 @floor  0 held  0 | (400,400) S712 T85.101 th/c1.0e-1 Xn0.65 Fe0.13
+22100 t 184.702 S>=10  21 m  3850.1 Eth  323902.7 @floor  0 held  0 | (400,400) S715 T85.255 th/c1.0e-1 Xn0.66 Fe0.12
+22110 t 184.753 S>=10  21 m  3851.3 Eth  336327.0 @floor  0 held  0 | (400,400) S716 T86.350 th/c1.0e-1 Xn0.66 Fe0.12
+22120 t 184.804 S>=10  21 m  3851.2 Eth  351298.5 @floor  0 held  0 | (400,400) S718 T96.383 th/c1.1e-1 Xn0.66 Fe0.12
+22130 t 184.855 S>=10  21 m  3851.1 Eth  328218.6 @floor  1 held  1 | (400,400) S716 T85.171 th/c1.0e-1 Xn0.66 Fe0.11H
+22140 t 184.905 S>=10  21 m  3837.3 Eth  290634.8 @floor  0 held  1 | (400,400) S716 T85.105 th/c1.0e-1 Xn0.66 Fe0.11H
+22150 t 184.956 S>=10  23 m  3855.4 Eth  305234.7 @floor  0 held  1 | (400,400) S716 T86.828 th/c1.0e-1 Xn0.66 Fe0.11H
+22160 t 185.007 S>=10  23 m  3854.3 Eth  314075.2 @floor  0 held  1 | (400,400) S716 T92.002 th/c1.1e-1 Xn0.66 Fe0.11H
+22170 t 185.058 S>=10  23 m  3853.7 Eth  326941.8 @floor  1 held  1 | (400,400) S716 T97.651 th/c1.2e-1 Xn0.66 Fe0.11H
+22180 t 185.109 S>=10  23 m  3854.3 Eth  339927.6 @floor  0 held  1 | (400,400) S716 T103.833 th/c1.2e-1 Xn0.66 Fe0.11H
+22190 t 185.160 S>=10  23 m  3854.6 Eth  348395.4 @floor  0 held  1 | (400,400) S716 T110.569 th/c1.3e-1 Xn0.66 Fe0.11H
+22200 t 185.210 S>=10  23 m  3855.3 Eth  356361.9 @floor  1 held  1 | (400,400) S716 T117.868 th/c1.4e-1 Xn0.66 Fe0.11H
+22210 t 185.261 S>=10  23 m  3856.5 Eth  364015.5 @floor  0 held  1 | (400,400) S716 T125.707 th/c1.5e-1 Xn0.66 Fe0.11H
+22220 t 185.310 S>=10  23 m  3858.0 Eth  371479.2 @floor  1 held  1 | (400,400) S716 T133.945 th/c1.6e-1 Xn0.66 Fe0.11H
+22230 t 185.360 S>=10  23 m  3859.7 Eth  383744.4 @floor  1 held  1 | (400,400) S716 T142.468 th/c1.7e-1 Xn0.66 Fe0.11H
+22240 t 185.410 S>=10  23 m  3861.4 Eth  392856.1 @floor  0 held  1 | (400,400) S716 T151.408 th/c1.8e-1 Xn0.66 Fe0.11H
+22250 t 185.459 S>=10  23 m  3862.9 Eth  396303.9 @floor  0 held  1 | (400,400) S716 T160.935 th/c1.9e-1 Xn0.66 Fe0.11H
+22260 t 185.508 S>=10  23 m  3864.1 Eth  364633.4 @floor  0 held  0 | (400,400) S657 T91.380 th/c1.2e-1 Xn0.66 Fe0.11
+22270 t 185.558 S>=10  23 m  3864.9 Eth  313449.2 @floor  0 held  1 | (400,400) S630 T74.430 th/c9.7e-2 Xn0.66 Fe0.11H
+22280 t 185.609 S>=10  22 m  3854.9 Eth  315594.5 @floor  1 held  1 | (400,400) S630 T78.484 th/c1.0e-1 Xn0.66 Fe0.11H
+22290 t 185.661 S>=10  21 m  3849.4 Eth  353447.5 @floor  0 held  2 | (400,400) S630 T82.966 th/c1.1e-1 Xn0.66 Fe0.11H
+22300 t 185.712 S>=10  22 m  3847.7 Eth  308492.3 @floor  0 held  2 | (400,400) S630 T87.808 th/c1.1e-1 Xn0.66 Fe0.11H
+--- [2026-12-20T18:27:44-05:00] Repro on the fix with NFE_STOP 0.999
+SR-HEADLESS DONE steps=26000 sim_time=203.891921 until=none
+run [("dir", "build/d281/after2/dumps"), ("k", "1")]
+21100 t 179.658 S>=10  45 m  3802.2 Eth  430980.4 @floor  2 held  0 | (400,400) S294 T275.096 th/c2.3e-1 Xn0.00 Fe0.88
+21200 t 180.176 S>=10  45 m  3815.9 Eth  429190.9 @floor  1 held  0 | (400,400) S301 T290.442 th/c2.4e-1 Xn0.00 Fe0.90
+21300 t 180.692 S>=10  45 m  3823.8 Eth  426969.9 @floor  1 held  0 | (400,400) S306 T298.123 th/c2.4e-1 Xn0.00 Fe0.91
+21400 t 181.207 S>=10  45 m  3829.7 Eth  424383.0 @floor  1 held  0 | (400,400) S312 T297.543 th/c2.3e-1 Xn0.00 Fe0.91
+21500 t 181.724 S>=10  25 m  3768.3 Eth  443243.4 @floor  0 held  0 | (400,400) S478 T433.282 th/c5.6e-1 Xn0.40 Fe0.43
+21600 t 182.220 S>=10  37 m  3814.1 Eth  533136.8 @floor  1 held  0 | (400,400) S379 T472.133 th/c6.7e-1 Xn0.35 Fe0.57
+21700 t 182.720 S>=10  35 m  3797.6 Eth  539207.8 @floor  1 held  0 | (400,400) S384 T437.772 th/c5.8e-1 Xn0.32 Fe0.58
+21800 t 183.219 S>=10  32 m  3778.4 Eth  532001.5 @floor  1 held  0 | (400,400) S394 T392.126 th/c4.8e-1 Xn0.28 Fe0.59
+21900 t 183.724 S>=10  21 m  3842.8 Eth  259127.9 @floor  0 held  0 | (400,400) S738 T89.359 th/c1.0e-1 Xn0.66 Fe0.07
+22000 t 184.207 S>=10  24 m  3849.7 Eth  598774.4 @floor  0 held  0 | (400,400) S556 T296.676 th/c4.2e-1 Xn0.60 Fe0.24
+22100 t 184.702 S>=10  21 m  3849.8 Eth  326625.1 @floor  1 held  0 | (400,400) S715 T85.171 th/c1.0e-1 Xn0.66 Fe0.12
+22200 t 185.206 S>=10  21 m  3850.9 Eth  314564.3 @floor  1 held  1 | (400,400) S731 T86.329 th/c1.0e-1 Xn0.67 Fe0.09H
+22300 t 185.710 S>=10  21 m  3859.3 Eth  346446.0 @floor  0 held  1 | (400,400) S731 T133.943 th/c1.6e-1 Xn0.67 Fe0.08H
+22400 t 186.210 S>=10  22 m  3858.5 Eth  369214.3 @floor  0 held  2 | (400,400) S674 T145.273 th/c1.8e-1 Xn0.67 Fe0.08H
+22500 t 186.710 S>=10  21 m  3855.8 Eth  355154.7 @floor  0 held  2 | (400,400) S781 T107.976 th/c1.2e-1 Xn0.68 Fe0.09H
+22600 t 187.200 S>=10  21 m  3861.8 Eth  223951.1 @floor  0 held  2 | (400,400) S704 T71.286 th/c8.6e-2 Xn0.68 Fe0.09H
+22700 t 187.698 S>=10  18 m  3856.2 Eth  306417.3 @floor  0 held  3 | (400,400) S704 T118.005 th/c1.4e-1 Xn0.68 Fe0.09H
+22800 t 188.191 S>=10  20 m  3862.4 Eth  356644.8 @floor  0 held  4 | (400,400) S670 T88.553 th/c1.1e-1 Xn0.68 Fe0.09H
+22900 t 188.697 S>=10  21 m  3876.4 Eth  376616.7 @floor  0 held  4 | (400,400) S670 T154.431 th/c1.9e-1 Xn0.68 Fe0.09H
+23000 t 189.199 S>=10  22 m  3880.2 Eth  286390.2 @floor  0 held  3 | (400,400) S675 T134.513 th/c1.7e-1 Xn0.66 Fe0.11
+23100 t 189.704 S>=10  22 m  3882.6 Eth  305245.7 @floor  0 held  3 | (400,400) S657 T137.718 th/c1.7e-1 Xn0.66 Fe0.11
+23200 t 190.204 S>=10  21 m  3872.7 Eth  326359.6 @floor  1 held  3 | (400,400) S644 T155.227 th/c2.0e-1 Xn0.66 Fe0.11
+23300 t 190.703 S>=10  21 m  3873.4 Eth  401256.0 @floor  0 held  3 | (400,400) S626 T181.408 th/c2.4e-1 Xn0.66 Fe0.12
+23400 t 191.209 S>=10  22 m  3873.4 Eth  406922.2 @floor  0 held  3 | (400,400) S608 T208.599 th/c2.8e-1 Xn0.65 Fe0.19
+23500 t 191.692 S>=10  19 m  3872.0 Eth  470778.0 @floor  0 held  2 | (400,400) S836 T114.923 th/c1.2e-1 Xn0.65 Fe0.19H
+23600 t 192.177 S>=10  19 m  3888.1 Eth  384511.1 @floor  0 held  3 | (400,400) S782 T78.526 th/c8.7e-2 Xn0.65 Fe0.19H
+23700 t 192.661 S>=10  18 m  3885.4 Eth  310656.8 @floor  0 held  3 | (400,400) S782 T97.305 th/c1.1e-1 Xn0.65 Fe0.19H
+23800 t 193.148 S>=10  19 m  3880.5 Eth  370767.3 @floor  0 held  2 | (400,400) S782 T163.701 th/c1.8e-1 Xn0.65 Fe0.19H
+23900 t 193.645 S>=10  19 m  3885.4 Eth  291095.1 @floor  0 held  3 | (400,400) S728 T68.014 th/c7.9e-2 Xn0.65 Fe0.20H
+24000 t 194.131 S>=10  20 m  3889.3 Eth  265393.8 @floor  0 held  4 | (400,400) S728 T73.102 th/c8.5e-2 Xn0.65 Fe0.20H
+24100 t 194.622 S>=10  19 m  3899.8 Eth  292383.5 @floor  0 held  4 | (400,400) S728 T80.993 th/c9.4e-2 Xn0.65 Fe0.20H
+24200 t 195.114 S>=10  19 m  3900.9 Eth  276572.2 @floor  0 held  4 | (400,400) S728 T90.697 th/c1.1e-1 Xn0.65 Fe0.20H
+24300 t 195.604 S>=10  19 m  3903.5 Eth  278603.3 @floor  0 held  4 | (400,400) S728 T119.516 th/c1.4e-1 Xn0.65 Fe0.20H
+24400 t 196.093 S>=10  18 m  3895.5 Eth  313431.6 @floor  0 held  4 | (400,400) S720 T87.621 th/c1.0e-1 Xn0.64 Fe0.21H
+24500 t 196.582 S>=10  18 m  3897.0 Eth  306509.6 @floor  0 held  4 | (400,400) S720 T96.700 th/c1.1e-1 Xn0.64 Fe0.21H
+24600 t 197.070 S>=10  19 m  3905.5 Eth  320956.4 @floor  1 held  4 | (400,400) S720 T131.800 th/c1.5e-1 Xn0.64 Fe0.21H
+24700 t 197.552 S>=10  18 m  3899.7 Eth  426516.4 @floor  0 held  4 | (400,400) S748 T126.796 th/c1.4e-1 Xn0.64 Fe0.22H
+24800 t 198.044 S>=10  18 m  3913.3 Eth  457832.7 @floor  1 held  5 | (400,400) S724 T163.212 th/c1.9e-1 Xn0.64 Fe0.25H
+24900 t 198.532 S>=10  18 m  3903.9 Eth  379670.3 @floor  0 held  4 | (400,400) S702 T170.105 th/c2.0e-1 Xn0.64 Fe0.35
+25000 t 199.013 S>=10  18 m  3908.0 Eth  330679.1 @floor  0 held  4 | (400,400) S674 T165.710 th/c2.1e-1 Xn0.64 Fe0.36
+25100 t 199.509 S>=10  16 m  3893.9 Eth  304960.3 @floor  0 held  6 | (400,400) S663 T155.990 th/c2.0e-1 Xn0.64 Fe0.36H
+25200 t 200.008 S>=10  16 m  3899.4 Eth  336897.6 @floor  0 held  5 | (400,400) S663 T148.816 th/c1.9e-1 Xn0.64 Fe0.36H
+25300 t 200.504 S>=10  16 m  3899.7 Eth  327858.4 @floor  1 held  5 | (400,400) S663 T142.477 th/c1.8e-1 Xn0.64 Fe0.36H
+25400 t 201.002 S>=10  16 m  3900.5 Eth  329192.2 @floor  0 held  5 | (399,401) S675 T0.052 th/c5.9e-5 Xn0.49 Fe0.50
+25500 t 201.503 S>=10  16 m  3894.6 Eth  414964.8 @floor  0 held  4 | (399,401) S683 T13.106 th/c1.5e-2 Xn0.50 Fe0.49H
+25600 t 201.995 S>=10  19 m  3918.4 Eth  383427.4 @floor  0 held  5 | (400,401) S714 T160.290 th/c1.8e-1 Xn0.52 Fe0.48H
+25700 t 202.491 S>=10  17 m  3911.2 Eth  359249.6 @floor  0 held  4 | (400,401) S705 T157.327 th/c1.8e-1 Xn0.52 Fe0.48H
+25800 t 202.963 S>=10  16 m  3928.5 Eth  316153.2 @floor  0 held  5 | (400,401) S705 T151.090 th/c1.7e-1 Xn0.52 Fe0.48H
+25900 t 203.429 S>=10  16 m  3936.1 Eth  302779.2 @floor  1 held  5 | (400,401) S705 T145.155 th/c1.6e-1 Xn0.52 Fe0.48H
+26000 t 203.892 S>=10  16 m  3937.7 Eth  306461.4 @floor  0 held  5 | (400,401) S705 T140.176 th/c1.6e-1 Xn0.52 Fe0.48H
+--- floor_added (booked[36]) 21400->26000, per 100 steps (k)
+before: floor 2.228e+07 (100.0 % of before); 21400-21600 8.476e+06; 21600-22400 5.922e+06; 22400-26000 7.885e+06; nuclear -1.519e+07
+after (exact band): floor 6.700e+06 (30.1 % of before); 21400-21600 1.840e+06; 21600-22400 3.479e+06; 22400-26000 1.381e+06; nuclear -5.373e+05
+after2 (NFE_STOP 0.999): floor 7.971e+06 (35.8 % of before); 21400-21600 1.840e+06; 21600-22400 3.392e+06; 22400-26000 2.739e+06; nuclear -4.517e+05
+--- [2026-12-20T18:34:50-05:00] NFE_STOP 0.999, 10-step dumps 21400-22300
+SR-HEADLESS DONE steps=22300 sim_time=185.709697 until=none
+run [("dir", "build/d281/fine3/dumps"), ("k", "1")]
+21410 t 181.258 S>=10  45 m  3830.2 Eth  423896.1 @floor  1 held  0 | (400,400) S313 T296.830 th/c2.3e-1 Xn0.00 Fe0.91
+21420 t 181.309 S>=10  45 m  3830.7 Eth  423385.8 @floor  1 held  0 | (400,400) S314 T296.017 th/c2.3e-1 Xn0.00 Fe0.91
+21430 t 181.361 S>=10  45 m  3831.2 Eth  422729.7 @floor  1 held  0 | (400,400) S314 T294.404 th/c2.3e-1 Xn0.00 Fe0.91
+21440 t 181.413 S>=10  45 m  3831.7 Eth  409043.0 @floor  0 held  0 | (400,400) S317 T252.793 th/c2.0e-1 Xn0.01 Fe0.90
+21450 t 181.466 S>=10  45 m  3832.3 Eth  348399.1 @floor  0 held  0 | (400,400) S338 T116.380 th/c1.0e-1 Xn0.06 Fe0.82
+21460 t 181.519 S>=10  43 m  3814.4 Eth  296456.7 @floor  1 held  0 | (400,400) S365 T101.973 th/c1.0e-1 Xn0.15 Fe0.71
+21470 t 181.572 S>=10  38 m  3779.5 Eth  267134.7 @floor  0 held  0 | (400,400) S414 T90.246 th/c1.0e-1 Xn0.25 Fe0.58
+21480 t 181.623 S>=10  32 m  3755.1 Eth  275380.6 @floor  1 held  0 | (400,400) S466 T144.589 th/c1.8e-1 Xn0.35 Fe0.47
+21490 t 181.674 S>=10  26 m  3745.7 Eth  367565.0 @floor  2 held  0 | (400,400) S492 T293.948 th/c3.7e-1 Xn0.40 Fe0.42
+21500 t 181.724 S>=10  25 m  3768.3 Eth  443243.4 @floor  0 held  0 | (400,400) S478 T433.282 th/c5.6e-1 Xn0.40 Fe0.43
+21510 t 181.772 S>=10  25 m  3768.5 Eth  521337.1 @floor  0 held  0 | (400,400) S446 T468.902 th/c6.3e-1 Xn0.39 Fe0.49
+21520 t 181.820 S>=10  26 m  3754.5 Eth  522593.1 @floor  1 held  0 | (400,400) S417 T468.896 th/c6.6e-1 Xn0.38 Fe0.53
+21530 t 181.869 S>=10  28 m  3744.0 Eth  516763.2 @floor  0 held  0 | (400,400) S395 T473.318 th/c6.8e-1 Xn0.37 Fe0.54
+21540 t 181.918 S>=10  33 m  3777.5 Eth  521296.4 @floor  1 held  0 | (400,400) S384 T477.791 th/c6.9e-1 Xn0.36 Fe0.55
+21550 t 181.968 S>=10  36 m  3802.4 Eth  529040.9 @floor  1 held  0 | (400,400) S378 T482.954 th/c7.0e-1 Xn0.36 Fe0.56
+21560 t 182.018 S>=10  37 m  3811.0 Eth  533046.9 @floor  1 held  0 | (400,400) S376 T483.667 th/c7.1e-1 Xn0.35 Fe0.57
+21570 t 182.068 S>=10  37 m  3810.9 Eth  531556.3 @floor  1 held  0 | (400,400) S375 T477.995 th/c7.0e-1 Xn0.35 Fe0.57
+21580 t 182.119 S>=10  37 m  3811.6 Eth  529950.1 @floor  0 held  0 | (400,400) S376 T475.694 th/c6.9e-1 Xn0.35 Fe0.57
+21590 t 182.169 S>=10  37 m  3813.0 Eth  531597.4 @floor  2 held  0 | (400,400) S378 T474.250 th/c6.8e-1 Xn0.35 Fe0.57
+21600 t 182.220 S>=10  37 m  3814.1 Eth  533136.8 @floor  1 held  0 | (400,400) S379 T472.133 th/c6.7e-1 Xn0.35 Fe0.57
+21610 t 182.270 S>=10  37 m  3814.5 Eth  533800.9 @floor  0 held  0 | (400,400) S380 T469.543 th/c6.7e-1 Xn0.34 Fe0.57
+21620 t 182.320 S>=10  36 m  3804.8 Eth  533388.9 @floor  0 held  0 | (400,400) S381 T466.157 th/c6.6e-1 Xn0.34 Fe0.58
+21630 t 182.370 S>=10  36 m  3805.2 Eth  534428.6 @floor  2 held  0 | (400,400) S381 T463.495 th/c6.5e-1 Xn0.34 Fe0.58
+21640 t 182.420 S>=10  36 m  3805.4 Eth  535663.9 @floor  2 held  0 | (400,400) S382 T460.437 th/c6.4e-1 Xn0.34 Fe0.58
+21650 t 182.470 S>=10  36 m  3805.6 Eth  536476.2 @floor  1 held  0 | (400,400) S382 T456.791 th/c6.3e-1 Xn0.33 Fe0.58
+21660 t 182.520 S>=10  36 m  3805.9 Eth  537242.7 @floor  1 held  0 | (400,400) S383 T453.248 th/c6.2e-1 Xn0.33 Fe0.58
+21670 t 182.570 S>=10  36 m  3806.3 Eth  538020.5 @floor  0 held  0 | (400,400) S383 T449.480 th/c6.1e-1 Xn0.33 Fe0.58
+21680 t 182.620 S>=10  36 m  3806.6 Eth  538697.3 @floor  0 held  0 | (400,400) S383 T445.671 th/c6.0e-1 Xn0.32 Fe0.58
+21690 t 182.670 S>=10  35 m  3797.1 Eth  538871.9 @floor  1 held  0 | (400,400) S384 T441.778 th/c5.9e-1 Xn0.32 Fe0.58
+21700 t 182.720 S>=10  35 m  3797.6 Eth  539207.8 @floor  1 held  0 | (400,400) S384 T437.772 th/c5.8e-1 Xn0.32 Fe0.58
+21710 t 182.770 S>=10  35 m  3798.2 Eth  539403.3 @floor  0 held  0 | (400,400) S385 T433.630 th/c5.7e-1 Xn0.31 Fe0.59
+21720 t 182.820 S>=10  35 m  3799.0 Eth  539551.2 @floor  0 held  0 | (400,400) S386 T429.362 th/c5.6e-1 Xn0.31 Fe0.59
+21730 t 182.870 S>=10  35 m  3800.0 Eth  539739.1 @floor  1 held  0 | (400,400) S386 T425.107 th/c5.5e-1 Xn0.31 Fe0.59
+21740 t 182.920 S>=10  34 m  3790.9 Eth  539461.7 @floor  0 held  0 | (400,400) S387 T420.794 th/c5.4e-1 Xn0.30 Fe0.59
+21750 t 182.970 S>=10  34 m  3791.9 Eth  539264.4 @floor  0 held  0 | (400,400) S388 T416.316 th/c5.3e-1 Xn0.30 Fe0.59
+21760 t 183.019 S>=10  33 m  3783.5 Eth  538285.9 @floor  0 held  0 | (400,400) S389 T411.689 th/c5.2e-1 Xn0.30 Fe0.59
+21770 t 183.069 S>=10  33 m  3784.8 Eth  537534.5 @floor  0 held  0 | (400,400) S390 T407.099 th/c5.1e-1 Xn0.29 Fe0.59
+21780 t 183.119 S>=10  33 m  3786.0 Eth  536328.8 @floor  0 held  0 | (400,400) S392 T402.339 th/c5.0e-1 Xn0.29 Fe0.59
+21790 t 183.169 S>=10  33 m  3787.1 Eth  534619.5 @floor  0 held  0 | (400,400) S393 T397.354 th/c4.9e-1 Xn0.29 Fe0.59
+21800 t 183.219 S>=10  32 m  3778.4 Eth  532001.5 @floor  1 held  0 | (400,400) S394 T392.126 th/c4.8e-1 Xn0.28 Fe0.59
+21810 t 183.269 S>=10  32 m  3779.9 Eth  529557.8 @floor  3 held  0 | (400,400) S396 T386.572 th/c4.7e-1 Xn0.28 Fe0.59
+21820 t 183.319 S>=10  32 m  3781.7 Eth  526535.2 @floor  1 held  0 | (400,400) S397 T380.592 th/c4.6e-1 Xn0.28 Fe0.58
+21830 t 183.368 S>=10  32 m  3784.4 Eth  523353.7 @floor  0 held  0 | (400,400) S399 T374.177 th/c4.4e-1 Xn0.27 Fe0.58
+21840 t 183.418 S>=10  31 m  3777.7 Eth  502238.6 @floor  3 held  0 | (400,400) S403 T328.737 th/c3.9e-1 Xn0.27 Fe0.57
+21850 t 183.471 S>=10  30 m  3774.8 Eth  334544.4 @floor  1 held  0 | (400,400) S445 T83.539 th/c1.0e-1 Xn0.33 Fe0.50
+21860 t 183.524 S>=10  25 m  3777.1 Eth  261798.2 @floor  2 held  0 | (400,400) S528 T79.667 th/c1.0e-1 Xn0.45 Fe0.35
+21870 t 183.575 S>=10  25 m  3826.1 Eth  252095.7 @floor  0 held  0 | (400,400) S629 T82.564 th/c1.0e-1 Xn0.54 Fe0.23
+21880 t 183.626 S>=10  23 m  3832.3 Eth  189286.4 @floor  1 held  0 | (400,400) S684 T84.512 th/c1.0e-1 Xn0.60 Fe0.15
+21890 t 183.675 S>=10  21 m  3832.4 Eth  175913.8 @floor  4 held  0 | (400,400) S730 T87.609 th/c1.0e-1 Xn0.63 Fe0.10
+21900 t 183.724 S>=10  21 m  3842.8 Eth  259127.9 @floor  0 held  0 | (400,400) S738 T89.359 th/c1.0e-1 Xn0.66 Fe0.07
+21910 t 183.773 S>=10  21 m  3842.4 Eth  386878.3 @floor  2 held  0 | (400,400) S673 T174.880 th/c2.2e-1 Xn0.66 Fe0.07
+21920 t 183.822 S>=10  21 m  3829.8 Eth  446464.5 @floor  1 held  0 | (400,400) S625 T210.427 th/c2.8e-1 Xn0.66 Fe0.07
+21930 t 183.871 S>=10  22 m  3832.5 Eth  492717.6 @floor  3 held  0 | (400,400) S598 T239.859 th/c3.2e-1 Xn0.66 Fe0.08
+21940 t 183.919 S>=10  23 m  3841.0 Eth  527931.3 @floor  0 held  0 | (400,400) S580 T261.168 th/c3.6e-1 Xn0.66 Fe0.09
+21950 t 183.967 S>=10  23 m  3841.0 Eth  551816.0 @floor  2 held  0 | (400,400) S568 T278.045 th/c3.9e-1 Xn0.65 Fe0.11
+21960 t 184.015 S>=10  24 m  3850.7 Eth  564157.5 @floor  2 held  0 | (400,400) S560 T289.273 th/c4.1e-1 Xn0.65 Fe0.14
+21970 t 184.063 S>=10  24 m  3850.9 Eth  573623.7 @floor  1 held  0 | (400,400) S556 T295.065 th/c4.2e-1 Xn0.64 Fe0.18
+21980 t 184.111 S>=10  24 m  3850.8 Eth  585585.6 @floor  0 held  0 | (400,400) S554 T297.781 th/c4.3e-1 Xn0.63 Fe0.20
+21990 t 184.159 S>=10  24 m  3850.7 Eth  595879.5 @floor  0 held  0 | (400,400) S555 T298.644 th/c4.2e-1 Xn0.62 Fe0.23
+22000 t 184.207 S>=10  24 m  3849.7 Eth  598774.4 @floor  0 held  0 | (400,400) S556 T296.676 th/c4.2e-1 Xn0.60 Fe0.24
+22010 t 184.255 S>=10  25 m  3859.0 Eth  594782.4 @floor  0 held  0 | (400,400) S558 T292.685 th/c4.1e-1 Xn0.59 Fe0.25
+22020 t 184.304 S>=10  25 m  3859.3 Eth  589541.5 @floor  1 held  0 | (400,400) S561 T287.387 th/c3.9e-1 Xn0.57 Fe0.26
+22030 t 184.352 S>=10  24 m  3850.4 Eth  585928.1 @floor  0 held  0 | (400,400) S565 T282.062 th/c3.8e-1 Xn0.56 Fe0.27
+22040 t 184.401 S>=10  24 m  3851.7 Eth  580250.1 @floor  0 held  0 | (400,400) S569 T274.857 th/c3.6e-1 Xn0.54 Fe0.28
+22050 t 184.449 S>=10  24 m  3852.3 Eth  501762.8 @floor  0 held  0 | (400,400) S583 T180.191 th/c2.3e-1 Xn0.54 Fe0.27
+22060 t 184.499 S>=10  23 m  3843.8 Eth  345529.7 @floor  2 held  0 | (400,400) S640 T81.393 th/c1.0e-1 Xn0.58 Fe0.22
+22070 t 184.549 S>=10  21 m  3834.4 Eth  330978.5 @floor  0 held  0 | (400,400) S684 T83.662 th/c1.0e-1 Xn0.62 Fe0.17
+22080 t 184.600 S>=10  21 m  3844.6 Eth  327726.5 @floor  2 held  0 | (400,400) S705 T84.675 th/c1.0e-1 Xn0.64 Fe0.14
+22090 t 184.651 S>=10  21 m  3848.0 Eth  322593.2 @floor  1 held  0 | (400,400) S712 T84.989 th/c1.0e-1 Xn0.65 Fe0.13
+22100 t 184.702 S>=10  21 m  3849.8 Eth  326625.1 @floor  1 held  0 | (400,400) S715 T85.171 th/c1.0e-1 Xn0.66 Fe0.12
+22110 t 184.753 S>=10  21 m  3850.8 Eth  341702.4 @floor  0 held  0 | (400,400) S715 T88.298 th/c1.0e-1 Xn0.66 Fe0.12
+22120 t 184.804 S>=10  21 m  3849.9 Eth  347403.4 @floor  3 held  0 | (400,400) S719 T85.513 th/c1.0e-1 Xn0.66 Fe0.11
+22130 t 184.855 S>=10  21 m  3849.1 Eth  347858.0 @floor  1 held  0 | (400,400) S710 T94.271 th/c1.1e-1 Xn0.66 Fe0.11
+22140 t 184.905 S>=10  21 m  3849.9 Eth  347545.3 @floor  2 held  0 | (400,400) S711 T90.451 th/c1.1e-1 Xn0.66 Fe0.11
+22150 t 184.956 S>=10  21 m  3850.7 Eth  341933.7 @floor  2 held  0 | (400,400) S719 T85.473 th/c1.0e-1 Xn0.66 Fe0.11
+22160 t 185.006 S>=10  21 m  3851.7 Eth  348811.7 @floor  1 held  0 | (400,400) S720 T85.543 th/c1.0e-1 Xn0.66 Fe0.11
+22170 t 185.054 S>=10  21 m  3851.8 Eth  354507.3 @floor  2 held  0 | (400,400) S719 T85.374 th/c1.0e-1 Xn0.66 Fe0.11
+22180 t 185.105 S>=10  21 m  3852.3 Eth  362318.9 @floor  1 held  0 | (400,400) S722 T85.660 th/c1.0e-1 Xn0.66 Fe0.10
+22190 t 185.156 S>=10  21 m  3852.8 Eth  368505.2 @floor  0 held  0 | (400,400) S732 T86.683 th/c1.0e-1 Xn0.66 Fe0.10
+22200 t 185.206 S>=10  21 m  3850.9 Eth  314564.3 @floor  1 held  1 | (400,400) S731 T86.329 th/c1.0e-1 Xn0.67 Fe0.09H
+22210 t 185.257 S>=10  22 m  3848.3 Eth  290864.3 @floor  0 held  1 | (400,400) S731 T86.226 th/c1.0e-1 Xn0.67 Fe0.08H
+22220 t 185.307 S>=10  23 m  3859.0 Eth  298140.1 @floor  0 held  1 | (400,400) S731 T86.184 th/c1.0e-1 Xn0.67 Fe0.08H
+22230 t 185.358 S>=10  22 m  3850.4 Eth  304534.9 @floor  0 held  1 | (400,400) S731 T89.025 th/c1.0e-1 Xn0.67 Fe0.08H
+22240 t 185.409 S>=10  23 m  3861.4 Eth  307683.3 @floor  1 held  1 | (400,400) S731 T94.198 th/c1.1e-1 Xn0.67 Fe0.08H
+22250 t 185.460 S>=10  22 m  3852.8 Eth  308061.2 @floor  0 held  1 | (400,400) S731 T99.785 th/c1.2e-1 Xn0.67 Fe0.08H
+22260 t 185.510 S>=10  22 m  3854.4 Eth  318184.5 @floor  1 held  1 | (400,400) S731 T105.802 th/c1.2e-1 Xn0.67 Fe0.08H
+22270 t 185.560 S>=10  23 m  3865.4 Eth  316502.8 @floor  0 held  1 | (400,400) S731 T112.264 th/c1.3e-1 Xn0.67 Fe0.08H
+22280 t 185.610 S>=10  21 m  3847.9 Eth  321552.1 @floor  0 held  1 | (400,400) S731 T119.154 th/c1.4e-1 Xn0.67 Fe0.08H
+22290 t 185.660 S>=10  21 m  3855.1 Eth  340932.3 @floor  0 held  1 | (400,400) S731 T126.420 th/c1.5e-1 Xn0.67 Fe0.08H
+22300 t 185.710 S>=10  21 m  3859.3 Eth  346446.0 @floor  0 held  1 | (400,400) S731 T133.943 th/c1.6e-1 Xn0.67 Fe0.08H
+22040 @floor  0 held  0 | (400,400) S569 T274.857 th/c0.362648 Xn0.54 Fe0.28 disk3866.7
+22050 @floor  0 held  0 | (400,400) S583 T180.191 th/c0.232712 Xn0.54 Fe0.27 disk3866.9
+22060 @floor  2 held  0 | (400,400) S640 T81.393 th/c0.100387 Xn0.58 Fe0.22 disk3867.2
+22070 @floor  0 held  0 | (400,400) S684 T83.662 th/c0.100420 Xn0.62 Fe0.17 disk3867.5
+22080 @floor  2 held  0 | (400,400) S705 T84.675 th/c0.100422 Xn0.64 Fe0.14 disk3867.8
+22090 @floor  1 held  0 | (400,400) S712 T84.989 th/c0.100423 Xn0.65 Fe0.13 disk3868.0
+22100 @floor  1 held  0 | (400,400) S715 T85.171 th/c0.100420 Xn0.66 Fe0.12 disk3868.3
+22110 @floor  0 held  0 | (400,400) S715 T88.298 th/c0.104231 Xn0.66 Fe0.12 disk3868.6
+22120 @floor  3 held  0 | (400,400) S719 T85.513 th/c0.100417 Xn0.66 Fe0.11 disk3868.9
+22130 @floor  1 held  0 | (400,400) S710 T94.271 th/c0.111866 Xn0.66 Fe0.11 disk3869.1
+22140 @floor  2 held  0 | (400,400) S711 T90.451 th/c0.107135 Xn0.66 Fe0.11 disk3869.4
+22150 @floor  2 held  0 | (400,400) S719 T85.473 th/c0.100419 Xn0.66 Fe0.11 disk3869.7
+22160 @floor  1 held  0 | (400,400) S720 T85.543 th/c0.100400 Xn0.66 Fe0.11 disk3870.0
+22170 @floor  2 held  0 | (400,400) S719 T85.374 th/c0.100403 Xn0.66 Fe0.11 disk3870.2
+22180 @floor  1 held  0 | (400,400) S722 T85.660 th/c0.100419 Xn0.66 Fe0.10 disk3870.5
+22190 @floor  0 held  0 | (400,400) S732 T86.683 th/c0.100421 Xn0.66 Fe0.10 disk3870.8
+22200 @floor  1 held  1 | (400,400) S731 T86.329 th/c0.100423 Xn0.67 Fe0.09H disk3871.0
+22210 @floor  0 held  1 | (400,400) S731 T86.226 th/c0.100423 Xn0.67 Fe0.08H disk3871.3
+22220 @floor  0 held  1 | (400,400) S731 T86.184 th/c0.100421 Xn0.67 Fe0.08H disk3871.6
+22230 @floor  0 held  1 | (400,400) S731 T89.025 th/c0.103750 Xn0.67 Fe0.08H disk3871.8
+22240 @floor  1 held  1 | (400,400) S731 T94.198 th/c0.109795 Xn0.67 Fe0.08H disk3872.1
+22250 @floor  0 held  1 | (400,400) S731 T99.785 th/c0.116325 Xn0.67 Fe0.08H disk3872.4
+22260 @floor  1 held  1 | (400,400) S731 T105.802 th/c0.123360 Xn0.67 Fe0.08H disk3872.6
+22270 @floor  0 held  1 | (400,400) S731 T112.264 th/c0.130916 Xn0.67 Fe0.08H disk3872.9
+22280 @floor  0 held  1 | (400,400) S731 T119.154 th/c0.138963 Xn0.67 Fe0.08H disk3873.2
+22290 @floor  0 held  1 | (400,400) S731 T126.420 th/c0.147420 Xn0.67 Fe0.08H disk3873.4
+22300 @floor  0 held  1 | (400,400) S731 T133.943 th/c0.156133 Xn0.67 Fe0.08H disk3873.7
+--- [2026-12-20T18:36:57-05:00] NFE_STOP reverted: the stop at the band itself (build/d281/after is that form's Repro)

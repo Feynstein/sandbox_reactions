@@ -5,9 +5,10 @@
 //
 // `hydro_update`, one cell per invocation: finite volume, unsplit, second order — MUSCL-Hancock with the monotonised-
 // central limiter on the primitives (Σ, u, v, Π, X_i), the species slopes sharing one limiter factor so ΣX_i = 1 holds;
-// the Hancock predictor advances a cell's four face states by half a step with both axes' flux differences; HLL fluxes
-// with Davis speeds (c² = 2Π/Σ) join the predicted states across each face, the species riding the mass flux's upwind
-// side. The thermal bracket (§2.3.4 [M0-D155]): a slope whose either face would hold Π/Σ above HOT_FACE times the largest
+// the Hancock predictor advances a cell's four face states by half a step with both axes' flux differences; HLLC fluxes
+// [M0-D285] with Davis speeds (c² = 2Π/Σ) join the predicted states across each face, mass, energy and species side K's
+// (K the side of the contact speed s*); [M0-D287] beside a held core (a face between two free cells either of which has a
+// held face-neighbour, `beside_held`) a converging face takes HLL's flux instead (the twin's module doc). The thermal bracket (§2.3.4 [M0-D155]): a slope whose either face would hold Π/Σ above HOT_FACE times the largest
 // of its three cells' — a dense cell's face beside thin gas, Σ the thin cell's and Π a third of its own — takes Σ and Π
 // flat on that axis (the twin's module doc). One workgroup per 8 × 8 tile (M0-D30): the tile's 12 × 12 primitives are read once into workgroup memory, each
 // predictor runs once — the tile's 64 and the 32 of the ring around it whose faces the tile's faces need — and the
@@ -41,8 +42,10 @@
 // ½Δt·p_i·(φ_i − φ_j) of it — p the two cells' half-step momenta on that axis — so each cell keeps the Δt·(Σu)·g its own
 // momentum pays for; the rest, the work of the mass HLL's diffusion moves, D = Δt·(q − ½(p_i + p_j))·(φ_i − φ_j), when it
 // is a cost (D < 0) is paid first from the pair's relative motion on the axis — at most half its kinetic energy, by an
-// equal and opposite impulse — and what is left of it, or a gain, is shared by w_i = Σ_i/(Σ_i + Σ_j), their half-step
-// masses' share (`face_work`); the neighbours' half-step centres cross through `mids`. Summed, the energy gained is what
+// equal and opposite impulse — and what is left of it is shared by the two cells' heat above their floors at the step's
+// start (by mass when neither has any, §0.5 [M0-D286]; on a face beside a held core by mass, each cell at most its heat
+// plus its own claim, the overflow to the other, §0.5 [M0-D296]), a gain by
+// w_i = Σ_i/(Σ_i + Σ_j), their half-step masses' share (`face_work`, `heat_at`); the neighbours' half-step centres cross through `mids`. Summed, the energy gained is what
 // the moved mass does to W at the half step's φ_mid (§1.4.2 [M0-D183]), and the impulses cancel in the momentum. A ghost's g and φ are its edge cell's, so
 // no work is done across the world's edge. `hydro_edges` recomputes the same predictor, so it binds g too. The twin's
 // `Hydro::step_with` is the reference.
@@ -322,6 +325,12 @@ fn held_at(x: i32, y: i32) -> bool {
     return textureLoad(held, vec2<i32>(x, y), 0).x != 0u;
 }
 
+// [M0-D287] Whether the cell at (x, y) is free with a held face-neighbour: a face either of whose free cells is one is
+// beside the held core (the header comment).
+fn beside_held(x: i32, y: i32) -> bool {
+    return !held_at(x, y) && (held_at(x - 1, y) || held_at(x + 1, y) || held_at(x, y - 1) || held_at(x, y + 1));
+}
+
 // Whether the cell at (x, y) holds less than Σ_vac; a cell outside the world counts as vacuum.
 fn vacuum_at(x: i32, y: i32) -> bool {
     if (x < 0 || y < 0 || x >= i32(dims.width) || y >= i32(dims.height)) {
@@ -411,14 +420,38 @@ fn mid_kick_at(x: i32, y: i32) -> vec3<f32> {
     return vec3<f32>(grav[MID_G * n + cell], grav[(MID_G + 1u) * n + cell], grav[MID_SRC * n + cell]);
 }
 
+// [M0-D286] The heat above the floor at the step's start of the cell (x, y), A = Σ(ε_th − T_floor/μ) ≥ 0 — what a face's
+// cost left after the relative motion is shared by (`face_work`); 0 in vacuum and past the world's edge (no work there).
+fn heat_at(x: i32, y: i32) -> f32 {
+    if (x < 0 || y < 0 || x >= i32(dims.width) || y >= i32(dims.height) || vacuum_at(x, y)) {
+        return 0.0;
+    }
+    let n = dims.cells;
+    let cell = u32(y) * dims.width + u32(x);
+    let sigma = hydro[cell];
+    var xs: array<f32, 10>;
+    for (var i = 0u; i < PLANES_A; i++) {
+        xs[i] = species_a[i * n + cell];
+    }
+    for (var i = 0u; i < PLANES_B; i++) {
+        xs[PLANES_A + i] = species_b[i * n + cell];
+    }
+    let comp = composition(xs);
+    let p0 = vec2<f32>(hydro[n + cell], hydro[2u * n + cell]);
+    return max(sigma * (eps_th_raw(sigma, p0, hydro[3u * n + cell], comp.y_e, xs[ID_N]) - eps_th_floor(comp.inv_mu)), 0.0);
+}
+
 // Gravity's source at one face over the step (the header comment), for the face's low cell (−x or −y) and its high cell
 // alike, so the two read the same numbers: `q` the face's mass flux along +x or +y, `sl`, `sh` the two cells' half-step Σ,
 // `pl`, `ph` their half-step momenta on that axis, `d` = φ_low − φ_high. Returns (the impulse to the low cell — the high
 // cell takes its negative —, the low cell's energy, the high cell's). Each keeps ½Δt·p·d of its own; the work of the
 // diffusive flux beyond the two momenta, when it is a cost, is paid first from the pair's relative motion on the axis, at
 // most half its kinetic energy ½Δu²/(1/Σ_l + 1/Σ_h), by the equal and opposite impulse that takes it (the smaller root,
-// in the form without cancellation); the rest is shared by mass.
-fn face_work(q: f32, sl: f32, sh: f32, pl: f32, ph: f32, d: f32, dt: f32) -> vec3<f32> {
+// in the form without cancellation); the rest of a cost is shared by the two cells' heat above their floors at the step's
+// start, `al`, `ah` (by mass when both are 0, §0.5 [M0-D286]), a gain by mass. [M0-D296] On a face `near` a held core a
+// cost's rest is shared by mass, each cell at most its heat plus its own claim ½Δt·p·d > 0, the overflow to the other,
+// what neither can pay by mass (§0.5 [M0-D296]).
+fn face_work(q: f32, sl: f32, sh: f32, pl: f32, ph: f32, d: f32, dt: f32, al: f32, ah: f32, near: bool) -> vec3<f32> {
     let a = max(sl, 0.0);
     let b = max(sh, 0.0);
     var w = 0.5;
@@ -444,7 +477,30 @@ fn face_work(q: f32, sl: f32, sh: f32, pl: f32, ph: f32, d: f32, dt: f32) -> vec
         }
     }
     let rest = extra + c;
-    return vec3<f32>(kick, 0.5 * dt * pl * d + w * rest + el, 0.5 * dt * ph * d + (1.0 - w) * rest + eh);
+    let own_l = 0.5 * dt * pl * d;
+    let own_h = 0.5 * dt * ph * d;
+    var rl = 0.0;
+    var rh = 0.0;
+    if (rest < 0.0 && near) {
+        // [M0-D296] Beside a held core: by mass, each cell at most its heat and what its own momentum claimed on this
+        // face, the overflow to the other; what neither can pay, past both, by mass (§0.5 [M0-D296]).
+        let cost = -rest;
+        let kl = al + max(own_l, 0.0);
+        let kh = ah + max(own_h, 0.0);
+        var pay = kl + w * (cost - kl - kh);
+        if (cost <= kl + kh) {
+            pay = max(min(w * cost, kl), cost - kh);
+        }
+        rl = -pay;
+        rh = pay - cost;
+    } else {
+        if (rest < 0.0 && al + ah > 0.0) {
+            w = al / (al + ah);
+        }
+        rl = w * rest;
+        rh = (1.0 - w) * rest;
+    }
+    return vec3<f32>(kick, own_l + rl + el, own_h + rh + eh);
 }
 
 // The monotonised-central slope: ½(r − l) limited to twice either one-sided difference, 0 at an extremum.
@@ -705,8 +761,11 @@ fn cell_face(x: i32, y: i32, k: u32, half: f32) -> Face {
         half);
 }
 
-// The HLL flux across a face normal to `dir` between `l` and `r` (Davis speeds), species by the mass flux's upwind side.
-fn hll(l: Face, r: Face, dir: u32) -> array<f32, 14> {
+// The face flux across a face normal to `dir` between `l` and `r`: Toro's HLLC (§2.3.4 [M0-D285]; the name kept from the
+// HLL it replaced), the twin's `Hydro::hll` — Davis speeds; the contact speed s*; K = L when s* ≥ 0, else R;
+// F = F_K + s_K(U*_K − U_K); the species flux F_Σ·X_K (F_Σ has s*'s sign). [M0-D287] `near` (a face beside a held
+// core) and converging (u_L > u_R): HLL's flux, its species F_Σ·X of the upwind side.
+fn hll(l: Face, r: Face, dir: u32, near: bool) -> array<f32, 14> {
     let unl = select(l.p.v, l.p.u, dir == 0u);
     let unr = select(r.p.v, r.p.u, dir == 0u);
     let cl = sqrt(max(wave_speed_sq(l.p.sigma, l.p.pi), 0.0));
@@ -715,22 +774,55 @@ fn hll(l: Face, r: Face, dir: u32) -> array<f32, 14> {
     let s_r = max(unl + cl, unr + cr);
     let fl = flux(l.p, l.q.w, dir);
     let fr = flux(r.p, r.q.w, dir);
-    var f: array<f32, 14>;
     if (s_l >= 0.0) {
-        f = fl;
-    } else if (s_r <= 0.0) {
-        f = fr;
-    } else {
+        return fl;
+    }
+    if (s_r <= 0.0) {
+        return fr;
+    }
+    if (near && unl > unr) {
+        var g: array<f32, 14>;
         for (var k = 0u; k < 4u; k++) {
-            f[k] = (s_r * fl[k] - s_l * fr[k] + s_l * s_r * (r.q[k] - l.q[k])) / (s_r - s_l);
+            g[k] = (s_r * fl[k] - s_l * fr[k] + s_l * s_r * (r.q[k] - l.q[k])) / (s_r - s_l);
         }
+        var up = r.p;
+        if (g[0] > 0.0) {
+            up = l.p;
+        }
+        for (var i = 0u; i < N_SPECIES; i++) {
+            g[4u + i] = g[0] * up.x[i];
+        }
+        return g;
     }
-    var up = r.p;
-    if (f[0] > 0.0) {
-        up = l.p;
+    let ml = l.p.sigma * (s_l - unl);
+    let mr = r.p.sigma * (s_r - unr);
+    let s_star = (r.p.pi - l.p.pi + ml * unl - mr * unr) / (ml - mr);
+    var k = r;
+    var fk = fr;
+    var sk = s_r;
+    var un = unr;
+    var mk = mr;
+    if (s_star >= 0.0) {
+        k = l;
+        fk = fl;
+        sk = s_l;
+        un = unl;
+        mk = ml;
     }
+    let fac = mk / (sk - s_star);
+    let ut = select(k.p.u, k.p.v, dir == 0u);
+    var f: array<f32, 14>;
+    f[0] = fk[0] + sk * (fac - k.q.x);
+    if (dir == 0u) {
+        f[1] = fk[1] + sk * (fac * s_star - k.q.y);
+        f[2] = fk[2] + sk * (fac * ut - k.q.z);
+    } else {
+        f[1] = fk[1] + sk * (fac * ut - k.q.y);
+        f[2] = fk[2] + sk * (fac * s_star - k.q.z);
+    }
+    f[3] = fk[3] + sk * (fac * (k.q.w / k.p.sigma + (s_star - un) * (s_star + k.p.pi / mk)) - k.q.w);
     for (var i = 0u; i < N_SPECIES; i++) {
-        f[4u + i] = f[0] * up.x[i];
+        f[4u + i] = f[0] * k.p.x[i];
     }
     return f;
 }
@@ -746,9 +838,10 @@ fn wall(face: Face, dir: u32) -> array<f32, 14> {
     return f;
 }
 
-// A held cell's wall (§2.3.4 [M0-TG2]) is HLL between the free cell's predicted face and its mirror — the normal velocity
-// and momentum negated — with mass, energy and species set to exactly 0 (`held_flux`): `hydro_update` gives the face's
-// one `hll` the mirror in the held side's place (DXC inlines every call, M0-D118).
+// A held cell's wall (§2.3.4 [M0-TG2]) is the face flux between the free cell's predicted face and its mirror — the normal
+// velocity and momentum negated — with mass, energy and species set to exactly 0 (`held_flux`): `hydro_update` gives the
+// face's one `hll` the mirror in the held side's place (DXC inlines every call, M0-D118). Against the mirror HLLC's s* is
+// 0, so the normal-momentum flux is HLL's Π + Σu_n² + S·Σu_n [M0-D285].
 fn mirrored(face: Face, dir: u32) -> Face {
     var m = face;
     if (dir == 0u) {
@@ -776,9 +869,9 @@ fn held_flux(f: array<f32, 14>, held_lo: bool, held_hi: bool, edge: bool) -> arr
 }
 
 // The flux through the boundary face on `side` (0: x = 0, 1: x = width − 1, 2: y = 0, 3: y = height − 1) of the edge
-// cell (x, y), from its own predicted face there (§2.8). Bounce: the wall. Leave: HLL between that face and the facing
-// predicted face of the ghost beyond it, clamped to outflow — a face whose mass flux points into the world is a wall,
-// so inflow is exactly 0 and nothing else enters with it.
+// cell (x, y), from its own predicted face there (§2.8). Bounce: the wall. Leave: the face flux between that face and the
+// facing predicted face of the ghost beyond it, clamped to outflow — a face whose mass flux points into the world is a
+// wall, so inflow is exactly 0 and nothing else enters with it.
 fn boundary(x: i32, y: i32, side: u32, half: f32) -> array<f32, 14> {
     // The cell's face (j = 0) and the ghost's facing it (x− ↔ x+, y− ↔ y+: side ^ 1) from one predictor in a loop: DXC
     // inlines every call and unrolls a constant count, so the count is read from `edges` — five inlined predictors here
@@ -802,11 +895,11 @@ fn boundary(x: i32, y: i32, side: u32, half: f32) -> array<f32, 14> {
         l = own;
         r = faces[1];
     }
-    return edge_flux(side, own, hll(l, r, side / 2u));
+    return edge_flux(side, own, hll(l, r, side / 2u, false));
 }
 
-// `boundary`'s flux from `f`, the HLL flux between the face's lower cell and its upper one, the ghost on the outside —
-// the same HLL an inner face takes, so `hydro_update` runs one per face and clamps it here at the world's edge.
+// `boundary`'s flux from `f`, the face flux between the face's lower cell and its upper one, the ghost on the outside —
+// the same flux an inner face takes, so `hydro_update` runs one per face and clamps it here at the world's edge.
 fn edge_flux(side: u32, own: Face, f: array<f32, 14>) -> array<f32, 14> {
     let dir = side / 2u;
     if (edges.leave == 0u) {
@@ -1044,6 +1137,10 @@ fn hydro_update(@builtin(local_invocation_id) lid: vec3<u32>, @builtin(local_inv
     let here = held_at(x, y);
     let held_l = held_at(x - 1, y);
     let held_r = held_at(x + 1, y);
+    // [M0-D287] A face between two free cells either of which is beside the held core.
+    let beside_here = beside_held(x, y);
+    let near_l = !here && !held_l && (beside_here || beside_held(x - 1, y));
+    let near_r = !here && !held_r && (beside_here || beside_held(x + 1, y));
     if (moves) {
         var before = get_face(lid.x * TILE + lid.y);
         var after = get_face(64u + lid.x * TILE + lid.y);
@@ -1058,12 +1155,12 @@ fn hydro_update(@builtin(local_invocation_id) lid: vec3<u32>, @builtin(local_inv
         } else if (here && !held_r) {
             mine[1] = mirrored(after, 0u);
         }
-        fxl = hll(before, mine[0], 0u);
+        fxl = hll(before, mine[0], 0u, near_l);
         if (x == 0) {
             fxl = edge_flux(0u, own[0], fxl);
         }
         fxl = held_flux(fxl, held_l, here, x == 0);
-        fxr = hll(mine[1], after, 0u);
+        fxr = hll(mine[1], after, 0u, near_r);
         if (x == last_x) {
             fxr = edge_flux(1u, own[1], fxr);
         }
@@ -1094,6 +1191,8 @@ fn hydro_update(@builtin(local_invocation_id) lid: vec3<u32>, @builtin(local_inv
     var mine = own;
     let held_u = held_at(x, y - 1);
     let held_d = held_at(x, y + 1);
+    let near_u = !here && !held_u && (beside_here || beside_held(x, y - 1));
+    let near_d = !here && !held_d && (beside_here || beside_held(x, y + 1));
     if (held_u && !here) {
         below = mirrored(mine[2], 1u);
     } else if (here && !held_u) {
@@ -1104,12 +1203,12 @@ fn hydro_update(@builtin(local_invocation_id) lid: vec3<u32>, @builtin(local_inv
     } else if (here && !held_d) {
         mine[3] = mirrored(above, 1u);
     }
-    fyl = hll(below, mine[2], 1u);
+    fyl = hll(below, mine[2], 1u, near_u);
     if (y == 0) {
         fyl = edge_flux(2u, own[2], fyl);
     }
     fyl = held_flux(fyl, held_u, here, y == 0);
-    fyr = hll(mine[3], above, 1u);
+    fyr = hll(mine[3], above, 1u, near_d);
     if (y == last_y) {
         fyr = edge_flux(3u, own[3], fyr);
     }
@@ -1166,10 +1265,11 @@ fn hydro_update(@builtin(local_invocation_id) lid: vec3<u32>, @builtin(local_inv
         let mu = mids[select(80u + lid.x, (lid.y - 1u) * TILE + lid.x, lid.y > 0u)];
         let md = mids[select(88u + lid.x, (lid.y + 1u) * TILE + lid.x, lid.y + 1u < TILE)];
         // A face to a held cell does no work: its φ difference taken as 0, so `face_work` returns exactly 0.
-        let r = face_work(fxr[0], m.x, mr.x, m.y, mr.y, select(p - phi_at(x + 1, y), 0.0, held_r), dt);
-        let l = face_work(fxl[0], ml.x, m.x, ml.y, m.y, select(phi_at(x - 1, y) - p, 0.0, held_l), dt);
-        let dn = face_work(fyr[0], m.x, md.x, m.z, md.z, select(p - phi_at(x, y + 1), 0.0, held_d), dt);
-        let up = face_work(fyl[0], mu.x, m.x, mu.z, m.z, select(phi_at(x, y - 1) - p, 0.0, held_u), dt);
+        let a0 = heat_at(x, y);
+        let r = face_work(fxr[0], m.x, mr.x, m.y, mr.y, select(p - phi_at(x + 1, y), 0.0, held_r), dt, a0, heat_at(x + 1, y), near_r);
+        let l = face_work(fxl[0], ml.x, m.x, ml.y, m.y, select(phi_at(x - 1, y) - p, 0.0, held_l), dt, heat_at(x - 1, y), a0, near_l);
+        let dn = face_work(fyr[0], m.x, md.x, m.z, md.z, select(p - phi_at(x, y + 1), 0.0, held_d), dt, a0, heat_at(x, y + 1), near_d);
+        let up = face_work(fyl[0], mu.x, m.x, mu.z, m.z, select(phi_at(x, y - 1) - p, 0.0, held_u), dt, heat_at(x, y - 1), a0, near_u);
         u[1] += r.x - l.x;
         u[2] += dn.x - up.x;
         u[3] += r.y + l.z + dn.y + up.z;

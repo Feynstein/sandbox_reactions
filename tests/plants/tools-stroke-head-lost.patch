@@ -1,0 +1,12 @@
+--- a/crates/sr-app/src/ui/left.rs
++++ b/crates/sr-app/src/ui/left.rs
+@@ -534,7 +534,8 @@
+     /// ends. A press and its release in one pass sweep press → release, one share. A release ends the press, landed or not.
+     pub fn stroke(&mut self, now: f64, button: Button) -> Option<Stroke> {
+         if button.pressed.is_some() {
+-            *self = Hold { cell: button.pressed, ..Hold::default() };
++            // Planted: the press point is dropped, the first frame a still disk where it ends — a flick's head lost (M0-D293's plant).
++            *self = Hold::default();
+         }
+         let tail = button.released.filter(|&up| button.pressed.is_some() || self.cell.is_some_and(|last| last != up));
+         let to = button.held.or(tail);

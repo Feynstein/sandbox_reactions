@@ -1,0 +1,17 @@
+--- a/crates/sr-app/src/ui/legend.rs
++++ b/crates/sr-app/src/ui/legend.rs
+@@ -242,11 +242,9 @@
+ /// the inspector names a black hole — a cell within a sink's accretion radius, `holes` the frame's sinks the inspector reads
+ /// (§4.6, §0.5 [M0-D267], [M0-D278]) —, else `reading`, the inspector's last reply.
+ pub fn cursor_reading<'a>(holes: &[Hole], hover: Option<[u32; 2]>, reading: Option<&'a Cell>) -> Option<&'a Cell> {
+-    let cell = hover?;
+-    if remnant::hole_at(holes, cell).is_some() {
+-        return None;
+-    }
+-    reading
++    // Planted: the hole goes unread, the legend marking the gas inside it (M0-D278's plant).
++    let _ = remnant::hole_at(holes, [0, 0]);
++    hover.and(reading)
+ }
+ 
+ /// The legend of `view` under `display` for a bar `width` px wide. `cursor` is the inspector's reading of the hovered cell, as

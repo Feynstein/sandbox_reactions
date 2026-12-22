@@ -1,0 +1,15 @@
+progress: scope riemann GO 0.12 s wall · 1/1 scopes · elapsed 0.58 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+riemann   8/0/0        0.11 s  GO
+logs: milestones/m0/logs/M0-D287.<scope>.log · record: loop_times.jsonl · tree b98a8466a98e+fbc428d13a6c
+anchor: 1 path×scope entries moved by this run
+anchor: 373 paths checked · 593 skipped (4 classes) · 154 never checked · 18 stale · 1 unclassified · 0 owed · 545 covered of 1139 visible
+verify: 8 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 0.23 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 9.15->9.15
+=== GO ===
+nce::riemann::tests::sods_pattern_is_a_left_rarefaction_and_a_right_shock ... ok
+test reference::riemann::tests::every_shock_and_fan_in_the_problems_satisfies_its_jump_or_its_isentrope ... ok
+test reference::riemann::tests::mirrored_states_give_the_mirrored_solution ... ok
+test reference::riemann::tests::the_solution_conserves_mass_momentum_and_energy ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 232 filtered out; finished in 0.00s
+
+

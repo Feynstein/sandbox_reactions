@@ -3,10 +3,16 @@
 //!
 //! Finite volume, unsplit, second order — MUSCL-Hancock (SM-E13): each cell's primitives (Σ, u, v, Π, X_i) are
 //! reconstructed with the monotonised-central limiter into four face states; the Hancock predictor advances those by
-//! half a step with the flux differences of the cell's own faces (both axes at once: unsplit); HLL fluxes with Davis
-//! speeds S_L = min(u_L − c_L, u_R − c_R), S_R = max(u_L + c_L, u_R + c_R) then join the predicted states across every
-//! face. Species travel with the mass flux (the upwind side's X_i), so ΣX_i = 1 is kept exactly: the species slopes of a
+//! half a step with the flux differences of the cell's own faces (both axes at once: unsplit); HLLC fluxes [M0-D285] with
+//! Davis speeds S_L = min(u_L − c_L, u_R − c_R), S_R = max(u_L + c_L, u_R + c_R) then join the predicted states across
+//! every face. Species travel with the mass flux (side K's X_i, K the side of the contact speed s*), so ΣX_i = 1 is kept exactly: the species slopes of a
 //! cell share one limiter factor (the smallest any species needs) and, summing to zero before it, still sum to zero.
+//! [M0-D287] Beside a held core — a face between two free cells either of which has a held face-neighbour — a converging
+//! face (u_L > u_R, the predicted states' normal velocities) takes HLL's flux instead, its species the mass flux × the
+//! upwind side's X_i: cold gas resting on the core slides along it to stagnation faces where HLLC's exact contact
+//! dissipates nothing, so the predictor's half kick there claims face work no mass does, step after step (G-REST's M 900
+//! disk: 184 of P8's floor against 10, reports/resting_disk_face_work.md); HLL's diffusion turns that standing motion into
+//! heat the ring then holds.
 //!
 //! The thermal bracket (§2.3.4 [M0-D155]): Σ and Π are limited apart, so a dense cell between thin gas and denser gas can
 //! put on its thin side a face with the thin cell's Σ and a third of its own Π — Π/Σ, half the face's c², thousands of
@@ -50,10 +56,18 @@
 //! differences of φ). The rest, D = Δt·(q − ½(p_i + p_j))·(φ_i − φ_j), the work of the mass the face moved beyond the two
 //! cells' own momenta (HLL's diffusion), when it is a cost (D < 0) is paid first from the pair's relative motion on the
 //! axis — c = min(−D, ½·½Δu²/(1/Σ_i + 1/Σ_j)), Δu = u_i − u_j, taken by the equal and opposite impulse ±δ that lowers
-//! their kinetic energy by c, each cell's energy changing by its own kinetic part — and what is left of it (D + c), or a
-//! gain, is shared by w_i = Σ_i/(Σ_i + Σ_j), their half-step masses' share: a thin cell beside a dense one is not heated by
-//! the dense one's flux, and a cold collapse's lifted mass is paid by its infall, not by its heat (charged to heat it
-//! lost 8× its entropy, M0-D68). Summed, the energy gained is exactly −Σ_faces Δt·q·Δφ, what the mass moved does to W at
+//! their kinetic energy by c, each cell's energy changing by its own kinetic part — and a gain is shared by
+//! w_i = Σ_i/(Σ_i + Σ_j), their half-step masses' share: a thin cell beside a dense one is not heated by the dense one's
+//! flux, and a cold collapse's lifted mass is paid by its infall, not by its heat (charged to heat it lost 8× its
+//! entropy, M0-D68). [M0-D286] What is left of a cost (D + c) is shared by the two cells' heat above their floors at the
+//! step's start, A = Σ(ε_th − T_floor/μ) ≥ 0, w_i = A_i/(A_i + A_j) — by Σ when neither has any: by mass, the dense cold
+//! cells beside a held core paid 10–40× the heat they held and P8 refilled them (reports/face_work_share.md). [M0-D287] On
+//! a face beside a held core (as the flux's) it was shared by Σ whatever the heat; [M0-D296] by Σ still, but no cell pays more than its
+//! heat A plus its own claim on the face (½Δt·p·Δφ where > 0), the overflow to the other, and what neither can pay past
+//! both by Σ: by Σ alone a cold free cell wedged between two held cells, its momentum stopped by the sticky walls, paid ~0.8
+//! of what its infalling neighbours' momenta were credited and took ~96 % of a life's floor while they held 2–3 × 10⁴ of
+//! heat (M0-D292); by heat first the ring's claim landed on the thin corner cells, which could not pay it (G-REST's M 900
+//! disk 88 against 10, as the heat share's 184, reports/resting_disk_face_work.md). Summed, the energy gained is exactly −Σ_faces Δt·q·Δφ, what the mass moved does to W at
 //! the half step's φ, and the impulses cancel (M0-D64 measured φⁿ lagging the half step as a first-order remainder).
 //! A ghost cell's g and φ are its edge cell's, so no work is done across the world's edge.
 //!
@@ -536,8 +550,14 @@ impl Hydro {
         }
     }
 
-    /// The HLL flux across a face normal to `dir` between `l` and `r`, species by the mass flux's upwind side.
-    fn hll(l: &Face, r: &Face, dir: usize) -> [f64; COMPONENTS] {
+    /// The face flux across a face normal to `dir` between `l` and `r`: Toro's HLLC (§2.3.4 [M0-D285]; the name kept from
+    /// the HLL it replaced). Davis speeds s_L, s_R; the contact speed s* = (Π_R − Π_L + m_L u_L − m_R u_R)/(m_L − m_R),
+    /// m_K = Σ_K(s_K − u_K); K = L when s* ≥ 0, else R; F = F_K + s_K(U*_K − U_K), U*_K = m_K/(s_K − s*)·[1, s*, u_t,K,
+    /// E_K/Σ_K + (s* − u_K)(s* + Π_K/m_K)]; the species flux F_Σ·X_K. Mass, species and energy cross together, side K's, so
+    /// a composition contact at rest stays a step (reports/contact_flux.md). F_Σ has s*'s sign, so X_K is its upwind side.
+    /// [M0-D287] `near` (a face beside a held core, module doc) and converging (u_L > u_R): HLL's flux, (S_R F_L − S_L F_R +
+    /// S_L S_R (U_R − U_L))/(S_R − S_L), its species F_Σ·X of the upwind side.
+    fn hll(l: &Face, r: &Face, dir: usize, near: bool) -> [f64; COMPONENTS] {
         let normal = |p: &Prim| if dir == 0 { p.u } else { p.v };
         let (unl, unr) = (normal(&l.p), normal(&r.p));
         let (cl, cr) = (Self::sound(&l.p), Self::sound(&r.p));
@@ -545,31 +565,50 @@ impl Hydro {
         let s_r = (unl + cl).max(unr + cr);
         let fl = Self::flux(&l.p, l.u[3], dir);
         let fr = Self::flux(&r.p, r.u[3], dir);
-        let mut f = if s_l >= 0.0 {
-            fl
-        } else if s_r <= 0.0 {
-            fr
-        } else {
+        if s_l >= 0.0 {
+            return fl;
+        }
+        if s_r <= 0.0 {
+            return fr;
+        }
+        if near && unl > unr {
             let mut f = [0.0; COMPONENTS];
-            for k in 0..4 {
-                f[k] = (s_r * fl[k] - s_l * fr[k] + s_l * s_r * (r.u[k] - l.u[k])) / (s_r - s_l);
+            for c in 0..4 {
+                f[c] = (s_r * fl[c] - s_l * fr[c] + s_l * s_r * (r.u[c] - l.u[c])) / (s_r - s_l);
             }
-            f
-        };
-        let upwind = if f[0] > 0.0 { &l.p } else { &r.p };
+            let upwind = if f[0] > 0.0 { &l.p } else { &r.p };
+            for s in 0..NS {
+                f[4 + s] = f[0] * upwind.x[s];
+            }
+            return f;
+        }
+        let (ml, mr) = (l.p.sigma * (s_l - unl), r.p.sigma * (s_r - unr));
+        let s_star = (r.p.pi - l.p.pi + ml * unl - mr * unr) / (ml - mr);
+        let (k, fk, sk, un, mk) = if s_star >= 0.0 { (l, fl, s_l, unl, ml) } else { (r, fr, s_r, unr, mr) };
+        let fac = mk / (sk - s_star);
+        let mut star = [0.0; COMPONENTS];
+        star[0] = fac;
+        star[1 + dir] = fac * s_star;
+        star[2 - dir] = fac * if dir == 0 { k.p.v } else { k.p.u };
+        star[3] = fac * (k.u[3] / k.p.sigma + (s_star - un) * (s_star + k.p.pi / mk));
+        let mut f = [0.0; COMPONENTS];
+        for c in 0..4 {
+            f[c] = fk[c] + sk * (star[c] - k.u[c]);
+        }
         for s in 0..NS {
-            f[4 + s] = f[0] * upwind.x[s];
+            f[4 + s] = f[0] * k.p.x[s];
         }
         f
     }
 
-    /// The flux through a held cell's wall (§2.3.4 [M0-TG2]): HLL between the free cell's predicted face `face` and its
-    /// mirror, the mass, energy and species fluxes set to exactly 0; `low` when the free cell is on the face's low side.
+    /// The flux through a held cell's wall (§2.3.4 [M0-TG2]): the face flux between the free cell's predicted face `face`
+    /// and its mirror, the mass, energy and species fluxes set to exactly 0; `low` when the free cell is on the face's low
+    /// side. Against the mirror HLLC's s* is 0, so its normal-momentum flux is HLL's Π + Σu_n² + S·Σu_n [M0-D285].
     fn held_wall(face: &Face, dir: usize, low: bool) -> [f64; COMPONENTS] {
         let mut mirror = *face;
         mirror.p = mirror.p.mirrored(dir);
         mirror.u[1 + dir] = -mirror.u[1 + dir];
-        let mut f = if low { Self::hll(face, &mirror, dir) } else { Self::hll(&mirror, face, dir) };
+        let mut f = if low { Self::hll(face, &mirror, dir, false) } else { Self::hll(&mirror, face, dir, false) };
         f[0] = 0.0;
         f[3] = 0.0;
         for fk in f.iter_mut().skip(4) {
@@ -587,16 +626,16 @@ impl Hydro {
     }
 
     /// The flux through the boundary face on `side` ([`SIDES`]' order) of an edge cell whose own predicted face there is
-    /// `own` (§2.8). Bounce: the wall. Leave: HLL between `own` and the facing predicted face of the ghost beyond it
-    /// (`ghost` computes its four), clamped to outflow — a face whose mass flux points into the world is a wall, so inflow
-    /// is exactly 0 and nothing else enters with it.
+    /// `own` (§2.8). Bounce: the wall. Leave: the face flux between `own` and the facing predicted face of the ghost
+    /// beyond it (`ghost` computes its four), clamped to outflow — a face whose mass flux points into the world is a wall,
+    /// so inflow is exactly 0 and nothing else enters with it.
     fn boundary(&self, side: usize, own: &Face, ghost: impl FnOnce() -> [Face; 4]) -> [f64; COMPONENTS] {
         let (dir, high) = (side / 2, side % 2 == 1);
         if self.edge == Edge::Bounce {
             return Self::wall(own, dir);
         }
         let g = ghost();
-        let f = if high { Self::hll(own, &g[side - 1], dir) } else { Self::hll(&g[side + 1], own, dir) };
+        let f = if high { Self::hll(own, &g[side - 1], dir, false) } else { Self::hll(&g[side + 1], own, dir, false) };
         let inflow = if high { f[0] < 0.0 } else { f[0] > 0.0 };
         if inflow {
             Self::wall(own, dir)
@@ -787,6 +826,15 @@ impl Hydro {
             };
             self.boundary(side, own, || self.predicted(&grid, pw, ghost, half, accel(ghost), [false; 4]).0)
         };
+        // [M0-D287] A free cell with a held face-neighbour: a face either of whose cells is one is beside the held core
+        // (module doc) — HLL when it converges, a cost's rest shared by Σ.
+        let beside: Vec<bool> = (0..n)
+            .map(|i| {
+                let (x, y) = (i % w, i / w);
+                !is_held(i)
+                    && ((x > 0 && is_held(i - 1)) || (x + 1 < w && is_held(i + 1)) || (y > 0 && is_held(i - w)) || (y + 1 < h && is_held(i + w)))
+            })
+            .collect();
         let mut fx = vec![[0.0; COMPONENTS]; (w + 1) * h];
         for y in 0..h {
             for i in 0..=w {
@@ -795,7 +843,7 @@ impl Hydro {
                 } else if i == w {
                     boundary(1, &faces[y * w + w - 1][1], at(w - 1, y))
                 } else {
-                    Self::hll(&faces[y * w + i - 1][1], &faces[y * w + i][0], 0)
+                    Self::hll(&faces[y * w + i - 1][1], &faces[y * w + i][0], 0, beside[y * w + i - 1] || beside[y * w + i])
                 };
             }
         }
@@ -807,7 +855,7 @@ impl Hydro {
                 } else if j == h {
                     boundary(3, &faces[(h - 1) * w + x][3], at(x, h - 1))
                 } else {
-                    Self::hll(&faces[(j - 1) * w + x][3], &faces[j * w + x][2], 1)
+                    Self::hll(&faces[(j - 1) * w + x][3], &faces[j * w + x][2], 1, beside[(j - 1) * w + x] || beside[j * w + x])
                 };
             }
         }
@@ -897,6 +945,20 @@ impl Hydro {
         let mut densest: Option<(f64, usize)> = None;
 
         // The update, in place; a cell with no gas around it stays empty.
+        // [M0-D286] Each cell's heat above its floor at the step's start, A = Σ(ε_th − T_floor/μ) ≥ 0: what a face's cost
+        // left after the relative motion is shared by (`face_work`).
+        let heat: Vec<f64> = (0..n)
+            .map(|i| {
+                let sigma = st.get(0, i);
+                if sigma < self.sigma_vac {
+                    return 0.0;
+                }
+                let x: [f64; NS] = std::array::from_fn(|s| st.get(4 + s, i));
+                let (inv_mu, y_e) = self.thermo(&x);
+                let th = self.eos.thermal(st.get(3, i), sigma, [st.get(1, i), st.get(2, i)], y_e, Self::x_n(&x), 1.0 / inv_mu);
+                (sigma * (th.eps_th - th.floor_added / sigma - self.eos.t_floor() * inv_mu)).max(0.0)
+            })
+            .collect();
         let mut next = st.clone();
         for y in 0..h {
             for x in 0..w {
@@ -949,18 +1011,21 @@ impl Hydro {
                     let (pl, ml) = if x > 0 { next(x - 1, y) } else { (p, m) };
                     let (pd, md) = if y + 1 < h { next(x, y + 1) } else { (p, m) };
                     let (pu, mu) = if y > 0 { next(x, y - 1) } else { (p, m) };
-                    let work = |still: bool, q: f64, sl: f64, sh: f64, ql: f64, qh: f64, d: f64| {
+                    let work = |still: bool, q: f64, sl: f64, sh: f64, ql: f64, qh: f64, d: f64, lo: usize, hi: usize| {
                         if still {
                             [0.0; 3]
                         } else {
-                            face_work(q, sl, sh, ql, qh, d, dt)
+                            face_work(q, sl, sh, ql, qh, d, dt, heat[lo], heat[hi], beside[lo] || beside[hi])
                         }
                     };
                     let (kr, kl, kd, ku) = (y * (w + 1) + x + 1, y * (w + 1) + x, (y + 1) * w + x, y * w + x);
-                    let r = work(still_x[kr], fx[kr][0], m[0], mr[0], m[1], mr[1], p - pr);
-                    let l = work(still_x[kl], fx[kl][0], ml[0], m[0], ml[1], m[1], pl - p);
-                    let dn = work(still_y[kd], fy[kd][0], m[0], md[0], m[2], md[2], p - pd);
-                    let up = work(still_y[ku], fy[ku][0], mu[0], m[0], mu[2], m[2], pu - p);
+                    // A face on the world's edge does no work (its φ difference is 0): the cell stands in for its ghost.
+                    let (ir, il) = (if x + 1 < w { i + 1 } else { i }, if x > 0 { i - 1 } else { i });
+                    let (id, iu) = (if y + 1 < h { i + w } else { i }, if y > 0 { i - w } else { i });
+                    let r = work(still_x[kr], fx[kr][0], m[0], mr[0], m[1], mr[1], p - pr, i, ir);
+                    let l = work(still_x[kl], fx[kl][0], ml[0], m[0], ml[1], m[1], pl - p, il, i);
+                    let dn = work(still_y[kd], fy[kd][0], m[0], md[0], m[2], md[2], p - pd, i, id);
+                    let up = work(still_y[ku], fy[ku][0], mu[0], m[0], mu[2], m[2], pu - p, iu, i);
                     kick[0] += r[0] - l[0];
                     kick[1] += dn[0] - up[0];
                     if held_here {
@@ -1079,8 +1144,12 @@ impl Hydro {
 /// `q` the face's mass flux along +x or +y, `sl`, `sh` the two cells' half-step Σ, `pl`, `ph` their half-step momenta on
 /// that axis, `d` = φ_low − φ_high. Returns [the impulse δ to the low cell (the high cell takes −δ), the low cell's energy,
 /// the high cell's]. The impulse is the smaller root of ½(1/Σ_l + 1/Σ_h)δ² + Δu·δ + c = 0, in the form without
-/// cancellation.
-fn face_work(q: f64, sl: f64, sh: f64, pl: f64, ph: f64, d: f64, dt: f64) -> [f64; 3] {
+/// cancellation. `al`, `ah` the two cells' heat above their floors at the step's start: a cost's rest is shared by them,
+/// by Σ when both are 0 (§0.5 [M0-D286]); a gain by Σ. [M0-D296] On a face `near` a held core a cost's rest is shared by
+/// Σ with each cell paying at most its heat plus its own claim ½Δt·p·d > 0 on the face, the overflow to the other, and
+/// what neither can pay by Σ (§0.5 [M0-D296]).
+#[allow(clippy::too_many_arguments)]
+fn face_work(q: f64, sl: f64, sh: f64, pl: f64, ph: f64, d: f64, dt: f64, al: f64, ah: f64, near: bool) -> [f64; 3] {
     let (a, b) = (sl.max(0.0), sh.max(0.0));
     let w = if a + b > 0.0 { a / (a + b) } else { 0.5 };
     let extra = dt * (q - 0.5 * (pl + ph)) * d;
@@ -1098,5 +1167,125 @@ fn face_work(q: f64, sl: f64, sh: f64, pl: f64, ph: f64, d: f64, dt: f64) -> [f6
         }
     }
     let rest = extra + c;
-    [kick, 0.5 * dt * pl * d + w * rest + el, 0.5 * dt * ph * d + (1.0 - w) * rest + eh]
+    let (own_l, own_h) = (0.5 * dt * pl * d, 0.5 * dt * ph * d);
+    let [rl, rh] = if rest < 0.0 && near {
+        // [M0-D296] Beside a held core: by Σ, each cell at most its heat and what its own momentum claimed on this face,
+        // the overflow to the other; what neither can pay, past both, by Σ (§0.5 [M0-D296]).
+        let (cost, kl, kh) = (-rest, al + own_l.max(0.0), ah + own_h.max(0.0));
+        let pay = if cost <= kl + kh { (w * cost).min(kl).max(cost - kh) } else { kl + w * (cost - kl - kh) };
+        [-pay, pay - cost]
+    } else {
+        let w = if rest < 0.0 && al + ah > 0.0 { al / (al + ah) } else { w };
+        [w * rest, (1.0 - w) * rest]
+    };
+    [kick, own_l + rl + el, own_h + rh + eh]
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{face_work, Face, Hydro, Prim, COMPONENTS, NS};
+
+    // A face whose mass flux lifts mass from the low cell (dense, deeper) into the high cell: q > 0, d = φ_low − φ_high
+    // < 0, both at rest, so D = Δt·q·d is a cost no relative motion pays (§0.5 [M0-D286]).
+    const LIFT: (f64, f64, f64, f64, f64, f64, f64) = (2.0, 500.0, 1.0, 0.0, 0.0, -3.0, 0.01);
+
+    #[test]
+    fn a_cost_beside_a_cold_cell_is_paid_by_its_hot_neighbour() {
+        let (q, sl, sh, pl, ph, d, dt) = LIFT;
+        let [kick, el, eh] = face_work(q, sl, sh, pl, ph, d, dt, 0.0, 40.0, false);
+        assert_eq!(kick, 0.0);
+        assert_eq!(el, 0.0, "the cold dense cell (no heat above its floor) paid {el}");
+        assert!((eh - dt * q * d).abs() <= 1e-15, "the hot cell paid {eh}, the cost is {}", dt * q * d);
+    }
+
+    #[test]
+    fn a_cost_is_shared_by_heat_and_by_mass_when_neither_has_any() {
+        let (q, sl, sh, pl, ph, d, dt) = LIFT;
+        let cost = dt * q * d;
+        let [_, el, eh] = face_work(q, sl, sh, pl, ph, d, dt, 30.0, 10.0, false);
+        assert!((el - 0.75 * cost).abs() <= 1e-15 && (eh - 0.25 * cost).abs() <= 1e-15, "by heat: {el}, {eh}");
+        let [_, el, eh] = face_work(q, sl, sh, pl, ph, d, dt, 0.0, 0.0, false);
+        let w = sl / (sl + sh);
+        assert!((el - w * cost).abs() <= 1e-15 && (eh - (1.0 - w) * cost).abs() <= 1e-15, "by Σ: {el}, {eh}");
+    }
+
+    #[test]
+    fn a_gain_is_shared_by_mass_whatever_the_heat() {
+        let (q, sl, sh, pl, ph, d, dt) = LIFT;
+        let [_, el, eh] = face_work(-q, sl, sh, pl, ph, d, dt, 0.0, 40.0, false);
+        let (gain, w) = (-dt * q * d, sl / (sl + sh));
+        assert!(gain > 0.0);
+        assert!((el - w * gain).abs() <= 1e-12 && (eh - (1.0 - w) * gain).abs() <= 1e-12, "a gain by Σ: {el}, {eh}");
+    }
+
+    #[test]
+    fn the_wedged_cold_cell_beside_a_held_core_keeps_its_heat() {
+        // §0.5 [M0-D296], M0-D292's measured face (logs/M0-D292.log, 26,432 + 24, the −x face of the centre's (−1,−1)): the
+        // infalling neighbour (Σ 206.7, p +2,091, A 2.956 × 10⁴) beside the cold iron cell the sticky walls hold at rest
+        // (Σ 684.2, p 30.6, A 0), φ falling 1,912 across, q 111.2. The relative motion pays what it can; of the rest the
+        // wedged cell pays back its own claim ½Δt·p·Δφ and no more — its energy moves by the relative motion's part alone —
+        // and its neighbour the remainder (by Σ, [M0-D287], the wedged cell paid 0.77 of the rest and sat at T_floor).
+        let (q, sl, sh, pl, ph, d, dt) = (111.2, 206.7, 684.2, 2091.0, 30.59, 1912.0, 0.004593);
+        let [kick, el, eh] = face_work(q, sl, sh, pl, ph, d, dt, 2.956e4, 0.0, true);
+        let extra = dt * (q - 0.5 * (pl + ph)) * d;
+        let (ul, uh) = (pl / sl, ph / sh);
+        let (kin_l, kin_h) = (ul * kick + 0.5 * kick * kick / sl, -uh * kick + 0.5 * kick * kick / sh);
+        let rest = extra - (kin_l + kin_h);
+        assert!(extra < -8000.0 && rest < -1000.0, "the face: extra {extra}, the rest past the relative motion {rest}");
+        assert!((eh - kin_h).abs() <= 1e-9 * (0.5 * dt * ph * d), "the wedged cell's energy moved {} past its kinetic part {kin_h}", eh - kin_h);
+        let work = dt * q * d;
+        assert!((el + eh - work).abs() <= 1e-9 * extra.abs(), "summed {} against the mass flux's work {work}", el + eh);
+    }
+
+    #[test]
+    fn a_cost_beside_a_held_core_is_shared_by_mass_within_each_cells_heat() {
+        // §0.5 [M0-D296], LIFT (at rest: no claims, so a cell's cap is its heat; the cost 0.06, w = 500/501): heats that
+        // cover the Σ shares → by Σ; the dense cell's heat under its Σ share → it pays its heat, the thin cell the rest;
+        // past both heats → each its heat, the rest by Σ; no heat → by Σ. Summed, exactly the cost.
+        let (q, sl, sh, pl, ph, d, dt) = LIFT;
+        let (cost, w) = (-(dt * q * d), sl / (sl + sh));
+        let cases = [
+            ((1.0, 1.0), w * cost),
+            ((0.01, 1.0), 0.01),
+            ((0.01, 0.005), 0.01 + w * (cost - 0.015)),
+            ((0.0, 0.0), w * cost),
+        ];
+        for ((al, ah), pay) in cases {
+            let [_, el, eh] = face_work(q, sl, sh, pl, ph, d, dt, al, ah, true);
+            assert!((el + pay).abs() <= 1e-15, "heats ({al}, {ah}): the low cell paid {} against {pay}", -el);
+            assert!((el + eh + cost).abs() <= 1e-15, "heats ({al}, {ah}): summed {} against the cost {cost}", -(el + eh));
+        }
+    }
+
+    /// A predicted face of one species at Σ `sigma`, normal velocity `un` along x, pressure `pi`.
+    fn face(sigma: f64, un: f64, pi: f64) -> Face {
+        let mut x = [0.0; NS];
+        x[0] = 1.0;
+        let mut u = [0.0; COMPONENTS];
+        u[0] = sigma;
+        u[1] = sigma * un;
+        u[3] = pi + 0.5 * sigma * un * un;
+        u[4] = sigma;
+        Face { u, p: Prim { sigma, u: un, v: 0.0, pi, x } }
+    }
+
+    #[test]
+    fn a_converging_face_beside_a_held_core_takes_hll_and_any_other_hllc() {
+        // §2.3.4 [M0-D287]: a density step closing at ±0.1 under one pressure. Beside the core, HLL's flux and its
+        // diffusive mass flux; elsewhere, HLLC's; opening, HLLC's beside the core too.
+        let (l, r) = (face(2.0, 0.1, 1.0), face(1.0, -0.1, 1.0));
+        let (cl, cr) = (Hydro::sound(&l.p), Hydro::sound(&r.p));
+        let (s_l, s_r) = ((0.1 - cl).min(-0.1 - cr), (0.1 + cl).max(-0.1 + cr));
+        let (fl, fr) = (Hydro::flux(&l.p, l.u[3], 0), Hydro::flux(&r.p, r.u[3], 0));
+        let hll = |k: usize| (s_r * fl[k] - s_l * fr[k] + s_l * s_r * (r.u[k] - l.u[k])) / (s_r - s_l);
+        let near = Hydro::hll(&l, &r, 0, true);
+        for k in 0..4 {
+            assert!((near[k] - hll(k)).abs() <= 1e-14, "beside the core, component {k}: {} against HLL's {}", near[k], hll(k));
+        }
+        assert_eq!(near[4], near[0], "the species flux F_Σ·X of the upwind side");
+        let away = Hydro::hll(&l, &r, 0, false);
+        assert!((away[0] - near[0]).abs() > 1e-3, "away from the core HLLC's mass flux {} against HLL's {}", away[0], near[0]);
+        let (l, r) = (face(2.0, -0.1, 1.0), face(1.0, 0.1, 1.0));
+        assert_eq!(Hydro::hll(&l, &r, 0, true), Hydro::hll(&l, &r, 0, false), "an opening face beside the core: HLLC");
+    }
 }

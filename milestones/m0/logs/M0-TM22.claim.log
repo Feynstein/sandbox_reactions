@@ -1,0 +1,7 @@
+plan_lint  GO (already GO on these bytes at 2026-12-21T16:25:01-05:00 by M0-TM22, fingerprint 23e578e7c609 — not re-run)
+logs: milestones/m0/logs/M0-TM22.<scope>.log · record: loop_times.jsonl · tree b98a8466a98e+92c7d786f6f8
+anchor: 0 path×scope entries moved by this run
+anchor: 493 paths checked · 607 skipped (4 classes) · 2 never checked · 58 stale · 1 unclassified · 0 owed · 553 covered of 1161 visible
+uncommitted: 79 path(s) not committed (41 changed, 38 untracked)
+verify: 1118 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 12 arms owed · 1 not re-run · 0 NOT RUN · 0 not impacted · 0.12 s + loop 0.34 s · mode claim · jobs 8 · box laserax-ai · python 3.12.3 · load 5.85->6.02 · base: M0-TM22's start 2026-12-21T16:03:14-05:00
+=== GO ===

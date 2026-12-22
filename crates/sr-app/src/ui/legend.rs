@@ -14,6 +14,7 @@ use sr_physics::registry::Elements;
 
 use crate::format;
 use crate::strings;
+use crate::ui::remnant::{self, Hole};
 use crate::ui::right::Cell;
 
 /// The strip's height, its gap under the world, the bar's height, a tick mark's length and the hint line's height, logical px (§4.11;
@@ -237,7 +238,19 @@ fn spaced(at: Vec<(f64, String)>, width: f32, text_width: &dyn Fn(&str) -> f32) 
         .collect()
 }
 
-/// The legend of `view` under `display` for a bar `width` px wide. `cursor` is the inspector's reading of the hovered cell.
+/// The reading the legend's cursor mark shows for the hovered cell `hover` (`legend.cursor`, §4.2): none off the world, none where
+/// the inspector names a black hole — a cell within a sink's accretion radius, `holes` the frame's sinks the inspector reads
+/// (§4.6, §0.5 [M0-D267], [M0-D278]) —, else `reading`, the inspector's last reply.
+pub fn cursor_reading<'a>(holes: &[Hole], hover: Option<[u32; 2]>, reading: Option<&'a Cell>) -> Option<&'a Cell> {
+    let cell = hover?;
+    if remnant::hole_at(holes, cell).is_some() {
+        return None;
+    }
+    reading
+}
+
+/// The legend of `view` under `display` for a bar `width` px wide. `cursor` is the inspector's reading of the hovered cell, as
+/// [`cursor_reading`] hands it.
 pub fn legend(
     view: View,
     display: &Display,
@@ -520,6 +533,37 @@ mod legend_tests {
         }
         let cell = gas(1e6, 1.0);
         assert_eq!(legend(View::Element, &d, &elements(), Some(&cell), Vec::new(), 1200.0, &width).cursor, None);
+    }
+
+    /// §0.5 [M0-D278] — where the inspector names the black hole (a cell whose centre is within a sink's accretion radius,
+    /// [M0-D267]) the legend shows no cursor mark, whatever the cell's gas reads (walk 4's Giant, TW4-W18: «Cursor: 12,400–22,100 K»
+    /// beside «Black hole · 13.8 Suns»); one cell past the radius, the mark as before; off the world, none.
+    #[test]
+    fn no_cursor_mark_where_the_inspector_reads_the_black_hole() {
+        let d = Display::default();
+        let hole = Hole { centre: [26.5, 4.5], radius: 2.0, mass_suns: 13.8 };
+        let holes = [hole];
+        let hot = gas(1.5e4, 1.0);
+        let mark = |cell: [u32; 2], view: View| {
+            let reading = cursor_reading(&holes, Some(cell), Some(&hot));
+            legend(view, &d, &elements(), reading, Vec::new(), 1200.0, &width).cursor
+        };
+        for view in [View::Glow, View::Heat, View::Density] {
+            // The sink's own cell, one at exactly 2 cells, one at √2: the inspector's hole, so no mark.
+            for cell in [[26, 4], [24, 4], [26, 6], [25, 3]] {
+                assert_eq!(remnant::hole_at(&holes, cell), Some(&hole), "{cell:?}: the inspector reads the hole");
+                assert_eq!(mark(cell, view), None, "{view:?} {cell:?}: a cursor mark inside the hole");
+            }
+            // One cell past the radius (3 cells, √5): the gas's own mark.
+            for cell in [[23, 4], [24, 3], [26, 7]] {
+                assert_eq!(remnant::hole_at(&holes, cell), None, "{cell:?}: outside the hole");
+                assert!(mark(cell, view).is_some(), "{view:?} {cell:?}: no cursor mark one cell outside the hole");
+            }
+        }
+        assert_eq!(mark([24, 3], View::Heat).unwrap().label, "Cursor: 15,000 K");
+        // No sink: every cell reads its gas; off the world nothing, whatever was read last.
+        assert_eq!(cursor_reading(&[], Some([26, 4]), Some(&hot)), Some(&hot));
+        assert_eq!(cursor_reading(&holes, None, Some(&hot)), None);
     }
 
     /// The Glow bar by the formula written out directly — the exact dimming and the blackbody itself, not their lookup tables.

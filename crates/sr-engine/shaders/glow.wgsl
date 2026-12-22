@@ -7,7 +7,9 @@
 //   glow_blur_h/v   a separable 9-tap Gaussian (σ = SIGMA half-resolution texels, taps −4…4, the weights normalised to sum 1,
 //                   zero outside the image);
 //   glow_composite  the blurred bright pass upsampled bilinearly (the sampler's clamp at the edges) and added at INTENSITY to
-//                   the cell image, clamped to 1.
+//                   the cell image, clamped to 1; then the supernova's light ring (§1.11 [M0-D290]): white light
+//                   ring.peak · exp(−(d − ring.radius)² / 2 ring.width²) added to each channel, d the cell's centre's distance in
+//                   cells from ring.centre, clamped to 1 — skipped while ring.peak is 0 (none set: the glow byte for byte).
 // The half-resolution textures are RGBA16F: a lone cell's halo is under one level of the 8-bit image and must not be rounded
 // away before the sum. render.rs `Renderer::render` runs the passes for the Glow view only.
 
@@ -20,6 +22,18 @@ const RADIUS: i32 = 4;
 @group(0) @binding(1) var half_in: texture_2d<f32>;
 @group(0) @binding(2) var half_out: texture_storage_2d<rgba16float, write>;
 @group(0) @binding(3) var full_out: texture_storage_2d<rgba8unorm, write>;
+
+// The light ring (render.rs `ring_words`): centre (cells), radius (cells), width (σ, cells), peak; three words of padding.
+struct RingU {
+    centre: vec2<f32>,
+    radius: f32,
+    width: f32,
+    peak: f32,
+    pad0: f32,
+    pad1: f32,
+    pad2: f32,
+}
+@group(0) @binding(4) var<uniform> ring: RingU;
 
 fn brightest(rgb: vec3<f32>) -> f32 {
     return max(rgb.r, max(rgb.g, rgb.b));
@@ -104,5 +118,10 @@ fn glow_composite(@builtin(global_invocation_id) id: vec3<u32>) {
     let bottom = mix(halo_texel(i0 + vec2<i32>(0, 1)), halo_texel(i0 + vec2<i32>(1, 1)), t.x);
     let halo = mix(top, bottom, t.y);
     let base = textureLoad(full_in, p, 0).rgb;
-    textureStore(full_out, p, vec4<f32>(clamp(base + INTENSITY * halo, vec3<f32>(0.0), vec3<f32>(1.0)), 1.0));
+    var rgb = clamp(base + INTENSITY * halo, vec3<f32>(0.0), vec3<f32>(1.0));
+    if (ring.peak > 0.0) {
+        let d = length(vec2<f32>(p) + vec2<f32>(0.5) - ring.centre) - ring.radius;
+        rgb = clamp(rgb + vec3<f32>(ring.peak * exp(-d * d / (2.0 * ring.width * ring.width))), vec3<f32>(0.0), vec3<f32>(1.0));
+    }
+    textureStore(full_out, p, vec4<f32>(rgb, 1.0));
 }

@@ -1,0 +1,12 @@
+--- a/crates/sr-app/src/ui/left.rs
++++ b/crates/sr-app/src/ui/left.rs
+@@ -572,7 +572,8 @@
+     /// one the cell the press went down on ([`Hold::stroke`]), or `cell` itself where neither is known (the pointer came back
+     /// into the world with the button down) — a still disk, as a tap and a still pointer paint.
+     pub fn stroke_from(&self, cell: [u32; 2]) -> [u32; 2] {
+-        self.cell.unwrap_or(cell)
++        // Planted: every frame from its own cell — one disk a frame at the pointer, a fast stroke in beads (M0-D277's plant).
++        cell
+     }
+ 
+     /// The engine took this frame's edit on `cell`: the next frame sweeps from it. A refused edit leaves the last cell, so the

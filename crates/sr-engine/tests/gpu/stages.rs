@@ -34,7 +34,7 @@ const fn opt(id: &'static str) -> Member {
     (id, false)
 }
 
-/// §5.2 G-STAGES' sun row (§0.5 [M0-T103]).
+/// §5.2 G-STAGES' sun row (§0.5 [M0-T103]; he_shell parenthesised by [M0-D297]).
 const SUN: &[Slot] = &[
     &[opt("cloud")],
     &[opt("collapsing")],
@@ -42,7 +42,7 @@ const SUN: &[Slot] = &[
     &[req("main_sequence")],
     &[opt("h_shell")],
     &[req("he_core")],
-    &[req("he_shell")],
+    &[opt("he_shell")],
     &[opt("planetary_nebula")],
     &[req("white_dwarf")],
 ];
@@ -121,6 +121,14 @@ fn matcher_is_graded() {
     // A required stage shown only before its predecessors does not count: white_dwarf first, the sun's row not held.
     let early = ["white_dwarf", "main_sequence", "he_core", "he_shell"];
     assert!(holds(SUN, &early).is_err(), "the sun row accepted white_dwarf shown before the rest");
+    // The Sun-like's own list since M0-D285, no he_shell (§0.5 [M0-D297]): held, and still refused without either stage it must show.
+    let life = ["collapsing", "main_sequence", "he_core", "o_burn", "si_burn", "iron_core", "white_dwarf"];
+    assert!(holds(SUN, &life).is_ok(), "the sun row refused the life without he_shell");
+    for gone in ["he_core", "white_dwarf"] {
+        let without: Vec<&str> = life.iter().copied().filter(|s| *s != gone).collect();
+        let err = holds(SUN, &without).expect_err(&format!("the sun row accepted the life with {gone} missing"));
+        assert!(err.starts_with(gone), "the life without {gone} refused for {err}");
+    }
 }
 
 /// What a life showed: the displayed stages with the step each first showed at (a change only), the frames whose displayed

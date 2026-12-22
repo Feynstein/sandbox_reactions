@@ -23,8 +23,8 @@ A launcher reads `launch.py start`'s exit status (M0-D129). On a failed start it
 are NOT RUN on win-laptop yet (R15).
 
 ## The binary `sandbox-reactions` (§3.3)
-`sandbox-reactions --help` prints the usage line. What exists today (M0-T4–M0-T8); the rest of §3.3's flags arrive with the
-block that builds their feature and are refused with exit 4 until then:
+`sandbox-reactions --help` prints the usage line. Every flag of §3.3 is built (M0-T4–M0-T95, M0-T109); an unknown one is
+refused with exit 4:
 - **Desktop** (no subcommand): `[--adapter S] [--status-port P] [--offscreen-window] [--capture SCRIPT --out DIR]`.
   - `--status-port` serves `GET /status` on 127.0.0.1 only (§3.4); off without the flag, never in the web build.
   - `--offscreen-window` places the window outside every monitor, never activated, out of the taskbar (§3.3 [M0-TJ3]).
@@ -34,7 +34,7 @@ block that builds their feature and are refused with exit 4 until then:
     step's last frame drew it>` (M0-T84).
 - **Headless**: `headless --scene <scenes/FILE.json | preset:<sun|massive|giant>> --steps N [--world WxH]
   [--edge leave|bounce] [--max-steps N] [--out DIR] [--timing] [--dump-every N] [--load-dump FILE [--continue]]
-  [--adapter S | --cpu-reference]` — the
+  [--until COND] [--edits FILE] [--frames-every N [--view V]] [--adapter S | --cpu-reference]` — the
   same step with no surface and no display (§6.3); `DIR/summary.json` per §2.12.2 and, with `--out`, the final state dump
   `DIR/dumps/s_<step>.bin` (§2.12.3; `--dump-every` adds one at every step index N divides, counted from the scene;
   `--load-dump` starts from a dump, M0-T26, the observers starting over). Beside each dump of a GPU run sits its observers'
@@ -46,9 +46,10 @@ block that builds their feature and are refused with exit 4 until then:
   `gravity` P2, `hydro` P4, `heat` P5, `reactions` P6, `sinks` P3 and `neutrinos` P7 — P7 only with `reactions` on, S_ν being
   P6's (M0-D47); `--timing` lists the passes built. `--cpu-reference` (M0-T37) runs the CPU f64 twin from the same scene instead of
   the GPU — worlds up to 128 × 128 (exit 4 above), the same summary.json and dumps (the box record the whole world's);
-  `--adapter`, `--timing` and `--load-dump` are the GPU's and refused with it. stdout: first line `SR-ADAPTER …`, last `SR-HEADLESS DONE …`; errors `SR-ERROR`,
-  warnings `SR-WARN`. Exit codes: §3.3. The file formats: `docs/agent/architecture.md` § The files. sr-app's usage line
-  (`--help`) lists these flags (M0-T37).
+  `--adapter`, `--timing`, `--load-dump`, `--until`, `--edits` and `--frames-every` are the GPU's and refused with it. stdout: first line `SR-ADAPTER …`, last `SR-HEADLESS DONE …`; errors `SR-ERROR`,
+  warnings `SR-WARN`. `--until` stops at a condition, `--edits` applies §2.12.5's edits file, `--frames-every` writes a PNG of `--view`
+  (Glow) into `DIR/frames` at every step N divides. Exit codes: §3.3. The file formats: `docs/agent/architecture.md` § The files. sr-app's usage line
+  (`--help`) lists these flags but `--until`, `--frames-every` and `--view`.
 - **`calibrate`** (M0-T66b–M0-T70): `calibrate --out FILE [--adapter S] [--only a,b] [--max-steps N] [--bracket LO,HI] [--resume DIR] [--progress-every N] [--checkpoint-every M]` —
   § Calibrating below. (sr-app's usage line lists `--only`, `--resume`, `--progress-every` and `--checkpoint-every`; `--max-steps` and `--bracket` are refused with exit 4 where they
   do not apply.)
@@ -60,7 +61,6 @@ block that builds their feature and are refused with exit 4 until then:
   Writes `DIR/bench.json` (§3.3's keys: frame_ms p50/p95/max, steps_per_frame, `off_cap`, `f_target_switches`, `life_wall_s`,
   `until`) and ends with `SR-BENCH DONE frames=… sim_time=… life_wall_s=… until=<met|unmet|none>`. What it measures and what is
   graded: `docs/agent/time_control.md` § The bench and the frame budget.
-- Later blocks add the headless run's `--until`, `--frames-every`, `--edits` (§3.3).
 
 ## The window (§4.1–§4.3, §4.10, §1.11; `crates/sr-app/src/desktop.rs`, `ui/`)
 What the window holds (M0-T84–M0-T93b, M0-T126–M0-T129, M0-D119–M0-D123): the top bar, the world, the banner and the status bar here; the left
@@ -71,9 +71,9 @@ and right panels, the legend and the zoom in § Tools and presets below. Sizes a
   drawn egui's light fills under the light text, the bar's buttons blank). No other file writes a colour literal; graded by
   `ui_theme`, the pixels on screen NOT PROVEN.
 - **Layout**, top to bottom: the **top bar** (44 px, `bg.panel` with `border.panel`), the **world** (the centre between the left and the right panel, `bg.space`; the legend and the place hint under it),
-  the **status bar** (24 px) carrying `status.line` live at §4.11's small 12 px (`STATUS_FONT`; egui's body text is 13, M0-D123). The world is a 600 × 400 cell image drawn at the integer scale
+  the **status bar** (24 px) carrying `status.line` live at §4.11's small 12 px (`STATUS_FONT`; egui's body text is 13, M0-D123). The world is an 800 × 800 cell image drawn at the integer scale
   s = max(1, ⌊min(w/W, h/H)⌋) physical px, centred with its corner on a pixel and nearest filtering (§1.11), so every cell shows
-  whole; a new world is empty (`bg.space` exactly, pinned by the `desktop` scope's `world` case). The banner sits over the world's
+  whole, a 1 px `border.panel` line outside the cells at its edges (§0.5 [M0-D251]); a new world is empty (`bg.space` exactly, pinned by the `desktop` scope's `world` case). The banner sits over the world's
   top centre (`banner.bg` / `banner.text`, 20 px) — `docs/agent/time_control.md` § The frame loop in the app — and shows, in the same slot,
   the slow-down's banner or, when an ignition has none, the ignition notice for 5 s (below). From core collapse on the remnant is ringed over the world
   (§ Tools and presets, The star readout).
@@ -84,14 +84,14 @@ and right panels, the legend and the zoom in § Tools and presets below. Sizes a
   Every text is a `strings.rs` key (byte-exact, §4.3). The bar is **drawn from a view model**: `ui/topbar.rs`'s `view(&TimeControl,
   &WorldBar)` computes it, `desktop.rs` only draws it and hands back `Command`s; `Command::apply` does the clock's part and
   `WorldBar::apply` the world's, returning an `Effect` (`Edge` → `Step::set_edge_mode` at once, in any state; `Clear` → an engine
-  `Edit::Clear` queued for the next step's P0). That is what the `ui_topbar` and `ui_world` scopes grade without a window.
+  `Edit::Clear` queued for the next step's P0, or, paused, for the next frame with no step). That is what the `ui_topbar` and `ui_world` scopes grade without a window.
   **Nothing in the bar moves when the clock changes** (the lead at M0-V12: «I dont like when an interaction in a bar moves the whole
   bar»): the Pause/Play button is as wide as the wider of `time.pause` and `time.play` (plus the button padding), and the speed readout
   sits in a slot as wide as its longest usual text — a capped ×1000 or Max's six-digit speed — so a pause, a rung or the cap resizes
   nothing after them. The widths are measured at the bar's 14 px text in `draw_top_bar`; the view model carries the paused state, and
   `ui_topbar` pins that and the single width.
 - **Clear world** opens an `egui::Modal` (`world.clear_confirm`, `world.clear_yes`, `world.clear_no`); a Clear is queued by yes
-  alone, once. It lands at the next step's P0, so **paused, the old star stays on screen until a step runs**. The rung, the
+  alone, once. Running, it lands at the next step's P0; paused, in the next frame with no step (§0.5 [M0-D255]). The rung, the
   slow-down and the edge mode are kept; the observers (`Watch`) and the banner's feed start over.
 - **Keys** (§4.10) — what is bound **today** (`ui::topbar::key_command`); a key with Ctrl, Alt or Command held is not the
   bar's, and none is while a text field has the keyboard (`key_commands` takes the presses it maps out of the pass's input, so a
@@ -127,10 +127,11 @@ but for `hover` and `select`.
 - **Tools** (`ui/left.rs`, `Tools`; scope `ui_tools`, M0-T89): Brush, Eraser, Heat, Cool — one selected, the selected one in `accent`. The nine
   paintable elements in the registry's order with their §1.5 swatches, Hydrogen selected at first; neutron matter is never listed and never
   selectable. The brush size slider and `[` `]` (by 2, stopping at both ends); the range and the default are §4.4's. A change of tool keeps the
-  element, the size and the view, and a change of element or view keeps the tool. **A held left button queues one edit per frame**
-  (`left::frame_edit`): the radius and the species of *that* frame, each tool its own engine `Edit`; the brush outline follows the cell under
-  the pointer (`left::outline`). Source read only, not measured: a held brush while paused or at ×0.1–×1 queues at most 8 edits per step (the
-  queue's `QueueFull` is ignored), and M0-D110's one-step-late paint (M0-T89's handoff).
+  element, the size and the view, and a change of element or view keeps the tool. **A held left button queues one edit per drawn frame**
+  (`left::Hold`): the radius and the species of *that* frame, each tool its own engine `Edit`, its strength the frame's share of wall time, so a
+  hold's total follows its duration on any screen (§0.5 [M0-D262]), swept from the cell the press's last edit stood on — from the press cell to
+  the release cell, so a fast stroke leaves no gap (`left::Button`, `Hold::stroke`, [M0-D277], [M0-D293]). The brush outline follows the cell
+  under the pointer (`left::outline`).
 - **Presets** (`Presets`; scope `ui_presets`, M0-T90): three buttons, each with its note (the mass and the ending, `presets.*_note`). A click on a
   button arms it (one armed at a time, the armed one `accent`, the tools untouched); `presets.place_hint` shows while one is armed; **the next
   left click in the world drops it there** through `Sim::place` (the engine's `Edit::drop_preset`), and the click is spent — it reaches the
@@ -154,9 +155,11 @@ but for `hover` and `select`.
 - **The legend** (`ui/legend.rs`; scope `ui_legend`, M0-T128): the active view's title, a 12 px bar and its ticks at every power of ten inside the
   shown range, **placed by log T, never linearly** (a label that would overlap its left neighbour is dropped, its tick kept; the first and last
   labels stay inside the bar), then the marks: S in Glow only (`legend.white`, an `accent` triangle and line) and the hovered cell's value
-  (`legend.cursor`; none over vacuum, off the world or in Element). The Glow bar is the cell image's colour at S, the Heat and Density bars the maps
-  over the range, Element's ten swatches carry their names. A cursor past the shown range stands at the bar's end. Not proven: the drawing (a
-  capture's shot, read by eye, M0-TV3); the marks' labels may overlap when S and the cursor are within a label's width (the cursor's flips left).
+  (`legend.cursor`; none over vacuum, off the world, in a black hole (§0.5 [M0-D278]) or in Element). The marks' labels sit in fixed slots of
+  the title's row and the triangles in their own row, so neither moves a label (`text_places`, §0.5 [M0-D263]). A click or drag on the Glow bar
+  sets S (`glow_pick`). The Glow bar is the cell image's colour at S, the Heat and Density bars the maps
+  over the range, Element's ten swatches carry their names. A cursor past the shown range stands at the bar's end. Not proven by the scope: the
+  drawing (a capture's shot, read by eye; M0-TW's walks).
 - **The zoom** (`ui/zoom.rs`; scope `ui_zoom`, M0-T129): the wheel zooms in and out **about the cell under the cursor** (z from 1 to 8, held at the
   ends), the middle-button drag moves the world with the pointer, clamped so the zoomed image always covers the viewport — the world's place at
   z = 1, which also clips it, so the legend and the hint stay in view (§1.11, §4.2 [M0-D146]) — with nothing to pan at z = 1, **Home** returns to z = 1. One `cell_at` mapping serves every reader of the pointer — the brush, the preset drop, the right click and the
@@ -164,7 +167,7 @@ but for `hover` and `select`.
   pixel at 1, 1.5 and 2 points per pixel. NOT PROVEN by a case: the egui path (wheel events, drag, Home, the painter's clip — no pointer in a capture);
   the ring at z = 8 is `ui_remnant`'s as a view model, its look M0-TV3's on a GPU.
 - **The star readout** (`ui/right.rs`, `Stars`; scope `ui_star`, M0-T92): the selected object's stage (the Supergiant rows at M ≥ M_up), `star.mass`,
-  `star.fate`, or `star.ending` once a remnant holds, `star.remnant` while the star is ringed (below), `star.age`, `star.rate` (**hidden while paused**), `star.surface`, `star.core` (neither for a black hole, §0.5 [M0-D267]); `star.none`
+  `star.fate` (which names the remnant from the supernova on, §0.5 [M0-D253]), or `star.ending` once a remnant holds, `star.remnant` while the star is ringed (below), `star.age`, `star.rate` (**hidden while paused**), `star.surface`, `star.core` (neither for a black hole, §0.5 [M0-D267]); `star.none`
   with no object, `star.select_hint` with several. The app runs its own tracker, stage tracker, age clock and predictor (beside the banner's
   `Watch`, so the GPU scopes stay out of the UI's claim); `banner::Frames` owns `Stars` and restarts it with the world. **The selection is by the
   tracker's id**: the heaviest by default; a right click selects the nearest centre within max(R, 3 cells); a click on empty space keeps the
@@ -176,12 +179,12 @@ but for `hover` and `select`.
   stroke over a 4 px `bg.space` halo, under the banner, and none for a centre the zoomed view does not show (`rings` maps the cell through the
   zoom's `image`). It changes no view's colours — the ejecta that fill the world and saturate Glow white stay as they were. The selected star's
   readout adds `star.remnant` ("Remnant: ringed in the world") under its `star.fate` or `star.ending` line **while it is ringed**. Painted by
-  `desktop.rs` (and `web.rs`, which runs the same `SandboxApp`); the ring on the window is NOT PROVEN (a supernova is not reached by a capture,
-  M0-TV3 and M0-TW look at it).
+  `desktop.rs` (and `web.rs`, which runs the same `SandboxApp`); the ring was seen in the window by M0-TW
+  (`reports/walk1.md`).
 - **The ignition notice** (`ui/banner.rs`, `Feed::notice`; scope `ui_banner`, §0.5 [M0-D139]): a star lighting that the slow-down's banner does not
   name — the slow-down box cleared, or the rung already at ×1 or slower — shows `banner.ignition_notice` ("Hydrogen ignition — the cloud has become
   a star") in the banner's slot and tokens for 5 s of wall time (`NOTICE_SECONDS`). Ignition only; it never changes the rung; the slow-down's banner
-  takes the slot over it; a Clear ends it. `docs/agent/time_control.md` § The frame loop in the app. NOT PROVEN on screen (M0-TW).
+  takes the slot over it; a Clear ends it. `docs/agent/time_control.md` § The frame loop in the app. Seen in the window by M0-TW (walk 1, TW-W23).
 - **The cell inspector** (`right::Reader`, `Asker`; scope `ui_inspect`, M0-T93b; the engine's side `Inspector::inspect`/`poll`, scope `state`,
   M0-T93a): the hovered cell's mix (up to three species of at least 0.5 % by mass, the largest first, equal shares in species order),
   `inspect.temperature` (in kelvins as the star readout translates it), `inspect.density`, `inspect.speed` with Mach = |u| / √(2Π/Σ) from the
@@ -268,7 +271,8 @@ until the key is there.
   `bash tests/measure/check.sh run|refuse` (scope `measure_ui`, plant `measure-no-write`): 20 frames on the box's window route into a **copy** of
   `assets/calibration.json` — one `SR-UI` line, x > 0, the copy holding x + 0.5 and every other key as it was, the real file's hash unchanged — and
   the refusals above. It grades the flag, never the number.
-- **Owed** (M0-T95): the real run on the Quadro, in M0-V13's window, from the repo root — then a rebuild embeds the file (M0-D62):
+- **Owed** (M0-T95; the plan's «Awaiting lead» (1)): the real run, on any hardware card, named (R21), from the repo root — then a rebuild
+  embeds the file (M0-D62); `assets/calibration.json` holds no `render_reserve_ms` yet:
   ```
   build/target/release/sandbox-reactions --adapter "Quadro RTX 4000" --measure-ui 600
   ```
@@ -279,7 +283,7 @@ until the key is there.
 ready signal is one of three kinds (§3.4): `exit` (headless-boot), `url` (the desktop's `/status` reads `ready` once the
 first frame is **presented** — an egui screenshot round trip, never the window's creation), `port` (the web's static
 server). `smoke` starts, waits for ready, stops. The services in `launch.json` today: `headless-boot`, `game`,
-`game-xvfb`, `game-offscreen` (`web` arrives with M0-T15). **Never reuse or stop a stack you did not start**; `smoke`
+`game-xvfb`, `game-offscreen`, `web` (M0-T15). **Never reuse or stop a stack you did not start**; `smoke`
 probes the port first.
 
 ## Adapters (§6.1, §6.6)
@@ -290,8 +294,8 @@ number names its adapter** (R13).
 
 | Box | Adapters wgpu lists | Use |
 |---|---|---|
-| linux-pc | Quadro RTX 4000 (drives the display) · RTX 5090 · "Intel(R) Graphics (RPL-S)" (the Intel iGPU — match it with `--adapter "RPL-S"`; `"UHD"` finds nothing) · llvmpipe (Mesa software Vulkan) | physics scopes `--adapter "RTX 5090"` (`SR_TEST_ADAPTER`, `tests/gpu.sh … physics`) — but a block executed on this box runs its GPU runs on laserax-ai-server's RTX 4090 (R18); timing scopes the Quadro only (`box: laserax-ai`); private-display windows `--adapter llvmpipe` |
-| win-laptop | RTX 4080 Laptop · Intel Arc Graphics · WARP where wgpu lists it (UNVERIFIED) | physics reads the 4080 where linux-pc reads the 5090 (§6.4, R15); timing is never measured here (`owed on laserax-ai`) |
+| linux-pc | Quadro RTX 4000 (drives the display) · RTX 5090 · "Intel(R) Graphics (RPL-S)" (the Intel iGPU — match it with `--adapter "RPL-S"`; `"UHD"` finds nothing) · llvmpipe (Mesa software Vulkan) | any hardware card runs any scope (R21); `tests/gpu.sh … physics` sets `SR_TEST_ADAPTER` to the RTX 5090 unless the caller set it; private-display windows `--adapter llvmpipe` (the 5090 too, below) |
+| win-laptop | RTX 4080 Laptop · Intel Arc Graphics · WARP where wgpu lists it (UNVERIFIED) | `tests/gpu.sh … physics` sets the 4080 (§6.4, R15); any hardware card runs any scope, every number naming it (R21) |
 
 The default pick on linux-pc is **not** the 5090 (the display sits on the Quadro): never rely on it — name the adapter.
 Results agree across adapters within G-REF's tolerances, never bit for bit (§6.7).
@@ -303,9 +307,12 @@ Results agree across adapters within G-REF's tolerances, never bit for bit (§6.
   XDG_SESSION_TYPE`, or the window opens on the lead's desktop (found at M0-T8; `tests/capture/check.sh` shows it).
   Wayland ignores a window position, so `--offscreen-window` alone does not hide a window there: `game-offscreen` also
   takes the private Xvfb on Linux.
+  NVIDIA's Vulkan presents into a private Xvfb too: `--adapter "RTX 5090"` under `Xvfb :97` draws on the real card
+  (`SR-ADAPTER` backend=Vulkan driver=NVIDIA), driven by `xdotool` after `xdotool windowfocus` (the Xvfb has no window
+  manager) and shot by `import -window root` (`milestones/m0/tasks/M0-TW.md` § Route).
 - **win-laptop.** No Xvfb, Wayland or X11 (§6.6). The window checks use `--offscreen-window` — the service
-  `game-offscreen` — on the box's high-performance adapter; the same `/status` ready signal. UNVERIFIED there until the
-  lead's box runs it; if the off-screen window cannot present, the window tasks run on linux-pc (§6.6, Q3).
+  `game-offscreen` — on the box's high-performance adapter; the same `/status` ready signal. The `desktop` scope last read GO
+  there 2026-10-30 (M0-D107, `reports/v17.md` § Owed).
 - `game` (a visible window), `--measure-ui` and any other windowed launch ask the lead each time.
 - Every toolkit call on win-laptop goes through Git Bash with `MSYS=winsymlinks:nativestrict` (`docs/agent/testing.md`
   § Hazards measured on win-laptop).
@@ -323,7 +330,7 @@ Results agree across adapters within G-REF's tolerances, never bit for bit (§6.
   browsers hide adapter names, so it reads sparse. URL parameters for smoke and captures: §3.5.
 - No hosting in M0 (§6.2.5). A browser without WebGPU gets the §4.9 page, never a WebGL path (Q4, FROZEN).
 - **The web smoke** (`web/smoke.mjs`, M0-T15, §6.2.3): the installed Chrome through playwright-core with the Linux Vulkan
-  flags on linux-pc and Chrome's own D3D12 backend on win-laptop — UNVERIFIED until it runs. Chrome is
+  flags on linux-pc and Chrome's own D3D12 backend on win-laptop (the `web` scope last GO there 2026-10-30, M0-D107). Chrome is
   `/usr/bin/google-chrome` on linux-pc, `C:\Program Files\Google\Chrome\Application\chrome.exe` on win-laptop.
   `tools/pb/capture_web.mjs` launches Chromium without flags, so it captures only the no-WebGPU page.
 
@@ -347,24 +354,24 @@ with the parameters; **it cannot tell a star from an empty canvas** (`page.scree
 M0-V13 names the gap. `--redarm web` is ≈ 10–11 min, the lead's (Rule 4).
 
 ## Long runs (§6.4)
-`calibrate`, the ⏱ scopes and benches at low rungs can pass 10 minutes on the Quadro: **the lead's**, in one visible
-terminal, placed in the V windows. A run over 10 minutes is never an agent's (PLAYBOOK §4 Rule 4). Who runs what, on which
-adapter (R21: GPU runs are linux-pc's; every number names its adapter, R13):
+`calibrate`, the ⏱ scopes and benches at low rungs can pass 10 minutes: **the lead's**, in one visible terminal, placed in
+the V windows. A run over 10 minutes is never an agent's (PLAYBOOK §4 Rule 4). Any hardware card runs any of them and
+every number names its adapter (R13, R21); only a software adapter is refused for timing.
 
 | Run | Adapter | Who | Cost (the rows of `docs/agent/testing.md` hold the dated figures) |
 |---|---|---|---|
-| `bench`, `warp`, `latch` scopes, `headless` and every physics-only scope | RTX 5090 (`SR_TEST_ADAPTER`, `--adapter "RTX 5090"`) | the agent | seconds to ≈ 2 minutes each |
-| `fps` — its refusal and the seven numbered rungs (`bash tests/gpu.sh fps physics <test>` with `SR_TEST_ADAPTER="Quadro RTX 4000"`) | Quadro RTX 4000 only | the agent, case by case | ≈ 2 minutes for the rungs |
-| `fps` whole (its `the_whole_life_at_max` case), `top_speed`'s `the_life_at_max` and both `--redarm` runs (the clean arm runs every case, the life too) | Quadro RTX 4000 only | **the lead's**, one visible terminal | over 10 minutes (the life's first frames ≈ 43 ms) |
-| `top_speed`'s refusal and `frames` (60 frames from the drop) | Quadro RTX 4000 only | the agent | seconds |
-| a bench of a numbered rung's whole life, or any `bench --until stage:…` | the Quadro for a timing, the 5090 for physics | **the lead's** over 10 minutes | read `bench.json`, never a rerun to « check » |
-| `calibrate` | the Quadro (§2.11) | the lead's | item by item with `--only` (§ Calibrating) |
-| win-laptop | RTX 4080 Laptop for physics (longer, same oracles); timing never — `owed on laserax-ai` (R15) | the agent below 10 minutes, else the lead's | — |
+| `bench`, `warp`, `latch` scopes, `headless` and every physics-only scope | a hardware card (`SR_TEST_ADAPTER`, `--adapter`) | the agent | seconds to ≈ 2 minutes each |
+| `fps` — its refusal and the seven numbered rungs (`bash tests/gpu.sh fps physics <test>`) | a hardware card, named | the agent, case by case | ≈ 2 minutes for the rungs (Quadro) |
+| `fps` whole (its `the_whole_life_at_max` case), `top_speed`'s `the_life_at_max` and both `--redarm` runs (the clean arm runs every case, the life too) | a hardware card, named | **the lead's**, one visible terminal | over 10 minutes (on the Quadro the life's first frames ≈ 43 ms) |
+| `top_speed`'s refusal and `frames` (60 frames from the drop) | a hardware card, named | the agent | seconds |
+| a bench of a numbered rung's whole life, or any `bench --until stage:…` | a hardware card, named | **the lead's** over 10 minutes | read `bench.json`, never a rerun to « check » |
+| `calibrate` | a hardware card (§2.11) | the lead's | item by item with `--only` (§ Calibrating) |
+| win-laptop | RTX 4080 Laptop (longer, same oracles) | the agent below 10 minutes, else the lead's | — |
 
-A timing scope never runs on the RTX 5090: a bench there passes for the mid-range card, and `fps` and `top_speed` refuse it.
+The Quadro RTX 4000 stands for the mid-range card: read a timing figure from another card beside its own, never against it.
 Run one case by hand with a test-name prefix that is not a prefix of another (`fps::rung_10` also runs `rung_100`). The `fps`
 and `top_speed` lines (`SR-FPS`, `SR-TOP`) and `bench.json` are REPORTED, never graded (M0-TJ2): a slow frame or life is
-carried to M0-V16's report, never a NO-GO and never a D. A figure quoted anywhere else goes stale at the next bench — point to
+carried to the lot V's report, never a NO-GO and never a D. A figure quoted anywhere else goes stale at the next bench — point to
 `bench.json` and the V's report.
 
 ## Calibrating (§2.11, §3.3, §6.4; `crates/sr-engine/src/calibrate.rs`)
@@ -373,7 +380,7 @@ lives — and writes `assets/calibration.json`. The file's schema and every boun
 into a page — read the file (`docs/agent/physics.md` § Calibration says what each key is). Commands run from the repo root,
 the binary built first (top of this page).
 ```
-build/target/release/sandbox-reactions calibrate --adapter "RTX 4090" --out assets/calibration.json
+build/target/release/sandbox-reactions calibrate --adapter "RTX 5090" --out assets/calibration.json
 ```
 - **`--out FILE`** is merged, never rewritten blind: the file's other items are kept, so one item re-run leaves the rest.
   A file under another `physics_hash` (or not JSON) is dropped with `SR-WARN` and its items are measured again. K9's order
@@ -407,7 +414,7 @@ build/target/release/sandbox-reactions calibrate --adapter "RTX 4090" --out asse
   the star is still a huge cloud) waits out its dynamics. **Ignition** is the light window (0.5 L ≤ L_H ≤ 2 L) **or** a centre that has
   burned a tenth of its hydrogen (X_H,c ≤ 0.9 × the most it showed, L_H > 0) — the `ignition` event's `by`, `light` or `fuel` — so a cloud
   whose core flashes its hydrogen in one go is ignited and its burnt core is no failed star. A checkpoint of M0-D77's binary (snapshot
-  version 1) is not used (`SR-WARN checkpoint not used (… is version 1, this build reads 2)`, step 0); a record of the old rules replays
+  version 1) is not used (`SR-WARN checkpoint not used (… is version 1, this build reads 3)`, step 0); a record of the old rules replays
   as written — move a life's folder aside to run it again (a missing folder runs fresh).
 - **`--progress-every N`** (M0-D75; steps, a whole number ≥ 1, default 10,000; 0, a negative or a non-number is exit 4) is the tick of every
   life's progress line and `progress.json` for the invocation; items 1–2 ignore it, and nothing a life computes changes. A 14 M₀ star runs ~10
@@ -415,7 +422,7 @@ build/target/release/sandbox-reactions calibrate --adapter "RTX 4090" --out asse
   more for light ones (a 1 M₀ life runs ~280 steps/s: 10,000 is a line every ~35 s, 50,000 every ~3 min). `calibrate_status.py` calls a
   `progress.json` stale only past max(15 min, 3 × the tick's expected interval).
 - **One step at a time while it is hard** (M0-D80, §0.5 [M0-D80]). A life's next frame is **one step** while the frame just run had a
-  step at P5's ceiling (the heat solve hit its 64 passes or 4,096 rounds) or the heaviest object's raw stage is `core_collapse` — the
+  step at P5's ceiling (the heat solve hit its 128 passes or 4,096 rounds) or the heaviest object's raw stage is `core_collapse` — the
   physics, never the clock, so a life frames the same whatever else loads the GPU — and **each one-step frame prints a progress line**
   besides the `--progress-every` tick. A stretch reads `step=1400`, `1401`, `1402` … each with `frame=1`; when the trigger clears, the life
   goes back to frames (16 steps while it watches its `until`) and to one line every N steps. A fast life prints no extra line. A checkpoint
@@ -478,14 +485,14 @@ build/target/release/sandbox-reactions calibrate --adapter "RTX 4090" --out asse
   halving of the bracket to 2 %: life 01 is LO, life 02 is HI; before life 02 ends it uses `--bracket`, else the item's default, and says
   so); the ETA is marked a guess until 3 lives have finished. A progress.json that is missing, torn or another item's is not read: the
   line says the folder's age instead.
-- **Who runs it.** Items 1–2 are the agents' (CPU, seconds). `m_ign_sb` is ~2 minutes on the RTX 5090 (measured there before R18; 10 lives; 126 s with M0-D78's
+- **Who runs it.** Items 1–2 are the agents' (CPU, seconds). `m_ign_sb` is ~2 minutes on the RTX 5090 (10 lives; 126 s with M0-D78's
   hold where it was ~30 s at 10 t.u.); `m_up_sb`, `m_bh_sb` and the
   preset lives are **whole stellar lives** — hours at the defaults — so the whole calibration is **the lead's**, in one visible
   terminal, in M0-V9's window (§6.4; PLAYBOOK §4 Rule 4). Item by item (`--only`) is how it splits. An agent runs no life
   here; the scopes `calibrate_cold`, `calibrate_bisect`, `calibrate_order`, `cold_core` and `calibration` (`testing.md`) grade
   the code on stubs and the CPU.
-- **Which adapter.** Physics numbers are measured on the adapter named in the file — the shipped calibration is the RTX 4090's on laserax-ai-server
-  (`measured.adapter`, 2026-10-26; R18 makes that box the GPU's for a block run on laserax-ai, §6.4's 5090 predating it);
+- **Which adapter.** Physics numbers are measured on the adapter named in the file — the shipped calibration is the RTX 5090's on laserax-ai
+  (`measured`, 2026-12-14T01:21Z, world 800x800);
   they are used on every other adapter by leaning on G-REF's cross-adapter tolerance (§6.7), not on identity. Timing is
   never part of it.
 - **The hash rule: change a constant, calibrate again.** The file carries a `physics_hash` of the canonical JSON of
@@ -496,7 +503,7 @@ build/target/release/sandbox-reactions calibrate --adapter "RTX 4090" --out asse
   the file is embedded (the `calibration` scope's message names the new hash).
 - **Embedding.** The next build after `calibrate` writes `assets/calibration.json` embeds it — no hand edit (M0-D62):
   `crates/sr-physics/build.rs` sets `calibration::EMBEDDED` to the file whenever it exists, `None` without it (a tree
-  without the file still builds; exit 6 from the real binary is NOT PROVEN until a file is there). The file is a
+  without the file still builds; exit 6 from the real binary is NOT PROVEN). The file is a
   calibration without `render_reserve_ms`: that key stays absent until the drawing lot's `--measure-ui` writes it, and the
   time control uses §1.8.3's 3.0 ms meanwhile; a reserve that is there must be finite and ≥ 0.
 - **If a run exits 6.** K9's order or band, Σ_BH against ns_sigma_max_sb, c_sb against twice `max_gas_speed`, a preset not ending

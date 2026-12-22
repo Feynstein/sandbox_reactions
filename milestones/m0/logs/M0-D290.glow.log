@@ -1,0 +1,35 @@
+== 2026-12-21T10:46:06-05:00 glow · task M0-D290 · box laserax-ai :: bash tests/gpu.sh glow physics
+-- glow · exit=0 · 21.14 s
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 19.29s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 10 tests
+test glow::a_bright_block_halo_follows_the_gaussian_and_is_visible ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test glow::a_bright_cell_at_the_corner_and_one_on_the_edge ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test glow::a_lone_bright_cell_halo_follows_the_gaussian ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test glow::dense_cold_gas_does_not_bloom ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test glow::hotter_than_the_luminance_band_still_blooms ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test glow::no_ring_before_the_event_after_its_end_or_once_removed ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test glow::nothing_is_added_below_the_threshold ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test glow::the_other_views_are_untouched ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test glow::the_ring_adds_its_light_at_its_radius_and_follows_the_model ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test glow::the_ring_is_the_glow_views_alone ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 599 filtered out; finished in 1.74s
+
+

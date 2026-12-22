@@ -1,6 +1,6 @@
 --- a/crates/sr-engine/shaders/react.wgsl
 +++ b/crates/sr-engine/shaders/react.wgsl
-@@ -581,8 +581,8 @@
+@@ -591,8 +591,8 @@
          if (!(rec.coef.x * powr(sigma, rec.coef.y) * cx[fe] * g > 0.0)) {
              continue;
          }
@@ -8,5 +8,5 @@
          let dm = nfe_exact(r, sigma, dt);
 +        latched = rate_g(r, composition(cx).y_e * sigma) > 0.0; // planted: the latch reads N_Fe's rate at the pass's end
          if (dm > 0.0) {
-             let heat = rec.coef.z * dm;
-             if (!pin) {
+             var heat = rec.coef.z * dm;
+             // [M0-D281] drawn from ε_th only down to the hold's band, η_hold · ε_cold of the converted fractions (header).

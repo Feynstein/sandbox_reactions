@@ -1,0 +1,27 @@
+progress: scope jeans GO 0.42 s wall · 1/1 scopes · elapsed 0.78 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+jeans     6/0/0        0.42 s  GO
+logs: milestones/m0/logs/M0-D287.<scope>.log · record: loop_times.jsonl · tree b98a8466a98e+fbc428d13a6c
+anchor: 2 path×scope entries moved by this run
+anchor: 373 paths checked · 593 skipped (4 classes) · 155 never checked · 17 stale · 1 unclassified · 0 owed · 545 covered of 1139 visible
+verify: 6 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 0.52 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 4.83->4.83
+=== GO ===
+_hundred_times_the_central_sigma ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-JEANS step     0 t   0.0000: Σmax    1.014, J 0.1286 at (63, 63), 0 object(s) of mass -0.0, secondary peak 0.9987 of Σmax
+SR-JEANS step    73 t   1.9935: Σmax    2.032, J 0.1278 at (62, 62), 1 object(s) of mass 3351.6, secondary peak 0.9688 of Σmax
+SR-JEANS step   153 t   3.0417: Σmax   23.904, J 0.1202 at (63, 64), 1 object(s) of mass 3351.5, secondary peak 1.0000 of Σmax
+SR-JEANS step   173 t   3.1701: Σmax  113.466, J 0.1222 at (70, 64), 1 object(s) of mass 3351.4, secondary peak 0.0000 of Σmax
+SR-JEANS reach: Σ_max 113.466 at the end (largest 113.466) after 173 steps, t = 3.1701 (start 0.9998, target 100.0); 28 summaries
+ok
+test jeans::the_jeans_number_never_rises_a_hundredth_above_its_start ... SR-JEANS adiabat: J at the start 0.1286, worst 0.1286 (×1.0000, bound ×1.01) at step 1, cell (63, 63), Σ_max then 1.013
+ok
+test jeans::the_jeans_number_stays_within_a_quarter_everywhere_in_every_summary ... SR-JEANS J: worst 0.1286 (bound 0.25) at step 1, t = 0.0712, cell (63, 63), Σ_max then 1.013; over 28 summaries
+ok
+test jeans::the_jeans_number_the_peak_finder_and_the_object_count_see_what_they_must ... SR-JEANS checks: J(1, 2) = 0.25, peaks and objects counted on synthetic planes (NOT PROVEN on the star)
+ok
+test jeans::the_scene_is_the_disk_cloud_at_five_hundredths_of_w_with_a_deterministic_one_percent_ripple ... SR-JEANS scene: central Σ 0.9998, W -264177.50, U_th 13208.96, U_th/|W| 0.050000
+SR-JEANS ripple: worst |Σ'/Σ − (1 + 0.01(cos 3θ + cos 5θ))| = 5.77e-8, mass 3351.648 → 3351.648
+ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 600 filtered out; finished in 0.28s
+
+

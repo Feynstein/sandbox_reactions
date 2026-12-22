@@ -1,0 +1,9 @@
+progress: scope time_control GO 3.42 s wall · 1/2 scopes · elapsed 3.83 s · ETA ~4.46 s — basis: last run of time_control on laserax-ai (2026-12-14); last run of ui_banner on laserax-ai (2026-12-21)
+progress: scope ui_banner GO 10 s wall · 2/2 scopes · elapsed 10 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+time_control  27/0/0       3.42 s  GO
+ui_banner     24/0/0         10 s  GO
+logs: milestones/m0/logs/M0-D295.<scope>.log · record: loop_times.jsonl · tree b98a8466a98e+beedbbe84f97
+anchor: 21 path×scope entries moved by this run
+anchor: 491 paths checked · 603 skipped (4 classes) · 2 never checked · 59 stale · 1 unclassified · 0 owed · 552 covered of 1156 visible
+verify: 51 passed, 0 failed, 0 skipped · 2/2 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 10 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 10.41->9.95
+=== GO ===

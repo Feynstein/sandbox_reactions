@@ -1,6 +1,6 @@
 //! P4 hydro (m0_contrat.md §1.3.2, §2.3, §2.8; M0-T34), on shaders/hydro.wgsl: M0-T33b's twin
-//! (sr_physics::reference::hydro) in f32 — unsplit MUSCL-Hancock, the monotonised-central limiter, HLL with Davis
-//! speeds, species by the mass flux, eos.wgsl's pressure, two ghosts a side — bounce or leave (§2.8; M0-T35).
+//! (sr_physics::reference::hydro) in f32 — unsplit MUSCL-Hancock, the monotonised-central limiter, HLLC with Davis
+//! speeds [M0-D285], species by the mass flux (side K's), eos.wgsl's pressure, two ghosts a side — bounce or leave (§2.8; M0-T35).
 //!
 //! Three dispatches, `hydro_push_sum` between the last two (below): `hydro_update` over the box's 8 × 8 tiles ([`Size::Indirect`] at [`ARGS_TILES`]) writes the next
 //! state into P4's own planes — two buffers of [`NEXT_PLANES`] planes in §2.2's order — from the state as the step found it, each

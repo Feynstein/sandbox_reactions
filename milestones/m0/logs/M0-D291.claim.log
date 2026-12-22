@@ -1,0 +1,8 @@
+time_control  GO (already GO on these bytes at 2026-12-14T14:54:46-05:00 by M0-D265, fingerprint 39b80a3f5e7c — not re-run)
+logs: milestones/m0/logs/M0-D291.<scope>.log · record: loop_times.jsonl · tree b98a8466a98e+999d19881f7b
+anchor: 0 path×scope entries moved by this run
+anchor: 490 paths checked · 603 skipped (4 classes) · 2 never checked · 59 stale · 1 unclassified · 0 owed · 551 covered of 1155 visible
+uncommitted: 70 path(s) not committed (38 changed, 32 untracked)
+left to the V: plan_lint (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+verify: 26 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 11 arms owed · 1 not re-run · 0 NOT RUN · 0 not impacted · 0.10 s + loop 0.31 s · mode claim · jobs 8 · box laserax-ai · python 3.12.3 · load 3.32->3.32 · base: M0-D291's start 2026-12-21T13:35:12-05:00
+=== GO ===

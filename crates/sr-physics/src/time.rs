@@ -415,8 +415,9 @@ const UNCLAIMED: u32 = u32::MAX;
 /// The latch's iron cuts, booked once per star (§0.5 [M0-D265]; the lead, 2026-12-13: «Once per star (Recommended)»). The
 /// GPU's flag names no cell, so a cut belongs to the objects the Tracker saw absorb power into N_Fe over the cut frame
 /// (L_N < 0, §1.9.2 — P6 books N_Fe's heat where it sets the flag) — else, for the sink P3 formed, to the objects holding a
-/// sink — else to no object, booked once as one more star's. A cut slows the game only when it belongs to an object no
-/// earlier cut did; a core collapse and a supernova are the Tracker's own events and never pass through here.
+/// sink — else to no object. A claimed cut slows the game only when it belongs to an object no earlier cut did; a cut no
+/// object claims slows only as the world's first cut (§0.5 [M0-D295]: N_Fe at the hold's band books no heat, so a star's
+/// later cuts can be unclaimed); a core collapse and a supernova are the Tracker's own events and never pass through here.
 #[derive(Clone, Debug, Default)]
 pub struct IronCuts {
     cut: Vec<u32>,
@@ -434,7 +435,11 @@ impl IronCuts {
             owners = objects.iter().filter(|o| o.sinks > 0).map(|o| o.id).collect();
         }
         if owners.is_empty() {
-            owners.push(UNCLAIMED);
+            let first = self.cut.is_empty();
+            if !self.cut.contains(&UNCLAIMED) {
+                self.cut.push(UNCLAIMED);
+            }
+            return first;
         }
         let mut fresh = false;
         for id in owners {
@@ -840,9 +845,25 @@ mod tests {
         assert!(cuts.book(&[object(4, 0.0, 1), object(5, 0.0, 0)]));
         assert!(!cuts.book(&[object(4, 0.0, 1), object(5, 0.0, 0)]));
         assert!(cuts.book(&[object(4, 0.0, 1), object(5, -2.0, 0)]));
-        // A cut no object claims slows once, and never again.
-        assert!(cuts.book(&[object(6, 0.0, 0)]));
-        assert!(!cuts.book(&[]));
+        // A cut no object claims after the stars' own never slows (§0.5 [M0-D295]).
         assert!(!cuts.book(&[object(6, 0.0, 0)]));
+        assert!(!cuts.book(&[]));
+    }
+
+    #[test]
+    fn an_unclaimed_cut_slows_only_as_the_worlds_first() {
+        // M0-D291's Massive: its own cut (L_N < 0 on id 1), then cuts N_Fe made at the hold's band with no heat booked and no
+        // sink standing — every L_N 0, booked to no object — on the neutron star: none slows.
+        let mut cuts = IronCuts::new();
+        assert!(cuts.book(&[object(1, -1.05e4, 0)]));
+        assert!(!cuts.book(&[object(1, 0.0, 0)]));
+        assert!(!cuts.book(&[object(1, 0.0, 0), object(2, 0.0, 0)]));
+        // A world whose first cut no object claims slows once; later unclaimed cuts do not, a star's own claimed cut still does.
+        let mut cuts = IronCuts::new();
+        assert!(cuts.book(&[object(1, 0.0, 0)]));
+        assert!(!cuts.book(&[]));
+        assert!(cuts.book(&[object(2, -1.0e-6, 0)]));
+        assert!(!cuts.book(&[object(2, 0.0, 0)]));
+        assert!(cuts.book(&[object(3, 0.0, 1)]));
     }
 }

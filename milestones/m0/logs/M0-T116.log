@@ -1,0 +1,11 @@
+# M0-T116 2026-12-21T21:50:23-05:00
+$ grep -n "^| M0" milestones.md
+9:| M0 | The sandbox engine and a star's life — time control, desktop first, a web build kept alive | L | IN PROGRESS — built and walked: **the lead approved M0's user gate, 2026-12-21** (walk 6, milestones/m0/reports/walk6.md); next: the docs aligned (M0-T116), M1's plan (M0-TZ), the lead's commit gate | milestones/m0/m0_implementation_plan.md |
+progress: scope plan_lint GO 0.12 s wall · 1/1 scopes · elapsed 0.69 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+plan_lint  1116/0/0     0.11 s  GO
+logs: milestones/m0/logs/M0-T116.<scope>.log · record: loop_times.jsonl · tree b98a8466a98e+c5e4595eeea6
+anchor: 1 path×scope entries moved by this run
+anchor: 496 paths checked · 612 skipped (4 classes) · 2 never checked · 59 stale · 1 unclassified · 0 owed · 557 covered of 1170 visible
+uncommitted: 95 path(s) not committed (48 changed, 47 untracked)
+verify: 1116 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 12 arms owed · 0 NOT RUN · 0 not impacted · 0.21 s + loop 0.32 s · mode claim · jobs 8 · box laserax-ai · python 3.12.3 · load 1.3->1.3 · base: M0-T116's start 2026-12-21T21:01:29-05:00
+=== GO ===

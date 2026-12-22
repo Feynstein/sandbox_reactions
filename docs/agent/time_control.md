@@ -18,7 +18,7 @@ wall time and each read-back frame; it hands back how many steps the next frame 
 | `toggle_pause()`, `step_once()` | the same; `paused()` |
 | `plan_frame(estimates) → {steps, f_target}` | `plan_frame(Estimates { wall_s }) → Plan { steps, f_target, slow_down }` |
 | `on_report(report)` | `on_report(&Report { steps_run, advanced, dt_next, step_ms, latch_fired })` |
-| `on_event(event)` | `on_event(Event::{Ignition, CoreCollapse, Supernova})`; `banner()` |
+| `on_event(event)` | `on_event(Event::{Ignition, IronBreakup, CoreCollapse, Supernova})`; `banner()` |
 | `speed_text()` | `speed_text() → SpeedText { rung, running, paused }` |
 | the slow-down setting | `slow_down()`, `set_slow_down(on)` — on at start (§1.8.5) |
 
@@ -69,22 +69,27 @@ last running plans, through `sig2` — the readout "Speed ×{rung} (running ×{a
 per step is the physics', not the rung's).
 
 ## Pause and step (§1.8.5)
-- `toggle_pause()` stops stepping: a paused `plan_frame` plans 0 steps and records nothing in any window.
+- `toggle_pause()` stops stepping: a paused `plan_frame` plans 0 steps and records nothing in any window. Edits made while
+  paused still land, in the next frame with no step (`Step::apply_edits`, §0.5 [M0-D255]).
 - `step_once()` while paused queues exactly one step, which the next plan runs (one per frame, one per press); while
   running, it pauses. A single step owes nothing.
 
 ## The slow-down and the latch (§1.8.5)
-- `on_event` with the setting on: ignition → ×1, core collapse → ×0.1, supernova → ×0.1 — only ever slower (an event
+- `on_event` with the setting on: ignition → ×1; iron breakup, core collapse and supernova → ×0.1 — only ever slower (an event
   whose rung is not below the current one does nothing), never an automatic return; `banner()` names the event until the
   rung actually changes (`slower` at the lowest rung keeps it). With the setting off, `on_event` does nothing. **One exception
-  to «nothing»** (M0-D127, contract §0.5 [M0-V12]): a supernova that comes while the core-collapse banner is up — the clock where
-  the collapse put it — takes the banner over, `banner.supernova`, the rung unchanged (at ×0.1 it slows nothing, so the
-  collapse's banner would otherwise stay through it); a later core collapse never replaces it, a player-chosen ×0.1 shows none.
+  to «nothing»** (M0-D127, contract §0.5 [M0-V12], [M0-D252]): while the iron-breakup banner is up, a core collapse or a
+  supernova takes it over, and while the core-collapse banner is up a supernova does — the rung unchanged, where the earlier
+  event put it; a later, lesser event never replaces the banner, and a player-chosen ×0.1 shows none.
 - **The latch** is the engine's (`step::latch`): an armed set with `Plan.slow_down` on stops the frame on the GPU, and the
   report says `latch_fired`. Time control then clamps owed to ≤ 0 — the stopped steps are never owed — and the app sends
-  `on_event(Event::CoreCollapse)` (the drop to ×0.1; wired by M0-T86 — § The frame loop in the app). With the setting off the frame runs
-  through, and any shortfall shows in `running ×`.
-- Ignition and supernova are the observers' events (§1.9.4), not the latch's: the app feeds the `Watch`'s events to
+  `on_event(Event::IronBreakup)` (the drop to ×0.1, `banner.iron_breakup`: a star can break up iron without ever collapsing,
+  §0.5 [M0-D252] — § The frame loop in the app). With the setting off the frame runs through, and any shortfall shows in
+  `running ×`.
+- **Once per star** (§0.5 [M0-D265], `time::IronCuts`): a cut belongs to the objects the observers saw absorb power into N_Fe
+  over the cut frame (L_N < 0), else to the objects holding a sink, else to none, and slows the game only when one of them had
+  no earlier cut. A cut no object claims slows only as the world's first (§0.5 [M0-D295]).
+- Ignition, core collapse and supernova are the observers' events (§1.9.4), not the latch's: the app feeds the `Watch`'s events to
   `on_event` (M0-T86). An ignition whose slow-down shows no banner — the setting off, or the rung already at ×1 or slower — is
   told by the app's **notice** instead, which never touches the rung (§ The frame loop in the app, M0-D139).
 - **G-LATCH's scenario** is graded since M0-T111 (§ The bench and the frame budget, the latch's scenario below): the
@@ -116,9 +121,8 @@ the next bench.
 - **Reported, never graded** (M0-TJ2: «we do not block anything on performance»). p50, p95 and the slowest `frame_ms` are
   printed beside 16.7 ms (numbered rungs), 33.3 ms (Max) and 50 ms, and `life_wall_s` (Σ max(frame_ms, 1000 / f_target) /
   1000, the wall time the life would take on screen) and the mean speed (`sim_time` ÷ `life_wall_s`) as `SR-FPS` and
-  `SR-TOP` lines; a frame over its target is a line, never a NO-GO and never a D. The Quadro RTX 4000 stands for the
-  mid-range card — a bench on the RTX 5090 or the 4080 Laptop never does, and `fps` and `top_speed` refuse every other adapter
-  (`refuses_every_adapter_but_the_quadro`).
+  `SR-TOP` lines; a frame over its target is a line, never a NO-GO and never a D. `fps` and `top_speed` run on any hardware card, every
+  line naming it (R13, R21), and refuse only a software adapter (`refuses_a_software_adapter`).
 - **What the budget does not cover.** N_max holds the *steps* of a frame, not the frame: a frame of one or more steps costs a
   fixed overhead before its first step (`tasks/M0-T112.md` § Read from the figures — cause not separated: the bench's
   wait, the clock ramp or P9), so the frame can be over its target with N_max = 1. The step's own cost by pass, and the
@@ -133,7 +137,7 @@ the next bench.
   default world — the case refuses a dump whose observers' `physics_hash` is not the calibration's or whose world is not
   800 × 800; N_Fe off at the dump's step, on at step 21,430) at Max with the slow-down on, through `bench::execute_traced` (a trace per frame: planned, `steps_run`,
   `latch_fired`, rung, banner): no step runs after the first step whose N_Fe rate is > 0, and the next frame is planned at
-  ×0.1 with `banner.core_collapse`. Its twin with the slow-down off asserts no cut and Max throughout. Run on the RTX 5090
+  ×0.1 with `banner.iron_breakup`, or with `banner.core_collapse` where this dump's collapse is read back with the cut. Its twin with the slow-down off asserts no cut and Max throughout. Run on the RTX 5090
   (the latch is physics, not timing); the plant `latch-off` (M0-D238: `zero_sizes` rewrites each fixed-size slot as it was, so a
   stopped frame's later dispatches stay open; every binding still in use, so the shader validates) fails six of the scope's seven
   cases on their own assertions, the contract case on «a dump at a step's end only: a step's P5 is carried over» — only the
@@ -175,40 +179,42 @@ the `Watch` (the observers the headless run uses) and the banner's `Feed` (M0-D1
   slow-down. The world's two (`WorldBar::apply`) do not touch the clock: the edge choice goes to `Step::set_edge_mode`, Clear to
   an engine `Edit::Clear` for the next P0.
 - **The banner (§1.8.5)**: `ui/banner.rs` is a view model — `view(&TimeControl) → Option<Banner>` is the text of
-  `TimeControl::banner()`'s event (`banner.ignition`, `banner.core_collapse`, `banner.supernova`, byte-exact) — and `Feed`, the
-  door of the slow-down's two sources. `Feed::latch` is a frame the engine's latch cut (a core collapse, ×0.1);
-  `Feed::event(time, object, kind)` takes the observers' `ignition`, `core_collapse` and `supernova` (`sink_formed` and `ending`
-  are ignored). Each (object, event) is booked once (§1.9.4), and a Tracker `core_collapse` that follows a latch cut is the
-  same collapse and is **swallowed once**, so no second banner. The clock stays the one place that says only-slower, the
-  rung and the setting off; the banner shows until the player's own rung change — **no automatic return** — except that a supernova takes a core-collapse banner over (§ The slow-down and the
-  latch). `banner::views` reads it with the bar, right after the pass's read-back (step 0), so an event read back in this pass
-  has slowed the clock already when both are built, and `desktop.rs` draws it over the world's top centre.
+  `TimeControl::banner()`'s event (`banner.ignition`, `banner.iron_breakup`, `banner.core_collapse`, `banner.supernova`,
+  byte-exact) — and `Feed`, the door of the slow-down's two sources. `Feed::cut(time, objects)` is a frame the engine's latch
+  cut (iron breakup, ×0.1, once per star through `IronCuts`); `Feed::event(time, object, kind, wall)` takes the observers'
+  `ignition`, `core_collapse` and `supernova` (`sink_formed` and `ending` are ignored), each (object, event) booked once
+  (§1.9.4). A core collapse is the observers' own event, never a second name for the cut: it takes the banner over from the
+  iron breakup's (§ The slow-down and the latch). The clock stays the one place that says only-slower, the rung and the
+  setting off; the banner shows until the player's own rung change — **no automatic return** — save the take-overs.
+  `banner::views` reads it with the bar, right after the pass's read-back (step 0), so an event read back in this pass has
+  slowed the clock already when both are built, and `desktop.rs` draws it over the world's top centre.
 - **The ignition notice (§0.5 [M0-D139], the lead: «for large stars it goes so quick that I dont know when the gas cloud actually
   becomes a star»)**: an ignition the slow-down's banner does not name shows `banner.ignition_notice` in the banner's slot, in its
   tokens, for `NOTICE_SECONDS` of wall time (5 s, egui's clock; `Feed::notice(now)`, `views_at(app, now)`). `Feed::event` books it for
   an ignition after `on_event` when `time.banner()` is not the ignition — so with the setting off, or the rung at ×1 or slower — and
   for an ignition only (not a core collapse, not a supernova). **It never changes the rung**: the slow-down, its rungs, its banners and
   their end are as above. The slow-down's banner, when there is one, takes the slot over the notice, and a Clear ends the notice with
-  the old world's feed. Graded by `ui_banner` (plant `banner-notice-tied-to-setting`); on screen NOT PROVEN (a 15-Sun ignition is not
-  reachable on lavapipe in a capture; the lead's window look, M0-TW).
+  the old world's feed. Graded by `ui_banner` (plant `banner-notice-tied-to-setting`); seen in the window by M0-TW
+  (`reports/walk1.md` TW-W23).
 - **Clear starts the watch over** (M0-D122): `Sim::clear` queues `Edit::Clear` and calls `Frames::clear`, which starts the next
   world. Frames are read back ≤ 2 frames late, so a Clear finds the old world's frames in flight; each frame is tagged with the
   world it was submitted in, **always** reports to `on_report` (Δt and sim time are the engine's, whatever the world), and an
   older world's latch cut and block summary are dropped — otherwise the new observers would take the old star's objects for new
   ones and fire their ignition again. The new `Watch` and `Feed` are built at the new world's first frame read back, from the
-  old world's last sim time (not the click's). The window repro is NOT PROVEN (synthetic | source only; M0-TW's).
-- **Not proven**: the banner on screen (a collapse or supernova is not reachable on lavapipe within a capture); `Watch::update`'s
+  old world's last sim time (not the click's). The window repro held in M0-TW's walk 1.
+- **Not proven**: the core-collapse banner on screen (the supernova takes it over within steps; the ignition and supernova banners
+  were seen, `reports/walk1.md`); `Watch::update`'s
   per-frame cost on a real GPU (it decodes the whole block summary every frame; nothing blocks on it, M0-TJ2); fps at ×1 off
   lavapipe (25 there, linux-pc, M0-T84). The readout's `{actual}` is written as `sig2` writes it, **ungrouped** (×4200) — the lead's ruling at M0-V12
   (contract §0.5 [M0-V12], "Ungrouped, ×4200"); format.rs's unread helpers (`actual_number` and the speed formatters) were removed
   by M0-D126.
 
 ## What grades it
-The `time_control` scope (`bash tests/cpu.sh sr-physics time`, no GPU; R17 spells §5's `time-control` so) — 24 cases
+The `time_control` scope (`bash tests/cpu.sh sr-physics time`, no GPU; R17 spells §5's `time-control` so) — 27 cases
 over §1.8 and §3.2 with a zero-latency driver, plants `slowdown-auto-return`, `slowdown-supernova-no-takeover` (the takeover
-dropped, M0-D127) and `time-max-paced` (Max paced like a numbered rung, `docs/agent/testing.md`). The app side is graded by
-`ui_topbar` (15 cases, the bar, its fixed widths and the keys), `ui_banner` (18, `views`' pass order, `Frames`' routing and the ignition notice),
+dropped, M0-D127), `slowdown-unclaimed-after-star` (M0-D295) and `time-max-paced` (Max paced like a numbered rung, `docs/agent/testing.md`). The app side is graded by
+`ui_topbar` (15 cases, the bar, its fixed widths and the keys), `ui_banner` (24, `views`' pass order, `Frames`' routing and the ignition notice),
 `ui_world` (7) and `ui_theme` (8, the window's colours and the status line's 12 px), all without a window, and the `capture` scope's
 `actions` case (the bar on screen) and the `desktop` scope's `world` case (the loop drawing) — `docs/agent/testing.md`. The bench's
 scopes grade the loop with no window (§ The bench and the frame budget): `bench` (the mechanism), `warp` (G-WARP), `latch` (G-LATCH),
-and, ⏱ on the Quadro only (R12), `fps` (G-FPS) and `top_speed` (G-TOP).
+and, ⏱ timing on a hardware card, named (R21), `fps` (G-FPS) and `top_speed` (G-TOP).
