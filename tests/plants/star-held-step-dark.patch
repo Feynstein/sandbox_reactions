@@ -1,0 +1,14 @@
+--- a/crates/sr-physics/src/observe/tracker.rs
++++ b/crates/sr-physics/src/observe/tracker.rs
+@@ -266,8 +266,9 @@
+     /// over it. Where none ended nothing was booked, so each object keeps the powers its id had, and a new one has none (M1-T2:
+     /// a held step read L 0 twice, in its own frame and in the next, whose sim time was 0).
+     pub fn update_ended(&mut self, report: &Report, ended_dt: f64) -> &[Object] {
+-        if ended_dt > 0.0 {
+-            return self.observe(report, ended_dt);
++        // Planted: the powers over the frame's own sim time, a held step's light read against none (M1-T2's plant).
++        if ended_dt >= 0.0 {
++            return self.observe(report, report.sim_dt);
+         }
+         let last = self.objects.clone();
+         self.observe(report, 0.0);

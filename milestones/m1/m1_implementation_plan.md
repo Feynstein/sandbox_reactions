@@ -26,14 +26,16 @@ the lead's · M1-TR1 (cut by M1-TB into M1-TR1a and b) runs before M1-V1's sweep
 | M1-D5 | BUILD | One planted bug's file belongs to no scope, and the phase's long loop would end red on it | AFTER M1-TP | DONE (2026-12-22 11:33, started 11:32) |
 | M1-TC | PLAN + LEAD answers | The M1 contract — what Phase 1 changes, on top of M0's | AFTER M1-D5 | DONE (2026-12-22 11:46, started 11:38) |
 | M1-TB | PLAN | Task-size, token and rating pass | AFTER M1-TC | DONE (2026-12-22 12:05, started 11:58) |
-| M1-R1a | BUILD | Gas turning round the black hole — does a disk last, and what its friction costs | AFTER M1-TB | TODO |
-| M1-R1b | BUILD | The Giant spun from its birth — does it still leave a black hole with gas turning round it | AFTER M1-R1a | TODO |
-| M1-R2 | BUILD | The black hole's look — bent light and a glowing disk in a flat world | AFTER M1-R1b | TODO |
-| M1-R3 | BUILD | Where a frame's time goes, and what can be won | AFTER M1-R2 | TODO |
-| M1-TJ1 | PLAN + LEAD answers | Stop or go — spin and the black hole | AFTER M1-R3 | TODO |
-| M1-T1 | BUILD | Painting from and past the world's edge | AFTER M1-TJ1 | TODO |
-| M1-T3 | BUILD | The age line when a stage's clock stands still | AFTER M1-T1 | TODO |
-| M1-T2 | BUILD | «Surface» stops dropping to 10 K | AFTER M1-T3 | TODO |
+| M1-R1a | BUILD | Gas turning round the black hole — does a disk last, and what its friction costs | AFTER M1-TB | DONE (2026-12-22 13:15) |
+| M1-D7 | BUILD | gas turning round a black hole no longer stops the game | AFTER M1-R1a | DONE (2026-12-22 13:47) |
+| M1-R1b | BUILD | The Giant spun from its birth — does it still leave a black hole with gas turning round it | AFTER M1-R1a | DONE (2026-12-22 14:43, started 13:49) |
+| M1-R2 | BUILD | The black hole's look — bent light and a glowing disk in a flat world | AFTER M1-R1b | DONE (2026-12-22 15:00, started 14:48) |
+| M1-R3 | BUILD | Where a frame's time goes, and what can be won | AFTER M1-R2 | DONE (2026-12-22 15:43, started 15:09) |
+| M1-TJ1 | PLAN + LEAD answers | Stop or go — spin and the black hole | AFTER M1-R3 | DONE (2026-12-22 16:07, started 15:54) |
+| M1-T1 | BUILD | Painting from and past the world's edge | AFTER M1-TJ1 | DONE (2026-12-22 16:25, started 16:16) |
+| M1-T3 | BUILD | The age line when a stage's clock stands still | AFTER M1-T1 | DONE (2026-12-22 16:36, started 16:32) |
+| M1-T2 | BUILD | «Surface» stops dropping to 10 K | AFTER M1-T3 | DONE (2026-12-22 16:58, started 16:42) |
+| M1-D8 | BUILD | A readouts check has been red since the age clock learnt to read a fuel's spending | AFTER M1-T2 | TODO |
 | M1-T8 | BUILD | A just-painted stroke reads «Gas cloud» first | AFTER M1-T2 | TODO |
 | M1-D1 | BUILD | «Mass» falls by a third in one read when a star's cloud splits | AFTER M1-T8 | TODO |
 | M1-D2 | BUILD | «Core» swings by a factor of a hundred from one read to the next on a neutron star | AFTER M1-D1 | TODO |
@@ -158,12 +160,12 @@ Measured on linux-pc by M0-TZ, 2026-12-21, unless a line says otherwise.
 - The six win-laptop hazards of 2026-10-08 sleep with R24: milestones/m0/m0_rules.md § Hazards: the six win-laptop entries.
 
 ## Pipeline state (a register of one-line pointers — never a handoff or a history)
-- Next task: M1-R1a (Sonnet 5.6, high), after Phase 0's commit gate
-- Counters: T=8 · D=6 · V=2 · Q=0 · TI=0 · TJ=1 · TV=1 · TC=0 · TR=1 · TM=0 · TG=3 · R=3 · TE=1 · TD=1
-- Open D/BLOCKED register: M1-D1 the mass jump · M1-D2 the core's swing · M1-D3 the neutron star's dark cell · M1-D6 four planted bugs that no longer fit — TODO, none blocks before M1-TR1a
-- Outstanding commit gates: Phase 0's, due now (M0's close and this plan are pushed, e5280005)
+- Next task: M1-D8 (Sonnet 5.6, high)
+- Counters: T=8 · D=8 · V=2 · Q=0 · TI=0 · TJ=1 · TV=1 · TC=0 · TR=1 · TM=0 · TG=3 · R=3 · TE=1 · TD=1
+- Open D/BLOCKED register: M1-D8 a readouts check red since M0-D256, before M1-V1 · M1-D1 the mass jump · M1-D2 the core's swing · M1-D3 the neutron star's dark cell · M1-D6 three planted bugs that no longer fit (the fourth re-cut by M1-D7) — TODO, none blocks before M1-TR1a
+- Outstanding commit gates: none due; Phase 0's is pushed (5cd09d97), the work since M1-D7 goes with Phase 1's
 - Carryover: none
-- Awaiting lead: linux-pc, before M1-R3 (the lead's pick, 2026-12-22): the desk run and its rebuild, docs/agent/running.md § Measuring the UI · one notch of a real mouse wheel zooms by one step
+- Awaiting lead: when convenient, one notch of a real mouse wheel zooms one step (M1-R3 proved it only for a simulated one; the browser is the doubtful route, tasks/M1-R3.md)
 - Model ratings: 2026-12-22 by M1-TB, every open block (reports/size_pass.md § The rating)
 
 # Tasks
@@ -268,7 +270,7 @@ Measured on linux-pc by M0-TZ, 2026-12-21, unless a line says otherwise.
 # Phase 1 — the black hole tried on paper and decided, and the walks' flaws fixed
 
 ## M1-R1a · Gas turning round the black hole — does a disk last, and what its friction costs · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-TB)
-- Status: TODO
+- Status: DONE (2026-12-22 13:15)
 - Carried flags: [M0-TZ, 2026-12-21] star states kept for M1 when M0's runs were deleted (each a .bin with its .observers.json; for M1-R1a, R2, R3): the Giant with its black hole, build/d276/giant2/dumps/s_8700 (young, 2026-12-21) and build/td/giant/dumps/s_25416 (old, 2026-12-10, before M0-D285's gas flow); the Sun-like early and mid-life, build/m0-t124/life/dumps/s_5000 and s_68417; the ends of the Massive and the Sun-like, build/td/{massive,sun}/dumps; the Massive before its fall, build/d285/massive/dumps/s_20000 · [M1-TP, 2026-12-22] rotation_jets.md was measured at c_sb 400; assets/physics.json holds 12,800 today, so its speeds against light and its jet costs are stale. In M0-R14's lives, 1 % of rotational support removed the Massive's neutron star and 20 % stopped the collapse; the Giant was never spun
 - Ask (verbatim): the lead, 2026-10-15: "in M1 id like to maybe try and do the light bending effect of a black hole and the light emission from friction in the accretion disk. Lets see if we can reproduce the kind of look there is in the movie "interstellar". Gravity lensing and all. ahh. its true that we're not in 3D... hum maybe we could only do the friction in the accretion disk or something... lets tell TZ about that so that he can write R tasks so we can figure out what well do." — then, on the friction heat: "alright lets tell TZ I want that after a research task" — 2026-12-21: "I'd like to try the spin and black hole pi if it degrades performance or takes too long to build, we quickly move to everyday chemistry stuff."
 - Read: this file (rules + this task) + milestones/m0/reports/rotation_jets.md + milestones/m0/m0_contrat.md §1.4.1, §2.3, §2.6, §2.9 + docs/agent/physics.md § Gas flow and § Sinks + milestones/m0/tasks/M0-R14_probe/
@@ -276,49 +278,88 @@ Measured on linux-pc by M0-TZ, 2026-12-21, unless a line says otherwise.
 - Verify: 1. `grep -cE "^## (Problem|Measured|Candidates|Cost|Recommendation)$" milestones/m1/reports/spin_disk.md` · Pass: 5 · Fail: fewer.
   2. `grep -cE "^\|.*(RTX 5090|Quadro RTX 4000).*ms" milestones/m1/reports/spin_disk.md` · Pass: ≥ 4, a figure for each card today and with friction · Fail: fewer · Refusal: a card busy with another project's run — NOT RUN, named
 - Adversarial: the scheme's own smearing already acts like friction. Measure it with the law off first, or the law gets the credit.
-- Handoff: <placeholder>
+- Handoff: reports/spin_disk.md: turned by hand, the young state's disk lasts ≥ 82 t.u. (ring 6–32 cells); the old state's thin one is gone in ~38. α law +0.22 ms (RTX 5090) / +1.50 ms (Quadro) on the Giant, +1.2 / +1.1 %; α 0.01 does not show over the grid's own friction, 0.1 does.
+  Filed M1-D7 above M1-R1b: spun gas ends the shipped run with a NaN (HLLC divides by 0). Every disk figure is from a scratch copy with a one-line guard (100 unspun steps bit-identical). Recommended: α law, explicit, within 64 cells.
+  Not measured: the cost of spin's ledger and view, F3 (an estimate), the CPU twin with friction; jet costs in rotation_jets.md are stale (in the report). Verify 1: 5, Verify 2: 4; no scope, so no --claim.
+  Scratch: /tmp/claude-1000/s/927219320334/scratchpad/scratch_M1-R1a (run dumps deleted); probe: tasks/M1-R1a_probe/. model=claude-sonnet-5-6 level=high. Next: M1-D7
+
+## M1-D7 · Gas turning round a black hole stops the game with a non-finite energy · **BUILD** · Opus 5.6, high · switch · (AFTER M1-R1a)
+- Status: DONE (2026-12-22 13:47)
+- Blocks: M1-R1b
+- Caused by: M0-D285
+- Files: crates/sr-engine/shaders/hydro.wgsl:823 (`hll`'s star-state energy), crates/sr-physics/src/reference/hydro.rs:593 (the twin, the same formula), crates/sr-engine/shaders/sinks.wgsl `take`, milestones/m1/tasks/M1-R1a_probe/{make.py,common.py}, build/d276/giant2/dumps/s_8700.bin — all opened
+- Read: this file (rules + this task) + reports/spin_disk.md § Problem + milestones/m0/m0_contrat.md §2.3.4
+- Symptom (it would stop Phases 2 and 3 too): gas given a turning motion round the Giant's black hole ends the run with `SR-ERROR non-finite value in the state at step 8832, cell (397, 400), channel energy` (exit 5), 132 steps after the start, on the shipped build (RTX 5090; the scratch build on the Quadro too) · Repro: from the repo root, `mkdir -p build/m1-d7 && python3 -B milestones/m1/tasks/M1-R1a_probe/make.py spin build/d276/giant2/dumps/s_8700.bin build/m1-d7/spun.bin 64 1.0 && build/target/release/sandbox-reactions headless --scene preset:giant --load-dump build/m1-d7/spun.bin --steps 500 --adapter "RTX 5090" --out build/m1-d7/run` · Cause, measured: the HLLC energy flux computes `k.p.pi / mk`, mk = Σ(s_K − u_n) of the chosen side; with mk = 0, fac = 0 and Π/mk = ∞, so E = 0 × ∞ = NaN while mass and momentum stay finite. `select(k.p.pi / mk, 0.0, mk == 0.0)` alone removes it, and 100 steps from the unspun dump stay bit for bit (scratch copy, reports/spin_disk.md). Not measured: whether Σ or the sound speed is what makes mk zero; the twin (source only)
+- Deliver: the flux finite at mk = 0 in the shader and the twin → Verify 1, 2 · a case in scope `sod` that builds such a face on the twin and on the GPU, red without the guard, and its plant → Verify 2
+- Verify: 1. the Repro line above · Pass: `SR-HEADLESS DONE steps=500`, exit 0 · Fail: SR-ERROR.
+  2. `python3 tools/pb/verify.py sod state --claim --task M1-D7` · Pass: GO, 20 and 12 cases or more · Fail: NO-GO, or fewer cases.
+  3. `python3 tools/pb/verify.py --redarm sod --task M1-D7` · Pass: every plant RED · Fail: GREEN, or a refusal.
+- Adversarial: a guard that also changes a flux with mk ≠ 0, or hides a face that should not exist. A dump 100 steps from the unspun state must keep its md5 (a223e2d431eb6af2cc5fc0c9376778e2 on the RTX 5090, 2026-12-22), and the case must show which of Σ or c is zero.
+- Handoff: Spun gas no longer ends the run: when m_K = 0, `hll` returns the pressure alone (`wall`), its exact limit, in hydro.wgsl and the twin. Zero is c, not Σ: a cell's face Π rounds to 0 in f32 beside a cell the hole emptied (0/0, not Π/0).
+  Linux-pc, RTX 5090: the Repro DONE at 500 steps (2,000 too), the old spun state DONE at 1,500; unspun, young Giant 100 steps, old Giant 300 and Massive 300 keep their md5. `sod` 21/21, two new cases along ±x and ±y; --redarm sod 6 of 6 RED, state 2 of 2 RED.
+  Deviations: `wall` instead of the block's one-term guard, which is exact only when Π_K = 0; hll-swap and hll-for-hllc re-cut (their lines moved); docs/agent/physics.md and testing.md updated; state-renorm-skip re-cut here, not by M1-D6, on the lead's word « Yes fix it » (it alone had made the first claim NO-GO).
+  Not acted on: Π is not bracketed as Σ is (M0-D44), the deeper cause, since that would move faces with m_K ≠ 0; m_L = m_R = 0 stays a loud NaN, no route to it found by reading; the other three stale plants are M1-D6's.
+  Ran on model=claude-opus-5-6 level=high. My last call is the claim, verify.py sod state --claim; a NO-GO reopens this block. No commit. Detail: tasks/M1-D7.md. Next: M1-R1b (Sonnet 5.6, high).
 
 ## M1-R1b · The Giant spun from its birth — does it still leave a black hole with gas turning round it · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-R1a)
-- Status: TODO
+- Status: DONE (2026-12-22 14:43, started 13:49)
+- Carried flags: [M1-R1a, 2026-12-22] a spun state dies in the shipped engine until M1-D7 is in (filed above you). tasks/M1-R1a.md has the probe scripts; read_run.py reads a run's disk. Speeds: the young hole's disk turns at up to about 40 cells/t.u. and lasts at least 82 t.u. when turned by hand · [M1-D7, 2026-12-22] M1-D7 is in: the engine runs spun gas; a scratch copy made from this tree needs no guard of its own
 - Read: this file (rules + this task) + reports/spin_disk.md + milestones/m0/reports/rotation_jets.md + milestones/m0/tasks/M0-R14_probe/
 - Deliver: reports/spin_disk.md gains § Spun from the start, from runs of ≤ 10 min each in a scratch copy, no product code changed: the Giant's cloud given a slow spin at the start, three strengths, 1 % of support the largest, each run to its ending (about 3 min each on the RTX 5090), beside the same cloud with no spin: does it still leave a black hole, how much gas turns round it, for how long? → Verify 1 · the line «Reached in play:» in that report's § Recommendation: yes, no, or only with spin given to the gas later → Verify 2
 - Verify: 1. `grep -cE "^\| β [0-9.]+ \|.*(black hole|no black hole)" milestones/m1/reports/spin_disk.md` · Pass: ≥ 4, the cloud with no spin and one row for each strength · Fail: fewer.
   2. `sed -n '/^## Recommendation/,/^## /p' milestones/m1/reports/spin_disk.md | grep -c "Reached in play:"` · Pass: 1 · Fail: 0
 - Adversarial: M0-R14 measured the Massive alone: 1 % took its neutron star away. A disk that only a dump set turning by hand can show is not one a player will meet; say so in the first line.
-- Handoff: <placeholder>
+- Handoff: reports/spin_disk.md § Spun from the start: the Giant at β 0, 0.001, 0.003, 0.01 all end in a black hole; only 1 % leaves a disk (81 sb turning at the ending, 106 at t 206, 137 t.u. after the hole formed, end not seen), 17-30 cells across. «Reached in play: yes», from spin at the drop (S1, not built).
+  Every spin was written by hand into the step-1 dump. Most of the disk is inside the 12 cells where the grid alone drains gas; one run each; not measured: its look or brightness, friction on it, spins above 1 %, the Massive.
+  Verify 1: 4, Verify 2: 1; no scope, so no --claim. Kept for M1-R2: build/m1-r1b/ (2 dumps). Scratch: /tmp/claude-1000/s/332335697205/scratchpad/scratch_R1b. Detail: tasks/M1-R1b.md. model=claude-sonnet-5-6 level=high. Next: M1-R2 (Sonnet 5.6, high)
 
 ## M1-R2 · The black hole's look — bent light and a glowing disk in a flat world · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-R1b)
-- Status: TODO
-- Carried flags: [M1-TP, 2026-12-22] at the sandbox's own scale (G 1, c_sb 12,800) the Giant's hole, 6,881 sb, has 2GM/c² = 0.0001 cell, and light passing 10 cells away bends by 0.00002 rad: nothing a screen can show. The gas is swallowed within 2 cells (r_acc). So any visible bending is drawn at a chosen scale, and the report says so
+- Status: DONE (2026-12-22 15:00, started 14:48)
+- Carried flags: [M1-TP, 2026-12-22] at the sandbox's own scale (G 1, c_sb 12,800) the Giant's hole, 6,881 sb, has 2GM/c² = 0.0001 cell, and light passing 10 cells away bends by 0.00002 rad: nothing a screen can show. The gas is swallowed within 2 cells (r_acc). So any visible bending is drawn at a chosen scale, and the report says so · [M1-R1a, 2026-12-22] a real dump of the hole with a disk round it is made by tasks/M1-R1a_probe/make.py (tasks/M1-R1a.md § A disk for M1-R2's pictures); without it every kept hole state has no turning gas · [M1-R1b, 2026-12-22] a disk the life made by itself, no hand on it after step 1: build/m1-r1b/s_19544.bin (the ending, 81 sb turning) and s_37000.bin (t 206, 106 sb), 17 to 30 cells across, with observers.json; far smaller than make.py's hand-made one (reports/spin_disk.md § Spun from the start)
 - Ask (verbatim): M1-R1a's, whose first sentence is this block's.
 - Read: this file (rules + this task) + reports/spin_disk.md + milestones/m0/reports/black_hole.md + milestones/m0/m0_contrat.md §1.11 + crates/sr-engine/shaders/{render,glow}.wgsl
 - Deliver: reports/hole_look.md → Verify 1: what bending light around a hole means for a sheet seen from above, with its formula and source, then two to four looks — at least one seen from above and one tilted, as the lead picked for jets in M0-R14 — each saying which part is physics and which is drawing, its cost a frame on the Quadro, its blocks · one still picture of each look, made in a scratch copy from a real dump of the Giant's hole, in images/r2/ → Verify 2
 - Verify: 1. `grep -cE "^## (Problem|Looks|Physics and drawing|Cost|Recommendation)$" milestones/m1/reports/hole_look.md` · Pass: 5 · Fail: fewer.
   2. `ls milestones/m1/images/r2/*.png | wc -l` · Pass: ≥ 2, one for each look named in the report · Fail: fewer
 - Adversarial: a pretty ring that any black disc would get is a sticker. A look must change with the hole's mass and with the gas around it; show two masses.
-- Handoff: <placeholder>
+- Handoff: reports/hole_look.md: three looks (A from above · B tilted 75° · C today's view + a tilted window), pictures images/r2/, path tables checked against closed forms; recommended C. Drawn scale is a choice: r_s 3 cells per 7,000 sb, ~30,000 x the sandbox's own.
+  Lens pass on the Quadro, 1 sample: 0.02-0.33 ms a frame by size (4 samples full screen 1.06, over R25's 1 ms). Not in it: the render pass handing over temperature and turning, bloom, the browser. Block counts (3 · 4 · 3) are a judgement.
+  Verify 1: 5, Verify 2: 3 pictures; no product code, so no scope and no --claim. Notes: tasks/M1-R2.md, probe tasks/M1-R2_probe/; scratch /tmp/claude-1000/s/291663941352/scratchpad/scratch_M1-R2. model=claude-sonnet-5-6 level=high.
+  Next: M1-R3 (Sonnet 5.6, high), after the lead's desk run (register: Awaiting lead).
 
 ## M1-R3 · Where a frame's time goes, and what can be won · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-R2)
-- Status: TODO
+- Status: DONE (2026-12-22 15:43, started 15:09)
 - Carried flags: · [M0-TW walk 1] an empty world at Max runs 8 to 10 frames a second, 84 steps a frame, about 110 ms: the step cost the controller times leaves out the overhead around each step; ×0.1 runs at ×0.08 with no «running» note; the same star at Max runs half as fast in a game left open for hours · [M0-V16] on the Quadro a frame costs about 13 ms beyond its steps (about 2.4 on the RTX 5090), its cause not separated · [M0-TJ2] the lead: «maybe later in another milestone will we optimize further but not now» — the levers M0-T124 named, the box cut to the star among them (−39.9 ms a step early in a life); shortcut jumps; the gravity cadence · [M1-TP, 2026-12-22] before the first run, hand the lead the desk run and wait for its number («Before the speed research (Recommended)», 2026-12-22): the command and the rebuild are in docs/agent/running.md § Measuring the UI; and one notch of a real mouse wheel, which must zoom by one step · [M1-TP, 2026-12-22] measured 2026-12-22 on linux-pc, 200 steps from each dump: the Giant with its black hole 18.2 ms a step on the RTX 5090 and 131 ms on the Quadro (heat 69, gas flow 51); the Sun-like mid-life 2.68 and 6.46. The Giant's active box is the whole 800 × 800 world, the Sun-like's 144 × 144 · [M1-TB, 2026-12-22] the third slowness, half the speed in a game left open for hours, needs a run of hours: hand the lead the command, or write what the source reading ruled out. The other two are read off the same frame split
 - Read: this file (rules + this task) + milestones/m0/reports/top_speed.md § Routed + milestones/m0/reports/v16.md § Frame figures + docs/agent/time_control.md + milestones/m0/reports/walk1.md (TW-W9, TW-W16, TW-W27)
 - Deliver: reports/speed.md → Verify 1: the frame's time split pass by pass, steps and the rest, on the RTX 5090 and the Quadro, for an empty world at Max, the Sun-like mid-life at ×0.1, ×1 and Max, and the Giant with its black hole at ×1 and Max (R25's dump), then the cause of each of the three flagged slownesses, or what was ruled out → Verify 1 · a table of levers — gain in ms, blocks, and whether it changes the physics → Verify 2. A lever that changes the physics is marked «asks the lead»
 - Verify: 1. `grep -cE "^## (Problem|Measured|Causes|Levers|Recommendation)$" milestones/m1/reports/speed.md` · Pass: 5 · Fail: fewer.
   2. `sed -n '/^## Levers/,/^## /p' milestones/m1/reports/speed.md | grep -cE "^\|.*(changes nothing|asks the lead)"` · Pass: ≥ 4 · Fail: fewer
 - Adversarial: a timing read while another project uses the card. Record the card's load beside every figure, and repeat the one that decides.
-- Handoff: <placeholder>
+- Handoff: reports/speed.md: frame split on both cards, causes, 8 levers. Quadro's extra ms = the whole 7.7 MB summary copied back every frame (box only: Sun ×1 20 → 11 ms). Half speed = painted gas grows the box, not time open.
+  Empty world at Max: the clock counts card time only, and P5 records 128 rounds with no gas. ×0.1 = owed per frame, not per second (as §1.8.3 writes). Recommended: L1, then L2+L3, all «changes nothing». Verify 1: 5 · 2: 8.
+  Desk items, the lead's «run that yourself»: --measure-ui on Xvfb, RTX 5090 (the Quadro cannot present there): render_reserve_ms 1.267 now in assets/calibration.json. Wheel: one event, one step; xdotool's click is two (winit). Real mouse NOT PROVEN.
+  Seen, not filed: a browser's wheel notch may zoom two (source only). Not run: an hours-long game; the window itself (bench only). The Quadro here is in a PCIe x1 link. Claim: measure_ui calibration bench desktop.
+  Detail tasks/M1-R3.md; scratch /tmp/claude-1000/s/363407565979/scratchpad/scratch_M1-R3. model=claude-sonnet-5-6 level=high.
+  Next: M1-TJ1 (Opus 5.6, xhigh).
 
 ## M1-TJ1 · Stop or go — spin and the black hole · **PLAN + LEAD answers** · Opus 5.6, xhigh · switch · (AFTER M1-R3)
-- Status: TODO
+- Status: DONE (2026-12-22 16:07, started 15:54)
+- Carried flags: [M1-R2, 2026-12-22] The lead picked the look early, in M1-R2's session, 2026-12-22: «we go with c» — C, the world as today with a tilted window on the hole (reports/hole_look.md). M1-R2's reading: the look is picked; R25's go or stop is not yet said, since M1-R3's numbers are not in, so TJ1 asks only that and does not re-ask the look. · [M1-R3, 2026-12-22] reports/speed.md: today's step times equal M1-TP's (Sun 2.69 · 6.46 ms, Giant 18.1 · 131, RTX 5090 · Quadro), so R25's starting point stands. This box's Quadro sits in a PCIe x1 link: step times hold, frame times carry 11.5 ms of read-back
 - Read: this file (rules + this task + Phases 2 to 4) + reports/{spin_disk,hole_look,speed}.md + m1_rules.md § R25
 - Deliver: reports/stop_or_go.md: R25's four limits, each beside the research's number, then the pictures, from which the lead picks a look and says go or stop → Verify 2 · **go** — M1-TG1 and M1-TG2 flagged with the look and the friction law, R25's 10 days starting only at M1-TG1 → Verify 1 · **stop** — R25's stop: M1-TG1 and M1-TG2 N/A, the plan goes on at M1-T1 and then M1-TG3, M2's line in milestones.md brought forward → Verify 1
 - Verify: 1. `python3 tools/pb/plan.py lint --plan milestones/m1/m1_implementation_plan.md` · Pass: GO · Fail: NO-GO.
   2. `grep -cE "^## (Numbers against R25|The lead's words|What follows)$" milestones/m1/reports/stop_or_go.md` · Pass: 3 · Fail: fewer
 - Adversarial: numbers read kindly. An estimate that sits under a limit only by its thin basis is told to the lead as over.
-- Handoff: <placeholder>
+- Handoff: Go. The lead, 2026-12-22: «Go, picture first (Recommended)». The record is reports/stop_or_go.md; detail in tasks/M1-TJ1.md.
+  Order: the count of turning motion, spin at the drop, the window (look C), then friction with its strength picked on pictures, then Stir and the motion view if days are left. Flagged to M1-TG1 and M1-TG2; R25 has the go.
+  Against R25, on linux-pc: Giant's step +1.2 % / +1.1 % (friction's pass, RTX 5090 / Quadro) and drawing 0.07 ms, both under. Nothing spins: +0.9 % on the Quadro, under; RTX 5090 told as over, the card being loaded by another program (the shipped build itself went 2.69 → 7.09 ms). 10 days: told as over, the whole plan about 9 days at M0's pace since 5 November (4.0 tasks a day, not 7.2); picture first, about 5.
+  Found: on the 1 % spin's own disk, friction α 0.1 adds 12 % light and leaves 61 sb turning against 88 (20 t.u., one run each).
+  Assumed: a reading of R25 counts only when the «off» runs agree within 1 % (m1_rules.md § R25), because of that load; reversible by deleting the line. No limit changed. No product code changed.
+  Verify 1: GO · Verify 2: 3, both on linux-pc. Ran on model=claude-opus-5-6 level=xhigh.
+  Next: M1-T1 (Sonnet 5.6, high).
 
 ## M1-T1 · Painting from and past the world's edge · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-TJ1)
-- Status: TODO
+- Status: DONE (2026-12-22 16:25, started 16:16)
 - Carried flags: [M1-TC, 2026-12-22] ui_tools' case a_still_press_is_unchanged_and_the_world_edge_still_ends_one asserts the old rule in its last lines (left.rs, near line 973): re-cut them to m1_contrat.md §1.1, keep its first half
 - Ask (verbatim): the lead, 2026-12-21, at M0-TW's walk 6: «M1 makes it paint (Recommended)» for a press begun outside the world, «Send to M1 (Recommended)» for a flick released past the edge
 - Read: this file (rules + this task) + m1_contrat.md (its clause) + milestones/m0/reports/walk6.md (TW6-W2, TW6-W3) + crates/sr-app/src/ui/left.rs:480-600 + crates/sr-app/src/desktop.rs:600-660
@@ -326,34 +367,58 @@ Measured on linux-pc by M0-TZ, 2026-12-21, unless a line says otherwise.
 - Verify: 1. `python3 tools/pb/verify.py ui_tools --task M1-T1` · Pass: GO, at least 28 cases · Fail: NO-GO.
   2. `python3 tools/pb/verify.py --redarm ui_tools --task M1-T1` · Pass: both new plants RED · Fail: one GREEN
 - Adversarial: a press on a panel dragged over the world must still paint nothing. Test it beside the margin's press.
-- Handoff: <placeholder>
-
-Ordering note (M1-TB, 2026-12-22): M1-T3 runs before M1-T2. It is the block that makes both of M1's new strings legal, and M1-T2 uses one.
+- Handoff: A press from the margin paints from where it enters; a stroke past the edge, held or released, paints to the edge, a zoomed view's too; side panels, bars and Glow's colour bar still paint nothing (contract §1.1). ui_tools 28/0/0, 8/8 plants RED, clippy clean, wasm check OK, laserax-ai, claim as my last call.
+  Margin presses are told by position (egui gives them to no world widget): left.rs `Centre`, `Hold::stroke(now, button, &centre)`; desktop.rs builds it. Plants: tools-edge-in/out new, stroke-head-lost and tail-lost re-cut.
+  Readings: a press made while armed or under the Clear dialog stays dead if held after; button down with no pointer position keeps the press, painting restarts where it returns. The old world-edge case is renamed, first half unchanged.
+  NOT PROVEN (synthetic): no real mouse, window or browser; egui events with no window. Still stale, not mine (M1-D6's): capture-paint-ignored, capture-zoom-ignored, no-grav-work.
+  Model claude-sonnet-5-6, level high. Detail: tasks/M1-T1.md. Next: M1-T3 (Sonnet 5.6, high).
 
 ## M1-T3 · The age line when a stage's clock stands still · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-T1)
-- Status: TODO
+- Status: DONE (2026-12-22 16:36, started 16:32)
 - Carried flags: · [M0-TW walks 1 to 6] «1 s ≈ 0.00 milliseconds» while the age stands for minutes, from the iron core to the neutron star · [M0-TZ] source reading only: as specified — an iron core lasts about a day in the age table (crates/sr-physics/src/observe/age.rs, `tau_row`) and a timed stage stops at its end, so the rate is truly 0 and the words are what is wrong
 - Read: this file (rules + this task) + m1_contrat.md (the string) + crates/sr-app/src/ui/right.rs:85-120 + crates/sr-app/src/format.rs:125-150 + crates/sr-app/tests/strings.rs
 - Deliver: the contract's words in place of a rate that rounds to zero, in right.rs → Verify 1 · both rows of m1_contrat.md §4.1 in crates/sr-app/src/strings.rs (`star.surface_dark` is used by M1-T2, right after) → Verify 1 · crates/sr-app/tests/strings.rs reads M1's string table on top of M0's, m1_contrat.md added to `strings`' paths → Verify 1 · a plant (new) → Verify 2
 - Verify: 1. `python3 tools/pb/verify.py ui_star strings formats --task M1-T3` · Pass: GO · Fail: NO-GO.
   2. `python3 tools/pb/verify.py --redarm ui_star --task M1-T3` · Pass: the new plant RED · Fail: GREEN
 - Adversarial: a paused game also has a rate of 0 and shows no such line today. Both cases, side by side.
-- Handoff: <placeholder>
+- Handoff: Done on linux-pc (model claude-sonnet-5-6, level high): a rate under 0.01 ms/s reads «Age stands still until the next stage» (ui/right.rs); both M1 §4.1 rows are in strings.rs, and `strings` reads M1's table over M0's. Verify 1 GO (ui_star 20 · strings 3 · formats 23); Verify 2: ui_star 5/5 RED, new plant star-rate-still-as-zero included; 2 older plants my edit staled (star-rate-while-paused, star-hole-surface) re-cut.
+  Deviation: right.rs also withholds the rate before two instants and after 1 s with no frame (§1.4 row 2): AgeClock::rate returns 0 there, against its own «None before two instants» (age.rs, source reading; not edited).
+  NOT PROVEN (synthetic): not seen on a real star's life or in the window. Stale, left to M1-D6: capture-paint-ignored, capture-zoom-ignored, no-grav-work.
+  Next: M1-T2, at the rung its heading names.
 
 ## M1-T2 · «Surface» stops dropping to 10 K · **BUILD** · Opus 5.6, high · switch · (AFTER M1-T3)
-- Status: TODO
-- Carried flags: · [M0-TW walks 1 to 6] «Surface: 10.0 K» for one read on a burning star, on 28 of 153 reads of the Massive in walk 6, and in walk 4 for eight reads in a row, exactly while a second object showed · [M0-TZ] source reading only: `surface_temperature_sb` gives 0 when the light is not positive and `surface_kelvin` floors that at 10 K (crates/sr-physics/src/observe/translate.rs:182, 213); the light outside every object goes whole to the nearest one (crates/sr-physics/src/observe/tracker.rs, `credit_light`), so a second object can take a star's halo light and leave it none
+- Status: DONE (2026-12-22 16:58, started 16:42)
+- Carried flags: · [M0-TW walks 1 to 6] «Surface: 10.0 K» for one read on a burning star, on 28 of 153 reads of the Massive in walk 6, and in walk 4 for eight reads in a row, exactly while a second object showed · [M0-TZ] source reading only: `surface_temperature_sb` gives 0 when the light is not positive and `surface_kelvin` floors that at 10 K (crates/sr-physics/src/observe/translate.rs:182, 213); the light outside every object goes whole to the nearest one (crates/sr-physics/src/observe/tracker.rs, `credit_light`), so a second object can take a star's halo light and leave it none · [M1-T3, 2026-12-22] [M1-T3] star.surface_dark is already in crates/sr-app/src/strings.rs, and the `strings` scope reads m1_contrat.md §4.1 over M0's: use the key, add no row
 - Read: this file (rules + this task) + m1_contrat.md (its clause) + milestones/m0/reports/walk4.md (TW4-W24, TW4-W26) + the two functions above + docs/agent/readouts.md § Objects
 - Deliver: the cause measured on a dump or a replay that shows the drop, one line in the handoff → none — evidence · the panel shows what the contract's clause says in such a frame, the fix in tracker.rs or in crates/sr-app/src/ui/right.rs, wherever the cause is → Verify 1 · a case with two objects and a halo, a plant (new) → Verify 2 · docs/agent/readouts.md's line → none — read by M1-V1
 - Verify: 1. `python3 tools/pb/verify.py objects ui_star strings --task M1-T2` · Pass: GO, one case more than `objects` or `ui_star` expected when this block started · Fail: NO-GO.
   2. `python3 tools/pb/verify.py --redarm <the scope of the new plant> --task M1-T2` · Pass: RED · Fail: GREEN
 - Adversarial: hiding the zero instead of finding it. A star that truly stops shining, a cooling remnant, must still read cold.
+- Handoff: Done on linux-pc. Cause, measured on real stars replayed frame by frame (RTX 5090): a step whose heat solve is carried into the next frame put its time in one frame and its light in the next, so both read no light. All 170 dark frames were that; with the fix the same starts show none. The powers are now divided by the time of the steps that ended in the frame, and a frame that ended none keeps the last ones.
+  The walks' runs of reads with a second object are another cause: the ejecta fill the world and all the light leaves through their own blocks. By §1.3 an object's own light stays its own, so the neutron star reads «Surface: no light» for about 1,100 steps there. `credit_light` was not the cause: unchanged, no line in §0.3.
+  Verify 1 GO: objects 34, ui_star 22 (one and two new cases), strings already GO. Verify 2: objects 13/13 and ui_star 7/7 RED, new plants star-held-step-dark (both scopes) and star-dark-as-ten-kelvin. star-rate-while-paused and star-hole-surface re-cut, staled by my edit. ui_banner and classify GO.
+  Deviation: the fix is in tracker.rs, but watch.rs and banner.rs pass it on, so the slow-down's observers get it too: the two must see the same frames. In the window the stages no longer read zero burning around a held step; headless is unchanged.
+  Found, filed as M1-D8: observe_run is red (14 of 15), and was without my change; the test never followed M0-D256. Flags left on M1-D1 (the same split) and M1-T8 (`Stars::update` renamed).
+  NOT PROVEN (synthetic) for the panel's words: not seen in the window. Not acted on: crates/sr-engine/src/bench.rs:451 still feeds the old call; it reads events only. Stale plants left to M1-D6: capture-paint-ignored, capture-zoom-ignored, no-grav-work.
+  Ran on model=claude-opus-5-6 level=high. My last call is the claim, verify.py objects ui_star strings --claim; a NO-GO reopens this block. No commit. Detail: tasks/M1-T2.md. Next: M1-D8 (Sonnet 5.6, high).
+
+## M1-D8 · A readouts check has been red since the age clock learnt to read a fuel's spending · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-T2)
+- Status: TODO
+- Blocks: M1-V1 (its loop runs `observe_run`)
+- Caused by: M0-D256
+- Files: crates/sr-engine/tests/gpu/observe.rs:578-624, crates/sr-engine/src/watch.rs:55-97 (`Star`) and :470-500 (where it is filled), crates/sr-physics/src/observe/age.rs:195-235 — opened by M1-T2
+- Read: this file (rules + this task) + the files above + milestones/m0/m0_contrat.md §0.5 [M0-D256]
+- Symptom: `observe::the_four_readouts_are_the_librarys_for_the_last_frame` fails at observe.rs:617: the Watch's age 28,500,993.9 years, the test's own clock 999,998.8 (RTX 5090); red without M1-T2's change too (Quadro: 26,873,793.7 against 1,000,000.0). `observe_run` was last green at M0-D254 · Repro: `python3 tools/pb/verify.py observe_run --task M1-D8`, 4 min on a loaded linux-pc · Cause, measured: the test feeds its clock objects with a mass and a central hydrogen but no `spend_c`, which since M0-D256 bounds how fast a fuel ages the star, so its clock stands still; given an unlimited `spend_c` it reads 28,937,365.1. The per-frame `Star` record does not carry `spend_c`, so the test has nothing to feed
+- Deliver: the test's clock fed the frame's own `spend_c`, by a field on `Star` (serialised nowhere new: check summary.json's keys stay as they are) → Verify 1 · the two ages equal bit for bit, as the test asks, its assertion not loosened → Verify 1
+- Verify: 1. `python3 tools/pb/verify.py observe_run --task M1-D8` · Pass: GO, 15 cases · Fail: NO-GO.
+  2. `python3 tools/pb/verify.py --redarm observe_run --task M1-D8` · Pass: `age-not-carried` RED · Fail: GREEN
+- Adversarial: a tolerance wide enough to pass, or an unlimited `spend_c` in the test, would hide a Watch that feeds its clock wrongly.
 - Handoff: <placeholder>
 
 ## M1-T8 · A just-painted stroke reads «Gas cloud» first · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-T2)
 - Status: TODO
 - Ask (verbatim): the lead, 2026-12-22, at M1-TC: «Gas cloud» at first (Recommended), shown as «It reads «Gas cloud» until it has stayed cold and still for 10 units of game time (about 8 seconds at ×1), then «Failed star». […] The age starts small too. Display only, no physics change.»
-- Carried flags: · [M0-TW walk 4] a painted stroke reads «Failed star: too light to ignite … Age: 120 million years» about one second in (walk4.md, TW4-W10) · [M1-TC] source reading only: `Stars::remnants` already keeps the sim time a remnant stage was first shown, but `Stars::update` banks the age before it updates that map
+- Carried flags: · [M0-TW walk 4] a painted stroke reads «Failed star: too light to ignite … Age: 120 million years» about one second in (walk4.md, TW4-W10) · [M1-TC] source reading only: `Stars::remnants` already keeps the sim time a remnant stage was first shown, but `Stars::update` banks the age before it updates that map · [M1-T2, 2026-12-22] `Stars::update` is now a test-only wrapper: the window calls `Stars::update_ended`, where the age is banked before the remnants map; right.rs's line numbers moved by about 15
 - Read: this file (rules + this task) + m1_contrat.md §1.5 and its row in §5 + crates/sr-app/src/ui/right.rs:120-226 and 305-335
 - Deliver: the panel's stage and the age's stage by the contract's §1.5, in crates/sr-app/src/ui/right.rs alone → Verify 1 · a case that follows one light object through 9, 11 and 20 t.u., and one whose gas showed a collapse first → Verify 1 · a plant tests/plants/star-failed-at-once.patch (new) with its entry in tools/pb/verify.json → Verify 2 · docs/agent/readouts.md's line → none — read by M1-V1
 - Verify: 1. `python3 tools/pb/verify.py ui_star --task M1-T8` · Pass: GO, two cases more than `ui_star` expected when this block started · Fail: NO-GO.
@@ -363,6 +428,7 @@ Ordering note (M1-TB, 2026-12-22): M1-T3 runs before M1-T2. It is the block that
 
 ## M1-D1 · «Mass» falls by a third in one read when a star's cloud splits · **BUILD** · Opus 5.6, high · switch · (AFTER M1-T8)
 - Status: TODO
+- Carried flags: [M1-T2, 2026-12-22] the same split leaves the neutron star with no light: from step 25,500 to 26,500 of build/d296/gpu/life28400 all the light leaves through the second object's own blocks (the ejecta, spread over the whole world), so the panel reads «Surface: no light» for about 1,100 steps; if the cloud stays the star's, its light does too (tasks/M1-T2.md)
 - Blocks: nothing
 - Caused by: unknown
 - Files: crates/sr-physics/src/observe/tracker.rs (1,730 lines: an object is its touching blocks above a density) — not opened past `credit_light`; the task confirms
@@ -445,6 +511,7 @@ Ordering note (M1-TB, 2026-12-22): M1-T3 runs before M1-T2. It is the block that
 
 ## M1-D6 · Four planted bugs no longer fit the code, and the phase's sweep would refuse them · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-T6)
 - Status: TODO
+- Carried flags: [M1-D7, 2026-12-22] hydro.wgsl's lines moved down by 5 below `hll` (your 1273-1275); still the same four stale plants after M1-D7 · [M1-D7, 2026-12-22] state-renorm-skip is re-cut and proven RED (the lead's word): three of your four are left, no-grav-work, capture-paint-ignored, capture-zoom-ignored; your Verify 2 on `state` is already met
 - Blocks: M1-TR1a (`no-grav-work` is one of its eight plants)
 - Caused by: unknown — `no-grav-work` by a commit after b98a8466 (it fits there and not at a35ba1cd), the other three before b98a8466
 - Files: tests/plants/{no-grav-work,state-renorm-skip,capture-paint-ignored,capture-zoom-ignored}.patch, and the code each names: crates/sr-engine/shaders/hydro.wgsl:1273-1275, crates/sr-engine/shaders/floors.wgsl:123 and :298, crates/sr-app/src/desktop.rs:273-287 — all opened
@@ -481,6 +548,7 @@ Ordering note (M1-TB, 2026-12-22): M1-T3 runs before M1-T2. It is the block that
 
 ## M1-TV1 · UI/UX pass — the star panel, the edge and the tools · **BUILD** · Sonnet 5.6, high · switch · (AFTER M1-TR1b)
 - Status: TODO
+- Carried flags: [M1-T1, 2026-12-22] a capture's paint action edits cells directly and never goes through left::Button, so it cannot show §1.1's margin press or flick past the edge; both are unproven with a real pointer (tasks/M1-T1.md)
 - Read: this file (rules + this task) + docs/agent/running.md § Captures + m1_contrat.md
 - Deliver: every state Phase 1 changed captured into images/tv1/ and looked at — a star with a second object beside it, an iron core's age line, a just-painted stroke at 5 and at 12 units of game time (its name and its age), strokes from and past each edge, one second and one tap of Heat, the neutron star at zoom 8 — each filed as a D, flagged for the lead or passed with one line → Verify 1 · a page with only the captures that need the lead's eyes, the remarks verbatim in reports/review1.md, then triaged → Verify 1
 - Verify: 1. `ls milestones/m1/images/tv1/*.png | wc -l` · Pass: ≥ 11, one for each state above, every one named in tasks/M1-TV1.md · Fail: fewer, or a capture with no verdict
@@ -505,7 +573,7 @@ Ordering note (M1-TB, 2026-12-22): M1-T3 runs before M1-T2. It is the block that
 
 ## M1-TG1 · Task generation — Phase 2: spin · **PLAN** · Opus 5.6, xhigh · switch · (AFTER the Phase 1 commit gate)
 - Status: TODO
-- Carried flags: · [M0-TB] two near-ceiling blocks of M0's first plan kept a part that had its own check, and two tuning blocks kept checks that needed the recalibration their own tuning forced: cut one notch smaller than the ceiling (milestones/m0/reports/size_pass.md §4) · [M0-R14] the order: the angular momentum ledger, spin at the drop, a Stir tool, a view and a readout that show it — off by default, the presets' endings and calibration untouched · [M1-TB, 2026-12-22] M1-TB found three blocks to cut in Phase 1 (R1, T5, TR1), each with two subjects or two kinds of file, and one order fault: M1-T2 needed a string only M1-T3 makes legal. Before you file, ask of every block: does it use a string, a scope or an attribute that a later block adds? And a time bar must count the healthy arm too: M1-TR1's «under 8 h» left out 11 h 30 min of them (reports/size_pass.md § Splits)
+- Carried flags: · [M0-TB] two near-ceiling blocks of M0's first plan kept a part that had its own check, and two tuning blocks kept checks that needed the recalibration their own tuning forced: cut one notch smaller than the ceiling (milestones/m0/reports/size_pass.md §4) · [M0-R14] the order: the angular momentum ledger, spin at the drop, a Stir tool, a view and a readout that show it — off by default, the presets' endings and calibration untouched · [M1-TB, 2026-12-22] M1-TB found three blocks to cut in Phase 1 (R1, T5, TR1), each with two subjects or two kinds of file, and one order fault: M1-T2 needed a string only M1-T3 makes legal. Before you file, ask of every block: does it use a string, a scope or an attribute that a later block adds? And a time bar must count the healthy arm too: M1-TR1's «under 8 h» left out 11 h 30 min of them (reports/size_pass.md § Splits) · [M1-R1b, 2026-12-22] the Giant reaches a disk in play only through spin at the drop (S1) at 1 % of support, edge speed 2.17 cells/t.u.; 0.3 % leaves nothing turning. The Massive at 1 % lost its neutron star (M0-R14, not re-run), so one strength does not suit every preset (reports/spin_disk.md § Spun from the start) · [M1-TJ1, 2026-12-22] the lead's go, 2026-12-22: «Go, picture first (Recommended)» (reports/stop_or_go.md). Phase 2 holds what the picture needs: the count of turning motion (S4), then spin at the drop (S1). The Stir tool (S2) and the view that shows motion (S3) go behind Phase 3's window and friction, if days are left. This replaces the order in M0-R14's flag above. About 21 tasks to the picture, 5 days at M0's pace since 5 November (4.0 a day, not the 7.2 of R25's basis), 8 to 10 at its slowest: count against 4.0. The look is C, a tilted window. S4's cost is not measured, and +2 % is only 0.05 ms on the RTX 5090: book it only where something spins
 - Read: this file (rules + Phases 1 to 3) + m1_rules.md § R25 + reports/{stop_or_go,spin_disk,size_pass}.md
 - Deliver: first act, R25's end date written: this block's start day plus 10 → Verify 2 · PLAYBOOK §2.2's TG for Phase 2 alone: its contract clauses in m1_contrat.md, its blocks sized to §2.1, its TV, and a closing V that reads R25's four limits on the real build before its sweep → Verify 1 · every block's `Read:` names m1_rules.md § R25, and the first BUILD block keeps the base binary → Verify 3 · the blocks of Phases 2 and 3 counted against the days left, and where they do not fit the lead is told before anything is built → none — the lead's word
 - Verify: 1. `python3 tools/pb/plan.py lint --plan milestones/m1/m1_implementation_plan.md` · Pass: GO · Fail: NO-GO.
@@ -518,6 +586,7 @@ Ordering note (M1-TB, 2026-12-22): M1-T3 runs before M1-T2. It is the block that
 
 ## M1-TG2 · Task generation — Phase 3: the glowing disk and the bent light · **PLAN** · Opus 5.6, xhigh · switch · (AFTER M1-TG1's phase)
 - Status: TODO
+- Carried flags: [M1-TJ1, 2026-12-22] the lead's go, 2026-12-22: «Go, picture first (Recommended)»; look C, «we go with c» (reports/stop_or_go.md). File the window's blocks first, then friction, then the Stir tool and the motion view, if days are left. Friction: M1-R1a's F2, the α law, explicit, within 64 cells of a hole, not run at all where there is no hole; its strength is the lead's pick, on pictures, α 0 among them. On the 1 % spin's own disk α 0.1 added 12 % light and left 61 sb turning against 88 after 20 t.u. (one run each). Until friction is in, the disk's glow is the heat of gas falling in: physics, not drawing
 - Read: this file (rules + Phases 2 and 3) + m1_rules.md § R25 + reports/{stop_or_go,spin_disk,hole_look}.md
 - Deliver: PLAYBOOK §2.2's TG for Phase 3 alone: the friction law with its oracle (R8), its heat in the ledger, the look the lead picked, their TV, and a closing V that reads R25's four limits before its sweep, the +10 % over both phases together → Verify 1 · every block's `Read:` names m1_rules.md § R25 → Verify 2 · the blocks counted against the days left to R25's end date, and where they do not fit the lead is told before anything is built → none — the lead's word
 - Verify: 1. `python3 tools/pb/plan.py lint --plan milestones/m1/m1_implementation_plan.md` · Pass: GO · Fail: NO-GO.
@@ -529,6 +598,7 @@ Ordering note (M1-TB, 2026-12-22): M1-T3 runs before M1-T2. It is the block that
 
 ## M1-TG3 · Task generation — Phase 4: speed and the browser · **PLAN** · Opus 5.6, xhigh · switch · (AFTER M1-TG2's phase, or a stop by R25 whenever it falls)
 - Status: TODO
+- Carried flags: [M1-R3, 2026-12-22] reports/speed.md § Levers: L1 (copy back only the box's blocks) first, then L2 with L3; L1's gain is measured on a Quadro in a PCIe x1 link, so another machine gains less; the 5090 at Max is processor-bound, 50 to 72 ms a frame over a day
 - Read: this file (rules + Phases 1 and 4) + reports/{speed,web_life}.md + m1_rules.md § R20, § R26
 - Deliver: PLAYBOOK §2.2's TG for Phase 4 alone: after a stop, R25's removal D first, if one was filed, then one block for each lever that changes nothing in the physics, the best first, then the browser's faults, then each lever that changes the physics put to the lead with its gain, before its block → Verify 1
 - Verify: 1. `python3 tools/pb/plan.py lint --plan milestones/m1/m1_implementation_plan.md` · Pass: GO · Fail: NO-GO

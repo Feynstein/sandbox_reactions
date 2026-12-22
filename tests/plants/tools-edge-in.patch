@@ -1,0 +1,13 @@
+--- a/crates/sr-app/src/ui/left.rs
++++ b/crates/sr-app/src/ui/left.rs
+@@ -527,7 +527,9 @@
+     /// panel or Glow's colour bar.
+     fn takes(&self, pos: egui::Pos2) -> bool {
+         let on_bar = self.colour_bar_held || self.colour_bar.is_some_and(|bar| bar.contains(pos));
+-        self.cell(pos).is_some() || (self.area.contains(pos) && !on_bar)
++        // Planted: the world's presses alone, as M0 had it (TW6-W2) — a press begun on the margin and dragged in paints nothing.
++        let _ = on_bar;
++        self.cell(pos).is_some()
+     }
+ 
+     /// The side of a cell on screen.

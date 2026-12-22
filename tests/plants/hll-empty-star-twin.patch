@@ -1,0 +1,12 @@
+--- a/crates/sr-physics/src/reference/hydro.rs
++++ b/crates/sr-physics/src/reference/hydro.rs
+@@ -588,9 +588,6 @@
+         let (ml, mr) = (l.p.sigma * (s_l - unl), r.p.sigma * (s_r - unr));
+         let s_star = (r.p.pi - l.p.pi + ml * unl - mr * unr) / (ml - mr);
+         let (k, fk, sk, un, mk) = if s_star >= 0.0 { (l, fl, s_l, unl, ml) } else { (r, fr, s_r, unr, mr) };
+-        if mk == 0.0 {
+-            return Self::wall(k, dir);
+-        }
+         let fac = mk / (sk - s_star);
+         let mut star = [0.0; COMPONENTS];
+         star[0] = fac;

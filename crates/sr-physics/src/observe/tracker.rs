@@ -257,9 +257,29 @@ impl Tracker {
 
     /// A frame's report in: its objects out, by id. Every id is new or inherited by §1.9.2's rule, never reused.
     pub fn update(&mut self, report: &Report) -> &[Object] {
+        self.observe(report, report.sim_dt)
+    }
+
+    /// A frame of the window's in, where a step can begin in one frame and end in the next (P5's carry, §0.5 [M0-TJ4] (6)): the
+    /// step's Δt is in the sim time of the frame it began in (`report.sim_dt`, what the sinks moved on), its light and its burning
+    /// in the frame it ends in. `ended_dt` is the Δt of the steps that ended in this frame, and the powers are the frame's sums
+    /// over it. Where none ended nothing was booked, so each object keeps the powers its id had, and a new one has none (M1-T2:
+    /// a held step read L 0 twice, in its own frame and in the next, whose sim time was 0).
+    pub fn update_ended(&mut self, report: &Report, ended_dt: f64) -> &[Object] {
+        if ended_dt > 0.0 {
+            return self.observe(report, ended_dt);
+        }
+        let last = self.objects.clone();
+        self.observe(report, 0.0);
+        self.keep_powers(&last);
+        &self.objects
+    }
+
+    /// `report`'s objects, their powers its sums over `ended_dt`.
+    fn observe(&mut self, report: &Report, ended_dt: f64) -> &[Object] {
         let mut found: Vec<Found> = components(&self.config, report)
             .into_iter()
-            .map(|list| measure(&self.config, report, list))
+            .map(|list| measure(&self.config, report, ended_dt, list))
             .chain(lone_sinks(report).into_iter().map(|k| measure_sink(&self.config, report, k)))
             .filter(|f| f.object.mass >= self.config.wisp_mass)
             .collect();
@@ -271,7 +291,7 @@ impl Tracker {
             let weight = f.weights.values().sum::<f64>() + sinks.iter().map(|s| s.m).sum::<f64>();
             previous.push(Previous { id, weight, blocks: std::mem::take(&mut f.weights), sinks });
         }
-        credit_light(report, &mut found);
+        credit_light(report, ended_dt, &mut found);
         self.objects = found.into_iter().map(|f| f.object).collect();
         self.objects.sort_by_key(|o| o.id);
         self.previous = previous;
@@ -286,6 +306,12 @@ impl Tracker {
         // The last frame's objects stay in place: the identity reads them (`holds_centre`).
         let last = self.objects.clone();
         self.update(&Report { sim_dt: 0.0, ..report.clone() });
+        self.keep_powers(&last);
+        &self.objects
+    }
+
+    /// Each object takes the powers its id had in `last`; one with no id there keeps its own.
+    fn keep_powers(&mut self, last: &[Object]) {
         for o in &mut self.objects {
             if let Some(was) = last.iter().find(|w| w.id == o.id) {
                 o.luminosity = was.luminosity;
@@ -299,7 +325,6 @@ impl Tracker {
                 o.envelope_mass = was.envelope_mass;
             }
         }
-        &self.objects
     }
 
     /// For each previous object, each of its sinks' successor in `report` (an index into its sinks): the sink nearest the
@@ -598,9 +623,9 @@ fn components(config: &TrackerConfig, report: &Report) -> Vec<Vec<usize>> {
 
 /// The nearest star's light (§0.5 [M0-D53]): each block outside every listed object adds its radiated energy to the L of
 /// the listed object whose member block is nearest; ties to the heavier object, then the lower id.
-fn credit_light(report: &Report, objects: &mut [Found]) {
+fn credit_light(report: &Report, ended_dt: f64, objects: &mut [Found]) {
     let columns = report.columns as i64;
-    if columns == 0 || objects.is_empty() || report.sim_dt <= 0.0 {
+    if columns == 0 || objects.is_empty() || ended_dt <= 0.0 {
         return;
     }
     let rows = report.blocks.len() as i64 / columns;
@@ -651,7 +676,7 @@ fn credit_light(report: &Report, objects: &mut [Found]) {
         }
     }
     for (f, extra) in objects.iter_mut().zip(credited) {
-        f.object.luminosity = f.object.luminosity_own + extra / report.sim_dt;
+        f.object.luminosity = f.object.luminosity_own + extra / ended_dt;
     }
 }
 
@@ -749,7 +774,7 @@ fn burning_at(config: &TrackerConfig, sigma: f64, x: &[f64; 10], t: f64) -> [f64
     q
 }
 
-fn measure(config: &TrackerConfig, report: &Report, members: Vec<usize>) -> Found {
+fn measure(config: &TrackerConfig, report: &Report, ended_dt: f64, members: Vec<usize>) -> Found {
     let list: &[usize] = &members;
     let block = config.block as f64;
     let r_min = block / 2.0;
@@ -846,8 +871,8 @@ fn measure(config: &TrackerConfig, report: &Report, members: Vec<usize>) -> Foun
     };
     let kinetic_t: f64 = list.iter().map(|&i| tangential(i)).sum();
 
-    // Powers over the frame.
-    let dt = report.sim_dt;
+    // Powers over the frame's ended steps.
+    let dt = ended_dt;
     let per_time = |energy: f64| if dt > 0.0 { energy / dt } else { 0.0 };
     let sum = |f: &dyn Fn(&BlockData) -> f64| -> f64 { list.iter().map(|&i| f(at(i))).sum() };
     let l_group: [f64; 7] = std::array::from_fn(|g| per_time(sum(&|b| b.nuclear[g])));
@@ -1252,6 +1277,40 @@ mod tests {
         r.sim_dt = 0.0;
         let o = Tracker::new(cfg()).update(&r).to_vec();
         assert_eq!((o[0].luminosity, o[0].l_nuc, o[0].l_nu), (0.0, 0.0, 0.0));
+    }
+
+    /// M1-T2 (G-SURFACE): a star whose light leaves through its halo, a second object beside it, played in frames that a step's P5 is
+    /// carried across (§0.5 [M0-TJ4] (6)). Each step lasts 0.5 and gives the same light, so every frame reads the same powers: the
+    /// one that began a step and ended none (nothing booked), the one that ended it alone (no sim time), and those with whole
+    /// steps on one side of the edge. A star that stops shining over an ended step still reads 0.
+    #[test]
+    fn a_step_held_across_frames_leaves_every_power_as_it_was() {
+        // `ended` steps' worth of light and burning, `begun` steps' worth of sim time.
+        let frame = |begun: f64, ended: f64| {
+            let mut r = report(24, 11);
+            r.sim_dt = 0.5 * begun;
+            rect(&mut r, 4..7, 4..7, 1000.0);
+            rect(&mut r, 18..19, 5..6, 1000.0);
+            let light = halo(&mut r, 5, 5, 3, 2.0 * ended);
+            let core = &mut r.blocks[5 * 24 + 5];
+            (core.nuclear[0], core.neutrino_lost) = (3.0 * ended, ended);
+            (r, light)
+        };
+        let mut t = Tracker::new(cfg());
+        let (whole, light) = frame(1.0, 1.0);
+        let steady = t.update_ended(&whole, 0.5).to_vec();
+        assert_eq!(steady.len(), 2, "the star and a second object");
+        assert_eq!((steady[0].luminosity, steady[0].luminosity_own, steady[0].l_nuc, steady[0].l_nu), (light / 0.5, 0.0, 6.0, 2.0));
+        for (begun, ended, what) in [
+            (1.0, 0.0, "a step begun and held"),
+            (0.0, 1.0, "the held step ended alone"),
+            (3.0, 2.0, "two steps and a third held"),
+            (3.0, 4.0, "the held step and three more"),
+            (1.0, 1.0, "a whole step"),
+        ] {
+            assert_eq!(t.update_ended(&frame(begun, ended).0, 0.5 * ended), &steady[..], "{what}");
+        }
+        assert_eq!(t.update_ended(&frame(1.0, 0.0).0, 0.5)[0].luminosity, 0.0, "a step ended with no light: dark");
     }
 
     /// A ring of halo blocks around (`col`, `row`) at Chebyshev distance `ring`: under Σ_obj, a little mass, `radiated` each.

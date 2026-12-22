@@ -557,6 +557,9 @@ impl Hydro {
     /// a composition contact at rest stays a step (reports/contact_flux.md). F_Σ has s*'s sign, so X_K is its upwind side.
     /// [M0-D287] `near` (a face beside a held core, module doc) and converging (u_L > u_R): HLL's flux, (S_R F_L − S_L F_R +
     /// S_L S_R (U_R − U_L))/(S_R − S_L), its species F_Σ·X of the upwind side.
+    /// [M1-D7] m_K = 0 — side K's c is 0: a cell over 2⁵³ (f32: 2²⁴) times its thin neighbour's Π and at most a quarter of
+    /// its other one's has a face Π, c − ½·2(c − n), that rounds to 0, its Σ still > 0 — leaves U*_K empty and Π_K/m_K
+    /// undefined: the flux is its limit, Π_K alone ([`Hydro::wall`]).
     fn hll(l: &Face, r: &Face, dir: usize, near: bool) -> [f64; COMPONENTS] {
         let normal = |p: &Prim| if dir == 0 { p.u } else { p.v };
         let (unl, unr) = (normal(&l.p), normal(&r.p));
@@ -585,6 +588,9 @@ impl Hydro {
         let (ml, mr) = (l.p.sigma * (s_l - unl), r.p.sigma * (s_r - unr));
         let s_star = (r.p.pi - l.p.pi + ml * unl - mr * unr) / (ml - mr);
         let (k, fk, sk, un, mk) = if s_star >= 0.0 { (l, fl, s_l, unl, ml) } else { (r, fr, s_r, unr, mr) };
+        if mk == 0.0 {
+            return Self::wall(k, dir);
+        }
         let fac = mk / (sk - s_star);
         let mut star = [0.0; COMPONENTS];
         star[0] = fac;

@@ -1,0 +1,86 @@
+# M1-D7 repro before the fix, 2026-12-22T13:23:43-05:00
+spin R=64.0 f=1.0: 12861 cells, mass 978.5, hole 6881, v_c(10)=25.5
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ERROR non-finite value in the state at step 8832, cell (397, 400), channel energy
+exit 5
+# state one step before
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ERROR non-finite value in the state at step 8830, cell (397, 400), channel energy
+n=110: SR-HEADLESS DONE steps=110 sim_time=63.253431 until=none
+n=120: SR-HEADLESS DONE steps=120 sim_time=63.309417 until=none
+n=125: SR-ERROR non-finite value in the state at step 8824, cell (397, 400), channel energy
+n=126: SR-ERROR non-finite value in the state at step 8825, cell (397, 400), channel energy
+n=127: SR-ERROR non-finite value in the state at step 8826, cell (397, 400), channel energy
+n=128: SR-ERROR non-finite value in the state at step 8827, cell (397, 400), channel energy
+n=129: SR-ERROR non-finite value in the state at step 8828, cell (397, 400), channel energy
+n=130: SR-ERROR non-finite value in the state at step 8829, cell (397, 400), channel energy
+n=123: SR-ERROR non-finite value in the state at step 8822, cell (397, 400), channel energy
+n=124: SR-ERROR non-finite value in the state at step 8823, cell (397, 400), channel energy
+n=122: SR-HEADLESS DONE steps=122 sim_time=63.320517 until=none
+n=121: SR-HEADLESS DONE steps=121 sim_time=63.314970 until=none
+x+ of (397,400) Pi l/c/r 2.3645089 0.58844566 5e-10 l/c 4.018228
+    Sigma raw face f32 = 0.0016301572  neighbour 1e-08
+    Pi face f32 = 0.0  neighbour 5e-10
+x+ of (397,399) Pi l/c/r 2.1919394 0.6345783 0.0020453131 l/c 3.454167
+    Sigma raw face f32 = 0.004094254  neighbour 9.171863e-05
+    Pi face f32 = 0.08710474  neighbour 0.0020453131
+SR-HEADLESS DONE steps=100 sim_time=62.994852 until=none
+a223e2d431eb6af2cc5fc0c9376778e2  build/m1-d7/base100/dumps/s_8800.bin
+# after the fix, 2026-12-22T13:28:23-05:00
+redarm exit 1
+sod · clean: no pass of the whole scope on these bytes on laserax-ai (a path, a plant or the runner edited since) - no arm run
+redarm: 6 plants · 0 run · scope sod · box laserax-ai
+=== NO-GO: no pass of `sod` on these bytes to stand for the clean copy - make it first: python3 tools/pb/verify.py sod --task M1-D7 (or --with-clean for a fresh campaign) ===
+new100 exit 0 : SR-HEADLESS DONE steps=100 sim_time=62.994852 until=none
+a223e2d431eb6af2cc5fc0c9376778e2  build/m1-d7/new100/dumps/s_8800.bin
+run exit 0 : SR-HEADLESS DONE steps=500 sim_time=65.474130 until=none
+
+real	0m13.518s
+user	0m21.173s
+sys	0m1.517s
+sod exit 0
+anchor: 141 path×scope entries moved by this run
+anchor: 496 paths checked · 20264 skipped (4 classes) · 2 never checked · 61 stale · 0 unclassified · 0 owed · 559 covered of 20823 visible
+verify: 21 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 30 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 27.47->26.86
+=== GO ===
+SR-HEADLESS DONE steps=2000 sim_time=74.580928 until=none
+redarm exit 0
+progress: still running redarm sod: plant hll-empty-star-twin · elapsed 3 min · ETA ~50 s — thin basis: one case of sod: last run of sod on laserax-ai (2026-12-22) (no arm of plant hll-empty-star-gpu with seconds on record; no arm of plant hll-empty-star-t
+progress: still running redarm sod: plant hll-empty-star-gpu · elapsed 4 min · ETA ~12 s — thin basis: one case of sod: last run of sod on laserax-ai (2026-12-22) (no arm of plant hll-empty-star-gpu with seconds on record; no arm of plant hll-empty-star-tw
+progress: campaign sod 6/6 plants · RED 6 · GREEN 0 · ERROR 0 · 4 min
+sod · clean: proven by M1-D7 2026-12-22T13:29:14-05:00 (fingerprint 57db1bdf181a) · a copy passed for M0-D285 2026-12-20T22:23:03-05:00
+sod · plant hll-swap · RED (proven: 17 failed) · re-armed: (b) crates/sr-engine/shaders/hydro.wgsl moved since its red
+sod · plant hll-hot-face-twin · RED (proven: 1 failed) · re-armed: (b) crates/sr-physics/src/reference/hydro.rs moved since its red
+sod · plant hll-hot-face-gpu · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/shaders/hydro.wgsl moved since its red
+sod · plant hll-for-hllc · RED (proven: 2 failed) · re-armed: (b) crates/sr-engine/shaders/hydro.wgsl moved since its red
+sod · plant hll-empty-star-twin · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+sod · plant hll-empty-star-gpu · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+redarm: 6 plants · 6 red · 0 vouched · 0 green · 0 errors · scope sod · 4 min · 1 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-D7.sod.redarm.log
+=== GO ===
+
+real	4m6.473s
+user	13m8.891s
+sys	0m39.420s
+spin R=64.0 f=1.0: 12870 cells, mass 34.4, hole 9026, v_c(10)=29.2
+gia_old: SR-HEADLESS DONE steps=300 sim_time=118.292067 until=none
+c9ad612b85499c047b245cd06f81cd91  build/m1-d7/gia_old/dumps/s_25716.bin
+gia_new: SR-HEADLESS DONE steps=300 sim_time=118.292067 until=none
+c9ad612b85499c047b245cd06f81cd91  build/m1-d7/gia_new/dumps/s_25716.bin
+mas_old: SR-HEADLESS DONE steps=300 sim_time=213.024068 until=none
+0b256162dde866740b29d8042ce7e2bb  build/m1-d7/mas_old/dumps/s_27748.bin
+mas_new: SR-HEADLESS DONE steps=300 sim_time=213.024068 until=none
+0b256162dde866740b29d8042ce7e2bb  build/m1-d7/mas_new/dumps/s_27748.bin
+old_spun: SR-HEADLESS DONE steps=1500 sim_time=125.592543 until=none
+45c8a21a0524408369d692a988bbc33e  build/m1-d7/old_spun/dumps/s_26916.bin
+
+real	1m5.894s
+user	3m29.089s
+sys	0m7.683s
+# state-renorm-skip re-cut, lead's word, 2026-12-22T13:47:09-05:00
+verify: 12 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 1.67 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 0.35->0.4
+=== GO ===
+progress: campaign state 2/2 plants · RED 2 · GREEN 0 · ERROR 0 · 29 s
+state · plant state-renorm-skip · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/shaders/floors.wgsl moved since its red
+state · plant state-inspect-row · RED (proven: 2 failed) · re-armed: (c) the scope's check changed since its red - its entry or the runner
+redarm: 2 plants · 2 red · 0 vouched · 0 green · 0 errors · scope state · 29 s · 1 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-D7.state.redarm.log
+=== GO ===

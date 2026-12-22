@@ -1,0 +1,28 @@
+M1-R2 log · linux-pc · 2026-12-22T19:48:04Z
+spun dump made from build/d276/giant2/dumps/s_8700.bin; run on RTX 5090 in scratch copy /tmp/claude-1000/s/291663941352/scratchpad/scratch_M1-R2
+[19:54:29Z] young_spun run: 0 SR-HEADLESS DONE steps=16700 sim_time=147.607470 RTX 5090 (dumps to s_25000)
+[19:58:51Z] lens pass timing, Quadro RTX 4000, 200 runs each after 20 warm-up:
+adapter "Quadro RTX 4000"
+lensdata/p_c_young7134_above_800_ss1.bin 800x800 ms median 0.110 p10 0.109 p90 0.110
+lensdata/p_c_young7134_above_800_ss2.bin 800x800 ms median 0.377 p10 0.376 p90 0.377
+lensdata/p_c_young7134_above_1080_ss1.bin 1080x1080 ms median 0.194 p10 0.193 p90 0.194
+lensdata/p_c_young7134_above_1080_ss2.bin 1080x1080 ms median 0.560 p10 0.560 p90 0.561
+lensdata/p_c_young7134_tilt_800_ss1.bin 800x622 ms median 0.085 p10 0.085 p90 0.086
+lensdata/p_c_young7134_tilt_800_ss2.bin 800x622 ms median 0.290 p10 0.290 p90 0.291
+lensdata/p_c_young7134_tilt_1920_ss1.bin 1920x1080 ms median 0.306 p10 0.306 p90 0.307
+lensdata/p_c_young7134_tilt_1920_ss2.bin 1920x1080 ms median 1.063 p10 1.063 p90 1.064
+lensdata/p_c_young7134_window_320_ss1.bin 320x190 ms median 0.022 p10 0.021 p90 0.023
+lensdata/p_c_young7134_window_320_ss2.bin 320x190 ms median 0.066 p10 0.063 p90 0.068
+lensdata/p_c_natural8896_above_800_ss1.bin 800x800 ms median 0.110 p10 0.110 p90 0.110
+lensdata/p_c_natural8896_above_1080_ss1.bin 1080x1080 ms median 0.187 p10 0.187 p90 0.188
+lensdata/p_c_natural8896_tilt_800_ss1.bin 800x622 ms median 0.103 p10 0.103 p90 0.104
+lensdata/p_c_natural8896_tilt_1920_ss1.bin 1920x1080 ms median 0.326 p10 0.326 p90 0.327
+lensdata/p_c_natural8896_window_320_ss1.bin 320x190 ms median 0.028 p10 0.027 p90 0.028
+lensdata/p_c_young14268_above_800_ss1.bin 800x800 ms median 0.097 p10 0.096 p90 0.097
+lensdata/p_c_young14268_above_1080_ss1.bin 1080x1080 ms median 0.167 p10 0.166 p90 0.167
+lensdata/p_c_young14268_tilt_800_ss1.bin 800x622 ms median 0.101 p10 0.100 p90 0.101
+lensdata/p_c_young14268_tilt_1920_ss1.bin 1920x1080 ms median 0.328 p10 0.328 p90 0.329
+lensdata/p_c_young14268_window_320_ss1.bin 320x190 ms median 0.023 p10 0.023 p90 0.024
+
+checks: build_tables.py capture b_c±0.01 captured/escaped; deflection b=100 0.04122 (2nd order 0.04118); shader rings 6.94/10.96/20.98M vs 6.93/10.96/20.98; flat vs game Glow frame mean 0.18/255 (identity.py)
+Verify 1: 5 · Verify 2: 3 · no product code changed, so no scope and no --claim

@@ -20,6 +20,7 @@
     "massive": 9643.935051880308,
     "sun": 3136.7178531263357
   },
+  "render_reserve_ms": 1.267,
   "stage_durations_sb": {
     "collapsing": [
       [

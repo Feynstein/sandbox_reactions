@@ -167,7 +167,7 @@ but for `hover` and `select`.
   pixel at 1, 1.5 and 2 points per pixel. NOT PROVEN by a case: the egui path (wheel events, drag, Home, the painter's clip — no pointer in a capture);
   the ring at z = 8 is `ui_remnant`'s as a view model, its look M0-TV3's on a GPU.
 - **The star readout** (`ui/right.rs`, `Stars`; scope `ui_star`, M0-T92): the selected object's stage (the Supergiant rows at M ≥ M_up), `star.mass`,
-  `star.fate` (which names the remnant from the supernova on, §0.5 [M0-D253]), or `star.ending` once a remnant holds, `star.remnant` while the star is ringed (below), `star.age`, `star.rate` (**hidden while paused**), `star.surface`, `star.core` (neither for a black hole, §0.5 [M0-D267]); `star.none`
+  `star.fate` (which names the remnant from the supernova on, §0.5 [M0-D253]), or `star.ending` once a remnant holds, `star.remnant` while the star is ringed (below), `star.age`, `star.rate` (**hidden while paused**; `star.rate_still`, «Age stands still until the next stage», while it would read under 0.01 milliseconds, m1_contrat.md §1.4), `star.surface` (`star.surface_dark`, «Surface: no light», where no light was read, m1_contrat.md §1.3), `star.core` (neither for a black hole, §0.5 [M0-D267]); `star.none`
   with no object, `star.select_hint` with several. The app runs its own tracker, stage tracker, age clock and predictor (beside the banner's
   `Watch`, so the GPU scopes stay out of the UI's claim); `banner::Frames` owns `Stars` and restarts it with the world. **The selection is by the
   tracker's id**: the heaviest by default; a right click selects the nearest centre within max(R, 3 cells); a click on empty space keeps the

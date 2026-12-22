@@ -22,6 +22,10 @@
 //! |v| over 10 × its free neighbours' largest (Verify 2's bound). Without the bracket the thin cell leaves at |v| ≈ 2,100,
 //! 54.6 × its neighbours' (the life's step on the RTX 4090). Plants `hll-hot-face-twin` and `hll-hot-face-gpu` take the
 //! bracket out of the twin's `slope` and hydro.wgsl's.
+//!
+//! M1-D7 — an empty star state (§2.3.4 [M0-D285], m_K = 0): a cell whose face Π rounds to 0 beside a far thinner one, the
+//! face that ended a spun Giant's run (E NaN: 0 × Π/m_K). One step of P4 alone, along ±x and ±y, on the twin and on the
+//! GPU: finite, and nothing crosses the face. Plants `hll-empty-star-twin` and `hll-empty-star-gpu` take the guard out.
 
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
@@ -804,4 +808,115 @@ fn gpu_a_composition_contact_at_rest_stays_a_step() {
     assert!(dx <= 1e-4, "the contact smears: |ΔX| {dx:e}");
     assert!(dpi <= 1e-4, "the pressure moves: {dpi:e}");
     assert!(du <= 1e-4, "the gas moves: |u|/c {du:e}");
+}
+
+// ---- M1-D7: an empty star state (§2.3.4 [M0-D285], m_K = 0) ----
+
+/// The two columns of [`empty_star`] either side of its face, and the thin gas's Σ and outward speed.
+const STAR_AT: usize = 32;
+const THIN_GAS: (f64, f64) = (1e-5, 2.0);
+
+/// Hot gas leaving to the left (Σ 8, then the one column Σ 1 at x = 31, ε_th 1e12, u −1000) beside thin gas leaving to the
+/// right (Σ 1e-5, ε_th 1, u 2) on a 64-column world, hydrogen, Sod's constants (no cold pressure: Π = Σ ε_th). Column 31's Π
+/// is over 2⁵³ times its thin neighbour's and an eighth of its other's, the spun Giant's cell (397, 400) at step 8,822 made
+/// wide enough for f64. The thin gas's u is over half its c, so s* has its sign and picks column 31's side.
+fn empty_star(height: usize) -> State {
+    let n = 64 * height;
+    let mut planes = vec![0.0; COMPONENTS * n];
+    for i in 0..n {
+        let x = i % 64;
+        let (s, eps, u) = match x {
+            _ if x + 1 < STAR_AT => (8.0, 1e12, -1000.0),
+            _ if x < STAR_AT => (1.0, 1e12, -1000.0),
+            _ => (THIN_GAS.0, 1.0, THIN_GAS.1),
+        };
+        planes[i] = s;
+        planes[n + i] = s * u;
+        planes[3 * n + i] = s * (eps + 0.5 * u * u);
+        planes[4 * n + i] = 1.0;
+    }
+    State::new(64, height, planes)
+}
+
+/// Column 31's right face (Σ, Π) before the predictor, `c + ½·slope` with the monotonised-central slope, every operation
+/// rounded by `r` (f64 as it is, or to f32 as the shader's).
+fn star_face(st: &State, r: fn(f64) -> f64) -> (f64, f64) {
+    let face = |q: &dyn Fn(usize) -> f64| {
+        let (l, c, n) = (q(STAR_AT - 2), q(STAR_AT - 1), q(STAR_AT));
+        let (a, b) = (r(c - l), r(n - c));
+        let m = (r(0.5 * r(a + b))).abs().min(2.0 * a.abs()).min(2.0 * b.abs()).copysign(a);
+        r(c + r(0.5 * m))
+    };
+    let sigma = |i: usize| r(st.get(0, i));
+    let pi = |i: usize| {
+        let u = r(r(st.get(1, i)) / sigma(i));
+        r(sigma(i) * r(r(r(st.get(3, i)) / sigma(i)) - r(0.5 * r(u * u))))
+    };
+    (face(&sigma), face(&pi))
+}
+
+/// The state laid the four ways the face can point: along +x, −x (side K is the face's high side), +y, −y.
+fn four_ways(st: &State) -> [(&'static str, State); 4] {
+    [("+x", st.clone()), ("-x", mirrored(st)), ("+y", st.transposed()), ("-y", mirrored(st).transposed())]
+}
+
+/// `end` laid back along +x.
+fn laid_back(way: &str, end: &State) -> State {
+    match way {
+        "+x" => end.clone(),
+        "-x" => mirrored(end),
+        "+y" => end.transposed(),
+        _ => mirrored(&end.transposed()),
+    }
+}
+
+/// One step graded: every plane finite, and the thin column beside the face changed by its own outflow alone — the largest
+/// relative change of its Σ and E, at most `tol` — so no mass or energy crossed from the hot side.
+fn assert_nothing_crosses(side: &str, way: &str, start: &State, end: &State, tol: f64) {
+    let bad = end.planes.iter().position(|v| !v.is_finite());
+    assert!(bad.is_none(), "{side} {way}: a non-finite value, plane {}, cell {}", bad.unwrap() / end.cells(), bad.unwrap() % end.cells());
+    let mut worst = 0.0f64;
+    for y in 0..start.height {
+        let i = y * start.width + STAR_AT;
+        for c in [0, 3] {
+            worst = worst.max((end.get(c, i) / start.get(c, i) - 1.0).abs());
+        }
+    }
+    println!("SR-SOD-STAR {side} {way}: finite; the thin column's Σ and E within {worst:.2e} of the start (bound {tol:.0e})");
+    assert!(worst <= tol, "{side} {way}: the thin column's Σ or E moved by {worst:e}");
+}
+
+#[test]
+fn an_empty_star_state_carries_nothing() {
+    // M1-D7 on the twin. Which of Σ and c makes m_K = Σ_K (s_K − u_K) zero: the face's Π, so its c; its Σ is the thin gas's.
+    let physics = sod_scene().physics().unwrap();
+    let hydro = twin_of(&physics);
+    let start = empty_star(4);
+    let (sigma, pi) = star_face(&start, |v| v);
+    println!("SR-SOD-STAR twin: the face's Σ {sigma:.4e}, Π {pi:e} (f64)");
+    assert!(sigma > 0.0 && pi == 0.0, "not the empty star state: Σ {sigma:e}, Π {pi:e}");
+    for (way, laid) in four_ways(&start) {
+        let mut st = laid.clone();
+        let dt = hydro.dt(&st, None);
+        hydro.step(&mut st, dt);
+        // Its own outflow takes Δt·u ≈ 6e-7 of it.
+        assert_nothing_crosses("twin", way, &start, &laid_back(way, &st), 1e-5);
+    }
+}
+
+#[test]
+fn gpu_an_empty_star_state_carries_nothing() {
+    // The twin's case on the GPU's P4, a 64 × 64 world: in f32 too the face's Σ stays > 0 (`bracketed`, M0-D44, holds it in
+    // the thin gas's reach), so c alone is zero.
+    let physics = sod_scene().physics().unwrap();
+    let start = empty_star(64);
+    let (sigma, pi) = star_face(&start, |v| f64::from(v as f32));
+    let held = sigma.clamp(THIN_GAS.0, 1.0);
+    println!("SR-SOD-STAR gpu: the face's Σ {sigma:.4e}, bracketed {held:.4e}, Π {pi:e} (f32)");
+    assert!(held > 0.0 && pi == 0.0, "not the empty star state: Σ {held:e}, Π {pi:e}");
+    for (way, laid) in four_ways(&start) {
+        let run = gpu_run(&physics, &laid, Until::Steps(1));
+        println!("{}", run.adapter);
+        assert_nothing_crosses("gpu", way, &start, &laid_back(way, &run.state), 1e-5);
+    }
 }

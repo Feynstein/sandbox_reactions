@@ -36,6 +36,12 @@ use crate::ui::remnant::{self, Hole};
 /// a target.
 const MIN_PICK_RADIUS: f64 = 3.0;
 
+/// The wall seconds the age rate is read over (sr_physics::observe::age, M0 §1.10.4): with no frame in them there is none.
+const RATE_WINDOW: f64 = 1.0;
+
+/// Under 0.01 milliseconds of age a wall second, in years, the age stands (m1_contrat.md §1.4): `star.rate_still`.
+const STILL_RATE: f64 = 0.01e-3 / (365.25 * 86_400.0);
+
 /// What the readout says of one star, in the units a reader sees (§4.12): everything `view` prints.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Facts {
@@ -48,9 +54,11 @@ pub struct Facts {
     /// The prediction, or the ending once a remnant has held (§1.9.5); none when the mass is not a number.
     pub readout: Option<Readout>,
     pub age_years: f64,
-    /// Years gained per wall second (`star.rate`); none before the clock has two instants.
+    /// Years gained per wall second (`star.rate`); none before the clock has two instants of the object, or with no frame
+    /// in the last wall second.
     pub rate: Option<f64>,
-    pub surface_kelvin: f64,
+    /// None where the object gives no light (L or R not above 0): `star.surface_dark` (m1_contrat.md §1.3).
+    pub surface_kelvin: Option<f64>,
     pub core_kelvin: f64,
 }
 
@@ -90,7 +98,8 @@ fn fate_text(prediction: Prediction) -> String {
 
 /// The readout's panel for the selected star (§4.6): the stage, `star.mass`, `star.fate` — or `star.ending` once a remnant
 /// holds —, `star.remnant` while its remnant is ringed (§0.5 [M0-D138], ui::remnant), `star.age`, `star.rate` (not while
-/// `paused`), `star.surface`, `star.core` — neither for a black hole, which has no surface and no core to read (§0.5
+/// `paused`; `star.rate_still` in its place under [`STILL_RATE`]), `star.surface` (`star.surface_dark` with no
+/// light), `star.core` — neither for a black hole, which has no surface and no core to read (§0.5
 /// [M0-D267]: they were the ring's round it); `objects` is how many the world holds.
 pub fn view(star: Option<&Facts>, objects: usize, paused: bool) -> StarPanel {
     let heading = strings::get("star.heading").to_string();
@@ -108,10 +117,17 @@ pub fn view(star: Option<&Facts>, objects: usize, paused: bool) -> StarPanel {
     }
     lines.push(fill("star.age", &[("age", &format::age(star.age_years))]));
     if let Some(rate) = star.rate.filter(|_| !paused) {
-        lines.push(fill("star.rate", &[("rate", &format::rate(rate))]));
+        lines.push(if rate < STILL_RATE {
+            strings::get("star.rate_still").to_string()
+        } else {
+            fill("star.rate", &[("rate", &format::rate(rate))])
+        });
     }
     if star.stage != Stage::BlackHole {
-        lines.push(fill("star.surface", &[("temperature", &format::reading(star.surface_kelvin))]));
+        lines.push(match star.surface_kelvin {
+            Some(kelvin) => fill("star.surface", &[("temperature", &format::reading(kelvin))]),
+            None => strings::get("star.surface_dark").to_string(),
+        });
         lines.push(fill("star.core", &[("temperature", &format::reading(star.core_kelvin))]));
     }
     let note = (objects > 1).then(|| strings::get("star.select_hint").to_string());
@@ -130,6 +146,9 @@ pub struct Stars {
     translations: Translations,
     /// The sim time of the last frame (the world's start before the first): a frame's sim_dt is the difference.
     last_sim: f64,
+    /// The wall time of that frame, and of the first frame the age clock had each object in: two instants make a rate.
+    last_wall: f64,
+    clocked: BTreeMap<u32, f64>,
     /// Each object's displayed remnant stage and the sim time of the first frame that showed it (§1.9.5).
     remnants: BTreeMap<u32, (Stage, f64)>,
     /// Each object's mass when it first showed core collapse or a stage after it: the supernova's line names the ending it pointed
@@ -159,6 +178,8 @@ impl Stars {
             predictor: Predictor::new(cal.m_ign_sb, cal.m_ch_sb, cal.m_up_sb, cal.m_bh_sb).map_err(|e| e.to_string())?,
             translations: Translations::new(cal, physics).map_err(|e| e.to_string())?,
             last_sim: start_sim_time,
+            last_wall: f64::NEG_INFINITY,
+            clocked: BTreeMap::new(),
             remnants: BTreeMap::new(),
             collapse_mass: BTreeMap::new(),
             peak_mass: BTreeMap::new(),
@@ -173,16 +194,28 @@ impl Stars {
         *self = Stars::new(&self.physics, &self.cal, self.world_width, start_sim_time).expect("the same inputs built the observers once");
     }
 
-    /// A frame's block summary in, taken `at` its end, at wall time `wall` (s, any monotonic clock): the objects, their stages
-    /// and ages after it.
+    /// A frame of whole steps in ([`Stars::update_ended`]).
+    #[cfg(test)]
     pub fn update(&mut self, summary: &BlockSummary, at: At, wall: f64) {
+        self.update_ended(summary, at, at.sim_time - self.last_sim, wall);
+    }
+
+    /// A frame's block summary in, taken `at` its end, at wall time `wall` (s, any monotonic clock): the objects, their stages
+    /// and ages after it. `ended_dt` is the Δt of the steps that ended in the frame, which its light covers
+    /// ([`Tracker::update_ended`]).
+    pub fn update_ended(&mut self, summary: &BlockSummary, at: At, ended_dt: f64, wall: f64) {
         let sim_dt = at.sim_time - self.last_sim;
         self.last_sim = at.sim_time;
-        let objects = self.tracker.update(&report(summary, self.world_width, sim_dt)).to_vec();
+        let objects = self.tracker.update_ended(&report(summary, self.world_width, sim_dt), ended_dt).to_vec();
         self.stages.update(&objects, at.sim_time);
         // The clock banks the shown stage, or the burning one the ladder holds the display above (§0.5 [M0-D228]).
         let banked = |id: u32| self.stages.stage(id).and_then(|s| s.burning());
         self.ages.update(at.sim_time, wall, &objects, banked);
+        self.last_wall = wall;
+        self.clocked.retain(|id, _| self.ages.age(*id).is_some());
+        for o in objects.iter().filter(|o| self.ages.age(o.id).is_some()) {
+            self.clocked.entry(o.id).or_insert(wall);
+        }
         self.keep_peaks(&objects);
         self.keep_holes(summary);
         let shown = |id: u32| self.stages.stage(id).and_then(|s| s.shown);
@@ -308,6 +341,13 @@ impl Stars {
             .collect()
     }
 
+    /// The age rate of object `id` as read at wall time `wall` (m1_contrat.md §1.4). The clock alone reads 0 from a single
+    /// instant and after a stall, which is no rate, not a standing age.
+    fn rate(&self, id: u32, wall: f64) -> Option<f64> {
+        let two_instants = self.clocked.get(&id).is_some_and(|&first| first < self.last_wall);
+        self.ages.rate(id, wall).filter(|_| two_instants && self.last_wall > wall - RATE_WINDOW)
+    }
+
     /// The selected star's readout at wall time `wall` (s): none with no object.
     pub fn facts(&self, wall: f64) -> Option<Facts> {
         let o = self.current()?;
@@ -323,8 +363,8 @@ impl Stars {
             cloud_share: self.peak_mass.get(&o.id).filter(|&&peak| peak > 0.0).map_or(100.0, |&peak| 100.0 * o.mass / peak),
             readout: self.predictor.shown_readout(o.mass, display),
             age_years: self.ages.age(o.id).unwrap_or(0.0),
-            rate: self.ages.rate(o.id, wall),
-            surface_kelvin: self.translations.surface_kelvin(o.luminosity, o.radius),
+            rate: self.rate(o.id, wall),
+            surface_kelvin: (o.luminosity > 0.0 && o.radius > 0.0).then(|| self.translations.surface_kelvin(o.luminosity, o.radius)),
             core_kelvin: self.translations.temp.to_kelvin(o.t_c),
         })
     }
@@ -496,7 +536,7 @@ mod star_tests {
             readout: Some(Readout::Predicted(Prediction::Sure(Fate::WhiteDwarf))),
             age_years: 4.57e9,
             rate: Some(12_300.0),
-            surface_kelvin: 5770.0,
+            surface_kelvin: Some(5770.0),
             core_kelvin: 15.7e6,
         }
     }
@@ -590,6 +630,53 @@ mod star_tests {
         assert_eq!(paused.len() + 1, running.len(), "the rate is the only line paused takes away");
         let none = lines(&Facts { rate: None, ..facts() }, false);
         assert_eq!(none, paused, "no rate yet reads as paused");
+    }
+
+    /// §1.4's four cases side by side (G-STILL): paused, no line; no rate yet, or no frame in the last wall second, no
+    /// line; under 0.01 milliseconds a second, `star.rate_still`; else `star.rate`.
+    #[test]
+    fn a_standing_age_reads_still_only_while_the_clock_runs() {
+        const STILL: &str = "Age stands still until the next stage";
+        let rate_line = |lines: Vec<String>| lines.into_iter().find(|l| l == STILL || l.starts_with("1 s ≈"));
+        let read = |rate: f64, paused: bool| rate_line(lines(&Facts { rate: Some(rate), ..facts() }, paused));
+        // 0.01 milliseconds is 3.169e-13 years.
+        for rate in [0.0, 3.16e-13] {
+            assert_eq!(read(rate, false).as_deref(), Some(STILL), "running at {rate}");
+            assert_eq!(read(rate, true), None, "paused at {rate}");
+        }
+        assert_eq!(read(3.17e-13, false).as_deref(), Some("1 s ≈ 0.0100 milliseconds"));
+
+        // Through the observers, on cold gas with nothing burning (a timed stage, whose age follows the sim time): one
+        // instant of the clock is no rate yet.
+        let mut stars = stars();
+        let step = |stars: &mut Stars, n: u64, sim_time: f64, wall: f64| {
+            let mut cold = summary(&[(0, 0, 3000.0)]);
+            for block in &mut cold.blocks {
+                (block.max_t, block.nuclear) = (0.0, [0.0; 7]);
+            }
+            stars.update(&cold, At { step: n, sim_time }, wall);
+        };
+        let mut n = 0;
+        while stars.clocked.is_empty() {
+            n += 1;
+            assert!(n < 100, "the clock never saw the star");
+            step(&mut stars, n, 0.1 * n as f64, n as f64 / 60.0);
+        }
+        let wall = n as f64 / 60.0;
+        assert_eq!(rate_line(stars.panel(wall + 0.01, false).lines), None, "one instant");
+        step(&mut stars, n + 1, 0.1 * (n + 1) as f64, wall + 0.1);
+        let moving = rate_line(stars.panel(wall + 0.1, false).lines).expect("two instants");
+        assert!(moving.starts_with("1 s ≈"), "{moving}");
+        // The sim time stops while frames keep coming: the age stands.
+        let sim_time = 0.1 * (n + 1) as f64;
+        for k in 1..=20 {
+            step(&mut stars, n + 1, sim_time, wall + 0.1 + 0.1 * k as f64);
+        }
+        let last = wall + 2.1;
+        assert_eq!(rate_line(stars.panel(last, false).lines).as_deref(), Some(STILL));
+        assert_eq!(rate_line(stars.panel(last, true).lines), None, "paused");
+        // No frame in the last wall second (a stall, a resume before its first frame): no line, not a standing age.
+        assert_eq!(rate_line(stars.panel(last + 1.5, false).lines), None, "stalled");
     }
 
     #[test]
@@ -878,6 +965,81 @@ mod star_tests {
         let after = frames.stars().facts(1.0).unwrap();
         assert!(after.mass_suns > before.mass_suns, "the painted mass reads at once: {} → {}", before.mass_suns, after.mass_suns);
         assert_eq!(Facts { mass_suns: before.mass_suns, readout: before.readout, ..after }, before, "the mass alone moved");
+    }
+
+    // M1-T2 (m1_contrat.md §1.3, G-SURFACE): «Surface: 10.0 K» for one read on a burning star was a step whose P5 was carried over
+    // (§0.5 [M0-TJ4] (6)) — its frame holds its Δt and no light, the next one its light and no Δt.
+
+    /// The surface line of the selected star, which must be there.
+    fn surface(frames: &Frames) -> String {
+        let panel = frames.stars().panel(0.0, true);
+        panel.lines.iter().find(|l| l.starts_with("Surface: ")).unwrap_or_else(|| panic!("no surface line: {panel:?}")).clone()
+    }
+
+    /// A star in block (1, 0) that shines through its halo alone — blocks under Σ_obj around it, radiating `light` each — and a
+    /// lighter second object that gives none.
+    fn halo_star(light: f32) -> BlockSummary {
+        let mut s = summary(&[(1, 0, 3000.0), (8, 0, 1000.0)]);
+        for i in [1, 8] {
+            (s.blocks[i].radiated, s.blocks[i].nuclear[0]) = (0.0, light);
+        }
+        for i in [0, 2, 12, 13, 14] {
+            (s.blocks[i].mass, s.blocks[i].max_sigma, s.blocks[i].radiated) = (1e-3, 5e-4, light);
+        }
+        s
+    }
+
+    /// A burning star with a halo and a second object keeps its temperature through frames a step is held across, each step
+    /// 0.125 long and giving the same light: the frame that began one and ended none, the one that only ended it, and frames
+    /// of four steps on either side.
+    #[test]
+    fn a_step_held_across_frames_leaves_the_surface_line_as_it_was() {
+        let (mut frames, mut time) = frames();
+        let (mut sim_time, mut begun_all) = (0.0, 0);
+        let mut play = |frames: &mut Frames, begun: u64, ended: u32, carried: bool| {
+            sim_time += 0.125 * begun as f64;
+            begun_all += begun;
+            frames.submitted(false);
+            let report = FrameReport { steps_run: ended, advanced: 0.125 * ended as f32, sim_time, dt: 0.125, dt_next: 0.125, steps: begun_all, latch_fired: None, carried, cost: None };
+            frames.read_back(&mut time, &Frame { report, summary: halo_star(ended as f32) }, begun_all as f64 / 60.0);
+        };
+        play(&mut frames, 1, 1, false);
+        assert_eq!(frames.stars().count(), 2, "the star and a second object");
+        let steady = surface(&frames);
+        assert!(!["Surface: 10.0 K", "Surface: no light"].contains(&steady.as_str()), "the star shines: {steady}");
+        for (begun, ended, carried, what) in [
+            (1, 0, true, "a step begun and held"),
+            (0, 0, true, "held once more"),
+            (0, 1, false, "the held step ended alone"),
+            (4, 3, true, "three steps and a fourth held"),
+            (3, 4, false, "the held step and three more"),
+            (1, 1, false, "a whole step"),
+        ] {
+            play(&mut frames, begun, ended, carried);
+            assert_eq!(surface(&frames), steady, "{what}");
+        }
+    }
+
+    /// No light over an ended step reads the words, whatever the stage but a black hole's; a dim remnant reads its number, down
+    /// to M0's floor of 10 K.
+    #[test]
+    fn no_light_reads_the_words_and_a_dim_remnant_its_number() {
+        let line = |light: f32| {
+            let mut stars = stars();
+            let mut s = summary(&[(0, 0, 3000.0)]);
+            s.blocks[0].radiated = light;
+            stars.update(&s, At { step: 1, sim_time: 0.1 }, 0.0);
+            stars.panel(0.0, true).lines.into_iter().find(|l| l.starts_with("Surface: ")).unwrap()
+        };
+        assert_eq!(line(0.0), "Surface: no light");
+        assert_eq!(line(f32::MIN_POSITIVE), "Surface: 10.0 K", "a light, however faint, reads the floor");
+        let dim = line(1e-6);
+        assert!(dim.ends_with(" K") && dim != "Surface: 10.0 K", "a dim remnant: {dim}");
+        let dark = |stage| lines(&Facts { stage, surface_kelvin: None, ..facts() }, false);
+        for stage in [Stage::WhiteDwarf, Stage::NeutronStar, Stage::MainSequence] {
+            assert_eq!(dark(stage).iter().filter(|l| *l == "Surface: no light").count(), 1, "{stage:?}");
+        }
+        assert!(dark(Stage::BlackHole).iter().all(|l| !l.starts_with("Surface")), "a black hole has neither line");
     }
 
     /// Paused, Clear reads «No star yet» at once and its edits' frame keeps it so — the new world's first frame, with no step,

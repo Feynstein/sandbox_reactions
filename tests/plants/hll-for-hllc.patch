@@ -1,6 +1,6 @@
 --- a/crates/sr-physics/src/reference/hydro.rs
 +++ b/crates/sr-physics/src/reference/hydro.rs
-@@ -561,38 +561,21 @@
+@@ -568,41 +568,21 @@
          let s_r = (unl + cl).max(unr + cr);
          let fl = Self::flux(&l.p, l.u[3], dir);
          let fr = Self::flux(&r.p, r.u[3], dir);
@@ -24,14 +24,15 @@
 -            let upwind = if f[0] > 0.0 { &l.p } else { &r.p };
 -            for s in 0..NS {
 -                f[4 + s] = f[0] * upwind.x[s];
-+            for k in 0..4 {
-+                f[k] = (s_r * fl[k] - s_l * fr[k] + s_l * s_r * (r.u[k] - l.u[k])) / (s_r - s_l);
-             }
+-            }
 -            return f;
 -        }
 -        let (ml, mr) = (l.p.sigma * (s_l - unl), r.p.sigma * (s_r - unr));
 -        let s_star = (r.p.pi - l.p.pi + ml * unl - mr * unr) / (ml - mr);
 -        let (k, fk, sk, un, mk) = if s_star >= 0.0 { (l, fl, s_l, unl, ml) } else { (r, fr, s_r, unr, mr) };
+-        if mk == 0.0 {
+-            return Self::wall(k, dir);
+-        }
 -        let fac = mk / (sk - s_star);
 -        let mut star = [0.0; COMPONENTS];
 -        star[0] = fac;
@@ -42,6 +43,9 @@
 -        for c in 0..4 {
 -            f[c] = fk[c] + sk * (star[c] - k.u[c]);
 -        }
++            for k in 0..4 {
++                f[k] = (s_r * fl[k] - s_l * fr[k] + s_l * s_r * (r.u[k] - l.u[k])) / (s_r - s_l);
++            }
 +            f
 +        };
 +        let upwind = if f[0] > 0.0 { &l.p } else { &r.p };
@@ -53,7 +57,7 @@
      }
 --- a/crates/sr-engine/shaders/hydro.wgsl
 +++ b/crates/sr-engine/shaders/hydro.wgsl
-@@ -752,55 +752,22 @@
+@@ -776,58 +776,22 @@
      let s_r = max(unl + cl, unr + cr);
      let fl = flux(l.p, l.q.w, dir);
      let fr = flux(r.p, r.q.w, dir);
@@ -76,8 +80,7 @@
 -        var up = r.p;
 -        if (g[0] > 0.0) {
 -            up = l.p;
-+            f[k] = (s_r * fl[k] - s_l * fr[k] + s_l * s_r * (r.q[k] - l.q[k])) / (s_r - s_l);
-         }
+-        }
 -        for (var i = 0u; i < N_SPECIES; i++) {
 -            g[4u + i] = g[0] * up.x[i];
 -        }
@@ -97,7 +100,10 @@
 -        sk = s_l;
 -        un = unl;
 -        mk = ml;
-     }
+-    }
+-    if (mk == 0.0) {
+-        return wall(k, dir);
+-    }
 -    let fac = mk / (sk - s_star);
 -    let ut = select(k.p.u, k.p.v, dir == 0u);
 -    var f: array<f32, 14>;
@@ -108,11 +114,15 @@
 -    } else {
 -        f[1] = fk[1] + sk * (fac * ut - k.q.y);
 -        f[2] = fk[2] + sk * (fac * s_star - k.q.z);
+-    }
+-    f[3] = fk[3] + sk * (fac * (k.q.w / k.p.sigma + (s_star - un) * (s_star + k.p.pi / mk)) - k.q.w);
++            f[k] = (s_r * fl[k] - s_l * fr[k] + s_l * s_r * (r.q[k] - l.q[k])) / (s_r - s_l);
++        }
++    }
 +    var up = r.p;
 +    if (f[0] > 0.0) {
 +        up = l.p;
-     }
--    f[3] = fk[3] + sk * (fac * (k.q.w / k.p.sigma + (s_star - un) * (s_star + k.p.pi / mk)) - k.q.w);
++    }
      for (var i = 0u; i < N_SPECIES; i++) {
 -        f[4u + i] = f[0] * k.p.x[i];
 +        f[4u + i] = f[0] * up.x[i];

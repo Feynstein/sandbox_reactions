@@ -1,0 +1,11 @@
+--- a/crates/sr-app/src/ui/left.rs
++++ b/crates/sr-app/src/ui/left.rs
+@@ -648,6 +648,8 @@
+         let start = self.outside.or(self.cell.map(|c| centre.middle(c)));
+         let path = match (self.cell, end.cell) {
+             (Some(_), Some(to)) => Some((self.stroke_from(to), to)),
++            // Planted: a frame whose path leaves the world paints nothing (TW6-W3) — a flick past the edge stops short of it.
++            (Some(_), None) => None,
+             _ => centre.crossing(start.unwrap_or(end.pos), end.pos),
+         };
+         let stroke = match path {

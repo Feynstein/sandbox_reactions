@@ -1,8 +1,8 @@
 --- a/crates/sr-physics/src/reference/hydro.rs
 +++ b/crates/sr-physics/src/reference/hydro.rs
-@@ -554,6 +554,7 @@
-     /// [M0-D287] `near` (a face beside a held core, module doc) and converging (u_L > u_R): HLL's flux, (S_R F_L − S_L F_R +
-     /// S_L S_R (U_R − U_L))/(S_R − S_L), its species F_Σ·X of the upwind side.
+@@ -561,6 +561,7 @@
+     /// its other one's has a face Π, c − ½·2(c − n), that rounds to 0, its Σ still > 0 — leaves U*_K empty and Π_K/m_K
+     /// undefined: the flux is its limit, Π_K alone ([`Hydro::wall`]).
      fn hll(l: &Face, r: &Face, dir: usize, near: bool) -> [f64; COMPONENTS] {
 +        let r = l;
          let normal = |p: &Prim| if dir == 0 { p.u } else { p.v };
@@ -10,10 +10,10 @@
          let (cl, cr) = (Self::sound(&l.p), Self::sound(&r.p));
 --- a/crates/sr-engine/shaders/hydro.wgsl
 +++ b/crates/sr-engine/shaders/hydro.wgsl
-@@ -743,7 +743,8 @@
- // HLL it replaced), the twin's `Hydro::hll` — Davis speeds; the contact speed s*; K = L when s* ≥ 0, else R;
- // F = F_K + s_K(U*_K − U_K); the species flux F_Σ·X_K (F_Σ has s*'s sign). [M0-D287] `near` (a face beside a held
- // core) and converging (u_L > u_R): HLL's flux, its species F_Σ·X of the upwind side.
+@@ -767,7 +767,8 @@
+ // core) and converging (u_L > u_R): HLL's flux, its species F_Σ·X of the upwind side. [M1-D7] m_K = 0 (side K's c is 0:
+ // its Π, c − ½·2(c − n), rounds to 0 beside a neighbour n under 2⁻²⁴ of c, its Σ still > 0): U*_K is empty and Π_K/m_K
+ // undefined, the flux its limit, Π_K alone (`wall`).
 -fn hll(l: Face, r: Face, dir: u32, near: bool) -> array<f32, 14> {
 +fn hll(l: Face, right: Face, dir: u32, near: bool) -> array<f32, 14> {
 +    let r = l;

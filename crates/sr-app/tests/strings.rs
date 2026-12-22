@@ -1,6 +1,6 @@
-//! G-STR · the string table (m0_contrat.md §4.1, §5.4). sr-app is bin-only (R11), so this test includes the table's
+//! G-STR · the string table (m0_contrat.md §4.1, §5.4, with m1_contrat.md §4.1's rows laid over it). sr-app is bin-only (R11), so this test includes the table's
 //! source by path: `crates/sr-app/src/strings.rs` is graded as written, not through a binary. Three checks —
-//! the contract's `strings` block and `STRINGS` hold the same keys (each way), the texts are byte-identical, and
+//! the contracts' `strings` blocks and `STRINGS` hold the same keys (each way), the texts are byte-identical, and
 //! web/index.html carries each `web.*` text verbatim. Bytes, never normalised: × U+00D7, — U+2014, ≈ U+2248, · U+00B7
 //! and … U+2026 (§4.1) are different code points from the look-alikes a typo or an editor would put in their place.
 
@@ -19,9 +19,12 @@ fn repo_file(rel: &str) -> String {
     String::from_utf8(bytes).unwrap_or_else(|e| panic!("{} is not UTF-8: {e}", path.display()))
 }
 
-/// §4.1's block: the lines between the ```strings fence and the next fence, each `key = "text"`.
-fn contract_block() -> Vec<(String, String)> {
-    let contract = repo_file("milestones/m0/m0_contrat.md");
+/// M0's contract, then M1's: a key in both takes the later text (m1_contrat.md §4.1).
+const CONTRACTS: [&str; 2] = ["milestones/m0/m0_contrat.md", "milestones/m1/m1_contrat.md"];
+
+/// A contract's §4.1 block: the lines between the ```strings fence and the next fence, each `key = "text"`.
+fn contract_block(path: &str) -> Vec<(String, String)> {
+    let contract = repo_file(path);
     let mut rows = Vec::new();
     let mut inside = false;
     for line in contract.lines() {
@@ -39,7 +42,7 @@ fn contract_block() -> Vec<(String, String)> {
             .unwrap_or_else(|| panic!("a row of §4.1 whose text is not quoted: {line:?}"));
         rows.push((key.to_string(), text.to_string()));
     }
-    panic!("m0_contrat.md has no closed ```strings block (§4.1)");
+    panic!("{path} has no closed ```strings block (§4.1)");
 }
 
 fn table() -> BTreeMap<&'static str, &'static str> {
@@ -52,8 +55,12 @@ fn table() -> BTreeMap<&'static str, &'static str> {
 
 fn block() -> BTreeMap<String, String> {
     let mut map = BTreeMap::new();
-    for (key, text) in contract_block() {
-        assert!(map.insert(key.clone(), text).is_none(), "§4.1 holds the key `{key}` twice");
+    for path in CONTRACTS {
+        let mut rows = BTreeMap::new();
+        for (key, text) in contract_block(path) {
+            assert!(rows.insert(key.clone(), text).is_none(), "{path} §4.1 holds the key `{key}` twice");
+        }
+        map.extend(rows);
     }
     map
 }

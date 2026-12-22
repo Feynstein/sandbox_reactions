@@ -343,12 +343,18 @@ impl Watch {
 
     /// A frame's summary in, taken `at` its end: the objects, stages and events it makes. Returns the frame's new events.
     pub fn update(&mut self, summary: &BlockSummary, at: At) -> Vec<RunEvent> {
+        self.update_ended(summary, at, at.sim_time - self.last_sim)
+    }
+
+    /// The same for a frame of the window's, whose powers cover `ended_dt`, the Δt of the steps that ended in it: a step held at
+    /// its end is the next frame's ([`Tracker::update_ended`]). A headless frame ends every step it begins.
+    pub fn update_ended(&mut self, summary: &BlockSummary, at: At, ended_dt: f64) -> Vec<RunEvent> {
         let sim_dt = at.sim_time - self.last_sim;
         self.last_sim = at.sim_time;
         let report = report(summary, self.world_width, sim_dt);
         let rms = report.blocks.iter().filter(|b| b.mass > 0.0).map(|b| (2.0 * b.kinetic / b.mass).sqrt());
         self.max_gas_speed = rms.fold(self.max_gas_speed, f64::max);
-        let objects = self.tracker.update(&report).to_vec();
+        let objects = self.tracker.update_ended(&report, ended_dt).to_vec();
         for o in objects.iter().filter(|o| o.x_c[X_H] <= T_EFF_X_H) {
             self.marks.entry(o.id).or_insert(XhMark { sim_time: at.sim_time, luminosity: o.luminosity, radius: o.radius, t_c: o.t_c });
         }

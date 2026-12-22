@@ -148,7 +148,7 @@ mod remnant_tests {
             readout,
             age_years: 1.2e7,
             rate: Some(1.0e5),
-            surface_kelvin: 4000.0,
+            surface_kelvin: Some(4000.0),
             core_kelvin: 10.0,
         }
     }

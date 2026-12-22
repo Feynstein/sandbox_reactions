@@ -764,7 +764,9 @@ fn cell_face(x: i32, y: i32, k: u32, half: f32) -> Face {
 // The face flux across a face normal to `dir` between `l` and `r`: Toro's HLLC (§2.3.4 [M0-D285]; the name kept from the
 // HLL it replaced), the twin's `Hydro::hll` — Davis speeds; the contact speed s*; K = L when s* ≥ 0, else R;
 // F = F_K + s_K(U*_K − U_K); the species flux F_Σ·X_K (F_Σ has s*'s sign). [M0-D287] `near` (a face beside a held
-// core) and converging (u_L > u_R): HLL's flux, its species F_Σ·X of the upwind side.
+// core) and converging (u_L > u_R): HLL's flux, its species F_Σ·X of the upwind side. [M1-D7] m_K = 0 (side K's c is 0:
+// its Π, c − ½·2(c − n), rounds to 0 beside a neighbour n under 2⁻²⁴ of c, its Σ still > 0): U*_K is empty and Π_K/m_K
+// undefined, the flux its limit, Π_K alone (`wall`).
 fn hll(l: Face, r: Face, dir: u32, near: bool) -> array<f32, 14> {
     let unl = select(l.p.v, l.p.u, dir == 0u);
     let unr = select(r.p.v, r.p.u, dir == 0u);
@@ -808,6 +810,9 @@ fn hll(l: Face, r: Face, dir: u32, near: bool) -> array<f32, 14> {
         sk = s_l;
         un = unl;
         mk = ml;
+    }
+    if (mk == 0.0) {
+        return wall(k, dir);
     }
     let fac = mk / (sk - s_star);
     let ut = select(k.p.u, k.p.v, dir == 0u);

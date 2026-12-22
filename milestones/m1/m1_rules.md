@@ -73,6 +73,11 @@ anything irreversible is still asked every time (PLAYBOOK §13 OPT-C). Grants bu
   keeps in `build/r25/` before its first edit.
 - **How.** `headless --scene preset:<giant|sun> --load-dump <dump> --steps 200 --timing --adapter "<card>"`, 3 runs each way, taken in
   turn, `step_ms_mean`'s medians. At M1-TP three runs of one build spread by up to 1.8 %, the first run the slow one; the medians hold.
+- **The lead said go** (M1-TJ1, 2026-12-22, reports/stop_or_go.md): «Go, picture first (Recommended)». The order: the count of turning
+  motion, spin at the drop, the window on the hole; then friction, its strength picked by the lead on pictures; then the Stir tool and
+  the view that shows motion, if days are left.
+- **A quiet card** (M1-TJ1, how to read, no limit changed): on 2026-12-22 another program's load took the unchanged build from 2.69 to
+  7.09 ms on the RTX 5090. A reading counts when the «off» runs, the first set aside, agree within 1 %; else it is taken again, never called under or over.
 - **Before any spin** (M1-TP, 2026-12-22, linux-pc): the Giant 18.2 ms a step on the RTX 5090 and 131 ms on the Quadro, the Sun-like
   2.68 and 6.46 ms. So +10 % is 1.8 and 13 ms, and +2 % is 0.05 and 0.13 ms.
 - **Who reads it, and when.** M1-TJ1, from the research's numbers. Then every block of Phases 2 and 3, before its first edit: today's

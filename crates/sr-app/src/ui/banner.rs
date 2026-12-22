@@ -159,6 +159,8 @@ pub struct Frames {
     watched: u64,
     /// The sim time after the last frame read back: a new world's observers start there.
     sim_time: f64,
+    /// The last frame read back left a step's P5 carried over (its report's `carried`): the step's light comes in a later one.
+    held: bool,
     /// The observers of the world, fed each frame's block summary (§1.9): their events slow the clock.
     watch: Watch,
     /// The slow-down's two sources, booked once per event.
@@ -180,6 +182,7 @@ impl Frames {
             world: 0,
             watched: 0,
             sim_time: 0.0,
+            held: false,
             watch: Watch::new(physics, world_width, 0.0),
             events: Feed::new(),
             stars: Stars::new(physics, cal, world_width, 0.0)?,
@@ -253,6 +256,10 @@ impl Frames {
             latch_fired: r.latch_fired.is_some(),
         });
         let start = std::mem::replace(&mut self.sim_time, r.sim_time);
+        // The Δt of the steps that ended in this frame, which its light and burning cover (M1-T2): its whole sim time, but where a
+        // step is held across one of its edges — begun in one frame, its P5 to P9 in the next — the latch's own sum.
+        let held = std::mem::replace(&mut self.held, r.carried);
+        let ended_dt = if held || r.carried { f64::from(r.advanced) } else { r.sim_time - start };
         if world != self.world {
             return;
         }
@@ -268,7 +275,7 @@ impl Frames {
             return;
         }
         let at = At { step: r.steps, sim_time: r.sim_time };
-        let fresh = self.watch.update(&frame.summary, at);
+        let fresh = self.watch.update_ended(&frame.summary, at, ended_dt);
         // A forced frame runs with the slow-down off (`frame`), so the latch never cut it. The cut goes to the clock before
         // the frame's events, as it reached the app first; the objects it belongs to are the frame's (§0.5 [M0-D265]).
         if !forced && r.latch_fired.is_some() {
@@ -283,7 +290,7 @@ impl Frames {
                 }
             }
         }
-        self.stars.update(&frame.summary, at, wall);
+        self.stars.update_ended(&frame.summary, at, ended_dt, wall);
     }
 }
 

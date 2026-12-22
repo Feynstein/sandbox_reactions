@@ -498,7 +498,7 @@ impl eframe::App for SandboxApp {
         let mut placed = None;
         let mut selected = None;
         let mut hovered = None;
-        let button = egui::CentralPanel::no_frame()
+        let (button, centre) = egui::CentralPanel::no_frame()
             .frame(egui::Frame::NONE.fill(BG_SPACE))
             .show(ui, |ui| {
                 let area = ui.available_rect_before_wrap();
@@ -568,12 +568,15 @@ impl eframe::App for SandboxApp {
                 // In Glow the bar is a control of S (§4.2, M0-T132): a press, a drag or a click on it (one shorter than a frame, a touchpad's
                 // tap, is a click and never a held press, M0-D250) sends the slider's own command, before the
                 // bar and the mark are read below, so they show this frame's S. Heat, Density and Element take no click.
+                let colour_bar = (view == View::Glow).then(|| legend::pick_rect(placed_at.legend));
+                let mut colour_bar_held = false;
                 if view == View::Glow {
                     let pick = ui.interact(legend::pick_rect(placed_at.legend), egui::Id::new("glow_bar"), egui::Sense::click_and_drag());
                     if !modal && pick.hovered() {
                         ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
                     }
-                    let held = pick.is_pointer_button_down_on() && ui.input(|i| i.pointer.primary_down());
+                    colour_bar_held = pick.is_pointer_button_down_on();
+                    let held = colour_bar_held && ui.input(|i| i.pointer.primary_down());
                     if !modal && (held || pick.clicked_by(egui::PointerButton::Primary)) {
                         let bar = legend::bar_rect(placed_at.legend);
                         let along = pick.interact_pointer_pos().map(|p| f64::from((p.x - bar.left()) / bar.width()));
@@ -606,15 +609,17 @@ impl eframe::App for SandboxApp {
                 if !modal && response.clicked_by(egui::PointerButton::Secondary) {
                     selected = response.interact_pointer_pos().and_then(cell_at);
                 }
+                let centre = left::Centre { area, viewport: rect, image, world, colour_bar, colour_bar_held };
                 if armed.is_some() {
                     if !modal && response.clicked_by(egui::PointerButton::Primary) {
                         placed = response.interact_pointer_pos().and_then(cell_at);
                     }
-                    return left::Button::default();
+                    return (left::Button::default(), centre);
                 }
                 // Where this frame's press went down, where the button is held and where it came up (§0.5 [M0-D293]) — a tap or a
-                // flick shorter than a frame is a press and a release at once (M0-D250).
-                if modal { left::Button::default() } else { left::Button::of(&response, cell_at) }
+                // flick shorter than a frame is a press and a release at once (M0-D250). The press may be the margin's
+                // (m1_contrat.md §1.1).
+                (if modal { left::Button::default() } else { left::Button::of(ui.ctx(), &centre) }, centre)
             })
             .inner;
         // The cell under the pointer is the inspector's (§4.6); a capture's scripted hover stands in for a pointer it has none of.
@@ -630,8 +635,8 @@ impl eframe::App for SandboxApp {
         }
         // A refused edit (the step's queue holds MAX_EDITS already) is asked again next frame, as the button is still held, its
         // share owed to that frame (M0-D262) and its path swept by it (M0-D277): each frame sweeps from the last landed cell, the
-        // first from the press point, the last to the release point (M0-D293).
-        if let Some(left::Stroke { from, to, share }) = self.hold.stroke(now, button) {
+        // first from the press point, the last to the release point (M0-D293), each cut at the world's edge (m1_contrat.md §1.1).
+        if let Some(left::Stroke { from, to, share }) = self.hold.stroke(now, button, &centre) {
             if self.sim.stroke(to, from, share).is_err() {
                 self.hold.refused(share);
             } else {

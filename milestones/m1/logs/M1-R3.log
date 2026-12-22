@@ -1,0 +1,132 @@
+# M1-R3 2026-12-22T20:03:51Z linux-pc: release build of sr-app before the lead's desk run
+    Finished `release` profile [optimized] target(s) in 0.07s
+build rc=0 wall=0s
+   Compiling sr-physics v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 5.35s
+rebuild after touching calibration.json rc=0 wall=6s
+## desk run on a private Xvfb (the lead's word: run it yourself on the virtual display), into COPIES first
+-- adapter=Quadro RTX 4000 load: NVIDIA GeForce RTX 5090, 0 %, 2476 MiB;Quadro RTX 4000, 0 %, 234 MiB;
+SR-ERROR WGPU error: Adapter selection failed: adapter Quadro RTX 4000 (Vulkan, DiscreteGpu, driver NVIDIA) cannot present to this window
+rc=3
+-- adapter=Quadro RTX 4000 load: NVIDIA GeForce RTX 5090, 0 %, 2476 MiB;Quadro RTX 4000, 0 %, 234 MiB;
+SR-ERROR WGPU error: Adapter selection failed: adapter Quadro RTX 4000 (Vulkan, DiscreteGpu, driver NVIDIA) cannot present to this window
+rc=3
+-- adapter=RTX 5090 load: NVIDIA GeForce RTX 5090, 0 %, 2476 MiB;Quadro RTX 4000, 0 %, 234 MiB;
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-UI p95_ms=1.824 frames=600 adapter=NVIDIA GeForce RTX 5090
+SR-UI render_reserve_ms=2.324 file=/tmp/claude-1000/s/363407565979/scratchpad/measure/cal.json (the next build embeds it)
+rc=0
+-- copy run 2 load: NVIDIA GeForce RTX 5090, 0 %, 2476 MiB;Quadro RTX 4000, 0 %, 234 MiB;
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-UI p95_ms=0.806 frames=600 adapter=NVIDIA GeForce RTX 5090
+SR-UI render_reserve_ms=1.306 file=/tmp/claude-1000/s/363407565979/scratchpad/measure/cal.json (the next build embeds it)
+rc=0
+-- copy run 3 load: NVIDIA GeForce RTX 5090, 15 %, 2476 MiB;Quadro RTX 4000, 0 %, 234 MiB;
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-UI p95_ms=0.776 frames=600 adapter=NVIDIA GeForce RTX 5090
+SR-UI render_reserve_ms=1.276 file=/tmp/claude-1000/s/363407565979/scratchpad/measure/cal.json (the next build embeds it)
+rc=0
+-- REAL file load: NVIDIA GeForce RTX 5090, 9 %, 2476 MiB;Quadro RTX 4000, 0 %, 234 MiB;
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-UI p95_ms=0.767 frames=600 adapter=NVIDIA GeForce RTX 5090
+SR-UI render_reserve_ms=1.267 file=assets/calibration.json (the next build embeds it)
+rc=0
+   Compiling sr-physics v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 6.61s
+rebuild rc=0 wall=7s
+## wheel on a private Xvfb, xdotool buttons 4/5 (synthetic), RTX 5090
+window=2097154 Window 2097154   Position: 0,0 (screen: 0)   Geometry: 1760x940 
+0_start dot=17x17+188+288
+1_one_notch_in dot=51x51+172+272
+2_one_notch_back dot=17x17+188+288
+3_two_notches_in dot=85x85+156+256
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+## press and release of button 4 apart
+window=2097154 Window 2097154   Position: 0,0 (screen: 0)   Geometry: 1760x940 
+0_start dot=17x17+188+288
+1_press_only dot=34x34+180+280
+2_then_release dot=51x51+172+272
+
+## frame splits, clean runs (card load before each in the lines below)
+run | frames | steps/f | p50 | p95 | mean | cpu: encode submit obs | gpu: copies steps summary draw | wait-gpu | step_ms | box | sum_compute decode tracker stages finish
+Q-empty-max-rounds8 all | 270 | 42.02 | 78.27 | 84.92 | 77.39 | 1.85 47.34 0.01 | 0.27 32.46 11.62 0.30 | -16.45 | 0.751 | 0 | 0.12 2.54 0.01 0.00 26.48
+Q-empty-max-rounds8copy all | 270 | 40.28 | 67.68 | 75.24 | 67.29 | 1.86 47.79 0.01 | 0.29 32.55 0.14 0.32 | -15.65 | 0.788 | 0 | 0.12 2.69 0.01 0.00 27.36
+Q-empty-max all | 270 | 7.00 | 71.01 | 89.13 | 73.62 | 1.87 52.85 0.01 | 0.27 31.42 11.56 0.31 | -24.66 | 4.454 | 0 | 0.08 0.95 0.00 0.00 26.44
+Q-giant-1 all | 270 | 1.00 | 151.82 | 156.55 | 151.98 | 0.34 3.72 13.88 | 0.27 130.51 13.94 0.31 | 2.89 | 130.376 | 640000 | 2.46 2.82 13.86 0.01 3.40
+Q-giant-max all | 270 | 1.00 | 153.15 | 156.11 | 153.14 | 0.38 4.87 14.89 | 0.27 130.39 13.94 0.31 | 2.98 | 130.260 | 640000 | 2.46 2.83 14.86 0.01 4.50
+Q-sun-0.1 all | 270 | 0.14 | 0.53 | 19.67 | 3.22 | 0.05 0.22 0.02 | 0.04 0.61 1.69 0.31 | 0.30 | 4.048 | 0 | 0.03 0.19 0.02 0.00 0.19
+Q-sun-0.1 stepless | 231 | 0.00 | 0.52 | 0.72 | 0.54 | 0.03 0.08 0.00 | 0.00 0.00 0.01 0.31 | 0.11 | 0.000 | 0 | 0.00 0.00 0.02 0.00 0.06
+Q-sun-0.1 stepped | 39 | 1.00 | 18.82 | 20.40 | 19.08 | 0.12 1.05 0.16 | 0.28 4.18 11.66 0.31 | 1.48 | 4.048 | 20736 | 0.19 1.29 0.00 0.00 0.97
+Q-sun-1-boxcopy-repeat all | 270 | 1.46 | 9.51 | 14.40 | 10.66 | 0.23 1.65 0.18 | 0.27 5.78 0.58 0.31 | 1.83 | 3.867 | 20736 | 0.19 1.61 0.17 0.01 1.50
+Q-sun-1-boxcopy all | 270 | 1.46 | 9.69 | 14.76 | 10.88 | 0.22 1.77 0.19 | 0.27 5.79 0.58 0.31 | 1.92 | 3.872 | 20736 | 0.19 1.53 0.18 0.01 1.62
+Q-sun-1-repeat all | 270 | 1.46 | 20.49 | 25.62 | 21.76 | 0.23 1.68 0.18 | 0.27 5.79 11.66 0.31 | 1.82 | 3.873 | 20736 | 0.19 1.60 0.17 0.01 1.53
+Q-sun-1 all | 270 | 1.46 | 18.37 | 22.79 | 20.00 | 0.13 0.91 0.11 | 0.27 5.79 11.66 0.31 | 0.93 | 3.869 | 20736 | 0.19 0.70 0.10 0.00 0.81
+Q-sun-max-boxcopy all | 270 | 6.95 | 41.82 | 44.88 | 41.54 | 0.47 7.05 0.20 | 0.27 30.77 0.80 0.31 | 1.85 | 4.445 | 30976 | 0.21 1.66 0.19 0.01 6.54
+Q-sun-max all | 270 | 6.94 | 50.63 | 55.87 | 50.82 | 0.45 5.99 0.18 | 0.27 30.73 11.68 0.30 | 1.40 | 4.441 | 30976 | 0.22 1.25 0.17 0.01 5.55
+Q-sunfar-1 all | 270 | 1.00 | 28.52 | 29.72 | 28.32 | 0.23 1.48 0.77 | 0.27 11.08 12.31 0.30 | 2.64 | 10.947 | 207936 | 0.84 2.37 0.75 0.01 1.35
+Q-sunfar-max all | 270 | 2.00 | 41.45 | 43.58 | 41.43 | 0.30 2.54 0.89 | 0.27 23.00 12.35 0.30 | 2.67 | 11.424 | 222784 | 0.87 2.38 0.87 0.01 2.32
+R-empty-max-a all | 270 | 13.00 | 129.88 | 141.94 | 119.08 | 3.82 108.66 0.01 | 0.08 30.54 0.93 0.05 | -25.00 | 2.343 | 0 | 0.02 1.49 0.00 0.00 80.92
+R-empty-max-b all | 270 | 13.00 | 98.51 | 139.55 | 108.04 | 3.82 98.02 0.01 | 0.08 30.52 0.84 0.05 | -25.28 | 2.342 | 0 | 0.02 1.25 0.00 0.00 70.34
+R-empty-max-rounds8 all | 270 | 95.00 | 73.77 | 107.27 | 84.91 | 3.03 71.83 0.01 | 0.07 32.14 0.71 0.05 | -22.92 | 0.334 | 0 | 0.03 1.25 0.00 0.00 45.41
+R-giant-1-a all | 270 | 1.00 | 27.69 | 30.46 | 27.21 | 0.35 5.30 12.56 | 0.07 18.06 0.73 0.05 | 2.65 | 18.030 | 640000 | 0.10 2.60 12.57 0.01 5.01
+R-giant-1-b all | 270 | 1.00 | 25.72 | 29.83 | 26.69 | 0.36 4.86 12.87 | 0.07 18.04 0.79 0.05 | 2.52 | 18.007 | 640000 | 0.10 2.48 12.86 0.01 4.57
+R-giant-max-a all | 270 | 1.00 | 28.76 | 30.17 | 27.60 | 0.37 5.40 14.10 | 0.07 18.06 0.77 0.05 | 2.87 | 18.030 | 640000 | 0.10 2.83 14.10 0.01 5.09
+R-giant-max-b all | 270 | 1.00 | 25.72 | 29.49 | 26.58 | 0.35 4.79 12.49 | 0.07 18.04 0.75 0.05 | 2.52 | 18.016 | 640000 | 0.10 2.48 12.45 0.01 4.51
+R-sun-0.1-a all | 270 | 0.14 | 0.23 | 5.86 | 0.98 | 0.05 0.29 0.03 | 0.01 0.17 0.11 0.05 | 0.30 | 1.158 | 0 | 0.01 0.23 0.02 0.00 0.25
+R-sun-0.1-a stepless | 231 | 0.00 | 0.21 | 0.43 | 0.24 | 0.04 0.09 0.00 | 0.00 0.00 0.00 0.05 | 0.05 | 0.000 | 0 | 0.00 0.00 0.03 0.00 0.07
+R-sun-0.1-a stepped | 39 | 1.00 | 5.47 | 6.86 | 5.37 | 0.13 1.44 0.18 | 0.07 1.19 0.76 0.05 | 1.74 | 1.158 | 20736 | 0.03 1.63 0.00 0.00 1.33
+R-sun-0.1-b all | 270 | 0.14 | 0.12 | 3.25 | 0.59 | 0.02 0.13 0.01 | 0.01 0.17 0.09 0.05 | 0.13 | 1.159 | 0 | 0.01 0.09 0.01 0.00 0.11
+R-sun-0.1-b stepless | 231 | 0.00 | 0.12 | 0.19 | 0.13 | 0.01 0.03 0.00 | 0.00 0.00 0.00 0.05 | 0.03 | 0.000 | 0 | 0.00 0.00 0.01 0.00 0.03
+R-sun-0.1-b stepped | 39 | 1.00 | 3.22 | 4.04 | 3.31 | 0.05 0.69 0.09 | 0.07 1.19 0.60 0.05 | 0.67 | 1.159 | 20736 | 0.03 0.60 0.00 0.00 0.63
+R-sun-1-a all | 270 | 1.46 | 6.28 | 9.05 | 6.45 | 0.24 1.93 0.17 | 0.07 1.63 0.81 0.05 | 1.73 | 1.099 | 20736 | 0.03 1.57 0.16 0.01 1.78
+R-sun-1-b all | 270 | 1.46 | 5.36 | 8.35 | 5.80 | 0.17 1.70 0.15 | 0.07 1.63 0.68 0.05 | 1.50 | 1.099 | 20736 | 0.03 1.40 0.14 0.01 1.58
+R-sun-1-boxcopy all | 270 | 1.46 | 3.12 | 5.06 | 3.70 | 0.11 1.10 0.11 | 0.07 1.63 0.05 0.05 | 0.68 | 1.098 | 20736 | 0.03 0.62 0.10 0.00 1.01
+R-sun-max-a all | 270 | 28.76 | 49.55 | 64.53 | 52.01 | 1.10 35.15 0.17 | 0.07 31.53 0.64 0.05 | -16.54 | 1.097 | 30976 | 0.03 1.06 0.17 0.01 16.78
+R-sun-max-b all | 270 | 28.76 | 49.98 | 69.70 | 53.81 | 1.18 36.68 0.20 | 0.07 31.53 0.66 0.05 | -16.36 | 1.097 | 30976 | 0.03 1.17 0.19 0.01 18.29
+R-sun-max-boxcopy all | 270 | 28.80 | 51.09 | 65.79 | 54.95 | 1.25 38.20 0.20 | 0.07 31.42 0.08 0.05 | -16.11 | 1.091 | 30976 | 0.03 1.33 0.19 0.01 19.86
+R-sunfar-1 all | 270 | 1.46 | 8.79 | 12.52 | 9.37 | 0.24 2.08 0.69 | 0.07 3.86 0.81 0.05 | 2.25 | 2.627 | 215296 | 0.04 2.08 0.68 0.01 1.92
+R-sunfar-max all | 270 | 10.24 | 48.10 | 52.78 | 47.69 | 0.73 13.11 0.91 | 0.07 31.07 0.97 0.05 | 1.68 | 3.031 | 238144 | 0.06 2.45 0.90 0.01 11.61
+## every probe run's load line: p2 = tables' runs
+-- /tmp/claude-1000/s/363407565979/scratchpad/r3/run1.txt
+RTX-empty-max-1 rc=0 load_before=[NVIDIA GeForce RTX 5090, 0 %, 5 MiB] SR-BENCH DONE frames=300 sim_time=1736.975848 life_wall_s=29.959 until=none
+RTX-sun-0.1-1 rc=0 load_before=[NVIDIA GeForce RTX 5090, 30 %, 5 MiB] SR-BENCH DONE frames=300 sim_time=780.508560 life_wall_s=5.001 until=none
+RTX-sun-1-1 rc=0 load_before=[NVIDIA GeForce RTX 5090, 30 %, 5 MiB] SR-BENCH DONE frames=300 sim_time=785.012779 life_wall_s=5.000 until=none
+RTX-sun-max-1 rc=0 load_before=[NVIDIA GeForce RTX 5090, 30 %, 5 MiB] SR-BENCH DONE frames=300 sim_time=873.208496 life_wall_s=20.445 until=none
+RTX-giant-1-1 rc=0 load_before=[NVIDIA GeForce RTX 5090, 31 %, 5 MiB] SR-BENCH DONE frames=300 sim_time=63.693804 life_wall_s=10.780 until=none
+RTX-giant-max-1 rc=0 load_before=[NVIDIA GeForce RTX 5090, 30 %, 5 MiB] SR-BENCH DONE frames=300 sim_time=63.693804 life_wall_s=10.201 until=none
+Quadro-empty-max-1 rc=0 load_before=[Quadro RTX 4000, 0 %, 234 MiB] SR-BENCH DONE frames=300 sim_time=901.581697 life_wall_s=26.481 until=none
+Quadro-sun-0.1-1 rc=0 load_before=[Quadro RTX 4000, 40 %, 234 MiB] SR-BENCH DONE frames=300 sim_time=780.508560 life_wall_s=5.164 until=none
+Quadro-sun-1-1 rc=0 load_before=[Quadro RTX 4000, 62 %, 234 MiB] SR-BENCH DONE frames=300 sim_time=785.012529 life_wall_s=6.377 until=none
+Quadro-sun-max-1 rc=0 load_before=[Quadro RTX 4000, 64 %, 234 MiB] SR-BENCH DONE frames=300 sim_time=803.306444 life_wall_s=14.826 until=none
+Quadro-giant-1-1 rc=0 load_before=[Quadro RTX 4000, 61 %, 234 MiB] SR-BENCH DONE frames=300 sim_time=63.693804 life_wall_s=45.729 until=none
+Quadro-giant-max-1 rc=0 load_before=[Quadro RTX 4000, 82 %, 234 MiB] SR-BENCH DONE frames=300 sim_time=63.693804 life_wall_s=45.444 until=none
+-- /tmp/claude-1000/s/363407565979/scratchpad/r3/run2.txt
+RTX-empty-max-2 rc=0 load_before=[NVIDIA GeForce RTX 5090, 42 %, 4070 MiB | apps listed] SR-BENCH DONE frames=300 sim_time=981.185636 life_wall_s=33.970 until=none
+RTX-sun-0.1-2 rc=0 load_before=[NVIDIA GeForce RTX 5090, 33 %, 4495 MiB | apps listed] SR-BENCH DONE frames=300 sim_time=780.508560 life_wall_s=5.083 until=none
+RTX-sun-1-2 rc=0 load_before=[NVIDIA GeForce RTX 5090, 43 %, 4510 MiB | apps listed] SR-BENCH DONE frames=300 sim_time=785.012779 life_wall_s=5.414 until=none
+RTX-sun-max-2 rc=0 load_before=[NVIDIA GeForce RTX 5090, 31 %, 4669 MiB | apps listed] SR-BENCH DONE frames=300 sim_time=840.337706 life_wall_s=21.581 until=none
+RTX-giant-1-2 rc=0 load_before=[NVIDIA GeForce RTX 5090, 26 %, 4038 MiB | apps listed] SR-BENCH DONE frames=300 sim_time=63.693804 life_wall_s=13.154 until=none
+RTX-giant-max-2 rc=0 load_before=[NVIDIA GeForce RTX 5090, 15 %, 3725 MiB | apps listed] SR-BENCH DONE frames=300 sim_time=63.693804 life_wall_s=12.987 until=none
+Quadro-empty-max-2 rc=0 load_before=[Quadro RTX 4000, 0 %, 234 MiB | apps listed] SR-BENCH DONE frames=300 sim_time=876.537760 life_wall_s=28.737 until=none
+Quadro-sun-0.1-2 rc=0 load_before=[Quadro RTX 4000, 0 %, 234 MiB | apps listed] SR-BENCH DONE frames=300 sim_time=780.508560 life_wall_s=5.241 until=none
+Quadro-sun-1-2 rc=0 load_before=[Quadro RTX 4000, 0 %, 234 MiB | apps listed] SR-BENCH DONE frames=300 sim_time=785.012529 life_wall_s=7.037 until=none
+Quadro-sun-max-2 rc=0 load_before=[Quadro RTX 4000, 0 %, 234 MiB | apps listed] SR-BENCH DONE frames=300 sim_time=803.205821 life_wall_s=15.811 until=none
+Quadro-giant-1-2 rc=0 load_before=[Quadro RTX 4000, 0 %, 234 MiB | apps listed] SR-BENCH DONE frames=300 sim_time=63.693804 life_wall_s=46.490 until=none
+Quadro-giant-max-2 rc=0 load_before=[Quadro RTX 4000, 0 %, 234 MiB | apps listed] SR-BENCH DONE frames=300 sim_time=63.693804 life_wall_s=46.596 until=none
+## steps pass by pass (ms per step)
+RTX empty rc=0 step 2.588 | P0 0.009 P1 0.002 P2 0.015 P3 0.061 P4 0.036 P5 2.400 P6 0.004 P7 0.010 P8 0.002 P9 0.010 | load before: NVIDIA GeForce RTX 5090, 0 %, 5 MiB apps=0
+RTX sun rc=0 step 2.687 | P0 0.009 P1 0.002 P2 0.036 P3 0.102 P4 0.247 P5 2.152 P6 0.066 P7 0.012 P8 0.010 P9 0.012 | load before: NVIDIA GeForce RTX 5090, 0 %, 5 MiB apps=0
+RTX sunfar rc=0 step 4.001 | P0 0.016 P1 0.002 P2 0.091 P3 0.186 P4 1.265 P5 2.259 P6 0.090 P7 0.015 P8 0.024 P9 0.014 | load before: NVIDIA GeForce RTX 5090, 0 %, 5 MiB apps=0
+RTX giant rc=0 step 18.135 | P0 0.009 P1 0.003 P2 0.251 P3 0.433 P4 5.218 P5 11.625 P6 0.455 P7 0.023 P8 0.058 P9 0.023 | load before: NVIDIA GeForce RTX 5090, 0 %, 5 MiB apps=0
+Quadro empty rc=0 step 4.475 | P0 0.014 P1 0.006 P2 0.071 P3 0.089 P4 0.114 P5 3.960 P6 0.008 P7 0.017 P8 0.004 P9 0.027 | load before: Quadro RTX 4000, 0 %, 234 MiB apps=0
+Quadro sun rc=0 step 6.462 | P0 0.014 P1 0.007 P2 0.268 P3 0.178 P4 1.739 P5 3.757 P6 0.238 P7 0.034 P8 0.035 P9 0.035 | load before: Quadro RTX 4000, 0 %, 234 MiB apps=0
+Quadro sunfar rc=0 step 13.182 | P0 0.028 P1 0.006 P2 1.060 P3 0.588 P4 5.738 P5 4.608 P6 0.685 P7 0.040 P8 0.205 P9 0.075 | load before: Quadro RTX 4000, 0 %, 234 MiB apps=0
+Quadro giant rc=0 step 131.152 | P0 0.015 P1 0.006 P2 3.703 P3 1.662 P4 51.474 P5 69.339 P6 4.028 P7 0.073 P8 0.539 P9 0.167 | load before: Quadro RTX 4000, 0 %, 234 MiB apps=0
+## clock at slow frames
+PROBE fps=60 rung=0.1 actual=0.1004 running_note=None
+PROBE fps=49 rung=0.1 actual=0.0820 running_note=None
+PROBE fps=30 rung=0.1 actual=0.0502 running_note=None

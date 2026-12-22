@@ -1,0 +1,87 @@
+M1-TJ1 log · linux-pc · 2026-12-22T20:54:49Z · R25's readings repeated: shipped = build/target/release (15:07 today, M1-D7 in), off/alpha = M1-R1a's scratch build with SR_VISC unset / alpha:0.1
+NVIDIA GeForce RTX 5090 | sun | shipped | run 1 | load 14% | step 2.908 | P4 0.275 | P5 2.309
+NVIDIA GeForce RTX 5090 | sun | off | run 1 | load 90% | step 3.742 | P4 0.291 | P5 3.132
+NVIDIA GeForce RTX 5090 | sun | alpha | run 1 | load 9% | step 3.485 | P4 0.288 | P5 2.874
+NVIDIA GeForce RTX 5090 | sun | shipped | run 2 | load 3% | step 2.689 | P4 0.247 | P5 2.154
+NVIDIA GeForce RTX 5090 | sun | off | run 2 | load 18% | step 3.014 | P4 0.249 | P5 2.470
+NVIDIA GeForce RTX 5090 | sun | alpha | run 2 | load 90% | step 3.378 | P4 0.264 | P5 2.811
+NVIDIA GeForce RTX 5090 | sun | shipped | run 3 | load 73% | step 2.699 | P4 0.248 | P5 2.157
+NVIDIA GeForce RTX 5090 | sun | off | run 3 | load 0% | step 3.263 | P4 0.253 | P5 2.705
+NVIDIA GeForce RTX 5090 | sun | alpha | run 3 | load 47% | step 3.274 | P4 0.263 | P5 2.709
+NVIDIA GeForce RTX 5090 | sun | shipped | run 4 | load 90% | step 2.688 | P4 0.247 | P5 2.154
+NVIDIA GeForce RTX 5090 | sun | off | run 4 | load 90% | step 3.063 | P4 0.249 | P5 2.520
+NVIDIA GeForce RTX 5090 | sun | alpha | run 4 | load 40% | step 3.571 | P4 0.265 | P5 2.999
+NVIDIA GeForce RTX 5090 | sun | shipped | run 5 | load 90% | step 2.686 | P4 0.247 | P5 2.151
+NVIDIA GeForce RTX 5090 | sun | off | run 5 | load 90% | step 3.233 | P4 0.250 | P5 2.684
+NVIDIA GeForce RTX 5090 | sun | alpha | run 5 | load 80% | step 3.723 | P4 0.269 | P5 3.136
+NVIDIA GeForce RTX 5090 | sun | repo-repo-off | run 1 | step 2.687 | P4 0.246 | P5 2.153
+NVIDIA GeForce RTX 5090 | sun | repo-scr-off | run 1 | step 2.687 | P4 0.246 | P5 2.153
+NVIDIA GeForce RTX 5090 | sun | scr-repo-off | run 1 | step 3.152 | P4 0.249 | P5 2.602
+NVIDIA GeForce RTX 5090 | sun | scr-scr-off | run 1 | step 2.687 | P4 0.246 | P5 2.153
+NVIDIA GeForce RTX 5090 | sun | repo-repo-off | run 2 | step 2.688 | P4 0.246 | P5 2.154
+NVIDIA GeForce RTX 5090 | sun | repo-scr-off | run 2 | step 2.688 | P4 0.246 | P5 2.155
+NVIDIA GeForce RTX 5090 | sun | scr-repo-off | run 2 | step 2.687 | P4 0.246 | P5 2.152
+NVIDIA GeForce RTX 5090 | sun | scr-scr-off | run 2 | step 2.689 | P4 0.246 | P5 2.155
+Quadro RTX 4000 | sun | repo-repo-off | run 1 | step 6.474 | P4 1.742 | P5 3.765
+Quadro RTX 4000 | sun | scr-scr-off | run 1 | step 6.719 | P4 1.787 | P5 3.913
+Quadro RTX 4000 | sun | scr-scr-alpha | run 1 | step 6.507 | P4 1.799 | P5 3.745
+Quadro RTX 4000 | sun | repo-repo-off | run 2 | step 6.453 | P4 1.737 | P5 3.753
+Quadro RTX 4000 | sun | scr-scr-off | run 2 | step 6.457 | P4 1.735 | P5 3.758
+Quadro RTX 4000 | sun | scr-scr-alpha | run 2 | step 6.521 | P4 1.798 | P5 3.759
+Quadro RTX 4000 | sun | repo-repo-off | run 3 | step 6.457 | P4 1.737 | P5 3.754
+Quadro RTX 4000 | sun | scr-scr-off | run 3 | step 6.413 | P4 1.736 | P5 3.723
+Quadro RTX 4000 | sun | scr-scr-alpha | run 3 | step 6.516 | P4 1.798 | P5 3.753
+-- law on/off in turn, dmon beside
+NVIDIA GeForce RTX 5090 | sun | repo-repo-off | run 1 | step 2.687 | P4 0.246 | P5 2.153
+NVIDIA GeForce RTX 5090 | sun | scr-scr-off | run 1 | step 2.687 | P4 0.246 | P5 2.154
+NVIDIA GeForce RTX 5090 | sun | scr-scr-alpha | run 1 | step 2.832 | P4 0.263 | P5 2.266
+NVIDIA GeForce RTX 5090 | sun | repo-repo-off | run 2 | step 3.934 | P4 0.373 | P5 3.113
+NVIDIA GeForce RTX 5090 | sun | scr-scr-off | run 2 | step 3.716 | P4 0.358 | P5 2.992
+NVIDIA GeForce RTX 5090 | sun | scr-scr-alpha | run 2 | step 4.570 | P4 0.463 | P5 3.680
+NVIDIA GeForce RTX 5090 | sun | repo-repo-off | run 3 | step 4.832 | P4 0.422 | P5 3.903
+NVIDIA GeForce RTX 5090 | sun | scr-scr-off | run 3 | step 6.288 | P4 0.628 | P5 5.032
+NVIDIA GeForce RTX 5090 | sun | scr-scr-alpha | run 3 | step 4.970 | P4 0.505 | P5 3.907
+NVIDIA GeForce RTX 5090 | sun | repo-repo-off | run 4 | step 7.090 | P4 0.623 | P5 5.691
+NVIDIA GeForce RTX 5090 | sun | scr-scr-off | run 4 | step 5.619 | P4 0.448 | P5 4.529
+NVIDIA GeForce RTX 5090 | sun | scr-scr-alpha | run 4 | step 5.245 | P4 0.509 | P5 4.122
+Quadro RTX 4000 | giant | repo-repo-off | run 1 | step 131.284 | P4 51.539 | P5 69.411
+Quadro RTX 4000 | giant | scr-scr-alpha | run 1 | step 127.874 | P4 53.014 | P5 64.482
+-- M0's pace, from its plan's Flow rows: 543 DONE in 75 days = 7.2 a day; per week from 10-08: 127 76 51 99 24 33 27 39 9 31 27 (last week 5 days); 10-day windows: lowest 21 21 25, median 46, highest 166; 299 D to 139 T = 2.15
+b0.01_on 20000 t 119.6 mass<24 86.6 internal E/mass 34.8 {}
+b0.01_on 21000 t 124.6 mass<24 88.6 internal E/mass 34.1 {}
+b0.01_on 22000 t 129.6 mass<24 90.3 internal E/mass 33.1 {}
+b0.01_on 23000 t 134.6 mass<24 90.6 internal E/mass 32.0 {}
+b0.01_on 24000 t 139.7 mass<24 92.4 internal E/mass 32.4 {}
+nat_a01 20000 t 119.6 mass<24 77.8 internal E/mass 34.2 {}
+nat_a01 21000 t 124.7 mass<24 72.7 internal E/mass 32.6 {}
+nat_a01 22000 t 129.8 mass<24 69.5 internal E/mass 32.8 {}
+nat_a01 23000 t 134.9 mass<24 66.0 internal E/mass 31.2 {}
+nat_a01 23544 t 137.7 mass<24 64.3 internal E/mass 30.4 {}
+a0.1 on s_19544 step    t       sinks  hole_sb  | R16: gas   turn  | R64: gas   turn  against  vphi/vc r50  | R128: gas  turn | R400: gas  turn   | dt
+a0.1 on s_19544 20000   119.60  1     8471     | 74.8      73.1  | 100.8      73.1   0.0     0.739   8    | 162.1     73.1  | 772.8     73.1    | 5.12e-03
+a0.1 on s_19544 21000   124.68  1     8522     | 70.1      68.5  | 93.3       68.5   0.0     0.754   8    | 148.2     68.5  | 677.3     68.5    | 5.15e-03
+a0.1 on s_19544 22000   129.78  1     8567     | 67.1      65.7  | 88.3       65.7   0.0     0.760   8    | 137.5     65.7  | 602.2     65.7    | 5.03e-03
+a0.1 on s_19544 23000   134.88  1     8609     | 63.8      62.7  | 83.0       62.7   0.0     0.768   8    | 127.4     62.7  | 540.6     62.7    | 5.07e-03
+a0.1 on s_19544 23544   137.65  1     8630     | 62.3      61.0  | 80.5       61.0   0.0     0.773   8    | 122.6     61.0  | 512.1     61.0    | 5.14e-03
+resume keys ['box', 'box_args', 'dt', 'dt_next', 'flux', 'latch_since', 'mass_carry', 'rate']
+b0.01_c0 19544 t 117.31 []
+b0.01_on 20000 t 119.59 []
+b0.01_on 21000 t 124.60 []
+b0.01_on 22000 t 129.61 []
+b0.01_on 23000 t 134.64 []
+nat_a01 20000 t 119.60 []
+nat_a01 21000 t 124.68 []
+nat_a01 22000 t 129.78 []
+nat_a01 23000 t 134.88 []
+-- the 1 % spin's own disk (build/m1-r1b/s_19544.bin), 4000 steps, scratch build, RTX 5090: friction off, then alpha 0.1
+exit 0
+step    t       sinks  hole_sb  | R16: gas   turn  | R64: gas   turn  against  vphi/vc r50  | R128: gas  turn | R400: gas  turn   | dt
+20000   119.59  1     8462     | 83.7      81.4  | 109.7      81.4   0.0     0.748   7    | 170.8     81.4  | 781.5     81.4    | 5.05e-03
+21000   124.60  1     8506     | 86.0      84.1  | 109.1      84.1   0.0     0.781   7    | 163.2     84.1  | 692.9     84.1    | 4.93e-03
+22000   129.62  1     8547     | 88.0      86.2  | 108.7      86.2   0.0     0.794   7    | 157.1     86.2  | 622.3     86.2    | 5.12e-03
+23000   134.65  1     8584     | 89.2      87.5  | 108.0      87.5   0.0     0.811   8    | 151.7     87.5  | 564.6     87.5    | 5.04e-03
+23544   137.38  1     8603     | 89.6      87.9  | 107.4      87.9   0.0     0.819   8    | 148.8     87.9  | 537.6     87.9    | 5.04e-03
+nat_off keys ['end', 'start', 'taken_back'] radiated start 0.0 end 357876.7948676348 thermal 8033.873167224228 swallowed 5047.139812372117 sinks 8602.7861328125
+nat_a01 keys ['end', 'start', 'taken_back'] radiated start 0.0 end 400474.97345244884 thermal 7527.058284267783 swallowed 6044.377345892135 sinks 8629.9619140625
+
+[exited with code 0]

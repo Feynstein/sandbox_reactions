@@ -1,0 +1,146 @@
+--- a/crates/sr-engine/src/lib.rs
++++ b/crates/sr-engine/src/lib.rs
+@@ -6,6 +6,7 @@
+ pub mod gpu;
+ pub mod headless;
+ pub mod ledger;
++pub mod probe;
+ pub mod render;
+ pub mod scene;
+ pub mod state;
+--- a/crates/sr-engine/src/bench.rs
++++ b/crates/sr-engine/src/bench.rs
+@@ -366,6 +366,8 @@
+     }
+     // §1.8.3: c_step is the cost per step the frames read back, GPU timestamps where the device has them.
+     step.set_timing(device, queue, Timing::Auto);
++    crate::probe::init(device, queue);
++    step.set_heat_rounds(crate::probe::env("SR_ROUNDS").map(|n| n as usize));
+ 
+     // §1.10.2's eight, the two Sun-like ones calibration's [M0-D257].
+     let anchors = sr_physics::observe::translate::temp_anchors(cal.t_eff_sun_sb, cal.t_core_sun_sb, &physics)
+@@ -406,17 +408,32 @@
+         }
+         let (rung_value, banner) = (time.rungs()[time.rung()].value, time.banner());
+         let (n_max, f_target, at_max) = (time.current_n_max(), plan.f_target, time.rung() + 1 == time.rungs().len());
++        let t_plan = started.elapsed();
+         let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("bench.frame") });
++        crate::probe::mark(&mut encoder, 0);
+         if plan.steps > 0 {
+             // The previous state the renderer blends with is the state before this frame's steps (§1.8.3).
+             for g in 0..3 {
+                 let buffer = state.group(g);
+                 encoder.copy_buffer_to_buffer(buffer, 0, previous.group(g), 0, buffer.size());
+             }
++            crate::probe::mark(&mut encoder, 1);
+             step.encode_frame(&FramePlan { steps: plan.steps, slow_down: plan.slow_down }, &mut encoder);
++        } else {
++            crate::probe::mark(&mut encoder, 1);
++            crate::probe::mark(&mut encoder, 2);
++            crate::probe::mark(&mut encoder, 5);
+         }
++        crate::probe::mark(&mut encoder, 3);
+         renderer.render(View::Glow, 1.0, &target, &mut encoder);
+-        queue.submit([encoder.finish()]);
++        crate::probe::mark(&mut encoder, 4);
++        crate::probe::resolve(&mut encoder);
++        let t_encode = started.elapsed();
++        let t_f = Instant::now();
++        let buffer = encoder.finish();
++        crate::probe::add(3, t_f);
++        queue.submit([buffer]);
++        let t_submit = started.elapsed();
+         let mut read = Vec::new();
+         for _ in 0..1000 {
+             device.poll(wgpu::PollType::wait_indefinitely()).map_err(|e| Fail { code: EXIT_GPU, line: format!("SR-ERROR GPU error after {} frames: {e}", records.len()) })?;
+@@ -428,7 +445,13 @@
+         if read.is_empty() && plan.steps > 0 {
+             return Err(Fail { code: EXIT_GPU, line: format!("SR-ERROR GPU error: frame {} was never read back", records.len()) });
+         }
++        let t_wait = started.elapsed();
+         let frame_ms = started.elapsed().as_secs_f64() * 1000.0;
++        let marks = crate::probe::read(device);
++        let cpu = crate::probe::take();
++        let t_obs = Instant::now();
++        let engine_step_ms = read.last().and_then(|f| f.report.cost).map_or(0.0, |c| c.step_ms);
++        let box_cells = read.last().map_or(0, |f| f.summary.size[0] * f.summary.size[1]);
+         records.push(FrameRec { frame_ms, steps: plan.steps, n_max, f_target, at_max });
+         traces.push(Trace { planned: plan.steps, steps_run: 0, latch_fired: None, rung_value, banner, steps_begun: last_steps_begun });
+         pace_s = frame_ms.max(1000.0 / f64::from(f_target)) / 1000.0;
+@@ -459,6 +482,14 @@
+                 met = true;
+             }
+         }
++        let ms = |d: std::time::Duration| d.as_secs_f64() * 1e3;
++        eprintln!(
++            "PROBE {} {} {:.4} {:.4} {:.4} {:.4} {:.4} {:.4} {:.4} {:.4} {:.4} {:.4} {:.4} {} {:.6} {:.4} {:.4} {:.4} {:.4} {:.4}",
++            records.len(), plan.steps, frame_ms,
++            ms(t_plan), ms(t_encode - t_plan), ms(t_submit - t_encode), ms(t_wait - t_submit), ms(t_obs.elapsed()),
++            marks[1], marks[2] - marks[1], marks[3] - marks[2], marks[4] - marks[3], engine_step_ms, box_cells, sim_time,
++            marks[5] - marks[2], cpu[0], cpu[1], cpu[2], cpu[3],
++        );
+     }
+ 
+     // [M0-D289] A dump is taken at a step's end only (§0.5 [M0-TJ4] (6)): a run that met its `--frames` or `--until` cap on a
+--- a/crates/sr-engine/src/summary.rs
++++ b/crates/sr-engine/src/summary.rs
+@@ -235,13 +235,14 @@
+             let mut cpass = encoder.begin_compute_pass(&wgpu::ComputePassDescriptor { label: Some("block summary"), timestamp_writes: None });
+             crate::step::record_dispatches(&mut cpass, &self.dispatches);
+         }
++        crate::probe::mark(encoder, 5);
+         encoder.copy_buffer_to_buffer(&self.active, 0, readback, at, (BOX_WORDS * 4) as u64);
+         let sinks_at = at + (BOX_WORDS * 4) as u64;
+         match &self.sinks {
+             Some(s) => encoder.copy_buffer_to_buffer(s, 0, readback, sinks_at, (SINKS_WORDS * 4) as u64),
+             None => encoder.clear_buffer(readback, sinks_at, Some((SINKS_WORDS * 4) as u64)),
+         }
+-        encoder.copy_buffer_to_buffer(&self.blocks, 0, readback, sinks_at + (SINKS_WORDS * 4) as u64, self.blocks.size());
++        encoder.copy_buffer_to_buffer(&self.blocks, 0, readback, sinks_at + (SINKS_WORDS * 4) as u64, crate::probe::env("SR_COPY_BLOCKS").map_or(self.blocks.size(), |n| n * 192));
+         self.pending.set(true);
+     }
+ 
+--- a/crates/sr-engine/src/step/latch.rs
++++ b/crates/sr-engine/src/step/latch.rs
+@@ -255,6 +255,7 @@
+         self.summary.encode_reset(encoder);
+         self.timer.start();
+         self.encode_latched(encoder, plan, true);
++        crate::probe::mark(encoder, 2);
+         let timed = self.timer.finish(encoder);
+         self.encode_readback(encoder, timed, false);
+     }
+@@ -364,7 +365,9 @@
+             let (timed, summary) = {
+                 let view = buffer.get_mapped_range(..).expect("mapped for reading");
+                 let (latched, summary) = view.split_at(READBACK_TIMED_BYTES as usize);
++                let t = std::time::Instant::now();
+                 let summary = summaries.then(|| Summary::decode(summary));
++                crate::probe::add(0, t);
+                 let (records, stamps) = latched.split_at(READBACK_BYTES as usize);
+                 for (k, b) in records.as_chunks::<4>().0.iter().enumerate() {
+                     w[k] = u32::from_le_bytes(*b);
+--- a/crates/sr-engine/src/watch.rs
++++ b/crates/sr-engine/src/watch.rs
+@@ -345,10 +345,13 @@
+     pub fn update(&mut self, summary: &BlockSummary, at: At) -> Vec<RunEvent> {
+         let sim_dt = at.sim_time - self.last_sim;
+         self.last_sim = at.sim_time;
++        let t = std::time::Instant::now();
+         let report = report(summary, self.world_width, sim_dt);
+         let rms = report.blocks.iter().filter(|b| b.mass > 0.0).map(|b| (2.0 * b.kinetic / b.mass).sqrt());
+         self.max_gas_speed = rms.fold(self.max_gas_speed, f64::max);
+         let objects = self.tracker.update(&report).to_vec();
++        crate::probe::add(1, t);
++        let t = std::time::Instant::now();
+         for o in objects.iter().filter(|o| o.x_c[X_H] <= T_EFF_X_H) {
+             self.marks.entry(o.id).or_insert(XhMark { sim_time: at.sim_time, luminosity: o.luminosity, radius: o.radius, t_c: o.t_c });
+         }
+@@ -371,6 +374,7 @@
+         if let Some(r) = self.readouts.as_mut() {
+             r.ages.update(at.sim_time, at.sim_time, &objects, |id| stages.stage(id).and_then(|s| s.burning()));
+         }
++        crate::probe::add(2, t);
+         self.lives.retain(|id, _| objects.iter().any(|o| o.id == *id));
+         self.remnants.retain(|id, _| objects.iter().any(|o| o.id == *id));
+         for o in &objects {

@@ -1,0 +1,12 @@
+--- a/crates/sr-engine/shaders/hydro.wgsl
++++ b/crates/sr-engine/shaders/hydro.wgsl
+@@ -811,9 +811,6 @@
+         un = unl;
+         mk = ml;
+     }
+-    if (mk == 0.0) {
+-        return wall(k, dir);
+-    }
+     let fac = mk / (sk - s_star);
+     let ut = select(k.p.u, k.p.v, dir == 0u);
+     var f: array<f32, 14>;

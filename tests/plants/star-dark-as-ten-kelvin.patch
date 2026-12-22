@@ -1,0 +1,12 @@
+--- a/crates/sr-app/src/ui/right.rs
++++ b/crates/sr-app/src/ui/right.rs
+@@ -364,7 +364,8 @@
+             readout: self.predictor.shown_readout(o.mass, display),
+             age_years: self.ages.age(o.id).unwrap_or(0.0),
+             rate: self.rate(o.id, wall),
+-            surface_kelvin: (o.luminosity > 0.0 && o.radius > 0.0).then(|| self.translations.surface_kelvin(o.luminosity, o.radius)),
++            // Planted: the scale's floor for an object that gives no light (M1-T2's plant).
++            surface_kelvin: Some(self.translations.surface_kelvin(o.luminosity, o.radius)),
+             core_kelvin: self.translations.temp.to_kelvin(o.t_c),
+         })
+     }

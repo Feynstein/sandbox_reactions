@@ -1,0 +1,71 @@
+--- a/crates/sr-engine/src/step/mod.rs	2026-12-17 20:50:23.719643346 -0500
++++ b/crates/sr-engine/src/step/mod.rs	2026-12-22 12:36:21.432350720 -0500
+@@ -498,6 +498,10 @@
+         let flux = heat.map(|h| h.side.flux());
+         let mut flow = edge.map(|edge| hydro::Hydro::new(device, state, booking, eos, physics, &boxfit, dt.record(), g, flux, edge));
+         passes[Pass::Hydro as usize] = flow.as_mut().map(|h| std::mem::take(&mut h.dispatches)).unwrap_or_default();
++        // M1-R1a PROBE: the friction pass, only when SR_VISC is set.
++        if flow.is_some() {
++            passes[Pass::Hydro as usize].extend(friction_probe(device, state, eos, &boxfit, dt.record()));
++        }
+         // With P2, P2's half-step chains run inside P4, after `hydro_mid` wrote their source (§1.4.2 [M0-D183]) — after the
+         // mid pass and `hydro_mid` since [M0-D192].
+         if let (Some(gr), true) = (gravity.as_mut(), flow.is_some()) {
+@@ -1005,3 +1009,46 @@
+     ];
+     (list, hold_dispatch("hold_cells"))
+ }
++
++/// M1-R1a PROBE (scratch copy only): SR_VISC="const:<nu>" or "alpha:<a>", SR_SINK="x,y,m".
++fn friction_probe(device: &wgpu::Device, state: &State, eos: &EosGpu, boxfit: &BoxFit, dt_record: &wgpu::Buffer) -> Vec<Dispatch> {
++    let Ok(spec) = std::env::var("SR_VISC") else { return Vec::new() };
++    let (mode, k) = spec.split_once(':').expect("SR_VISC mode:value");
++    let mode: u32 = match mode { "const" => 0, "alpha" => 1, _ => panic!("SR_VISC mode") };
++    let k: f32 = k.parse().expect("SR_VISC value");
++    let sink: Vec<f32> = std::env::var("SR_SINK").ok().map_or(vec![0.0; 3], |s| s.split(',').map(|v| v.parse().unwrap()).collect());
++    let words = [mode, k.to_bits(), sink[0].to_bits(), sink[1].to_bits(), sink[2].to_bits(), 2f32.to_bits(), 0, 0];
++    let params = init_buffer(device, "friction.params", wgpu::BufferUsages::UNIFORM, &words);
++    let world = state.world();
++    let delta = device.create_buffer(&wgpu::BufferDescriptor {
++        label: Some("friction.delta"),
++        size: 3 * u64::from(world.width) * u64::from(world.height) * 4,
++        usage: wgpu::BufferUsages::STORAGE,
++        mapped_at_creation: false,
++    });
++    let module = device.create_shader_module(wgpu::ShaderModuleDescriptor {
++        label: Some("friction_probe.wgsl"),
++        source: wgpu::ShaderSource::Wgsl(with_eos(include_str!("../../shaders/friction_probe.wgsl")).into()),
++    });
++    let e = |binding: u32, b: &wgpu::Buffer| (binding, b.clone());
++    let mut out = Vec::new();
++    for (label, entry) in [("visc_flux", "visc_flux"), ("visc_commit", "visc_commit")] {
++        let pipeline = compute_pipeline(device, &module, entry);
++        let mut list = vec![e(0, state.dims()), e(1, state.group(0)), e(4, &delta), e(7, boxfit.active())];
++        if entry == "visc_flux" {
++            list.extend([e(2, state.group(1)), e(3, state.group(2)), e(8, dt_record), e(9, &params)]);
++        }
++        let mut entries: Vec<wgpu::BindGroupEntry> =
++            list.iter().map(|(b, buf)| wgpu::BindGroupEntry { binding: *b, resource: buf.as_entire_binding() }).collect();
++        if entry == "visc_flux" {
++            entries.push(wgpu::BindGroupEntry { binding: 15, resource: wgpu::BindingResource::TextureView(state.held()) });
++        }
++        let group = device.create_bind_group(&wgpu::BindGroupDescriptor { label: Some(label), layout: &pipeline.get_bind_group_layout(0), entries: &entries });
++        let mut bind_groups = vec![group];
++        if entry == "visc_flux" {
++            bind_groups.push(eos.bind_group(device, &pipeline));
++        }
++        out.push(Dispatch { label, pipeline, bind_groups, size: Size::Indirect(boxfit.args().clone(), ARGS_TILES) });
++    }
++    out
++}
+--- a/crates/sr-engine/shaders/hydro.wgsl	2026-12-21 15:26:18.445637585 -0500
++++ b/crates/sr-engine/shaders/hydro.wgsl	2026-12-22 12:36:21.432164617 -0500
+@@ -820,7 +820,7 @@
+         f[1] = fk[1] + sk * (fac * ut - k.q.y);
+         f[2] = fk[2] + sk * (fac * s_star - k.q.z);
+     }
+-    f[3] = fk[3] + sk * (fac * (k.q.w / k.p.sigma + (s_star - un) * (s_star + k.p.pi / mk)) - k.q.w);
++    f[3] = fk[3] + sk * (fac * (k.q.w / k.p.sigma + (s_star - un) * (s_star + select(k.p.pi / mk, 0.0, mk == 0.0))) - k.q.w);
+     for (var i = 0u; i < N_SPECIES; i++) {
+         f[4u + i] = f[0] * k.p.x[i];
+     }

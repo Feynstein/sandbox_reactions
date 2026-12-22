@@ -77,6 +77,15 @@ nothing in it. The boundary is in `docs/agent/architecture.md` § The observer b
   nearest (block centres; a tie to the heavier object, then the lower id). `luminosity` is that total; `luminosity_own` the
   part that left the object's own blocks. Why: §2.4.4 books light at the last gas before vacuum, and on the Sun-like preset
   that gas is a halo outside the object — its own blocks held 4.4 % of the run's light (`milestones/m0/tasks/M0-D53.md`).
+- **A step held across two frames (M1-T2).** In the window a step whose heat solve runs out of rounds ends in the next frame (contract
+  §0.5 [M0-TJ4] (6)): its Δt is in the sim time of the frame it began in, its light and burning in the frame it ends in. So the window's
+  observers call `Tracker::update_ended(&Report, ended_dt)` (`Watch::` and `Stars::update_ended` pass it on): the powers are the frame's sums
+  over `ended_dt`, the Δt of the steps that ended in it (`FrameReport.advanced` where a step is held at either edge), and a frame that ended
+  none keeps each object's last powers. `update` divides by the frame's sim time, right wherever every step ends in its frame (headless).
+  Before, both frames read L = 0, «Surface: 10.0 K».
+- **An object can give no light at all**: a neutron star inside its own ejecta reads L = 0 while they are an object of their own, because
+  all the light leaves the box through their blocks and an object's own light stays its own. The panel says `star.surface_dark` wherever L or R
+  is not above 0 (m1_contrat.md §1.3; `Facts::surface_kelvin` is then none).
 - **Evidence.** The `objects` scope grades `Tracker` on synthetic block summaries (`NOT PROVEN (synthetic)` on a star);
   the engine's own summary has run it since M0-T60 (below), and the star's own objects across a life are G-STAGES and
   G-END's to grade (lot 15: M0-T103, M0-T104).
@@ -180,7 +189,8 @@ them; nothing a step computes depends on one. They live in `sr_physics::observe:
   10 K, 5,772 K and the ladder). At and below T_floor the reading is 10 K, and the inverse of any reading at or under 10 K is T_floor
   (the map is flat there, so "strictly increasing" is graded from T_floor up).
 - **Surface temperature** (`surface_temperature_sb(l, r, a_r, c_sb)`; `Translations::surface_kelvin(l, r)`): T_eff from L = 2πRσT⁴ with
-  σ = a_r c_sb / 4 (§1.10.3), then translated. A luminosity or radius not positive reads 0.
+  σ = a_r c_sb / 4 (§1.10.3), then translated. A luminosity or radius not positive reads 0
+  (10 K through `surface_kelvin`, which the star readout does not ask then: § Objects).
 - **`Translations::new(&Calibration, &Physics)`** builds both scales (and σ's two constants) once; it is what the readouts, the inspector and the
   colours hold. A set of anchors that is not finite and positive, or not strictly increasing on either side, is `TranslateError` — which is how
   §1.10.2's "calibration fails otherwise" reads here.
@@ -213,7 +223,7 @@ burns, that burning stage (`ObjectStage::burning`, §0.5 [M0-D228]; none shown y
 ne_burn Ne, o_burn O, si_burn Si) counts the fuel the reactions burned (§0.5 [M0-D256]): each frame Δφ = b / (X_f,c,start − 10⁻³), b the fall of
 X_f,c bounded by what the reactions spend of it, so dilution and painted fuel add nothing until it burns; any other stage sums Δt / its `stage_durations_sb` duration
 (log-log in mass, held beyond its pairs, 10 t.u. unmeasured; capped at 1); the four remnant stages add 10⁸ years per t.u. τ_s is §1.10.4's table, log-log in Suns, held under 1 and over 25 (`collapsing` on
-the cloud's row). A stage that ends is banked up to the frame that ends it; a stage entered again goes on from where it stood. The rate is the age gained over the last wall second up to the `wall` asked (0 when
+the cloud's row). A stage that ends is banked up to the frame that ends it; a stage entered again goes on from where it stood. The panel shows no rate before two instants or after a second with no frame, and `star.rate_still` under 0.01 ms a second (m1_contrat.md §1.4, `ui/right.rs`). The rate is the age gained over the last wall second up to the `wall` asked (0 when
 paused). summary.json's `age_years` is the Watch's clock (M0-D103): updated every frame, its instants the frames' sim times (it reads no wall
 time — its rate is never read there); `snapshot` / `restore` carry each object's age, last frame and shown stage and each stage's φ, fuel
 start, abundance and spending (not the rate's samples) in the observers' snapshot. Display only (G-WATCH).

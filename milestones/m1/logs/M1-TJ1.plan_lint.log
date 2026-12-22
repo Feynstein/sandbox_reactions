@@ -1,0 +1,11 @@
+== 2026-12-22T16:07:44-05:00 plan_lint · task M1-TJ1 · box laserax-ai :: {python} tools/pb/plan.py lint --plan milestones/m1/m1_implementation_plan.md
+-- plan_lint · exit=0 · 0.12 s
+lint: checks=106 failed=0 warnings=6 · blocks=36 · flow_rows=36 · verify_fences=0 · history=0 · flow=per-task · header=173/600 · pipeline=9/60 · budgets=Rules · plan=627/4000 · ladder=8 rungs
+WARN: M1-D4: DONE outside the current phase and 15 lines long - stub it (§2.6)
+WARN: M1-TE1: DONE outside the current phase and 15 lines long - stub it (§2.6)
+WARN: M1-TP: DONE outside the current phase and 14 lines long - stub it (§2.6)
+WARN: M1-D5: DONE outside the current phase and 15 lines long - stub it (§2.6)
+WARN: M1-TC: DONE outside the current phase and 14 lines long - stub it (§2.6)
+WARN: M1-TB: DONE outside the current phase and 14 lines long - stub it (§2.6)
+=== GO ===
+

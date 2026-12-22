@@ -1,0 +1,180 @@
+# M1-T2 — 2026-12-22T16:42:51-05:00 linux-pc, model=claude-opus-5-6 level=high
+## walk reads at 10 K (scratchpad reads.py over milestones/m0/logs/M0-TW.walk*.log), snapshots (obs.py)
+('M0-TW.walk2.giant.drive.log', 'giant') reads 133 10K one-object 0 10K two-objects 0 reads with two 0
+('M0-TW.walk2.log', 'sun') reads 255 10K one-object 8 10K two-objects 0 reads with two 0
+('M0-TW.walk2.log', 'massive') reads 124 10K one-object 0 10K two-objects 4 reads with two 4
+('M0-TW.walk2.log', 'giant') reads 133 10K one-object 0 10K two-objects 0 reads with two 0
+('M0-TW.walk2.massive.drive.log', 'massive') reads 124 10K one-object 0 10K two-objects 4 reads with two 4
+('M0-TW.walk2.sun.drive.log', 'sun') reads 255 10K one-object 8 10K two-objects 0 reads with two 0
+('M0-TW.walk3.giant.drive.log', 'giant') reads 41 10K one-object 0 10K two-objects 0 reads with two 0
+('M0-TW.walk3.log', 'sun') reads 240 10K one-object 1 10K two-objects 0 reads with two 0
+('M0-TW.walk3.log', 'giant') reads 41 10K one-object 0 10K two-objects 0 reads with two 0
+('M0-TW.walk3.log', 'massive') reads 125 10K one-object 6 10K two-objects 6 reads with two 6
+('M0-TW.walk3.massive.drive.log', 'massive') reads 123 10K one-object 5 10K two-objects 6 reads with two 6
+('M0-TW.walk3.sun.drive.log', 'sun') reads 239 10K one-object 1 10K two-objects 0 reads with two 0
+('M0-TW.walk4.log', 'sun') reads 311 10K one-object 4 10K two-objects 0 reads with two 0
+('M0-TW.walk4.log', 'giant') reads 39 10K one-object 0 10K two-objects 0 reads with two 0
+('M0-TW.walk4.log', 'massive') reads 130 10K one-object 7 10K two-objects 8 reads with two 8
+('M0-TW.walk5.giant.drive.log', 'giant') reads 57 10K one-object 1 10K two-objects 0 reads with two 0
+('M0-TW.walk5.log', 'giant') reads 57 10K one-object 1 10K two-objects 0 reads with two 0
+('M0-TW.walk5.log', 'sun') reads 210 10K one-object 7 10K two-objects 0 reads with two 0
+('M0-TW.walk5.log', 'massive') reads 157 10K one-object 8 10K two-objects 9 reads with two 9
+('M0-TW.walk5.massive.drive.log', 'massive') reads 155 10K one-object 8 10K two-objects 9 reads with two 9
+('M0-TW.walk5.sun.drive.log', 'sun') reads 177 10K one-object 4 10K two-objects 0 reads with two 0
+('M0-TW.walk5.sun.drive2.log', 'sun') reads 33 10K one-object 3 10K two-objects 0 reads with two 0
+('M0-TW.walk6.log', 'giant') reads 52 10K one-object 1 10K two-objects 0 reads with two 0
+('M0-TW.walk6.log', 'sun') reads 242 10K one-object 10 10K two-objects 0 reads with two 0
+('M0-TW.walk6.log', 'massive') reads 153 10K one-object 19 10K two-objects 9 reads with two 9
+
+build/d296/gpu/life28400/dumps/s_25500.observers.json 25500 ['neutron_star', None] [(1, 0.0, 0.0, 4075), (2, 91824.7527953477, 91824.7527953477, 632)] pending rad 39270966.840135366
+build/d296/gpu/life28400/dumps/s_25600.observers.json 25600 ['neutron_star', None] [(1, 0.0, 0.0, 4068), (2, 97238.14154463938, 97238.14154463938, 584)] pending rad 39317601.13913134
+build/d296/gpu/life28400/dumps/s_25700.observers.json 25700 ['neutron_star', 'cloud'] [(1, 0.0, 0.0, 4064), (2, 93068.04697532038, 93068.04697532038, 539)] pending rad 39361944.94523409
+build/d296/gpu/life28400/dumps/s_25800.observers.json 25800 ['neutron_star', 'cloud'] [(1, 0.0, 0.0, 4063), (2, 117074.44651251685, 117074.44651251685, 495)] pending rad 39418123.68174532
+build/d296/gpu/life28400/dumps/s_25900.observers.json 25900 ['neutron_star', 'cloud'] [(1, 0.0, 0.0, 4061), (2, 83848.02243465572, 83848.02243465572, 450)] pending rad 39458361.21780756
+build/d296/gpu/life28400/dumps/s_26000.observers.json 26000 ['neutron_star', 'cloud'] [(1, 0.0, 0.0, 4061), (2, 101016.08733435394, 101016.08733435394, 405)] pending rad 39506208.11785868
+build/d296/gpu/life28400/dumps/s_26100.observers.json 26100 ['neutron_star', 'cloud'] [(1, 0.0, 0.0, 4061), (2, 85096.48225296488, 85096.48225296488, 359)] pending rad 39547024.096322805
+build/d296/gpu/life28400/dumps/s_26200.observers.json 26200 ['neutron_star', 'cloud'] [(1, 0.0, 0.0, 4061), (2, 105311.13198824547, 105311.13198824547, 313)] pending rad 39596931.864515096
+build/d296/gpu/life28400/dumps/s_26300.observers.json 26300 ['neutron_star', 'cloud'] [(1, 0.0, 0.0, 4061), (2, 107549.31673721634, 107549.31673721634, 266)] pending rad 39648208.62418154
+build/d296/gpu/life28400/dumps/s_26400.observers.json 26400 ['neutron_star', 'cloud'] [(1, 0.0, 0.0, 4062), (2, 94209.85825365639, 94209.85825365639, 219)] pending rad 39692673.379335195
+build/d296/gpu/life28400/dumps/s_26500.observers.json 26500 ['neutron_star', 'cloud'] [(1, 0.0, 0.0, 4062), (2, 89859.73593434284, 89859.73593434284, 170)] pending rad 39735175.94897249
+build/d296/gpu/life28400/dumps/s_26600.observers.json 26600 ['neutron_star', 'cloud'] [(1, 63470.08255314732, 0.0, 4063), (2, 72075.30396631738, 27032.43693556098, 31)] pending rad 39799123.56206301
+snapshots 63
+
+## replay: /tmp/claude-1000/s/815637223165/scratchpad/copy/crates/sr-engine/examples/m1t2_light.rs — frames of N steps from kept dumps, RTX 5090, linux-pc, 2026-12-22T16:45:29-05:00; lines: the dark frames (L = 0) and the frame after
+### massive_12500_n1
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+== /home/ybelanger/private/sandbox_reactions/build/m0-d208/keep/massive_s_12500.bin n=1 frames=300 carried=0 dark=0 dark_and_carried=0 dark_and_no_dt=0
+exit 0 massive_12500_n1
+### ns_24000_n1
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+== /home/ybelanger/private/sandbox_reactions/build/d296/gpu/life28400/dumps/s_24000.bin n=1 frames=200 carried=26 dark=51 dark_and_carried=26 dark_and_no_dt=26
+exit 0 ns_24000_n1
+f 1 step 24002 run 0 carried 1 dt 0.00476 box_light 0.0000e0 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 2 step 24002 run 1 carried 0 dt 0.00000 box_light 6.1523e2 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 3 step 24003 run 1 carried 0 dt 0.00476 box_light 6.1330e2 objects 1 L 1.2895e5 own 1.2895e5 L_nuc 4.5693e5
+f 4 step 24004 run 0 carried 1 dt 0.00476 box_light 0.0000e0 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 5 step 24004 run 1 carried 0 dt 0.00000 box_light 6.1774e2 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 6 step 24005 run 1 carried 0 dt 0.00463 box_light 6.5432e2 objects 1 L 1.4122e5 own 1.4122e5 L_nuc 3.0295e5
+f 14 step 24013 run 0 carried 1 dt 0.00485 box_light 0.0000e0 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 15 step 24013 run 1 carried 0 dt 0.00000 box_light 9.2640e2 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 16 step 24014 run 0 carried 1 dt 0.00485 box_light 0.0000e0 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 17 step 24014 run 1 carried 0 dt 0.00000 box_light 8.9295e2 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 18 step 24015 run 1 carried 0 dt 0.00486 box_light 8.6447e2 objects 1 L 1.7795e5 own 1.7795e5 L_nuc 2.6747e5
+f 21 step 24018 run 0 carried 1 dt 0.00491 box_light 0.0000e0 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+### ns_28400_n1
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+== /home/ybelanger/private/sandbox_reactions/build/d296/gpu/life28400/dumps/s_28400.bin n=1 frames=200 carried=27 dark=54 dark_and_carried=27 dark_and_no_dt=27
+exit 0 ns_28400_n1
+f 1 step 28402 run 0 carried 1 dt 0.00479 box_light 0.0000e0 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 2 step 28402 run 1 carried 0 dt 0.00000 box_light 4.3195e2 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 3 step 28403 run 1 carried 0 dt 0.00481 box_light 4.2277e2 objects 1 L 8.7933e4 own 0.0000e0 L_nuc 6.3587e3
+f 4 step 28404 run 0 carried 1 dt 0.00479 box_light 0.0000e0 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 5 step 28404 run 1 carried 0 dt 0.00000 box_light 4.0547e2 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 6 step 28405 run 1 carried 0 dt 0.00479 box_light 3.9739e2 objects 1 L 8.3007e4 own 0.0000e0 L_nuc 1.7014e4
+f 11 step 28410 run 0 carried 1 dt 0.00482 box_light 0.0000e0 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 12 step 28410 run 1 carried 0 dt 0.00000 box_light 6.6736e2 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 13 step 28411 run 1 carried 0 dt 0.00472 box_light 7.2727e2 objects 1 L 1.5417e5 own 0.0000e0 L_nuc 3.1617e4
+f 41 step 28439 run 0 carried 1 dt 0.00450 box_light 0.0000e0 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 42 step 28439 run 1 carried 0 dt 0.00000 box_light 4.3202e2 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 43 step 28440 run 0 carried 1 dt 0.00491 box_light 0.0000e0 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+### sun_ms_n1
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+== /home/ybelanger/private/sandbox_reactions/build/m0-t124/life/dumps/s_5000.bin n=1 frames=600 carried=21 dark=42 dark_and_carried=21 dark_and_no_dt=21
+exit 0 sun_ms_n1
+f 31 step 5032 run 0 carried 1 dt 0.01115 box_light 0.0000e0 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 32 step 5032 run 1 carried 0 dt 0.00000 box_light 1.9034e1 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 33 step 5033 run 1 carried 0 dt 0.01115 box_light 1.9146e1 objects 1 L 1.7165e3 own 0.0000e0 L_nuc 1.3702e3
+f 58 step 5058 run 0 carried 1 dt 0.01116 box_light 0.0000e0 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 59 step 5058 run 1 carried 0 dt 0.00000 box_light 1.9118e1 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 60 step 5059 run 1 carried 0 dt 0.01116 box_light 1.9152e1 objects 1 L 1.7169e3 own 0.0000e0 L_nuc 1.3735e3
+f 88 step 5087 run 0 carried 1 dt 0.01115 box_light 0.0000e0 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 89 step 5087 run 1 carried 0 dt 0.00000 box_light 1.9047e1 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 90 step 5088 run 1 carried 0 dt 0.01115 box_light 1.9180e1 objects 1 L 1.7202e3 own 0.0000e0 L_nuc 1.3850e3
+f 111 step 5109 run 0 carried 1 dt 0.01114 box_light 0.0000e0 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 112 step 5109 run 1 carried 0 dt 0.00000 box_light 1.9232e1 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 113 step 5110 run 1 carried 0 dt 0.01114 box_light 1.9142e1 objects 1 L 1.7178e3 own 0.0000e0 L_nuc 1.3982e3
+### sun_ms_n4
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+exit 124 sun_ms_n4
+f 31 step 5125 run 0 carried 1 dt 0.01114 box_light 0.0000e0 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 32 step 5128 run 4 carried 0 dt 0.03341 box_light 7.3730e1 objects 1 L 2.2065e3 own 0.0000e0 L_nuc 1.8773e3
+### wd_n1
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+== /home/ybelanger/private/sandbox_reactions/build/td/sun/dumps/s_170836.bin n=1 frames=300 carried=11 dark=22 dark_and_carried=11 dark_and_no_dt=11
+exit 0 wd_n1
+f 1 step 170838 run 0 carried 1 dt 0.00814 box_light 0.0000e0 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 2 step 170838 run 1 carried 0 dt 0.00000 box_light 5.3481e3 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 3 step 170839 run 0 carried 1 dt 0.00733 box_light 0.0000e0 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 4 step 170839 run 1 carried 0 dt 0.00000 box_light 9.2984e3 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 5 step 170840 run 1 carried 0 dt 0.00765 box_light 8.3371e3 objects 1 L 1.0904e6 own 0.0000e0 L_nuc 6.4117e4
+f 81 step 170916 run 0 carried 1 dt 0.00720 box_light 0.0000e0 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 82 step 170916 run 1 carried 0 dt 0.00000 box_light 1.5254e3 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 83 step 170917 run 1 carried 0 dt 0.00720 box_light 1.4790e3 objects 1 L 2.0529e5 own 0.0000e0 L_nuc 6.9359e4
+f 90 step 170924 run 0 carried 1 dt 0.00723 box_light 0.0000e0 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 91 step 170924 run 1 carried 0 dt 0.00000 box_light 1.2527e3 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+f 92 step 170925 run 1 carried 0 dt 0.00723 box_light 1.2183e3 objects 1 L 1.6841e5 own 0.0000e0 L_nuc 6.3330e4
+f 151 step 170984 run 0 carried 1 dt 0.00717 box_light 0.0000e0 objects 1 L 0.0000e0 own 0.0000e0 L_nuc -0.0000e0
+dark frames in all replays 170 | carried 86 | ended a held step, no time 84 | any other cause 0
+
+## the same starts with the fix (Tracker::update_ended fed as the window feeds it), 2026-12-22T16:57:48-05:00
+### ns_24000_n1
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+== /home/ybelanger/private/sandbox_reactions/build/d296/gpu/life28400/dumps/s_24000.bin n=1 frames=150 carried=18 dark=0 dark_and_carried=0 dark_and_no_dt=0
+f 0 step 24001 run 1 carried 0 dt 0.00476 box_light 6.1703e2 objects 1 L 1.2970e5 own 1.2970e5 L_nuc 4.4706e5
+f 1 step 24002 run 0 carried 1 dt 0.00476 box_light 0.0000e0 objects 1 L 1.2970e5 own 1.2970e5 L_nuc 4.4706e5
+f 2 step 24002 run 1 carried 0 dt 0.00000 box_light 6.1523e2 objects 1 L 1.2931e5 own 1.2931e5 L_nuc 4.5158e5
+f 3 step 24003 run 1 carried 0 dt 0.00476 box_light 6.1330e2 objects 1 L 1.2895e5 own 1.2895e5 L_nuc 4.5693e5
+f 4 step 24004 run 0 carried 1 dt 0.00476 box_light 0.0000e0 objects 1 L 1.2895e5 own 1.2895e5 L_nuc 4.5693e5
+f 5 step 24004 run 1 carried 0 dt 0.00000 box_light 6.1774e2 objects 1 L 1.2989e5 own 1.2989e5 L_nuc 1.5426e5
+f 6 step 24005 run 1 carried 0 dt 0.00463 box_light 6.5432e2 objects 1 L 1.4122e5 own 1.4122e5 L_nuc 3.0295e5
+--
+f 13 step 24012 run 1 carried 0 dt 0.00483 box_light 9.6020e2 objects 1 L 1.9870e5 own 1.9870e5 L_nuc 2.6391e5
+### ns_28400_n1
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+== /home/ybelanger/private/sandbox_reactions/build/d296/gpu/life28400/dumps/s_28400.bin n=1 frames=150 carried=19 dark=0 dark_and_carried=0 dark_and_no_dt=0
+f 0 step 28401 run 1 carried 0 dt 0.00479 box_light 4.3638e2 objects 1 L 9.1160e4 own 0.0000e0 L_nuc 1.0779e4
+f 1 step 28402 run 0 carried 1 dt 0.00479 box_light 0.0000e0 objects 1 L 9.1160e4 own 0.0000e0 L_nuc 1.0779e4
+f 2 step 28402 run 1 carried 0 dt 0.00000 box_light 4.3195e2 objects 1 L 9.0085e4 own 0.0000e0 L_nuc 6.0503e3
+f 3 step 28403 run 1 carried 0 dt 0.00481 box_light 4.2277e2 objects 1 L 8.7933e4 own 0.0000e0 L_nuc 6.3587e3
+f 4 step 28404 run 0 carried 1 dt 0.00479 box_light 0.0000e0 objects 1 L 8.7933e4 own 0.0000e0 L_nuc 6.3587e3
+f 5 step 28404 run 1 carried 0 dt 0.00000 box_light 4.0547e2 objects 1 L 8.4642e4 own 0.0000e0 L_nuc 9.7460e3
+f 6 step 28405 run 1 carried 0 dt 0.00479 box_light 3.9739e2 objects 1 L 8.3007e4 own 0.0000e0 L_nuc 1.7014e4
+--
+f 10 step 28409 run 1 carried 0 dt 0.00474 box_light 4.9282e2 objects 1 L 1.0392e5 own 0.0000e0 L_nuc 3.2153e4
+### sun_ms_n1
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+== /home/ybelanger/private/sandbox_reactions/build/m0-t124/life/dumps/s_5000.bin n=1 frames=300 carried=9 dark=0 dark_and_carried=0 dark_and_no_dt=0
+f 30 step 5031 run 1 carried 0 dt 0.01115 box_light 1.8886e1 objects 1 L 1.6933e3 own 0.0000e0 L_nuc 1.3701e3
+f 31 step 5032 run 0 carried 1 dt 0.01115 box_light 0.0000e0 objects 1 L 1.6933e3 own 0.0000e0 L_nuc 1.3701e3
+f 32 step 5032 run 1 carried 0 dt 0.00000 box_light 1.9034e1 objects 1 L 1.7065e3 own 0.0000e0 L_nuc 1.3702e3
+f 33 step 5033 run 1 carried 0 dt 0.01115 box_light 1.9146e1 objects 1 L 1.7165e3 own 0.0000e0 L_nuc 1.3702e3
+--
+f 57 step 5057 run 1 carried 0 dt 0.01116 box_light 1.9011e1 objects 1 L 1.7042e3 own 0.0000e0 L_nuc 1.3730e3
+f 58 step 5058 run 0 carried 1 dt 0.01116 box_light 0.0000e0 objects 1 L 1.7042e3 own 0.0000e0 L_nuc 1.3730e3
+f 59 step 5058 run 1 carried 0 dt 0.00000 box_light 1.9118e1 objects 1 L 1.7138e3 own 0.0000e0 L_nuc 1.3732e3
+f 60 step 5059 run 1 carried 0 dt 0.01116 box_light 1.9152e1 objects 1 L 1.7169e3 own 0.0000e0 L_nuc 1.3735e3
+### sun_ms_n4
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+== /home/ybelanger/private/sandbox_reactions/build/m0-t124/life/dumps/s_5000.bin n=4 frames=100 carried=2 dark=0 dark_and_carried=0 dark_and_no_dt=0
+f 30 step 5124 run 4 carried 0 dt 0.04456 box_light 7.2596e1 objects 1 L 1.6293e3 own 0.0000e0 L_nuc 1.4057e3
+f 31 step 5125 run 0 carried 1 dt 0.01114 box_light 0.0000e0 objects 1 L 1.6293e3 own 0.0000e0 L_nuc 1.4057e3
+f 32 step 5128 run 4 carried 0 dt 0.03341 box_light 7.3730e1 objects 1 L 1.6549e3 own 0.0000e0 L_nuc 1.4079e3
+f 33 step 5132 run 4 carried 0 dt 0.04455 box_light 7.4073e1 objects 1 L 1.6627e3 own 0.0000e0 L_nuc 1.4100e3
+--
+f 65 step 5260 run 4 carried 0 dt 0.04457 box_light 7.3789e1 objects 1 L 1.6554e3 own 0.0000e0 L_nuc 1.3751e3
+f 66 step 5263 run 2 carried 1 dt 0.03343 box_light 3.7886e1 objects 1 L 1.6998e3 own 0.0000e0 L_nuc 1.3747e3
+f 67 step 5266 run 4 carried 0 dt 0.03343 box_light 7.5661e1 objects 1 L 1.6973e3 own 0.0000e0 L_nuc 1.3743e3
+f 68 step 5270 run 4 carried 0 dt 0.04458 box_light 7.7291e1 objects 1 L 1.7338e3 own 0.0000e0 L_nuc 1.3739e3
+### wd_n1
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+== /home/ybelanger/private/sandbox_reactions/build/td/sun/dumps/s_170836.bin n=1 frames=200 carried=7 dark=0 dark_and_carried=0 dark_and_no_dt=0
+f 0 step 170837 run 1 carried 0 dt 0.00779 box_light 3.8889e1 objects 1 L 4.9942e3 own 0.0000e0 L_nuc 3.8922e-1
+f 1 step 170838 run 0 carried 1 dt 0.00814 box_light 0.0000e0 objects 1 L 4.9942e3 own 0.0000e0 L_nuc 3.8922e-1
+f 2 step 170838 run 1 carried 0 dt 0.00000 box_light 5.3481e3 objects 1 L 6.5684e5 own 0.0000e0 L_nuc 8.6307e4
+f 3 step 170839 run 0 carried 1 dt 0.00733 box_light 0.0000e0 objects 1 L 6.5684e5 own 0.0000e0 L_nuc 8.6307e4
+f 4 step 170839 run 1 carried 0 dt 0.00000 box_light 9.2984e3 objects 1 L 1.2690e6 own 0.0000e0 L_nuc 7.4107e4
+f 5 step 170840 run 1 carried 0 dt 0.00765 box_light 8.3371e3 objects 1 L 1.0904e6 own 0.0000e0 L_nuc 6.4117e4
+--
+f 80 step 170915 run 1 carried 0 dt 0.00719 box_light 1.5486e3 objects 1 L 2.1528e5 own 0.0000e0 L_nuc 7.1810e4
+f 81 step 170916 run 0 carried 1 dt 0.00720 box_light 0.0000e0 objects 1 L 2.1528e5 own 0.0000e0 L_nuc 7.1810e4
+## observe_run's red: without this task's change left 26,873,793.7 / right 1,000,000.0 (Quadro); with it 28,500,993.9 / 999,998.8 (5090); the test's clock given spend_c = 1e9: 28,500,993.9 / 28,937,365.1 (5090)

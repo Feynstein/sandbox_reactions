@@ -478,31 +478,126 @@ pub const HOLD_STALL_S: f64 = 0.1;
 /// a hold's total follows its wall time on a 30-Hz, a 60-Hz and a 390-Hz screen alike. And the path's (§0.5 [M0-D277]): the
 /// cell the press's last landed edit stood on, which this frame's edit sweeps from ([`Hold::stroke_from`]), so a fast stroke
 /// leaves no gap between frames — from the cell the press went down on to the one it came up on (§0.5 [M0-D293],
-/// [`Hold::stroke`]).
+/// [`Hold::stroke`]), the path cut at the world's edge (m1_contrat.md §1.1).
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Hold {
     last: Option<f64>,
     owed: f32,
+    /// Where the next frame's path starts when the pointer was on the world: the cell of the last landed edit.
     cell: Option<[u32; 2]>,
+    /// Where it starts when the pointer was off the world (§1.1): that point, on screen.
+    outside: Option<egui::Pos2>,
+    /// Where this frame's pointer stands if off the world, taken as the next start once the frame's edit lands.
+    leaving: Option<egui::Pos2>,
+    /// A press of the world's or the margin's is down.
+    on: bool,
 }
 
-/// What the left button did on the world in one pass, in world cells — none where it did not, or outside the world.
+/// How this pass drew the window's centre: what says whether a press is the world's, and where its path meets the edge
+/// (m1_contrat.md §1.1).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Centre {
+    /// The centre between the bars and the side panels.
+    pub area: egui::Rect,
+    /// The world's place at z = 1, the viewport the zoomed image is clipped to.
+    pub viewport: egui::Rect,
+    /// The zoomed world's rectangle ([`crate::ui::zoom::Zoom::image`]).
+    pub image: egui::Rect,
+    pub world: WorldConfig,
+    /// Where Glow's colour bar takes its own press; none in another view.
+    pub colour_bar: Option<egui::Rect>,
+    /// egui gave the button's press to that bar (a press just off it is its own too).
+    pub colour_bar_held: bool,
+}
+
+impl Centre {
+    /// The cell under `pos` as the world is drawn, none off it — [`crate::ui::zoom::Zoom::cell_at`]'s answer.
+    pub fn cell(&self, pos: egui::Pos2) -> Option<[u32; 2]> {
+        if !self.viewport.contains(pos) || pos.x >= self.viewport.max.x || pos.y >= self.viewport.max.y {
+            return None;
+        }
+        cell_at(pos, self.image, self.world)
+    }
+
+    fn at(&self, pos: egui::Pos2) -> At {
+        At { pos, cell: self.cell(pos) }
+    }
+
+    /// Whether a press that went down at `pos` paints (§1.1): on the world, or on the margin round it — never a bar, a side
+    /// panel or Glow's colour bar.
+    fn takes(&self, pos: egui::Pos2) -> bool {
+        let on_bar = self.colour_bar_held || self.colour_bar.is_some_and(|bar| bar.contains(pos));
+        self.cell(pos).is_some() || (self.area.contains(pos) && !on_bar)
+    }
+
+    /// The side of a cell on screen.
+    fn cell_points(&self) -> f32 {
+        self.image.width() / self.world.width as f32
+    }
+
+    /// The middle of `cell` on screen.
+    fn middle(&self, cell: [u32; 2]) -> egui::Pos2 {
+        self.image.min + egui::vec2(cell[0] as f32 + 0.5, cell[1] as f32 + 0.5) * self.cell_points()
+    }
+
+    /// The first and last cells of the part of the segment `a` → `b` that lies over the world as drawn, none where it does not
+    /// cross it (Liang–Barsky).
+    fn crossing(&self, a: egui::Pos2, b: egui::Pos2) -> Option<([u32; 2], [u32; 2])> {
+        // The viewport's far edges are off the world: the cut stops just short of them, past `cell_at`'s slip.
+        let inset = 2.0 * CELL_EDGE_SLIP * self.cell_points();
+        let (min, max) = (self.viewport.min, self.viewport.max - egui::vec2(inset, inset));
+        let d = b - a;
+        let (mut enter, mut leave) = (0.0_f32, 1.0_f32);
+        for (p, q) in [(-d.x, a.x - min.x), (d.x, max.x - a.x), (-d.y, a.y - min.y), (d.y, max.y - a.y)] {
+            if p == 0.0 {
+                if q < 0.0 {
+                    return None;
+                }
+            } else if p < 0.0 {
+                enter = enter.max(q / p);
+            } else {
+                leave = leave.min(q / p);
+            }
+        }
+        if enter > leave {
+            return None;
+        }
+        // The clamp takes out the rounding of the cut point, never more.
+        let cell = |t: f32| {
+            let pos = a + d * t;
+            self.cell(egui::pos2(pos.x.clamp(min.x, max.x), pos.y.clamp(min.y, max.y)))
+        };
+        cell(enter).zip(cell(leave))
+    }
+}
+
+/// Where the pointer stood: the screen point, and the world cell under it, none off the world.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct At {
+    pub pos: egui::Pos2,
+    pub cell: Option<[u32; 2]>,
+}
+
+/// What the left button did in one pass, for a press of the world's or the margin's.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Button {
     /// Where the pass's last press went down.
-    pub pressed: Option<[u32; 2]>,
-    /// Where the pointer stands, the button still down at the pass's end.
-    pub held: Option<[u32; 2]>,
+    pub pressed: Option<At>,
+    /// The button is still down at the pass's end.
+    pub down: bool,
+    /// Where the pointer stands, the button still down; none while egui knows no position.
+    pub held: Option<At>,
     /// Where the button came up, no press after it.
-    pub released: Option<[u32; 2]>,
+    pub released: Option<At>,
 }
 
 impl Button {
-    /// The pass's left button on the world's `response`, `cell_at` its pointer → cell map. The press and the release are read
-    /// from the pass's own events: egui keeps a press's origin only until its release and calls no drag shorter than a pass
-    /// anything. Nothing but the Clear dialog (the caller's to ask) lies over the world, so a press inside it is the world's.
-    pub fn of(response: &egui::Response, cell_at: impl Fn(egui::Pos2) -> Option<[u32; 2]>) -> Button {
-        let (pressed, released, down, at) = response.ctx.input(|i| {
+    /// The pass's left button over the window's `centre`. The press and the release are read from the pass's own events: egui
+    /// keeps a press's origin only until its release, calls no drag shorter than a pass anything, and gives a press to one
+    /// widget alone, so the margin's is told by where it went down. A press that is not the world's gives nothing, ending
+    /// any stroke before it. Nothing but the Clear dialog (the caller's to ask) lies over the world.
+    pub fn of(ctx: &egui::Context, centre: &Centre) -> Button {
+        let (pressed, released, down, at) = ctx.input(|i| {
             let (mut pressed, mut released) = (None, None);
             for event in &i.events {
                 if let egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed: down, .. } = event {
@@ -511,10 +606,11 @@ impl Button {
             }
             (pressed, released, i.pointer.primary_down(), i.pointer.interact_pos())
         });
-        let pressed = pressed.and_then(&cell_at);
-        // egui drops the held flag for a pass that saw a release, even when a new press followed it.
-        let held = down && (response.is_pointer_button_down_on() || pressed.is_some());
-        Button { pressed, held: at.filter(|_| held).and_then(&cell_at), released: released.and_then(&cell_at) }
+        if pressed.is_some_and(|pos| !centre.takes(pos)) {
+            return Button::default();
+        }
+        let on_centre = |pos| centre.at(pos);
+        Button { pressed: pressed.map(on_centre), down, held: at.filter(|_| down).map(on_centre), released: released.map(on_centre) }
     }
 }
 
@@ -528,18 +624,47 @@ pub struct Stroke {
 }
 
 impl Hold {
-    /// The edit this pass's `button` asks for at egui time `now`, none when the press paints nothing (§0.5 [M0-D293]): a press's
-    /// first frame sweeps from the cell it went down on, each later one from the last landed cell, and the frame it comes up in
-    /// to the release cell with that frame's share — nothing if the pointer has not left the last landed cell, as a still press
-    /// ends. A press and its release in one pass sweep press → release, one share. A release ends the press, landed or not.
-    pub fn stroke(&mut self, now: f64, button: Button) -> Option<Stroke> {
-        if button.pressed.is_some() {
-            *self = Hold { cell: button.pressed, ..Hold::default() };
+    /// The edit this pass's `button` asks for at egui time `now`, none when the press paints nothing (§0.5 [M0-D293],
+    /// m1_contrat.md §1.1): a press's first frame sweeps from where it went down, each later one from the last landed cell —
+    /// or from the point off the world the pointer stood at — and the frame it comes up in to the release, with that frame's
+    /// share; only the part of that path over the world, none of it giving no edit, no share and nothing owed. Nothing in the
+    /// release frame if the pointer has not left the last landed cell, as a still press ends. A press and its release in one
+    /// pass sweep press → release, one share. A release ends the press, landed or not.
+    pub fn stroke(&mut self, now: f64, button: Button, centre: &Centre) -> Option<Stroke> {
+        self.leaving = None;
+        if let Some(press) = button.pressed {
+            *self = Hold { cell: press.cell, outside: press.cell.is_none().then_some(press.pos), on: true, ..Hold::default() };
         }
-        let tail = button.released.filter(|&up| button.pressed.is_some() || self.cell.is_some_and(|last| last != up));
-        let to = button.held.or(tail);
-        let share = self.frame(now, to.is_some())?;
-        let stroke = to.map(|to| Stroke { from: self.stroke_from(to), to, share });
+        let tail = button.released.filter(|up| button.pressed.is_some() || up.cell.is_none() || up.cell != self.cell);
+        let Some(end) = button.held.or(tail).filter(|_| self.on) else {
+            if button.down && self.on {
+                // No position this pass: the press goes on, and the next point is where it comes back.
+                *self = Hold { outside: self.outside, on: true, ..Hold::default() };
+            } else {
+                *self = Hold::default();
+            }
+            return None;
+        };
+        let start = self.outside.or(self.cell.map(|c| centre.middle(c)));
+        let path = match (self.cell, end.cell) {
+            (Some(_), Some(to)) => Some((self.stroke_from(to), to)),
+            _ => centre.crossing(start.unwrap_or(end.pos), end.pos),
+        };
+        let stroke = match path {
+            Some((from, to)) => {
+                if self.outside.is_some() {
+                    // A frame that lands after the pointer was off the world is a first frame.
+                    self.last = None;
+                }
+                let share = self.frame(now, true)?;
+                self.leaving = end.cell.is_none().then_some(end.pos);
+                Some(Stroke { from, to, share })
+            }
+            None => {
+                *self = Hold { outside: Some(end.pos), on: true, ..Hold::default() };
+                None
+            }
+        };
         if button.held.is_none() {
             *self = Hold::default();
         }
@@ -579,7 +704,8 @@ impl Hold {
     /// next frame's stroke covers the refused frame's path too; a release forgets it ([`Hold::frame`]).
     pub fn landed(&mut self, cell: [u32; 2]) {
         if self.last.is_some() {
-            self.cell = Some(cell);
+            self.outside = self.leaving.take();
+            self.cell = self.outside.is_none().then_some(cell);
         }
     }
 }
@@ -868,25 +994,32 @@ mod tools_tests {
         assert_eq!(frame(&mut hold, 2.0, [5, 5], true), [5, 5], "a new press starts still, never from the last press's cell");
     }
 
-    /// The strokes a press asks for, pass by pass: egui itself fed each pass's `(time, events)` with no window, the world drawn
-    /// where the default window draws it, read as the window reads it ([`Button::of`], [`Hold::stroke`]), every edit landing.
-    fn strokes(passes: &[(f64, Vec<egui::Event>)]) -> Vec<Option<Stroke>> {
+    /// The default window's centre as `desktop.rs` draws it at z = 1, in Glow.
+    fn centre() -> Centre {
         let (world, rect) = crate::ui::legend::default_view();
+        let area = crate::desktop::default_centre();
+        let legend = crate::ui::legend::layout(area, (world.width, world.height), 1.0).legend;
+        let colour_bar = Some(crate::ui::legend::pick_rect(legend));
+        Centre { area, viewport: rect, image: rect, world, colour_bar, colour_bar_held: false }
+    }
+
+    /// The strokes a press asks for, pass by pass: egui itself fed each pass's `(time, events)` with no window, the centre drawn
+    /// as the default window draws it, read as the window reads it ([`Button::of`], [`Hold::stroke`]), every edit landing.
+    fn strokes(passes: &[(f64, Vec<egui::Event>)]) -> Vec<Option<Stroke>> {
+        let centre = centre();
         let ctx = egui::Context::default();
         let mut hold = Hold::default();
         let mut pass = |time: f64, events: Vec<egui::Event>| {
             let mut stroke = None;
-            let screen_rect = Some(egui::Rect::from_min_max(egui::Pos2::ZERO, rect.max + egui::vec2(300.0, 100.0)));
+            let screen_rect = Some(egui::Rect::from_min_max(egui::Pos2::ZERO, centre.area.max + egui::vec2(300.0, 24.0)));
             let _ = ctx.run_ui(egui::RawInput { screen_rect, time: Some(time), events, ..Default::default() }, |ui| {
-                let response = ui.interact(rect, egui::Id::new("world"), egui::Sense::click_and_drag());
-                stroke = hold.stroke(time, Button::of(&response, |p| cell_at(p, rect, world)));
+                stroke = hold.stroke(time, Button::of(ui.ctx(), &centre), &centre);
                 if let Some(s) = stroke {
                     hold.landed(s.to);
                 }
             });
             stroke
         };
-        // egui gives a press to what the pass before it drew.
         assert_eq!(pass(0.0, Vec::new()), None);
         passes.iter().map(|(time, events)| pass(*time, events.clone())).collect()
     }
@@ -937,9 +1070,11 @@ mod tools_tests {
         assert!((got[1].unwrap().share - 1.5).abs() < 1e-3, "25 ms are 1.5 shares: {got:?}");
         // A press the engine refused all along still sweeps its whole path when it ends; one that ended keeps nothing.
         let mut hold = Hold::default();
-        let first = hold.stroke(1.0, Button { pressed: Some(A), held: Some(B), ..Default::default() }).unwrap();
+        let c = centre();
+        let on = |cell| Some(c.at(over(cell)));
+        let first = hold.stroke(1.0, Button { pressed: on(A), down: true, held: on(B), released: None }, &c).unwrap();
         hold.refused(first.share);
-        let end = hold.stroke(1.025, Button { released: Some(C), ..Default::default() }).unwrap();
+        let end = hold.stroke(1.025, Button { released: on(C), ..Default::default() }, &c).unwrap();
         assert_eq!((end.from, end.to), (A, C));
         assert!((end.share - 2.5).abs() < 1e-3, "the refused share is owed to the release: {}", end.share);
         hold.refused(end.share);
@@ -961,18 +1096,107 @@ mod tools_tests {
     }
 
     /// M0-D293: a still press paints what it painted — a still disk a frame, its wall time in shares, nothing in the release
-    /// frame — and a press that began outside the world, or came back into it, starts at its own cell.
+    /// frame — and leaving the world paints up to the edge, coming back from it, each a path of its own (m1_contrat.md §1.1).
     #[test]
-    fn a_still_press_is_unchanged_and_the_world_edge_still_ends_one() {
+    fn a_still_press_is_unchanged_and_the_world_edge_cuts_the_path() {
         let still = strokes(&[(1.0, vec![moved(A), left_button(A, true)]), (1.025, vec![]), (1.05, vec![]), (1.075, vec![left_button(A, false)]), (1.1, vec![])]);
         assert_eq!(paths(&still), [Some((A, A)), Some((A, A)), Some((A, A)), None, None]);
         let shares: Vec<f32> = still.iter().flatten().map(|s| s.share).collect();
         let mut hold = Hold::default();
         let want: Vec<f32> = [1.0, 1.025, 1.05].iter().map(|&t| hold.frame(t, true).unwrap()).collect();
         assert_eq!(shares, want);
-        let outside = egui::Event::PointerMoved(crate::ui::legend::default_view().1.min - egui::vec2(0.0, 20.0));
-        let back = strokes(&[(1.0, vec![moved(A), left_button(A, true)]), (1.016, vec![outside.clone()]), (1.033, vec![moved(C)]), (1.05, vec![outside, left_button(C, false)])]);
-        assert_eq!(paths(&back), [Some((A, A)), None, Some((C, C)), None], "leaving the world ends the press");
+        // Straight up out of the world and back down the same column.
+        let above = egui::pos2(over(A).x, centre().viewport.min.y - 20.0);
+        let out = egui::Event::PointerMoved(above);
+        let back = strokes(&[(1.0, vec![moved(A), left_button(A, true)]), (1.025, vec![out]), (1.05, vec![]), (2.0, vec![moved(A)])]);
+        assert_eq!(paths(&back), [Some((A, A)), Some((A, [A[0], 0])), None, Some(([A[0], 0], A))]);
+        assert!((back[1].unwrap().share - 1.5).abs() < 1e-3, "going out counts its wall time: {back:?}");
+        assert_eq!(back[3].unwrap().share, 1.0, "back in is a first frame, the time outside not owed");
+    }
+
+    /// The point `beyond` points left of the world, level with `cell`.
+    fn left_of(cell: [u32; 2], beyond: f32) -> egui::Pos2 {
+        egui::pos2(centre().viewport.min.x - beyond, over(cell).y)
+    }
+
+    fn button_at(pos: egui::Pos2, pressed: bool) -> egui::Event {
+        egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() }
+    }
+
+    /// m1_contrat.md §1.1, coming in (M0's walk 6, TW6-W2: a press from the margin painted nothing): it paints from the cell the
+    /// path enters at, as a press whose path crosses the whole world does — and a press on a side panel, a bar or Glow's colour
+    /// bar dragged over the world still paints nothing.
+    #[test]
+    fn a_press_from_the_margin_paints_from_where_it_enters() {
+        let c = centre();
+        let margin = left_of(A, 6.0);
+        assert!(c.area.contains(margin) && c.cell(margin).is_none(), "{margin:?} is on the margin");
+        let slow = strokes(&[
+            (1.0, vec![egui::Event::PointerMoved(margin), button_at(margin, true)]),
+            (1.5, vec![egui::Event::PointerMoved(left_of(A, 2.0))]),
+            (2.0, vec![moved(A)]),
+            (2.025, vec![moved(B)]),
+        ]);
+        assert_eq!(paths(&slow), [None, None, Some(([0, A[1]], A)), Some((A, B))]);
+        assert_eq!(slow[2].unwrap().share, 1.0, "nothing is owed for the time outside");
+        assert!((slow[3].unwrap().share - 1.5).abs() < 1e-3, "{slow:?}");
+        // In and out again within one frame of the press: the flick's crossing, edge to edge.
+        let past = egui::pos2(c.viewport.max.x + 6.0, over(A).y);
+        let across = strokes(&[(1.0, vec![egui::Event::PointerMoved(margin), button_at(margin, true), egui::Event::PointerMoved(past)])]);
+        assert_eq!(paths(&across), [Some(([0, A[1]], [c.world.width - 1, A[1]]))]);
+        // Every other place a press can go down, dragged over the world: the two side panels, the top and status bars, the bar.
+        let bar = c.colour_bar.expect("Glow").center();
+        let others = [
+            egui::pos2(c.area.min.x - 2.0, over(A).y),
+            egui::pos2(c.area.max.x + 2.0, over(A).y),
+            egui::pos2(over(A).x, c.area.min.y - 2.0),
+            egui::pos2(over(A).x, c.area.max.y + 2.0),
+            bar,
+        ];
+        for from in others {
+            let got = strokes(&[
+                (1.0, vec![egui::Event::PointerMoved(from), button_at(from, true)]),
+                (1.025, vec![moved(A)]),
+                (1.05, vec![moved(B), left_button(B, false)]),
+            ]);
+            assert_eq!(paths(&got), [None, None, None], "a press at {from:?}");
+        }
+        // Nor does such a press, right after a stroke's release in the same frame, carry that stroke on.
+        let panel = others[0];
+        let after = strokes(&[(1.0, vec![moved(A), left_button(A, true)]), (1.025, vec![left_button(A, false), button_at(panel, true), moved(B)])]);
+        assert_eq!(paths(&after), [Some((A, A)), None]);
+    }
+
+    /// m1_contrat.md §1.1, going out (TW6-W3: a flick released past the edge stopped 14 px short): held or released outside, the
+    /// frame paints up to the cell where its path leaves — at z = 1 and at the edge of a zoomed view.
+    #[test]
+    fn a_stroke_past_the_edge_paints_up_to_it() {
+        let c = centre();
+        let past = egui::pos2(c.viewport.max.x + 40.0, over(A).y);
+        let edge = [c.world.width - 1, A[1]];
+        let released = strokes(&[(1.0, vec![moved(A), left_button(A, true)]), (1.025, vec![egui::Event::PointerMoved(past), button_at(past, false)])]);
+        assert_eq!(paths(&released), [Some((A, A)), Some((A, edge))]);
+        assert!((released[1].unwrap().share - 1.5).abs() < 1e-3, "{released:?}");
+        let held = strokes(&[(1.0, vec![moved(A), left_button(A, true)]), (1.025, vec![egui::Event::PointerMoved(past)]), (1.05, vec![button_at(past, false)])]);
+        assert_eq!(paths(&held), [Some((A, A)), Some((A, edge)), None]);
+        // A refused edit: the path joins the next frame's, over the edge as anywhere.
+        let mut hold = Hold::default();
+        let first = hold.stroke(1.0, Button { pressed: Some(c.at(over(A))), down: true, held: Some(c.at(over(A))), released: None }, &c);
+        hold.landed(first.unwrap().to);
+        let lost = hold.stroke(1.025, Button { down: true, held: Some(c.at(past)), ..Default::default() }, &c).unwrap();
+        hold.refused(lost.share);
+        let again = hold.stroke(1.05, Button { down: true, held: Some(c.at(past)), ..Default::default() }, &c).unwrap();
+        assert_eq!((again.from, again.to), (A, edge));
+        assert!((again.share - 3.0).abs() < 1e-3, "the refused share is owed: {}", again.share);
+        // Zoomed in, the edge is the view's: the last cell seen, not the world's.
+        let mut zoom = crate::ui::zoom::Zoom::home(c.world);
+        zoom.centre_on(2, [300, 200], c.world);
+        let z = Centre { image: zoom.image(c.viewport, c.world, 1.0), ..c };
+        let middle = c.viewport.center();
+        let (from, to) = z.crossing(middle, egui::pos2(past.x, middle.y)).expect("crosses");
+        let seen = zoom.cell_at(egui::pos2(c.viewport.max.x - 0.5, middle.y), c.viewport, c.world, 1.0).unwrap();
+        assert_eq!((Some(from), to[0]), (zoom.cell_at(middle, c.viewport, c.world, 1.0), seen[0]));
+        assert!(to[0] < c.world.width - 1);
     }
 
     #[test]

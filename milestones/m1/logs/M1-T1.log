@@ -1,0 +1,128 @@
+progress: scope ui_tools GO 3.67 s wall · 1/1 scopes · elapsed 5.69 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+ui_tools  28/0/0       3.67 s  GO
+logs: milestones/m1/logs/M1-T1.<scope>.log · record: loop_times.jsonl · tree 5cd09d97ef6b+fc210eb1ae10
+anchor: 6 path×scope entries moved by this run
+anchor: 496 paths checked · 20294 skipped (4 classes) · 2 never checked · 61 stale · 0 unclassified · 0 owed · 559 covered of 20853 visible
+ui_tools · plant tools-stroke-head-lost · stale - tests/plants/tools-stroke-head-lost.patch: its anchor - the old lines of crates/sr-app/src/ui/left.rs @@ -534,7 +534,8 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+ui_tools · plant tools-stroke-tail-lost · stale - tests/plants/tools-stroke-tail-lost.patch: its anchor - the old lines of crates/sr-app/src/ui/left.rs @@ -537,7 +537,8 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now
+FAILED:
+  ui_tools · plant tools-stroke-head-lost · stale - tests/plants/tools-stroke-head-lost.patch: its anchor - the old lines of crates/sr-app/src/ui/left.rs @@ -534,7 +534,8 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+  ui_tools · plant tools-stroke-tail-lost · stale - tests/plants/tools-stroke-tail-lost.patch: its anchor - the old lines of crates/sr-app/src/ui/left.rs @@ -537,7 +537,8 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads)
+verify: 28 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 3.84 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 19.58->18.73
+=== NO-GO: ui_tools · plant tools-stroke-head-lost · stale - tests/plants/tools-stroke-head-lost.patch: its anchor - the old lines of crates/sr-app/src/ui/left.rs @@ -534,7 +534,8 @@ - occurs 0 times in the file, not once - refused, never armed: re-cut it on the code as it reads now (checked when the manifest loads); ui_tools · plant tools-stroke-tail-lost · stale - tests/plants/tools-stroke-tail-l... ===
+progress: scope ui_tools GO 0.17 s wall · 1/1 scopes · elapsed 2.05 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+ui_tools  28/0/0       0.16 s  GO
+logs: milestones/m1/logs/M1-T1.<scope>.log · record: loop_times.jsonl · tree 5cd09d97ef6b+fc4b8fad79b9
+anchor: 159 path×scope entries moved by this run
+anchor: 498 paths checked · 20294 skipped (4 classes) · 2 never checked · 61 stale · 0 unclassified · 0 owed · 561 covered of 20855 visible
+verify: 28 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 0.30 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 17.02->17.02
+=== GO ===
+progress: still running redarm ui_tools: plant tools-lists-neutron · elapsed 30 s · ETA ~30 s — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm ui_tools: plant tools-stroke-from-pointer · elapsed 1 min · ETA ~11 s — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm ui_tools: plant tools-stroke-tail-lost · elapsed 2 min · ETA ~12 s — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm ui_tools: plant tools-edge-in · elapsed 2 min · ETA ~7.04 s — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm ui_tools: [8/8] · elapsed 3 min · ETA ~0.00 s — basis: nothing to run on laserax-ai
+progress: campaign ui_tools 8/8 plants · RED 8 · GREEN 0 · ERROR 0 · 3 min
+ui_tools · clean: proven by M1-T1 2026-12-22T16:18:10-05:00 (fingerprint 129159dfe7c8) · a copy passed for M0-D262 2026-12-14T00:18:49-05:00
+ui_tools · plant tools-lists-neutron · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-hold-per-frame · RED (proven: 6 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-stroke-from-pointer · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-stroke-head-lost · RED (proven: 4 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-stroke-tail-lost · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-cell-divide-first · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-edge-in · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+ui_tools · plant tools-edge-out · RED (proven: 2 failed) · re-armed: (a) no red proof yet
+redarm: 8 plants · 8 red · 0 vouched · 0 green · 0 errors · scope ui_tools · 3 min · 1 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-T1.ui_tools.redarm.log
+=== GO ===
+==> /tmp/claude-1000/s/429082755723/scratchpad/wasm.txt <==
+...
+1405 |         pub fn edit(&mut self, cell: Option<[u32; 2]>, share: f32) -> Result<(), sr_engine::step::edit::EditError> {
+     |                ^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `stroke_from` is never used
+   --> crates/sr-app/src/ui/left.rs:699:12
+    |
+626 | impl Hold {
+    | --------- method in this implementation
+...
+699 |     pub fn stroke_from(&self, cell: [u32; 2]) -> [u32; 2] {
+    |            ^^^^^^^^^^^
+
+warning: method `centre_on` is never used
+  --> crates/sr-app/src/ui/zoom.rs:78:12
+   |
+26 | impl Zoom {
+   | --------- method in this implementation
+...
+78 |     pub fn centre_on(&mut self, z: u32, cell: [u32; 2], world: WorldConfig) {
+   |            ^^^^^^^^^
+
+wasm exit 0
+
+==> /tmp/claude-1000/s/429082755723/scratchpad/clippy.txt <==
+warning: method `stroke_from` is never used
+   --> crates/sr-app/src/ui/left.rs:699:12
+    |
+626 | impl Hold {
+    | --------- method in this implementation
+...
+699 |     pub fn stroke_from(&self, cell: [u32; 2]) -> [u32; 2] {
+    |            ^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+clippy exit 0
+ui_tools  28/0/0       5.45 s  GO
+logs: milestones/m1/logs/M1-T1.<scope>.log · record: loop_times.jsonl · tree 5cd09d97ef6b+341862d25764
+anchor: 2 path×scope entries moved by this run
+anchor: 498 paths checked · 20294 skipped (4 classes) · 2 never checked · 61 stale · 0 unclassified · 0 owed · 561 covered of 20855 visible
+verify: 28 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 5.81 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 50.36->51.09
+=== GO ===
+clippy exit 0
+progress: still running redarm ui_tools: plant tools-hold-per-frame · elapsed 30 s · ETA ~47 s — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm ui_tools: plant tools-stroke-head-lost · elapsed 1 min · ETA ~33 s — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm ui_tools: plant tools-cell-divide-first · elapsed 2 min · ETA ~22 s — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm ui_tools: plant tools-edge-out · elapsed 2 min · ETA ~11 s — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: campaign ui_tools 8/8 plants · RED 8 · GREEN 0 · ERROR 0 · 2 min
+ui_tools · clean: proven by M1-T1 2026-12-22T16:22:44-05:00 (fingerprint 6c39ae04b111) · a copy passed for M0-D262 2026-12-14T00:18:49-05:00
+ui_tools · plant tools-lists-neutron · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-hold-per-frame · RED (proven: 6 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-stroke-from-pointer · RED (proven: 5 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-stroke-head-lost · RED (proven: 4 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-stroke-tail-lost · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-cell-divide-first · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-edge-in · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-edge-out · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+redarm: 8 plants · 8 red · 0 vouched · 0 green · 0 errors · scope ui_tools · 2 min · 1 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-T1.ui_tools.redarm.log
+=== GO ===
+wasm exit 0
+ui_tools  GO (already GO on these bytes at 2026-12-22T16:22:44-05:00 by M1-T1, fingerprint 6c39ae04b111 — not re-run)
+ui_tools · red-arm proven by M1-T1 2026-12-22T16:25:02-05:00 (tools-cell-divide-first, tools-edge-in, tools-edge-out, tools-hold-per-frame, tools-lists-neutron, tools-stroke-from-pointer, tools-stroke-head-lost, tools-stroke-tail-lost) - not re-run
+FLAG oracle: tests/plants/tools-stroke-head-lost.patch changed since M1-T1's start - a test, case or check M1-T1's Deliver: does not name
+FLAG oracle: tests/plants/tools-stroke-tail-lost.patch changed since M1-T1's start - a test, case or check M1-T1's Deliver: does not name
+logs: milestones/m1/logs/M1-T1.<scope>.log · record: loop_times.jsonl · tree 5cd09d97ef6b+5fcaa0e04417
+anchor: 0 path×scope entries moved by this run
+anchor: 498 paths checked · 20295 skipped (4 classes) · 2 never checked · 61 stale · 0 unclassified · 0 owed · 561 covered of 20856 visible
+uncommitted: 62 path(s) not committed (16 changed, 46 untracked)
+left to the V: boot (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: build (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: capture (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: desktop (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: measure_ui (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: plan_lint (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_banner (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_display (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_inspect (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_legend (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_presets (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_remnant (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_star (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_theme (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_topbar (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_world (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_zoom (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: web (2 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+verify: 28 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 10 arms owed · 1 not re-run · 0 NOT RUN · 0 not impacted · 0.31 s + loop 2.15 s · mode claim · jobs 8 · box laserax-ai · python 3.12.3 · load 55.46->55.46 · base: M1-T1's start 2026-12-22T16:14:15-05:00
+=== GO ===
