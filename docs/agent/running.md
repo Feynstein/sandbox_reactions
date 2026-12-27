@@ -272,8 +272,9 @@ until the key is there.
   `bash tests/measure/check.sh run|refuse` (scope `measure_ui`, plant `measure-no-write`): 20 frames on the box's window route into a **copy** of
   `assets/calibration.json` — one `SR-UI` line, x > 0, the copy holding x + 0.5 and every other key as it was, the real file's hash unchanged — and
   the refusals above. It grades the flag, never the number.
-- **Owed** (M0-T95; the plan's «Awaiting lead» (1)): the real run, on any hardware card, named (R21), from the repo root — then a rebuild
-  embeds the file (M0-D62); `assets/calibration.json` holds no `render_reserve_ms` yet:
+- **Measured** (M1-R3, 2026-12-22, linux-pc): `assets/calibration.json` holds `render_reserve_ms` 1.267, from 600 frames on the RTX 5090
+  in a private Xvfb (1920 × 1080; the Quadro could not present there, exit 3). NOT PROVEN for a real window on the Quadro. To
+  measure again, on any hardware card, named (R21), from the repo root — then a rebuild embeds the file (M0-D62):
   ```
   build/target/release/sandbox-reactions --adapter "Quadro RTX 4000" --measure-ui 600
   ```

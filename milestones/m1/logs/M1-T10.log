@@ -1,0 +1,6 @@
+web       GO (already GO on these bytes at 2026-12-26T13:07:10-05:00 by M1-T9, fingerprint 398511a548af — not re-run)
+logs: milestones/m1/logs/M1-T10.<scope>.log · record: loop_times.jsonl · tree fff1a3729c45+f090e3037ca4
+anchor: 0 path×scope entries moved by this run
+anchor: 593 paths checked · 20425 skipped (4 classes) · 0 never checked · 1 stale · 0 unclassified · 0 owed · 594 covered of 21019 visible
+verify: 7 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 1 not re-run · 0 NOT RUN · 0 not impacted · 0.12 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 3.08->3.08
+=== GO ===

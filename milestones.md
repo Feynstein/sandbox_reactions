@@ -6,8 +6,8 @@ lives in the current plan — `milestones/m1/m1_implementation_plan.md` today.
 ## Milestones
 | Milestone | Goal | Size | Status | Plan |
 |---|---|---|---|---|
-| M0 | The sandbox engine and a star's life — time control, desktop first, a web build kept alive | L | DONE 2026-12-21 — built, walked six times, **the lead approved its user gate** (milestones/m0/reports/walk6.md). Owed, not red, to M1-V1: 14 plant arms, the forced loop on the last tree | milestones/m0/m0_implementation_plan.md |
-| M1 | Spin and a black hole to look at, tried first and stopped if it costs too much; steadier readouts; the browser measured; more speed | L | IN PROGRESS — planned 2026-12-21 (M0-TZ), red-teamed 2026-12-22 (M1-TP); spin and the black hole: go, 2026-12-22 (M1-TJ1); Phase 1 built, M1-T9 included (the web game's button back to the site, your ask, 2026-12-26); its validation M1-V1 is next, not yet run; the next task is in its plan's Pipeline state | milestones/m1/m1_implementation_plan.md |
+| M0 | The sandbox engine and a star's life — time control, desktop first, a web build kept alive | L | DONE 2026-12-21 — built, walked six times, **the lead approved its user gate** (milestones/m0/reports/walk6.md). Its last debts, the plant arms and the forced loop, were cleared by M1-V1 (2026-12-26) | milestones/m0/m0_implementation_plan.md |
+| M1 | Spin and a black hole to look at, tried first and stopped if it costs too much; steadier readouts; the browser measured; more speed | L | IN PROGRESS — planned 2026-12-21 (M0-TZ), red-teamed 2026-12-22 (M1-TP); spin and the black hole: go, 2026-12-22 (M1-TJ1); Phase 1 built and validated (M1-V1, 2026-12-27); left in Phase 1: M1-T10, which asks you for the commit; the next task is in its plan's Pipeline state | milestones/m1/m1_implementation_plan.md |
 | M2 | Everyday matter and chemistry — sand, water, fire, acid, metals — with saving, sound and the player's choice of a life's pace | not sized | later; sooner if M1 stops the black hole (M1's R25) | none yet |
 | M3 | Spinning remnants, jets, pairs of stars, and M0's star physics seen and not chased | not sized | later | none yet |
 | M4 | Electricity, radioactive decay, fission, X-rays | not sized | later | none yet |
@@ -32,11 +32,11 @@ placed on 2026-12-22 (milestones/m1/reports/plan_redteam.md § Ruling).
    ads to rule (milestones/m0/reports/web_hosting.md; the milestone placed by M0-TZ).
 5. Done 2026-10-08 — the first session on win-laptop (M0-TE-win, then M0-TJ3: what runs where).
 6. Done 2026-12-21 — the commit gate: M0's work since 2026-12-17 pushed as a35ba1cd, on the lead's word (« commit and
-   push for me »). Plant arms still owed: 12 by the harness's count, plus stage-hold-one and stage-hold-long.
+   push for me »). The plant arms it left owed were cleared by M1-V1's sweep: GO, 0 arms owed.
 7. **Owed to you, when convenient** — one notch of a real mouse wheel zooms one step (M1-R3 proved it for a simulated one only), and your
    picks among the UI choices of milestones/m1/reports/review1.md § Triage, rows 5 and 9 to 13 (M1-TV1). The rest of this item is done: the
    `--measure-ui 600` run (M1-R3) and the two runs of M1-TR1a and M1-TR1b. The Windows checks stay dropped until Steam (your « Pause it
-   until Steam », 2026-12-21). The disk is 82 % full, 168 GB free (2026-12-26).
+   until Steam », 2026-12-21). The disk is 62 % full, 342 GB free (2026-12-26, after the reboot).
 8. **Two small git leftovers**, yours or on your word: `.gitattributes` lacks a `*.cmd text eol=crlf` line, and ten files of
    `.pb-backup/` are tracked although the folder is ignored (`git rm --cached`).
 
@@ -129,3 +129,8 @@ placed on 2026-12-22 (milestones/m1/reports/plan_redteam.md § Ruling).
   the main Tykun Games page. Phase 1's commit gate waits for M1-V1. Next: M1-T9 (Sonnet 5.6, high).
 - 2026-12-26 · M1-T9: the web game has «All the games», back to the main Tykun Games page; it asks first over a world with matter, and in a
   narrow window the bar takes two rows (your « Wrap to two rows »). Not committed. Next: M1-V1 (Opus 5.6, xhigh).
+- 2026-12-27 · M1-V1: Phase 1 validated on linux-pc, 102 of 102 scopes GO, 0 plant arms owed, `squeeze` and `age` green
+  (milestones/m1/reports/v1.md). All three lives now end in the browser as on the desktop, the Sun-like last, a white dwarf after
+  6 h 01 min (milestones/m1/reports/web_life.md). One text defect left, M1-D27. Next: M1-D27 (Sonnet 5.6, medium).
+- 2026-12-27 · M1-D27: the docs and M1's contract match what Phase 1 built. Not committed. Next: M1-TC1 (Sonnet 5.6, medium).
+- 2026-12-27 · M1-TC1: M1's finished blocks moved to milestones/m1/plan_archive.md and plan_archive_2.md. Not committed. Next: M1-T10 (Sonnet 5.6, medium).

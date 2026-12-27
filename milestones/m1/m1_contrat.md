@@ -194,7 +194,7 @@ With r the rate of M0 §1.10.4 («1 s ≈ …»), in years per wall second:
 - **Unchanged:** the object's L, its shares ([M0-D53]) and all that reads them: the stages, ignition, the age, `summary.json`, the calibration.
 
 ## §2 Data model
-- Phase 1 changes nothing in M0 §2: no channel, constant, preset, file format or saved data. `git diff -- assets/` stays empty.
+- Phase 1 changes nothing in M0 §2: no channel, constant, preset, file format or saved data. [M1-R3] One key is added under `assets/`: `calibration.json`'s `render_reserve_ms` (1.267), a measured time and no physics, outside the physics hash; `git diff 5cd09d97 HEAD -- assets/` shows that key alone.
 - **The physics hash** (M0 §2.11), stated because M0 does not say it: the hash is taken over numbers as Rust's serde_json reads
   them, and it reads `He_burn`'s `q_ratio` one unit in the last place high. A hash computed outside Rust must read them the same
   way or it will not match a correct file (M0-V17's O3).
@@ -213,8 +213,9 @@ On `document.body.dataset`, beside M0 §3.5's `srState`, `srAdapter`, `srWorld`,
 | [M1-T9] `srHome` | the place of §4.3's button, "x y w h" in CSS px, as `srWorld` | the drawn bar |
 | [M1-T9] `srLeave`, `srStay` | the places of the leave dialog's yes and no; absent while it is shut | the drawn dialog |
 
-- They are absent until `srState` is `"ready"`. `srStage` and `srEnding` are written on the frame they change, the other three
-  once a wall second.
+- The five from `srStep` to `srEnding` are absent until `srState` is `"ready"`. `srStage` and `srEnding` are written on the frame
+  they change, `srStep`, `srTime` and `srFps` once a wall second. [M1-T9] `srHome`, `srLeave` and `srStay` do not wait for
+  "ready": each is written from the first frame that draws its button, and again when the button moves.
 - They only report. The app never reads them back, and no text of the page shows them.
 
 ### 3.2 URL parameter (M1-T5a)

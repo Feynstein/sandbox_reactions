@@ -256,7 +256,7 @@ The rules (significant digits, the unit ladders, the cut-offs) are §4.12's; the
 ## Stages over a life
 Written by M0-T108 (2026-12-01) from contract §1.9.3–§1.9.5, §5.1, §5.2, §5.4 and the handoffs of M0-T98b, M0-T99b, M0-T100,
 M0-T101, M0-T103–M0-T107. **What the whole lives showed when the ⏱ scopes last read them — never what the contract promises.** Each
-line below names its run's box, adapter, date and log; a newer run supersedes it (`milestones/m0/logs/loop_times.jsonl`,
+line below names its run's box, adapter, date and log; a newer run supersedes it (`milestones/m1/logs/loop_times.jsonl` since M1-TE1,
 `verify.py report`). The rows that grade a life, who runs them and their plants are `docs/agent/testing.md` (`stages`, `endings`,
 `touch`, `conservation`, `age`, `squeeze`, `fit`, `virial`, `thermostat`); each is ⏱ (R12) and, but `virial`, the lead's run —
 over 10 minutes, one visible terminal on linux-pc's RTX 5090 (R21). The thresholds, masses and tolerances are the contract's
