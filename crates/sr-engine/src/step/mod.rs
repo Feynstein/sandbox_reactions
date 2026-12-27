@@ -136,6 +136,9 @@ pub enum Size {
     /// at the pass's end — P5's rounds ([`heat`], M0-T118). The latch reaches the chain through the fixed-size dispatch
     /// that opens it, so it needs no slot of its own.
     Chained(wgpu::Buffer, u64),
+    /// Fixed, recorded as it is under the latch too: a dispatch whose shader itself reads whether it runs, from words the latch
+    /// reaches through its pass's chain — the web's multigrid ([`heat::set_direct_levels`]).
+    Direct([u32; 3]),
 }
 
 /// The optional passes a step is built with (§2.12.1's switches) and its box mode — [`Step::with_passes`].
@@ -492,10 +495,10 @@ impl Step {
         let phi = side.or(sinks.map(|s| s.side)).map(SideFields::phi);
         // With P2 and P4 the half step's φ_mid is in the field's plane 7: W reads φ at the step's end, 2φ_mid − φⁿ (M0-D193).
         let mid = gravity.as_ref().filter(|_| edge.is_some()).map(Gravity::field);
-        let summary = Summary::new(device, state, booking, eos, &boxfit, phi, mid, sink_state.as_ref());
+        let flux = heat.map(|h| h.side.flux());
+        let summary = Summary::new(device, state, booking, eos, &boxfit, phi, mid, sink_state.as_ref(), flux);
         let mut sink = sinks.zip(sink_state).map(|(s, buf)| sinks::Sinks::new(device, state, booking, eos, physics, &boxfit, dt.record(), buf, s));
         passes[Pass::Sinks as usize] = sink.as_mut().map(|s| std::mem::take(&mut s.dispatches)).unwrap_or_default();
-        let flux = heat.map(|h| h.side.flux());
         let mut flow = edge.map(|edge| hydro::Hydro::new(device, state, booking, eos, physics, &boxfit, dt.record(), g, flux, edge));
         passes[Pass::Hydro as usize] = flow.as_mut().map(|h| std::mem::take(&mut h.dispatches)).unwrap_or_default();
         // With P2, P2's half-step chains run inside P4, after `hydro_mid` wrote their source (§1.4.2 [M0-D183]) — after the
@@ -900,7 +903,7 @@ fn record_sized(cpass: &mut wgpu::ComputePass<'_>, d: &Dispatch, size: &Size) {
         cpass.set_bind_group(g as u32, bind_group, &[]);
     }
     match size {
-        Size::Fixed([x, y, z]) => cpass.dispatch_workgroups(*x, *y, *z),
+        Size::Fixed([x, y, z]) | Size::Direct([x, y, z]) => cpass.dispatch_workgroups(*x, *y, *z),
         Size::Indirect(buffer, offset) | Size::Chained(buffer, offset) => cpass.dispatch_workgroups_indirect(buffer, *offset),
     }
 }

@@ -1,0 +1,9 @@
+progress: scope objects GO 0.12 s wall · 1/2 scopes · elapsed 1.49 s · ETA ~13 s — basis: last run of objects on laserax-ai (2026-12-22); last run of ui_star on laserax-ai (2026-12-25)
+progress: scope ui_star GO 2.67 s wall · 2/2 scopes · elapsed 4.04 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+objects   35/0/0       0.11 s  GO
+ui_star   29/0/0       2.67 s  GO
+logs: milestones/m1/logs/M1-D25.<scope>.log · record: loop_times.jsonl · tree e2a000209bc8+55458b427621
+anchor: 210 path×scope entries moved by this run
+anchor: 384 paths checked · 20394 skipped (4 classes) · 8 never checked · 196 stale · 0 unclassified · 0 owed · 588 covered of 20982 visible
+verify: 64 passed, 0 failed, 0 skipped · 2/2 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 2.79 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 9.62->9.62
+=== GO ===

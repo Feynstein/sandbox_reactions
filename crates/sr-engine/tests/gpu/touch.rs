@@ -95,6 +95,8 @@ struct Life {
     /// `(the step of the first frame whose mass jumped, the mass SETTLE steps later)`, none when no edit ever landed.
     edited: Option<(u64, f64)>,
     steps: u64,
+    /// The central hydrogen at the last frame: the edits wait for it to fall under 0.5.
+    last_x_h_c: f64,
 }
 
 fn scenes_dir() -> std::path::PathBuf {
@@ -135,11 +137,13 @@ fn life(c: &Case, mass: f64) -> Life {
     let mut jumped: Option<u64> = None;
     let mut edited: Option<(u64, f64)> = None;
     let mut last_step = 0u64;
+    let mut last_x_h_c = f64::NAN;
     let mut frame = 0u64;
     let mut tick = |t: &Tick| {
         last_step = t.step;
         frame += 1;
         let Some(star) = &t.star else { return };
+        last_x_h_c = star.x_h_c;
         if drop_mass.is_nan() {
             drop_mass = star.mass;
             println!("{id} the drop: step={} M={:.3} sb", t.step, star.mass);
@@ -189,6 +193,7 @@ fn life(c: &Case, mass: f64) -> Life {
         drop_mass,
         edited,
         steps: last_step,
+        last_x_h_c,
     }
 }
 
@@ -432,9 +437,8 @@ fn hydrogen_painted_onto_the_sun_like_star_ends_it_a_neutron_star_or_a_black_hol
     });
 }
 
-#[test]
-fn the_massive_star_erased_from_outside_in_ends_a_white_dwarf_as_its_new_prediction_says() {
-    run_case(&Case {
+fn erase_case() -> Case {
+    Case {
         id: "erase",
         preset: "massive",
         mass: |c| c.preset_mass_sb.massive,
@@ -444,5 +448,27 @@ fn the_massive_star_erased_from_outside_in_ends_a_white_dwarf_as_its_new_predict
         drop_fate: Fate::Supernova,
         max_steps: 600_000,
         edge: "leave",
-    });
+    }
+}
+
+#[test]
+fn the_massive_star_erased_from_outside_in_ends_a_white_dwarf_as_its_new_prediction_says() {
+    run_case(&erase_case());
+}
+
+/// M1-TR1b — `touch`'s plant on a short window (a plant's own `cmd`, touch_window.rs): the erase case's life cut at `max_steps`,
+/// graded on the edit landing alone, nothing of the fate or the ending.
+pub(super) fn window_edit_lands(max_steps: u64) {
+    let c = Case { max_steps, ..erase_case() };
+    let cal = calibration::resolve(calibration::EMBEDDED, true)
+        .unwrap()
+        .expect("a calibration");
+    let l = life(&c, (c.mass)(&cal));
+    assert!(
+        l.edited.is_some(),
+        "{}: no edit ever landed: the mass never jumped in {} steps (X_H,c {:.3} at the last frame; the edits wait for 0.5)",
+        c.id,
+        l.steps,
+        l.last_x_h_c
+    );
 }

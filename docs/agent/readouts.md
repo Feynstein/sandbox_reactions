@@ -41,7 +41,7 @@ nothing in it. The boundary is in `docs/agent/architecture.md` § The observer b
 
 ## The ledger (§2.9, M0-T57)
 - **What it books.** Mass, energy and momentum, each term in f64 from the summary's fixed-order block partials plus the
-  booked terms (`take_booked`: `book_totals` over the booking, the booked groups cleared, the accumulators left to
+  booked terms (`take_booked`: the totals `book_totals` would give, the booked groups cleared, the accumulators left to
   `Step::summarise`). The terms and the two invariants (G-CONS) are §2.9's — the page does not restate them. The sinks the
   ledger carries have their ½Mv² in `kinetic`; the box's outside is filled with `sigma_floor` a cell; `cleared` is booked and
   is not in the mass invariant.
@@ -53,8 +53,10 @@ nothing in it. The boundary is in `docs/agent/architecture.md` § The observer b
   (mass and momentum to the limits in `docs/agent/testing.md`'s row); the **energy drift is reported there, never graded**
   — G-CONS grades it over whole lives (M0-T106). Momentum in a `leave` world with gravity is graded wider than the ideal,
   because gravity is a source term (M0-V7 observation 1) and a vacuum reset books its momentum nowhere (§2.7 [M0-T19]).
-- **Open:** `take_booked` reads a chunk's booking whole; the GPU partial reduction that replaces it is flagged to
-  M0-T18 and is not here.
+- **What the read-back copies (M1-D21).** Only the groups a pass of the run writes (`BookedReader`: never the frame
+  accumulators; P0's two and `edit_potential` only with an edits file), into one staging buffer kept between calls. A new
+  booking group is read in every run unless it is an accumulator's or P0's.
+- **Open:** those groups are still copied plane by plane; the GPU partial reduction flagged to M0-T18 is not here.
 
 ## Objects (§1.9.2, M0-T58)
 - **Entry.** `Tracker::new(TrackerConfig::from_physics(&physics, sun_mass))`, then `update(&Report) -> &[Object]` once per
@@ -83,9 +85,19 @@ nothing in it. The boundary is in `docs/agent/architecture.md` § The observer b
   over `ended_dt`, the Δt of the steps that ended in it (`FrameReport.advanced` where a step is held at either edge), and a frame that ended
   none keeps each object's last powers. `update` divides by the frame's sim time, right wherever every step ends in its frame (headless).
   Before, both frames read L = 0, «Surface: 10.0 K».
+- **«Surface» reads the object's outflow, not its L** (m1_contrat.md §1.8, M1-D25). A settled star's halo fills the world, so its light leaves at
+  the world's border, where the nearest-object rule splits it by place. `Block::outflow` is the net flux through a block's four sides from
+  `side.flux` (F averaged over the two cells of a face; a side on the box's edge reads its own cell), and `Object::outflow` its member blocks' sum:
+  the sides they share cancel. Only the panel reads it; the stages, the age, `summary.json` and the calibration keep `luminosity`.
+- **Inside a step there is no F to read.** P4 writes its push over `side.flux` and P5 writes F back at the step's end, so a frame that ends with a step
+  held says `BlockSummary::held` and each object keeps its last outflow, as it does in a frame where no step ended.
 - **An object can give no light at all**: a neutron star inside its own ejecta reads L = 0 while they are an object of their own, because
-  all the light leaves the box through their blocks and an object's own light stays its own. The panel says `star.surface_dark` wherever L or R
-  is not above 0 (m1_contrat.md §1.3; `Facts::surface_kelvin` is then none).
+  all the light leaves the box through their blocks and an object's own light stays its own. The panel says `star.surface_dark` wherever the
+  outflow or R is not above 0 (m1_contrat.md §1.3, §1.8; `Facts::surface_kelvin` is then none): a collapsing cloud that takes in more than it gives too.
+- **A star's thrown-off gas becomes an object of its own (M1-D1).** About 5,000 steps after the Massive's supernova the gas round the neutron
+  star thins under the object density in a ring, and the tracker's M drops in one frame (4,724 → 4,078). 80 % of what leaves is
+  unbound, so the split stands. The panel reads M − M_unb from the supernova on (m1_contrat.md §1.6; `Stars::held_mass`), so its «Mass» falls at
+  the explosion and hardly moves at the split; `summary.json`'s `mass_sb` is still M.
 - **Evidence.** The `objects` scope grades `Tracker` on synthetic block summaries (`NOT PROVEN (synthetic)` on a star);
   the engine's own summary has run it since M0-T60 (below), and the star's own objects across a life are G-STAGES and
   G-END's to grade (lot 15: M0-T103, M0-T104).
@@ -215,6 +227,8 @@ without the prefix (M0-D103).
 
 **The panel's line reads further** (`Predictor::shown_readout`, §0.5 [M0-D253], the lead: «Remnant names it»): a remnant stage names its
 own remnant, the supernova stage names what the mass at core collapse pointed to, and a star that has ignited is never a failed star.
+Core collapse reads as the supernova does, and an iron core that M_up's rule would call a white dwarf or a close call names one fate, cut at
+√(M_Ch · M_up) (m1_contrat.md §1.7, M1-D23): M_up is a cloud's mass, and a star that explodes has lost about a third of it by then.
 
 ## The age clock (§1.10.4; M0-T73)
 `sr_physics::observe::age::AgeClock` (built from calibration: `from_calibration`, or `new((M_ign, M_Ch, M_up, M_BH), stage_durations_sb)`): `update(now, wall, &objects, |id| shown_stage)`
@@ -223,7 +237,7 @@ burns, that burning stage (`ObjectStage::burning`, §0.5 [M0-D228]; none shown y
 ne_burn Ne, o_burn O, si_burn Si) counts the fuel the reactions burned (§0.5 [M0-D256]): each frame Δφ = b / (X_f,c,start − 10⁻³), b the fall of
 X_f,c bounded by what the reactions spend of it, so dilution and painted fuel add nothing until it burns; any other stage sums Δt / its `stage_durations_sb` duration
 (log-log in mass, held beyond its pairs, 10 t.u. unmeasured; capped at 1); the four remnant stages add 10⁸ years per t.u. τ_s is §1.10.4's table, log-log in Suns, held under 1 and over 25 (`collapsing` on
-the cloud's row). A stage that ends is banked up to the frame that ends it; a stage entered again goes on from where it stood. The panel shows no rate before two instants or after a second with no frame, and `star.rate_still` under 0.01 ms a second (m1_contrat.md §1.4, `ui/right.rs`). The rate is the age gained over the last wall second up to the `wall` asked (0 when
+the cloud's row). A stage that ends is banked up to the frame that ends it; a stage entered again goes on from where it stood. In the panel alone, gas shown as failed_star is named, and its age banked, as the furthest of cloud, collapsing and protostar it has read («Gas cloud» if none) until it has read failed_star for 10 t.u., so gas that spreads stays a cloud until it is still; a protostar is named only after a collapse (m1_contrat.md §1.5, `Young` in `ui/right.rs`): the fate, the ending, summary.json and the Watch's clock keep failed_star. The panel shows no rate before two instants or after a second with no frame, and `star.rate_still` under 0.01 ms a second (m1_contrat.md §1.4, `ui/right.rs`). The rate is the age gained over the last wall second up to the `wall` asked (0 when
 paused). summary.json's `age_years` is the Watch's clock (M0-D103): updated every frame, its instants the frames' sim times (it reads no wall
 time — its rate is never read there); `snapshot` / `restore` carry each object's age, last frame and shown stage and each stage's φ, fuel
 start, abundance and spending (not the rate's samples) in the observers' snapshot. Display only (G-WATCH).
@@ -290,6 +304,8 @@ win-laptop has run none of the nine (R15, owed).
 **How long each stage showed** (`squeeze`, 2026-11-28, RTX 5090; t.u. before the first core_collapse): the Massive's main_sequence
 94.4 > he_core 36.3 > o_burn 12.3 > si_burn 10.3 (iron_core 23.9 after them); the main sequences Sun-like 1,506.9 > Massive 94.4 >
 Giant 2.1. G-SQUEEZE grades the order only.
+Since M1-D31 (2026-12-26) it grades the stage the age clock banks, not this label, which never steps back: the Massive burns oxygen for
+12.75 t.u. and silicon for 3.88, and its label then says silicon for 8.96 more, while leaked hydrogen burns in its iron centre.
 
 **The endings** (`endings`, 2026-11-28, RTX 5090; steps to the `ending` event): Sun-like white_dwarf 170,849 · Massive neutron_star
 27,458 · Giant black_hole 25,426 · the clouds — under M_ign failed_star 2,241, over it white_dwarf 143,041; under M_up white_dwarf

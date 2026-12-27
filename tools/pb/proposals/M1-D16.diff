@@ -1,0 +1,346 @@
+--- a/tools/pb/verify.py
++++ b/tools/pb/verify.py
+@@ -3914,6 +3914,57 @@
+     return max(1, min(int(jobs), n, cap or n))
+ 
+ 
++def sweep_shares(s):
++    """True when the scope's campaign may run beside another scope's in the sweep (M1-D16): it declares `arms_at_once`
++    above 1 - its author's word that its arms stand company - and is not `exclusive`, holds no port and no outside
++    resource. A scope that declares none, or 1 (a timing or frame-paced check), is swept alone, as every scope was."""
++    k = s.get("arms_at_once")
++    return is_int(k) and k > 1 and not (s.get("exclusive") or s.get("free_ports") or s.get("holds"))
++
++
++def arm_slots(s, jobs, at_once=1):
++    """How many of the sweep's `jobs` slots one arm holds (M1-D16): `arms_at_once: k` says k arms of the scope fill the
++    machine, so an arm holds `jobs // k`, at least 1, for each of its cases running at once - never above the jobs."""
++    jobs, k = max(1, int(jobs)), s.get("arms_at_once")
++    return min(jobs, max(1, jobs // k if is_int(k) and k > 0 else 1) * max(1, at_once))
++
++
++class Slots:
++    """The sweep's one machine-wide limit (M1-D16): `total` slots every arm of every campaign running side by side takes
++    its share of (`arm_slots`) before it copies the tree, first come first served, so an arm that needs many is never
++    passed over for ever. `peak`: the most held at once."""
++
++    def __init__(self, total):
++        self.total = self.free = max(1, int(total))
++        self.peak, self.line, self.cv = 0, [], threading.Condition()
++
++    @contextlib.contextmanager
++    def held(self, n, off=lambda: False):
++        """Hold `n` slots for the block -> True; False, holding none, once `off()` (its campaign ended, the run stopped)."""
++        n, me, got = max(1, min(int(n), self.total)), object(), False
++        with self.cv:
++            self.line.append(me)
++            try:
++                while not off():
++                    got = self.line[0] is me and self.free >= n
++                    if got:
++                        break
++                    self.cv.wait(0.5)
++            finally:
++                self.line.remove(me)
++                self.cv.notify_all()
++            if got:
++                self.free -= n
++                self.peak = max(self.peak, self.total - self.free)
++        try:
++            yield got
++        finally:
++            if got:
++                with self.cv:
++                    self.free += n
++                    self.cv.notify_all()
++
++
+ def arm_jobs(clean, jobs, inner):
+     """How many of its scope's cases one arm runs at once (cause 1 of the test-time measure): the clean arm, the run's
+     `jobs` - its cases as `run_scopes` runs them on the tree, longest first - beside the plant arms; a plant arm, its
+@@ -4109,7 +4160,7 @@
+ 
+ def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracked_fn=None, tool=None,
+            clean="auto", given=None, claim=False, all_plants=False, tier="smoke", show=True, only=None, force=(), skip=(),
+-           settle=()):
++           settle=(), slots=None):
+     """The red-arm campaign of one scope: a fresh scratch copy per arm - the clean copy must go GO (a red
+     with no plant proves nothing), each declared plant, planted in its own copy, must go NO-GO; a timeout
+     or a command that did not start is an error, never a red. The arms run side by side, up to `jobs`
+@@ -4157,7 +4208,9 @@
+     M1-D45: `skip` - plants the claim leaves unlanded (`claim_defer`); `settle` - the sweep's owed plants a claim left
+     unlanded, armed only where their proof, on this landing, falls: one it vouches for settles VOUCHED, and a campaign
+     with nothing to arm writes that word alone (`"settled": true`, no clean, no arm). Each record keeps its landing's
+-    `landing` {plants, workers, seconds} - `--eta`'s basis for the next landing."""
++    `landing` {plants, workers, seconds} - `--eta`'s basis for the next landing.
++    M1-D16: `slots` - the sweep's (`Slots`): each arm starts once it holds its share of them (`arm_slots`), whatever other
++    campaign runs beside this one; none, the arms are bounded by `arm_workers` alone."""
+     box, root = box or this_box(), Path(root)
+     logs = Path(logs) if logs else logs_of(man, root)
+     s, keep = redarm_gate(man, name, root, box), tuple(man.get("scratch_keep") or ())
+@@ -4264,6 +4317,16 @@
+     tmp = Path(tempfile.mkdtemp(prefix=SCRATCH_PREFIX, dir=str(scratch_root())))
+ 
+     def arm_run(i, arm):
++        """`arm_go`, once the arm holds its share of the sweep's slots (M1-D16); at once where the campaign runs by itself."""
++        if slots is None:
++            return arm_go(i, arm)
++        whole = arm is None or not narrow_of(arm) and plant_case(arm) is None and "cmd" not in arm
++        cases = s.get("cases") if whole else None
++        n = 1 if not whole or "cmd" in s else min(cjobs if arm is None else inner, len(cases) if cases else int(jobs))
++        with slots.held(arm_slots(s, jobs, n), lambda: bool(halt) or STOP.is_set()) as go:
++            return arm_go(i, arm) if go else None
++
++    def arm_go(i, arm):
+         """One arm in its own copy -> (why it is an error, or None; its scope's row, or None), or None: never started,
+         the campaign ended at an arm before it (`arm_stops`, N-12) - decided by that arm, so no later arm starts. The arm
+         that ends it stops the arms still running (cause 3, `cut_arms`): each is named `stopped`, its row never read."""
+@@ -4567,7 +4630,10 @@
+     longer vouches for on this box (`plant_proofs`: no red yet, a file it reaches moved, a test it failed in, its check
+     or its `expected`) is red-armed, one campaign each, re-arming those plants alone and writing its own record; the rest
+     are named with the proof each plant stands on. GO only when every campaign is GO; nothing moved is GO, named; no
+-    armed scope at all is NO-GO."""
++    armed scope at all is NO-GO.
++    M1-D16: the campaigns of the scopes that share the machine (`sweep_shares`) run first, side by side, the longest
++    first, their arms within one limit of `jobs` slots (`Slots`); then the others, one after another, each alone.
++    Lines and verdict stay in manifest order."""
+     box, root = box or this_box(), Path(root)
+     logs = Path(logs) if logs else logs_of(man, root)
+     if not any(isinstance(s, dict) and s.get("plants") for s in man["scopes"].values()):
+@@ -4575,36 +4641,54 @@
+                       nogo="no scope declares plants - nothing to sweep (§8: a check ships red-armed)")
+     plan = sweep_plan(man, root, box, logs, tool)
+     t0, lines, fails, n = time.monotonic(), [], [], {"moved": 0, "here": 0, "red": 0, "green": 0, "errors": 0}
+-    est = {p["name"]: campaign_eta(man, p["name"], root, jobs, box, logs, "auto", landing=True)["secs"]
+-           for p in plan if p["moved"]}                       # each campaign at its last seconds on this box (else its basis chain)
+-    live = Live(len(est), est, 1, path=logs / f"{task}.progress", head="redarm --moved: ").begin()   # one line, the sweep's
++    moved = [p["name"] for p in plan if p["moved"]]
++    price = {i: campaign_eta(man, i, root, jobs, box, logs, "auto", landing=True) for i in moved}
++    est = {i: c["secs"] for i, c in price.items()}            # each campaign at its last seconds on this box (else its basis chain)
++    beside, alone = sweep_order(man, est, jobs)
++    slots, done = Slots(jobs), {}
++    live = Live(len(est), est, max(1, min(len(beside), int(jobs))), path=logs / f"{task}.progress",
++                head="redarm --moved: ").begin()              # one line, the sweep's
++
++    def campaign(p, shared=None):
++        """One scope's campaign -> (its lines, its failures, its counts)."""
++        name = p["name"]
++        live.start(name)
++        try:
++            r = redarm(man, name, root, task, jobs, box=box, logs=logs, tool=tool, tier="complete", show=False,
++                       force=set(p["owed"]) - p["unlanded"], settle=p["unlanded"], slots=shared)
++        except Refused as exc:
++            return [f"{name} · refused ({exc})"], [f"redarm {name}: {exc}"], {}
++        finally:
++            live.end(name)
++        owed = [f"{name} · arm owed by {t}: {(r['data'].get('arms') or {}).get(i, 'not armed')}"
++                for i, t in sorted(p["owed"].items())]        # §14.5 (3): one line per owed plant
++        return (r["lines"] + [r["counts"]] + owed,
++                [f"redarm {name}: {x}" for x in (r["failures"] or ([r["nogo"]] if r["nogo"] else []))], r["data"])
++
++    by = {p["name"]: p for p in plan}
+     try:
+-        for p in plan:
+-            name = p["name"]
+-            n["here"] += p["here"]
+-            if not p["moved"]:
+-                lines.append(p["line"])
+-                fails += [p["fail"]] if p["fail"] else []
+-                continue
+-            n["moved"] += 1
+-            live.start(name)
+-            try:
+-                r = redarm(man, name, root, task, jobs, box=box, logs=logs, tool=tool, tier="complete", show=False,
+-                           force=set(p["owed"]) - p["unlanded"], settle=p["unlanded"])
+-            except Refused as exc:
+-                lines.append(f"{name} · refused ({exc})")
+-                fails.append(f"redarm {name}: {exc}")
+-                continue
+-            finally:
+-                live.end(name)
+-            lines += r["lines"] + [r["counts"]]
+-            lines += [f"{name} · arm owed by {t}: {(r['data'].get('arms') or {}).get(i, 'not armed')}"
+-                      for i, t in sorted(p["owed"].items())]                    # §14.5 (3): one line per owed plant
+-            for k in ("red", "green", "errors"):
+-                n[k] += r["data"].get(k, 0)
+-            fails += [f"redarm {name}: {x}" for x in (r["failures"] or ([r["nogo"]] if r["nogo"] else []))]
++        if beside:
++            with ThreadPoolExecutor(max_workers=max(1, int(jobs))) as pool:
++                futs = {i: pool.submit(campaign, by[i], slots) for i in beside}
++                done.update({i: f.result() for i, f in futs.items()})
++        for i in alone:
++            done[i] = campaign(by[i])
+     finally:
+         live.finish()
++    for p in plan:                                            # manifest order, whatever order they ended in
++        n["here"] += p["here"]
++        if not p["moved"]:
++            lines.append(p["line"])
++            fails += [p["fail"]] if p["fail"] else []
++            continue
++        n["moved"] += 1
++        says, bad, data = done[p["name"]]
++        lines, fails = lines + says, fails + bad
++        for k in ("red", "green", "errors"):
++            n[k] += data.get(k, 0)
++    if beside:
++        lines.append(f"{len(beside)} group(s) side by side within {slots.total} slots (at most {slots.peak} held at once), then "
++                     f"{len(alone)} alone, one after another")
+     if not n["moved"] and not fails:
+         lines.append(f"nothing moved: every armed scope on this box stands on its proof ({n['here']})")
+     left = owed_count(owed_arms(man, logs, box))                  # §14.5 (4): the V's gate reads ` · 0 arms owed`
+@@ -4612,7 +4696,25 @@
+         fails.append(f"{left} arms still owed - each named above; the complete tier refuses until none is")
+     counts = (f"moved: {n['moved']} of {n['here']} armed scopes, plants RED {n['red']}, GREEN {n['green']}, "
+               f"ERROR {n['errors']} · {duration_text(time.monotonic() - t0)} · box {box} · {left} arms owed")
+-    return result(counts, failures=fails, lines=lines, **n)
++    return result(counts, failures=fails, lines=lines, slots=slots.peak, **n)
++
++
++def sweep_order(man, est, jobs):
++    """(the scopes the sweep runs side by side, longest first; those it runs one after another, in manifest order) of the
++    moved ones, `est` {name: seconds} (M1-D16). One job, or one sharing scope: nothing to run beside, all in order."""
++    beside = sorted((i for i in est if sweep_shares(man["scopes"][i])), key=lambda i: -(est[i] or 0.0))
++    if int(jobs) < 2 or len(beside) < 2:
++        return [], list(est)
++    return beside, [i for i in est if i not in beside]
++
++
++def sweep_seconds(man, price, jobs):
++    """The sweep's length from its campaigns' prices {name: `campaign_eta`'s}: those side by side at the longest one, or
++    their slots x seconds over the jobs where that is more; the others summed (M1-D16)."""
++    beside, alone = sweep_order(man, {i: c["secs"] for i, c in price.items()}, jobs)
++    held = lambda i: min(int(jobs), arm_slots(man["scopes"][i], jobs) * max(1, price[i].get("workers") or 1))  # noqa: E731
++    side = max([price[i]["secs"] for i in beside] + [sum(price[i]["secs"] * held(i) for i in beside) / max(1, int(jobs))])
++    return side + sum(price[i]["secs"] for i in alone)
+ 
+ 
+ # --------------------------------------------------- the loop's flags: an oracle edit, a write off its type
+@@ -4664,11 +4766,12 @@
+ 
+ def scope_changes(man, olds):
+     """{scope: 'added' | 'changed'} of the manifest in `man` against the scopes mapping `olds`, a note's
+-    wording aside; None when `olds` is no mapping."""
++    wording and the schedule keys aside (M1-D16: `arms_at_once` raised is no change of a check, so no claim arms the
++    scope's plants again for it, as no key reads it); None when `olds` is no mapping."""
+     if not isinstance(olds, dict):
+         return None
+-    canon = lambda s: json.dumps({k: v for k, v in s.items() if not is_note(k)} if isinstance(s, dict) else s,  # noqa: E731
+-                                 sort_keys=True)
++    canon = lambda s: json.dumps({k: v for k, v in s.items() if not is_note(k) and k not in SCHEDULE_KEYS}  # noqa: E731
++                                 if isinstance(s, dict) else s, sort_keys=True)
+     return {n: Change.of(s, olds.get(n)) for n, s in man["scopes"].items()
+             if n not in olds or not isinstance(olds[n], dict) or canon(s) != canon(olds[n])}
+ 
+@@ -5845,7 +5948,7 @@
+     basis) and named in the line; the claim's plant check prices its landing itself (`eta_plants`), so it leaves this off."""
+     s, logs = man["scopes"][name], Path(logs)
+     plants = [a for a in s.get("plants") or [] if isinstance(a, dict)]
+-    out = {"run": 0, "read": 0, "secs": 0.0, "ests": [], "nogo": None}
++    out = {"run": 0, "read": 0, "secs": 0.0, "ests": [], "nogo": None, "workers": 0}
+     if not plants:
+         return dict(out, line=f"{name} · no plant", nogo=f"`{name}` declares no plant - an unarmed scope (§8)")
+     n_land = sum(1 for a in plants if fn_plant(a) and a.get("id") not in set(skip)) if landing else 0
+@@ -5881,7 +5984,7 @@
+     n = len(armed) + (0 if proof else 1) + len(nar)
+     workers = arm_workers(s, jobs, n)
+     price = campaign_price(logs, box, name, jobs, workers, not proof, [a["id"] for a in armed], s, narrow=nar)
+-    return dict(out, run=n + out["run"], secs=price["secs"] + out["secs"], ests=out["ests"] + list(price["ests"].values()),
++    return dict(out, workers=workers, run=n + out["run"], secs=price["secs"] + out["secs"], ests=out["ests"] + list(price["ests"].values()),
+                 line=f"{name} · {lnote}{n} arm(s) to run ({'' if proof else 'the clean copy + '}"
+                      f"{f'{len(nar)} narrowed clean(s) + ' if nar else ''}{len(armed)} plant(s), {workers} at "
+                      f"a time, {eta_phrase(price['secs'], price['ests'].values(), box)})"
+@@ -5975,7 +6078,7 @@
+     box, logs = box or this_box(), logs_of(man, root)
+     if a.moved:
+         plan = sweep_plan(man, root, box, logs)
+-        lines, fails, n = [], [], {"run": 0, "read": 0, "secs": 0.0, "ests": []}
++        lines, fails, n, price = [], [], {"run": 0, "read": 0, "secs": 0.0, "ests": []}, {}
+         for p in plan:
+             if not p["moved"]:
+                 lines.append(p["line"])
+@@ -5985,8 +6088,10 @@
+             c = campaign_eta(man, p["name"], root, jobs, box, logs, "auto", force=set(p["owed"]) - p["unlanded"],
+                              landing=True)
+             lines.append(c["line"])
++            price[p["name"]] = c
+             for k in n:
+                 n[k] += c[k]
++        n["secs"] = sweep_seconds(man, price, jobs)           # M1-D16: side by side where the sweep runs them so
+         lines += [owed_price(man, logs, box, {p["name"]: p["owed"] for p in plan if p["owed"]})] * any(p["owed"] for p in plan)
+         return result(eta_line(n["run"], n["read"], n["secs"], n["ests"], box, "redarm --moved", jobs),
+                       failures=fails, lines=lines, eta=eta_data(n["run"], n["read"], n["secs"], n["ests"], box))
+@@ -11081,6 +11186,73 @@
+                   not lf and any("mm · manual (lab): its plants are armed by name" in ln for ln in ll), (ll, lf))
+             plant_("`manual` read as nothing by the loop: its plants armed - red",
+                    not any("mm · manual (lab)" in ln for ln in llm), llm)
++            # the sweep's campaigns side by side within one limit (M1-D16): sa and sb share (2 arms fill the machine), al, which declares nothing, never
++            (qroot / "timed.py").write_text(                 # its trace line names the file it read: whose arm it was
++                "import os, sys, time\nt0 = time.time(); time.sleep(0.3); bad = 'BUG' in open(sys.argv[1]).read()\n"
++                "open(os.environ['PB_TRACE'], 'a').write('%s %f %f\\n' % (sys.argv[1], t0, time.time()))\n"
++                "print('=== NO-GO: x ===' if bad else '=== GO ==='); sys.exit(1 if bad else 0)\n", encoding="utf-8")
++            sm = {"logs_dir": "logs", "vars": {"timed": ["timed.py"]}, "scopes": {
++                i: dict({"cmd": f"{{python}} timed.py {f}.txt", "paths": [f"{f}.txt"], "plants": [
++                    {"id": f"{i}{j}", "patch": f"plants/{f}.patch"} for j in (1, 2)]}, **k)
++                for i, f, k in (("sa", "a", {"arms_at_once": 2}), ("al", "x", {}), ("sb", "b", {"arms_at_once": 2}))}}
++            at_once = lambda sp: max((sum(b[1] <= a[1] < b[2] for b in sp) for a in sp), default=0)   # noqa: E731
++
++            def swept(task):
++                trace.write_text("", encoding="utf-8")
++                for f in ("a", "b", "x"):                    # bytes no arm has stood on: every plant armed again
++                    (qroot / f"{f}.txt").write_text("ok\n", encoding="utf-8")
++                with contextlib.suppress(OSError):
++                    qrecs.rename(qrecs.with_suffix(".aside"))
++                try:
++                    return moved_sweep(sm, qroot, task, 4, box="SELFBOX", tool=qtool), spans()
++                finally:
++                    with contextlib.suppress(OSError):
++                        qrecs.unlink()
++                    with contextlib.suppress(OSError):
++                        qrecs.with_suffix(".aside").rename(qrecs)
++            names_ = lambda sp, f: [x for x in sp if f in x[0]]  # noqa: E731
++            r, sp = swept("QS1")
++            check("the sweep's groups side by side: arms of two groups overlap, never more at once than the limit holds; the "
++                  "group that declares no `arms_at_once` alone, the lines in manifest order, every plant RED",
++                  not r["failures"] and r["data"]["red"] == 6 and len(sp) == 9 and at_once(sp) == 2 and r["data"]["slots"] == 4
++                  and any(overlap([a, b]) for a in names_(sp, "a.txt") for b in names_(sp, "b.txt"))
++                  and not any(overlap([a, b]) for a in names_(sp, "x.txt") for b in sp if a[0] != b[0])
++                  and [x.split(" · ")[0] for x in r["lines"] if " · clean · GO" in x] == ["sa", "al", "sb"], (r["lines"], sp))
++
++            @contextlib.contextmanager
++            def no_limit(_self, _n, off=lambda: False):
++                yield True
++            real_held, Slots.held = Slots.held, no_limit
++            try:
++                _r, msp = swept("QS1m")
++            finally:
++                Slots.held = real_held
++            plant_("the sweep's machine-wide limit ignored: more arms at once than it holds - red", at_once(msp) > 2, msp)
++            _r, msp = swap("sweep_shares", lambda s: True, lambda: swept("QS1n"))
++            plant_("a scope that declares no `arms_at_once` swept beside the others: red - its arms overlap theirs",
++                   any(overlap([a, b]) for a in names_(msp, "x.txt") for b in msp if a[0] != b[0]), msp)
++            check("arm_slots and sweep_shares: k arms of a scope fill the machine, each case its share; never above the jobs; "
++                  "none declared, 1, `exclusive`, a port or an outside resource - swept alone",
++                  [arm_slots({"arms_at_once": 4}, 8), arm_slots({"arms_at_once": 4}, 8, 3), arm_slots({"arms_at_once": 4}, 8, 8),
++                   arm_slots({"arms_at_once": 16}, 8), arm_slots({"arms_at_once": 1}, 8), arm_slots({}, 8)] == [2, 6, 8, 1, 8, 1]
++                  and [sweep_shares(x) for x in ({"arms_at_once": 2}, {}, {"arms_at_once": 1}, {"arms_at_once": 2, "exclusive": True},
++                                                 {"arms_at_once": 2, "free_ports": [9]}, {"arms_at_once": 2, "holds": "rig"})]
++                  == [True] + [False] * 5)
++            so_ = json.loads(json.dumps(sm["scopes"]))
++            so_["sa"]["arms_at_once"], so_["sb"]["cmd"] = 1, "other"
++            sc_ = scope_changes(sm, so_)
++            plant_("the claim's plant check: a scope whose `arms_at_once` alone moved is not changed, one whose command moved "
++                   "is - the schedule keys read as part of the check: red", sc_ == {"sb": "changed"}
++                   and swap("SCHEDULE_KEYS", (), lambda: set(scope_changes(sm, so_))) == {"sa", "sb"}, sc_)
++            sl_ = Slots(4)
++            with sl_.held(4) as g1, sl_.held(1, lambda: True) as g2:
++                check("Slots: an arm whose campaign has ended waits for nothing and holds nothing", g1 and not g2
++                      and sl_.free == 0 and not sl_.line, (g1, g2, sl_.free))
++            pr_ = {"sa": {"secs": 100.0, "workers": 2}, "sb": {"secs": 60.0, "workers": 1}, "al": {"secs": 5.0, "workers": 1}}
++            ps_ = dict(pr_, sa={"secs": 10.0, "workers": 1})
++            es_ = [sweep_seconds(sm, pr_, 4), sweep_seconds(sm, ps_, 4), sweep_seconds(sm, pr_, 1)]
++            check("sweep_seconds: the sharing campaigns at their slots over the jobs, or the longest where that is more, the "
++                  "others summed; one job: the plain sum", es_ == [135.0, 65.0, 165.0], es_)
+             r, _sp = qarm("mm", "QF6", m=mq)
+             check("--redarm <manual scope>: named, its plants armed - RED", not r["failures"] and r["data"]["red"] == 1,
+                   (r["lines"], r["failures"]))

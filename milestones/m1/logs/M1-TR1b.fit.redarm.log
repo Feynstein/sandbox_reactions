@@ -1,0 +1,70 @@
+==== 2026-12-24T17:40:39-05:00 fit · clean: proven by M1-TR1b, carried by M1-D17 2026-12-24T14:38:19-05:00 (fingerprint 92fca4deba72) · 4 keyed file(s) compared in each arm's copy, no clean copy run · no copy record
+==== 2026-12-24T17:37:18-05:00 fit · plant preset-wide · a fresh scratch copy of the tree
+planted preset-wide: tests/plants/preset-wide.patch -> crates/sr-engine/src/scene.rs
+== 2026-12-24T17:37:21-05:00 fit · task M1-TR1b · box laserax-ai :: bash tests/gpu.sh fit physics the_giant_life
+-- fit · exit=101 · 196.72 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-isyns0bb/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-isyns0bb/arm1/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 43.96s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+giant: preset giant at 18963.9; calibration physics_hash 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402; checkpoint every 100 steps
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+giant step=113 t=0.75 mass=18963.9 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 95.5/95.5/96.5/104.5; densest in the band 0.000e0 at cell (0, 0)
+giant step=209 t=1.22 mass=18963.8 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 88.5/88.5/90.5/103.5; densest in the band 0.000e0 at cell (0, 0)
+giant step=305 t=1.67 mass=18963.8 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 82.5/82.5/85.5/102.5; densest in the band 0.000e0 at cell (0, 0)
+giant step=401 t=2.12 mass=18963.8 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 77.5/77.5/80.5/102.5; densest in the band 0.000e0 at cell (0, 0)
+giant step=513 t=2.67 mass=18963.7 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 70.5/70.5/75.5/101.5; densest in the band 0.000e0 at cell (0, 0)
+giant step=609 t=3.14 mass=18963.7 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 64.5/64.5/70.5/101.5; densest in the band 0.000e0 at cell (0, 0)
+giant step=705 t=3.63 mass=18963.5 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 58.5/58.5/66.5/102.5; densest in the band 0.000e0 at cell (0, 0)
+giant step=801 t=4.12 mass=18963.2 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 53.5/53.5/62.5/103.5; densest in the band 0.000e0 at cell (0, 0)
+giant step=913 t=4.71 mass=18962.4 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 46.5/46.5/58.5/104.5; densest in the band 0.000e0 at cell (0, 0)
+giant step=1009 t=5.21 mass=18961.4 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 42.5/42.5/55.5/106.5; densest in the band 0.000e0 at cell (0, 0)
+giant step=1105 t=5.72 mass=18959.9 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 37.5/37.5/52.5/107.5; densest in the band 0.000e0 at cell (0, 0)
+giant step=1201 t=6.22 mass=18957.8 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 36.5/36.5/50.5/109.5; densest in the band 0.000e0 at cell (0, 0)
+giant step=1313 t=6.78 mass=18954.7 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 42.5/42.5/47.5/111.5; densest in the band 0.000e0 at cell (0, 0)
+test fit::the_giant_life_keeps_its_bound_gas_16_cells_from_the_edge has been running for over 60 seconds
+giant step=1409 t=7.25 mass=18951.4 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 42.5/42.5/45.5/113.5; densest in the band 0.000e0 at cell (0, 0)
+giant step=1505 t=7.71 mass=18947.3 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 41.5/41.5/42.5/113.5; densest in the band 0.000e0 at cell (0, 0)
+giant step=1601 t=8.19 mass=18942.3 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 38.5/38.5/40.5/113.5; densest in the band 0.000e0 at cell (0, 0)
+giant step=1713 t=8.75 mass=18935.1 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 33.5/33.5/36.5/113.5; densest in the band 0.000e0 at cell (0, 0)
+giant step=1809 t=9.25 mass=18927.6 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 27.5/27.5/34.5/113.5; densest in the band 0.000e0 at cell (0, 0)
+giant step=1905 t=9.76 mass=18918.9 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 21.5/21.5/31.5/112.5; densest in the band 0.000e0 at cell (0, 0)
+giant step=2001 t=10.29 mass=18908.8 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 14.5/14.5/28.5/111.5; densest in the band 7.298e-3 at cell (299, 15)
+giant step=2113 t=10.91 mass=18895.5 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 7.5/7.5/26.5/103.5; densest in the band 7.915e-3 at cell (299, 15)
+giant step=2209 t=11.46 mass=18882.7 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 0.5/0.5/23.5/96.5; densest in the band 8.395e-3 at cell (300, 15)
+giant step=2305 t=12.02 mass=18868.8 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 0.5/0.5/21.5/90.5; densest in the band 8.813e-3 at cell (300, 15)
+giant step=2401 t=12.59 mass=18853.8 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 0.5/0.5/20.5/84.5; densest in the band 9.156e-3 at cell (300, 15)
+giant step=2513 t=13.26 mass=18835.2 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 0.5/0.5/19.5/78.5; densest in the band 9.437e-3 at cell (300, 15)
+giant step=2609 t=13.84 mass=18818.5 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 0.5/0.5/18.5/74.5; densest in the band 9.572e-3 at cell (300, 15)
+giant step=2705 t=14.43 mass=18801.1 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 0.5/0.5/18.5/70.5; densest in the band 9.618e-3 at cell (300, 15)
+giant step=2801 t=15.03 mass=18783.4 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 0.5/0.5/18.5/70.5; densest in the band 9.572e-3 at cell (299, 15)
+giant step=2913 t=15.74 mass=18762.2 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 0.5/0.5/20.5/70.5; densest in the band 9.399e-3 at cell (299, 15)
+giant step=3009 t=16.36 mass=18743.8 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 0.5/0.5/22.5/71.5; densest in the band 9.156e-3 at cell (300, 15)
+giant step=3105 t=16.98 mass=18725.6 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 0.5/0.5/26.5/73.5; densest in the band 8.841e-3 at cell (299, 15)
+giant step=3201 t=17.61 mass=18707.5 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 0.5/0.5/33.5/76.5; densest in the band 8.467e-3 at cell (299, 15)
+giant step=3313 t=18.35 mass=18686.8 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 0.5/0.5/28.5/79.5; densest in the band 7.973e-3 at cell (303, 15)
+giant step=3409 t=19.00 mass=18669.5 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 0.5/0.5/23.5/82.5; densest in the band 7.513e-3 at cell (300, 15)
+giant step=3505 t=19.64 mass=18652.5 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 0.5/0.5/19.5/87.5; densest in the band 6.981e-3 at cell (289, 15)
+giant step=3601 t=20.30 mass=18636.0 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 0.5/0.5/14.5/92.5; densest in the band 1.781e-2 at cell (299, 15)
+
+thread 'fit::the_giant_life_keeps_its_bound_gas_16_cells_from_the_edge' (3350672) panicked at crates/sr-engine/tests/gpu/fit.rs:254:17:
+cut: bound gas at Σ ≥ 1e-2 14.5 cells from an edge (≤ 16): step=3601 t=20.30 mass=18636.0 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 0.5/0.5/14.5/92.5; densest in the band 1.781e-2 at cell (299, 15)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+giant: 3601 steps, exit -1, 36 checkpoints
+giant: closest bound gas over 36 checkpoints, steps 113 → 3601: Σ≥1e-4 0.5 cells (step 2209, t 11.5); Σ≥1e-3 0.5 cells (step 2209, t 11.5); Σ≥1e-2 14.5 cells (step 3601, t 20.3); Σ≥1e-1 70.5 cells (step 2705, t 14.4) (calibration physics_hash 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402)
+
+thread 'fit::the_giant_life_keeps_its_bound_gas_16_cells_from_the_edge' (3350672) panicked at crates/sr-engine/tests/gpu/fit.rs:314:5:
+giant: G-FIT broke: Some("cut: bound gas at Σ ≥ 1e-2 14.5 cells from an edge (≤ 16): step=3601 t=20.30 mass=18636.0 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 0.5/0.5/14.5/92.5; densest in the band 1.781e-2 at cell (299, 15)")
+test fit::the_giant_life_keeps_its_bound_gas_16_cells_from_the_edge ... FAILED
+
+failures:
+
+failures:
+    fit::the_giant_life_keeps_its_bound_gas_16_cells_from_the_edge
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 152.38s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

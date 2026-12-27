@@ -1,0 +1,59 @@
+progress: scope build NO-GO 2.62 s wall · 1/1 scopes · elapsed 4.75 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+build     0/2/0        4.09 s  NO-GO
+logs: milestones/m1/logs/M1-T4.<scope>.log · record: loop_times.jsonl · tree e2a000209bc8+e83aed1a9415
+anchor: 150 path×scope entries moved by this run
+anchor: 404 paths checked · 20332 skipped (4 classes) · 152 never checked · 13 stale · 0 unclassified · 0 owed · 569 covered of 20901 visible
+FAILED:
+  build: build[native]: 1 failed; build[native]: its own verdict NO-GO: cargo build --workspace --release --locked failed; build[wasm]: 1 failed; build[wasm]: its own verdict NO-GO: cargo check --target wasm32-unknown-unknown failed · log milestones/m1/logs/M1-T4.build.log
+verify: 0 passed, 2 failed, 0 skipped · 0/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 2.81 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 50.12->50.12
+=== NO-GO: build: build[native]: 1 failed; build[native]: its own verdict NO-GO: cargo build --workspace --release --locked failed; build[wasm]: 1 failed; build[wasm]: its own verdict NO-GO: cargo check --target wasm32-unknown-unknown failed · log milestones/m1/logs/M1-T4.build.log ===
+                                                                             ^^^^ private field, not a method
+     |
+    ::: crates/sr-app/src/ui/left.rs:73:1
+     |
+  73 | pub struct Tools {
+     | ---------------- method `tool` not found for this struct
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `sr-app` (bin "sandbox-reactions") due to 2 previous errors
+=== NO-GO: cargo build --workspace --release --locked failed ===
+
+-- build[wasm] · exit=1 · 2.62 s
+--- cargo check --workspace --target wasm32-unknown-unknown --locked (check) ---
+  73 | pub struct Tools {
+     | ---------------- method `tool` not found for this struct
+
+error[E0599]: no method named `tool` found for struct `Tools` in the current scope
+    --> crates/sr-app/src/desktop.rs:1418:100
+     |
+1418 |                     self.step.queue_stroke(&self.queue, &edit, from, left::engine_share(self.tools.tool(), share))
+     |                                                                                                    ^^^^ private field, not a method
+     |
+    ::: crates/sr-app/src/ui/left.rs:73:1
+     |
+  73 | pub struct Tools {
+     | ---------------- method `tool` not found for this struct
+
+warning: unused variable: `frame`
+   --> crates/sr-app/src/desktop.rs:294:41
+    |
+294 |     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
+    |                                         ^^^^^ help: if this is intentional, prefix it with an underscore: `_frame`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+For more information about this error, try `rustc --explain E0599`.
+warning: `sr-app` (bin "sandbox-reactions") generated 1 warning
+error: could not compile `sr-app` (bin "sandbox-reactions") due to 2 previous errors; 1 warning emitted
+=== NO-GO: cargo check --target wasm32-unknown-unknown failed ===
+
+== 2026-12-22T19:30:43-05:00 build[native] · task M1-T4 · box laserax-ai :: bash tests/cargo.sh build {case}
+== 2026-12-22T19:30:43-05:00 build[wasm] · task M1-T4 · box laserax-ai :: bash tests/cargo.sh build {case}
+-- build[wasm] · exit=0 · 1.17 s
+build wasm: 1.99.0 in 1 s, target /home/ybelanger/private/sandbox_reactions/build/target (3.6G)
+=== GO ===
+
+-- build[native] · exit=0 · 14.30 s
+build native: 1.99.0 in 14 s, target /home/ybelanger/private/sandbox_reactions/build/target (3.6G)
+=== GO ===
+

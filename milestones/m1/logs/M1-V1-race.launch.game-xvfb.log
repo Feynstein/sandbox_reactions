@@ -1,0 +1,4 @@
+# M1-V1-race | launch game-xvfb | 2026-12-26T13:52:11-0500
+# private X display :106, its X server pid 965914
+$ build/target/release/sandbox-reactions --status-port 47811 --adapter llvmpipe
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe

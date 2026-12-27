@@ -1,0 +1,11 @@
+--- a/crates/sr-engine/src/ledger.rs
++++ b/crates/sr-engine/src/ledger.rs
+@@ -416,7 +416,7 @@
+         let groups: Vec<usize> = (0..BOOK_GROUPS.len())
+             .filter(|&g| {
+                 let (group, first) = (&BOOK_GROUPS[g], &TERMS[BOOK_GROUPS[g].terms.start]);
+-                !first.accumulator && (edits || !(first.writer == Pass::Edits || group.name == "booking.edit_potential"))
++                !first.accumulator && group.name != "booking.held" && (edits || !(first.writer == Pass::Edits || group.name == "booking.edit_potential"))
+             })
+             .collect();
+         let staging = device.create_buffer(&wgpu::BufferDescriptor {

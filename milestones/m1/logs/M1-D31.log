@@ -1,0 +1,16 @@
+M1-D31 · linux-pc · 2026-12-26T07:40:34-05:00 · claude-opus-5-6, high
+dest=/tmp/claude-1000/s/759952284083/scratchpad/d31 · files=21457 · size=384M · linked=none · listed=git · excluded=12
+=== GO ===
+shown: {'none': 0.1324, 'protostar': 3.9505, 'main_sequence': 93.0271, 'he_core': 43.8383, 'o_burn': 12.7498, 'si_burn': 12.8359, 'iron_core': 3.4844}
+whole life by banked: {'none': 0.1324, 'protostar': 3.9505, 'main_sequence': 108.9364, 'he_core': 36.8884, 'o_burn': 12.7498, 'si_burn': 3.8765, 'iron_core': 3.4844}
+whole life by raw: {'protostar': 1.5655, 'cloud': 1.4035, 'collapsing': 0.926, 'main_sequence': 110.6485, 'he_core': 35.3157, 'o_burn': 12.788, 'si_burn': 3.6938, 'iron_core': 3.5852, 'he_shell': 0.0923}
+o_burn 12.7498 by banked: {'o_burn': 12.7498} gap 0.0e+00
+o_burn 12.7498 by raw: {'o_burn': 12.5338, 'si_burn': 0.216} gap 0.0e+00
+o_burn 12.7498 by lead: {'O': 12.5338, 'Si': 0.216} gap 0.0e+00
+o_burn 12.7498 by k: {'k>1': 12.7498} gap 0.0e+00
+o_burn: 2 runs of the raw stage: o_burn 15457-17153 12.53 · si_burn 17169-17185 0.22
+si_burn 12.8359 by banked: {'main_sequence': 8.9594, 'si_burn': 3.8765} gap 0.0e+00
+si_burn 12.8359 by raw: {'main_sequence': 9.1651, 'si_burn': 3.4777, 'iron_core': 0.193} gap 0.0e+00
+si_burn 12.8359 by lead: {'H': 9.3581, 'Si': 3.4777} gap 0.0e+00
+si_burn 12.8359 by k: {'k>1': 12.8359} gap 0.0e+00
+si_burn: 3 runs of the raw stage: si_burn 17201-17713 3.48 · main_sequence 17729-19185 9.17 · iron_core 19201-19217 0.19

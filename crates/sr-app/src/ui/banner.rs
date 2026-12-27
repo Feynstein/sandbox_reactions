@@ -161,6 +161,10 @@ pub struct Frames {
     sim_time: f64,
     /// The last frame read back left a step's P5 carried over (its report's `carried`): the step's light comes in a later one.
     held: bool,
+    /// The world holds matter, as its last frame read back says ([`holds_matter`](Frames::holds_matter)).
+    matter: bool,
+    /// Σ_vac (§2.8): a cell under it is vacuum.
+    sigma_vac: f32,
     /// The observers of the world, fed each frame's block summary (§1.9): their events slow the clock.
     watch: Watch,
     /// The slow-down's two sources, booked once per event.
@@ -183,6 +187,8 @@ impl Frames {
             watched: 0,
             sim_time: 0.0,
             held: false,
+            matter: false,
+            sigma_vac: physics.get("sigma_vac").ok_or("physics.json holds no sigma_vac")? as f32,
             watch: Watch::new(physics, world_width, 0.0),
             events: Feed::new(),
             stars: Stars::new(physics, cal, world_width, 0.0)?,
@@ -228,9 +234,16 @@ impl Frames {
     /// from its first frame on. The star readout empties at once, and the old world's ignition notice with it.
     pub fn clear(&mut self) {
         self.world += 1;
+        self.matter = false;
         self.stars.restart(self.sim_time);
         self.events = Feed::new();
         self.ring = None;
+    }
+
+    /// Whether the world holds matter — a cell that is not vacuum, or a sink — as the last frame read back says; false from a
+    /// Clear on. What leaving the page would lose (m1_contrat.md §4.3).
+    pub fn holds_matter(&self) -> bool {
+        self.matter
     }
 
     /// The ignition notice at egui time `now` (`Feed::notice`).
@@ -270,6 +283,8 @@ impl Frames {
             self.stars.restart(start);
             self.watched = world;
         }
+        let summary = &frame.summary;
+        self.matter = !summary.sinks.is_empty() || summary.blocks.iter().any(|b| b.max_sigma >= self.sigma_vac);
         if sent == Sent::Edits {
             self.stars.refresh(&frame.summary);
             return;
@@ -579,11 +594,12 @@ mod tests {
             neutrino_deposited: 0.0,
             unbound: 0.0,
             sinks: 0,
+            outflow: 1.0,
         };
         // The box's other three blocks are empty: the floor's mass is nothing beside the star's.
-        let empty = Block { mass: 0.0, mx: 0.0, my: 0.0, species: [0.0; 10], phi_m: 0.0, max_sigma: 0.0, radiated: 0.0, nuclear: [0.0; 7], ..block.clone() };
+        let empty = Block { mass: 0.0, mx: 0.0, my: 0.0, species: [0.0; 10], phi_m: 0.0, max_sigma: 0.0, radiated: 0.0, nuclear: [0.0; 7], outflow: 0.0, ..block.clone() };
         let blocks = vec![block, empty.clone(), empty.clone(), empty];
-        let summary = BlockSummary { origin: [0, 0], size: [8, 8], columns: 2, blocks, sinks: Vec::new() };
+        let summary = BlockSummary { origin: [0, 0], size: [8, 8], columns: 2, blocks, held: false, sinks: Vec::new() };
         let report = FrameReport {
             steps_run: 4,
             advanced: 0.1,
@@ -630,7 +646,7 @@ mod tests {
         // The new world's first frame is empty: no object, no event, and its observers start from it.
         frames.submitted(false);
         let mut empty = star_frame(12, 0.3, None);
-        empty.summary = sr_engine::summary::BlockSummary { origin: [0, 0], size: [0, 0], columns: 0, blocks: Vec::new(), sinks: Vec::new() };
+        empty.summary = sr_engine::summary::BlockSummary { origin: [0, 0], size: [0, 0], columns: 0, blocks: Vec::new(), held: false, sinks: Vec::new() };
         frames.read_back(&mut time, &empty, 0.0);
         assert_eq!((value(&time), view(&time)), (30.0, None));
         // A star painted into the new world is the new observers' to see.

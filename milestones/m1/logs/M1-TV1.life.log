@@ -1,0 +1,45 @@
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-CAPTURE start start.png 1760x940
+SR-CAPTURE-STATUS start NVIDIA GeForce RTX 5090 · 6 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE iron-core-paused iron-core-paused.png 1760x940
+SR-CAPTURE-STATUS iron-core-paused NVIDIA GeForce RTX 5090 · 11 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE iron-age-1 iron-age-1.png 1760x940
+SR-CAPTURE-STATUS iron-age-1 NVIDIA GeForce RTX 5090 · 21 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE iron-age-2 iron-age-2.png 1760x940
+SR-CAPTURE-STATUS iron-age-2 NVIDIA GeForce RTX 5090 · 19 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE supernova-paused supernova-paused.png 1760x940
+SR-CAPTURE-STATUS supernova-paused NVIDIA GeForce RTX 5090 · 11 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE supernova-age supernova-age.png 1760x940
+SR-CAPTURE-STATUS supernova-age NVIDIA GeForce RTX 5090 · 24 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE ns1-world ns1-world.png 1760x940
+SR-CAPTURE-STATUS ns1-world NVIDIA GeForce RTX 5090 · 11 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE ns1-zoom8 ns1-zoom8.png 1760x940
+SR-CAPTURE-STATUS ns1-zoom8 NVIDIA GeForce RTX 5090 · 30 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE ns1-zoom8b ns1-zoom8b.png 1760x940
+SR-CAPTURE-STATUS ns1-zoom8b NVIDIA GeForce RTX 5090 · 28 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE ns2-world ns2-world.png 1760x940
+SR-CAPTURE-STATUS ns2-world NVIDIA GeForce RTX 5090 · 11 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE ns2-zoom8 ns2-zoom8.png 1760x940
+SR-CAPTURE-STATUS ns2-zoom8 NVIDIA GeForce RTX 5090 · 25 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE ns2-zoom8b ns2-zoom8b.png 1760x940
+SR-CAPTURE-STATUS ns2-zoom8b NVIDIA GeForce RTX 5090 · 28 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE ns3-world ns3-world.png 1760x940
+SR-CAPTURE-STATUS ns3-world NVIDIA GeForce RTX 5090 · 11 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE ns3-zoom8 ns3-zoom8.png 1760x940
+SR-CAPTURE-STATUS ns3-zoom8 NVIDIA GeForce RTX 5090 · 22 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE ns3-zoom8b ns3-zoom8b.png 1760x940
+SR-CAPTURE-STATUS ns3-zoom8b NVIDIA GeForce RTX 5090 · 26 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE ns4-world ns4-world.png 1760x940
+SR-CAPTURE-STATUS ns4-world NVIDIA GeForce RTX 5090 · 11 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE ns4-zoom8 ns4-zoom8.png 1760x940
+SR-CAPTURE-STATUS ns4-zoom8 NVIDIA GeForce RTX 5090 · 24 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE ns4-zoom8b ns4-zoom8b.png 1760x940
+SR-CAPTURE-STATUS ns4-zoom8b NVIDIA GeForce RTX 5090 · 26 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE ns5-world ns5-world.png 1760x940
+SR-CAPTURE-STATUS ns5-world NVIDIA GeForce RTX 5090 · 11 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE ns5-zoom8 ns5-zoom8.png 1760x940
+SR-CAPTURE-STATUS ns5-zoom8 NVIDIA GeForce RTX 5090 · 41 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE ns5-zoom8b ns5-zoom8b.png 1760x940
+SR-CAPTURE-STATUS ns5-zoom8b NVIDIA GeForce RTX 5090 · 29 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 21 build/m1-tv1/life
+rc=0

@@ -1,0 +1,142 @@
+==== 2026-12-22T20:10:21-05:00 heat_multigrid · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai - one clean copy runs, and is recorded
+==== 2026-12-22T20:09:21-05:00 heat_multigrid · clean · a fresh scratch copy of the tree
+== 2026-12-22T20:09:22-05:00 heat_multigrid · task M1-D9 · box laserax-ai :: bash tests/gpu.sh heat::multigrid physics
+-- heat_multigrid · exit=0 · 25.88 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-sml84_8e/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-sml84_8e/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 19.53s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 5 tests
+test heat::multigrid::gpu_the_burnt_fields_first_pass_converges_within_twice_the_models_rounds ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-MG heat_hot.json: box 64 × 64 at (0, 0), 5 levels, mg_coarse from level 2
+SR-MG heat_hot.json: the first pass converges in 15 V-cycle rounds (the model 14, the bound 28), 112 Jacobi rounds
+ok
+test heat::multigrid::gpu_the_hot_disks_first_pass_converges_within_twice_the_models_rounds ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-MG heat_rim.json: box 64 × 64 at (0, 0), 5 levels, mg_coarse from level 2
+SR-MG heat_rim.json: the first pass converges in 15 V-cycle rounds (the model 17, the bound 34), 131 Jacobi rounds
+ok
+test heat::multigrid::gpu_the_v_cycle_is_symmetric_and_positive_on_the_burnt_field ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-MG heat_hot.json: box 64 × 64 at (0, 0), 5 levels, mg_coarse from level 2
+SR-MG heat_hot.json: the worst |<Mx, y> - <x, My>| / (|Mx| |y|) over 28 pairs 4.58e-9; the least <Mx, x> 4.369e0
+ok
+test heat::multigrid::gpu_the_v_cycle_is_symmetric_and_positive_on_the_hot_disk_in_a_thin_ring ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-MG heat_rim.json: box 64 × 64 at (0, 0), 5 levels, mg_coarse from level 2
+SR-MG heat_rim.json: the worst |<Mx, y> - <x, My>| / (|Mx| |y|) over 28 pairs 4.34e-9; the least <Mx, x> 5.585e-2
+ok
+test heat::multigrid::gpu_the_webs_recording_is_the_desktops_bit_for_bit ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-MG heat_hot.json at 4482 slots a submission: sized [(HeatReport { dt: 0.02, passes: 7, rounds: 53, converged: true, delta: 1.507223e-5 }, 1), (HeatReport { dt: 0.02, passes: 4, rounds: 23, converged: true, delta: 2.2776416e-7 }, 1), (HeatReport { dt: 0.02, passes: 4, rounds: 23, converged: true, delta: 1.7559343e-5 }, 1), (HeatReport { dt: 0.02, passes: 4, rounds: 20, converged: true, delta: 4.626284e-6 }, 1)], direct [(HeatReport { dt: 0.02, passes: 7, rounds: 53, converged: true, delta: 1.507223e-5 }, 1), (HeatReport { dt: 0.02, passes: 4, rounds: 23, converged: true, delta: 2.2776416e-7 }, 1), (HeatReport { dt: 0.02, passes: 4, rounds: 23, converged: true, delta: 1.7559343e-5 }, 1), (HeatReport { dt: 0.02, passes: 4, rounds: 20, converged: true, delta: 4.626284e-6 }, 1)]
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-MG heat_hot.json at 8 slots a submission: sized [(HeatReport { dt: 0.02, passes: 7, rounds: 53, converged: true, delta: 1.507223e-5 }, 10), (HeatReport { dt: 0.02, passes: 4, rounds: 23, converged: true, delta: 2.2776416e-7 }, 5), (HeatReport { dt: 0.02, passes: 4, rounds: 23, converged: true, delta: 1.7559343e-5 }, 5), (HeatReport { dt: 0.02, passes: 4, rounds: 20, converged: true, delta: 4.626284e-6 }, 5)], direct [(HeatReport { dt: 0.02, passes: 7, rounds: 53, converged: true, delta: 1.507223e-5 }, 10), (HeatReport { dt: 0.02, passes: 4, rounds: 23, converged: true, delta: 2.2776416e-7 }, 5), (HeatReport { dt: 0.02, passes: 4, rounds: 23, converged: true, delta: 1.7559343e-5 }, 5), (HeatReport { dt: 0.02, passes: 4, rounds: 20, converged: true, delta: 4.626284e-6 }, 5)]
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-MG heat_rim.json at 4482 slots a submission: sized [(HeatReport { dt: 0.01, passes: 5, rounds: 55, converged: true, delta: -1.6865941e-7 }, 1), (HeatReport { dt: 0.01, passes: 4, rounds: 31, converged: true, delta: 0.00035692973 }, 1), (HeatReport { dt: 0.01, passes: 4, rounds: 26, converged: true, delta: 9.2045775e-6 }, 1), (HeatReport { dt: 0.01, passes: 5, rounds: 23, converged: true, delta: 1.2730411e-6 }, 1)], direct [(HeatReport { dt: 0.01, passes: 5, rounds: 55, converged: true, delta: -1.6865941e-7 }, 1), (HeatReport { dt: 0.01, passes: 4, rounds: 31, converged: true, delta: 0.00035692973 }, 1), (HeatReport { dt: 0.01, passes: 4, rounds: 26, converged: true, delta: 9.2045775e-6 }, 1), (HeatReport { dt: 0.01, passes: 5, rounds: 23, converged: true, delta: 1.2730411e-6 }, 1)]
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-MG heat_rim.json at 8 slots a submission: sized [(HeatReport { dt: 0.01, passes: 5, rounds: 55, converged: true, delta: -1.6865941e-7 }, 9), (HeatReport { dt: 0.01, passes: 4, rounds: 31, converged: true, delta: 0.00035692973 }, 6), (HeatReport { dt: 0.01, passes: 4, rounds: 26, converged: true, delta: 9.2045775e-6 }, 5), (HeatReport { dt: 0.01, passes: 5, rounds: 23, converged: true, delta: 1.2730411e-6 }, 5)], direct [(HeatReport { dt: 0.01, passes: 5, rounds: 55, converged: true, delta: -1.6865941e-7 }, 9), (HeatReport { dt: 0.01, passes: 4, rounds: 31, converged: true, delta: 0.00035692973 }, 6), (HeatReport { dt: 0.01, passes: 4, rounds: 26, converged: true, delta: 9.2045775e-6 }, 5), (HeatReport { dt: 0.01, passes: 5, rounds: 23, converged: true, delta: 1.2730411e-6 }, 5)]
+ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 610 filtered out; finished in 6.23s
+
+
+==== 2026-12-22T20:09:48-05:00 heat_multigrid · plant vcycle-no-coarse · a fresh scratch copy of the tree
+planted vcycle-no-coarse: tests/plants/vcycle-no-coarse.patch -> crates/sr-engine/shaders/heat.wgsl
+== 2026-12-22T20:09:50-05:00 heat_multigrid · task M1-D9 · box laserax-ai :: bash tests/gpu.sh heat::multigrid physics
+-- heat_multigrid · exit=101 · 16.46 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-sml84_8e/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-sml84_8e/arm1/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 12.50s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 5 tests
+test heat::multigrid::gpu_the_burnt_fields_first_pass_converges_within_twice_the_models_rounds ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-MG heat_hot.json: box 64 × 64 at (0, 0), 5 levels, mg_coarse from level 2
+SR-MG heat_hot.json: the first pass converges in 25 V-cycle rounds (the model 14, the bound 28), 112 Jacobi rounds
+ok
+test heat::multigrid::gpu_the_hot_disks_first_pass_converges_within_twice_the_models_rounds ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-MG heat_rim.json: box 64 × 64 at (0, 0), 5 levels, mg_coarse from level 2
+SR-MG heat_rim.json: the first pass converges in 36 V-cycle rounds (the model 17, the bound 34), 131 Jacobi rounds
+
+thread 'heat::multigrid::gpu_the_hot_disks_first_pass_converges_within_twice_the_models_rounds' (1931297) panicked at crates/sr-engine/tests/gpu/heat.rs:1805:9:
+36 V-cycle rounds, over 2 × the model's 17
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test heat::multigrid::gpu_the_v_cycle_is_symmetric_and_positive_on_the_burnt_field ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-MG heat_hot.json: box 64 × 64 at (0, 0), 5 levels, mg_coarse from level 2
+SR-MG heat_hot.json: the worst |<Mx, y> - <x, My>| / (|Mx| |y|) over 28 pairs 2.89e-9; the least <Mx, x> 3.549e0
+ok
+test heat::multigrid::gpu_the_v_cycle_is_symmetric_and_positive_on_the_hot_disk_in_a_thin_ring ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-MG heat_rim.json: box 64 × 64 at (0, 0), 5 levels, mg_coarse from level 2
+SR-MG heat_rim.json: the worst |<Mx, y> - <x, My>| / (|Mx| |y|) over 28 pairs 3.36e-9; the least <Mx, x> 4.665e-2
+ok
+test heat::multigrid::gpu_the_webs_recording_is_the_desktops_bit_for_bit ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-MG heat_hot.json at 4482 slots a submission: sized [(HeatReport { dt: 0.02, passes: 7, rounds: 99, converged: true, delta: 3.0772473e-5 }, 1), (HeatReport { dt: 0.02, passes: 4, rounds: 46, converged: true, delta: -5.390379e-6 }, 1), (HeatReport { dt: 0.02, passes: 4, rounds: 49, converged: true, delta: 1.5228442e-5 }, 1), (HeatReport { dt: 0.02, passes: 4, rounds: 43, converged: true, delta: 4.657548e-6 }, 1)], direct [(HeatReport { dt: 0.02, passes: 7, rounds: 99, converged: true, delta: 3.0772473e-5 }, 1), (HeatReport { dt: 0.02, passes: 4, rounds: 46, converged: true, delta: -5.390379e-6 }, 1), (HeatReport { dt: 0.02, passes: 4, rounds: 49, converged: true, delta: 1.5228442e-5 }, 1), (HeatReport { dt: 0.02, passes: 4, rounds: 43, converged: true, delta: 4.657548e-6 }, 1)]
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-MG heat_hot.json at 8 slots a submission: sized [(HeatReport { dt: 0.02, passes: 7, rounds: 99, converged: true, delta: 3.0772473e-5 }, 16), (HeatReport { dt: 0.02, passes: 4, rounds: 46, converged: true, delta: -5.390379e-6 }, 8), (HeatReport { dt: 0.02, passes: 4, rounds: 49, converged: true, delta: 1.5228442e-5 }, 8), (HeatReport { dt: 0.02, passes: 4, rounds: 43, converged: true, delta: 4.657548e-6 }, 8)], direct [(HeatReport { dt: 0.02, passes: 7, rounds: 99, converged: true, delta: 3.0772473e-5 }, 16), (HeatReport { dt: 0.02, passes: 4, rounds: 46, converged: true, delta: -5.390379e-6 }, 8), (HeatReport { dt: 0.02, passes: 4, rounds: 49, converged: true, delta: 1.5228442e-5 }, 8), (HeatReport { dt: 0.02, passes: 4, rounds: 43, converged: true, delta: 4.657548e-6 }, 8)]
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-MG heat_rim.json at 4482 slots a submission: sized [(HeatReport { dt: 0.01, passes: 10, rounds: 125, converged: true, delta: 8.3767745e-6 }, 1), (HeatReport { dt: 0.01, passes: 4, rounds: 66, converged: true, delta: -0.00012515848 }, 1), (HeatReport { dt: 0.01, passes: 5, rounds: 50, converged: true, delta: 0.0013163897 }, 1), (HeatReport { dt: 0.01, passes: 3, rounds: 53, converged: true, delta: 0.00022581506 }, 1)], direct [(HeatReport { dt: 0.01, passes: 10, rounds: 125, converged: true, delta: 8.3767745e-6 }, 1), (HeatReport { dt: 0.01, passes: 4, rounds: 66, converged: true, delta: -0.00012515848 }, 1), (HeatReport { dt: 0.01, passes: 5, rounds: 50, converged: true, delta: 0.0013163897 }, 1), (HeatReport { dt: 0.01, passes: 3, rounds: 53, converged: true, delta: 0.00022581506 }, 1)]
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-MG heat_rim.json at 8 slots a submission: sized [(HeatReport { dt: 0.01, passes: 10, rounds: 125, converged: true, delta: 8.3767745e-6 }, 20), (HeatReport { dt: 0.01, passes: 4, rounds: 66, converged: true, delta: -0.00012515848 }, 10), (HeatReport { dt: 0.01, passes: 5, rounds: 50, converged: true, delta: 0.0013163897 }, 9), (HeatReport { dt: 0.01, passes: 3, rounds: 53, converged: true, delta: 0.00022581506 }, 8)], direct [(HeatReport { dt: 0.01, passes: 10, rounds: 125, converged: true, delta: 8.3767745e-6 }, 20), (HeatReport { dt: 0.01, passes: 4, rounds: 66, converged: true, delta: -0.00012515848 }, 10), (HeatReport { dt: 0.01, passes: 5, rounds: 50, converged: true, delta: 0.0013163897 }, 9), (HeatReport { dt: 0.01, passes: 3, rounds: 53, converged: true, delta: 0.00022581506 }, 8)]
+ok
+
+failures:
+
+failures:
+    heat::multigrid::gpu_the_hot_disks_first_pass_converges_within_twice_the_models_rounds
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 610 filtered out; finished in 3.85s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-22T20:10:06-05:00 heat_multigrid · plant vcycle-direct-word · a fresh scratch copy of the tree
+planted vcycle-direct-word: tests/plants/vcycle-direct-word.patch -> crates/sr-engine/shaders/heat.wgsl
+== 2026-12-22T20:10:07-05:00 heat_multigrid · task M1-D9 · box laserax-ai :: bash tests/gpu.sh heat::multigrid physics
+-- heat_multigrid · exit=101 · 13.66 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-sml84_8e/arm2/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-sml84_8e/arm2/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.50s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 5 tests
+test heat::multigrid::gpu_the_burnt_fields_first_pass_converges_within_twice_the_models_rounds ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-MG heat_hot.json: box 64 × 64 at (0, 0), 5 levels, mg_coarse from level 2
+SR-MG heat_hot.json: the first pass converges in 15 V-cycle rounds (the model 14, the bound 28), 112 Jacobi rounds
+ok
+test heat::multigrid::gpu_the_hot_disks_first_pass_converges_within_twice_the_models_rounds ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-MG heat_rim.json: box 64 × 64 at (0, 0), 5 levels, mg_coarse from level 2
+SR-MG heat_rim.json: the first pass converges in 15 V-cycle rounds (the model 17, the bound 34), 131 Jacobi rounds
+ok
+test heat::multigrid::gpu_the_v_cycle_is_symmetric_and_positive_on_the_burnt_field ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-MG heat_hot.json: box 64 × 64 at (0, 0), 5 levels, mg_coarse from level 2
+SR-MG heat_hot.json: the worst |<Mx, y> - <x, My>| / (|Mx| |y|) over 28 pairs 4.58e-9; the least <Mx, x> 4.369e0
+ok
+test heat::multigrid::gpu_the_v_cycle_is_symmetric_and_positive_on_the_hot_disk_in_a_thin_ring ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-MG heat_rim.json: box 64 × 64 at (0, 0), 5 levels, mg_coarse from level 2
+SR-MG heat_rim.json: the worst |<Mx, y> - <x, My>| / (|Mx| |y|) over 28 pairs 4.34e-9; the least <Mx, x> 5.585e-2
+ok
+test heat::multigrid::gpu_the_webs_recording_is_the_desktops_bit_for_bit ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-MG heat_hot.json at 4482 slots a submission: sized [(HeatReport { dt: 0.02, passes: 7, rounds: 53, converged: true, delta: 1.507223e-5 }, 1), (HeatReport { dt: 0.02, passes: 4, rounds: 23, converged: true, delta: 2.2776416e-7 }, 1), (HeatReport { dt: 0.02, passes: 4, rounds: 23, converged: true, delta: 1.7559343e-5 }, 1), (HeatReport { dt: 0.02, passes: 4, rounds: 20, converged: true, delta: 4.626284e-6 }, 1)], direct [(HeatReport { dt: 0.02, passes: 6, rounds: 17, converged: false, delta: 0.0 }, 1), (HeatReport { dt: 0.02, passes: 6, rounds: 22, converged: false, delta: 0.0 }, 1), (HeatReport { dt: 0.02, passes: 4, rounds: 18, converged: false, delta: 0.0 }, 1), (HeatReport { dt: 0.02, passes: 2, rounds: 5, converged: false, delta: 0.0 }, 1)]
+
+thread 'heat::multigrid::gpu_the_webs_recording_is_the_desktops_bit_for_bit' (1931657) panicked at crates/sr-engine/tests/gpu/heat.rs:1839:17:
+assertion `left == right` failed: heat_hot.json: the records and the submissions
+  left: [(HeatReport { dt: 0.02, passes: 7, rounds: 53, converged: true, delta: 1.507223e-5 }, 1), (HeatReport { dt: 0.02, passes: 4, rounds: 23, converged: true, delta: 2.2776416e-7 }, 1), (HeatReport { dt: 0.02, passes: 4, rounds: 23, converged: true, delta: 1.7559343e-5 }, 1), (HeatReport { dt: 0.02, passes: 4, rounds: 20, converged: true, delta: 4.626284e-6 }, 1)]
+ right: [(HeatReport { dt: 0.02, passes: 6, rounds: 17, converged: false, delta: 0.0 }, 1), (HeatReport { dt: 0.02, passes: 6, rounds: 22, converged: false, delta: 0.0 }, 1), (HeatReport { dt: 0.02, passes: 4, rounds: 18, converged: false, delta: 0.0 }, 1), (HeatReport { dt: 0.02, passes: 2, rounds: 5, converged: false, delta: 0.0 }, 1)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    heat::multigrid::gpu_the_webs_recording_is_the_desktops_bit_for_bit
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 610 filtered out; finished in 2.02s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

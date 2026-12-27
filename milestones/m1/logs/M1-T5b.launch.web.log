@@ -1,0 +1,7 @@
+# M1-T5b | launch web | 2026-12-22T20:41:03-0500
+$ python3 -m http.server 47840 --bind 127.0.0.1 --directory web/dist
+127.0.0.1 - - [22/Dec/2026 20:41:03] "GET /?preset=sun&steps=200 HTTP/1.1" 200 -
+127.0.0.1 - - [22/Dec/2026 20:41:04] code 404, message File not found
+127.0.0.1 - - [22/Dec/2026 20:41:04] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [22/Dec/2026 20:41:04] "GET /sandbox-reactions.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Dec/2026 20:41:04] "GET /sandbox-reactions_bg.wasm HTTP/1.1" 200 -

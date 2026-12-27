@@ -43,7 +43,7 @@
 // momentum pays for; the rest, the work of the mass HLL's diffusion moves, D = Δt·(q − ½(p_i + p_j))·(φ_i − φ_j), when it
 // is a cost (D < 0) is paid first from the pair's relative motion on the axis — at most half its kinetic energy, by an
 // equal and opposite impulse — and what is left of it is shared by the two cells' heat above their floors at the step's
-// start (by mass when neither has any, §0.5 [M0-D286]; on a face beside a held core by mass, each cell at most its heat
+// start, each with 1 % of the heat its floor holds beside it [M1-D19] (by mass when neither has any, §0.5 [M0-D286]; on a face beside a held core by mass, each cell at most its heat
 // plus its own claim, the overflow to the other, §0.5 [M0-D296]), a gain by
 // w_i = Σ_i/(Σ_i + Σ_j), their half-step masses' share (`face_work`, `heat_at`); the neighbours' half-step centres cross through `mids`. Summed, the energy gained is what
 // the moved mass does to W at the half step's φ_mid (§1.4.2 [M0-D183]), and the impulses cancel in the momentum. A ghost's g and φ are its edge cell's, so
@@ -421,10 +421,11 @@ fn mid_kick_at(x: i32, y: i32) -> vec3<f32> {
 }
 
 // [M0-D286] The heat above the floor at the step's start of the cell (x, y), A = Σ(ε_th − T_floor/μ) ≥ 0 — what a face's
-// cost left after the relative motion is shared by (`face_work`); 0 in vacuum and past the world's edge (no work there).
-fn heat_at(x: i32, y: i32) -> f32 {
+// cost left after the relative motion is shared by (`face_work`) —, and [M1-D19] FLOOR_SHARE·Σ·T_floor/μ beside it; 0 in
+// vacuum and past the world's edge (no work there).
+fn heat_at(x: i32, y: i32) -> vec2<f32> {
     if (x < 0 || y < 0 || x >= i32(dims.width) || y >= i32(dims.height) || vacuum_at(x, y)) {
-        return 0.0;
+        return vec2<f32>(0.0);
     }
     let n = dims.cells;
     let cell = u32(y) * dims.width + u32(x);
@@ -438,8 +439,14 @@ fn heat_at(x: i32, y: i32) -> f32 {
     }
     let comp = composition(xs);
     let p0 = vec2<f32>(hydro[n + cell], hydro[2u * n + cell]);
-    return max(sigma * (eps_th_raw(sigma, p0, hydro[3u * n + cell], comp.y_e, xs[ID_N]) - eps_th_floor(comp.inv_mu)), 0.0);
+    let eps_floor = eps_th_floor(comp.inv_mu);
+    let a = max(sigma * (eps_th_raw(sigma, p0, hydro[3u * n + cell], comp.y_e, xs[ID_N]) - eps_floor), 0.0);
+    return vec2<f32>(a, FLOOR_SHARE * sigma * eps_floor);
 }
+
+// [M1-D19] The part of the heat its floor holds that a cell shares a cost by beside A (the twin's `FLOOR_SHARE`): at the
+// floor A is rounding alone, and by A two such cells shared the cost by noise.
+const FLOOR_SHARE: f32 = 0.01;
 
 // Gravity's source at one face over the step (the header comment), for the face's low cell (−x or −y) and its high cell
 // alike, so the two read the same numbers: `q` the face's mass flux along +x or +y, `sl`, `sh` the two cells' half-step Σ,
@@ -448,10 +455,12 @@ fn heat_at(x: i32, y: i32) -> f32 {
 // diffusive flux beyond the two momenta, when it is a cost, is paid first from the pair's relative motion on the axis, at
 // most half its kinetic energy ½Δu²/(1/Σ_l + 1/Σ_h), by the equal and opposite impulse that takes it (the smaller root,
 // in the form without cancellation); the rest of a cost is shared by the two cells' heat above their floors at the step's
-// start, `al`, `ah` (by mass when both are 0, §0.5 [M0-D286]), a gain by mass. [M0-D296] On a face `near` a held core a
+// start, `hl.x`, `hh.x`, each with its floor's part `.y` (by mass when all are 0, §0.5 [M0-D286], [M1-D19]), a gain by mass. [M0-D296] On a face `near` a held core a
 // cost's rest is shared by mass, each cell at most its heat plus its own claim ½Δt·p·d > 0, the overflow to the other,
 // what neither can pay by mass (§0.5 [M0-D296]).
-fn face_work(q: f32, sl: f32, sh: f32, pl: f32, ph: f32, d: f32, dt: f32, al: f32, ah: f32, near: bool) -> vec3<f32> {
+fn face_work(q: f32, sl: f32, sh: f32, pl: f32, ph: f32, d: f32, dt: f32, hl: vec2<f32>, hh: vec2<f32>, near: bool) -> vec3<f32> {
+    let al = hl.x;
+    let ah = hh.x;
     let a = max(sl, 0.0);
     let b = max(sh, 0.0);
     var w = 0.5;
@@ -494,8 +503,10 @@ fn face_work(q: f32, sl: f32, sh: f32, pl: f32, ph: f32, d: f32, dt: f32, al: f3
         rl = -pay;
         rh = pay - cost;
     } else {
-        if (rest < 0.0 && al + ah > 0.0) {
-            w = al / (al + ah);
+        let bl = al + hl.y;
+        let bh = ah + hh.y;
+        if (rest < 0.0 && bl + bh > 0.0) {
+            w = bl / (bl + bh);
         }
         rl = w * rest;
         rh = (1.0 - w) * rest;

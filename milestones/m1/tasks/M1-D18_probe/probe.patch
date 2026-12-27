@@ -1,0 +1,273 @@
+diff -ruN a/crates/sr-engine/src/headless.rs b/crates/sr-engine/src/headless.rs
+--- a/crates/sr-engine/src/headless.rs	2026-12-13 19:48:45.638167117 -0500
++++ b/crates/sr-engine/src/headless.rs	2026-12-24 23:29:16.025982360 -0500
+@@ -868,6 +868,10 @@
+ /// Runs the command; returns the process's exit code.
+ pub fn run(args: &[String]) -> i32 {
+     match parse_args(args) {
++        Ok(a) if std::env::var_os("SR_PROBE_HOOK").is_some() => {
++            let (mut tick, mut saved) = (|_: &Tick| {}, |_: u64, _: f64, _: &str| {});
++            execute(a, None, Some(Progress { every: 16, tick: &mut tick, checkpoint_every: None, saved: &mut saved }))
++        }
+         Ok(a) => execute(a, None, None),
+         Err(e) => {
+             say(&format!("SR-ERROR bad arguments: {e}"));
+@@ -1188,8 +1192,9 @@
+                "one_step": one_step, "watch": watch.snapshot(), "ledger": ledger.snapshot(),
+                "taken_back": exact(step.taken_back(&gpu.device, &gpu.queue))})
+     };
++    let mut probe = crate::probe::Rows::new();
+     while done < target && !until_met {
+-        let mut n = (target - done).min(if args.until.is_some() { FRAME } else { CHUNK });
++        let mut n = (target - done).min(std::env::var("SR_PROBE_CHUNK").ok().and_then(|v| v.parse().ok()).unwrap_or(if args.until.is_some() { FRAME } else { CHUNK }));
+         // The ledger's start: the first step alone, then the state after it is the ledger's zero.
+         if ledger.start().is_none() {
+             n = 1;
+@@ -1222,12 +1227,15 @@
+             n = n.min(plan.horizon(at));
+         }
+         let (frame_started, frame_sim, frame_unconverged) = (Instant::now(), sim, unconverged);
++        let probe_t = Instant::now();
+         step.run(&gpu.device, &gpu.queue, n as u32);
+         if let Err(e) = gpu.device.poll(wgpu::PollType::wait_indefinitely()) {
+             say(&format!("SR-ERROR GPU error after {done} steps: {e}"));
+             return EXIT_GPU;
+         }
++        crate::probe::add("A run", probe_t);
+         done += n;
++        let probe_t = Instant::now();
+         // Every step of the chunk that reached P5's ceiling (§0.5 [M0-TJ4] (6)); a chunk is never longer than the log.
+         for w in step.heat_warnings(&gpu.device, &gpu.queue) {
+             unconverged += 1;
+@@ -1236,21 +1244,25 @@
+         if let Some(c) = step.read_cost(&gpu.device, &gpu.queue) {
+             cost.add(&c);
+         }
+-        let dt = step.read_dt(&gpu.device, &gpu.queue);
++        crate::probe::add("B warnings", probe_t);
++        let dt = crate::probe::timed("C read_dt", || step.read_dt(&gpu.device, &gpu.queue));
+         if let Some(bad) = dt.non_finite {
+             say(&non_finite_line(bad.step, u64::from(bad.x), u64::from(bad.y), bad.channel));
+             return EXIT_NON_FINITE;
+         }
+         // The ledger: the booked terms since the last chunk, the summary of the state after it.
+-        let booked = take_booked(&gpu.device, &gpu.queue, &booking);
+-        let summary = step.summarise(&gpu.device, &gpu.queue);
++        let booked = crate::probe::timed("D booked", || take_booked(&gpu.device, &gpu.queue, &booking));
++        let summary = crate::probe::timed("E summarise", || step.summarise(&gpu.device, &gpu.queue));
++        let probe_t = Instant::now();
+         let at_step = At { step: first + done, sim_time: dt.sim_time };
+         if ledger.start().is_none() {
+             ledger.restart(&summary, at_step);
+         } else {
+             ledger.update(&summary, &booked, at_step);
+         }
+-        let fresh = watch.update(&summary, at_step);
++        crate::probe::add("F ledger", probe_t);
++        let fresh = crate::probe::timed("G watch", || watch.update(&summary, at_step));
++        probe.frame(at_step.step, n, watch.heaviest_stage().unwrap_or("none"), summary.size);
+         (sim, dt_next) = (dt.sim_time, f64::from(dt.dt_next));
+         let p5_ceiling = unconverged - frame_unconverged;
+         one_step = adaptive && one_step_next(p5_ceiling, watch.heaviest_raw_stage());
+diff -ruN a/crates/sr-engine/src/ledger.rs b/crates/sr-engine/src/ledger.rs
+--- a/crates/sr-engine/src/ledger.rs	2026-11-19 11:34:29.246358382 -0500
++++ b/crates/sr-engine/src/ledger.rs	2026-12-24 23:29:16.025582622 -0500
+@@ -397,7 +397,12 @@
+ /// summary, which clears them ([`Step::summarise`](crate::step::Step::summarise)). Blocks on the device (native and
+ /// headless only, §6.3).
+ pub fn take_booked(device: &wgpu::Device, queue: &wgpu::Queue, booking: &Booking) -> [f64; N_TERMS] {
+-    let totals = book_totals(booking.world(), &booking.readback(device, queue));
++    if let Ok(fix) = std::env::var("SR_PROBE_FIX") {
++        return crate::probe::timed("fix:booked", || take_needed(device, queue, booking, fix == "edits"));
++    }
++    let planes = booking.readback(device, queue);
++    let totals = crate::probe::timed("booked:sum", || book_totals(booking.world(), &planes));
++    crate::probe::timed("booked:free", || drop(planes));
+     let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("ledger.clear") });
+     for (g, group) in BOOK_GROUPS.iter().enumerate() {
+         if !TERMS[group.terms.start].accumulator {
+@@ -407,3 +412,49 @@
+     queue.submit([encoder.finish()]);
+     totals
+ }
++
++/// M1-D18's trial: only the groups the ledger reads and a pass of this run writes, summed straight from the mapped bytes in
++/// `book_totals`' order.
++fn take_needed(device: &wgpu::Device, queue: &wgpu::Queue, booking: &Booking, edits: bool) -> [f64; N_TERMS] {
++    use std::cell::RefCell;
++    thread_local! { static STAGING: RefCell<Option<wgpu::Buffer>> = const { RefCell::new(None) }; }
++    let tools = |name: &str| ["booking.tools_mass", "booking.tools_energy", "booking.edit_potential"].contains(&name);
++    let groups: Vec<usize> = (0..BOOK_GROUPS.len()).filter(|&g| !TERMS[BOOK_GROUPS[g].terms.start].accumulator && (edits || !tools(BOOK_GROUPS[g].name))).collect();
++    let bytes: u64 = groups.iter().map(|&g| booking.group(g).size()).sum();
++    let staging = STAGING.with(|s| s.borrow_mut().get_or_insert_with(|| device.create_buffer(&wgpu::BufferDescriptor {
++        label: Some("booking.needed"), size: bytes, usage: wgpu::BufferUsages::MAP_READ | wgpu::BufferUsages::COPY_DST, mapped_at_creation: false,
++    })).clone());
++    let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("booking.needed") });
++    let mut at = 0;
++    for &g in &groups {
++        let b = booking.group(g);
++        encoder.copy_buffer_to_buffer(b, 0, &staging, at, b.size());
++        encoder.clear_buffer(b, 0, None);
++        at += b.size();
++    }
++    let t = std::time::Instant::now();
++    queue.submit([encoder.finish()]);
++    staging.map_async(wgpu::MapMode::Read, .., |r| r.unwrap());
++    device.poll(wgpu::PollType::wait_indefinitely()).unwrap();
++    crate::probe::add("fix:wait", t);
++    let mut totals = [0f64; N_TERMS];
++    let t = std::time::Instant::now();
++    {
++        let view = staging.get_mapped_range(..).unwrap();
++        let mut base = 0;
++        for &g in &groups {
++            let group = &BOOK_GROUPS[g];
++            let (slots, rows) = (group.domain.slots(booking.world()), group.domain.rows(booking.world()));
++            for total in &mut totals[group.terms.clone()] {
++                let plane = &view[base * 4..(base + slots) * 4];
++                for row in &rows {
++                    *total += plane[row.start * 4..row.end * 4].as_chunks::<4>().0.iter().map(|b| f64::from(f32::from_le_bytes(*b))).sum::<f64>();
++                }
++                base += slots;
++            }
++        }
++    }
++    staging.unmap();
++    crate::probe::add("fix:sum", t);
++    totals
++}
+diff -ruN a/crates/sr-engine/src/lib.rs b/crates/sr-engine/src/lib.rs
+--- a/crates/sr-engine/src/lib.rs	2026-12-01 08:55:25.823316353 -0500
++++ b/crates/sr-engine/src/lib.rs	2026-12-24 23:23:16.605309079 -0500
+@@ -1,5 +1,6 @@
+ //! sr-engine — wgpu device, buffers, passes, the frame loop (m0_contrat.md §1.1, §3.1).
+ 
++pub mod probe;
+ pub mod bench;
+ pub mod calibrate;
+ pub mod dump;
+diff -ruN a/crates/sr-engine/src/probe.rs b/crates/sr-engine/src/probe.rs
+--- a/crates/sr-engine/src/probe.rs	1969-12-31 19:00:00.000000000 -0500
++++ b/crates/sr-engine/src/probe.rs	2026-12-24 23:23:16.594418513 -0500
+@@ -0,0 +1,59 @@
++//! M1-D18's timers, a scratch copy's only: wall time by name, one JSON line every `SR_PROBE_EVERY` steps into `SR_PROBE`.
++use std::collections::BTreeMap;
++use std::io::Write;
++use std::sync::Mutex;
++use std::time::Instant;
++
++static ACC: Mutex<BTreeMap<String, (f64, u64)>> = Mutex::new(BTreeMap::new());
++
++pub fn add(name: &str, from: Instant) {
++    let ms = from.elapsed().as_secs_f64() * 1e3;
++    let mut a = ACC.lock().unwrap();
++    let e = a.entry(name.to_string()).or_insert((0.0, 0));
++    e.0 += ms;
++    e.1 += 1;
++}
++
++pub fn timed<R>(name: &str, f: impl FnOnce() -> R) -> R {
++    let t = Instant::now();
++    let r = f();
++    add(name, t);
++    r
++}
++
++pub struct Rows {
++    file: Option<std::fs::File>,
++    every: u64,
++    steps: u64,
++    frames: u64,
++    ones: u64,
++    since: Instant,
++}
++
++impl Rows {
++    pub fn new() -> Rows {
++        let file = std::env::var("SR_PROBE").ok().map(|p| std::fs::File::create(p).unwrap());
++        let every = std::env::var("SR_PROBE_EVERY").ok().and_then(|v| v.parse().ok()).unwrap_or(500);
++        ACC.lock().unwrap().clear();
++        Rows { file, every, steps: 0, frames: 0, ones: 0, since: Instant::now() }
++    }
++
++    pub fn frame(&mut self, at: u64, n: u64, stage: &str, boxed: [u32; 2]) {
++        self.steps += n;
++        self.frames += 1;
++        self.ones += u64::from(n == 1);
++        if self.steps < self.every {
++            return;
++        }
++        let acc = std::mem::take(&mut *ACC.lock().unwrap());
++        let wall = self.since.elapsed().as_secs_f64() * 1e3;
++        if let Some(f) = self.file.as_mut() {
++            let ms: BTreeMap<_, _> = acc.iter().map(|(k, v)| (k.clone(), v.0)).collect();
++            let calls: BTreeMap<_, _> = acc.iter().map(|(k, v)| (k.clone(), v.1)).collect();
++            let row = serde_json::json!({"at": at, "steps": self.steps, "frames": self.frames, "one_step": self.ones, "wall_ms": wall,
++                "stage": stage, "box": boxed, "ms": ms, "calls": calls});
++            writeln!(f, "{row}").unwrap();
++        }
++        (self.steps, self.frames, self.ones, self.since) = (0, 0, 0, Instant::now());
++    }
++}
+diff -ruN a/crates/sr-engine/src/state.rs b/crates/sr-engine/src/state.rs
+--- a/crates/sr-engine/src/state.rs	2026-11-20 09:23:48.121798773 -0500
++++ b/crates/sr-engine/src/state.rs	2026-12-24 23:23:16.605498369 -0500
+@@ -398,6 +398,7 @@
+     label: &str,
+     buffers: impl Iterator<Item = &'a wgpu::Buffer> + Clone,
+ ) -> Vec<f32> {
++    let probe_t = std::time::Instant::now();
+     let staging = device.create_buffer(&wgpu::BufferDescriptor {
+         label: Some(label),
+         size: buffers.clone().map(|b| b.size()).sum(),
+@@ -417,11 +418,15 @@
+     });
+     device.poll(wgpu::PollType::wait_indefinitely()).unwrap_or_else(|e| panic!("{label}: device lost: {e}"));
+     rx.recv().expect("map callback dropped").unwrap_or_else(|e| panic!("{label}: map failed: {e}"));
++    crate::probe::add(&format!("read:{label}:wait"), probe_t);
++    let probe_t = std::time::Instant::now();
+     let values = {
+         let view = staging.get_mapped_range(..).expect("mapped for reading");
+         view.as_chunks::<4>().0.iter().map(|b| f32::from_le_bytes(*b)).collect()
+     };
+     staging.unmap();
++    drop(staging);
++    crate::probe::add(&format!("read:{label}:copy"), probe_t);
+     values
+ }
+ 
+diff -ruN a/crates/sr-engine/src/step/latch.rs b/crates/sr-engine/src/step/latch.rs
+--- a/crates/sr-engine/src/step/latch.rs	2026-12-22 20:06:49.179281443 -0500
++++ b/crates/sr-engine/src/step/latch.rs	2026-12-24 23:23:16.605700585 -0500
+@@ -329,6 +329,7 @@
+     /// tests, which run bare steps. The frame accumulators it summed are cleared in the same submission, so the next
+     /// summary holds what accrued after this one. Blocks on the device (native and headless only, §6.3).
+     pub fn summarise(&self, device: &wgpu::Device, queue: &wgpu::Queue) -> crate::summary::BlockSummary {
++        let probe_t = std::time::Instant::now();
+         let staging = device.create_buffer(&wgpu::BufferDescriptor {
+             label: Some("summary.snapshot"),
+             size: self.summary.bytes(),
+@@ -345,7 +346,8 @@
+         });
+         device.poll(wgpu::PollType::wait_indefinitely()).unwrap_or_else(|e| panic!("summary.snapshot: device lost: {e}"));
+         rx.recv().expect("map callback dropped").unwrap_or_else(|e| panic!("summary.snapshot: map failed: {e}"));
+-        let summary = Summary::decode(&staging.get_mapped_range(..).expect("mapped for reading"));
++        crate::probe::add("summary:wait", probe_t);
++        let summary = crate::probe::timed("summary:decode", || Summary::decode(&staging.get_mapped_range(..).expect("mapped for reading")));
+         staging.unmap();
+         summary
+     }
+@@ -516,9 +518,12 @@
+         let (mut left, mut held, mut submissions) = (steps, false, 0u32);
+         while left > 0 {
+             assert!(submissions < ceiling, "{steps} steps still {left} short after {submissions} submissions: P5's carry never ends");
++            let probe_t = std::time::Instant::now();
+             let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("step") });
+             self.encode_latched(&mut encoder, &FramePlan { steps: if held { 1 } else { left }, slow_down: false }, false);
+-            queue.submit([encoder.finish()]);
++            let done = encoder.finish();
++            crate::probe::add("run:encode", probe_t);
++            crate::probe::timed("run:submit", || queue.submit([done]));
+             submissions += 1;
+             let w: Vec<u32> = read_buffers(device, queue, "latch.run", [&self.latch.record, machine].into_iter()).iter().map(|v| v.to_bits()).collect();
+             let most = w[RECORD_WORDS + super::heat::MOST_BYTE as usize / 4];

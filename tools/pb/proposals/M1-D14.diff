@@ -1,0 +1,342 @@
+--- a/tools/pb/verify.py
++++ b/tools/pb/verify.py
+@@ -3824,7 +3824,7 @@
+     speaks: GO stands, NO-GO does not. Not keyed on the bytes: a copy that passed once stands until what a clean copy
+     runs or the copy rules change - a plant added, a `paths` entry or `expected` moved keep it. A clean arm of one
+     case, a record of another box, entry or rules says nothing - a scope red in a copy and GO on the tree reads every
+-    plant RED by the copy alone, so a red arm stands on a pass of the tree only beside this record."""
++    plant RED by the copy alone: a whole pass now has each copy compared in this record's place (`copy_lacks`, M1-D14)."""
+     entries = (entry,) if isinstance(entry, str) else tuple(entry)
+     for r in green_recs(logs):
+         e = (r.get("scopes") or {}).get(name) if r.get("mode") == "redarm" and r.get("box") == box else None
+@@ -3836,6 +3836,45 @@
+     return None
+ 
+ 
++def spared(proof, copied):
++    """The pass a campaign's clean copy is spared by, or None (M1-D14; the lead: « I dont want to re-run stuff we already
++    ran »): the whole scope GO on these bytes spares it with or without a copy record - `copy_lacks` compares every arm's
++    copy in its place; a pass of the plants' cases alone (`clean_proof`'s third) only beside a copy record, as before."""
++    return proof if proof and (copied or proof[2] is None) else None
++
++
++def raw_hash(path):
++    """A file's sha256 byte for byte (`file_sha256` reads CRLF as LF), or None when it cannot be read."""
++    with contextlib.suppress(OSError):
++        return hashlib.sha256(Path(path).read_bytes()).hexdigest()
++    return None
++
++
++def keyed_bytes(s, root, visible):
++    """{path: `raw_hash`} of the files the scope's pass is keyed on (`pass_files`), None for one absent from the tree. This
++    runner is not among them: it is the process that runs the arms, never read from a copy."""
++    return {} if visible is None else {p: raw_hash(Path(root) / p) for p in pass_files(s, root, visible)}
++
++
++def copy_lacks(copy, keyed):
++    """Why the pass does not speak for this fresh copy, before its plant is applied, or None (M1-D14): each file the pass
++    is keyed on (`keyed_bytes`, read when the campaign began) is in the copy byte for byte. A copy that lacks one would
++    read its plant RED by the copy alone. A file no key names - git-ignored, under no `paths` - is not seen here: a red
++    with no copy record beside it names its failing check instead (`failing_checks`)."""
++    bad = [f"{'lacks' if h is not None and not (Path(copy) / p).is_file() else 'holds other bytes of'} {p}"
++           for p, h in sorted(keyed.items()) if raw_hash(Path(copy) / p) != h]
++    return (f"its copy {', '.join(bad[:3])}{f' and {len(bad) - 3} more' if len(bad) > 3 else ''} - the pass is keyed on "
++            f"{'it' if len(bad) == 1 else 'them'}, so it does not stand for this copy") if bad else None
++
++
++FAILING_RE = re.compile(r"^(?:    (\w+(?:::\w+)+)|(?:FAIL|ERROR): (\S.*))$", re.M)
++
++
++def failing_checks(text):
++    """The checks an arm's log names as failed: libtest's `failures:` list, unittest's `FAIL: <test>` - [] when none is."""
++    return sorted({(a or b).strip() for a, b in FAILING_RE.findall(text)})
++
++
+ def green_why(name, logs, box, fp, suite, ad, tree=None):
+     """Why no pass stands for the scope on these bytes (census_green GM-2, GB-1's order) - the first that
+     holds: red, another adapter, another box, a path, a plant or the runner edited since, never run."""
+@@ -4086,10 +4125,12 @@
+     the record of passes has the scope GO, whole, on these bytes on this box and adapter (`clean_proof`: a run of
+     the real tree, any task's, or a red arm's clean arm; or, when every plant names a `case`, each of those cases GO
+     on its own), or `given` ((task, ts): the claim's own green run, not yet read back) stands for it - never for a
+-    scope marked `outside` (M1-D9: its clean copy runs at every campaign, as `--with-clean`) - and only
+-    beside the copy record (`copy_proof`, M1-D8): a clean arm GO in a copy under this copy key (`copy_key`: a plant
+-    added, `paths` or `expected` moved keep it) and these copy rules on this box. With none, one clean copy runs whatever the mode, and its record (`copy`) spares every later
+-    campaign; a clean copy NO-GO ends the campaign NO-GO, its plants not counted. `clean`: "auto" - the record when
++    scope marked `outside` (M1-D9: its clean copy runs at every campaign, as `--with-clean`). A whole pass needs no more
++    (M1-D14, `spared`): every arm's fresh copy is compared, byte for byte, with the files that pass is keyed on
++    (`copy_lacks`), one missing or different an ERROR naming it, so NO-GO - never a silent re-run. The cases' passes stand
++    only beside the copy record (`copy_proof`, M1-D8): a clean arm GO in a copy under this copy key (`copy_key`: a plant
++    added, `paths` or `expected` moved keep it) and these copy rules on this box. With no pass standing and no copy record,
++    one clean copy runs whatever the mode, and is recorded (`copy`); a clean copy NO-GO ends the campaign NO-GO, its plants not counted. `clean`: "auto" - the record when
+     one stands, else the clean arm (the sweep, the claim's plant check); "record" - the CLI's `--redarm <scope>`:
+     the plants only, and with a copy record but no pass nothing runs, NO-GO naming why (`green_why`) and the run to
+     make first; "fresh" - `--with-clean`: the clean arm and every plant whatever the record says. The tree itself is
+@@ -4133,6 +4174,7 @@
+     t0 = time.monotonic()
+     visible = visible_files(root, man, logs)
+     fp = fingerprint(man, name, root, visible, tool)       # the bytes, before
++    keyed = keyed_bytes(s, root, visible)                  # the same files, as every arm's copy must hold them (M1-D14)
+     suite = suite_hash(man, name, root, logs)
+     landing = scope_landing(man, name, root, logs, jobs, log=log, task=task, skip=skip)   # cause 4: every function plant, armed or not
+     landed_ = ({"landing": {"plants": landing["fresh"], "workers": landing["workers"], "seconds": landing["seconds"]}}
+@@ -4189,9 +4231,9 @@
+                           landed=landed, unlanded=sorted(bad))
+     ekey, rkey = copy_key(s), copy_rules(keep)                      # written under `copy_key`, read under `copy_keys`
+     marked, clean = outside(s), "fresh" if outside(s) else clean    # a marked scope: its clean copy at every campaign
+-    copied = None if clean == "fresh" else copy_proof(name, logs, box, copy_keys(s), rkey)   # no copy passed yet: one runs
+-    proof = None if not copied else (tuple(given[:2]) + (None,) if given else clean_proof(
+-        name, logs, box, fp, suite, ad, tree, cases=None if None in need else need))
++    copied = None if clean == "fresh" else copy_proof(name, logs, box, copy_keys(s), rkey)
++    proof = None if clean == "fresh" else spared(tuple(given[:2]) + (None,) if given else clean_proof(
++        name, logs, box, fp, suite, ad, tree, cases=None if None in need else need), copied)   # M1-D14: a whole pass is enough
+     if clean == "record" and copied and not proof:
+         each = "" if None in need else " (or each case its plants name: " + ", ".join(
+             f"python3 tools/pb/verify.py {name} --case {c} --task {task}" for c in sorted(need)) + ")"
+@@ -4250,6 +4292,9 @@
+ 
+     def arm_in(i, arm, label, copy):
+         scratch_copy(root, copy, include, keep)
++        lacks = copy_lacks(copy, keyed) if proof else None    # M1-D14: in place of a clean copy, no test run
++        if lacks:
++            return lacks, None
+         nar = narrow_of(arm)                                  # MV-32: a narrowed command's own clean - no plant
+         case, first = (nar[0] if nar else plant_case(arm)), None
+         args = nar[1] if nar else plant_args(arm)
+@@ -4294,6 +4339,8 @@
+                 texts[i] = part(i).read_text(encoding="utf-8", errors="replace")
+         return None, row
+ 
++    stood = (f"{len(keyed)} keyed file(s) compared in each arm's copy, no clean copy run"
++             + (f" · a copy passed for {copied[0]} {copied[1]}" if copied else " · no copy record"))
+     done, halt = {}, []                                      # halt: [the arm the campaign ended at] (N-12)
+     running, cut = set(), set()                              # the arms in flight; those the end stopped (cause 3)
+     price = campaign_price(logs, box, name, jobs, workers, any(a is None for _i, a in todo),   # before this campaign's own record
+@@ -4313,7 +4360,7 @@
+             if proof:
+                 fh.write(f"==== {stamp()} {name} · clean: proven by {proof[0]} {proof[1]} (fingerprint {(fp or '?')[:12]})"
+                          + (f" - its cases {', '.join(proof[2])}" if proof[2] else "")
+-                         + f" · a copy passed for {copied[0]} {copied[1]}\n")
++                         + f" · {stood}\n")
+             elif marked:
+                 fh.write(f"==== {stamp()} {name} · clean: {OUTSIDE_WHY} - its clean copy runs at every campaign\n")
+             elif clean != "fresh" and not copied:
+@@ -4339,7 +4386,7 @@
+         clean = "PROVEN"
+         lines.append(f"{name} · clean: proven by {proof[0]} {proof[1]} (fingerprint {(fp or '?')[:12]})"
+                      + (f" - its cases {', '.join(proof[2])}" if proof[2] else "")
+-                     + f" · a copy passed for {copied[0]} {copied[1]}")
++                     + f" · {stood}")
+     elif 0 in cut or 0 not in done:                         # cause 3: stopped (or never started) by the campaign's end
+         clean = "STOPPED"
+         lines.append(f"{name} · clean · stopped: the campaign ended at {stop}")
+@@ -4413,7 +4460,11 @@
+         elif honest:
+             red += 1
+             where[arm["id"]] = arm_failed(texts.get(i, ""), name, s, one, root, now["tests"] or {})
++            shown_ = failing_checks(texts.get(i, "")) if proof and not copied else []
+             lines.append(f"{name} · {label} · RED (proven: {'; '.join(row['reasons'])[:120]}){because}"
++                         + (f" · no copy record: its failing check must be the plant's own - "
++                            f"{', '.join(shown_[:3]) or 'read it in the log'}{' ...' if len(shown_) > 3 else ''}"
++                            if proof and not copied else "")
+                          + (f" · reach recorded, not declared: {', '.join(wrote[arm['id']][0][:3])}"
+                             f"{' ...' if len(wrote[arm['id']][0]) > 3 else ''}" if arm["id"] in wrote and bare_plant(arm)
+                             else ""))
+@@ -5819,9 +5870,9 @@
+     clean = "fresh" if outside(s) else clean
+     copied = None if clean == "fresh" else copy_proof(name, logs, box, copy_keys(s), copy_rules(tuple(man.get("scratch_keep") or ())))
+     need = {plant_case(a) for a in armed}
+-    proof = bool(copied) and (given or bool(clean_proof(
++    proof = clean != "fresh" and bool(spared(("given", "", None) if given else clean_proof(
+         name, logs, box, fingerprint(man, name, root, visible_files(root, man, logs)), suite_hash(man, name, root, logs),
+-        adapter_of(man), None if s.get("paths") else tree_id(root, man, logs), cases=None if None in need else need)))
++        adapter_of(man), None if s.get("paths") else tree_id(root, man, logs), cases=None if None in need else need), copied))
+     if clean == "record" and copied and not proof:
+         return dict(out, line=f"{name} · 0 arm(s) to run: no pass of the scope on these bytes stands for the clean copy",
+                     nogo=f"no pass of `{name}` on these bytes to stand for the clean copy - run it first: "
+@@ -9501,6 +9552,7 @@
+             # -- the red arm runs the plants only: its clean copy is the scope's own pass (M1-T36, from M1-D1)
+             # shard: joins F3 ·
+             first = "make it first: python3 tools/pb/verify.py zp --task ZR"
++            zrun("--redarm", "zp", "--with-clean", task="ZR0")               # a copy record: only then does no pass mean no arm
+             (zroot / "p/z.txt").write_text("z0\n", encoding="utf-8")
+             zforget = lambda: forget(zlogs / "loop_times.jsonl")          # noqa: E731 - a plant to arm: no proof stands
+             zforget()
+@@ -11180,7 +11232,7 @@
+             check("a manifest with no `args`, read as before: no narrowed clean, the clean and the plant alone",
+                   not r["failures"] and r["data"]["narrowed"] == {} and "clean (case" not in nlog
+                   and [x.split(" · ")[1] for x in r["lines"]] == ["clean", "plant whole (case w)"], r["lines"])
+-            # -- G3 · the copy record (M1-D8, the lead at M1-V6: « One clean copy, once »): a check's first red arm runs
++            # -- G3 · the copy record (M1-D8, the lead at M1-V6: « One clean copy, once »): a check with no pass runs
+             # shard: joins G2 · a faster
+             # one clean copy and records it; a later one the plants only, until the entry or the copy rules change
+             droot = tmp / "copyrec"
+@@ -11209,9 +11261,44 @@
+                   and rec1.get("copy") == {"entry": copy_key(dman["scopes"]["dc"]), "rules": copy_rules(), "case": None}
+                   and r2["data"]["clean"] == "PROVEN" and "a copy passed for D1 " in r2["lines"][0]
+                   and r2["data"]["red"] == 1 and not r2["failures"], (r1["lines"], rec1, r2["lines"]))
+-            rm = swap("copy_proof", lambda *_a, **_k: None, lambda: darm("dc", "D2m", record=False))
+-            plant_("a reader that never finds the copy record: red - the second campaign runs its clean copy again",
+-                   rm["data"]["clean"] == "GO" and darm("dc", "D2b", record=False)["data"]["clean"] == "PROVEN", rm["lines"])
++            # M1-D14: a whole pass on these bytes spares the clean copy with no copy record; each arm's copy is compared
++            bare = lambda task, m=None: swap("copy_proof", lambda *_a, **_k: None, lambda: darm("dc", task, m=m, record=False))   # noqa: E731
++            rm = bare("D2m")
++            check("a whole pass and no copy record: the plant only, its copy compared, its red asked for its failing check",
++                  rm["data"]["clean"] == "PROVEN" and rm["data"]["red"] == 1 and not rm["failures"]
++                  and "1 keyed file(s) compared in each arm's copy, no clean copy run · no copy record" in rm["lines"][0]
++                  and "its failing check must be the plant's own" in rm["lines"][1], rm["lines"])
++            ce = lambda: swap("copy_proof", lambda *_a, **_k: None, lambda: campaign_eta(     # noqa: E731
++                dman, "dc", droot, 2, "SELFBOX", droot / "logs", "record", all_plants=True))
++            ce1 = swap("fingerprint", lambda m, n, r, v, t_=None, was=None, real=fingerprint: real(m, n, r, v, t_ or dtool, was), ce)
++            check("... and --eta reads it the same: one arm, no clean copy", ce1["run"] == 1 and "the clean copy" not in ce1["line"],
++                  ce1["line"])
++            rm = swap("spared", lambda proof, copied: proof if copied else None, lambda: bare("D2o"))
++            plant_("the rule before M1-D14, a pass that counts beside a copy record alone: red - the clean copy runs again",
++                   rm["lines"][0] == "dc · clean · GO", rm["lines"])
++            check("the plants' cases green, not the whole scope: spared beside a copy record alone, as before M1-D14",
++                  spared(("T", "t", ["x"]), None) is None and spared(("T", "t", ["x"]), ("D1", "t")) == ("T", "t", ["x"])
++                  and spared(None, ("D1", "t")) is None)
++            real_sc = scratch_copy
++
++            def off_copy(edit):                          # a copy that is not the tree: `edit` on the one file the pass is keyed on
++                def go(src, dest, *a_, **k_):
++                    how_ = real_sc(src, dest, *a_, **k_)
++                    edit(Path(dest) / "ok.txt")
++                    return how_
++                return swap("scratch_copy", go, lambda: darm("dc", "D2x", record=False))
++            for nm, edit_, want in (("lacks a keyed file", lambda f: f.unlink(), "its copy lacks ok.txt"),
++                                    ("holds other bytes of one, a line end", lambda f: f.write_bytes(b"ok\r\n"),
++                                     "its copy holds other bytes of ok.txt")):
++                rm = off_copy(edit_)
++                plant_(f"a copy that {nm}: NO-GO naming it, no clean copy run in its place",
++                       any(want in f for f in rm["failures"]) and rm["data"]["red"] == 0 and rm["data"]["errors"] == 1
++                       and rm["data"]["clean"] == "PROVEN", (rm["failures"], rm["lines"]))
++            check("failing_checks: libtest's failures and unittest's, each once; none named reads none", failing_checks(
++                "failures:\n\nfailures:\n    age::a_b\n    age::a_b\n\nFAIL: test_x (m.T)\n") == ["age::a_b", "test_x (m.T)"]
++                and failing_checks("nothing\n    plain words\n") == [])
++            lone = lambda call: swap("clean_proof", lambda *_a, **_k: None, call)     # noqa: E731 - no pass stands: the copy record's
++            stood_ = lambda r: str(r["nogo"]).startswith("no pass of")                 # noqa: E731   own case - found, nothing runs
+             dn = qcopy(dman)
+             dn["scopes"]["dc"]["note"] = "a note is no new check"
+             check("... a note's wording is no new check: still the plants only", darm("dc", "D2n", m=dn, record=False)["data"]["clean"]
+@@ -11220,22 +11307,21 @@
+             de["scopes"]["dc"]["timeout_s"] = 77
+             plant_("the check's definition edited: the copy record of the entry before stands aside, one clean copy runs",
+                    darm("dc", "D2e", m=de, record=False)["lines"][0] == "dc · clean · GO")
+-            rm = swap("copy_rules", lambda keep=(): "0" * 16, lambda: darm("dc", "D2r", record=False))
+-            plant_("the copy rules changed: every copy record stands aside, one clean copy runs", rm["lines"][0] == "dc · clean · GO",
+-                   rm["lines"])
++            rm = swap("copy_rules", lambda keep=(): "0" * 16, lambda: lone(lambda: darm("dc", "D2r", record=False)))
++            plant_("the copy rules changed, no pass standing: every copy record stands aside, one clean copy runs",
++                   rm["lines"][0] == "dc · clean · GO" and stood_(lone(lambda: darm("dc", "D2q", record=False))), rm["lines"])
+             # cause 2 · the copy record keyed on what a clean copy runs: a plant added, `paths` or `expected` moved
+             # keep it; a command, a case or the copy rules changed lose it (the last is the plant above)
+             real_ck = copy_key
+ 
+-            def recut(edit, task, key=None):             # a campaign of the edited entry, its pass on these bytes first;
++            def recut(edit, task, key=None):             # a campaign of the edited entry, no pass on these bytes (M1-D14);
+                 dv, saved_v = json.loads(json.dumps(dman)), drecs.read_bytes()   # under `key`, the record it stands on is seeded by that key
+                 edit(dv["scopes"]["dc"])
+                 try:
+                     def go():
+                         if key:
+-                            darm("dc", task + "s")
+-                        run_scopes(dv, ["dc"], droot, task + "p", 1, box="SELFBOX", anchor=False, tool=dtool)
+-                        return darm("dc", task, m=dv, record=False)
++                            darm("dc", task + "s", how="fresh")   # a clean copy run and recorded
++                        return lone(lambda: darm("dc", task, m=dv, record=False))
+                     return swap("copy_key", key, go) if key else go()
+                 finally:
+                     drecs.write_bytes(saved_v)
+@@ -11244,9 +11330,8 @@
+                 sc["plants"] = sc["plants"] + [{"id": "bug2", "patch": "plants/ok.patch"}]
+                 sc["paths"], sc["expected"] = sc["paths"] + ["emit.py"], 1
+             rk = recut(grown, "D2k")
+-            check("the copy key (cause 2): a plant added, a path given and `expected` stated keep the copy record - the "
+-                  "plants only, both red", rk["data"]["clean"] == "PROVEN" and rk["data"]["red"] == 2 and not rk["failures"],
+-                  rk["lines"])
++            check("the copy key (cause 2): a plant added, a path given and `expected` stated keep the copy record - no "
++                  "clean copy runs, the scope's own pass asked for", stood_(rk), rk["lines"])
+             rm = recut(grown, "D2km", key=entry_key)
+             plant_("a copy record keyed on the whole entry (`entry_key`): a plant added loses it, one clean copy runs again",
+                    rm["lines"][0] == "dc · clean · GO", rm["lines"])
+@@ -11256,7 +11341,7 @@
+             rm = recut(lambda sc: sc.update(cmd=sc["cmd"] + " 0"), "D2cm",
+                        key=lambda s: real_ck({k: v for k, v in s.items() if k not in ("cmd", "case_cmd", "cases_cmd")}))
+             plant_("a copy key that drops the commands: a command changed reads the copy record of another check",
+-                   rm["data"]["clean"] == "PROVEN", rm["lines"])
++                   stood_(rm), rm["lines"])
+             ks = {"cmd": "c", "cases": ["x"], "case_cmd": "c {case}", "scratch_include": ["a"], "seed": ["b"], "cwd": ".",
+                   "timeout_s": 9, "plants": [{"id": "p"}], "paths": ["p"], "expected": 1, "note": "n", "arms_at_once": 1}
+             moved = [k for k in ks if k not in COPY_ASIDE + ("note", "arms_at_once")]
+@@ -11275,26 +11360,28 @@
+                    not keys_hold(lambda s: real_ck({k: v for k, v in s.items() if k != "scratch_include"})))
+             # F-1 of M1-V6: a scope GO on the tree and red in a copy - its no-op plant must never read RED
+             t0_ = run_scopes(dman, ["blind"], droot, "D3", 1, box="SELFBOX", anchor=False, tool=dtool)
+-            rm = swap("copy_proof", lambda *_a, **_k: ("MUTANT", "0"), lambda: darm("blind", "D4m", record=False))
+-            bl1, bl2 = darm("blind", "D4"), darm("blind", "D5", how="auto")      # D4's clean NO-GO voids D3's pass
+-            plant_("a reader that takes the tree's pass with no copy record: red - the no-op plant reads RED by the copy alone",
++            rm = swap("copy_lacks", lambda *_a, **_k: None, lambda: darm("blind", "D4m", record=False))
++            blc = darm("blind", "D4c", how="fresh", record=False)
++            bl1, bl2 = darm("blind", "D4"), darm("blind", "D5", how="auto")
++            plant_("an arm whose copy is not compared: red - the no-op plant reads RED by the copy alone",
+                    rm["data"]["red"] == 1 and not rm["failures"] and bl1["data"]["red"] == 0, rm["lines"])
++            check("... a fresh clean copy of it (--with-clean): NO-GO, the copy alone named red", blc["data"]["clean"] == "NO-GO"
++                  and blc["data"]["red"] == 0 and any("the copy alone is red" in f for f in blc["failures"]), blc["failures"])
+             bfp = fingerprint(dman, "blind", droot, visible_files(droot, dman, droot / "logs"), dtool)
+             bls, blf = loop_checks(dman, droot, "D6", 1, "SELFBOX", droot / "verify.json", block=None, changed=[],
+                                    mchanges={"blind": "changed"}, fresh={"blind": ("D3", "t", bfp)}, tool=dtool)
+             bsw = moved_sweep(dman, droot, "D6s", 1, box="SELFBOX", tool=dtool)
+             check("a scope GO on the tree and red in a copy: `--redarm`, the sweep's mode, the claim's plant check and the "
+-                  "sweep each end NO-GO on the clean copy, the no-op plant not counted - at the first campaign and the next",
+-                  not t0_["failures"] and all(b["data"]["red"] == 0 and b["data"]["clean"] == "NO-GO" and any(
+-                      f.startswith("clean:") for f in b["failures"]) for b in (bl1, bl2))
+-                  and any("the copy alone is red" in f for f in bl1["failures"])
+-                  and any(x.startswith("redarm blind: clean:") for x in blf) and not any("plant noop · RED" in x for x in bls)
++                  "sweep each end NO-GO on the file the copy lacks, the no-op plant not counted - at the first campaign and the next",
++                  not t0_["failures"] and all(b["data"]["red"] == 0 and b["data"]["errors"] == 1 and any(
++                      "its copy lacks data/x.txt" in f for f in b["failures"]) for b in (bl1, bl2))
++                  and any(x.startswith("redarm blind: ") and "lacks data/x.txt" in x for x in blf)
++                  and not any("plant noop · RED" in x for x in bls)
+                   and bool(bsw["failures"]) and "plants RED 0" in bsw["counts"],
+                   (t0_["failures"], bl1["failures"], bl2["failures"], blf, bsw["counts"]))
+             # the copy record keyed too wide: each planted record must leave the clean copy to run
+             dk = qcopy(dman)
+             dk["scopes"]["dk"] = dict(dman["scopes"]["dc"])
+-            run_scopes(dk, ["dk"], droot, "D7", 1, box="SELFBOX", anchor=False, tool=dtool)      # a pass of the tree to stand on
+             ek, saved_d = copy_key(dk["scopes"]["dk"]), drecs.read_bytes()
+ 
+             def wide(box_, ent, case_, rules_, clean_="GO"):
+@@ -11303,12 +11390,11 @@
+                         "dk": {"plants": {"bug": "RED"}, "verdict": "GO", "clean": clean_,
+                                "copy": {"entry": ent, "rules": rules_, "case": case_}}}}) + "\n")
+                 try:
+-                    return darm("dk", "D8w", m=dk, record=False)
++                    return lone(lambda: darm("dk", "D8w", m=dk, record=False))
+                 finally:
+                     drecs.write_bytes(saved_d)
+ 
+-            check("... a copy record keyed right stands: the plants only", wide("SELFBOX", ek, None, copy_rules())["data"]["clean"]
+-                  == "PROVEN")
++            check("... a copy record keyed right stands: no clean copy runs", stood_(wide("SELFBOX", ek, None, copy_rules())))
+             for nm, args_ in (("another box's", ("OTHERBOX", ek, None, copy_rules())),
+                               ("the entry's before an edit", ("SELFBOX", "0" * 16, None, copy_rules())),
+                               ("a `--case` clean arm's, read as the whole scope's", ("SELFBOX", ek, "x", copy_rules())),
+@@ -11321,7 +11407,7 @@
+             plant_("the newest copy NO-GO voids an older GO: the clean copy runs", r["lines"][0] == "dk · clean · GO", r["lines"])
+             old_k = entry_key(dk["scopes"]["dk"])          # a record written before cause 2: keyed on the whole entry
+             check("... a copy record written under the older key (`entry_key`, the entry as it reads now) reads as before: "
+-                  "the plants only", old_k != ek and wide("SELFBOX", old_k, None, copy_rules())["data"]["clean"] == "PROVEN")
++                  "no clean copy runs", old_k != ek and stood_(wide("SELFBOX", old_k, None, copy_rules())))
+             r = swap("copy_keys", lambda s: (copy_key(s),), lambda: wide("SELFBOX", old_k, None, copy_rules()))
+             plant_("a reader of the new key alone: a copy record written under the older key is lost, one clean copy runs again",
+                    r["lines"][0] == "dk · clean · GO", r["lines"])
+@@ -13561,7 +13647,7 @@
+                 n_, last_ = len(cy_rows(r_)), cy_rows(r_)[-1]
+                 rc2, out2 = cy_go(r_)
+                 bad = [w for w, ok_ in (
+-                    ("the edit voided nothing", "1 unit(s) to run" in before_ and "no pass of `game`" in before_),
++                    ("the edit voided nothing", "1 unit(s) to run" in before_ and "the clean copy + 2 plant(s)" in before_),
+                     ("the carry", rc_ == 0 and "carry: 1 pass(es) and 2 red arm(s) carried · 1 pass(es) not carried · 2 harness" in out_),
+                     ("the scope that grades the runner", "own · pass not carried: it grades tools/pb/verify.py" in out_),
+                     ("the pass", "eta: 0 unit(s) to run, 1 read" in run_ and "by Y-1, carried by Y-1" in run_),

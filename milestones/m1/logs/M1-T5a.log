@@ -1,0 +1,16 @@
+progress: still running web[preset] +5 · elapsed 30 s · ETA ~27 s — thin basis: as long again as the time so far for the 6 unit(s) running past their estimate
+progress: still running web[preset] +3 · elapsed 1 min · ETA ~57 s — thin basis: as long again as the time so far for the 4 unit(s) running past their estimate
+progress: still running web[preset] +3 · elapsed 2 min · ETA ~1 min — thin basis: as long again as the time so far for the 4 unit(s) running past their estimate
+progress: still running web[preset] +3 · elapsed 2 min · ETA ~2 min — thin basis: as long again as the time so far for the 4 unit(s) running past their estimate
+progress: still running web[preset] +3 · elapsed 3 min · ETA ~2 min — thin basis: as long again as the time so far for the 4 unit(s) running past their estimate
+progress: still running web[preset] +3 · elapsed 3 min · ETA ~3 min — thin basis: as long again as the time so far for the 4 unit(s) running past their estimate
+progress: still running web[ready] · elapsed 4 min · ETA ~3 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: scope web NO-GO 4 min wall · 1/1 scopes · elapsed 4 min · ETA ~0.00 s — basis: nothing to run on laserax-ai
+web       6/1/0        15 min  NO-GO
+logs: milestones/m1/logs/M1-T5a.<scope>.log · record: loop_times.jsonl · tree e2a000209bc8+eefdb3aaab4c
+anchor: 172 path×scope entries moved by this run
+anchor: 384 paths checked · 20333 skipped (4 classes) · 175 never checked · 11 stale · 0 unclassified · 0 owed · 570 covered of 20903 visible
+FAILED:
+  web: web[life-start]: 1 failed; web[life-start]: its own verdict NO-GO: life-start: srStage never read main_sequence in 120 s: step=262 time=4.115 fps=1 stage=collapsing ending=- · log milestones/m1/logs/M1-T5a.web.log
+verify: 6 passed, 1 failed, 0 skipped · 0/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 4 min · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 19.15->15.21
+=== NO-GO: web: web[life-start]: 1 failed; web[life-start]: its own verdict NO-GO: life-start: srStage never read main_sequence in 120 s: step=262 time=4.115 fps=1 stage=collapsing ending=- · log milestones/m1/logs/M1-T5a.web.log ===

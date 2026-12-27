@@ -1,0 +1,24 @@
+patching file crates/sr-engine/tests/gpu/age.rs
+Hunk #1 succeeded at 305 (offset 12 lines).
+   Compiling sr-physics v0.0.0 (/tmp/claude-1000/s/913634995266/scratchpad/arm-age-pause-cuts-visit/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/claude-1000/s/913634995266/scratchpad/arm-age-pause-cuts-visit/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 23.33s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test age::the_graders_refuse_a_falling_age_a_jump_and_a_clock_off_the_suns_life ... 
+thread 'age::the_graders_refuse_a_falling_age_a_jump_and_a_clock_off_the_suns_life' (3709312) panicked at crates/sr-engine/tests/gpu/age.rs:719:5:
+assertion `left == right` failed: a pause cut the visit, or its intervals joined it
+  left: [("main_sequence", 19), ("he_core", 12), ("main_sequence", 40)]
+ right: [("main_sequence", 59), ("he_core", 12)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    age::the_graders_refuse_a_falling_age_a_jump_and_a_clock_off_the_suns_life
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 621 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`

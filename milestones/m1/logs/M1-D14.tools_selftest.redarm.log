@@ -1,0 +1,184 @@
+==== 2026-12-24T15:06:58-05:00 tools_selftest · clean: proven by M1-D14 2026-12-24T15:05:55-05:00 (fingerprint b975482502d1) · 22 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-D13 2026-12-24T14:58:36-05:00
+==== 2026-12-24T15:05:57-05:00 tools_selftest · plant tools-selftest-scratch · a fresh scratch copy of the tree
+planted tools-selftest-scratch: tests/plants/tools-selftest-scratch.patch -> tools/pb/scratch_copy.sh
+== 2026-12-24T15:06:18-05:00 tools_selftest[scratch_copy] · task M1-D14 · box laserax-ai :: bash tools/pb/scratch_copy.sh --selftest
+-- tools_selftest[scratch_copy] · exit=1 · 2.70 s
+checks=53 · passed=49 · failed=4
+FAIL [repo] the copy holds exactly its list (git's set in a repository, the walk outside one)
+FAIL [repo] .venv and node_modules are symlinks to the source's; the source's own links stay links
+FAIL [plain] the copy holds exactly its list (git's set in a repository, the walk outside one)
+FAIL [plain] .venv and node_modules are symlinks to the source's; the source's own links stay links
+=== NO-GO: 4 check(s) failed ===
+
+==== 2026-12-24T15:05:57-05:00 tools_selftest · plant tools-selftest-arms-at-once · a fresh scratch copy of the tree
+planted tools-selftest-arms-at-once: tests/plants/tools-selftest-arms-at-once.patch -> tools/pb/verify.py
+== 2026-12-24T15:06:18-05:00 tools_selftest[verify] · task M1-D14 · box laserax-ai :: {python} tools/pb/verify.py selftest
+-- tools_selftest[verify] · exit=1 · 33.46 s
+progress: still running selftest: G2',G2-f,G3,G5,G5b +3 · elapsed 30 s · ETA ~14 s — thin basis: as long again as the time so far for the 2 unit(s) running past their estimate
+selftest: 31 jobs on 4 workers, the longest « G2',G2-f,G3,G5,G5b » 31 s
+FAILED:
+  --redarm: each arm's copy removed as its result is in - 3 arms on 1 worker, each saw its own copy alone, and the campaign's folder is gone after: (['arm0', 'arm1 arm2', 'arm1 arm2'], [])
+  arm_workers: a `free_ports` scope one arm at a time, `arms_at_once` too; `arms_at_once` caps the arms, read before `exclusive`, never above the jobs; a `box` serialises nothing (DEC-8); the rest up to the jobs
+  --redarm: an `exclusive` scope with `arms_at_once: 2` - its arms two at a time, each in its own copy, GO: (['exa · clean · GO', 'exa · plant p1 · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed) · re-armed: every plant (a fresh campaign)', 'exa · plant p2 · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed) · re-armed: every plant (a fresh campaign)'], [('go', 1798142786.237742, 1798142791.390034), ('nogo', 1798142791.432452, 1798142791.582715), ('nogo', 1798142791.43753, 1798142791.650518)])
+  PLANT N-12: the arm ends at the first plant that stays GREEN, naming it - the plants after it never armed; an arm that goes on past it: red: (['seq · clean · GO', 'seq · plant blind · GREEN (unfailable) · re-armed: every plant (a fresh campaign)', 'seq · plant s1 · stopped: the campaign ended at plant blind · re-armed: every plant (a fresh campaign)', 'seq · plant s2 · stopped: the campaign ended at plant blind · re-armed: every plant (a fresh campaign)'], ['plant blind: stayed GO - the scope cannot see this bug - the campaign ended here, 2 arm(s) stopped'], ['seq · clean · GO', 'seq · plant blind · GREEN (unfailable) · re-armed: every plant (a fresh campaign)', 'seq · plant s1 · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed) · re-armed: every plant (a fresh campaign)', 'seq · plant s2 · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed) · re-armed: every plant (a fresh campaign)'])
+selftest: checks=976 · failed=4 · plants=396/397 red
+=== NO-GO: 4 check(s) failed ===
+
+==== 2026-12-24T15:05:57-05:00 tools_selftest · plant tools-selftest-launch-records · a fresh scratch copy of the tree
+planted tools-selftest-launch-records: tests/plants/tools-selftest-launch-records.patch -> tools/pb/launch.py
+== 2026-12-24T15:06:17-05:00 tools_selftest[launch] · task M1-D14 · box laserax-ai :: {python} tools/pb/launch.py selftest
+-- tools_selftest[launch] · exit=1 · 5.46 s
+checks: 89, failures: 3
+FAIL 8 starts at once on one pid file, held at a barrier: each GO, every record kept, each the pid its own server wrote - RED: records missing ['p0', 'p1', 'p3', 'p4', 'p5', 'p6', 'p7']; all ended in 0.3 s
+FAIL 8 stops at once on one pid file: each GO, no record left, every server ended - RED: servers still alive [1251136, 1251133, 1251132, 1251138, 1251135, 1251131, 1251130]; all ended in 0.1 s
+FAIL SOURCE PLANT merge_as_last_read: its anchor once, the copy runs, and its checks go red
+SKIP a windowless sleeper whose soft taskkill is refused: Windows only - NOT RUN, owed on a Windows box
+SKIP the Windows arms of the stop grace (the time outside the signals) and of the bind probe (the 5 s deadline): Windows only - NOT RUN, owed on a Windows box
+=== NO-GO: 3 failure(s) ===
+
+==== 2026-12-24T15:05:57-05:00 tools_selftest · plant tools-selftest-sigint · a fresh scratch copy of the tree
+planted tools-selftest-sigint: tests/plants/tools-selftest-sigint.patch -> tools/pb/verify.py
+== 2026-12-24T15:06:17-05:00 tools_selftest[verify] · task M1-D14 · box laserax-ai :: {python} tools/pb/verify.py selftest
+-- tools_selftest[verify] · exit=1 · 33.32 s
+progress: still running selftest: G2',G2-f,G3,G5,G5b +3 · elapsed 30 s · ETA ~14 s — thin basis: as long again as the time so far for the 2 unit(s) running past their estimate
+selftest: 31 jobs on 4 workers, the longest « G2',G2-f,G3,G5,G5b » 32 s
+FAILED:
+  ... with no stop path in force (`sigint_default` alone): GO
+selftest: checks=976 · failed=1 · plants=397/397 red
+=== NO-GO: 1 check(s) failed ===
+
+==== 2026-12-24T15:05:57-05:00 tools_selftest · plant redarm-runs-clean · a fresh scratch copy of the tree
+planted redarm-runs-clean: tests/plants/tools-selftest-redarm-runs-clean.patch -> tools/pb/verify.py
+== 2026-12-24T15:06:18-05:00 tools_selftest[verify] · task M1-D14 · box laserax-ai :: {python} tools/pb/verify.py selftest
+-- tools_selftest[verify] · exit=1 · 34.88 s
+progress: still running selftest: G2',G2-f,G3,G5,G5b +3 · elapsed 30 s · ETA ~17 s — thin basis: as long again as the time so far for the 4 unit(s) running past their estimate
+selftest: 31 jobs on 4 workers, the longest « G2',G2-f,G3,G5,G5b » 32 s
+FAILED:
+  PLANT a clean proof that reads a marked scope's pass: the plants only, `clean: proven` - red: (['o/y.txt', 'o/y.txt'], 'p · clean · GO\nzop · plant oy-bad · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed) · re-armed: every plant (a fresh campaign)\nredarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope zop · 0.07 s · 2 arm(s) at a time · box SELFBOX · log logs/ZO13.zop.redarm.log\n=== GO ===\n')
+  --redarm <scope> with no pass on these bytes: no arm runs, NO-GO naming why and the run to make first: (0, ['p/y.txt', 'p/y.txt'], 'zp · clean · GO\nzp · plant y-bad · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed) · re-armed: every plant (a fresh campaign)\nredarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope zp · 0.07 s · 2 arm(s) at a time · box SELFBOX · log logs/ZR.zp.redarm.log\n=== GO ===\n')
+  --redarm <scope>: one arm, the plant, RED; its clean line names the pass it stands on: (0, ['p/y.txt', 'p/y.txt'], 'zp · clean · GO\nzp · plant y-bad · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed) · re-armed: every plant (a fresh campaign)\nredarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope zp · 0.07 s · 2 arm(s) at a time · box SELFBOX · log logs/ZR.zp.redarm.log\n=== GO ===\n')
+  ... a path edited since that pass: no arm, NO-GO `(a path, a plant or the runner edited since)`: zp · clean · GO
+zp · plant y-bad · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed) · re-armed: every plant (a fresh campaign)
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope zp · 0.07 s · 2 arm(s) at a time · box SELFBOX · log logs/ZR.zp.redarm.log
+=== GO ===
+
+  --with-clean: a fresh clean arm beside the plant, recorded; the next plants-only call stands on it: (['p/y.txt', 'p/y.txt'], ['p/y.txt', 'p/y.txt'], 'zp · clean · GO\nzp · plant y-bad · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed) · re-armed: every plant (a fresh campaign)\nredarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope zp · 0.08 s · 2 arm(s) at a time · box SELFBOX · log logs/ZR.zp.redarm.log\n=== GO ===\n')
+  ... another box's pass on these bytes: NO-GO `(another box)` (GM-2): zp · clean · GO
+zp · plant y-bad · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed) · re-armed: every plant (a fresh campaign)
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope zp · 0.07 s · 2 arm(s) at a time · box SELFBOX · log logs/ZR.zp.redarm.log
+=== GO ===
+
+  ... another adapter's pass on these bytes: NO-GO `(another adapter)` (GM-2, M1-V6 F-6): zp · clean · GO
+zp · plant y-bad · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed) · re-armed: every plant (a fresh campaign)
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope zp · 0.07 s · 2 arm(s) at a time · box SELFBOX · log logs/ZR.zp.redarm.log
+=== GO ===
+
+  ... a red on these bytes: NO-GO `(red)`: zp · clean · GO
+zp · plant y-bad · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed) · re-armed: every plant (a fresh campaign)
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope zp · 0.08 s · 2 arm(s) at a time · box SELFBOX · log logs/ZR.zp.redarm.log
+=== GO ===
+
+  audit: `--redarm zp` twice on the same bytes - the second starts no command, no clean arm (M1-T65: a plant red on these bytes is vouched, never armed twice): (['p/y.txt', 'p/y.txt'], ['p/y.txt', 'p/y.txt'], 'zp · clean · GO\nzp · plant y-bad · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed) · re-armed: every plant (a fresh campaign)\nredarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope zp · 0.07 s · 2 arm(s) at a time · box SELFBOX · log logs/ZU.zp.redarm.log\n=== GO ===\n')
+  carry: this runner and a `harness` script edited - the pass and both red arms (one through its own `cmd`) kept, nothing run, each naming its run; the scope that grades the runner not; a second carry writes nothing: the edit voided nothing | rm · jobs 8 · nothing started
+=== NO-GO: no pass of `game` on these bytes to stand for the clean copy - run it first: python3 tools/pb/verify.py game --task <ID> (or --with-clean) ===
+
+harness: run.py moved 39bd328b98f8 -> 2bc98e060fa1
+harness: tools/pb/verify.py moved 000000000000 -> e04343b6c287
+game · carried: pass of 2026-12-24T15:06:41-05:00 by Y-1 · 2 red arm(s)
+own · pass not carried: it grades tools/pb/verify.py
+passes: 1 stand on this tree - logs/Y-1.passes.json (the next harness edit's --from)
+carry: 1 pass(es) and 2 red arm(s) carried · 1 pass(es) not carried · 2 harness file(s) moved · nothing run · box SELFBOX
+=== GO ===
+
+game      read, not run: GO on these bytes at 2026-12-24T15:06:41-05:00 by Y-1, carried by Y-1
+eta: 0 unit(s) to run, 1 read and not run, ~0.00 s — basis: nothing to run on SELFBOX · mode scope · jobs 8 · nothing started
+=== GO ===
+
+game · 0 arm(s) to run · 2 plant(s) read and not run (each vouched by its red)
+eta: 0 unit(s) to run, 2 read and not run, ~0.00 s — basis: nothing to run on SELFBOX · mode redarm · jobs 8 · nothing started
+=== GO ===
+
+harness: run.py moved 39bd328b98f8 -> 2bc98e060fa1
+harness: tools/pb/verify.py moved 000000000000 -> e04343b6c287
+own · pass not carried: it grades tools/pb/verify.py
+passes: 1 stand on this tree - logs/Y-1.passes.json (the next harness edit's --from)
+carry: 0 pass(es) and 0 red arm(s) carried · 1 pass(es) not carried · 1 standing already · 2 harness file(s) moved · nothing run · box SELFBOX
+=== GO ===
+
+selftest: checks=976 · failed=10 · plants=396/397 red
+=== NO-GO: 10 check(s) failed ===
+
+==== 2026-12-24T15:05:57-05:00 tools_selftest · plant redarm-stale-record · a fresh scratch copy of the tree
+planted redarm-stale-record: tests/plants/tools-selftest-redarm-stale-record.patch -> tools/pb/verify.py
+== 2026-12-24T15:06:18-05:00 tools_selftest[verify] · task M1-D14 · box laserax-ai :: {python} tools/pb/verify.py selftest
+-- tools_selftest[verify] · exit=1 · 34.51 s
+progress: still running selftest: G2',G2-f,G3,G5,G5b +3 · elapsed 30 s · ETA ~16 s — thin basis: as long again as the time so far for the 3 unit(s) running past their estimate
+selftest: 31 jobs on 4 workers, the longest « G2',G2-f,G3,G5,G5b » 32 s
+FAILED:
+  --redarm <scope> with no pass on these bytes: no arm runs, NO-GO naming why and the run to make first: (0, ['p/y.txt'], ' ZR0 2026-12-24T15:06:23-05:00\nzp · plant y-bad · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed) · re-armed: (b) its red at ZR0 2026-12-24T15:06:23-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof\nredarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope zp · 0.05 s · 1 arm(s) at a time · box SELFBOX · log logs/ZR.zp.redarm.log\n=== GO ===\n')
+  ... a path edited since that pass: no arm, NO-GO `(a path, a plant or the runner edited since)`: heck(s) failed) · re-armed: (b) its red at ZR 2026-12-24T15:06:24-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope zp · 0.04 s · 1 arm(s) at a time · box SELFBOX · log logs/ZR.zp.redarm.log
+=== GO ===
+
+  ... another box's pass on these bytes: NO-GO `(another box)` (GM-2): heck(s) failed) · re-armed: (b) its red at ZR 2026-12-24T15:06:24-05:00 kept no reach (a record from before M1-T65, or bytes that moved) - no proof
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope zp · 0.05 s · 1 arm(s) at a time · box SELFBOX · log logs/ZR.zp.redarm.log
+=== GO ===
+
+  PLANT a plant check that does not read the claim's own pass: a clean arm on the same bytes: [('p/y.txt', 1798142784.643863, 1798142784.643927), ('p/y.txt', 1798142784.693409, 1798142784.693478)]
+  PLANT the clean proof: a red arm's clean GO proves on its own box, fingerprint, suite and adapter only; a record from before the suite field proves nothing (M1-T36)
+selftest: checks=976 · failed=5 · plants=395/397 red
+=== NO-GO: 5 check(s) failed ===
+
+==== 2026-12-24T15:05:57-05:00 tools_selftest · plant progress-step · a fresh scratch copy of the tree
+planted progress-step: tests/plants/tools-selftest-progress.patch -> tools/pb/verify.py
+== 2026-12-24T15:06:18-05:00 tools_selftest[verify] · task M1-D14 · box laserax-ai :: {python} tools/pb/verify.py selftest
+-- tools_selftest[verify] · exit=1 · 34.46 s
+progress: still running selftest: G2',G2-f,G3,G5,G5b +3 · elapsed 30 s · ETA ~17 s — thin basis: as long again as the time so far for the 4 unit(s) running past their estimate
+selftest: 31 jobs on 4 workers, the longest « G2',G2-f,G3,G5,G5b » 32 s
+FAILED:
+  live line, a terminal: one line overwritten in place - carriage returns, never a newline, the case running, done of total, an ETA: "TA ~2.00 s — basis: each unit's last re\r[4/3] ... · 4.00 s · ETA ~0.00 s — basis: nothing to run on\r                                                           \r""[1/3] x · 3.00 s · ETA ~7.00 s — basis: each unit's last re""[2/3] y · 4.00 s · ETA ~5.00 s — basis: each unit's last recorded seconds on SELFBOX"
+  the red arm on a terminal: one campaign line (`redarm ea: [done/2] ...`), the arms' own lines off: 'TA ~0.31 s — thin basis: last whole run \rredarm ea: [3/2] ... · 0.64 s · ETA ~0.00 s — basis: nothing to run on SELFBOX \r                                                                              \r'
+  the progress file holds the terminal's one line, rewritten at each unit's start and end, removed at the end: ('h: [1/2] x · 0.00 s · ETA ~0.00 s — thin basis: the time so far x the 2 unit(s) left (nothing has ended, none has a record)\n', 'h: [2/2] ... · 1.00 s · ETA ~1.00 s — thin basis: the mean of the 1 unit(s) done for 1 with no record\n')
+selftest: checks=976 · failed=3 · plants=397/397 red
+=== NO-GO: 3 check(s) failed ===
+
+==== 2026-12-24T15:05:57-05:00 tools_selftest · plant carry-moved · a fresh scratch copy of the tree
+planted carry-moved: tests/plants/tools-selftest-carry-moved.patch -> tools/pb/verify.py
+== 2026-12-24T15:06:18-05:00 tools_selftest[verify] · task M1-D14 · box laserax-ai :: {python} tools/pb/verify.py selftest
+-- tools_selftest[verify] · exit=1 · 33.62 s
+progress: still running selftest: G2',G2-f,G3,G5,G5b +3 · elapsed 30 s · ETA ~13 s — thin basis: as long again as the time so far for the 2 unit(s) running past their estimate
+selftest: 31 jobs on 4 workers, the longest « G2',G2-f,G3,G5,G5b » 31 s
+FAILED:
+  carry: a test file, the graded code or the manifest entry moved too - not carried, what moved named, the scope runs: t.py: s: run.py moved 39bd328b98f8 -> 2bc98e060fa1
+harness: t.py moved 9fd3e55b2bb7 -> 905492655e2b
+harness: tools/pb/verify.py moved 000000000000 -> 92fc18813e20
+game · carried: pass of 2026-12-24T15:06:39-05:00 by Y-1 · 2 red arm(s)
+own · pass not carried: it grades tools/pb/verify.py
+passes: 1 stand on this tree - logs/Y-1.passes.json (the next harness edit's --from)
+carry: 1 pass(es) and 2 red arm(s) carried · 1 pass(es) not carried · 3 harness file(s) moved · nothing run · box SELFBOX
+=== GO ===
+ | game.py: ved 39bd328b98f8 -> 2bc98e060fa1
+harness: tools/pb/verify.py moved 000000000000 -> 92fc18813e20
+game · pass not carried: it grades game.py
+own · pass not carried: it grades tools/pb/verify.py
+passes: 0 stand on this tree - logs/Y-1.passes.json (the next harness edit's --from)
+carry: 0 pass(es) and 0 red arm(s) carried · 2 pass(es) not carried · 3 harness file(s) moved · nothing run · box SELFBOX
+=== NO-GO: nothing carried: no pass or red arm stood under that harness on the bytes as they are ===
+
+selftest: checks=976 · failed=1 · plants=397/397 red
+=== NO-GO: 1 check(s) failed ===
+
+==== 2026-12-24T15:06:21-05:00 tools_selftest · plant copy-lacks · a fresh scratch copy of the tree
+planted copy-lacks: tests/plants/tools-selftest-copy-lacks.patch -> tools/pb/verify.py
+== 2026-12-24T15:06:23-05:00 tools_selftest[verify] · task M1-D14 · box laserax-ai :: {python} tools/pb/verify.py selftest
+-- tools_selftest[verify] · exit=1 · 34.55 s
+progress: still running selftest: G2',G2-f,G3,G5,G5b +3 · elapsed 30 s · ETA ~15 s — thin basis: as long again as the time so far for the 3 unit(s) running past their estimate
+selftest: 31 jobs on 4 workers, the longest « G2',G2-f,G3,G5,G5b » 33 s
+FAILED:
+  PLANT a copy that lacks a keyed file: NO-GO naming it, no clean copy run in its place: (['plant bug: the patch plants/ok.patch does not apply: ok.txt cannot be read (FileNotFoundError) - an error, not a red'], ["dc · clean: proven by D1 2026-12-24T15:06:47-05:00 (fingerprint cfb50bf0333e) · 1 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for D1 2026-12-24T15:06:47-05:00", 'dc · plant bug · ERROR (the patch plants/ok.patch does not apply: ok.txt cannot be read (FileNotFoundError)) · re-armed: every plant (a fresh campaign)'])
+  PLANT a copy that holds other bytes of one, a line end: NO-GO naming it, no clean copy run in its place: ([], ["dc · clean: proven by D1 2026-12-24T15:06:47-05:00 (fingerprint cfb50bf0333e) · 1 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for D1 2026-12-24T15:06:47-05:00", 'dc · plant bug · RED (proven: 1 failed; its own verdict NO-GO: 1 check(s) failed) · re-armed: every plant (a fresh campaign)'])
+  PLANT an arm whose copy is not compared: red - the no-op plant reads RED by the copy alone: ["blind · clean: proven by D3 2026-12-24T15:06:47-05:00 (fingerprint f446df775619) · 1 keyed file(s) compared in each arm's copy, no clean copy run · no copy record", "blind · plant noop · RED (proven: no `=== GO ===` / `=== NO-GO: ... ===` line (exit 1); 0 case(s) < expected 1 (the floor read from the last clean run, 20) · re-armed: every plant (a fresh campaign) · no copy record: its failing check must be the plant's own - read it in the log"]
+  a scope GO on the tree and red in a copy: `--redarm`, the sweep's mode, the claim's plant check and the sweep each end NO-GO on the file the copy lacks, the no-op plant not counted - at the first campaign and the next: ([], [], [], [], 'moved: 1 of 2 armed scopes, plants RED 1, GREEN 0, ERROR 0 · 0.04 s · box SELFBOX · 0 arms owed')
+selftest: checks=976 · failed=4 · plants=394/397 red
+=== NO-GO: 4 check(s) failed ===
+

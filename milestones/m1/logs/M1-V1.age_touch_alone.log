@@ -1,0 +1,22 @@
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test age::the_age_of_the_massive_star_never_falls_and_never_jumps_under_a_paint_and_an_erase ... graders graded on hand-made values
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+PB-PROGRESS age-touch step=3200 of=30163
+touch step=3200 t=20.59 stage=main_sequence banked=main_sequence id=1 M=9479.0 X_H,c=0.682 Σ_c=5.732 R=57.4 age=8.1247e5 yr
+PB-PROGRESS age-touch step=6400 of=30163
+touch step=6400 t=52.63 stage=main_sequence banked=main_sequence id=1 M=9104.8 X_H,c=0.534 Σ_c=7.671 R=52.7 age=3.4545e6 yr
+PB-PROGRESS age-touch step=9600 of=30163
+touch step=9600 t=87.73 stage=he_core banked=main_sequence id=1 M=11339.3 X_H,c=0.528 Σ_c=8.457 R=220.5 age=6.3947e6 yr
+PB-PROGRESS age-touch step=12800 of=30163
+touch step=12800 t=120.92 stage=he_core banked=main_sequence id=1 M=10216.9 X_H,c=0.345 Σ_c=12.984 R=187.6 age=9.0714e6 yr
+PB-PROGRESS age-touch step=16002 of=30163
+touch step=16002 t=150.44 stage=he_core banked=main_sequence id=1 M=7940.0 X_H,c=0.153 Σ_c=27.622 R=183.7 age=1.4030e7 yr
+PB-PROGRESS age-touch step=19202 of=30163
+touch step=19202 t=179.60 stage=o_burn banked=o_burn id=1 M=7483.6 X_H,c=0.031 Σ_c=70.590 R=324.0 age=1.5485e7 yr
+PB-PROGRESS age-touch step=22402 of=30163
+touch step=22402 t=203.74 stage=si_burn banked=main_sequence id=1 M=6109.8 X_H,c=0.001 Σ_c=180.266 R=366.5 age=1.5845e7 yr
+PB-PROGRESS age-touch step=25587 of=30163
+touch step=25587 t=223.12 stage=supernova banked=supernova id=1 M=4865.1 X_H,c=0.071 Σ_c=588.642 R=359.3 age=1.7142e7 yr

@@ -1,0 +1,16 @@
+15:16:49.600    Compiling sr-physics v0.0.0 (/tmp/claude-1000/s/243670795750/scratchpad/clean2/crates/sr-physics)
+15:16:50.806    Compiling sr-engine v0.0.0 (/tmp/claude-1000/s/243670795750/scratchpad/clean2/crates/sr-engine)
+15:17:05.270     Finished `release` profile [optimized] target(s) in 15.75s
+15:17:05.276      Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+15:17:05.306 
+15:17:05.307 running 1 test
+15:17:05.308 test endings::a_cloud_at_m_ign_over_1_25_fails_to_light ... ign_under sun cloud of 2109.039 sb (m_ign 2636.3, m_up 6252.3, m_bh 13715.2) — expected FailedStar then failed_star
+15:17:05.547 SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+15:17:12.892 ign_under the drop: step=17 M=2109.037 sb
+15:17:39.472 SR-HEADLESS DONE steps=2225 sim_time=31.179910 until=met
+15:17:39.534 ign_under the readout at the drop (M 2109.037): Some(Sure(FailedStar)); 2225 steps, exit 0, summary ending [{"age_years":2225893164.578054,"ending":"failed_star","id":1,"mass_sb":2100.1907378337346,"mass_suns":0.00293922575921751,"predicted_ending":["failed_star"],"stage":"failed_star","stages":[{"from_step":65,"sim_time":1.6480808276683092,"stage":"collapsing"},{"from_step":513,"sim_time":7.400078466162085,"stage":"failed_star"},{"from_step":641,"sim_time":9.3034132020548,"stage":"collapsing"},{"from_step":753,"sim_time":10.833768582902849,"stage":"failed_star"}]}]
+15:17:39.551 ok
+15:17:39.552 
+15:17:39.553 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 618 filtered out; finished in 34.24s
+15:17:39.554 
+15:17:39.614 exit 0

@@ -1,0 +1,7 @@
+progress: scope bench GO 6.28 s wall · 1/1 scopes · elapsed 7.64 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+bench     7/0/0        6.28 s  GO
+logs: milestones/m1/logs/M1-V1.<scope>.log · record: loop_times.jsonl · tree e2a000209bc8+1919d106809b
+anchor: 137 path×scope entries moved by this run
+anchor: 594 paths checked · 20421 skipped (4 classes) · 0 never checked · 0 stale · 0 unclassified · 0 owed · 594 covered of 21015 visible
+verify: 7 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 6.43 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 7.36->9.17
+=== GO ===

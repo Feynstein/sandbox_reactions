@@ -1,0 +1,17 @@
+--- a/crates/sr-app/src/ui/right.rs
++++ b/crates/sr-app/src/ui/right.rs
+@@ -303,6 +303,14 @@
+             self.young.get(&id).and_then(|y| y.name(shown(id))).or_else(|| self.stages.stage(id).and_then(|s| s.burning()))
+         };
+         self.ages.update(at.sim_time, wall, &objects, banked);
++        for o in &objects {
++            let st = self.stages.stage(o.id);
++            let v = if o.tau_dyn > 0.0 { o.radius / o.tau_dyn } else { 0.0 };
++            let name = self.young.get(&o.id).and_then(|y| y.name(shown(o.id))).or(shown(o.id)).unwrap_or(Stage::Cloud);
++            eprintln!("TRACE t={:.3} step={} id={} raw={} shown={} named={} age={:.4e} M={:.4e} R={:.2} vr/v={:.3} sup={:.3} dc={:.3} L={:.2e}",
++                at.sim_time, at.step, o.id, st.map_or("-", |s| s.raw.id()), st.and_then(|s| s.shown).map_or("-", |s| s.id()), name.id(),
++                self.ages.age(o.id).unwrap_or(0.0), o.mass, o.radius, o.v_r / v, 2.0 * (o.pressure + o.kinetic_t) / o.potential.abs(), o.d_c, o.luminosity);
++        }
+         self.last_wall = wall;
+         self.clocked.retain(|id, _| self.ages.age(*id).is_some());
+         for o in objects.iter().filter(|o| self.ages.age(o.id).is_some()) {

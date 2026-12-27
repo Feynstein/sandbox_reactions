@@ -337,11 +337,20 @@ mod endings;
 /// M0-T105 — touch any time (contract §5.2's G-TOUCH).
 mod touch;
 
+/// M1-TR1b — `touch`'s plant on a short window (a plant's own `cmd`); `touch::` does not match it.
+mod touch_window;
+
 /// M0-T106 — conservation over whole lives (contract §5.1's G-CONS).
 mod conservation;
 
+/// M1-TR1a — `conservation`'s plants on short windows (a plant's own `cmd`); `conservation::` does not match it.
+mod conservation_window;
+
 /// M0-T107 — the age clock over a touched life (contract §5.4's G-AGE).
 mod age;
+
+/// M1-TR1a — `age`'s plants on short windows (a plant's own `cmd`); `age::` does not match it.
+mod age_window;
 
 /// M0-T98b — the clocks' order (contract §5.2's G-SQUEEZE; K1–K3).
 mod squeeze;

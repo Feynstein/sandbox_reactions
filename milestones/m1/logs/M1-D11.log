@@ -1,0 +1,21 @@
+   Compiling sr-physics v0.0.0 (/tmp/claude-1000/s/698326261775/scratchpad/m1d11/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/claude-1000/s/698326261775/scratchpad/m1d11/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 12.91s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test age_window::the_age_never_falls_over_the_touched_lifes_first_8000_steps ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+PB-PROGRESS age-touch-window step=3200 of=?
+touch-window step=3200 t=20.59 stage=main_sequence banked=main_sequence id=1 M=9479.0 X_H,c=0.682 Σ_c=5.734 R=57.5 age=8.1317e5 yr
+PB-PROGRESS age-touch-window step=6400 of=?
+touch-window step=6400 t=52.63 stage=main_sequence banked=main_sequence id=1 M=9104.5 X_H,c=0.534 Σ_c=7.671 R=52.6 age=3.4551e6 yr
+SR-HEADLESS DONE steps=8000 sim_time=69.746790 until=unmet
+touch: the age never fell over 8000 steps, the paint landed
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 617 filtered out; finished in 774.27s
+
+
+real	13m7.278s
+user	5m9.985s
+sys	6m33.529s

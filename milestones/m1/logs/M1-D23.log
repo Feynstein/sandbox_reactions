@@ -1,0 +1,23 @@
+== 2026-12-25T03:38:47-05:00 M1-D23 replay: cloud of 1.25 x m_up_sb to core collapse, RTX 5090, linux-pc, box load 64.70
+SR-ERROR bad arguments: give --steps N or --until <condition>, one of the two
+Command exited with non-zero status 4
+wall 0.00 s
+rc=4
+== 2026-12-25T03:38:58-05:00 again, --until alone, load 75.31
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+Command exited with non-zero status 124
+wall 595.15 s
+rc=124
+== 2026-12-25T03:54:48-05:00 second window, from step 21000, load 91.75
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=26144 sim_time=233.045409 until=met
+wall 221.02 s
+rc=0
+band 5627 (6.10 Suns) .. 6878 (9.19 Suns), m_ch 3216
+build/m1-d23/up_over2/dumps/*.observers.json
+   22000 o_burn 6452 8.37 close WD/SN core 2799
+   23000 si_burn 6127 7.59 close WD/SN core 2563
+   24000 si_burn 5752 6.45 close WD/SN core 2900
+   25000 iron_core 5363 5.39 WD core 3140
+   26000 iron_core 5014 4.53 WD core 3453
+   26144 core_collapse 4969 4.42 WD core 3468

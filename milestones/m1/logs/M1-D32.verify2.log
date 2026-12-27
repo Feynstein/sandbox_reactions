@@ -1,0 +1,35 @@
+2026-12-26T12:29:07-05:00 Verify 1 and 2's life, final age.rs: SR_AGE_DUMP=build/m1-d32 bash tests/gpu.sh age physics the_age_of_the_massive
+    Finished `release` profile [optimized] target(s) in 0.07s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test age::the_age_of_the_massive_star_never_falls_and_never_jumps_under_a_paint_and_an_erase ... graders graded on hand-made values
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+PB-PROGRESS age-touch step=3200 of=30163
+touch step=3200 t=20.59 stage=main_sequence banked=main_sequence id=1 M=9479.0 X_H,c=0.682 Σ_c=5.732 R=57.4 age=8.1247e5 yr
+PB-PROGRESS age-touch step=6400 of=30163
+touch step=6400 t=52.63 stage=main_sequence banked=main_sequence id=1 M=9104.8 X_H,c=0.534 Σ_c=7.671 R=52.7 age=3.4545e6 yr
+PB-PROGRESS age-touch step=9600 of=30163
+touch step=9600 t=87.73 stage=he_core banked=main_sequence id=1 M=11339.3 X_H,c=0.528 Σ_c=8.457 R=220.5 age=6.3947e6 yr
+PB-PROGRESS age-touch step=12800 of=30163
+touch step=12800 t=120.92 stage=he_core banked=main_sequence id=1 M=10216.9 X_H,c=0.345 Σ_c=12.984 R=187.6 age=9.0714e6 yr
+PB-PROGRESS age-touch step=16002 of=30163
+touch step=16002 t=150.44 stage=he_core banked=main_sequence id=1 M=7940.0 X_H,c=0.153 Σ_c=27.622 R=183.7 age=1.4030e7 yr
+PB-PROGRESS age-touch step=19202 of=30163
+touch step=19202 t=179.60 stage=o_burn banked=o_burn id=1 M=7483.6 X_H,c=0.031 Σ_c=70.590 R=324.0 age=1.5485e7 yr
+PB-PROGRESS age-touch step=22402 of=30163
+touch step=22402 t=203.74 stage=si_burn banked=main_sequence id=1 M=6109.8 X_H,c=0.001 Σ_c=180.266 R=366.5 age=1.5845e7 yr
+PB-PROGRESS age-touch step=25587 of=30163
+touch step=25587 t=223.12 stage=supernova banked=supernova id=1 M=4865.1 X_H,c=0.071 Σ_c=588.642 R=359.3 age=1.7142e7 yr
+PB-PROGRESS age-touch step=28787 of=30163
+touch step=28787 t=239.65 stage=neutron_star banked=neutron_star id=1 M=3562.4 X_H,c=0.018 Σ_c=785.201 R=2.0 age=3.4702e8 yr
+SR-HEADLESS DONE steps=30163 sim_time=246.365749 until=met
+touch: 30163 steps, exit 0, 1886 ticks with an age, summary objects [{"age_years":1018619445.4053404,"at_x_h":{"luminosity":106380.72424247576,"radius":195.32587776678983,"sim_time":120.11316132172942,"t_c":94.26195526123048,"x_h_c":0.35},"ending":"neutron_star","id":1,"mass_sb":3572.58779668808,"mass_suns":1.8881260570263183,"predicted_ending":["white_dwarf"],"stage":"neutron_star","stages":[{"from_step":3,"sim_time":0.04056953825056553,"stage":"protostar"},{"from_step":671,"sim_time":3.95591132203117,"stage":"main_sequence"},{"from_step":7130,"sim_time":60.07549088774249,"stage":"he_core"},{"from_step":19074,"sim_time":178.53788709826767,"stage":"o_burn"},{"from_step":21106,"sim_time":194.4703884245828,"stage":"si_burn"},{"from_step":22722,"sim_time":205.8907078579068,"stage":"he_shell"},{"from_step":24914,"sim_time":219.4659467744641,"stage":"core_collapse"},{"from_step":24915,"sim_time":219.47159005748108,"stage":"supernova"},{"from_step":28131,"sim_time":236.35097834840417,"stage":"neutron_star"}]}]
+touch: the edits: Ok((0.09198421239852905, 0.22031762450762998))
+touch: the paint raised X_H,c by 0.092; the erase took 22.0 % of the mass
+touch: each stage's share of the age: protostar: 1.058e4 yr = 0.00 % (worst 1.1 × its visit's median, 1.1 × the stage's); main_sequence (shown he_core, si_burn, he_shell): 1.255e7 yr = 1.23 % (worst 23.5 × its visit's median, 4.9 × the stage's, 77 increments on the burn clock skipped over steps 7120–22194, 16 of them over 10 ×, 10.05 × at step 22210 no jump: 0.063 % of the age); he_core: 3.300e6 yr = 0.32 % (worst 3.1 × its visit's median, 35.1 × the stage's, 210 increments on the burn clock skipped over steps 7136–19074, 0 of them over 10 ×); o_burn: 2.228e0 yr = 0.00 % (worst 1.2 × its visit's median, 1.2 × the stage's, 127 increments on the burn clock skipped over steps 19074–21106, 0 of them over 10 ×); si_burn: 4.717e-2 yr = 0.00 % (worst 1.1 × its visit's median, 1.1 × the stage's, 52 increments on the burn clock skipped over steps 21106–21938, 0 of them over 10 ×); he_shell: 1.277e6 yr = 0.13 % (worst 1.0 × its visit's median, 1.0 × the stage's); core_collapse: 0.000e0 yr = 0.00 % (worst 0.0 × its visit's median, 0.0 × the stage's); supernova: 0.000e0 yr = 0.00 % (worst 0.0 × its visit's median, 0.0 × the stage's); neutron_star: 1.001e9 yr = 98.32 % (worst 0.0 × its visit's median, 1.0 × the stage's)
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 621 filtered out; finished in 889.27s
+
+2026-12-26T12:43:57-05:00

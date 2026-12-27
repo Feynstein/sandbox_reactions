@@ -1,0 +1,11 @@
+--- a/crates/sr-engine/tests/gpu/age.rs
++++ b/crates/sr-engine/tests/gpu/age.rs
+@@ -293,7 +293,7 @@
+         let entry = stages.entry(a.banked.clone()).or_default();
+         entry.gained += b.age - a.age;
+         // Any age added ends every other stage's visit; an interval that adds none is a pause to them.
+-        if b.age > a.age {
++        if b.age >= a.age {
+             open.retain(|stage, _| *stage == a.banked);
+         }
+         let dt = b.sim_time - a.sim_time;

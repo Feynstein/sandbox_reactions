@@ -1,0 +1,64 @@
+=== GO ===
+patching file crates/sr-engine/src/scene.rs
+preset-wide: built in 27 s
+=== GO ===
+patching file assets/physics.json
+patching file assets/calibration.json
+q-h-tiny: built in 28 s
+=== GO ===
+patching file crates/sr-physics/src/observe/ending.rs
+Hunk #1 succeeded at 156 (offset 40 lines).
+fate-swap: built in 17 s
+=== GO ===
+patching file crates/sr-physics/src/observe/stages.rs
+stage-hold-one: built in 12 s
+=== GO ===
+patching file crates/sr-physics/src/observe/stages.rs
+stage-hold-long: built in 12 s
+=== GO ===
+patching file crates/sr-engine/shaders/edit.wgsl
+edit-ignored: built in 13 s
+== 2026-12-24T16:03:08Z six planted binaries + clean window, side by side on the RTX 5090 with another project's red-arm running
+--- preset-wide
+thread 'fit::the_giant_life_keeps_its_bound_gas_16_cells_from_the_edge' (2941258) panicked at crates/sr-engine/tests/gpu/fit.rs:254:17:
+cut: bound gas at Σ ≥ 1e-2 14.5 cells from an edge (≤ 16): step=3601 t=20.30 mass=18636.0 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 0.5/0.5/14.5/91.5; densest in the band 1.777e-2 at cell (301, 15)
+giant: 3601 steps, exit -1, 36 checkpoints
+giant: closest bound gas over 36 checkpoints, steps 113 → 3601: Σ≥1e-4 0.5 cells (step 2209, t 11.5); Σ≥1e-3 0.5 cells (step 2209, t 11.5); Σ≥1e-2 14.5 cells (step 3601, t 20.3); Σ≥1e-1 70.5 cells (step 2705, t 14.4) (calibration physics_hash 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2
+thread 'fit::the_giant_life_keeps_its_bound_gas_16_cells_from_the_edge' (2941258) panicked at crates/sr-engine/tests/gpu/fit.rs:314:5:
+giant: G-FIT broke: Some("cut: bound gas at Σ ≥ 1e-2 14.5 cells from an edge (≤ 16): step=3601 t=20.30 mass=18636.0 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 0.5/0.5/14.5/91.5; densest in the band 1.777e-2 at cell (301, 15)")
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 175.69s
+cut: bound gas at Σ ≥ 1e-2 14.5 cells from an edge (≤ 16): step=3601 t=20.30 mass=18636.0 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 0.5/0.5/14.5/91.5; densest in the band 1.777e-2 at cell (301, 15)
+giant: G-FIT broke: Some("cut: bound gas at Σ ≥ 1e-2 14.5 cells from an edge (≤ 16): step=3601 t=20.30 mass=18636.0 sinks=0 nearest bound gas (cells) at Σ≥1e-4/1e-3/1e-2/1e-1: 0.5/0.5/14.5/91.5; densest in the band 1.777e-2 at cell (301, 15)")
+--- q-h-tiny
+thread 'squeeze::the_sun_like_main_sequence_keeps_tau_kh_over_tau_dyn_at_ten' (2941261) panicked at crates/sr-engine/tests/gpu/squeeze.rs:271:13:
+cut: failed_star shown at step 545 (t 7.16) before any main_sequence
+thread 'squeeze::the_sun_like_main_sequence_keeps_tau_kh_over_tau_dyn_at_ten' (2941261) panicked at crates/sr-engine/tests/gpu/squeeze.rs:341:5:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 32.95s
+cut: failed_star shown at step 545 (t 7.16) before any main_sequence
+sun: the run was cut: Some("cut: failed_star shown at step 545 (t 7.16) before any main_sequence")
+--- fate-swap
+thread 'endings::the_massive_preset_ends_a_supernova_then_a_neutron_star_as_predicted' (2941267) panicked at crates/sr-engine/tests/gpu/endings.rs:161:9:
+massive: the prediction at the drop is Some(Sure(BlackHole)), not the sure Supernova
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 737.48s
+massive: the prediction at the drop is Some(Sure(BlackHole)), not the sure Supernova
+--- stage-hold-one
+thread 'stages::the_giant_preset_shows_its_stages_down_to_black_hole' (2941268) panicked at crates/sr-engine/tests/gpu/stages.rs:203:5:
+giant: displayed (step, stage) without 3 identical raw results behind it: [(753, "main_sequence"), (1137, "he_core"), (6961, "o_burn"), (7425, "si_burn"), (8322, "black_hole")]; shown [("protostar", 17), ("main_sequence", 753), ("he_core", 1137), ("o_burn", 6961), ("si_burn", 7425), ("core_collapse"
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 337.71s
+giant: displayed (step, stage) without 3 identical raw results behind it: [(753, "main_sequence"), (1137, "he_core"), (6961, "o_burn"), (7425, "si_burn"), (8322, "black_hole")]; shown [("protostar", 17), ("main_sequence", 753), ("he_core", 1137), ("o_burn", 6961), ("si_burn", 7425), ("core_collapse"
+--- stage-hold-long
+thread 'stages::the_giant_preset_shows_its_stages_down_to_black_hole' (2941257) panicked at crates/sr-engine/tests/gpu/stages.rs:206:9:
+giant: protostar is missing, or comes before the stages ahead of it (searched from displayed #0); the run ended at step 8946 (exit 0); displayed stages with the step each first showed at: [("main_sequence", 2097), ("core_collapse", 8273), ("supernova", 8274), ("black_hole", 8946)]
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 369.26s
+giant: protostar is missing, or comes before the stages ahead of it (searched from displayed #0); the run ended at step 8946 (exit 0); displayed stages with the step each first showed at: [("main_sequence", 2097), ("core_collapse", 8273), ("supernova", 8274), ("black_hole", 8946)]
+--- edit-ignored
+erase the drop: step=16 M=9643.925 sb
+thread 'touch_window::the_erase_lands_in_the_massives_first_9000_steps' (2941259) panicked at crates/sr-engine/tests/gpu/touch.rs:467:5:
+erase: no edit ever landed: the mass never jumped in 8997 steps (X_H,c 0.386 at the last frame; the edits wait for 0.5)
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 908.01s
+erase: no edit ever landed: the mass never jumped in 8997 steps (X_H,c 0.386 at the last frame; the edits wait for 0.5)
+--- clean
+erase the drop: step=16 M=9643.925 sb
+erase an edit landed: step=7056 M 9117.829 -> 8332.504 sb, x_h_c 0.500
+erase after the edit: step=7125 M=2983.409 sb, stage main_sequence
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 618 filtered out; finished in 915.44s

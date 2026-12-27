@@ -3,7 +3,8 @@
 // prepended (group 1, `summary_cells` only). Two dispatches, each one invocation per block and none past the box's blocks,
 // so the eight storage buffers a stage may bind (§6.2.2) hold each: `summary_cells` sums the state's fields and finds the
 // max-Σ cell, `summary_book` sums the frame accumulators (state.rs's booking.heat, booking.reactions,
-// booking.neutrino_heating) and marks the sinks inside. Each invocation reads its 16 cells in row-major order and adds them
+// booking.neutrino_heating), marks the sinks inside and sums the net heat outflow through the block's sides from side.flux
+// ([M1-D25], `outflow`). Each invocation reads its 16 cells in row-major order and adds them
 // in f32 in that order — no atomic, no other invocation's words: the same state gives the same bits (§1.3.4). The summary
 // feeds observers only; nothing here writes the state.
 //
@@ -32,10 +33,10 @@ struct ActiveBox {
 }
 
 // summary.rs: whether `phi` is the step's φ (0: a placeholder, φ read as 0; 1: φⁿ; 2: φⁿ and `field`'s plane 7, φ_mid, so
-// W reads φⁿ⁺¹ = 2φ_mid − φⁿ).
+// W reads φⁿ⁺¹ = 2φ_mid − φⁿ); whether `flux` is P5's F (0: a placeholder, the outflow 0).
 struct SummaryParams {
     has_phi: u32,
-    _pad0: u32,
+    has_flux: u32,
     _pad1: u32,
     _pad2: u32,
 }
@@ -58,6 +59,8 @@ struct SummaryParams {
 @group(0) @binding(11) var<storage, read> sinks: array<u32>;
 // P2's field (step/grav.rs `FIELD_PLANES`): plane 7 is φ_mid, the half step's potential; read when `has_phi` is 2.
 @group(0) @binding(12) var<storage, read> field: array<f32>;
+// side.flux (state.rs SideFields): F_x, then F_y, cell-centred. It holds F at a step's end alone: P4 writes its push over it.
+@group(0) @binding(13) var<storage, read> flux: array<f32>;
 
 const BLOCK: u32 = 4u;
 const FIELDS: u32 = 48u;
@@ -85,6 +88,7 @@ const F_NU_LOST: u32 = 42u;
 const F_NU_DEPOSITED: u32 = 43u;
 const F_UNBOUND: u32 = 44u;
 const F_SINKS: u32 = 45u;
+const F_OUTFLOW: u32 = 46u;
 const NUCLEAR_GROUPS: u32 = 7u;
 const SINK_WORDS: u32 = 8u;
 const SINKS_FROM: u32 = 8u;
@@ -223,6 +227,31 @@ fn summary_cells(@builtin(global_invocation_id) gid: vec3<u32>) {
     put(base, F_COLD_RATIO, ratio);
 }
 
+// The net heat flowing out through the block's four sides (m1_contrat.md §1.8): F's outward component on each of a side's
+// four faces, the mean of the two cells on the face, so the side two blocks share cancels in their sum. A side on the box's
+// edge has no cell beyond it that this step wrote: its own cell's F stands alone.
+fn outflow(gid: vec3<u32>) -> f32 {
+    if (params.has_flux == 0u) {
+        return 0.0;
+    }
+    let w = dims.width;
+    let corner = (abox.y0 + gid.y * BLOCK) * w + abox.x0 + gid.x * BLOCK;
+    let to_left = select(1u, 0u, gid.x == 0u);
+    let to_right = select(1u, 0u, (gid.x + 1u) * BLOCK >= abox.w);
+    let to_top = select(w, 0u, gid.y == 0u);
+    let to_bottom = select(w, 0u, (gid.y + 1u) * BLOCK >= abox.h);
+    var out = 0.0;
+    for (var k = 0u; k < BLOCK; k++) {
+        let left = corner + k * w;
+        let right = left + BLOCK - 1u;
+        let top = dims.cells + corner + k;
+        let bottom = top + (BLOCK - 1u) * w;
+        out += 0.5 * (flux[right] + flux[right + to_right]) - 0.5 * (flux[left] + flux[left - to_left]);
+        out += 0.5 * (flux[bottom] + flux[bottom + to_bottom]) - 0.5 * (flux[top] + flux[top - to_top]);
+    }
+    return out;
+}
+
 @compute @workgroup_size(2, 2, 1)
 fn summary_book(@builtin(global_invocation_id) gid: vec3<u32>) {
     let base = block_base(gid);
@@ -247,6 +276,7 @@ fn summary_book(@builtin(global_invocation_id) gid: vec3<u32>) {
     }
     put(base, F_NU_LOST, react[NUCLEAR_GROUPS]);
     put(base, F_NU_DEPOSITED, deposited);
+    put(base, F_OUTFLOW, outflow(gid));
 
     // The sinks whose position lies in the block's cells, by slot.
     let lo = vec2<f32>(f32(abox.x0 + gid.x * BLOCK), f32(abox.y0 + gid.y * BLOCK));

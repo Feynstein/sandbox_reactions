@@ -1,0 +1,12 @@
+--- a/crates/sr-app/src/ui/left.rs
++++ b/crates/sr-app/src/ui/left.rs
+@@ -479,7 +479,8 @@
+ /// else: [`Hold`] counts in M0's units, so a refused share is owed in them and is never cut twice.
+ pub fn engine_share(tool: Tool, share: f32) -> f32 {
+     match tool {
+-        Tool::Heat | Tool::Cool => share * HEAT_COOL_STRENGTH,
++        // Planted: Heat and Cool at M0's full strength (M1-T4's plant).
++        Tool::Heat | Tool::Cool => share,
+         Tool::Brush | Tool::Eraser => share,
+     }
+ }

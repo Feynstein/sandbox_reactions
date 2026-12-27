@@ -1,0 +1,35 @@
+# probe in /tmp/claude-1000/s/759952284083/scratchpad/d31, 2026-12-26T07:40:59-05:00: D31_OUT=/tmp/claude-1000/s/759952284083/scratchpad/out1 bash tests/gpu.sh squeeze physics the_massive_stage_durations
+   Compiling sr-physics v0.0.0 (/tmp/claude-1000/s/759952284083/scratchpad/d31/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/claude-1000/s/759952284083/scratchpad/d31/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 25.44s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+massive: preset massive at 9643.9; calibration physics_hash 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402; Q_H 8700
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+massive step=17 t=0.17 shown=none M=9643.9 X_H,c=0.735
+massive step=33 t=0.30 shown=protostar M=9643.9 X_H,c=0.735
+massive step=721 t=4.25 shown=main_sequence M=9631.4 X_H,c=0.734
+test squeeze::the_massive_stage_durations_run_h_he_c_ne_o_si has been running for over 60 seconds
+massive step=10785 t=97.28 shown=he_core M=8989.9 X_H,c=0.256
+massive step=15457 t=141.11 shown=o_burn M=8545.4 X_H,c=0.055
+massive step=17201 t=153.86 shown=si_burn M=7959.8 X_H,c=0.039
+massive step=19233 t=166.70 shown=iron_core M=6953.5 X_H,c=0.000
+massive step=19825 t=170.18 shown=core_collapse M=6631.6 X_H,c=0.001
+SR-HEADLESS DONE steps=19825 sim_time=170.184743 until=met
+massive: 19825 steps, exit 0, durations (t.u.) {"he_core": 43.83826578781009, "iron_core": 3.4844394442625344, "main_sequence": 93.02711583627388, "o_burn": 12.749842974822968, "protostar": 3.9504841775633395, "si_burn": 12.83585280366242}
+massive: durations before the core collapse {"he_core": 43.83826578781009, "iron_core": 3.4844394442625344, "main_sequence": 93.02711583627388, "o_burn": 12.749842974822968, "protostar": 3.9504841775633395, "si_burn": 12.83585280366242}; not shown (parenthesised, §0.5 [M0-D169]): ["c_burn", "ne_burn"]
+
+thread 'squeeze::the_massive_stage_durations_run_h_he_c_ne_o_si' (3554037) panicked at crates/sr-engine/tests/gpu/squeeze.rs:459:9:
+massive: o_burn (12.75 t.u.) does not outlast si_burn (12.84 t.u.): {"he_core": 43.83826578781009, "iron_core": 3.4844394442625344, "main_sequence": 93.02711583627388, "o_burn": 12.749842974822968, "protostar": 3.9504841775633395, "si_burn": 12.83585280366242}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test squeeze::the_massive_stage_durations_run_h_he_c_ne_o_si ... FAILED
+
+failures:
+
+failures:
+    squeeze::the_massive_stage_durations_run_h_he_c_ne_o_si
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 621 filtered out; finished in 229.41s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`

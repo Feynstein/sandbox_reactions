@@ -1,0 +1,152 @@
+== 2026-12-24T20:14:13Z M1-D15 before any edit, linux-pc
+e7d7798ba2551040c160df745a047db1637920b041b55e06747c8aefdcd175f7  tests/cargo.sh
+6f468e83be480b521b221b3baa666e16d1e6224e3de3b0545c6d8d33ef3e3be8  tests/gpu.sh
+f8f5feaff7ebd366310ad9ac1ed875636dac61692a731d46c1b39f27e617cc1e  tests/cpu.sh
+== 2026-12-24T20:14:23Z Verify 1 on the OLD cargo.sh (two copies, both q-h-tiny), linux-pc
+-- old a
+15:14:35.512      Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+15:14:35.514 running 1 test
+15:14:45.460 thread 'squeeze::the_sun_like_main_sequence_keeps_tau_kh_over_tau_dyn_at_ten' (1370672) panicked at crates/sr-engine/tests/gpu/squeeze.rs:271:13:
+15:14:45.490 sun: 545 steps, exit -1, durations (t.u.) {"collapsing": 5.6133402939885855}
+15:14:45.492 thread 'squeeze::the_sun_like_main_sequence_keeps_tau_kh_over_tau_dyn_at_ten' (1370672) panicked at crates/sr-engine/tests/gpu/squeeze.rs:341:5:
+15:14:45.507 test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 9.99s
+15:14:45.548 error: test failed, to rerun pass `-p sr-engine --test gpu`
+15:14:45.551 exit 101
+-- old b
+15:14:57.426      Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+15:14:57.429 running 1 test
+15:15:07.166 thread 'squeeze::the_sun_like_main_sequence_keeps_tau_kh_over_tau_dyn_at_ten' (1371263) panicked at crates/sr-engine/tests/gpu/squeeze.rs:271:13:
+15:15:07.196 sun: 545 steps, exit -1, durations (t.u.) {"collapsing": 5.6133402939885855}
+15:15:07.198 thread 'squeeze::the_sun_like_main_sequence_keeps_tau_kh_over_tau_dyn_at_ten' (1371263) panicked at crates/sr-engine/tests/gpu/squeeze.rs:341:5:
+15:15:07.213 test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 9.78s
+15:15:07.250 error: test failed, to rerun pass `-p sr-engine --test gpu`
+15:15:07.254 exit 101
+== 2026-12-24T20:15:21Z Verify 1, the new cargo.sh, two copies, both q-h-tiny, linux-pc
+-- new a
+15:15:33.525      Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+15:15:33.549 running 1 test
+15:15:44.187 thread 'squeeze::the_sun_like_main_sequence_keeps_tau_kh_over_tau_dyn_at_ten' (1373445) panicked at crates/sr-engine/tests/gpu/squeeze.rs:271:13:
+15:15:44.229 sun: 545 steps, exit -1, durations (t.u.) {"collapsing": 5.6133402939885855}
+15:15:44.231 thread 'squeeze::the_sun_like_main_sequence_keeps_tau_kh_over_tau_dyn_at_ten' (1373445) panicked at crates/sr-engine/tests/gpu/squeeze.rs:341:5:
+15:15:44.250 test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 10.69s
+15:15:44.306 error: test failed, to rerun pass `-p sr-engine --test gpu`
+15:15:44.312 exit 101
+-- new b
+15:15:45.895      Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+15:15:45.919 running 1 test
+15:15:55.886 thread 'squeeze::the_sun_like_main_sequence_keeps_tau_kh_over_tau_dyn_at_ten' (1373828) panicked at crates/sr-engine/tests/gpu/squeeze.rs:271:13:
+15:15:55.915 sun: 545 steps, exit -1, durations (t.u.) {"collapsing": 5.6133402939885855}
+15:15:55.917 thread 'squeeze::the_sun_like_main_sequence_keeps_tau_kh_over_tau_dyn_at_ten' (1373828) panicked at crates/sr-engine/tests/gpu/squeeze.rs:341:5:
+15:15:55.935 test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 10.01s
+15:15:55.968 error: test failed, to rerun pass `-p sr-engine --test gpu`
+15:15:55.973 exit 101
+== 2026-12-24T20:18:51Z Verify 1, the new cargo.sh, two clean copies started together, linux-pc
+-- v1 a
+15:16:49.448      Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+15:16:49.483 running 1 test
+15:17:21.347 ign_under the readout at the drop (M 2109.037): Some(Sure(FailedStar)); 2225 steps, exit 0, summary ending [{"age_years":2225893164.578054,"ending":"failed_star","id":1,"mass_sb":2100.190
+15:17:21.373 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 618 filtered out; finished in 31.89s
+15:17:21.432 exit 0
+-- v1 b
+15:17:05.276      Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+15:17:05.307 running 1 test
+15:17:39.534 ign_under the readout at the drop (M 2109.037): Some(Sure(FailedStar)); 2225 steps, exit 0, summary ending [{"age_years":2225893164.578054,"ending":"failed_star","id":1,"mass_sb":2100.190
+15:17:39.553 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 618 filtered out; finished in 34.24s
+15:17:39.614 exit 0
+== Verify 2, three rounds, beside Verify 1, linux-pc
+round 1: a planted q-h-tiny, b clean
+-- v2_1 a
+15:17:20.645      Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+15:17:20.662 running 1 test
+15:17:21.182 thread 'burn::cell::gpu_heat_enters_the_energy' (1387784) panicked at crates/sr-engine/tests/gpu/burn.rs:700:9:
+15:17:21.259 test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 0.59s
+15:17:21.275 error: test failed, to rerun pass `-p sr-engine --test gpu`
+15:17:21.281 exit 101
+-- v2_1 b
+15:17:37.323      Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+15:17:37.343 running 1 test
+15:17:39.308 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 618 filtered out; finished in 1.96s
+15:17:39.346 exit 0
+round 2: a planted q-h-tiny, b clean
+-- v2_2 a
+15:18:17.996      Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+15:18:18.014 running 1 test
+15:18:18.280 thread 'burn::cell::gpu_heat_enters_the_energy' (1389991) panicked at crates/sr-engine/tests/gpu/burn.rs:700:9:
+15:18:18.328 test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 0.31s
+15:18:18.343 error: test failed, to rerun pass `-p sr-engine --test gpu`
+15:18:18.348 exit 101
+-- v2_2 b
+15:18:01.981      Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+15:18:02.000 running 1 test
+15:18:02.373 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 618 filtered out; finished in 0.37s
+15:18:02.396 exit 0
+round 3: a planted q-h-tiny, b clean
+-- v2_3 a
+15:18:51.382      Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+15:18:51.440 running 1 test
+15:18:51.668 thread 'burn::cell::gpu_heat_enters_the_energy' (1393746) panicked at crates/sr-engine/tests/gpu/burn.rs:700:9:
+15:18:51.721 test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 0.31s
+15:18:51.743 error: test failed, to rerun pass `-p sr-engine --test gpu`
+15:18:51.873 exit 101
+-- v2_3 b
+15:18:34.187      Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+15:18:34.204 running 1 test
+15:18:34.559 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 618 filtered out; finished in 0.35s
+15:18:34.582 exit 0
+== 2026-12-24T20:20:40Z same tests, same flags: old launcher against new, linux-pc
+-- old
+Running `/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6 'squeeze::' --nocapture --test-threads=1 --list`
+5
+-- new
+Running `bash /tmp/claude-1000/s/243670795750/scratchpad/a/tests/cargo.sh run-test /home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6 'squeeze::' --nocapture --test-threads=1 --list`
+5
+test lists identical: squeeze::the_graders_are_graded_on_hand_made_values: test squeeze::the_main_sequences_run_sun_like_massive_giant: test squeeze::the_massive_stage_durations_run_h_he_c_ne_o_si: test squeeze::the_sun_like_main_sequence_keeps_tau_kh_over_tau_dyn_at_ten: test squeeze::the_sun_like_main_sequence_keeps_tau_nuc_over_tau_kh_at_ten: test
+-- same1
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 618 filtered out; finished in 0.36s
+exit 0
+-- same2
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 618 filtered out; finished in 0.50s
+exit 0
+-- cpu
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 228 filtered out; finished in 0.00s
+exit 0
+-- two
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 243 filtered out; finished in 0.00s
+exit 0
+== 2026-12-24T20:21:18Z two test binaries in one call, linux-pc
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_engine-d8a073acb65f6f6b)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+=== NO-GO: a second test binary in one cargo test call: name one target (tests/cargo.sh, sr_run_test) ===
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+  process didn't exit successfully: `bash /tmp/claude-1000/s/243670795750/scratchpad/clean2/tests/cargo.sh run-test /home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd2216
+exit 1
+== 2026-12-24T20:21:23Z the carry, then Verify 3, linux-pc
+harness: tests/cargo.sh moved e7d7798ba255 -> 80a46110af99
+blackbody · carried: pass of 2026-12-21T10:46:37-05:00 by M0-D290
+classify · carried: pass of 2026-12-22T16:54:00-05:00 by M1-T2
+ending · carried: pass of 2026-12-22T18:37:26-05:00 by M1-D1
+formats · carried: pass of 2026-12-22T16:34:46-05:00 by M1-T3
+objects · carried: pass of 2026-12-22T16:50:17-05:00 by M1-T2
+time_control · carried: pass of 2026-12-21T13:59:05-05:00 by M0-D295
+passes: 14 stand on this tree - milestones/m1/logs/M1-D15.passes.json (the next harness edit's --from)
+carry: 6 pass(es) and 0 red arm(s) carried · 0 pass(es) not carried · 8 standing already · 1 harness file(s) moved · nothing run · box laserax-ai
+=== GO ===
+touch     read, not run: GO on these bytes at 2026-12-24T14:38:19-05:00 by M1-TR1b, carried by M1-D14
+fit       read, not run: GO on these bytes at 2026-12-24T14:38:19-05:00 by M1-TR1b, carried by M1-D14
+squeeze   read, not run: GO on these bytes at 2026-12-24T14:38:19-05:00 by M1-TR1b, carried by M1-D14
+endings   read, not run: GO on these bytes at 2026-12-24T14:38:19-05:00 by M1-TR1b, carried by M1-D14
+stages    read, not run: GO on these bytes at 2026-12-24T14:38:19-05:00 by M1-TR1b, carried by M1-D14
+eta: 0 unit(s) to run, 5 read and not run, ~0.00 s — basis: nothing to run on laserax-ai · mode scope · jobs 8 · nothing started
+=== GO ===
+== 2026-12-24T20:21:58Z the harness arms ending's plants through the new launcher, linux-pc
+progress: campaign ending 2/2 plants · RED 2 · GREEN 0 · ERROR 0 · 15 s
+ending · clean: proven by M1-D1, carried by M1-D15 2026-12-22T18:37:26-05:00 (fingerprint 9e875b859637) · 36 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M0-D253 2026-12-11T11:25:40-05:00
+ending · plant ending-band-swap · RED (proven: 4 failed) · re-armed: (c) the scope's check changed since its red - its entry or the runner
+ending · plant ending-remnant-names-mass · RED (proven: 1 failed) · re-armed: (c) the scope's check changed since its red - its entry or the runner
+redarm: 2 plants · 2 red · 0 vouched · 0 green · 0 errors · scope ending · 15 s · 1 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-D15.ending.redarm.log
+=== GO ===

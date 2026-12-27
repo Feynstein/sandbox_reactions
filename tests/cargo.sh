@@ -23,7 +23,18 @@ else
   # itself (trunk) bypasses the `cargo` function: it runs as `sr_in_shared_target <tool> ...` (M0-T15 — a clean web
   # arm served the never-ready plant's wasm).
   _sr_lock="$CARGO_TARGET_DIR.lock"
-  cargo() { sr_in_shared_target command cargo "$@"; }
+  # M1-D15: the lock covers the build, not the tests. cargo starts a built test binary through its runner, here
+  # `cargo.sh run-test` (below), which puts the binary in the copy's own build/target/, frees the lock and runs that
+  # one: same cargo line, same flags, same environment. Without flock the tests still run inside the lock.
+  cargo() {
+    if [ "${1:-}" = test ] && command -v flock >/dev/null 2>&1; then
+      local mark rc; mark="$(mktemp)"
+      SR_TEST_LOCK_MARK="$mark" sr_in_shared_target command cargo \
+        --config "target.'cfg(all())'.runner = ['bash', '$_sr_root/tests/cargo.sh', 'run-test']" "$@"
+      rc=$?; rm -f "$mark"; return $rc
+    fi
+    sr_in_shared_target command cargo "$@"
+  }
   sr_in_shared_target() {
     mkdir -p "${CARGO_TARGET_DIR%/*}"
     (
@@ -82,6 +93,25 @@ sr_build_app() {
   fi || { echo "$out" | tail -n 25; return 1; }
 }
 
+# sr_run_test <binary> <args...>: cargo's runner in a scratch copy (M1-D15), called with the shared target's lock held on
+# fd 9. Under the lock it copies the binary into the copy's own build/target/redarm-tests/, named by its content (a rebuild
+# never writes over one that another case is running), then frees the lock and becomes that copy. One binary per cargo
+# call: once the lock is free another arm may have rebuilt the next one, so a second is refused.
+sr_run_test() {
+  local bin="$1" own; shift
+  [ -n "${SR_TEST_LOCK_MARK:-}" ] && [ ! -s "$SR_TEST_LOCK_MARK" ] \
+    || { echo "=== NO-GO: a second test binary in one cargo test call: name one target (tests/cargo.sh, sr_run_test) ==="; return 1; }
+  own="$_sr_root/build/target/redarm-tests/$(basename "$bin").$(sha1sum <"$bin" | cut -c1-12)"
+  if [ ! -x "$own" ]; then
+    mkdir -p "${own%/*}" && cp "$bin" "$own.$$" && mv "$own.$$" "$own" \
+      || { echo "=== NO-GO: could not copy the test binary to $own ==="; return 1; }
+  fi
+  echo "$own" >"$SR_TEST_LOCK_MARK"
+  flock -u 9 && exec 9>&- || { echo "=== NO-GO: the shared target's lock is not held on fd 9 ==="; return 1; }
+  unset SR_TEST_LOCK_MARK
+  exec "$own" "$@"
+}
+
 sr_build_case() {
   local case_="$1" start=$SECONDS
   local tdir="${CARGO_TARGET_DIR:-$_sr_root/build/target}"
@@ -106,6 +136,7 @@ sr_build_case() {
 if [ "${BASH_SOURCE[0]}" = "$0" ]; then
   case "${1:-}" in
     build) sr_build_case "${2:-}" ;;
+    run-test) sr_run_test "${@:2}"; exit ;;
     *) echo "=== NO-GO: usage: bash tests/cargo.sh build native|wasm ==="; exit 1 ;;
   esac
 fi

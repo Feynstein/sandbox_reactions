@@ -1,0 +1,110 @@
+sweep start 2026-12-26T15:09:18-05:00
+progress: still running redarm · elapsed 30 s · ETA ~30 s — thin basis: as long again as the time so far (no unit is open yet)
+progress: campaign plan_lint 1/1 plants · RED 1 · GREEN 0 · ERROR 0 · 8.91 s
+plan_lint · clean: proven by M1-V1 2026-12-26T14:58:52-05:00 (fingerprint 4cfad9be4310) · 3 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-V1 2026-12-25T22:08:38-05:00
+plan_lint · plant plan-bad-status · RED (proven: 2 failed; its own verdict NO-GO: 2 violation(s)) · re-armed: (b) milestones/m1/m1_implementation_plan.md moved since its red · reach recorded, not declared: milestones/m1/m1_implementation_plan.md
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope plan_lint · 8.91 s · 1 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V1.plan_lint.redarm.log
+tools_selftest · proven by M1-D16 2026-12-24T16:03:12-05:00 (carry-moved, copy-lacks, progress-step, redarm-runs-clean, redarm-stale-record, sweep-limit, tools-selftest-arms-at-once, tools-selftest-launch-records, tools-selftest-scratch, tools-selftest-sigint) - not moved
+toolchain · proven by M1-V1 2026-12-25T14:48:42-05:00 (toolchain-compiler, toolchain-trunk, toolchain-web-target) - not moved
+build · proven by M1-V1 2026-12-25T14:49:08-05:00 (build-wasm-only) - not moved
+registry · proven by M1-V1 2026-12-25T14:38:42-05:00 (registry-order-unchecked, registry-shares-unchecked) - not moved
+eos · proven by M1-D16 2026-12-24T15:54:29-05:00 (eos-exponent) - not moved
+rates · proven by M1-D16 2026-12-24T15:54:31-05:00 (rates-table-shift) - not moved
+burn_cell · proven by M0-D281 2026-12-20T18:46:12-05:00 (burn-clip-ln-f, burn-clock-off, nfe-draws-past-band, nfe-gpu-sub-cycled, nfe-sub-cycled, q-double) - not moved
+burn_order · proven by M1-D16 2026-12-24T15:59:45-05:00 (swap-he-c) - not moved
+neutrino · proven by M0-D281 2026-12-20T18:47:19-05:00 (nfe-gate-off, nfe-gate-sigma, nfe-latch-last) - not moved
+sink · proven by M1-V1 2026-12-25T14:21:01-05:00 (sink-latch-off, sink-momentum, sink-phi-skip, sink-pull-grid, sink-ye-filter-off, sink-ye-gate-035) - not moved
+nu_heat · proven by M1-V1 2026-12-25T14:34:24-05:00 (nuheat-gpu-always-dispatch, nuheat-gpu-no-cap, nuheat-no-cap) - not moved
+summary · proven by M1-V1 2026-12-25T14:25:51-05:00 (summary-skip-row) - not moved
+ledger · proven by M0-D286 2026-12-21T02:35:54-05:00 (grav-ring-one-sided); M1-D21 2026-12-25T10:44:21-05:00 (held-core-gpu-whole-g, held-wall-gpu-unbooked, ledger-booked-held-unread, ledger-cell-grav-work, ledger-no-escaped, ledger-no-held) - not moved
+preset_cloud · proven by M1-V1 2026-12-25T14:04:43-05:00 (preset-uth-half) - not moved
+observe_run · proven by M1-D25 2026-12-25T09:49:15-05:00 (age-not-carried, continue-ignited-left-out, ending-any-object, lone-sink-left-out); M1-D25 2026-12-25T10:07:39-05:00 (dt-empty-box-unbounded, outflow-own-cell, wisp-cut-nominal); M1-V1 2026-12-25T13:39:34-05:00 (continue-ledger-start-lost, until-never-met) - not moved
+objects · proven by M1-D25 2026-12-25T09:52:17-05:00 (centre-burning-from-block, centre-burning-unlit, identity-by-block, kinetic-t-radial, kinetic-t-required, light-to-heaviest, lone-sink-left-out, one-object, sink-not-carried, split-by-share, star-held-step-dark, tau-deg-every-block, x-n-mean-centre-cell) - not moved
+classify · proven by M1-V1 2026-12-25T14:48:16-05:00 (burn-rows-whole-object, burning-ladder-steps-down, classify-order, clock-follows-shown, core-collapse-any-mass, core-collapse-mass-only, core-collapse-x-n-rearmed, ending-hold-ten-tu, failed-star-unsettled, hold-tau-dyn, ignite-light-only, ignite-on-a-flash, iron-core-steps-back, main-sequence-light-window, neutron-star-old-row, neutron-star-without-collapse, remnant-steps-back-to-iron, remnant-unsettled, settled-no-rotation, snapshot-x-h-max-left-out, stage-steps-back, white-dwarf-any-mass, white-dwarf-centre-x-n, white-dwarf-hydrogen-unread, white-dwarf-virial-only) - not moved
+stage_order · proven by M1-V1 2026-12-25T13:52:30-05:00 (failed-star-unsettled, main-sequence-light-window, stage-steps-back, stage-steps-back-failed-star) - not moved
+stages · proven by M1-V1 2026-12-25T13:12:46-05:00 (stage-hold-long, stage-hold-one) - not moved
+endings · proven by M1-V1 2026-12-25T13:41:37-05:00 (fate-swap) - not moved
+touch · proven by M1-TR1b 2026-12-24T18:24:12-05:00 (edit-ignored) - not moved
+conservation · proven by M1-TR1a 2026-12-23T14:26:08-05:00 (grav-net-self-force); M1-V1 2026-12-25T13:41:31-05:00 (escaped-potential-unbooked, ledger-w-start-phi, mid-predictor-sigma, no-grav-work) - not moved
+age · proven by M1-TR1a 2026-12-23T20:02:16-05:00 (age-burn-unbounded, phi-unclamped); M1-V1 2026-12-26T15:00:46-05:00 (age-jump-never-visible, age-pause-cuts-visit, burn-clock-skips-all) - not moved
+squeeze · proven by M1-TR1b 2026-12-24T17:37:07-05:00 (q-h-tiny); M1-V1 2026-12-26T15:09:01-05:00 (squeeze-label-sum, squeeze-label-tick) - not moved
+fit · proven by M1-TR1b 2026-12-24T17:40:39-05:00 (preset-wide) - not moved
+fps · proven by M1-V1 2026-12-25T15:40:17-05:00 (no-clamp, white-dwarf-at-the-drop) - not moved
+top_speed · proven by M1-V1 2026-12-25T15:55:08-05:00 (max-half, white-dwarf-at-the-drop) - not moved
+virial · proven by M1-V1 2026-12-25T13:13:28-05:00 (pressure-scale) - not moved
+thermostat · proven by M1-V1 2026-12-25T14:48:12-05:00 (thermo-tol-wide) - not moved
+ending · proven by M1-D23 2026-12-25T04:02:34-05:00 (ending-band-swap, ending-collapse-names-mass, ending-iron-close-call, ending-remnant-names-mass) - not moved
+age_clock · proven by M1-D16 2026-12-24T15:56:11-05:00 (age-burn-unbounded, age-unclamped-unit) - not moved
+multi · proven by M1-V1 2026-12-25T13:56:52-05:00 (one-object) - not moved
+edits · proven by M0-D261 2026-12-13T22:15:53-05:00 (edit-potential-no-self); M0-D277 2026-12-21T11:48:00-05:00 (edit-carried-records-stale, edit-hard-edge, edit-ignored, edit-paused-queue-kept, edit-potential-unbooked, edit-share-ignored, edit-stroke-disk-only, edit-zero-vacuum); M1-V1 2026-12-25T13:50:07-05:00 (edit-frame-waited, edit-no-refresh) - not moved
+edits_file · proven by M1-V1 2026-12-25T14:14:52-05:00 (edits-trigger-late) - not moved
+fft_twin · proven by M1-V1 2026-12-25T14:45:19-05:00 (fft-twiddle-sign) - not moved
+riemann · proven by M1-V1 2026-12-25T14:47:19-05:00 (riemann-gamma) - not moved
+face_work · proven by M1-V1 2026-12-25T14:22:16-05:00 (face-work-mass-share, near-hll-off, near-share-heat, near-share-mass) - not moved
+sheet · proven by M1-V1 2026-12-25T14:46:40-05:00 (sheet-ring-kernel) - not moved
+sod · proven by M1-V1 2026-12-25T14:16:19-05:00 (hll-empty-star-gpu, hll-empty-star-twin, hll-for-hllc, hll-hot-face-gpu, hll-hot-face-twin, hll-swap) - not moved
+edges · proven by M1-V1 2026-12-25T14:26:08-05:00 (wall-copy) - not moved
+collapse · proven by M1-V1 2026-12-25T14:42:39-05:00 (grav-half) - not moved
+jeans · proven by M1-V1 2026-12-25T14:39:45-05:00 (face-work-heat-pays, no-pressure-flux) - not moved
+sun_burn · proven by M1-D29 2026-12-25T20:37:20-05:00 (burn-runaway, stall-constants) - not moved
+twin · proven by M1-V1 2026-12-25T13:54:05-05:00 (twin-skip-floors) - not moved
+cpu_gpu · proven by M1-D19 2026-12-24T16:23:01-05:00 (cfl-gpu, share-floor-off) - not moved
+heat_gauss · proven by M1-V1 2026-12-25T14:30:09-05:00 (chi-scale) - not moved
+heat_implicit · proven by M1-V1 2026-12-25T14:36:28-05:00 (solve-two-rounds, warm-no-reset) - not moved
+heat_limiter · proven by M1-V1 2026-12-25T14:36:47-05:00 (limiter-off) - not moved
+heat_stiff · proven by M1-V1 2026-12-25T14:32:05-05:00 (bound-u-squared, carry-commit-early, ceiling-unlimited, newton-one-pass, overflow-converged, ratio-unscaled, shift-every-heat-free, vcycle-carry-restart) - not moved
+heat_multigrid · proven by M1-D9 2026-12-22T20:10:21-05:00 (vcycle-direct-word, vcycle-no-coarse) - not moved
+radiation_force · proven by M1-V1 2026-12-25T14:34:05-05:00 (push-net-kept, push-uncapped, radforce-zero) - not moved
+grav_force · proven by M1-V1 2026-12-25T14:29:05-05:00 (grav-kernel-diagonal, grav-kernel-exponent, grav-kernel-transposed, grav-vacuum-mask-off) - not moved
+grav_selfforce · proven by M1-D16 2026-12-24T15:54:27-05:00 (grav-gradient-backward, grav-kernel-shift, grav-ring-one-sided, grav-twin-ring-one-sided) - not moved
+fft · proven by M1-D16 2026-12-24T15:54:46-05:00 (fft-gpu-bitreverse) - not moved
+time_control · proven by M0-D295 2026-12-21T13:59:29-05:00 (slowdown-auto-return, slowdown-supernova-no-takeover, slowdown-unclaimed-after-star, time-max-paced) - not moved
+strings · proven by M1-V1 2026-12-26T13:51:20-05:00 (string-typo) - not moved
+formats · proven by M0-D272 2026-12-16T09:38:49-05:00 (format-age-no-hours, format-grouping, format-legend-uncapped, format-mass-no-floor, format-steps-plural, reading-uncapped) - not moved
+blackbody · proven by M0-D290 2026-12-21T11:32:20-05:00 (blackbody-matrix-transpose) - not moved
+adapter · proven by M1-D16 2026-12-24T15:55:57-05:00 (adapter-case) - not moved
+state · proven by M1-D7 2026-12-22T13:47:43-05:00 (state-inspect-row, state-renorm-skip) - not moved
+booking · proven by M1-D16 2026-12-24T15:56:49-05:00 (booking-row-skip) - not moved
+floors · proven by M1-V1 2026-12-25T14:15:29-05:00 (floors-no-cold-energy, hold-momentum-kept) - not moved
+dt · proven by M1-V1 2026-12-25T14:37:28-05:00 (dt-cfl-one, dt-empty-box-unbounded, dt-last-scan-off) - not moved
+box · proven by M1-D16 2026-12-24T15:58:27-05:00 (margin-zero) - not moved
+latch · proven by M0-D289 2026-12-21T09:24:38-05:00 (latch-bench-carry-open, latch-off) - not moved
+bench · proven by M1-V1 2026-12-25T15:55:52-05:00 (bench-no-render) - not moved
+warp · proven by M1-V1 2026-12-25T15:58:32-05:00 (dt-from-frame) - not moved
+timing · proven by M1-V1 2026-12-25T15:59:59-05:00 (timing-skip-pass) - not moved
+scene · proven by M1-V1 2026-12-25T14:15:07-05:00 (scene-unknown-key) - not moved
+dump · proven by M1-V1 2026-12-25T14:06:21-05:00 (dt-empty-box-unbounded, dump-channel-order, dump-flux-zero, dump-held-dropped, dump-sim-time-skip, dump-sinks-drop, headless-no-sinks, warm-rate-not-dumped) - not moved
+boot · proven by M1-V1 2026-12-25T16:00:48-05:00 (git-dirty-mark-dropped, scene-refuse) - not moved
+desktop · proven by M1-TE1 2026-12-22T10:59:37-05:00 (launcher-decoy-left, launcher-no-stop, launcher-start-ignored, launcher-stop-all, port-handover-early, port-no-fallback); M1-V1 2026-12-26T13:57:13-05:00 (status-never-ready, world-not-drawn) - not moved
+web · proven by M1-T5a 2026-12-22T20:32:08-05:00 (web-autoload, web-no-port-range, web-port-ignored, web-port-literal, web-stop-lost); M1-T9 2026-12-26T13:17:51-05:00 (never-ready, web-calibration-as-adapter, web-home-relative, web-no-gpu-check, web-preset-not-dropped, web-stage-unreported); M1-V1 2026-12-26T13:51:42-05:00 (smoke-no-sandbox) - not moved
+capture · proven by M1-D6 2026-12-23T11:52:51-05:00 (capture-no-captions); M1-V1 2026-12-26T14:01:50-05:00 (capture-edge-ignored, capture-glow-white-ignored, capture-hover-ignored, capture-hover-off-world, capture-paint-ignored, capture-preset-at-ignored, capture-star-panel-blank, capture-zoom-ignored) - not moved
+measure_ui · proven by M1-V1 2026-12-25T16:05:25-05:00 (measure-no-write) - not moved
+licences · proven by M1-V1 2026-12-25T16:05:30-05:00 (gpl-dep) - not moved
+watch_only · proven by M1-D28 2026-12-25T16:21:11-05:00 (calibration-in-step, calibration-key-in-step, stage-in-step) - not moved
+calibration · proven by M0-D260 2026-12-13T20:33:13-05:00 (calibration-lossy-parse, calibration-world-ignored, const-drift, render-reserve-required) - not moved
+calibrate_cold · proven by M1-V1 2026-12-25T14:38:14-05:00 (calibrate-base-world-kept, calibrate-cold-matter) - not moved
+cold_core · proven by M1-V1 2026-12-25T14:17:01-05:00 (cold-exponent, cold-gpu-pressure, cold-scene-moved) - not moved
+held_core · proven by M0-D280 2026-12-17T21:26:02-05:00 (held-core-own-pull, hold-foot-off); M1-V1 2026-12-25T14:46:52-05:00 (held-core-gpu-whole-g, held-wall-elastic, held-wall-gpu-elastic, held-wall-gpu-pressure-only, held-wall-pressure-only, held-wall-unbalanced, hold-constants-ignored, hold-iron-exact, hold-iron-gate, hold-iron-half, hold-iron-refused, hold-iron-ungated, near-hll-off, near-share-heat, neutron-hold-ungated) - not moved
+calibrate_status · proven by M1-V1 2026-12-25T16:05:46-05:00 (calibrate-status-continued-total-steps, calibrate-status-flat-stale, calibrate-status-one-short, calibrate-status-wrong-stage) - not moved
+calibrate_bisect · proven by M1-D20 2026-12-24T16:49:05-05:00 (bisect-tolerance, calibrate-checkpoint-on-the-tick, calibrate-checkpoint-step-unchecked, calibrate-checkpoint-without-observers, calibrate-progress-every-ignored, calibrate-progress-wrong-stage, calibrate-record-removed, calibrate-resume-any-mass, calibrate-up-until-ending); M1-V1 2026-12-25T13:47:23-05:00 (calibrate-heat-warnings-printed, calibrate-one-step-never, continue-until-unchecked) - not moved
+calibrate_order · proven by M0-D257 2026-12-13T20:24:56-05:00 (light-speed-200); M0-D260 2026-12-13T20:32:19-05:00 (calibrate-base-best-effort, calibrate-first-white-dwarf, calibrate-order-skip) - not moved
+readouts · proven by M0-D268 2026-12-14T15:50:43-05:00 (anchor-reverse, core-anchor-t-h) - not moved
+views · proven by M1-V1 2026-12-25T14:14:41-05:00 (views-colour-shift, views-emissivity-ignored, views-glow-setting-ignored, views-heat-linear, views-vacuum-black) - not moved
+extents · proven by M1-V1 2026-12-25T14:22:43-05:00 (extents-vacuum-counted) - not moved
+glow · proven by M0-D290 2026-12-21T10:48:39-05:00 (glow-luminance, glow-ring-off, glow-threshold) - not moved
+frames · proven by M1-V1 2026-12-25T16:06:31-05:00 (frames-off-by-one) - not moved
+ui_topbar · proven by M1-T9 2026-12-26T13:09:26-05:00 (topbar-above-top, topbar-home-on-desktop, topbar-pause-width, topbar-paused-unmarked) - not moved
+ui_banner · proven by M1-V1 2026-12-26T13:54:24-05:00 (banner-bar-before-poll, banner-clear-in-flight, banner-iron-every-cut, banner-latch-says-collapse, banner-notice-tied-to-setting, banner-ring-restamped, banner-wrong-event) - not moved
+ui_theme · proven by M1-V1 2026-12-25T14:41:16-05:00 (theme-default-selection, theme-follows-system); M1-V1 2026-12-26T13:52:14-05:00 (theme-status-body-size, theme-web-not-installed) - not moved
+ui_world · proven by M1-V1 2026-12-26T13:51:48-05:00 (clear-without-confirm) - not moved
+ui_tools · proven by M1-T4 2026-12-22T19:32:57-05:00 (tools-cell-divide-first, tools-edge-in, tools-edge-out, tools-heat-full-strength, tools-hold-per-frame, tools-lists-neutron, tools-stroke-from-pointer, tools-stroke-head-lost, tools-stroke-tail-lost) - not moved
+ui_presets · proven by M1-V1 2026-12-25T14:41:51-05:00 (preset-no-disarm) - not moved
+ui_display · proven by M1-V1 2026-12-25T14:44:43-05:00 (display-reset-wrong) - not moved
+ui_star · proven by M1-D23 2026-12-25T04:02:45-05:00 (star-iron-close-call); M1-D25 2026-12-25T09:31:02-05:00 (star-dark-as-ten-kelvin, star-escaping-counted, star-failed-at-once, star-held-push-read, star-held-step-dark, star-hint-for-escaping, star-hole-surface, star-protostar-unfallen, star-rate-still-as-zero, star-rate-while-paused, star-share-first-mass, star-spreading-named, star-surface-from-light); M1-V1 2026-12-26T13:51:29-05:00 (star-paused-edit-unread) - not moved
+ui_legend · proven by M0-D278 2026-12-21T11:53:42-05:00 (legend-cursor-in-hole, legend-label-follows-mark, legend-label-over-title, legend-notices-stack, legend-pick-linear, legend-ticks-linear, legend-title-under-triangle) - not moved
+ui_zoom · proven by M0-D294 2026-12-21T17:52:52-05:00 (zoom-border-over-cells, zoom-cell-drifts); M1-V1 2026-12-25T14:45:11-05:00 (zoom-cell-edge-slips) - not moved
+ui_remnant · proven by M1-V1 2026-12-25T14:41:41-05:00 (remnant-ring-unzoomed) - not moved
+ui_inspect · proven by M1-V1 2026-12-25T14:40:25-05:00 (inspect-hole-unnamed, inspect-mix-four, inspect-reading-split) - not moved
+moved: 1 of 102 armed scopes, plants RED 1, GREEN 0, ERROR 0 · 15 s · box laserax-ai · 0 arms owed
+=== GO ===
+sweep exit 0 2026-12-26T15:10:15-05:00

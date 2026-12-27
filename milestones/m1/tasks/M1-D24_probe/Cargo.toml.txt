@@ -1,0 +1,10 @@
+[package]
+name = "m1d24"
+version = "0.0.0"
+edition = "2021"
+[workspace]
+[dependencies]
+sr-engine = { path = "<repo>/crates/sr-engine" }
+sr-physics = { path = "<repo>/crates/sr-physics" }
+wgpu = { version = "30.0", default-features = false, features = ["wgsl", "vulkan"] }
+pollster = "1.0"

@@ -1,0 +1,22 @@
+--- a/crates/sr-app/src/web.rs
++++ b/crates/sr-app/src/web.rs
+@@ -112,7 +112,7 @@
+ }
+ 
+ /// The Tykun Games page (m1_contrat.md §4.3): `/` of the address that serves the game, never a path relative to its folder.
+-const HOME: &str = "/";
++const HOME: &str = "./"; // plant web-home-relative (G-HOME, M1-T9): the game's own folder, not the main page
+ 
+ /// Leaves the game for [`HOME`] in the same tab; the world goes with the page. In another site's frame only the frame moves.
+ pub fn leave() {
+--- a/web/index.html
++++ b/web/index.html
+@@ -29,7 +29,7 @@
+   <p>Your browser does not support WebGPU yet. Sandbox Reactions uses it to run its physics on your graphics card.</p>
+   <p>It runs in Google Chrome on Windows, macOS and ChromeOS (and on Linux with recent Intel or NVIDIA graphics), in Safari 26, and in Firefox on Windows and macOS.</p>
+   <!-- The way back to Tykun Games (m1_contrat.md §4.3): `/` of this address, never a path relative to the game's folder. -->
+-  <a id="sr-home" href="/">All the games</a>
++  <a id="sr-home" href="./">All the games</a>
+ </div>
+ <!-- The WebGPU check (m0_contrat.md §3.5, §6.2.4): inline and ahead of the wasm, which only the last lines load. -->
+ <script type="module">

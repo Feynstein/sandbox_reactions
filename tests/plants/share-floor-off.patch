@@ -1,0 +1,17 @@
+--- a/crates/sr-physics/src/reference/hydro.rs
++++ b/crates/sr-physics/src/reference/hydro.rs
+@@ -349,5 +349,5 @@
+ /// the heat its floor holds, Σ·T_floor/μ. In a cell at its floor A is the rounding of E less ½Σ|u|² alone, so by A two such
+ /// cells shared the cost by noise (f32 2.9e-3 off the twin in E on G-REF's disk, 6.0e-5 with it).
+-pub const FLOOR_SHARE: f64 = 0.01;
++pub const FLOOR_SHARE: f64 = 0.0;
+ 
+ /// The slope of a cell along one axis from its two neighbours on that axis; Σ and Π flat where the thermal bracket
+--- a/crates/sr-engine/shaders/hydro.wgsl
++++ b/crates/sr-engine/shaders/hydro.wgsl
+@@ -448,4 +448,4 @@
+ // floor A is rounding alone, and by A two such cells shared the cost by noise.
+-const FLOOR_SHARE: f32 = 0.01;
++const FLOOR_SHARE: f32 = 0.0;
+ 
+ // Gravity's source at one face over the step (the header comment), for the face's low cell (−x or −y) and its high cell

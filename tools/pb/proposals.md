@@ -1,0 +1,7 @@
+# Proposals — changes to the playbook's tools made in this project (PLAYBOOK §15)
+
+| Block | Tool | md5 | Red shown | What it fixes | Approval | State |
+|---|---|---|---|---|---|---|
+| M1-D13 | tools/pb/verify.py | f3708219db06 | carry-moved red @ e2a000209bc8+c9fcda92f96d | an edit to the runner or a declared harness script voided every pass and red arm: `carry --from <passes.json>` keeps those whose entry and other files did not move, one record, nothing run | approved 2026-12-25 « Carry it into the playbook » (M1-V1) | open |
+| M1-D14 | tools/pb/verify.py | 2bdc8575f3d1 | copy-lacks red @ e2a000209bc8+2dbce9dda7ef | `--redarm` ran a whole scope again, unplanted, in a copy when its pass stood but no copy record did: a whole pass now spares it, each arm's copy compared byte for byte with the files the pass is keyed on, one missing or different NO-GO naming it. The diff goes on top of M1-D13's | approved 2026-12-25 « Carry it into the playbook » (M1-V1) | open |
+| M1-D16 | tools/pb/verify.py | 78e394b525cc | sweep-limit red @ e2a000209bc8+2b8c88fafb4f | the sweep armed one scope after another: the scopes that declare `arms_at_once` above 1 now run side by side within one limit of `--jobs` slots, an arm holding jobs / arms_at_once of them, then every other scope alone; `--redarm --moved --eta` counts the same way; a claim no longer reads a moved schedule key (`arms_at_once`) as a changed check, which armed every such scope again. The diff goes on top of M1-D14's | approved 2026-12-25 « Carry it into the playbook » (M1-V1) | open |

@@ -1,0 +1,107 @@
+== 2026-12-25T09:27:56-05:00 observe_run · task M1-D25 · box laserax-ai :: bash tests/gpu.sh observe physics
+-- observe_run · exit=0 · 154.17 s
+    Blocking waiting for file lock on build directory
+    Finished `release` profile [optimized] target(s) in 2.39s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 17 tests
+test observe::a_black_hole_that_eats_its_whole_cloud_meets_its_ending ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=40 sim_time=1.184467 until=none
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1153 sim_time=18.874458 until=met
+T 3: ending at step 1193 (t 18.874), object 1 of 1799.980712890625 sb, the sink at (36.82, 28.87), 2 events; the box empty, Δt 0.447214
+ok
+test observe::a_cloud_over_a_hundredth_of_the_calibrated_sun_is_listed ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1 sim_time=0.096945 until=none
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1 sim_time=0.096945 until=none
+ok
+test observe::a_continued_lifes_ages_are_the_unbroken_lifes ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1627 sim_time=20.002397 until=met
+unbroken: 1627 steps, events [{"detail":{"by":"light","mass_sb":3349.5812344001606},"kind":"ignition","object":1,"sim_time":4.353189703077078,"step":288}]
+stages [{"from_step":65,"sim_time":1.517818247899413,"stage":"collapsing"},{"from_step":320,"sim_time":4.6555707370862365,"stage":"main_sequence"}]
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=768 sim_time=9.841345 until=unmet
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1627 sim_time=20.002397 until=met
+ages at the cut [Number(4298016.674895028)], unbroken and continued [Number(15502621.810086872)]
+ok
+test observe::a_held_step_leaves_no_flux_to_read_and_the_summary_says_so ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+Σ|outflow| of the blocks at step 30 1.6412e2; with a step held 1.7332e-4
+the frame that ends it 1.6186e2
+ok
+test observe::a_life_continued_where_its_flag_cannot_be_re_derived_writes_the_unbroken_lifes_summary ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1627 sim_time=20.002397 until=met
+ok
+test observe::a_life_cut_at_a_dump_and_continued_writes_the_unbroken_lifes_summary ... SR-ERROR bad dump: --continue: /tmp/sr-observe-617006-continue/cut/dumps/s_768.observers.json is step 512 at 6.614547660574317, the dump's 768 at 9.841344871558249
+SR-ERROR bad dump: --continue: /tmp/sr-observe-617006-continue/cut/dumps/s_768.observers.json: No such file or directory (os error 2)
+SR-ERROR bad arguments: --continue needs --load-dump (the dump it goes on from)
+ok
+test observe::a_lighter_objects_ending_never_ends_the_life ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=40 sim_time=1.444677 until=none
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=200 sim_time=2.857744 until=unmet
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=2920 sim_time=13.002306 until=met
+two clouds: object 2 (306.0) ended at step 2784 (t 11.98), the life on object 1 (1512.1) at step 2960 (t 13.00)
+ok
+test observe::a_sink_outside_the_box_is_an_object_of_its_own ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=40 sim_time=1.416296 until=none
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=33 sim_time=1.880828 until=met
+lone sink: object 2 black_hole at step 73 beside the cloud
+ok
+test observe::a_stars_outflow_is_the_flux_through_its_outer_sides ... step 256 object 1: 648 blocks, outflow 0.0162, through the outer sides 0.0162 (Σ|F| 248828.4540), L 0.0192
+step 512 object 1: 708 blocks, outflow 2005.5440, through the outer sides 2005.5440 (Σ|F| 46178.9193), L 2383.9189
+step 768 object 1: 548 blocks, outflow 22.7031, through the outer sides 22.7030 (Σ|F| 61638.5300), L 17.8431
+step 1024 object 1: 1160 blocks, outflow 4336.2074, through the outer sides 4336.2074 (Σ|F| 170698.6439), L 4596.2278
+step 1280 object 1: 1311 blocks, outflow 5288.8655, through the outer sides 5288.8655 (Σ|F| 245297.7447), L 5027.1532
+step 1536 object 1: 779 blocks, outflow 2945.1687, through the outer sides 2945.1687 (Σ|F| 103882.4368), L 3074.1464
+step 1627 object 1: 489 blocks, outflow 2435.7558, through the outer sides 2435.7558 (Σ|F| 70197.6142), L 2364.4187
+ok
+test observe::a_watch_with_no_calibration_writes_the_four_as_null ... ok
+test observe::an_unmet_condition_is_exit_2_with_until_unmet ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=100 sim_time=2.820386 until=unmet
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=20 sim_time=1.319873 until=unmet
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=20 sim_time=1.319873 until=none
+ok
+test observe::events_jsonl_and_the_ending_of_a_black_hole ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=40 sim_time=1.416296 until=none
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=2017 sim_time=11.951791 until=met
+ending at step 2057: black_hole shown from step 73, held 10.072 t.u. of 10.000
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=2001 sim_time=11.862131 until=unmet
+ok
+test observe::the_age_never_decreases_over_the_frames ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1604 sim_time=20.008302 until=met
+readouts life: 1604 steps, 107 frames, objects [{"age_years":27923574.50919731,"ending":null,"id":1,"mass_sb":3111.5656677987427,"mass_suns":0.8895862967293968,"predicted_ending":["white_dwarf"],"stage":"main_sequence","stages":[{"from_step":65,"sim_time":1.5429921373724935,"stage":"collapsing"},{"from_step":705,"sim_time":9.240913276560605,"stage":"main_sequence"}]}]
+age over 103 frames: 102 rises, the largest 9.5821e5 of 2.7924e7 years
+ok
+test observe::the_four_readouts_are_the_librarys_for_the_last_frame ... readouts: 0.8895862967293968 Suns, ["white_dwarf"], age 2.792357e7 years ("main_sequence" shown)
+ok
+test observe::until_a_stage_stops_at_the_frame_that_shows_it ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=49 sim_time=2.075845 until=met
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=33 sim_time=1.711269 until=unmet
+ok
+test observe::until_is_checked_before_a_device_is_touched ... SR-ERROR bad arguments: give --steps N or --until <condition>, one of the two
+SR-ERROR bad arguments: give --steps N or --until <condition>, one of the two
+SR-ERROR bad arguments: --until "later": expected sim_time:<t>, event:<kind>, stage:<id> or ending
+SR-ERROR bad arguments: --until "stage:nova": a stage is one of black_hole|supernova|neutron_star|core_collapse|white_dwarf|failed_star|planetary_nebula|iron_core|si_burn|o_burn|ne_burn|c_burn|he_core|he_shell|h_shell|main_sequence|collapsing|protostar|cloud, got "nova"
+SR-ERROR bad arguments: --until "event:ending": an event is one of ignition|core_collapse|supernova|sink_formed, got "ending"
+SR-ERROR bad arguments: --until "sim_time:-3": sim_time takes a time of 0 or more, got "-3"
+SR-ERROR bad arguments: --until is the GPU's: it has no meaning with --cpu-reference
+ok
+test observe::until_sim_time_stops_at_the_first_step_past_it ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1333 sim_time=5.005508 until=met
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1332 sim_time=4.999928 until=none
+sim_time:5 met at step 1333, sim time 5.005508312; the step before: 4.999928195
+ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 604 filtered out; finished in 151.59s
+
+

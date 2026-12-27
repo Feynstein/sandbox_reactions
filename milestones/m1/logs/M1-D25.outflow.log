@@ -1,0 +1,23 @@
+    Finished `release` profile [optimized] target(s) in 0.06s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test observe::a_stars_outflow_is_the_flux_through_its_outer_sides ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1627 sim_time=20.002397 until=met
+unbroken: 1627 steps, events [{"detail":{"by":"light","mass_sb":3349.5812344001606},"kind":"ignition","object":1,"sim_time":4.353189703077078,"step":288}]
+stages [{"from_step":65,"sim_time":1.517818247899413,"stage":"collapsing"},{"from_step":320,"sim_time":4.6555707370862365,"stage":"main_sequence"}]
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=768 sim_time=9.841345 until=unmet
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1627 sim_time=20.002397 until=met
+step 256 object 1: 648 blocks, outflow 0.0162, through the outer sides 0.0162 (Σ|F| 248828.4540), L 0.0192
+step 512 object 1: 708 blocks, outflow 2005.5440, through the outer sides 2005.5440 (Σ|F| 46178.9193), L 2383.9189
+step 768 object 1: 548 blocks, outflow 22.7031, through the outer sides 22.7030 (Σ|F| 61638.5300), L 17.8431
+step 1024 object 1: 1160 blocks, outflow 4336.2074, through the outer sides 4336.2074 (Σ|F| 170698.6439), L 4596.2278
+step 1280 object 1: 1311 blocks, outflow 5288.8655, through the outer sides 5288.8655 (Σ|F| 245297.7447), L 5027.1532
+step 1536 object 1: 779 blocks, outflow 2945.1687, through the outer sides 2945.1687 (Σ|F| 103882.4368), L 3074.1464
+step 1627 object 1: 489 blocks, outflow 2435.7558, through the outer sides 2435.7558 (Σ|F| 70197.6142), L 2364.4187
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 620 filtered out; finished in 67.39s
+

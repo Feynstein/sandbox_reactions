@@ -1,0 +1,18 @@
+web life sun: /usr/bin/google-chrome (159.0.8154.58) on linux, flags --headless=new --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu, http://127.0.0.1:47840/?preset=sun&rung=0&slowdown=off
+page: console.error: Failed to load resource: the server responded with a status of 404 (File not found)
+SR-ADAPTER  (BrowserWebGpu, Other, driver )
+SR-CHROME-ADAPTER vendor=nvidia architecture=turing device= description= fallback=false
+visible yes
+life 5.5 step=78 time=1.768 fps=22 stage=collapsing ending=- visible=yes
+life 10.3 step=154 time=2.986 fps=22 stage=collapsing ending=- visible=yes
+life 15.5 step=229 time=3.805 fps=21 stage=collapsing ending=- visible=yes
+life 20.4 step=277 time=4.249 fps=11 stage=protostar ending=- visible=yes
+life 25.2 step=337 time=4.820 fps=20 stage=protostar ending=- visible=yes
+life 30.0 step=404 time=5.455 fps=19 stage=protostar ending=- visible=yes
+life 35.4 step=464 time=6.079 fps=17 stage=protostar ending=- visible=yes
+life 40.2 step=516 time=6.671 fps=19 stage=protostar ending=- visible=yes
+life 45.5 step=600 time=7.719 fps=22 stage=protostar ending=- visible=yes
+life 50.2 step=661 time=8.548 fps=23 stage=protostar ending=- visible=yes
+life 55.4 step=737 time=9.501 fps=21 stage=main_sequence ending=- visible=yes
+life 60.1 step=805 time=10.271 fps=19 stage=main_sequence ending=- visible=yes
+=== NO-GO: no ending in 1 min ===

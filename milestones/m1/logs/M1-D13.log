@@ -1,0 +1,107 @@
+== 2026-12-24T19:47:43Z M1-D13 before any edit, linux-pc
+c1e05f37ebb78af110b80859eedf34d5d29e39b178f9ff7ff5be358ed4415eaa  tools/pb/verify.py
+6f468e83be480b521b221b3baa666e16d1e6224e3de3b0545c6d8d33ef3e3be8  tests/gpu.sh
+e7d7798ba2551040c160df745a047db1637920b041b55e06747c8aefdcd175f7  tests/cargo.sh
+touch     read, not run: GO on these bytes at 2026-12-24T14:38:19-05:00 by M1-TR1b
+fit       read, not run: GO on these bytes at 2026-12-24T14:38:19-05:00 by M1-TR1b
+squeeze   read, not run: GO on these bytes at 2026-12-24T14:38:19-05:00 by M1-TR1b
+endings   read, not run: GO on these bytes at 2026-12-24T14:38:19-05:00 by M1-TR1b
+stages    read, not run: GO on these bytes at 2026-12-24T14:38:19-05:00 by M1-TR1b
+eta: 0 unit(s) to run, 5 read and not run, ~0.00 s — basis: nothing to run on laserax-ai · mode scope · jobs 8 · nothing started
+=== GO ===
+arm owed: 10 plant(s) · ~0.00 s — thin basis: the scope's mean plant arm on laserax-ai (10 of 10 with no seconds of its own on record)
+eta: 304 unit(s) to run, 134 read and not run, ~21 h 56 min — thin basis: 96 units from 95 last-run records on laserax-ai (2026-11-30 to 2026-12-24); one case of adapter: last run of adapter on laserax-ai (2026-12-10); one case of age_clock: last run of age_clock on laserax-ai (2026-12-11) and 69 more; last landing of plan_lint on laserax-ai (2026-12-22) (no arm of plant adapter-case with seconds on record; no arm of plant age-burn-unbounded with seconds on record; no arm of plant age-not-carried with seconds on record; no arm of plant age-unclamped-unit with seconds on record; no arm of plant banner-bar-before-poll with seconds on record; no arm of plant banner-clear-in-flight with seconds on record; no arm of plant banner-iron-every-cut with seconds on record; no arm of plant banner-latch-says-collapse with seconds on record; no arm of plant banner-notice-tied-to-setting with seconds
+=== GO ===
+tools_selftest  read, not run: GO on these bytes at 2026-12-13T19:34:52-05:00 by M0-D259
+eta: 0 unit(s) to run, 1 read and not run, ~0.00 s — basis: nothing to run on laserax-ai · mode scope · jobs 8 · nothing started
+=== GO ===
+tools_selftest · 0 arm(s) to run · 7 plant(s) read and not run (each vouched by its red)
+eta: 0 unit(s) to run, 7 read and not run, ~0.00 s — basis: nothing to run on laserax-ai · mode redarm · jobs 8 · nothing started
+=== GO ===
+copies: 13 files · OK 13 · PROPOSED 0 · DRIFT 0 · ADOPTION OWED 0 · ABSENT 0
+=== GO ===
+== 2026-12-24T19:54:27Z Verify 1, linux-pc
+anchor: 20 path×scope entries moved by this run
+anchor: 487 paths checked · 20353 skipped (4 classes) · 25 never checked · 65 stale · 0 unclassified · 0 owed · 577 covered of 20930 visible
+FAILED:
+  tools_selftest: tools_selftest[verify]: 1 failed; tools_selftest[verify]: its own verdict NO-GO: 1 check(s) failed · log milestones/m1/logs/M1-D13.tools_selftest.log
+verify: 12 passed, 1 failed, 0 skipped · 0/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 32 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 18.05->16.26
+=== NO-GO: tools_selftest: tools_selftest[verify]: 1 failed; tools_selftest[verify]: its own verdict NO-GO: 1 check(s) failed · log milestones/m1/logs/M1-D13.tools_selftest.log ===
+== 2026-12-24T19:55:03Z Verify 2, linux-pc
+tools_selftest · clean · NO-GO
+FAILED:
+  clean: tools_selftest[verify]: 1 failed; tools_selftest[verify]: its own verdict NO-GO: 1 check(s) failed - red with no plant, so a red plant would prove nothing; the plants are not counted
+redarm: 8 plants · 0 red · 0 vouched · 0 green · 0 errors · scope tools_selftest · 35 s · 8 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-D13.tools_selftest.redarm.log
+=== NO-GO: clean: tools_selftest[verify]: 1 failed; tools_selftest[verify]: its own verdict NO-GO: 1 check(s) failed - red with no plant, so a red plant would prove nothing; the plants are not counted ===
+== 2026-12-24T19:56:30Z Verify 1 again, the stub fixed, linux-pc
+anchor: 507 paths checked · 20353 skipped (4 classes) · 5 never checked · 65 stale · 0 unclassified · 0 owed · 577 covered of 20930 visible
+verify: 13 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 30 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 17.28->17.0
+=== GO ===
+== 2026-12-24T19:57:12Z Verify 2, linux-pc
+tools_selftest · clean · GO
+tools_selftest · plant tools-selftest-scratch · RED (proven: tools_selftest[scratch_copy]: 1 failed; tools_selftest[scratch_copy]: its own verdict NO-GO: 4 check(s) failed) · re-armed: (c) tools/pb/verify.py edited since its red (no file of tests: any test may load it)
+tools_selftest · plant tools-selftest-arms-at-once (case verify) · RED (proven: tools_selftest[verify]: 1 failed; tools_selftest[verify]: its own verdict NO-GO: 4 check(s) failed) · re-armed: (b) tools/pb/verify.py moved since its red
+tools_selftest · plant tools-selftest-launch-records (case launch) · RED (proven: tools_selftest[launch]: 1 failed; tools_selftest[launch]: its own verdict NO-GO: 3 failure(s)) · re-armed: (c) tools/pb/verify.py edited since its red (no file of tests: any test may load it)
+tools_selftest · plant tools-selftest-sigint (case verify) · RED (proven: tools_selftest[verify]: 1 failed; tools_selftest[verify]: its own verdict NO-GO: 1 check(s) failed) · re-armed: (b) tools/pb/verify.py moved since its red
+tools_selftest · plant redarm-runs-clean (case verify) · RED (proven: tools_selftest[verify]: 1 failed; tools_selftest[verify]: its own verdict NO-GO: 9 check(s) failed) · re-armed: (b) tools/pb/verify.py moved since its red
+tools_selftest · plant redarm-stale-record (case verify) · RED (proven: tools_selftest[verify]: 1 failed; tools_selftest[verify]: its own verdict NO-GO: 5 check(s) failed) · re-armed: (b) tools/pb/verify.py moved since its red
+tools_selftest · plant progress-step (case verify) · RED (proven: tools_selftest[verify]: 1 failed; tools_selftest[verify]: its own verdict NO-GO: 3 check(s) failed) · re-armed: (b) tools/pb/verify.py moved since its red
+tools_selftest · plant carry-moved (case verify) · RED (proven: tools_selftest[verify]: 1 failed; tools_selftest[verify]: its own verdict NO-GO: 1 check(s) failed) · re-armed: (a) no red proof yet
+redarm: 8 plants · 8 red · 0 vouched · 0 green · 0 errors · scope tools_selftest · 1 min · 8 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-D13.tools_selftest.redarm.log
+=== GO ===
+== 2026-12-24T19:58:47Z the carry, then Verify 3, linux-pc
+harness: tools/pb/verify.py moved c1e05f37ebb7 -> 97ed8c594fc5
+age · carried: pass of 2026-12-23T17:37:04-05:00 by M1-D12 · 4 red arm(s)
+blackbody · carried: pass of 2026-12-21T10:46:37-05:00 by M0-D290 · 1 red arm(s)
+burn_cell · carried: 6 red arm(s)
+calibrate_order · carried: 4 red arm(s)
+calibration · carried: 4 red arm(s)
+capture · carried: 9 red arm(s)
+classify · carried: pass of 2026-12-22T16:54:00-05:00 by M1-T2
+conservation · carried: pass of 2026-12-23T20:43:24-05:00 by M1-TR1a · 5 red arm(s)
+desktop · carried: 6 red arm(s)
+edits · carried: 9 red arm(s)
+ending · carried: pass of 2026-12-22T18:37:26-05:00 by M1-D1
+endings · carried: pass of 2026-12-24T14:38:19-05:00 by M1-TR1b
+fit · carried: pass of 2026-12-24T14:38:19-05:00 by M1-TR1b
+formats · carried: pass of 2026-12-22T16:34:46-05:00 by M1-T3 · 6 red arm(s)
+glow · carried: 3 red arm(s)
+heat_multigrid · carried: 2 red arm(s)
+held_core · carried: 2 red arm(s)
+latch · carried: 2 red arm(s)
+ledger · carried: 3 red arm(s)
+neutrino · carried: 3 red arm(s)
+objects · carried: pass of 2026-12-22T16:50:17-05:00 by M1-T2 · 13 red arm(s)
+readouts · carried: 2 red arm(s)
+sod · carried: 6 red arm(s)
+squeeze · carried: pass of 2026-12-24T14:38:19-05:00 by M1-TR1b
+stages · carried: pass of 2026-12-24T14:38:19-05:00 by M1-TR1b
+state · carried: 2 red arm(s)
+strings · carried: 1 red arm(s)
+time_control · carried: pass of 2026-12-21T13:59:05-05:00 by M0-D295 · 4 red arm(s)
+tools_selftest · pass not carried: it grades tools/pb/verify.py
+touch · carried: pass of 2026-12-24T14:38:19-05:00 by M1-TR1b
+ui_legend · carried: 7 red arm(s)
+ui_star · carried: 2 red arm(s)
+ui_tools · carried: 9 red arm(s)
+ui_zoom · carried: 2 red arm(s)
+web · carried: 10 red arm(s)
+passes: 14 stand on this tree - milestones/m1/logs/M1-D13.passes.json (the next harness edit's --from)
+carry: 13 pass(es) and 127 red arm(s) carried · 1 pass(es) not carried · 1 harness file(s) moved · nothing run · box laserax-ai
+=== GO ===
+stages    read, not run: GO on these bytes at 2026-12-24T14:38:19-05:00 by M1-TR1b, carried by M1-D13
+eta: 0 unit(s) to run, 5 read and not run, ~0.00 s — basis: nothing to run on laserax-ai · mode scope · jobs 8 · nothing started
+=== GO ===
+tools_selftest  GO (already GO on these bytes at 2026-12-24T14:57:03-05:00 by M1-D13, fingerprint bc0449f6be7b — not re-run)
+tools_selftest · red-arm proven by M1-D13 2026-12-24T14:58:36-05:00 (carry-moved, progress-step, redarm-runs-clean, redarm-stale-record, tools-selftest-arms-at-once, tools-selftest-launch-records, tools-selftest-scratch, tools-selftest-sigint) - not re-run
+FLAG oracle: tests/plants/tools-selftest-carry-moved.patch changed since M1-D13's start - a test, case or check M1-D13's Deliver: does not name
+FLAG oracle: tools/pb/verify.json changed since M1-D13's start - a test, case or check M1-D13's Deliver: does not name
+FLAG oracle: scope `tools_selftest` changed in tools/pb/verify.json - M1-D13's Deliver: names neither it nor the manifest
+logs: milestones/m1/logs/M1-D13.<scope>.log · record: loop_times.jsonl · tree e2a000209bc8+1b1d81a2d213
+anchor: 0 path×scope entries moved by this run
+anchor: 507 paths checked · 20356 skipped (4 classes) · 5 never checked · 65 stale · 0 unclassified · 0 owed · 577 covered of 20933 visible
+uncommitted: 99 path(s) not committed (30 changed, 69 untracked)
+left to the V: plan_lint (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+left to the V: ui_tools (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+verify: 13 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 10 arms owed · 1 not re-run · 0 NOT RUN · 0 not impacted · 0.11 s + loop 1.30 s · mode claim · jobs 8 · box laserax-ai · python 3.12.3 · load 11.89->11.89 · base: M1-D13's start 2026-12-24T14:46:20-05:00
+=== GO ===

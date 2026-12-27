@@ -1,0 +1,42 @@
+== 2026-12-26T00:20:35-05:00 top_speed[life] · task M1-V1 · box laserax-ai :: bash tests/gpu.sh top physics the_life
+== 2026-12-26T01:33:48-05:00 top_speed[frames] · task M1-V1 · box laserax-ai :: bash tests/gpu.sh top physics max_plans
+-- top_speed[frames] · exit=0 · 3.42 s
+    Finished `release` profile [optimized] target(s) in 0.06s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test top::max_plans_exactly_n_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-TOP adapter="NVIDIA GeForce RTX 5090" rung=max from=drop frames_only frames=60 frame_ms p50=40.40 p95=50.46 max=69.12 | steps_per_frame p50=2 max=3 | off_cap=0 f_target_switches=0 sim_time=2.587 life_wall_s=2.463 mean_speed=1.050 met=true
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 621 filtered out; finished in 3.27s
+
+
+== 2026-12-26T01:35:32-05:00 top_speed[refuse] · task M1-V1 · box laserax-ai :: bash tests/gpu.sh top physics refuses
+-- top_speed[refuse] · exit=0 · 0.11 s
+    Finished `release` profile [optimized] target(s) in 0.07s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test top::refuses_a_software_adapter ... 
+thread 'top::refuses_a_software_adapter' (2697689) panicked at crates/sr-engine/tests/gpu/top.rs:100:53:
+G-TOP is read on a hardware card only (§5.3, R21): "llvmpipe" is a software rasteriser, refused
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 621 filtered out; finished in 0.00s
+
+
+-- top_speed[life] · exit=0 · 5188.63 s
+    Finished `release` profile [optimized] target(s) in 0.08s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test top::the_life_at_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-TOP adapter="NVIDIA GeForce RTX 5090" rung=max from=drop until=stage:white_dwarf frames=103495 frame_ms p50=45.43 p95=84.80 max=276.70 | steps_per_frame p50=1 max=4 | off_cap=0 f_target_switches=0 sim_time=1721.789 life_wall_s=5147.196 mean_speed=0.335 met=true
+SR-TOP life trail=cloud@3/t0.089,collapsing@26/t0.631,protostar@279/t4.305,failed_star@577/t7.555,main_sequence@665/t8.738,he_core@144187/t1550.325,o_burn@151255/t1611.482,si_burn@153557/t1629.947,iron_core@157722/t1659.450,white_dwarf@167568/t1721.789
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 621 filtered out; finished in 5188.46s
+
+

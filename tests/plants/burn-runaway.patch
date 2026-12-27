@@ -4,6 +4,12 @@
    "t_si": 135,
    "q_h": 8700,
 -  "a_h_burn": 5e-4,
-+  "a_h_burn": 1e-3,
++  "a_h_burn": 5e-3,
    "a_he_burn": 1e-3,
    "a_c_alpha": 1e-3,
+--- a/assets/calibration.json
++++ b/assets/calibration.json
+@@ -17,2 +17,2 @@
+-  "physics_hash": "8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402",
++  "physics_hash": "ab6ae793340f5883d5cd85d0c1dbd465f608a73c09a3f0d14fb1a50b1f4dafe5",
+   "preset_mass_sb": {

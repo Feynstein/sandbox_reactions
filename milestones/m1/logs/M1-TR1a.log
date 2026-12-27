@@ -1,0 +1,105 @@
+== 2026-12-23T11:59:24-05:00 clean tree, narrowed cmds, linux-pc RTX 5090
+== bash tests/gpu.sh conservation_window physics energy
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 28.26s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test conservation_window::energy_over_the_supernovas_first_2000_steps ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=2000 sim_time=12.150802 until=unmet
+window-supernova: 2000 steps, 4 checkpoints, t 0.02 → 12.15; edge "leave"; invariants at the end: mass 9.643941e3 (start 9.643941e3), momentum (+8.4697e-6, +1.4118e-5) (start (+2.0053e-7, +1.1958e-6)), energy -5.508603e5 (start -5.508975e5); |W| 1.8816e6
+window-supernova: energy invariant drift 1.428e-5 |W| per τ_dyn at worst, bound 1e-3
+window-supernova: 0 of 4 windows over the bound; the five worst — 513..1009: 1.43e-5 · 1009..1505: 1.35e-5 · 1..513: 1.16e-5 · 1505..2000: 1.04e-5
+window-supernova: the worst window — steps 513..1009, Δinvariant +9.4279e0: potential -3.0801e5 · thermal +2.0795e5 · cold +7.8396e4 · radiated +7.5842e4 · nuclear_released -5.0190e4 · kinetic -4.1520e3 · floor_added +1.7320e2 · neutrino_lost +0.0000e0 · neutrino_deposited +0.0000e0 · escaped +0.0000e0 · swallowed +0.0000e0 · tools +0.0000e0 · edit_potential +0.0000e0
+window-supernova: the whole life — steps 1..2000, Δinvariant +3.7236e1: radiated +6.9135e5 · potential -5.9119e5 · nuclear_released -3.3222e5 · cold +1.4807e5 · thermal +4.5856e4 · kinetic +3.7261e4 · floor_added +7.4311e2 · escaped +1.6637e2 · neutrino_lost +0.0000e0 · neutrino_deposited +0.0000e0 · swallowed +0.0000e0 · tools +0.0000e0 · edit_potential +0.0000e0
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 617 filtered out; finished in 46.58s
+
+exit=0 wall=75 s — conservation_window physics energy
+== bash tests/gpu.sh conservation_window physics take_back
+    Finished `release` profile [optimized] target(s) in 0.09s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test conservation_window::take_back_over_the_sun_likes_first_2000_steps ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=2000 sim_time=24.646733 until=unmet
+window-sun: 2000 steps, 2 checkpoints, t 0.03 → 24.65; edge "bounce"; invariants at the end: mass 3.136724e3 (start 3.136724e3), momentum (+7.3624e-7, +2.9358e-6) (start (+2.6263e-7, +2.6263e-7)), energy -1.805759e5 (start -1.805928e5); |W| 5.5823e5
+window-sun: momentum invariant drift 2.977e-9 of the running peak Σm|u| at worst (step 1009); over the instant Σm|u| 6.795e-9 (step 2000, not graded); at the end Δp (+4.7360e-7, +2.6732e-6) of Σm|u| 3.9956e2; bound 1e-5
+window-sun: the whole life's momentum terms — steps 1..2000, Δinvariant (+4.7360e-7, +2.6732e-6): grid (-1.9988e-4, -3.7837e-4) · sinks (+0.0000e0, +0.0000e0) · escaped (+2.0035e-4, +3.8104e-4) · held (+0.0000e0, +0.0000e0)
+window-sun: |Δp| along the life — 1009: 3.20e-6 (Σm|u| 1.08e3) · 2000: 2.71e-6 (Σm|u| 4.00e2)
+window-sun: taken back over the life 1.979429e-2 = 1.841e-5 of the running peak Σm|u| 1.0752e3 (2000 steps); at worst 1.841e-5 of the running peak (step 2000), bound 5e-3 at every checkpoint and at the end (M0-D246); an f32 sum of 2000 steps: ulp 1.863e-9, so a step's take-back under 9.313e-10 (9.41e-5 of the mean step's 9.897e-6) adds nothing at the end, and the sum's rounding is at most 1.863e-6 = 9.41e-5 of it (1.73e-9 of the peak)
+window-sun: taken back along the life — 1009: 1.303e-2 = 1.21e-5 of the peak · 2000: 1.979e-2 = 1.84e-5 of the peak
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 617 filtered out; finished in 31.80s
+
+exit=0 wall=32 s — conservation_window physics take_back
+== bash tests/gpu.sh age_window physics the_age_never
+    Finished `release` profile [optimized] target(s) in 0.09s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test age_window::the_age_never_falls_over_the_touched_lifes_first_8000_steps ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+PB-PROGRESS age-touch-window step=3200 of=?
+touch-window step=3200 t=20.59 stage=main_sequence banked=main_sequence id=1 M=9479.0 X_H,c=0.682 Σ_c=5.734 R=57.5 age=8.1317e5 yr
+PB-PROGRESS age-touch-window step=6400 of=?
+touch-window step=6400 t=52.63 stage=main_sequence banked=main_sequence id=1 M=9104.5 X_H,c=0.534 Σ_c=7.671 R=52.6 age=3.4551e6 yr
+SR-HEADLESS DONE steps=8000 sim_time=69.746790 until=unmet
+touch: the age never fell over 8000 steps, the paint landed
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 617 filtered out; finished in 1071.53s
+
+exit=0 wall=1072 s — age_window physics the_age_never
+== bash tests/gpu.sh age physics the_graders
+    Finished `release` profile [optimized] target(s) in 0.14s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test age::the_graders_refuse_a_falling_age_a_jump_and_a_clock_off_the_suns_life ... graders graded on hand-made values
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 617 filtered out; finished in 0.00s
+
+exit=0 wall=0 s — age physics the_graders
+== 2026-12-23T12:24:08-05:00 bash tests/gpu.sh conservation physics the_supernova_in_a_leave_world_keeps_the_energy
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Finished `release` profile [optimized] target(s) in 0.12s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test conservation::the_supernova_in_a_leave_world_keeps_the_energy_invariant_within_g_cons ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=26002 sim_time=200.425922 until=met
+supernova: 26002 steps, 51 checkpoints, t 0.02 → 198.02; edge "leave"; invariants at the end: mass 9.643942e3 (start 9.643941e3), momentum (-1.5819e-2, -2.5569e-2) (start (+2.0053e-7, +1.1958e-6)), energy -5.508806e5 (start -5.508975e5); |W| 8.3770e6
+supernova: energy invariant drift 2.737e-5 |W| per τ_dyn at worst, bound 1e-3
+supernova: 0 of 51 windows over the bound; the five worst — 25010..25506: 2.74e-5 · 22514..23010: 2.07e-5 · 24002..24514: 1.44e-5 · 513..1009: 1.43e-5 · 20514..21010: 1.36e-5
+supernova: the worst window — steps 25010..25506, Δinvariant -7.1292e0: radiated +1.1406e5 · nuclear_released -6.1828e4 · floor_added -3.1133e4 · potential -1.3486e4 · thermal -7.2377e3 · escaped +4.0186e3 · kinetic -2.4929e3 · cold -2.0037e3 · neutrino_lost +1.0105e2 · neutrino_deposited -3.8976e0 · swallowed +0.0000e0 · tools +0.0000e0 · edit_potential +0.0000e0
+supernova: the whole life — steps 1..25506, Δinvariant +1.6920e1: radiated +3.7000e7 · nuclear_released -2.9984e7 · potential -7.0867e6 · floor_added -1.9330e6 · cold +1.7574e6 · escaped +3.9031e5 · thermal -2.9169e5 · neutrino_lost +1.2566e5 · kinetic +2.2625e4 · neutrino_deposited -7.7926e2 · swallowed +0.0000e0 · tools +0.0000e0 · edit_potential +0.0000e0
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 617 filtered out; finished in 760.22s
+
+exit=0 wall=761 s — conservation physics the_supernova_in_a_leave_world_keeps_the_energy
+== 2026-12-23T12:36:49-05:00 bash tests/gpu.sh age physics the_age_of_a_sun_like_star_with_iron
+    Finished `release` profile [optimized] target(s) in 0.09s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test age::the_age_of_a_sun_like_star_with_iron_painted_into_its_centre_never_jumps ... graders graded on hand-made values
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+PB-PROGRESS age-iron step=3200 of=6997
+iron step=3200 t=38.43 stage=main_sequence banked=main_sequence id=1 M=3122.2 X_H,c=0.725 Σ_c=8.811 R=14.6 age=2.1515e8 yr
+PB-PROGRESS age-iron step=6412 of=6997
+iron step=6412 t=73.39 stage=main_sequence banked=main_sequence id=1 M=3374.7 X_H,c=0.512 Σ_c=12.433 R=17.0 age=3.6959e8 yr
+SR-HEADLESS DONE steps=7000 sim_time=79.884996 until=unmet
+iron: 7000 steps, exit 2, 437 ticks with an age
+iron: X_H,c fell 0.201 with the iron; the age 2.7875e8 → 3.3937e8 years over the 64 ticks after it
+iron: graded from step 672; each stage's share of the age: main_sequence: 2.641e8 yr = 100.00 % (worst 3.2 × its visit's median, 3.2 × the stage's)
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 617 filtered out; finished in 502.16s
+
+exit=0 wall=502 s — age physics the_age_of_a_sun_like_star_with_iron

@@ -1,0 +1,7 @@
+mem t=0 before-chrome RTX_5090_mib=456 Quadro_RTX_4000_mib=234 
+mem t=10 procs=12 rss_mib=1794 pss_mib=771 pss_unread=0 RTX_5090_mib=525 Quadro_RTX_4000_mib=808 
+mem t=20 procs=12 rss_mib=1797 pss_mib=776 pss_unread=0 RTX_5090_mib=471 Quadro_RTX_4000_mib=808 
+mem t=31 procs=12 rss_mib=1814 pss_mib=902 pss_unread=0 RTX_5090_mib=24 Quadro_RTX_4000_mib=812 
+mem t=41 procs=12 rss_mib=1790 pss_mib=730 pss_unread=0 RTX_5090_mib=1306 Quadro_RTX_4000_mib=812 
+mem t=51 procs=12 rss_mib=1791 pss_mib=764 pss_unread=0 RTX_5090_mib=506 Quadro_RTX_4000_mib=812 
+mem t=61 procs=12 rss_mib=1790 pss_mib=763 pss_unread=0 RTX_5090_mib=480 Quadro_RTX_4000_mib=812 

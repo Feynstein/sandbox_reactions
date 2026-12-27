@@ -1,0 +1,16 @@
+progress: still running redarm ui_tools: plant tools-hold-per-frame · elapsed 30 s · ETA ~52 s — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm ui_tools: plant tools-stroke-head-lost · elapsed 1 min · ETA ~43 s — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm ui_tools: plant tools-edge-in · elapsed 2 min · ETA ~14 s — thin basis: one case of ui_tools: last run of ui_tools on laserax-ai (2026-12-22) (no arm of plant tools-cell-divide-first with seconds on record; no arm of plant tools-edge-in with seconds on record; no arm of plant tools-edge-out with seconds on record; no arm of plant tools-heat-full-strength with seconds on record; no arm of plant tools-hold-per-frame with seconds on record; no arm of plant tools-lists-neutron with seconds on record; no arm of plant tools-stroke-from-pointer with seconds on record; no arm of plant tools-stroke-head-lost with seconds on record; no arm of plant tools-stroke-tail-lost with seconds on record)
+progress: campaign ui_tools 9/9 plants · RED 9 · GREEN 0 · ERROR 0 · 2 min
+ui_tools · clean: proven by M1-T4 2026-12-22T19:30:57-05:00 (fingerprint 2422d816c33f) · a copy passed for M0-D262 2026-12-14T00:18:49-05:00
+ui_tools · plant tools-lists-neutron · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-hold-per-frame · RED (proven: 6 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-stroke-from-pointer · RED (proven: 5 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-stroke-head-lost · RED (proven: 4 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-stroke-tail-lost · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-cell-divide-first · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-edge-in · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-edge-out · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-heat-full-strength · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+redarm: 9 plants · 9 red · 0 vouched · 0 green · 0 errors · scope ui_tools · 2 min · 1 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-T4.ui_tools.redarm.log
+=== GO ===

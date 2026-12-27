@@ -1,0 +1,9 @@
+progress: still running observe_run · elapsed 30 s · ETA ~3 min — basis: last run of observe_run on laserax-ai (2026-12-22)
+progress: still running observe_run · elapsed 1 min · ETA ~3 min — basis: last run of observe_run on laserax-ai (2026-12-22)
+progress: scope observe_run GO 1 min wall · 1/1 scopes · elapsed 1 min · ETA ~0.00 s — basis: nothing to run on laserax-ai
+observe_run  15/0/0        1 min  GO
+logs: milestones/m1/logs/M1-D8.<scope>.log · record: loop_times.jsonl · tree e2a000209bc8+b3689977dfa7
+anchor: 177 path×scope entries moved by this run
+anchor: 500 paths checked · 20299 skipped (4 classes) · 2 never checked · 63 stale · 0 unclassified · 0 owed · 565 covered of 20864 visible
+verify: 15 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 1 min · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 2.94->15.33
+=== GO ===

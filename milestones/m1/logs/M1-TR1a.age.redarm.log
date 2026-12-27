@@ -1,0 +1,456 @@
+==== 2026-12-23T15:43:01-05:00 age · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai - one clean copy runs, and is recorded
+==== 2026-12-23T14:26:11-05:00 age · clean · a fresh scratch copy of the tree
+== 2026-12-23T14:26:13-05:00 age · task M1-TR1a · box laserax-ai :: bash tests/gpu.sh age physics
+-- age · exit=101 · 4607.72 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-6ja9lcar/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-6ja9lcar/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 21.87s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 4 tests
+test age::the_age_of_a_sun_like_star_with_iron_painted_into_its_centre_never_jumps ... graders graded on hand-made values
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+PB-PROGRESS age-iron step=3200 of=?
+iron step=3200 t=38.43 stage=main_sequence banked=main_sequence id=1 M=3122.2 X_H,c=0.725 Σ_c=8.811 R=14.6 age=2.1515e8 yr
+PB-PROGRESS age-iron step=6412 of=?
+iron step=6412 t=73.39 stage=main_sequence banked=main_sequence id=1 M=3374.7 X_H,c=0.512 Σ_c=12.433 R=17.0 age=3.6959e8 yr
+SR-HEADLESS DONE steps=7000 sim_time=79.884996 until=unmet
+iron: 7000 steps, exit 2, 437 ticks with an age
+iron: X_H,c fell 0.201 with the iron; the age 2.7875e8 → 3.3937e8 years over the 64 ticks after it
+iron: graded from step 672; each stage's share of the age: main_sequence: 2.641e8 yr = 100.00 % (worst 3.2 × its visit's median, 3.2 × the stage's)
+ok
+test age::the_age_of_the_massive_star_never_falls_and_never_jumps_under_a_paint_and_an_erase ... graders graded on hand-made values
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+PB-PROGRESS age-touch step=3200 of=?
+touch step=3200 t=20.59 stage=main_sequence banked=main_sequence id=1 M=9479.0 X_H,c=0.682 Σ_c=5.734 R=57.5 age=8.1317e5 yr
+PB-PROGRESS age-touch step=6400 of=?
+touch step=6400 t=52.63 stage=main_sequence banked=main_sequence id=1 M=9104.5 X_H,c=0.534 Σ_c=7.671 R=52.6 age=3.4551e6 yr
+PB-PROGRESS age-touch step=9600 of=?
+touch step=9600 t=87.73 stage=he_core banked=main_sequence id=1 M=11339.3 X_H,c=0.529 Σ_c=8.456 R=220.4 age=6.3927e6 yr
+PB-PROGRESS age-touch step=12800 of=?
+touch step=12800 t=120.92 stage=he_core banked=main_sequence id=1 M=10217.4 X_H,c=0.345 Σ_c=12.981 R=187.6 age=9.0708e6 yr
+PB-PROGRESS age-touch step=16004 of=?
+touch step=16004 t=150.47 stage=he_core banked=main_sequence id=1 M=7939.6 X_H,c=0.152 Σ_c=27.652 R=183.8 age=1.4046e7 yr
+PB-PROGRESS age-touch step=19204 of=?
+touch step=19204 t=179.60 stage=o_burn banked=o_burn id=1 M=7482.7 X_H,c=0.032 Σ_c=70.297 R=324.2 age=1.5507e7 yr
+PB-PROGRESS age-touch step=22404 of=?
+touch step=22404 t=203.60 stage=si_burn banked=main_sequence id=1 M=6115.8 X_H,c=0.002 Σ_c=176.965 R=366.5 age=1.5986e7 yr
+PB-PROGRESS age-touch step=25589 of=?
+touch step=25589 t=223.00 stage=supernova banked=supernova id=1 M=4864.6 X_H,c=0.069 Σ_c=591.512 R=359.8 age=1.7422e7 yr
+PB-PROGRESS age-touch step=28789 of=?
+touch step=28789 t=239.68 stage=neutron_star banked=neutron_star id=1 M=3560.8 X_H,c=0.018 Σ_c=780.031 R=2.0 age=3.4056e8 yr
+SR-HEADLESS DONE steps=30181 sim_time=246.501422 until=met
+touch: 30181 steps, exit 0, 1887 ticks with an age, summary objects [{"age_years":1022634365.3201636,"at_x_h":{"luminosity":106394.02840216392,"radius":195.40599177957043,"sim_time":120.10966580593958,"t_c":94.26136779785156,"x_h_c":0.35},"ending":"neutron_star","id":1,"mass_sb":3571.3029881333932,"mass_suns":1.8863747526230543,"predicted_ending":["white_dwarf"],"stage":"neutron_star","stages":[{"from_step":3,"sim_time":0.04056953825056553,"stage":"protostar"},{"from_step":662,"sim_time":3.903215568047017,"stage":"main_sequence"},{"from_step":7131,"sim_time":60.08756922697648,"stage":"he_core"},{"from_step":19108,"sim_time":178.80902857799083,"stage":"o_burn"},{"from_step":21156,"sim_time":194.7102859779261,"stage":"si_burn"},{"from_step":22708,"sim_time":205.65574353700504,"stage":"he_shell"},{"from_step":24900,"sim_time":219.24839358963072,"stage":"core_collapse"},{"from_step":24901,"sim_time":219.25405670609325,"stage":"supernova"},{"from_step":28149,"sim_time":236.4492975305766,"stage":"neutron_star"}]}]
+touch: the edits: Ok((0.09196960926055908, 0.20554613394756466))
+touch: the paint raised X_H,c by 0.092; the erase took 20.6 % of the mass
+
+thread 'age::the_age_of_the_massive_star_never_falls_and_never_jumps_under_a_paint_and_an_erase' (1165233) panicked at crates/sr-engine/tests/gpu/age.rs:760:62:
+touch: the age jumped in main_sequence (shown he_core) at step 7440: 6.8817e4 years per t.u., 13.8 × the median 4.9982e3 of this visit of the stage (bound 10 ×)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test age::the_graders_refuse_a_falling_age_a_jump_and_a_clock_off_the_suns_life ... graders graded on hand-made values
+ok
+test age::the_sun_like_star_reaches_its_white_dwarf_reading_about_the_age_the_table_sums_to ... graders graded on hand-made values
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+PB-PROGRESS age-sun step=3201 of=?
+sun step=3201 t=38.44 stage=main_sequence banked=main_sequence id=1 M=3122.2 X_H,c=0.725 Σ_c=8.811 R=14.6 age=8.8922e7 yr
+PB-PROGRESS age-sun step=6401 of=?
+sun step=6401 t=74.37 stage=main_sequence banked=main_sequence id=1 M=3125.6 X_H,c=0.714 Σ_c=9.423 R=14.3 age=2.3975e8 yr
+PB-PROGRESS age-sun step=9601 of=?
+sun step=9601 t=110.04 stage=main_sequence banked=main_sequence id=1 M=3126.3 X_H,c=0.702 Σ_c=9.615 R=14.3 age=4.0332e8 yr
+PB-PROGRESS age-sun step=12801 of=?
+sun step=12801 t=145.71 stage=main_sequence banked=main_sequence id=1 M=3127.0 X_H,c=0.690 Σ_c=9.758 R=14.3 age=5.7037e8 yr
+PB-PROGRESS age-sun step=16001 of=?
+sun step=16001 t=181.41 stage=main_sequence banked=main_sequence id=1 M=3127.2 X_H,c=0.677 Σ_c=9.892 R=14.3 age=7.3842e8 yr
+PB-PROGRESS age-sun step=19201 of=?
+sun step=19201 t=217.16 stage=main_sequence banked=main_sequence id=1 M=3127.2 X_H,c=0.665 Σ_c=9.999 R=14.3 age=9.0802e8 yr
+PB-PROGRESS age-sun step=22401 of=?
+sun step=22401 t=252.99 stage=main_sequence banked=main_sequence id=1 M=3127.0 X_H,c=0.652 Σ_c=10.125 R=14.4 age=1.0772e9 yr
+PB-PROGRESS age-sun step=25601 of=?
+sun step=25601 t=288.85 stage=main_sequence banked=main_sequence id=1 M=3126.7 X_H,c=0.640 Σ_c=10.290 R=14.4 age=1.2484e9 yr
+PB-PROGRESS age-sun step=28801 of=?
+sun step=28801 t=324.73 stage=main_sequence banked=main_sequence id=1 M=3126.4 X_H,c=0.627 Σ_c=10.470 R=14.4 age=1.4220e9 yr
+PB-PROGRESS age-sun step=32001 of=?
+sun step=32001 t=360.61 stage=main_sequence banked=main_sequence id=1 M=3126.0 X_H,c=0.614 Σ_c=10.643 R=14.4 age=1.5968e9 yr
+PB-PROGRESS age-sun step=35201 of=?
+sun step=35201 t=396.52 stage=main_sequence banked=main_sequence id=1 M=3125.6 X_H,c=0.602 Σ_c=10.839 R=14.4 age=1.7735e9 yr
+PB-PROGRESS age-sun step=38401 of=?
+sun step=38401 t=432.44 stage=main_sequence banked=main_sequence id=1 M=3125.1 X_H,c=0.588 Σ_c=11.032 R=14.4 age=1.9523e9 yr
+PB-PROGRESS age-sun step=41601 of=?
+sun step=41601 t=468.36 stage=main_sequence banked=main_sequence id=1 M=3124.4 X_H,c=0.575 Σ_c=11.254 R=14.4 age=2.1336e9 yr
+PB-PROGRESS age-sun step=44801 of=?
+sun step=44801 t=504.28 stage=main_sequence banked=main_sequence id=1 M=3123.7 X_H,c=0.562 Σ_c=11.479 R=14.4 age=2.3170e9 yr
+PB-PROGRESS age-sun step=48001 of=?
+sun step=48001 t=540.19 stage=main_sequence banked=main_sequence id=1 M=3123.1 X_H,c=0.548 Σ_c=11.722 R=14.4 age=2.5034e9 yr
+PB-PROGRESS age-sun step=51201 of=?
+sun step=51201 t=576.10 stage=main_sequence banked=main_sequence id=1 M=3122.3 X_H,c=0.535 Σ_c=11.979 R=14.4 age=2.6903e9 yr
+PB-PROGRESS age-sun step=54401 of=?
+sun step=54401 t=612.00 stage=main_sequence banked=main_sequence id=1 M=3121.5 X_H,c=0.521 Σ_c=12.251 R=14.4 age=2.8798e9 yr
+PB-PROGRESS age-sun step=57601 of=?
+sun step=57601 t=647.87 stage=main_sequence banked=main_sequence id=1 M=3120.8 X_H,c=0.507 Σ_c=12.547 R=14.4 age=3.0723e9 yr
+PB-PROGRESS age-sun step=60801 of=?
+sun step=60801 t=683.71 stage=main_sequence banked=main_sequence id=1 M=3120.0 X_H,c=0.492 Σ_c=12.854 R=14.5 age=3.2683e9 yr
+PB-PROGRESS age-sun step=64001 of=?
+sun step=64001 t=719.52 stage=main_sequence banked=main_sequence id=1 M=3119.1 X_H,c=0.478 Σ_c=13.198 R=14.5 age=3.4663e9 yr
+PB-PROGRESS age-sun step=67201 of=?
+sun step=67201 t=755.27 stage=main_sequence banked=main_sequence id=1 M=3118.3 X_H,c=0.463 Σ_c=13.568 R=14.5 age=3.6672e9 yr
+PB-PROGRESS age-sun step=70401 of=?
+sun step=70401 t=790.96 stage=main_sequence banked=main_sequence id=1 M=3117.3 X_H,c=0.448 Σ_c=13.964 R=14.5 age=3.8720e9 yr
+PB-PROGRESS age-sun step=73601 of=?
+sun step=73601 t=826.59 stage=main_sequence banked=main_sequence id=1 M=3116.3 X_H,c=0.433 Σ_c=14.399 R=14.5 age=4.0818e9 yr
+PB-PROGRESS age-sun step=76801 of=?
+sun step=76801 t=862.14 stage=main_sequence banked=main_sequence id=1 M=3115.3 X_H,c=0.417 Σ_c=14.863 R=14.5 age=4.2932e9 yr
+PB-PROGRESS age-sun step=80001 of=?
+sun step=80001 t=897.60 stage=main_sequence banked=main_sequence id=1 M=3114.2 X_H,c=0.402 Σ_c=15.371 R=14.5 age=4.5051e9 yr
+PB-PROGRESS age-sun step=83201 of=?
+sun step=83201 t=932.95 stage=main_sequence banked=main_sequence id=1 M=3113.1 X_H,c=0.386 Σ_c=15.925 R=14.6 age=4.7203e9 yr
+PB-PROGRESS age-sun step=86401 of=?
+sun step=86401 t=968.18 stage=main_sequence banked=main_sequence id=1 M=3111.9 X_H,c=0.370 Σ_c=16.540 R=14.6 age=4.9408e9 yr
+PB-PROGRESS age-sun step=89601 of=?
+sun step=89601 t=1003.27 stage=main_sequence banked=main_sequence id=1 M=3110.7 X_H,c=0.353 Σ_c=17.220 R=14.6 age=5.1677e9 yr
+PB-PROGRESS age-sun step=92801 of=?
+sun step=92801 t=1038.20 stage=main_sequence banked=main_sequence id=1 M=3109.4 X_H,c=0.336 Σ_c=17.976 R=14.6 age=5.4010e9 yr
+PB-PROGRESS age-sun step=96001 of=?
+sun step=96001 t=1072.95 stage=main_sequence banked=main_sequence id=1 M=3107.8 X_H,c=0.319 Σ_c=18.811 R=14.6 age=5.6330e9 yr
+PB-PROGRESS age-sun step=99201 of=?
+sun step=99201 t=1107.48 stage=main_sequence banked=main_sequence id=1 M=3106.5 X_H,c=0.302 Σ_c=19.743 R=14.6 age=5.8663e9 yr
+PB-PROGRESS age-sun step=102401 of=?
+sun step=102401 t=1141.79 stage=main_sequence banked=main_sequence id=1 M=3104.7 X_H,c=0.285 Σ_c=20.792 R=14.6 age=6.1027e9 yr
+PB-PROGRESS age-sun step=105601 of=?
+sun step=105601 t=1175.82 stage=main_sequence banked=main_sequence id=1 M=3102.7 X_H,c=0.267 Σ_c=21.984 R=14.6 age=6.3478e9 yr
+PB-PROGRESS age-sun step=108801 of=?
+sun step=108801 t=1209.55 stage=main_sequence banked=main_sequence id=1 M=3100.7 X_H,c=0.249 Σ_c=23.339 R=14.6 age=6.5940e9 yr
+PB-PROGRESS age-sun step=112001 of=?
+sun step=112001 t=1242.93 stage=main_sequence banked=main_sequence id=1 M=3098.2 X_H,c=0.231 Σ_c=24.890 R=14.6 age=6.8392e9 yr
+PB-PROGRESS age-sun step=115201 of=?
+sun step=115201 t=1275.92 stage=main_sequence banked=main_sequence id=1 M=3095.2 X_H,c=0.213 Σ_c=26.702 R=14.6 age=7.0945e9 yr
+PB-PROGRESS age-sun step=118401 of=?
+sun step=118401 t=1308.46 stage=main_sequence banked=main_sequence id=1 M=3092.0 X_H,c=0.194 Σ_c=28.814 R=14.5 age=7.3488e9 yr
+PB-PROGRESS age-sun step=121601 of=?
+sun step=121601 t=1340.50 stage=main_sequence banked=main_sequence id=1 M=3087.7 X_H,c=0.175 Σ_c=31.304 R=14.5 age=7.6097e9 yr
+PB-PROGRESS age-sun step=124801 of=?
+sun step=124801 t=1371.98 stage=main_sequence banked=main_sequence id=1 M=3082.5 X_H,c=0.157 Σ_c=34.266 R=14.4 age=7.8613e9 yr
+PB-PROGRESS age-sun step=128001 of=?
+sun step=128001 t=1402.84 stage=main_sequence banked=main_sequence id=1 M=3076.1 X_H,c=0.138 Σ_c=37.912 R=14.4 age=8.1205e9 yr
+PB-PROGRESS age-sun step=131201 of=?
+sun step=131201 t=1432.98 stage=main_sequence banked=main_sequence id=1 M=3067.9 X_H,c=0.119 Σ_c=42.518 R=14.3 age=8.3793e9 yr
+PB-PROGRESS age-sun step=134401 of=?
+sun step=134401 t=1462.41 stage=main_sequence banked=main_sequence id=1 M=3057.8 X_H,c=0.101 Σ_c=48.642 R=14.3 age=8.6198e9 yr
+PB-PROGRESS age-sun step=137601 of=?
+sun step=137601 t=1491.31 stage=main_sequence banked=main_sequence id=1 M=3047.6 X_H,c=0.091 Σ_c=54.470 R=13.2 age=8.7623e9 yr
+PB-PROGRESS age-sun step=140801 of=?
+sun step=140801 t=1519.52 stage=main_sequence banked=main_sequence id=1 M=3037.3 X_H,c=0.076 Σ_c=62.635 R=11.6 age=8.9784e9 yr
+PB-PROGRESS age-sun step=144001 of=?
+sun step=144001 t=1546.78 stage=main_sequence banked=main_sequence id=1 M=3026.2 X_H,c=0.060 Σ_c=70.312 R=10.6 age=9.1864e9 yr
+PB-PROGRESS age-sun step=147201 of=?
+sun step=147201 t=1574.46 stage=he_core banked=he_core id=1 M=2963.0 X_H,c=0.049 Σ_c=57.512 R=13.2 age=9.3805e9 yr
+PB-PROGRESS age-sun step=150401 of=?
+sun step=150401 t=1602.16 stage=he_core banked=he_core id=1 M=2854.2 X_H,c=0.026 Σ_c=67.570 R=13.8 age=9.4097e9 yr
+PB-PROGRESS age-sun step=153601 of=?
+sun step=153601 t=1628.21 stage=si_burn banked=si_burn id=1 M=2743.1 X_H,c=0.003 Σ_c=115.744 R=6.3 age=9.4392e9 yr
+PB-PROGRESS age-sun step=156801 of=?
+sun step=156801 t=1651.29 stage=si_burn banked=si_burn id=1 M=2704.8 X_H,c=0.005 Σ_c=201.692 R=2.1 age=9.4459e9 yr
+PB-PROGRESS age-sun step=160001 of=?
+sun step=160001 t=1671.88 stage=iron_core banked=iron_core id=1 M=2713.3 X_H,c=0.000 Σ_c=227.113 R=2.0 age=9.5299e9 yr
+PB-PROGRESS age-sun step=163201 of=?
+sun step=163201 t=1691.98 stage=iron_core banked=iron_core id=1 M=2717.6 X_H,c=0.000 Σ_c=280.000 R=2.3 age=9.5299e9 yr
+PB-PROGRESS age-sun step=166401 of=?
+sun step=166401 t=1712.61 stage=iron_core banked=iron_core id=1 M=2720.6 X_H,c=0.000 Σ_c=280.000 R=2.3 age=9.5299e9 yr
+PB-PROGRESS age-sun step=169601 of=?
+sun step=169601 t=1733.35 stage=white_dwarf banked=white_dwarf id=1 M=2722.9 X_H,c=0.000 Σ_c=280.000 R=2.3 age=9.6233e9 yr
+SR-HEADLESS DONE steps=171009 sim_time=1742.486306 until=met
+sun: 171009 steps, exit 0; each stage's share of the age: collapsing: 1.000e6 yr = 0.01 % (worst 0.0 × its visit's median, 0.0 × the stage's); main_sequence (shown he_core, si_burn): 9.400e9 yr = 89.21 % (worst 0.0 × its visit's median, 0.0 × the stage's); he_core: 1.288e8 yr = 1.22 % (worst 0.0 × its visit's median, 0.0 × the stage's); o_burn (shown si_burn): 2.161e0 yr = 0.00 % (worst 0.0 × its visit's median, 0.0 × the stage's); si_burn: 4.822e-2 yr = 0.00 % (worst 0.0 × its visit's median, 0.0 × the stage's); iron_core: 1.408e-3 yr = 0.00 % (worst 0.0 × its visit's median, 0.0 × the stage's); white_dwarf: 1.007e9 yr = 9.56 % (worst 0.0 × its visit's median, 0.0 × the stage's)
+sun: the white dwarf reads 1.0537e10 years (0.87 × 1.21e10)
+ok
+
+failures:
+
+failures:
+    age::the_age_of_the_massive_star_never_falls_and_never_jumps_under_a_paint_and_an_erase
+
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 614 filtered out; finished in 4585.70s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-23T20:02:16-05:00 age · clean: no copy of the tree has passed this check under this manifest entry and these copy rules on laserax-ai - one clean copy runs, and is recorded
+==== 2026-12-23T18:17:52-05:00 age · clean · a fresh scratch copy of the tree
+== 2026-12-23T18:17:53-05:00 age · task M1-TR1a · box laserax-ai :: bash tests/gpu.sh age physics
+-- age · exit=0 · 4696.86 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-ku9xtkus/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-ku9xtkus/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 11.52s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 4 tests
+test age::the_age_of_a_sun_like_star_with_iron_painted_into_its_centre_never_jumps ... graders graded on hand-made values
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+PB-PROGRESS age-iron step=3200 of=?
+iron step=3200 t=38.43 stage=main_sequence banked=main_sequence id=1 M=3122.2 X_H,c=0.725 Σ_c=8.811 R=14.6 age=2.1515e8 yr
+PB-PROGRESS age-iron step=6412 of=?
+iron step=6412 t=73.39 stage=main_sequence banked=main_sequence id=1 M=3374.7 X_H,c=0.512 Σ_c=12.433 R=17.0 age=3.6959e8 yr
+SR-HEADLESS DONE steps=7000 sim_time=79.884996 until=unmet
+iron: 7000 steps, exit 2, 437 ticks with an age
+iron: X_H,c fell 0.201 with the iron; the age 2.7875e8 → 3.3937e8 years over the 64 ticks after it
+iron: graded from step 672; each stage's share of the age: main_sequence: 2.641e8 yr = 100.00 % (worst 3.2 × its visit's median, 3.2 × the stage's)
+ok
+test age::the_age_of_the_massive_star_never_falls_and_never_jumps_under_a_paint_and_an_erase ... graders graded on hand-made values
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+PB-PROGRESS age-touch step=3200 of=?
+touch step=3200 t=20.59 stage=main_sequence banked=main_sequence id=1 M=9479.0 X_H,c=0.682 Σ_c=5.734 R=57.5 age=8.1317e5 yr
+PB-PROGRESS age-touch step=6400 of=?
+touch step=6400 t=52.63 stage=main_sequence banked=main_sequence id=1 M=9104.5 X_H,c=0.534 Σ_c=7.671 R=52.6 age=3.4551e6 yr
+PB-PROGRESS age-touch step=9600 of=?
+touch step=9600 t=87.73 stage=he_core banked=main_sequence id=1 M=11339.3 X_H,c=0.529 Σ_c=8.456 R=220.4 age=6.3927e6 yr
+PB-PROGRESS age-touch step=12800 of=?
+touch step=12800 t=120.92 stage=he_core banked=main_sequence id=1 M=10217.4 X_H,c=0.345 Σ_c=12.981 R=187.6 age=9.0708e6 yr
+PB-PROGRESS age-touch step=16004 of=?
+touch step=16004 t=150.47 stage=he_core banked=main_sequence id=1 M=7939.6 X_H,c=0.152 Σ_c=27.652 R=183.8 age=1.4046e7 yr
+PB-PROGRESS age-touch step=19204 of=?
+touch step=19204 t=179.60 stage=o_burn banked=o_burn id=1 M=7482.7 X_H,c=0.032 Σ_c=70.297 R=324.2 age=1.5507e7 yr
+PB-PROGRESS age-touch step=22404 of=?
+touch step=22404 t=203.60 stage=si_burn banked=main_sequence id=1 M=6115.8 X_H,c=0.002 Σ_c=176.965 R=366.5 age=1.5986e7 yr
+PB-PROGRESS age-touch step=25589 of=?
+touch step=25589 t=223.00 stage=supernova banked=supernova id=1 M=4864.6 X_H,c=0.069 Σ_c=591.512 R=359.8 age=1.7422e7 yr
+PB-PROGRESS age-touch step=28789 of=?
+touch step=28789 t=239.68 stage=neutron_star banked=neutron_star id=1 M=3560.8 X_H,c=0.018 Σ_c=780.031 R=2.0 age=3.4056e8 yr
+SR-HEADLESS DONE steps=30181 sim_time=246.501422 until=met
+touch: 30181 steps, exit 0, 1887 ticks with an age, summary objects [{"age_years":1022634365.3201636,"at_x_h":{"luminosity":106394.02840216392,"radius":195.40599177957043,"sim_time":120.10966580593958,"t_c":94.26136779785156,"x_h_c":0.35},"ending":"neutron_star","id":1,"mass_sb":3571.3029881333932,"mass_suns":1.8863747526230543,"predicted_ending":["white_dwarf"],"stage":"neutron_star","stages":[{"from_step":3,"sim_time":0.04056953825056553,"stage":"protostar"},{"from_step":662,"sim_time":3.903215568047017,"stage":"main_sequence"},{"from_step":7131,"sim_time":60.08756922697648,"stage":"he_core"},{"from_step":19108,"sim_time":178.80902857799083,"stage":"o_burn"},{"from_step":21156,"sim_time":194.7102859779261,"stage":"si_burn"},{"from_step":22708,"sim_time":205.65574353700504,"stage":"he_shell"},{"from_step":24900,"sim_time":219.24839358963072,"stage":"core_collapse"},{"from_step":24901,"sim_time":219.25405670609325,"stage":"supernova"},{"from_step":28149,"sim_time":236.4492975305766,"stage":"neutron_star"}]}]
+touch: the edits: Ok((0.09196960926055908, 0.20554613394756466))
+touch: the paint raised X_H,c by 0.092; the erase took 20.6 % of the mass
+touch: each stage's share of the age: protostar: 1.084e4 yr = 0.00 % (worst 2.1 × its visit's median, 2.1 × the stage's); main_sequence (shown he_core, si_burn, he_shell): 1.283e7 yr = 1.25 % (worst 5.4 × its visit's median, 4.8 × the stage's, 91 increments on the burn clock skipped over steps 7120–22916, 0 of them over 10 ×); he_core: 3.268e6 yr = 0.32 % (worst 3.1 × its visit's median, 36.3 × the stage's, 211 increments on the burn clock skipped over steps 7136–19108, 0 of them over 10 ×); o_burn: 2.227e0 yr = 0.00 % (worst 1.3 × its visit's median, 1.3 × the stage's, 128 increments on the burn clock skipped over steps 19108–21156, 0 of them over 10 ×); si_burn: 4.605e-2 yr = 0.00 % (worst 1.3 × its visit's median, 1.3 × the stage's, 59 increments on the burn clock skipped over steps 21156–22100, 0 of them over 10 ×); he_shell: 1.311e6 yr = 0.13 % (worst 1.0 × its visit's median, 1.0 × the stage's); core_collapse: 0.000e0 yr = 0.00 % (worst 0.0 × its visit's median, 0.0 × the stage's); supernova: 0.000e0 yr = 0.00 % (worst 0.0 × its visit's median, 0.0 × the stage's); neutron_star: 1.005e9 yr = 98.30 % (worst 0.0 × its visit's median, 1.0 × the stage's)
+ok
+test age::the_graders_refuse_a_falling_age_a_jump_and_a_clock_off_the_suns_life ... graders graded on hand-made values
+ok
+test age::the_sun_like_star_reaches_its_white_dwarf_reading_about_the_age_the_table_sums_to ... graders graded on hand-made values
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+PB-PROGRESS age-sun step=3201 of=?
+sun step=3201 t=38.44 stage=main_sequence banked=main_sequence id=1 M=3122.2 X_H,c=0.725 Σ_c=8.811 R=14.6 age=8.8922e7 yr
+PB-PROGRESS age-sun step=6401 of=?
+sun step=6401 t=74.37 stage=main_sequence banked=main_sequence id=1 M=3125.6 X_H,c=0.714 Σ_c=9.423 R=14.3 age=2.3975e8 yr
+PB-PROGRESS age-sun step=9601 of=?
+sun step=9601 t=110.04 stage=main_sequence banked=main_sequence id=1 M=3126.3 X_H,c=0.702 Σ_c=9.615 R=14.3 age=4.0332e8 yr
+PB-PROGRESS age-sun step=12801 of=?
+sun step=12801 t=145.71 stage=main_sequence banked=main_sequence id=1 M=3127.0 X_H,c=0.690 Σ_c=9.758 R=14.3 age=5.7037e8 yr
+PB-PROGRESS age-sun step=16001 of=?
+sun step=16001 t=181.41 stage=main_sequence banked=main_sequence id=1 M=3127.2 X_H,c=0.677 Σ_c=9.892 R=14.3 age=7.3842e8 yr
+PB-PROGRESS age-sun step=19201 of=?
+sun step=19201 t=217.16 stage=main_sequence banked=main_sequence id=1 M=3127.2 X_H,c=0.665 Σ_c=9.999 R=14.3 age=9.0802e8 yr
+PB-PROGRESS age-sun step=22401 of=?
+sun step=22401 t=252.99 stage=main_sequence banked=main_sequence id=1 M=3127.0 X_H,c=0.652 Σ_c=10.125 R=14.4 age=1.0772e9 yr
+PB-PROGRESS age-sun step=25601 of=?
+sun step=25601 t=288.85 stage=main_sequence banked=main_sequence id=1 M=3126.7 X_H,c=0.640 Σ_c=10.290 R=14.4 age=1.2484e9 yr
+PB-PROGRESS age-sun step=28801 of=?
+sun step=28801 t=324.73 stage=main_sequence banked=main_sequence id=1 M=3126.4 X_H,c=0.627 Σ_c=10.470 R=14.4 age=1.4220e9 yr
+PB-PROGRESS age-sun step=32001 of=?
+sun step=32001 t=360.61 stage=main_sequence banked=main_sequence id=1 M=3126.0 X_H,c=0.614 Σ_c=10.643 R=14.4 age=1.5968e9 yr
+PB-PROGRESS age-sun step=35201 of=?
+sun step=35201 t=396.52 stage=main_sequence banked=main_sequence id=1 M=3125.6 X_H,c=0.602 Σ_c=10.839 R=14.4 age=1.7735e9 yr
+PB-PROGRESS age-sun step=38401 of=?
+sun step=38401 t=432.44 stage=main_sequence banked=main_sequence id=1 M=3125.1 X_H,c=0.588 Σ_c=11.032 R=14.4 age=1.9523e9 yr
+PB-PROGRESS age-sun step=41601 of=?
+sun step=41601 t=468.36 stage=main_sequence banked=main_sequence id=1 M=3124.4 X_H,c=0.575 Σ_c=11.254 R=14.4 age=2.1336e9 yr
+PB-PROGRESS age-sun step=44801 of=?
+sun step=44801 t=504.28 stage=main_sequence banked=main_sequence id=1 M=3123.7 X_H,c=0.562 Σ_c=11.479 R=14.4 age=2.3170e9 yr
+PB-PROGRESS age-sun step=48001 of=?
+sun step=48001 t=540.19 stage=main_sequence banked=main_sequence id=1 M=3123.1 X_H,c=0.548 Σ_c=11.722 R=14.4 age=2.5034e9 yr
+PB-PROGRESS age-sun step=51201 of=?
+sun step=51201 t=576.10 stage=main_sequence banked=main_sequence id=1 M=3122.3 X_H,c=0.535 Σ_c=11.979 R=14.4 age=2.6903e9 yr
+PB-PROGRESS age-sun step=54401 of=?
+sun step=54401 t=612.00 stage=main_sequence banked=main_sequence id=1 M=3121.5 X_H,c=0.521 Σ_c=12.251 R=14.4 age=2.8798e9 yr
+PB-PROGRESS age-sun step=57601 of=?
+sun step=57601 t=647.87 stage=main_sequence banked=main_sequence id=1 M=3120.8 X_H,c=0.507 Σ_c=12.547 R=14.4 age=3.0723e9 yr
+PB-PROGRESS age-sun step=60801 of=?
+sun step=60801 t=683.71 stage=main_sequence banked=main_sequence id=1 M=3120.0 X_H,c=0.492 Σ_c=12.854 R=14.5 age=3.2683e9 yr
+PB-PROGRESS age-sun step=64001 of=?
+sun step=64001 t=719.52 stage=main_sequence banked=main_sequence id=1 M=3119.1 X_H,c=0.478 Σ_c=13.198 R=14.5 age=3.4663e9 yr
+PB-PROGRESS age-sun step=67201 of=?
+sun step=67201 t=755.27 stage=main_sequence banked=main_sequence id=1 M=3118.3 X_H,c=0.463 Σ_c=13.568 R=14.5 age=3.6672e9 yr
+PB-PROGRESS age-sun step=70401 of=?
+sun step=70401 t=790.96 stage=main_sequence banked=main_sequence id=1 M=3117.3 X_H,c=0.448 Σ_c=13.964 R=14.5 age=3.8720e9 yr
+PB-PROGRESS age-sun step=73601 of=?
+sun step=73601 t=826.59 stage=main_sequence banked=main_sequence id=1 M=3116.3 X_H,c=0.433 Σ_c=14.399 R=14.5 age=4.0818e9 yr
+PB-PROGRESS age-sun step=76801 of=?
+sun step=76801 t=862.14 stage=main_sequence banked=main_sequence id=1 M=3115.3 X_H,c=0.417 Σ_c=14.863 R=14.5 age=4.2932e9 yr
+PB-PROGRESS age-sun step=80001 of=?
+sun step=80001 t=897.60 stage=main_sequence banked=main_sequence id=1 M=3114.2 X_H,c=0.402 Σ_c=15.371 R=14.5 age=4.5051e9 yr
+PB-PROGRESS age-sun step=83201 of=?
+sun step=83201 t=932.95 stage=main_sequence banked=main_sequence id=1 M=3113.1 X_H,c=0.386 Σ_c=15.925 R=14.6 age=4.7203e9 yr
+PB-PROGRESS age-sun step=86401 of=?
+sun step=86401 t=968.18 stage=main_sequence banked=main_sequence id=1 M=3111.9 X_H,c=0.370 Σ_c=16.540 R=14.6 age=4.9408e9 yr
+PB-PROGRESS age-sun step=89601 of=?
+sun step=89601 t=1003.27 stage=main_sequence banked=main_sequence id=1 M=3110.7 X_H,c=0.353 Σ_c=17.220 R=14.6 age=5.1677e9 yr
+PB-PROGRESS age-sun step=92801 of=?
+sun step=92801 t=1038.20 stage=main_sequence banked=main_sequence id=1 M=3109.4 X_H,c=0.336 Σ_c=17.976 R=14.6 age=5.4010e9 yr
+PB-PROGRESS age-sun step=96001 of=?
+sun step=96001 t=1072.95 stage=main_sequence banked=main_sequence id=1 M=3107.8 X_H,c=0.319 Σ_c=18.811 R=14.6 age=5.6330e9 yr
+PB-PROGRESS age-sun step=99201 of=?
+sun step=99201 t=1107.48 stage=main_sequence banked=main_sequence id=1 M=3106.5 X_H,c=0.302 Σ_c=19.743 R=14.6 age=5.8663e9 yr
+PB-PROGRESS age-sun step=102401 of=?
+sun step=102401 t=1141.79 stage=main_sequence banked=main_sequence id=1 M=3104.7 X_H,c=0.285 Σ_c=20.792 R=14.6 age=6.1027e9 yr
+PB-PROGRESS age-sun step=105601 of=?
+sun step=105601 t=1175.82 stage=main_sequence banked=main_sequence id=1 M=3102.7 X_H,c=0.267 Σ_c=21.984 R=14.6 age=6.3478e9 yr
+PB-PROGRESS age-sun step=108801 of=?
+sun step=108801 t=1209.55 stage=main_sequence banked=main_sequence id=1 M=3100.7 X_H,c=0.249 Σ_c=23.339 R=14.6 age=6.5940e9 yr
+PB-PROGRESS age-sun step=112001 of=?
+sun step=112001 t=1242.93 stage=main_sequence banked=main_sequence id=1 M=3098.2 X_H,c=0.231 Σ_c=24.890 R=14.6 age=6.8392e9 yr
+PB-PROGRESS age-sun step=115201 of=?
+sun step=115201 t=1275.92 stage=main_sequence banked=main_sequence id=1 M=3095.2 X_H,c=0.213 Σ_c=26.702 R=14.6 age=7.0945e9 yr
+PB-PROGRESS age-sun step=118401 of=?
+sun step=118401 t=1308.46 stage=main_sequence banked=main_sequence id=1 M=3092.0 X_H,c=0.194 Σ_c=28.814 R=14.5 age=7.3488e9 yr
+PB-PROGRESS age-sun step=121601 of=?
+sun step=121601 t=1340.50 stage=main_sequence banked=main_sequence id=1 M=3087.7 X_H,c=0.175 Σ_c=31.304 R=14.5 age=7.6097e9 yr
+PB-PROGRESS age-sun step=124801 of=?
+sun step=124801 t=1371.98 stage=main_sequence banked=main_sequence id=1 M=3082.5 X_H,c=0.157 Σ_c=34.266 R=14.4 age=7.8613e9 yr
+PB-PROGRESS age-sun step=128001 of=?
+sun step=128001 t=1402.84 stage=main_sequence banked=main_sequence id=1 M=3076.1 X_H,c=0.138 Σ_c=37.912 R=14.4 age=8.1205e9 yr
+PB-PROGRESS age-sun step=131201 of=?
+sun step=131201 t=1432.98 stage=main_sequence banked=main_sequence id=1 M=3067.9 X_H,c=0.119 Σ_c=42.518 R=14.3 age=8.3793e9 yr
+PB-PROGRESS age-sun step=134401 of=?
+sun step=134401 t=1462.41 stage=main_sequence banked=main_sequence id=1 M=3057.8 X_H,c=0.101 Σ_c=48.642 R=14.3 age=8.6198e9 yr
+PB-PROGRESS age-sun step=137601 of=?
+sun step=137601 t=1491.31 stage=main_sequence banked=main_sequence id=1 M=3047.6 X_H,c=0.091 Σ_c=54.470 R=13.2 age=8.7623e9 yr
+PB-PROGRESS age-sun step=140801 of=?
+sun step=140801 t=1519.52 stage=main_sequence banked=main_sequence id=1 M=3037.3 X_H,c=0.076 Σ_c=62.635 R=11.6 age=8.9784e9 yr
+PB-PROGRESS age-sun step=144001 of=?
+sun step=144001 t=1546.78 stage=main_sequence banked=main_sequence id=1 M=3026.2 X_H,c=0.060 Σ_c=70.312 R=10.6 age=9.1864e9 yr
+PB-PROGRESS age-sun step=147201 of=?
+sun step=147201 t=1574.46 stage=he_core banked=he_core id=1 M=2963.0 X_H,c=0.049 Σ_c=57.512 R=13.2 age=9.3805e9 yr
+PB-PROGRESS age-sun step=150401 of=?
+sun step=150401 t=1602.16 stage=he_core banked=he_core id=1 M=2854.2 X_H,c=0.026 Σ_c=67.570 R=13.8 age=9.4097e9 yr
+PB-PROGRESS age-sun step=153601 of=?
+sun step=153601 t=1628.21 stage=si_burn banked=si_burn id=1 M=2743.1 X_H,c=0.003 Σ_c=115.744 R=6.3 age=9.4392e9 yr
+PB-PROGRESS age-sun step=156801 of=?
+sun step=156801 t=1651.29 stage=si_burn banked=si_burn id=1 M=2704.8 X_H,c=0.005 Σ_c=201.692 R=2.1 age=9.4459e9 yr
+PB-PROGRESS age-sun step=160001 of=?
+sun step=160001 t=1671.88 stage=iron_core banked=iron_core id=1 M=2713.3 X_H,c=0.000 Σ_c=227.113 R=2.0 age=9.5299e9 yr
+PB-PROGRESS age-sun step=163201 of=?
+sun step=163201 t=1691.98 stage=iron_core banked=iron_core id=1 M=2717.6 X_H,c=0.000 Σ_c=280.000 R=2.3 age=9.5299e9 yr
+PB-PROGRESS age-sun step=166401 of=?
+sun step=166401 t=1712.61 stage=iron_core banked=iron_core id=1 M=2720.6 X_H,c=0.000 Σ_c=280.000 R=2.3 age=9.5299e9 yr
+PB-PROGRESS age-sun step=169601 of=?
+sun step=169601 t=1733.35 stage=white_dwarf banked=white_dwarf id=1 M=2722.9 X_H,c=0.000 Σ_c=280.000 R=2.3 age=9.6233e9 yr
+SR-HEADLESS DONE steps=171009 sim_time=1742.486306 until=met
+sun: 171009 steps, exit 0; each stage's share of the age: collapsing: 1.000e6 yr = 0.01 % (worst 0.0 × its visit's median, 0.0 × the stage's); main_sequence (shown he_core, si_burn): 9.400e9 yr = 89.21 % (worst 0.0 × its visit's median, 0.0 × the stage's); he_core: 1.288e8 yr = 1.22 % (worst 0.0 × its visit's median, 0.0 × the stage's); o_burn (shown si_burn): 2.161e0 yr = 0.00 % (worst 0.0 × its visit's median, 0.0 × the stage's); si_burn: 4.822e-2 yr = 0.00 % (worst 0.0 × its visit's median, 0.0 × the stage's); iron_core: 1.408e-3 yr = 0.00 % (worst 0.0 × its visit's median, 0.0 × the stage's); white_dwarf: 1.007e9 yr = 9.56 % (worst 0.0 × its visit's median, 0.0 × the stage's)
+sun: the white dwarf reads 1.0537e10 years (0.87 × 1.21e10)
+ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 614 filtered out; finished in 4685.17s
+
+
+==== 2026-12-23T19:36:10-05:00 age · plant phi-unclamped · a fresh scratch copy of the tree
+planted phi-unclamped: tests/plants/phi-unclamped.patch -> crates/sr-physics/src/observe/age.rs
+== 2026-12-23T19:36:12-05:00 age · task M1-TR1a · box laserax-ai :: bash tests/gpu.sh age_window physics the_age_never
+-- age · exit=101 · 747.57 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-ku9xtkus/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-ku9xtkus/arm1/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 13.76s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test age_window::the_age_never_falls_over_the_touched_lifes_first_8000_steps ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+PB-PROGRESS age-touch-window step=3200 of=?
+touch-window step=3200 t=20.59 stage=main_sequence banked=main_sequence id=1 M=9479.0 X_H,c=0.682 Σ_c=5.734 R=57.5 age=8.1317e5 yr
+PB-PROGRESS age-touch-window step=6400 of=?
+touch-window step=6400 t=52.63 stage=main_sequence banked=main_sequence id=1 M=9104.5 X_H,c=0.534 Σ_c=7.671 R=52.6 age=3.4551e6 yr
+SR-HEADLESS DONE steps=8000 sim_time=69.746790 until=unmet
+
+thread 'age_window::the_age_never_falls_over_the_touched_lifes_first_8000_steps' (829604) panicked at crates/sr-engine/tests/gpu/age.rs:499:42:
+touch: the age fell between step 7040 and step 7056 (object 1, stage main_sequence → main_sequence): 4.080590e6 → 3.790193e6 years
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    age_window::the_age_never_falls_over_the_touched_lifes_first_8000_steps
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 617 filtered out; finished in 733.72s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-23T19:48:40-05:00 age · plant burn-clock-skips-all · a fresh scratch copy of the tree
+planted burn-clock-skips-all: tests/plants/burn-clock-skips-all.patch -> crates/sr-engine/tests/gpu/age.rs
+== 2026-12-23T19:48:41-05:00 age · task M1-TR1a · box laserax-ai :: bash tests/gpu.sh age physics the_graders
+-- age · exit=101 · 12.85 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-ku9xtkus/arm2/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-ku9xtkus/arm2/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 12.80s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test age::the_graders_refuse_a_falling_age_a_jump_and_a_clock_off_the_suns_life ... 
+thread 'age::the_graders_refuse_a_falling_age_a_jump_and_a_clock_off_the_suns_life' (918491) panicked at crates/sr-engine/tests/gpu/age.rs:541:34:
+called `Result::unwrap_err()` on an `Ok` value: {"main_sequence": StageAge { gained: 695.0, rates: [5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 505.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0], worst_visit: 101.0, worst_stage: 101.0, skipped: [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9), (9, 10), (10, 11), (11, 12), (12, 13), (13, 14), (14, 15), (15, 16), (16, 17), (17, 18), (18, 19), (19, 20), (20, 21), (21, 22), (22, 23), (23, 24), (24, 25), (25, 26), (26, 27), (27, 28), (28, 29), (29, 30), (30, 31), (31, 32), (32, 33), (33, 34), (34, 35), (35, 36), (36, 37), (37, 38), (38, 39), (39, 40)], skipped_over: 1 }}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    age::the_graders_refuse_a_falling_age_a_jump_and_a_clock_off_the_suns_life
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 617 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-23T19:48:54-05:00 age · plant age-burn-unbounded · a fresh scratch copy of the tree
+planted age-burn-unbounded: tests/plants/age-burn-unbounded.patch -> crates/sr-physics/src/observe/age.rs
+== 2026-12-23T19:48:55-05:00 age · task M1-TR1a · box laserax-ai :: bash tests/gpu.sh age physics the_age_of_a_sun_like_star_with_iron
+-- age · exit=101 · 758.08 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-ku9xtkus/arm3/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-ku9xtkus/arm3/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 13.57s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test age::the_age_of_a_sun_like_star_with_iron_painted_into_its_centre_never_jumps ... graders graded on hand-made values
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+PB-PROGRESS age-iron step=3200 of=?
+iron step=3200 t=38.43 stage=main_sequence banked=main_sequence id=1 M=3122.2 X_H,c=0.725 Σ_c=8.811 R=14.6 age=2.1991e8 yr
+PB-PROGRESS age-iron step=6412 of=?
+iron step=6412 t=73.39 stage=main_sequence banked=main_sequence id=1 M=3374.7 X_H,c=0.512 Σ_c=12.433 R=17.0 age=1.6232e9 yr
+SR-HEADLESS DONE steps=7000 sim_time=79.884996 until=unmet
+iron: 7000 steps, exit 2, 437 ticks with an age
+iron: X_H,c fell 0.201 with the iron; the age 2.8643e8 → 1.5930e9 years over the 64 ticks after it
+
+thread 'age::the_age_of_a_sun_like_star_with_iron_painted_into_its_centre_never_jumps' (919037) panicked at crates/sr-engine/tests/gpu/age.rs:840:58:
+iron: the age jumped in main_sequence at step 4640: 4.0536e9 years per t.u., 1108.6 × the median 3.6563e6 of this visit of the stage (bound 10 ×)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    age::the_age_of_a_sun_like_star_with_iron_painted_into_its_centre_never_jumps
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 617 filtered out; finished in 744.25s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-23T20:01:35-05:00 age · plant age-pause-cuts-visit · a fresh scratch copy of the tree
+planted age-pause-cuts-visit: tests/plants/age-pause-cuts-visit.patch -> crates/sr-engine/tests/gpu/age.rs
+== 2026-12-23T20:01:40-05:00 age · task M1-TR1a · box laserax-ai :: bash tests/gpu.sh age physics the_graders
+-- age · exit=101 · 35.61 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-ku9xtkus/arm4/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-ku9xtkus/arm4/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 35.50s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test age::the_graders_refuse_a_falling_age_a_jump_and_a_clock_off_the_suns_life ... 
+thread 'age::the_graders_refuse_a_falling_age_a_jump_and_a_clock_off_the_suns_life' (1096775) panicked at crates/sr-engine/tests/gpu/age.rs:696:5:
+assertion `left == right` failed: a pause cut the visit, or its intervals joined it
+  left: [("main_sequence", 19), ("he_core", 12), ("main_sequence", 40)]
+ right: [("main_sequence", 59), ("he_core", 12)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    age::the_graders_refuse_a_falling_age_a_jump_and_a_clock_off_the_suns_life
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 617 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

@@ -1,0 +1,71 @@
+[
+ {
+  "id": "start",
+  "caption": "Massive preset dropped, slow-down off, paused",
+  "actions": [
+   {
+    "slowdown": false
+   },
+   {
+    "pause": true
+   },
+   {
+    "preset": "massive"
+   },
+   {
+    "rung": 1
+   }
+  ],
+  "frames": 3
+ },
+ {
+  "id": "late1-world",
+  "caption": "Neutron star, later point 1 of 5 (about step 28,000), paused",
+  "actions": [
+   {
+    "pause": true
+   },
+   {
+    "steps": 28000
+   },
+   {
+    "select": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     900,
+     900
+    ]
+   }
+  ],
+  "frames": 121
+ },
+ {
+  "id": "late2-world",
+  "caption": "Neutron star, later point 2 of 5 (about step 29,300), paused",
+  "actions": [
+   {
+    "pause": true
+   },
+   {
+    "steps": 1288
+   },
+   {
+    "select": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     900,
+     900
+    ]
+   }
+  ],
+  "frames": 17
+ }
+]

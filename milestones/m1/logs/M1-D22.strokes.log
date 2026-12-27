@@ -1,0 +1,18 @@
+Verify 2, after the fix; t is sim time, each change of (id, shown, named)
+stroke-10 frames 2096 max age before the name 1e+06 [(2.8, '1', '-', 'cloud'), (2.9, '1', 'cloud', 'cloud')] last (60.4, 'cloud', '1.0000e6')
+stroke-1 frames 901 max age before the name 1e+06 [(2.8, '1', '-', 'cloud'), (2.9, '1', 'cloud', 'cloud')] last (23.7, 'cloud', '1.0000e6')
+stroke-2 frames 794 max age before the name 1e+06 [(3.2, '1', '-', 'cloud'), (3.4, '1', 'cloud', 'cloud')] last (23.9, 'cloud', '1.0000e6')
+stroke-3 frames 852 max age before the name 1e+06 [(2.3, '1', '-', 'cloud'), (2.4, '1', 'cloud', 'cloud')] last (23.1, 'cloud', '1.0000e6')
+stroke-4 frames 916 max age before the name 1e+06 [(2.8, '1', '-', 'cloud'), (2.9, '1', 'cloud', 'cloud')] last (23.8, 'cloud', '1.0000e6')
+stroke-5 frames 1856 max age before the name 1e+06 [(3.7, '1', '-', 'cloud'), (3.8, '1', 'failed_star', 'cloud')] last (56.4, 'cloud', '1.0000e6')
+stroke-6 frames 1766 max age before the name 1e+06 [(3.2, '1', '-', 'cloud'), (3.3, '1', 'failed_star', 'cloud')] last (55.1, 'cloud', '1.0000e6')
+stroke-7 frames 2090 max age before the name 1e+06 [(2.8, '1', '-', 'cloud'), (2.9, '1', 'failed_star', 'cloud')] last (61.2, 'cloud', '1.0000e6')
+stroke-8 frames 2048 max age before the name 1e+06 [(3.7, '1', '-', 'cloud'), (3.8, '1', 'failed_star', 'cloud')] last (61.5, 'cloud', '1.0000e6')
+stroke-9 frames 1874 max age before the name 1e+06 [(3.2, '1', '-', 'cloud'), (3.4, '1', 'cloud', 'cloud')] last (51.0, 'cloud', '1.0000e6')
+7 frames 1055 max age before the name 1e+06 [(2.3, '1', '-', 'cloud'), (2.5, '1', 'failed_star', 'cloud')] last (51.7, 'cloud', '1.0000e6')
+21 frames 1638 max age before the name 1e+06 [(3.4, '1', '-', 'cloud'), (3.4, '1', 'cloud', 'cloud'), (75.1, '1', 'failed_star', 'cloud'), (85.1, '1', 'failed_star', 'failed_star')] last (101.0, 'failed_star', '1.5852e9')
+Before the fix:
+7 2122 [[('cloud', '-', 'None'), 2], [('cloud', 'cloud', 'None'), 1070], [('failed_star', 'cloud', 'None'), 2], [('failed_star', 'failed_star', 'Some(Cloud)'), 159], [('failed_star', 'failed_star', 'None'), 684], [('cloud', 'failed_star', 'None'), 205]] 
+    TRACE t=5.521 step=15 id=1 raw=cloud shown=- named=None age=0.000e0 M=3.9503e1 R=62.53 vr/v=0.084 sup=5.496 dc=0.390 lH/L=0.00e0 unb=0.541 tc=2.000 
+    TRACE t=132.702 step=3750 id=1 raw=cloud shown=failed_star named=None age=4.293e9 M=1.4016e2 R=46.38 vr/v=-0.056 sup=0.966 dc=0.579 lH/L=0.00e0 unb=0.000 tc=0.514
+Counter({'cloud': 95, 'cloud>failed_star': 1})

@@ -4,7 +4,8 @@
 //! [`Block`] per 4 × 4 cells, the box's blocks row-major from its origin — mass, Σx·m and Σy·m, momentum, kinetic,
 //! thermal and cold energy, ∫Π dA, the ten species masses, Σm·φ (φ at the step's end, 2φ_mid − φⁿ, when the step runs P2 and
 //! P4's half step, M0-D193; else P2's φⁿ), the max-Σ cell (its index, Σ, T, X, Π_cold / Π), the
-//! frame accumulators summed (state.rs's `TERMS` marked `accumulator`, M0-T18), the unbound mass and the sinks inside.
+//! frame accumulators summed (state.rs's `TERMS` marked `accumulator`, M0-T18), the unbound mass, the sinks inside and the
+//! net heat outflow through its sides from P5's F (m1_contrat.md §1.8, M1-D25).
 //! Every value is an f32 sum of the block's 16 cells in row-major order, so the same state gives the same bits (§1.3.4);
 //! the summary feeds observers only.
 //!
@@ -15,7 +16,8 @@
 //!
 //! The accumulators reset after each summary: the next frame clears their booking buffers before its first step, so
 //! between frames the booking still holds what the last summary summed (tests and the ledger read it there). A frame
-//! whose last step's P5 carried over (§0.5 [M0-TJ4] (6)) is summarised as the state stands, the held step's P0–P4 in it.
+//! whose last step's P5 carried over (§0.5 [M0-TJ4] (6)) is summarised as the state stands, the held step's P0–P4 in it: its
+//! outflows are no F's, for P4 wrote its push over `side.flux` and P5 has not written F back ([`BlockSummary::held`]).
 
 use std::cell::Cell;
 
@@ -27,7 +29,7 @@ use crate::step::{compute_pipeline, init_buffer, with_eos, Dispatch, EosGpu, Pas
 
 /// A block's edge in cells (§2.7's `block`).
 pub const BLOCK: u32 = 4;
-/// Words per block (summary.wgsl `FIELDS`): the 46 of [`Block`] and two pad words.
+/// Words per block (summary.wgsl `FIELDS`): the 47 of [`Block`] and a pad word.
 pub const FIELDS: usize = 48;
 /// The nuclear groups' accumulators, in [`TERMS`]' order: H, He, C, Ne, O, Si, N (§1.9.1).
 pub const NUCLEAR: [&str; 7] = ["nuclear.H", "nuclear.He", "nuclear.C", "nuclear.Ne", "nuclear.O", "nuclear.Si", "nuclear.N"];
@@ -71,6 +73,8 @@ pub struct Block {
     pub unbound: f32,
     /// The sinks whose position lies in the block's cells: bit k for [`BlockSummary::sinks`]' k.
     pub sinks: u32,
+    /// The net heat flowing out through the block's four sides, F the last step's (energy per time; 0 in a step with no P5).
+    pub outflow: f32,
 }
 
 impl Block {
@@ -99,6 +103,7 @@ impl Block {
             neutrino_deposited: f(43),
             unbound: f(44),
             sinks: w[45],
+            outflow: f(46),
         }
     }
 }
@@ -112,6 +117,8 @@ pub struct BlockSummary {
     /// Blocks per row: the box's width / 4.
     pub columns: u32,
     pub blocks: Vec<Block>,
+    /// A step's P5 is carried over: the blocks' `outflow` was read off P4's push and says nothing.
+    pub held: bool,
     /// The sinks after the frame, in slot order (none in a step without P3).
     pub sinks: Vec<Sink>,
 }
@@ -145,7 +152,7 @@ pub(crate) struct Summary {
 impl Summary {
     /// The summary for `state`'s world over `boxfit`'s box: φ from `phi` (none: read as 0), the sinks from P3's state
     /// buffer when the step has one; with `mid` (P2's field, whose plane 7 holds φ_mid — a step with P2 and P4) Σm·φ reads
-    /// φ at the step's end, 2φ_mid − φⁿ (M0-D193).
+    /// φ at the step's end, 2φ_mid − φⁿ (M0-D193); the outflows from `flux`, P5's F (none: 0).
     #[allow(clippy::too_many_arguments)]
     pub(crate) fn new(
         device: &wgpu::Device,
@@ -156,6 +163,7 @@ impl Summary {
         phi: Option<&wgpu::Buffer>,
         mid: Option<&wgpu::Buffer>,
         sinks: Option<&wgpu::Buffer>,
+        flux: Option<&wgpu::Buffer>,
     ) -> Summary {
         let world = state.world();
         let module = device.create_shader_module(wgpu::ShaderModuleDescriptor {
@@ -170,7 +178,7 @@ impl Summary {
             mapped_at_creation: false,
         });
         let uniform = wgpu::BufferUsages::UNIFORM;
-        let params = init_buffer(device, "summary.params", uniform, &[if phi.is_none() { 0 } else if mid.is_some() { 2 } else { 1 }, 0, 0, 0]);
+        let params = init_buffer(device, "summary.params", uniform, &[if phi.is_none() { 0 } else if mid.is_some() { 2 } else { 1 }, u32::from(flux.is_some()), 0, 0]);
         let placeholder = init_buffer(device, "summary.placeholder", wgpu::BufferUsages::STORAGE, &[0; 4]);
         let group = |pass: Pass| BOOK_GROUPS.iter().position(|g| TERMS[g.terms.start].writer == pass).expect("a booking buffer per accumulator pass");
         let book = |pass: Pass| booking.group(group(pass));
@@ -189,6 +197,7 @@ impl Summary {
                 9 => book(Pass::Reactions).as_entire_binding(),
                 10 => book(Pass::NeutrinoHeating).as_entire_binding(),
                 12 => mid.unwrap_or(&placeholder).as_entire_binding(),
+                13 => flux.unwrap_or(&placeholder).as_entire_binding(),
                 _ => sinks.unwrap_or(&placeholder).as_entire_binding(),
             }
         };
@@ -206,7 +215,7 @@ impl Summary {
             Dispatch { label, pipeline, bind_groups, size: Size::Indirect(boxfit.args().clone(), ARGS_TILES) }
         };
         Summary {
-            dispatches: vec![dispatch("summary_cells", &[0, 1, 2, 3, 4, 5, 6, 7, 12], true), dispatch("summary_book", &[0, 5, 6, 8, 9, 10, 11], false)],
+            dispatches: vec![dispatch("summary_cells", &[0, 1, 2, 3, 4, 5, 6, 7, 12], true), dispatch("summary_book", &[0, 5, 6, 7, 8, 9, 10, 11, 13], false)],
             blocks,
             active: boxfit.active().clone(),
             sinks: sinks.cloned(),
@@ -245,8 +254,8 @@ impl Summary {
         self.pending.set(true);
     }
 
-    /// The summary from a readback's summary bytes ([`Summary::bytes`]).
-    pub(crate) fn decode(bytes: &[u8]) -> BlockSummary {
+    /// The summary from a readback's summary bytes ([`Summary::bytes`]), taken with a step `held` or at a step's end.
+    pub(crate) fn decode(bytes: &[u8], held: bool) -> BlockSummary {
         let words: Vec<u32> = bytes.as_chunks::<4>().0.iter().map(|b| u32::from_le_bytes(*b)).collect();
         let (abox, rest) = words.split_at(BOX_WORDS);
         let (sinks, blocks) = rest.split_at(SINKS_WORDS);
@@ -263,6 +272,7 @@ impl Summary {
             size: [abox[2], abox[3]],
             columns,
             blocks: blocks.as_chunks::<FIELDS>().0.iter().take((columns * rows) as usize).map(|w| Block::from_words(w)).collect(),
+            held,
             sinks,
         }
     }

@@ -219,7 +219,7 @@ impl Latch {
                     let slot = self.slots.iter().position(|x| *x == (*s, every)).expect("a slot for every fixed size");
                     record_sized(cpass, d, &Size::Indirect(self.args.clone(), slot as u64 * 12));
                 }
-                Size::Indirect(..) | Size::Chained(..) => record_sized(cpass, d, &d.size),
+                Size::Indirect(..) | Size::Chained(..) | Size::Direct(..) => record_sized(cpass, d, &d.size),
             }
         }
     }
@@ -345,7 +345,7 @@ impl Step {
         });
         device.poll(wgpu::PollType::wait_indefinitely()).unwrap_or_else(|e| panic!("summary.snapshot: device lost: {e}"));
         rx.recv().expect("map callback dropped").unwrap_or_else(|e| panic!("summary.snapshot: map failed: {e}"));
-        let summary = Summary::decode(&staging.get_mapped_range(..).expect("mapped for reading"));
+        let summary = Summary::decode(&staging.get_mapped_range(..).expect("mapped for reading"), self.latch.carried.get());
         staging.unmap();
         summary
     }
@@ -364,11 +364,11 @@ impl Step {
             let (timed, summary) = {
                 let view = buffer.get_mapped_range(..).expect("mapped for reading");
                 let (latched, summary) = view.split_at(READBACK_TIMED_BYTES as usize);
-                let summary = summaries.then(|| Summary::decode(summary));
                 let (records, stamps) = latched.split_at(READBACK_BYTES as usize);
                 for (k, b) in records.as_chunks::<4>().0.iter().enumerate() {
                     w[k] = u32::from_le_bytes(*b);
                 }
+                let summary = summaries.then(|| Summary::decode(summary, w[HELD_WORD] != 0));
                 let timed = timed.map(|(batch, stamped)| {
                     let n = 2 * batch.passes.len();
                     let ticks = stamped.then(|| stamps.as_chunks::<8>().0[..n].iter().map(|b| u64::from_le_bytes(*b)).collect());

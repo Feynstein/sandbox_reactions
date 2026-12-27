@@ -1,0 +1,12 @@
+--- a/crates/sr-app/src/ui/right.rs
++++ b/crates/sr-app/src/ui/right.rs
+@@ -103,7 +103,8 @@
+             match (s.raw, self.early) {
+                 (Stage::Cloud, None) => self.early = Some(Stage::Cloud),
+                 (Stage::Collapsing, None | Some(Stage::Cloud)) => self.early = Some(Stage::Collapsing),
+-                (Stage::Protostar, Some(Stage::Collapsing)) => self.early = Some(Stage::Protostar),
++                // Planted: a protostar named with no collapse before it.
++                (Stage::Protostar, _) => self.early = Some(Stage::Protostar),
+                 _ => {}
+             }
+             self.still_since = (s.raw == Stage::FailedStar).then(|| self.still_since.unwrap_or(now));

@@ -31,7 +31,8 @@
 //! In the round machine (M0-D83) a slot on the V-cycle is a group ([`Heat::slots`]): its `heat_round`, then the levels, the
 //! V-cycle and `heat_matvec`, each [`Size::Chained`] on the words its `heat_round` writes after the slots' words of its own
 //! args buffer — the carry, the learnt count and every bound read slots as before, a slot one round. [`Step::heat_first_system`]
-//! and [`Step::apply_heat_precond`] read the V-cycle alone.
+//! and [`Step::apply_heat_precond`] read the V-cycle alone. On the web the levels and the V-cycle are direct dispatches that
+//! read those words themselves ([`set_direct_levels`], M1-D9).
 
 use std::cell::Cell;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -152,6 +153,17 @@ pub fn set_default_precond(precond: HeatPrecond) -> HeatPrecond {
     }
 }
 
+/// Whether each P5 built records its slots' levels and V-cycles as direct dispatches over the world's levels, an idle one
+/// returning at once in its shader, instead of sizing each on the GPU ([`set_direct_levels`]): the web's way (M1-D9). Chrome
+/// validates every indirect dispatch on the CPU, ~0.4 ms each on linux-pc against ~0.005 ms for a direct one, and a step
+/// records 29 a slot. The arithmetic is the same, bit for bit (`heat::multigrid`'s `gpu_the_webs_recording_…`).
+static DIRECT_LEVELS: AtomicBool = AtomicBool::new(cfg!(target_arch = "wasm32"));
+
+/// Tests only: whether every P5 built from now on records the web's way, on any target. Returns the setting before.
+pub fn set_direct_levels(on: bool) -> bool {
+    DIRECT_LEVELS.swap(on, Ordering::Relaxed)
+}
+
 /// Level 0 of the multigrid hierarchy over the box at (x0, y0), `w` × `h` (cell (i, j) at j·w + i): each gas cell's own
 /// term c_i + Σ_vac D_f (−1 off the gas) and the D_f of its vacuum faces alone, the D_f of the x faces ((w + 1) × h) and the
 /// y faces (w × (h + 1)) between two gas cells; and the levels' count and the first that `mg_coarse` runs.
@@ -248,10 +260,13 @@ impl Heat {
         dt_record: &wgpu::Buffer,
         setup: &HeatSetup<'_>,
     ) -> Heat {
-        let module = device.create_shader_module(wgpu::ShaderModuleDescriptor {
-            label: Some("heat.wgsl"),
-            source: wgpu::ShaderSource::Wgsl(with_eos(include_str!("../../shaders/heat.wgsl")).into()),
-        });
+        let direct = DIRECT_LEVELS.load(Ordering::Relaxed);
+        let mut source = with_eos(include_str!("../../shaders/heat.wgsl"));
+        if direct {
+            source = source.replace("//@direct ", "");
+        }
+        let module = device
+            .create_shader_module(wgpu::ShaderModuleDescriptor { label: Some("heat.wgsl"), source: wgpu::ShaderSource::Wgsl(source.into()) });
         let world = state.world();
         let (w, h, cells) = (u64::from(world.width), u64::from(world.height), world.cells() as u64);
         let test = setup.test;
@@ -381,38 +396,49 @@ impl Heat {
             (pipeline("mg_level0"), pipeline("mg_coarsen"), pipeline("mg_smooth"), pipeline("mg_restrict"), pipeline("mg_coarse"));
         let (last, first) = mg_levels(w, h);
         let mg = [8, 21, 22, 23];
-        let build = |size: &dyn Fn(usize) -> Size, start: &wgpu::Buffer| -> Vec<Dispatch> {
-            let mut list = vec![on(&level0, &[0, 4, 5, 8, 10, 14, 16, 21, 23], &[(24, start)], size(MGA_LEVEL0))];
-            list.extend((0..last).map(|l| on(&coarsen, &[8, 21, 23], &[(24, &steps[2 * l])], size(MGA_COARSEN + l))));
+        // `words`: the args buffer whose multigrid words say which entries run, bound on the web's recording alone.
+        let gated = |step: Option<&'_ wgpu::Buffer>, words: &wgpu::Buffer| -> Vec<(u32, wgpu::Buffer)> {
+            step.map(|b| (24, b.clone())).into_iter().chain(direct.then(|| (25, words.clone()))).collect()
+        };
+        let level = |of: &(&'static str, wgpu::ComputePipeline), bindings: &[u32], extra: Vec<(u32, wgpu::Buffer)>, size: Size| {
+            on(of, bindings, &extra.iter().map(|(b, buffer)| (*b, buffer)).collect::<Vec<_>>(), size)
+        };
+        let build = |size: &dyn Fn(usize) -> Size, start: &wgpu::Buffer, words: &wgpu::Buffer| -> Vec<Dispatch> {
+            let mut list = vec![level(&level0, &[0, 4, 5, 8, 10, 14, 16, 21, 23], gated(Some(start), words), size(MGA_LEVEL0))];
+            list.extend((0..last).map(|l| level(&coarsen, &[8, 21, 23], gated(Some(&steps[2 * l]), words), size(MGA_COARSEN + l))));
             list
         };
-        let cycle = |size: &dyn Fn(usize) -> Size| -> Vec<Dispatch> {
+        let cycle = |size: &dyn Fn(usize) -> Size, words: &wgpu::Buffer| -> Vec<Dispatch> {
             let mut list = Vec::new();
             for l in 0..first {
-                list.push(on(&smooth, &mg, &[(24, &steps[2 * l])], size(MGA_SMOOTH + l)));
-                list.push(on(&restrict, &mg, &[(24, &steps[2 * l])], size(MGA_RESTRICT + l)));
+                list.push(level(&smooth, &mg, gated(Some(&steps[2 * l]), words), size(MGA_SMOOTH + l)));
+                list.push(level(&restrict, &mg, gated(Some(&steps[2 * l]), words), size(MGA_RESTRICT + l)));
             }
-            list.push(on(&coarse, &mg, &[], size(MGA_COARSE)));
-            list.extend((0..first).rev().map(|l| on(&smooth, &mg, &[(24, &steps[2 * l + 1])], size(MGA_SMOOTH + l))));
+            list.push(level(&coarse, &mg, gated(None, words), size(MGA_COARSE)));
+            list.extend((0..first).rev().map(|l| level(&smooth, &mg, gated(Some(&steps[2 * l + 1]), words), size(MGA_SMOOTH + l))));
             list
         };
+        // Entry k's workgroups over the world's level.
         let tiles_of = |l: usize, side: u64| {
             let (lw, lh) = mg_dims(w, h, l);
-            Size::Fixed([lw.div_ceil(side) as u32, lh.div_ceil(side) as u32, 1])
+            [lw.div_ceil(side) as u32, lh.div_ceil(side) as u32, 1]
         };
-        let fixed = |k: usize| match k {
-            MGA_LEVEL0 => tiles(),
-            k if k < MGA_SMOOTH => tiles_of(k - MGA_COARSEN + 1, 8),
+        let whole = |k: usize| match k {
+            k if k < MGA_SMOOTH => tiles_of(k, 8),
             k if k < MGA_RESTRICT => tiles_of(k - MGA_SMOOTH, 16),
             k if k < MGA_COARSE => tiles_of(k - MGA_RESTRICT + 1, 8),
-            _ => one(),
+            _ => [1, 1, 1],
         };
-        let (mg_build, mg_cycle) = (build(&fixed, &at_t0), cycle(&fixed));
+        let fixed = |k: usize| if k == MGA_LEVEL0 { tiles() } else { Size::Fixed(whole(k)) };
+        // The tests' window runs every entry: its words all ones.
+        let ones = init_buffer(device, "heat.mg_window", wgpu::BufferUsages::STORAGE, &[1; 3 * MGA_COUNT]);
+        let (mg_build, mg_cycle) = (build(&fixed, &at_t0, &ones), cycle(&fixed, &ones));
         let matvec = pipeline("heat_matvec");
         let mg_groups = [0, 1].map(|p| {
             let chained = |k: usize| Size::Chained(sizes[1 - p].clone(), (4 * (ROUND_WORDS + 3 * k)) as u64);
-            let mut group = build(&chained, &steps[0]);
-            group.extend(cycle(&chained));
+            let sized = |k: usize| if direct { Size::Direct(whole(k)) } else { chained(k) };
+            let mut group = build(&sized, &steps[0], &sizes[1 - p]);
+            group.extend(cycle(&sized, &sizes[1 - p]));
             group.push(on(&matvec, &[0, 4, 5, 8, 10, 14, 15, 16, 17, 22, 23], &[(20, &parity[2 + p])], chained(MGA_MATVEC)));
             group
         });

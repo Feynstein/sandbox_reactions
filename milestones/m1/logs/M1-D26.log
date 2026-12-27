@@ -1,0 +1,26 @@
+progress: still running redarm observe_run: plant until-never-met · elapsed 30 s · ETA ~2 min — thin basis: one case of observe_run: last run of observe_run on laserax-ai (2026-12-25) (no arm of plant until-never-met with seconds on record)
+progress: campaign observe_run 1/9 plants · RED 1 · GREEN 0 · ERROR 0 · 52 s
+observe_run · clean: proven by M1-D25 2026-12-25T09:30:31-05:00 (fingerprint d0cad864b9f0) · 181 keyed file(s) compared in each arm's copy, no clean copy run · no copy record
+observe_run · plant until-never-met · RED (proven: 1 failed) · re-armed: (a) its last arm (M1-D25 2026-12-25T10:23:06-05:00) was ERROR · no copy record: its failing check must be the plant's own - observe::until_a_stage_stops_at_the_frame_that_shows_it
+observe_run · plant continue-ignited-left-out · vouched (red at M1-D25 2026-12-25T09:49:15-05:00)
+observe_run · plant continue-ledger-start-lost · vouched (red at M1-D25 2026-12-25T09:49:15-05:00)
+observe_run · plant lone-sink-left-out · vouched (red at M1-D25 2026-12-25T09:49:15-05:00)
+observe_run · plant dt-empty-box-unbounded · vouched (red at M1-D25 2026-12-25T10:07:39-05:00)
+observe_run · plant ending-any-object · vouched (red at M1-D25 2026-12-25T09:49:15-05:00)
+observe_run · plant age-not-carried · vouched (red at M1-D25 2026-12-25T09:49:15-05:00)
+observe_run · plant wisp-cut-nominal · vouched (red at M1-D25 2026-12-25T10:07:39-05:00)
+observe_run · plant outflow-own-cell · vouched (red at M1-D25 2026-12-25T10:07:39-05:00)
+redarm: 9 plants · 1 red · 8 vouched · 0 green · 0 errors · scope observe_run · 52 s · 1 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-D26.observe_run.redarm.log
+=== GO ===
+exit=0 secs=53
+observe_run  GO (already GO on these bytes at 2026-12-25T09:30:31-05:00 by M1-D25, fingerprint d0cad864b9f0 — not re-run)
+observe_run · red-arm proven by M1-D25 2026-12-25T09:49:15-05:00 (age-not-carried, continue-ignited-left-out, continue-ledger-start-lost, ending-any-object, lone-sink-left-out); M1-D25 2026-12-25T10:07:39-05:00 (dt-empty-box-unbounded, outflow-own-cell, wisp-cut-nominal); M1-D26 2026-12-25T10:29:23-05:00 (until-never-met) - not re-run
+FLAG oracle: tools/pb/verify.json changed since M1-D26's start - a test, case or check M1-D26's Deliver: does not name
+FLAG oracle: scope `observe_run` changed in tools/pb/verify.json - M1-D26's Deliver: names neither it nor the manifest
+logs: milestones/m1/logs/M1-D26.<scope>.log · record: loop_times.jsonl · tree e2a000209bc8+ddca770f92e8
+anchor: 0 path×scope entries moved by this run
+anchor: 505 paths checked · 20396 skipped (4 classes) · 7 never checked · 76 stale · 0 unclassified · 0 owed · 588 covered of 20984 visible
+uncommitted: 171 path(s) not committed (51 changed, 120 untracked)
+left to the V: plan_lint (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+verify: 17 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 10 arms owed · 1 not re-run · 0 NOT RUN · 0 not impacted · 0.28 s + loop 3.57 s · mode claim · jobs 8 · box laserax-ai · python 3.12.3 · load 118.3->118.3 · base: M1-D26's start 2026-12-25T10:27:48-05:00
+=== GO ===

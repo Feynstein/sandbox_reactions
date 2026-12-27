@@ -1,0 +1,12 @@
+--- a/crates/sr-physics/src/observe/tracker.rs
++++ b/crates/sr-physics/src/observe/tracker.rs
+@@ -292,7 +292,8 @@
+         for (f, id) in found.iter_mut().zip(ids) {
+             f.object.id = id;
+             // No F to read inside a step, whatever steps the frame ended before it, nor where none ended (m1_contrat.md §1.8).
+-            if report.held || ended_dt <= 0.0 {
++            // Planted: a frame that ended a step reads its blocks' outflow though it ends inside another (M1-D25's plant).
++            if ended_dt <= 0.0 {
+                 f.object.outflow = self.objects.iter().find(|o| o.id == id).map_or(0.0, |o| o.outflow);
+             }
+             let sinks: Vec<SinkData> = f.sinks.iter().map(|&k| report.sinks[k].clone()).collect();

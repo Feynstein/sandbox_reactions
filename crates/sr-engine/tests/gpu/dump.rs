@@ -80,9 +80,9 @@ fn mixed_start() -> (WorldConfig, Vec<f32>) {
     start(128, 64, [1.0, 0.25, -0.5, 2.0], x)
 }
 
-struct Run {
-    state: State,
-    step: Step,
+pub(super) struct Run {
+    pub(super) state: State,
+    pub(super) step: Step,
 }
 
 impl Run {
@@ -111,7 +111,7 @@ impl Run {
 
     /// The step headless builds for scenes/sun_disk.json but for P3 and P7 (its switches: P2, P4, P5, P6, and since M0-D47 P3 and
     /// P7, which this one leaves out: P5's carry is what the case grades), from the scene's state.
-    fn sun_disk(gpu: &Gpu) -> Run {
+    pub(super) fn sun_disk(gpu: &Gpu) -> Run {
         let scene = Scene::load(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../scenes/sun_disk.json")).unwrap();
         let (physics, elements) = (scene.physics().unwrap(), Elements::shipped().unwrap());
         let reactions = Reactions::shipped(&elements, &physics).unwrap();

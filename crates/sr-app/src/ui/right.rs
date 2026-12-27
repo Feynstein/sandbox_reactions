@@ -10,7 +10,7 @@
 //! The selection is the tracker's id, never an index into the list (§1.9.6): the list shifts when an object merges or leaves.
 //! Display only: nothing here reaches back into a step (G-WATCH).
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use sr_engine::ledger::At;
 use sr_engine::state::InspectReply;
@@ -19,7 +19,7 @@ use sr_engine::watch::report;
 use sr_physics::calibration::Calibration;
 use sr_physics::observe::age::AgeClock;
 use sr_physics::observe::ending::{Ending, Prediction, Predictor, Readout, Shown};
-use sr_physics::observe::stages::hold_tau;
+use sr_physics::observe::stages::{hold_tau, ObjectStage, ENDING_HOLD_MIN};
 use sr_physics::observe::tracker::SUN_MASS_NOMINAL;
 use sr_physics::eos::Eos;
 use sr_physics::observe::translate::Translations;
@@ -42,14 +42,19 @@ const RATE_WINDOW: f64 = 1.0;
 /// Under 0.01 milliseconds of age a wall second, in years, the age stands (m1_contrat.md §1.4): `star.rate_still`.
 const STILL_RATE: f64 = 0.01e-3 / (365.25 * 86_400.0);
 
+/// The share of an object's mass that must be escaping for the select hint to leave it out (m1_contrat.md §1.6): gas a blast
+/// threw off reads 0.87 or more once it is an object of its own, a red supergiant heated from within up to 0.48 (M1-D1).
+const ESCAPING_SHARE: f64 = 0.75;
+
 /// What the readout says of one star, in the units a reader sees (§4.12): everything `view` prints.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Facts {
     pub stage: Stage,
     /// M ≥ M_up: the red-giant rows read "Supergiant" (§1.9.3).
     pub supergiant: bool,
+    /// M, less the gas escaping once the star has exploded ([`Stars::held_mass`]).
     pub mass_suns: f64,
-    /// M as a percentage of the most M the object has held since its id was given (`star.mass`'s share, §0.5 [M0-D268]).
+    /// That mass as a percentage of the most M the object has held since its id was given (`star.mass`'s share, §0.5 [M0-D268]).
     pub cloud_share: f64,
     /// The prediction, or the ending once a remnant has held (§1.9.5); none when the mass is not a number.
     pub readout: Option<Readout>,
@@ -57,7 +62,7 @@ pub struct Facts {
     /// Years gained per wall second (`star.rate`); none before the clock has two instants of the object, or with no frame
     /// in the last wall second.
     pub rate: Option<f64>,
-    /// None where the object gives no light (L or R not above 0): `star.surface_dark` (m1_contrat.md §1.3).
+    /// None where no heat flows out of the object on balance, or R is not above 0: `star.surface_dark` (m1_contrat.md §1.3, §1.8).
     pub surface_kelvin: Option<f64>,
     pub core_kelvin: f64,
 }
@@ -69,6 +74,54 @@ pub struct StarPanel {
     pub lines: Vec<String>,
     /// `star.none` with no object, `star.select_hint` with several; none with one.
     pub note: Option<String>,
+}
+
+/// The results in a row that make a reading count here, the display's own hold (M0 §1.9.3).
+const READ_HOLD: u32 = 3;
+
+/// What the panel's name reads of an object before it ignites (m1_contrat.md §1.5), from the tracker's result of each frame. The
+/// shown stage alone will not do: painted gas passes the rows' tests by chance in its first few results — a frame with no light
+/// reads protostar —, and the display never steps back from what it showed (M1-D22).
+#[derive(Clone, Copy, Debug, Default)]
+struct Young {
+    /// The furthest of cloud, collapsing and protostar it has read, a protostar only after a collapse: gas that never fell in is
+    /// still the cloud it was painted as.
+    early: Option<Stage>,
+    /// The sim time since which it has read `failed_star`, cold and still, without another stage holding.
+    still_since: Option<f64>,
+    /// It was still for [`ENDING_HOLD_MIN`] t.u.: «Failed star» for as long as the tracker shows that.
+    failed: bool,
+}
+
+impl Young {
+    /// A frame's result in, at sim time `now`.
+    fn read(&mut self, s: &ObjectStage, now: f64) {
+        if s.shown != Some(Stage::FailedStar) {
+            self.failed = false;
+        }
+        if s.streak >= READ_HOLD {
+            match (s.raw, self.early) {
+                (Stage::Cloud, None) => self.early = Some(Stage::Cloud),
+                (Stage::Collapsing, None | Some(Stage::Cloud)) => self.early = Some(Stage::Collapsing),
+                (Stage::Protostar, Some(Stage::Collapsing)) => self.early = Some(Stage::Protostar),
+                _ => {}
+            }
+            self.still_since = (s.raw == Stage::FailedStar).then(|| self.still_since.unwrap_or(now));
+        }
+        if s.raw == Stage::FailedStar && self.still_since.is_some_and(|since| now - since >= ENDING_HOLD_MIN) {
+            self.failed = true;
+        }
+    }
+
+    /// The name in place of the tracker's `shown` stage: `early`, a cloud if none, for cloud, collapsing, protostar and a failed
+    /// star not yet named. None at any other stage.
+    fn name(&self, shown: Option<Stage>) -> Option<Stage> {
+        match shown? {
+            Stage::FailedStar if self.failed => None,
+            Stage::Cloud | Stage::Collapsing | Stage::Protostar | Stage::FailedStar => Some(self.early.unwrap_or(Stage::Cloud)),
+            _ => None,
+        }
+    }
 }
 
 /// The strings table's key of `stage`'s label: the Supergiant rows replace the red-giant ones for a star of M ≥ M_up.
@@ -151,9 +204,13 @@ pub struct Stars {
     clocked: BTreeMap<u32, f64>,
     /// Each object's displayed remnant stage and the sim time of the first frame that showed it (§1.9.5).
     remnants: BTreeMap<u32, (Stage, f64)>,
+    /// What the name of each object reads before it ignites ([`Young`]).
+    young: BTreeMap<u32, Young>,
     /// Each object's mass when it first showed core collapse or a stage after it: the supernova's line names the ending it pointed
     /// to (§0.5 [M0-D253]).
     collapse_mass: BTreeMap<u32, f64>,
+    /// The objects that showed a supernova and have been ringed since: `star.mass` leaves out what escapes them (m1_contrat.md §1.6).
+    exploded: BTreeSet<u32>,
     /// The most M each object has held since its id was given — `star.mass`'s «of its cloud» (§0.5 [M0-D268]).
     peak_mass: BTreeMap<u32, f64>,
     /// The last frame's sinks as the inspector names them (§0.5 [M0-D267]).
@@ -181,7 +238,9 @@ impl Stars {
             last_wall: f64::NEG_INFINITY,
             clocked: BTreeMap::new(),
             remnants: BTreeMap::new(),
+            young: BTreeMap::new(),
             collapse_mass: BTreeMap::new(),
+            exploded: BTreeSet::new(),
             peak_mass: BTreeMap::new(),
             holes: Vec::new(),
             c_sb: physics.get("c_sb").ok_or("physics.json holds no c_sb")?,
@@ -208,24 +267,23 @@ impl Stars {
         self.last_sim = at.sim_time;
         let objects = self.tracker.update_ended(&report(summary, self.world_width, sim_dt), ended_dt).to_vec();
         self.stages.update(&objects, at.sim_time);
-        // The clock banks the shown stage, or the burning one the ladder holds the display above (§0.5 [M0-D228]).
-        let banked = |id: u32| self.stages.stage(id).and_then(|s| s.burning());
-        self.ages.update(at.sim_time, wall, &objects, banked);
-        self.last_wall = wall;
-        self.clocked.retain(|id, _| self.ages.age(*id).is_some());
-        for o in objects.iter().filter(|o| self.ages.age(o.id).is_some()) {
-            self.clocked.entry(o.id).or_insert(wall);
-        }
-        self.keep_peaks(&objects);
-        self.keep_holes(summary);
         let shown = |id: u32| self.stages.stage(id).and_then(|s| s.shown);
         self.remnants.retain(|id, _| objects.iter().any(|o| o.id == *id));
+        self.young.retain(|id, _| objects.iter().any(|o| o.id == *id));
         self.collapse_mass.retain(|id, _| objects.iter().any(|o| o.id == *id));
+        self.exploded.retain(|id| objects.iter().any(|o| o.id == *id));
         for o in &objects {
+            if let Some(stage) = self.stages.stage(o.id) {
+                self.young.entry(o.id).or_default().read(&stage, at.sim_time);
+            }
             if shown(o.id).is_some_and(remnant::ringed) {
                 self.collapse_mass.entry(o.id).or_insert(o.mass);
             } else {
                 self.collapse_mass.remove(&o.id);
+                self.exploded.remove(&o.id);
+            }
+            if shown(o.id) == Some(Stage::Supernova) {
+                self.exploded.insert(o.id);
             }
             match shown(o.id).filter(|s| Ending::of_stage(*s).is_some()) {
                 Some(stage) => {
@@ -239,6 +297,19 @@ impl Stars {
                 }
             }
         }
+        // The clock banks the stage the panel names before ignition (m1_contrat.md §1.5), else the shown stage, or the burning
+        // one the ladder holds the display above (§0.5 [M0-D228]).
+        let banked = |id: u32| {
+            self.young.get(&id).and_then(|y| y.name(shown(id))).or_else(|| self.stages.stage(id).and_then(|s| s.burning()))
+        };
+        self.ages.update(at.sim_time, wall, &objects, banked);
+        self.last_wall = wall;
+        self.clocked.retain(|id, _| self.ages.age(*id).is_some());
+        for o in objects.iter().filter(|o| self.ages.age(o.id).is_some()) {
+            self.clocked.entry(o.id).or_insert(wall);
+        }
+        self.keep_peaks(&objects);
+        self.keep_holes(summary);
         if self.selected.is_some_and(|id| !objects.iter().any(|o| o.id == id)) {
             self.selected = None;
         }
@@ -252,7 +323,9 @@ impl Stars {
     pub fn refresh(&mut self, summary: &BlockSummary) {
         let objects = self.tracker.refresh(&report(summary, self.world_width, 0.0)).to_vec();
         self.remnants.retain(|id, _| objects.iter().any(|o| o.id == *id));
+        self.young.retain(|id, _| objects.iter().any(|o| o.id == *id));
         self.collapse_mass.retain(|id, _| objects.iter().any(|o| o.id == *id));
+        self.exploded.retain(|id| objects.iter().any(|o| o.id == *id));
         self.keep_peaks(&objects);
         self.keep_holes(summary);
         if self.selected.is_some_and(|id| !objects.iter().any(|o| o.id == id)) {
@@ -295,8 +368,20 @@ impl Stars {
     }
 
     /// How many objects the world holds.
+    /// Only those that hold together: one whose mass is mostly escaping, the gas a blast threw off, is no star to select
+    /// (m1_contrat.md §1.6).
     pub fn count(&self) -> usize {
-        self.tracker.objects().len()
+        self.tracker.objects().iter().filter(|o| o.unbound < ESCAPING_SHARE * o.mass).count()
+    }
+
+    /// The mass `star.mass` reads (m1_contrat.md §1.6): M, and once the star has exploded only what it holds, M − M_unb. The
+    /// blast's gas is on its way out; counted, it left in one read where it thinned to an object of its own (M1-D1).
+    fn held_mass(&self, o: &Object) -> f64 {
+        if self.exploded.contains(&o.id) {
+            (o.mass - o.unbound).max(0.0)
+        } else {
+            o.mass
+        }
     }
 
     /// The selected object (§1.9.6): the one last right-clicked while it lasts, else the heaviest.
@@ -356,17 +441,31 @@ impl Stars {
         let held_t = self.remnants.get(&o.id).map_or(0.0, |&(_, since)| self.last_sim - since);
         let display = Shown { stage: shown, held_t, tau_dyn: hold_tau(o), collapse_mass_sb: self.collapse_mass.get(&o.id).copied() };
         Some(Facts {
-            // Until a stage has held (§1.9.3) the star is the cold cloud it began as.
-            stage: shown.unwrap_or(Stage::Cloud),
+            // Until a stage has held (§1.9.3) the star is the cold cloud it began as. The fate and the ending read the
+            // tracker's stage, whatever name stands in for it (m1_contrat.md §1.5).
+            stage: self.young.get(&o.id).and_then(|y| y.name(shown)).or(shown).unwrap_or(Stage::Cloud),
             supergiant: o.mass >= self.cal.m_up_sb,
-            mass_suns: self.translations.mass.to_suns(o.mass),
-            cloud_share: self.peak_mass.get(&o.id).filter(|&&peak| peak > 0.0).map_or(100.0, |&peak| 100.0 * o.mass / peak),
+            mass_suns: self.translations.mass.to_suns(self.held_mass(o)),
+            cloud_share: self.peak_mass.get(&o.id).filter(|&&peak| peak > 0.0).map_or(100.0, |&peak| 100.0 * self.held_mass(o) / peak),
             readout: self.predictor.shown_readout(o.mass, display),
             age_years: self.ages.age(o.id).unwrap_or(0.0),
             rate: self.rate(o.id, wall),
-            surface_kelvin: (o.luminosity > 0.0 && o.radius > 0.0).then(|| self.translations.surface_kelvin(o.luminosity, o.radius)),
+            // The light flowing out of the star itself, not its share of the light at the world's border (m1_contrat.md §1.8).
+            surface_kelvin: (o.outflow > 0.0 && o.radius > 0.0).then(|| self.translations.surface_kelvin(o.outflow, o.radius)),
             core_kelvin: self.translations.temp.to_kelvin(o.t_c),
         })
+    }
+
+    /// The ids of the stage the panel names, §1.5's wait included, and of the ending it shows as `star.ending` (the web
+    /// page's `srStage` and `srEnding`, m1_contrat.md §3.1): each empty when the panel has none.
+    #[cfg(target_arch = "wasm32")]
+    pub fn ids(&self, wall: f64) -> (&'static str, &'static str) {
+        let Some(star) = self.facts(wall) else { return ("", "") };
+        let ending = match star.readout {
+            Some(Readout::Ended(ending)) => ending.key().trim_start_matches("ending."),
+            _ => "",
+        };
+        (star.stage.id(), ending)
     }
 
     /// The panel of the selected star at wall time `wall`, `paused` hiding the rate.
@@ -720,6 +819,7 @@ mod star_tests {
             neutrino_deposited: 0.0,
             unbound: 0.0,
             sinks: 0,
+            outflow: 0.0,
         };
         let mut blocks = vec![empty.clone(); 24];
         for &(col, row, mass) in stars {
@@ -737,11 +837,12 @@ mod star_tests {
                 max_t: 30.0,
                 max_x: x,
                 radiated: 1.0,
+                outflow: 10.0,
                 nuclear: [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
                 ..empty.clone()
             };
         }
-        BlockSummary { origin: [0, 0], size: [48, 8], columns: 12, blocks, sinks: Vec::new() }
+        BlockSummary { origin: [0, 0], size: [48, 8], columns: 12, blocks, held: false, sinks: Vec::new() }
     }
 
     fn stars() -> Stars {
@@ -750,6 +851,134 @@ mod star_tests {
 
     fn frame(stars: &mut Stars, n: u64, held: &[(u32, u32, f32)]) {
         stars.update(&summary(held), At { step: n, sim_time: 0.1 * n as f64 }, n as f64 / 60.0);
+    }
+
+    /// One light object's block as the stage rows read it (M0 §1.9.3): `Failed` cold matter at rest that holds itself up and
+    /// burns nothing, `Dark` that matter in a frame with no light (it reads protostar), `Cloud` warm gas with little support,
+    /// `Collapsing` that gas with a second block falling onto it.
+    #[derive(Clone, Copy)]
+    enum Gas {
+        Cloud,
+        Collapsing,
+        Failed,
+        Dark,
+    }
+
+    fn light(gas: Gas) -> BlockSummary {
+        let mut s = summary(&[(1, 0, 3000.0)]);
+        s.blocks[1].nuclear[0] = 0.0;
+        match gas {
+            Gas::Cloud => {}
+            Gas::Collapsing => {
+                let mut falling = s.blocks[1].clone();
+                (falling.mx, falling.max_sigma, falling.momentum) = (falling.mass * 10.5, 100.0, [-1e5, 0.0]);
+                s.blocks[2] = falling;
+            }
+            Gas::Failed => (s.blocks[1].cold_ratio, s.blocks[1].pressure) = (1.0, 1e5),
+            Gas::Dark => (s.blocks[1].cold_ratio, s.blocks[1].pressure, s.blocks[1].radiated) = (1.0, 1e5, 0.0),
+        }
+        s
+    }
+
+    /// Frames of one t.u. each, the last at sim time `to`.
+    fn play(stars: &mut Stars, gas: Gas, to: u32) {
+        for n in stars.last_sim as u32 + 1..=to {
+            stars.update(&light(gas), At { step: u64::from(n), sim_time: f64::from(n) }, f64::from(n) / 60.0);
+        }
+    }
+
+    /// The stage the tracker shows, the panel's first line and the age in years.
+    fn named(stars: &Stars) -> (Option<Stage>, String, f64) {
+        let id = stars.selected().unwrap();
+        let shown = stars.stages.stage(id).and_then(|s| s.shown);
+        (shown, stars.panel(0.0, true).lines[0].clone(), stars.facts(0.0).unwrap().age_years)
+    }
+
+    /// M1-T8 (m1_contrat.md §1.5, G-NAME): gas the tracker reads as a failed star from its first result reads «Gas cloud»
+    /// until 10 t.u. of that without a break, its age a cloud's; the fate says «failed star» all along, the ending takes its
+    /// own hold from the same first frame, and the 10⁸ years per t.u. start with the name. The hold reads sim time: frames
+    /// with no time in them move nothing.
+    #[test]
+    fn a_light_stroke_reads_gas_cloud_until_ten_time_units_as_a_failed_star() {
+        const FAILED: &str = "Failed star: too light to ignite";
+        let mut stars = stars();
+        // The third result in a row is shown (§1.9.3): the count starts at t = 3.
+        play(&mut stars, Gas::Failed, 3);
+        assert_eq!(named(&stars).0, Some(Stage::FailedStar));
+        play(&mut stars, Gas::Failed, 12);
+        let (shown, line, age) = named(&stars);
+        assert_eq!((shown, line.as_str()), (Some(Stage::FailedStar), "Gas cloud"), "9 t.u. in");
+        assert!(age > 0.0 && age <= 1e6, "a cloud's age: {age}");
+        let fate = "Fate: failed star (too light to ignite)".to_string();
+        assert!(stars.panel(0.0, true).lines.contains(&fate), "{:?}", stars.panel(0.0, true));
+        for n in 13..=40 {
+            stars.update(&light(Gas::Failed), At { step: n, sim_time: 12.0 }, n as f64 / 60.0);
+        }
+        assert_eq!(named(&stars).1, "Gas cloud", "no sim time, no count");
+        play(&mut stars, Gas::Failed, 13);
+        let (_, line, at_the_name) = named(&stars);
+        assert_eq!(line, FAILED, "10 t.u. in: the change");
+        assert!(at_the_name < 2e6, "under 2 million years when first called a failed star: {at_the_name}");
+        play(&mut stars, Gas::Failed, 14);
+        assert_eq!(named(&stars).1, FAILED, "11 t.u. in");
+        play(&mut stars, Gas::Failed, 23);
+        let (_, line, age) = named(&stars);
+        assert_eq!(line, FAILED, "20 t.u. in");
+        assert!((age - at_the_name - 1e9).abs() < 1.0, "10⁸ years a t.u. from the name on: {at_the_name} → {age}");
+        assert!(stars.panel(0.0, true).lines.iter().any(|l| l.starts_with("Ending: ")), "{:?}", stars.panel(0.0, true));
+    }
+
+    /// M1-T8 (m1_contrat.md §1.5): gas that showed a collapse keeps that name through the wait, not «Gas cloud»; a failed
+    /// star that shows another stage starts its count over.
+    #[test]
+    fn a_collapse_seen_first_keeps_its_name_through_the_wait() {
+        let mut stars = stars();
+        play(&mut stars, Gas::Cloud, 3);
+        play(&mut stars, Gas::Collapsing, 6);
+        let collapsing = named(&stars);
+        assert_eq!(collapsing.0, Some(Stage::Collapsing), "{collapsing:?}");
+        play(&mut stars, Gas::Failed, 17);
+        let (shown, line, age) = named(&stars);
+        assert_eq!((shown, line.as_str()), (Some(Stage::FailedStar), collapsing.1.as_str()), "9 t.u. in");
+        assert!(age > collapsing.2 && age < 2e6, "a cloud and a collapse, 1 million years each at most: {age}");
+        // A fall seen again before the name: the wait starts over at the next failed star.
+        play(&mut stars, Gas::Collapsing, 20);
+        assert_eq!(named(&stars).0, Some(Stage::Collapsing));
+        play(&mut stars, Gas::Failed, 32);
+        assert_eq!(named(&stars).1, collapsing.1, "9 t.u. into the second wait");
+        play(&mut stars, Gas::Failed, 34);
+        assert_eq!(named(&stars).1, "Failed star: too light to ignite", "11 t.u. into it");
+    }
+
+    /// M1-D22 (m1_contrat.md §1.5, G-NAME): what a painted stroke's first results read by chance names nothing. A protostar that
+    /// never fell in and a failed star that then spreads read «Gas cloud», a cloud's age, for as long as the gas moves; the
+    /// name comes 10 t.u. after it is still. A protostar after a collapse is one.
+    #[test]
+    fn a_stroke_that_spreads_reads_gas_cloud_whatever_its_first_results() {
+        for (first, stage) in [(Gas::Dark, Stage::Protostar), (Gas::Failed, Stage::FailedStar), (Gas::Cloud, Stage::Cloud)] {
+            let mut stars = stars();
+            play(&mut stars, first, 3);
+            for to in 3..=80 {
+                play(&mut stars, Gas::Cloud, to);
+                let (shown, line, age) = named(&stars);
+                assert_eq!((shown, line.as_str()), (Some(stage), "Gas cloud"), "t = {to}: the tracker keeps its first stage");
+                assert!(age < 1e6 + 1.0, "t = {to}: a cloud's age, its sum rounded: {age}");
+            }
+            // Still from t = 81, held at 83.
+            play(&mut stars, Gas::Failed, 92);
+            assert_eq!(named(&stars).1, "Gas cloud", "{stage:?} first: 9 t.u. still");
+            play(&mut stars, Gas::Failed, 93);
+            let (_, line, age) = named(&stars);
+            assert_eq!(line, "Failed star: too light to ignite", "{stage:?} first: 10 t.u. still");
+            assert!(age < 2e6, "{stage:?} first: under 2 million years at the name: {age}");
+            // Named, it keeps the name while it settles.
+            play(&mut stars, Gas::Cloud, 100);
+            assert_eq!(named(&stars).1, "Failed star: too light to ignite", "{stage:?} first: kept");
+        }
+        let mut stars = stars();
+        play(&mut stars, Gas::Collapsing, 3);
+        play(&mut stars, Gas::Dark, 6);
+        assert_eq!(named(&stars).1, "Protostar: contracting", "it fell in first");
     }
 
     #[test]
@@ -826,6 +1055,35 @@ mod star_tests {
         let lines = view(Some(&black_hole), 1, false).lines;
         assert_eq!(lines[0], "Black hole", "{lines:?}");
         assert!(lines.contains(&"Fate: black hole".to_string()), "{lines:?}");
+    }
+
+    /// M1-D23 (the lead, «Name the explosion alone»), on the shipped thresholds and through the observers: the Massive's iron core,
+    /// 6,545 sb (8.55 Suns) falling to 6,324, read «Fate: white dwarf or supernova, then a neutron star (close call)». The
+    /// Sun-like's still reads its white dwarf, and the same mass before the iron core its close call. A cloud of 1.25 M_up
+    /// explodes from an iron core lighter than M_up's close call, and one of M_up / 1.25 is 3,736 there and does not.
+    #[test]
+    fn an_iron_core_about_to_explode_names_the_supernova_alone() {
+        let read = |mass: f32, iron: bool| {
+            let mut stars = stars();
+            let mut s = summary(&[(0, 0, mass)]);
+            if iron {
+                (s.blocks[0].max_x, s.blocks[0].nuclear) = ([0.0; 10], [0.0; 7]);
+                s.blocks[0].max_x[8] = 1.0;
+            }
+            for n in 1..=4 {
+                stars.update(&s, At { step: n, sim_time: 0.1 * n as f64 }, n as f64 / 60.0);
+            }
+            let lines = stars.panel(4.0 / 60.0, false).lines;
+            (lines[0].clone(), lines[2].clone())
+        };
+        let iron = "Supergiant: iron core".to_string();
+        for mass in [6_545.0, 6_324.0, 5_300.0] {
+            assert_eq!(read(mass, true), (iron.clone(), "Fate: supernova, then a neutron star".to_string()), "{mass} sb");
+        }
+        for mass in [3_736.0, 2_900.0] {
+            assert_eq!(read(mass, true), (iron.clone(), "Fate: white dwarf".to_string()), "{mass} sb: a light star's");
+        }
+        assert_eq!(read(6_545.0, false).1, "Fate: white dwarf or supernova, then a neutron star (close call)", "before the iron core");
     }
 
     /// §0.5 [M0-D267] — a black hole has no surface and no core: walk 2's Giant read «Surface: 4,830 K · Core: 25,200 K» under
@@ -967,6 +1225,92 @@ mod star_tests {
         assert_eq!(Facts { mass_suns: before.mass_suns, readout: before.readout, ..after }, before, "the mass alone moved");
     }
 
+
+    // M1-D1 (m1_contrat.md §1.6, G-HELD): the gas a blast throws off.
+
+    /// The Massive's core, a neutron star of 4,000 in block (1, 0), with 700 of thrown-off gas, 600 of it escaping: beside it as
+    /// one object, or `apart` as a second one. Before the blast (`core` not neutron matter) it is one burning star.
+    fn blast(core: bool, apart: bool) -> BlockSummary {
+        let mut s = summary(&[(1, 0, 4000.0), (if apart { 6 } else { 2 }, 0, 700.0)]);
+        let gas = if apart { 6 } else { 2 };
+        (s.blocks[gas].unbound, s.blocks[gas].max_sigma) = (if apart { 650.0 } else { 600.0 }, 1.0);
+        if core {
+            let mut x = [0.0f32; 10];
+            x[9] = 1.0;
+            (s.blocks[1].species, s.blocks[1].max_x) = (x.map(|f| 4000.0 * f), x);
+            (s.blocks[1].cold_ratio, s.blocks[1].nuclear[0]) = (1.0, 0.0);
+        }
+        s
+    }
+
+    /// The selected star's shown stage, its mass in sandbox units as the panel reads it, and its share.
+    fn read(stars: &Stars) -> (Option<Stage>, f64, f64) {
+        let f = stars.facts(0.0).unwrap();
+        (stars.stages.stage(stars.selected().unwrap()).and_then(|s| s.shown), stars.translations.mass.to_sb(f.mass_suns), f.cloud_share)
+    }
+
+    #[test]
+    fn after_a_blast_the_mass_is_what_the_star_holds_and_the_split_moves_it_little() {
+        let mut stars = stars();
+        let mut n = 0;
+        let mut step = |stars: &mut Stars, s: &BlockSummary, dt: f64| {
+            n += 1;
+            let sim_time = stars.last_sim + dt;
+            stars.update(s, At { step: n, sim_time }, n as f64 / 60.0);
+        };
+        for _ in 0..4 {
+            step(&mut stars, &blast(false, false), 0.1);
+        }
+        let (stage, mass, share) = read(&stars);
+        assert_ne!(stage, Some(Stage::Supernova));
+        assert!((mass - 4700.0).abs() < 1e-6 && share == 100.0, "before a blast all of it counts, escaping or not: {mass} {share}");
+        // The collapse, then the blast: 600 of 4,700 escapes, past the supernova row's tenth.
+        for _ in 0..2 {
+            step(&mut stars, &blast(true, false), 0.1);
+        }
+        let (stage, mass, share) = read(&stars);
+        assert_eq!(stage, Some(Stage::Supernova));
+        assert!((mass - 4100.0).abs() < 1e-6 && (share - 100.0 * 4100.0 / 4700.0).abs() < 1e-9, "{mass} {share}");
+        for _ in 0..4 {
+            step(&mut stars, &blast(true, false), 10.0);
+        }
+        let (stage, before, _) = read(&stars);
+        assert_eq!(stage, Some(Stage::NeutronStar));
+        assert_eq!((stars.count(), stars.panel(0.0, true).note), (1, None));
+        // The gas thins to an object of its own: the mass moves by the 100 that was not escaping, and no hint for that gas.
+        let id = stars.selected();
+        step(&mut stars, &blast(true, true), 0.1);
+        let (stage, after, _) = read(&stars);
+        assert_eq!((stage, stars.selected(), stars.tracker.objects().len()), (Some(Stage::NeutronStar), id, 2));
+        assert!((after / before - 1.0).abs() < 0.05, "{before} → {after}");
+        assert_eq!((stars.count(), stars.panel(0.0, true).note), (1, None), "one star, and its gas on the way out");
+        // An edit's frame with no step reads the same.
+        stars.refresh(&blast(true, true));
+        assert_eq!(read(&stars).1, after);
+        // That gas can still be selected, and reads all of its own mass.
+        stars.select_at([26, 2]);
+        assert!((read(&stars).1 - 700.0).abs() < 1e-6);
+    }
+
+    /// Two stars that drift apart are two, each at its whole mass, a supergiant half unbound by its own heat among them.
+    #[test]
+    fn two_stars_that_drift_apart_still_read_as_two() {
+        let mut stars = stars();
+        let apart = |gap: u32| {
+            let mut s = summary(&[(1, 0, 6000.0), (2 + gap, 0, 3000.0)]);
+            s.blocks[1].unbound = 2900.0;
+            s
+        };
+        for (n, gap) in [0, 1, 3, 5].into_iter().enumerate() {
+            stars.update(&apart(gap), At { step: n as u64 + 1, sim_time: 0.1 * (n + 1) as f64 }, n as f64 / 60.0);
+        }
+        assert_eq!(stars.count(), 2);
+        assert_eq!(stars.panel(0.0, true).note.as_deref(), Some("Right-click a star to select it."));
+        assert!((read(&stars).1 - 6000.0).abs() < 1e-6);
+        stars.select_at([30, 2]);
+        assert!((read(&stars).1 - 3000.0).abs() < 1e-6);
+    }
+
     // M1-T2 (m1_contrat.md §1.3, G-SURFACE): «Surface: 10.0 K» for one read on a burning star was a step whose P5 was carried over
     // (§0.5 [M0-TJ4] (6)) — its frame holds its Δt and no light, the next one its light and no Δt.
 
@@ -976,8 +1320,8 @@ mod star_tests {
         panel.lines.iter().find(|l| l.starts_with("Surface: ")).unwrap_or_else(|| panic!("no surface line: {panel:?}")).clone()
     }
 
-    /// A star in block (1, 0) that shines through its halo alone — blocks under Σ_obj around it, radiating `light` each — and a
-    /// lighter second object that gives none.
+    /// A star in block (1, 0) that shines through its halo alone — blocks under Σ_obj around it, radiating `light` each, its own
+    /// outflow 10 whatever steps the frame ended — and a lighter second object that gives none.
     fn halo_star(light: f32) -> BlockSummary {
         let mut s = summary(&[(1, 0, 3000.0), (8, 0, 1000.0)]);
         for i in [1, 8] {
@@ -1000,8 +1344,13 @@ mod star_tests {
             sim_time += 0.125 * begun as f64;
             begun_all += begun;
             frames.submitted(false);
+            let mut summary = halo_star(ended as f32);
+            if carried {
+                // Inside a step the plane holds P4's push, not F (m1_contrat.md §1.8).
+                (summary.blocks[1].outflow, summary.held) = (-900.0, true);
+            }
             let report = FrameReport { steps_run: ended, advanced: 0.125 * ended as f32, sim_time, dt: 0.125, dt_next: 0.125, steps: begun_all, latch_fired: None, carried, cost: None };
-            frames.read_back(&mut time, &Frame { report, summary: halo_star(ended as f32) }, begun_all as f64 / 60.0);
+            frames.read_back(&mut time, &Frame { report, summary }, begun_all as f64 / 60.0);
         };
         play(&mut frames, 1, 1, false);
         assert_eq!(frames.stars().count(), 2, "the star and a second object");
@@ -1020,18 +1369,43 @@ mod star_tests {
         }
     }
 
+    /// M1-D25 (m1_contrat.md §1.8, G-OUTFLOW): a second object beside the star, or more light leaving at the world's border, moves the
+    /// star's L — [M0-D53]'s share, as M0 — and not its «Surface».
+    #[test]
+    fn a_second_object_and_light_at_the_border_move_l_and_not_the_surface() {
+        let read = |second: bool, border: f32| {
+            let mut stars = stars();
+            let mut s = summary(if second { &[(1, 0, 3000.0), (8, 0, 1000.0)] } else { &[(1, 0, 3000.0)] });
+            for i in [11, 23] {
+                (s.blocks[i].mass, s.blocks[i].max_sigma, s.blocks[i].radiated) = (1e-3, 5e-4, border);
+            }
+            stars.update(&s, At { step: 1, sim_time: 0.1 }, 0.0);
+            let line = stars.panel(0.0, true).lines.into_iter().find(|l| l.starts_with("Surface: ")).unwrap();
+            (line, stars.current().unwrap().luminosity)
+        };
+        let (alone, l) = read(false, 5.0);
+        assert!(alone.ends_with(" K") && alone != "Surface: 10.0 K", "the star shines: {alone}");
+        for (second, border, more) in [(true, 5.0, false), (false, 50.0, true), (true, 50.0, false)] {
+            let (line, moved) = read(second, border);
+            assert!(if more { moved > 2.0 * l } else { moved < 0.5 * l }, "second {second}, border {border}: L {l} → {moved}");
+            assert_eq!(line, alone, "second {second}, border {border}");
+        }
+    }
+
     /// No light over an ended step reads the words, whatever the stage but a black hole's; a dim remnant reads its number, down
-    /// to M0's floor of 10 K.
+    /// to M0's floor of 10 K. The light is the star's outflow (m1_contrat.md §1.8): more flowing in than out reads the words, and so
+    /// does a star whose L is another's border light.
     #[test]
     fn no_light_reads_the_words_and_a_dim_remnant_its_number() {
         let line = |light: f32| {
             let mut stars = stars();
             let mut s = summary(&[(0, 0, 3000.0)]);
-            s.blocks[0].radiated = light;
+            (s.blocks[0].outflow, s.blocks[0].radiated) = (light, 1.0);
             stars.update(&s, At { step: 1, sim_time: 0.1 }, 0.0);
             stars.panel(0.0, true).lines.into_iter().find(|l| l.starts_with("Surface: ")).unwrap()
         };
         assert_eq!(line(0.0), "Surface: no light");
+        assert_eq!(line(-3.0), "Surface: no light", "it takes in more than it gives");
         assert_eq!(line(f32::MIN_POSITIVE), "Surface: 10.0 K", "a light, however faint, reads the floor");
         let dim = line(1e-6);
         assert!(dim.ends_with(" K") && dim != "Surface: 10.0 K", "a dim remnant: {dim}");

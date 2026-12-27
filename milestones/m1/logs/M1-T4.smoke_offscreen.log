@@ -1,0 +1,6 @@
+game-offscreen: not ready within 90s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-T4.launch.game-offscreen.log)
+game-offscreen: pid 1515936 stopped; its X server :99, pid 1515935 stopped
+game-offscreen: log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-T4.launch.game-offscreen.log
+services: 1, ready: 0, failures: 1
+FAIL game-offscreen: not ready within 90s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-T4.launch.game-offscreen.log)
+=== NO-GO: 1 failure(s) ===

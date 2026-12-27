@@ -98,6 +98,12 @@ otherwise the whole step is one compute pass, the same dispatches in the same or
   puts a hidden dispatch before every indirect one (~11–14 µs each on the RTX 4080 Laptop). Every indirect size the
   step reads is bounded by the world — at most 2048² / 256 = 16,384 workgroups, a compile-time assertion — so a pass
   that adds one keeps it so; `WGPU_VALIDATION_INDIRECT_CALL=1` turns the validation back on.
+- **In a browser it cannot be turned off** (M1-D9): Chrome 159 spends ~0.4 ms of CPU on every indirect dispatch (linux-pc, Quadro
+  RTX 4000, load average 22–32) against ~0.005 ms on a direct one, and P5 recorded 29 a slot. So on wasm32 the slots' levels and
+  V-cycles are `Size::Direct`, over the world's levels, each entry reading its own word of its slot's args buffer and returning
+  on a 0 (heat.wgsl's `//@direct ` lines, compiled only there; `heat::set_direct_levels` for the tests). Same bits, graded by
+  `heat_multigrid`; the desktop keeps the GPU-sized way, the faster one there. A new pass that records many indirect dispatches
+  a step pays this on the web.
 
 **What no pass may read:** the wall clock, the rung, the frame count, a label (§1.3.2). The step is a function of the
 state and the step count — that is what makes a run bit-identical on one adapter, driver and binary (§1.3.4, §6.7).

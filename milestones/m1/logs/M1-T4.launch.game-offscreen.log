@@ -1,0 +1,4 @@
+# M1-T4 | launch game-offscreen | 2026-12-22T19:33:02-0500
+# private X display :99, its X server pid 1515935
+$ build/target/release/sandbox-reactions --status-port 47811 --offscreen-window
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA

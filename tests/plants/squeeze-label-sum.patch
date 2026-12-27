@@ -1,0 +1,13 @@
+squeeze-label-sum (scope `squeeze`, M1-D31): the durations are summed by the shown label, not by the stage the clock banks: the
+hand-made ticks' hydrogen burnt under a held si_burn label counts as silicon's, and the graders' case is red in seconds.
+--- a/crates/sr-engine/tests/gpu/squeeze.rs
++++ b/crates/sr-engine/tests/gpu/squeeze.rs
+@@ -178,7 +178,7 @@
+ 
+ /// Each stage's duration, what K2 and K3 grade: by the stage the age clock banks, never the shown label ([M1-D31]).
+ fn durations(samples: &[Sample]) -> BTreeMap<&'static str, f64> {
+-    time_by(samples, |s| s.banked)
++    time_by(samples, |s| s.shown)
+ }
+ 
+ /// The chain of §5.2 on the durations of one life: every required stage shows, and a stage of a group runs longer than every stage of

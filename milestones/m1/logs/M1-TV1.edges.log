@@ -1,0 +1,7 @@
+STATUS {"adapter": "NVIDIA GeForce RTX 5090", "fps": 67.0, "frame": 178, "sim_time": 3.130492001771927, "status": "ready", "step": 7}
+SHOT edge-0-empty step=8 sim_time=3.577705144882202 :: empty world, paused, Element view
+SHOT edge-1-left step=8 sim_time=3.577705144882202 :: left edge: in from the margin (y 150), out past it (y 230), a one-move flick out (y 310)
+SHOT edge-2-right step=8 sim_time=3.577705144882202 :: right edge: in from the margin (y 150), out past it (y 230), a one-move flick out (y 310)
+SHOT edge-3-top step=8 sim_time=3.577705144882202 :: top edge: out into the bar (x 250), begun on the bar and dragged in (x 400: should paint nothing), a flick out (x 550)
+SHOT edge-4-bottom step=8 sim_time=3.577705144882202 :: bottom edge: out into the legend (x 250), in from the margin under the legend (x 400), a flick out (x 550)
+SHOT edge-5-across step=8 sim_time=3.577705144882202 :: straight across in one move (y 450); begun on a side panel (y 560, 620: should paint nothing)

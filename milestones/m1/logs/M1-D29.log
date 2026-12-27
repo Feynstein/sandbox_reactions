@@ -1,0 +1,23 @@
+progress: still running sun_burn · elapsed 30 s · ETA ~4 min — basis: last run of sun_burn on laserax-ai (2026-12-08)
+progress: still running sun_burn · elapsed 1 min · ETA ~3 min — basis: last run of sun_burn on laserax-ai (2026-12-08)
+progress: scope sun_burn GO 1 min wall · 1/1 scopes · elapsed 1 min · ETA ~0.00 s — basis: nothing to run on laserax-ai
+progress: still running redarm sun_burn: plant burn-runaway · elapsed 2 min · ETA ~4 min — thin basis: one case of sun_burn: last run of sun_burn on laserax-ai (2026-12-08) (no arm of plant burn-runaway with seconds on record)
+progress: still running redarm sun_burn: plant burn-runaway · elapsed 2 min · ETA ~3 min — thin basis: one case of sun_burn: last run of sun_burn on laserax-ai (2026-12-08) (no arm of plant burn-runaway with seconds on record)
+progress: campaign sun_burn 1/2 plants · RED 0 · GREEN 1 · ERROR 0 · 1 min
+sun_burn  4/0/0         1 min  GO
+sun_burn · arm owed: 1 plant(s) landed, not armed — the phase-closing V arms them (§8)
+sun_burn · clean: proven by M1-D29 2026-12-25T16:27:37-05:00 (fingerprint 202ae6eaf258) · 8 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-D29 2026-12-25T16:25:22-05:00
+sun_burn · plant stall-constants · not armed by this claim (arm owed or moved: the phase-closing V arms it)
+sun_burn · plant burn-runaway · GREEN (unfailable) · re-armed: (a) its last arm (M1-D29 2026-12-25T16:25:22-05:00) was GREEN
+redarm: 2 plants · 0 red · 0 vouched · 1 green · 0 errors · scope sun_burn · 1 min · 1 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-D29.sun_burn.redarm.log
+FLAG oracle: tests/plants/burn-runaway.patch changed since M1-D29's start - a test, case or check M1-D29's Deliver: does not name
+FLAG oracle: tests/plants/stall-constants.patch changed since M1-D29's start - a test, case or check M1-D29's Deliver: does not name
+logs: milestones/m1/logs/M1-D29.<scope>.log · record: loop_times.jsonl · tree e2a000209bc8+8efa84f7c26d
+anchor: 3 path×scope entries moved by this run
+anchor: 506 paths checked · 20404 skipped (4 classes) · 7 never checked · 76 stale · 0 unclassified · 0 owed · 589 covered of 20993 visible
+uncommitted: 186 path(s) not committed (57 changed, 129 untracked)
+left to the V: plan_lint (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+FAILED:
+  redarm sun_burn: plant burn-runaway: stayed GO - the scope cannot see this bug
+verify: 4 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 1 arms owed · 0 NOT RUN · 0 not impacted · 1 min + loop 1 min · mode claim · jobs 8 · box laserax-ai · python 3.12.3 · load 2.47->6.52 · base: M1-D29's start 2026-12-25T16:22:27-05:00
+=== NO-GO: redarm sun_burn: plant burn-runaway: stayed GO - the scope cannot see this bug ===

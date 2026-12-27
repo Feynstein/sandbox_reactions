@@ -7,7 +7,7 @@ lives in the current plan — `milestones/m1/m1_implementation_plan.md` today.
 | Milestone | Goal | Size | Status | Plan |
 |---|---|---|---|---|
 | M0 | The sandbox engine and a star's life — time control, desktop first, a web build kept alive | L | DONE 2026-12-21 — built, walked six times, **the lead approved its user gate** (milestones/m0/reports/walk6.md). Owed, not red, to M1-V1: 14 plant arms, the forced loop on the last tree | milestones/m0/m0_implementation_plan.md |
-| M1 | Spin and a black hole to look at, tried first and stopped if it costs too much; steadier readouts; the browser measured; more speed | L | IN PROGRESS — planned 2026-12-21 (M0-TZ), red-teamed 2026-12-22 (M1-TP); the next task is in its plan's Pipeline state | milestones/m1/m1_implementation_plan.md |
+| M1 | Spin and a black hole to look at, tried first and stopped if it costs too much; steadier readouts; the browser measured; more speed | L | IN PROGRESS — planned 2026-12-21 (M0-TZ), red-teamed 2026-12-22 (M1-TP); spin and the black hole: go, 2026-12-22 (M1-TJ1); Phase 1 built, M1-T9 included (the web game's button back to the site, your ask, 2026-12-26); its validation M1-V1 is next, not yet run; the next task is in its plan's Pipeline state | milestones/m1/m1_implementation_plan.md |
 | M2 | Everyday matter and chemistry — sand, water, fire, acid, metals — with saving, sound and the player's choice of a life's pace | not sized | later; sooner if M1 stops the black hole (M1's R25) | none yet |
 | M3 | Spinning remnants, jets, pairs of stars, and M0's star physics seen and not chased | not sized | later | none yet |
 | M4 | Electricity, radioactive decay, fission, X-rays | not sized | later | none yet |
@@ -33,10 +33,10 @@ placed on 2026-12-22 (milestones/m1/reports/plan_redteam.md § Ruling).
 5. Done 2026-10-08 — the first session on win-laptop (M0-TE-win, then M0-TJ3: what runs where).
 6. Done 2026-12-21 — the commit gate: M0's work since 2026-12-17 pushed as a35ba1cd, on the lead's word (« commit and
    push for me »). Plant arms still owed: 12 by the harness's count, plus stage-hold-one and stage-hold-long.
-7. **Owed to you, before the speed research (M1-R3)** — the linux-pc desk run (`--measure-ui 600`) and one notch of a real mouse
-   wheel (your pick, 2026-12-22); M1-R3 hands you the command. M0-D283's two leftovers were deleted on your word that day. The disk
-   is 57 % full, 388 GB free. The Windows checks are dropped until Steam (your « Pause it until Steam », 2026-12-21); M0's long
-   runs move to M1-V1, after M1-TR1a and M1-TR1b have made them short; each of those two asks one run of you, ~2 h 11 min and ~3 h 37 min.
+7. **Owed to you, when convenient** — one notch of a real mouse wheel zooms one step (M1-R3 proved it for a simulated one only), and your
+   picks among the UI choices of milestones/m1/reports/review1.md § Triage, rows 5 and 9 to 13 (M1-TV1). The rest of this item is done: the
+   `--measure-ui 600` run (M1-R3) and the two runs of M1-TR1a and M1-TR1b. The Windows checks stay dropped until Steam (your « Pause it
+   until Steam », 2026-12-21). The disk is 82 % full, 168 GB free (2026-12-26).
 8. **Two small git leftovers**, yours or on your word: `.gitattributes` lacks a `*.cmd text eol=crlf` line, and ten files of
    `.pb-backup/` are tracked although the folder is ignored (`git rm --cached`).
 
@@ -121,3 +121,11 @@ placed on 2026-12-22 (milestones/m1/reports/plan_redteam.md § Ruling).
   the last two loose ideas: the world's size by graphics card in M6, the pace of a life in M2. After a stop: speed and browser, then
   chemistry. Measured: the Giant with its black hole costs 131 ms a step on the Quadro RTX 4000, 18.2 ms on the RTX 5090, before
   any spin. Next: M1-TC (Opus 5.6, xhigh).
+- 2026-12-22 → 2026-12-26 · M1's Phase 1: the lead said go on spin and the black hole, « Go, picture first (Recommended) »
+  (milestones/m1/reports/stop_or_go.md), to be built in Phase 2; the walks' flaws fixed; the plants' sweep cut from 41 h 50 min to about
+  4 h 06 min, an estimate (M1-TR1b). M1-V1's loop on linux-pc: 100 of 102 scopes GO, `squeeze` and `age` red (milestones/m1/reports/v1.md).
+  `squeeze` fixed by M1-D31 (the lead: « (a) Test reads the burn (Recommended) »), its whole run owed to M1-V1; `age`'s red case fixed by M1-D32
+  (the lead: « (a) A jump must be visible (Recommended) »), its whole run owed to M1-V1 too. Added on the lead's ask: M1-T9, a button back to
+  the main Tykun Games page. Phase 1's commit gate waits for M1-V1. Next: M1-T9 (Sonnet 5.6, high).
+- 2026-12-26 · M1-T9: the web game has «All the games», back to the main Tykun Games page; it asks first over a world with matter, and in a
+  narrow window the bar takes two rows (your « Wrap to two rows »). Not committed. Next: M1-V1 (Opus 5.6, xhigh).

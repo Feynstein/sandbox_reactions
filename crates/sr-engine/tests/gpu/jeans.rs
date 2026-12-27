@@ -389,7 +389,7 @@ fn the_jeans_number_the_peak_finder_and_the_object_count_see_what_they_must() {
     let mut blocks = vec![BlockData::default(); 16];
     blocks[0] = block(3000.0);
     blocks[2] = block(3000.0);
-    let two = Report { sim_dt: 1.0, world_width: 64, origin: [0, 0], columns: 4, blocks, sinks: Vec::new() };
+    let two = Report { sim_dt: 1.0, world_width: 64, origin: [0, 0], columns: 4, blocks, held: false, sinks: Vec::new() };
     let mut tracker = Tracker::new(TrackerConfig::from_physics(&Physics::shipped().unwrap(), SUN_MASS_NOMINAL));
     assert_eq!(tracker.update(&two).len(), 2, "two blocks with an empty one between: two objects");
     let mut joined = two.clone();

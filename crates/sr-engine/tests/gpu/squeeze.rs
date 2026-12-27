@@ -4,20 +4,23 @@
 //!   snapshot's `tau_dyn`), τ_KH = |W|/2L (its `potential` and `luminosity`), τ_nuc = X_H,c · M_core · Q_H / L (its `x_c[0]`; M_core
 //!   the mass within 8 cells of its centre, from the checkpoint's Σ plane, M0-D50's reading; Q_H from `physics.json`). Read at a
 //!   checkpoint every [`EVERY`] steps of one life, at those showing `main_sequence`, as `probe/clocks.py` does (lives.md § Appendix);
-//! - **K2, the burning stages** — the Massive preset's displayed stage durations H > He > C > {Ne, O} > Si;
-//! - **K3, heavier burns faster** — the displayed main-sequence durations Sun-like > Massive > Giant.
+//! - **K2, the burning stages** — the Massive preset's stage durations H > He > C > {Ne, O} > Si;
+//! - **K3, heavier burns faster** — the main-sequence durations Sun-like > Massive > Giant.
 //!
 //! Readings declared (M0-T98b; cheap to reverse):
 //! - **The window of τ_nuc/τ_KH**: the main sequence while X_H,c ≥ [`X_H_FLOOR`] (0.35, §1.10.2's Sun anchor, where T_eff is read).
 //!   τ_nuc is X_H,c · M_core · Q_H / L: it goes to 0 with the fuel by its own definition, so the gap of 10 cannot hold to the last
 //!   cell of hydrogen; the readings under the floor are printed, never graded. τ_KH/τ_dyn is graded over the whole main sequence.
-//! - **A stage's duration** is the sim time its displayed stage (`Tick::star.shown`, §1.9.3's held stage, never the raw one) was
-//!   shown before the first tick that shows `core_collapse` (the burning life, not the collapse), summed over its visits: the
-//!   sim time between two consecutive ticks of the heaviest object is banked to the earlier tick's stage, as the age clock banks it
-//!   (age.rs). The Sun-like life is read to its first `he_core`, the Massive's and the Giant's to their `core_collapse`.
+//! - **A stage's duration** ([M1-D31], m1_contrat.md § 0.3; the lead, 2026-12-26: «Test reads the burn (Recommended)») is the sim
+//!   time the star spent in it by the age clock's own stage (`Tick::star.burning`, §0.5 [M0-D228], as age.rs: the shown stage, save
+//!   the burning stage the ladder holds the display above) before the first tick that shows `core_collapse` (the burning life, not
+//!   the collapse), summed over its visits: the sim time between two consecutive ticks of the heaviest object is banked to the
+//!   earlier tick's stage. Never the shown label: it never steps back ([M0-D227]), so the Massive's reads `si_burn` for 12.84 t.u.,
+//!   3.88 of them silicon and 8.96 the hydrogen that leaks into its iron centre (tasks/M1-D31.md). The label's durations are printed
+//!   beside, never graded. The Sun-like life is read to its first `he_core`, the Massive's and the Giant's to their `core_collapse`.
 //! - **C and Ne**: §0.5 [M0-D169] parenthesised `c_burn` and `ne_burn` in G-STAGES (carbon has no phase of its own: `c_burn` is a
 //!   parenthesised stage of the clock physics, reports/heavy_end.md § 2.3). So G-SQUEEZE's chain is graded on the stages the life
-//!   displays: `main_sequence`, `he_core`, `o_burn` and `si_burn` are required (as G-STAGES requires them); `c_burn` and `ne_burn`
+//!   goes through: `main_sequence`, `he_core`, `o_burn` and `si_burn` are required (as G-STAGES requires them); `c_burn` and `ne_burn`
 //!   are graded when they show, and a stage that shows must run shorter than every one before it and longer than every one after
 //!   it (strict: a tie is no order). The ones that did not show are printed.
 //! - **Orders exact, the gap of 10 precedent** (§5.2): each ratio is read as `≥ 10`, a NaN is red, and the first violation stops the
@@ -151,25 +154,31 @@ fn gaps_hold(c: &Clocks) -> Result<(), String> {
 
 // ---- the stages ----
 
-/// A tick of the heaviest object: its sim time and the stage it shows.
+/// A tick of the heaviest object: its sim time, the stage it shows and the stage the age clock banks ([M1-D31]).
 #[derive(Clone, Copy, Debug)]
 struct Sample {
     t: f64,
     shown: Option<&'static str>,
+    banked: Option<&'static str>,
 }
 
-/// Each stage's displayed sim time before the first tick showing `core_collapse`: the time between two consecutive ticks banked to
-/// the earlier tick's stage.
-fn durations(samples: &[Sample]) -> BTreeMap<&'static str, f64> {
+/// The sim time before the first tick showing `core_collapse`, by `stage`: the time between two consecutive ticks banked to the
+/// earlier tick's.
+fn time_by(samples: &[Sample], stage: impl Fn(&Sample) -> Option<&'static str>) -> BTreeMap<&'static str, f64> {
     let mut d = BTreeMap::new();
     for w in samples.windows(2) {
-        let Some(stage) = w[0].shown else { continue };
-        if stage == "core_collapse" {
+        if w[0].shown == Some("core_collapse") {
             break;
         }
+        let Some(stage) = stage(&w[0]) else { continue };
         *d.entry(stage).or_insert(0.0) += w[1].t - w[0].t;
     }
     d
+}
+
+/// Each stage's duration, what K2 and K3 grade: by the stage the age clock banks, never the shown label ([M1-D31]).
+fn durations(samples: &[Sample]) -> BTreeMap<&'static str, f64> {
+    time_by(samples, |s| s.banked)
 }
 
 /// The chain of §5.2 on the durations of one life: every required stage shows, and a stage of a group runs longer than every stage of
@@ -263,7 +272,7 @@ fn run_life(id: &'static str, preset: &str, last: &str, max_steps: u64, gaps: bo
         if s.last().is_none_or(|p| p.shown != star.shown) {
             println!("{id} step={} t={:.2} shown={} M={:.1} X_H,c={:.3}", t.step, t.sim_time, star.shown.unwrap_or("none"), star.mass, star.x_h_c);
         }
-        s.push(Sample { t: t.sim_time, shown: star.shown });
+        s.push(Sample { t: t.sim_time, shown: star.shown, banked: star.burning });
         // A Sun-like cloud that fails before it has shone has no main sequence to read the clocks of: cut at once, not at the step cap.
         let shone = s.iter().any(|p| p.shown == Some("main_sequence"));
         if gaps && !shone && star.shown == Some("failed_star") {
@@ -303,7 +312,7 @@ fn run_life(id: &'static str, preset: &str, last: &str, max_steps: u64, gaps: bo
         }
     };
     let (samples, readings, steps) = (samples.into_inner(), readings.into_inner(), last_step.into_inner());
-    println!("{id}: {steps} steps, exit {code}, durations (t.u.) {:?}", durations(&samples));
+    println!("{id}: {steps} steps, exit {code}, durations (t.u.) {:?}; the shown label's, not graded, {:?}", durations(&samples), time_by(&samples, |s| s.shown));
     Life { id, code, steps, samples, readings, aborted }
 }
 
@@ -373,10 +382,15 @@ fn graders_are_graded() {
     assert!(clocks(&json!({"watch": {"tracker": {"objects": []}}}), 7, &sigma, 40, 200.0).is_err(), "no object read as a clock");
 
     // The stage clocks: the time between ticks banked to the earlier tick's stage, to the first core_collapse.
-    let s = |t, shown| Sample { t, shown };
+    let s = |t, shown| Sample { t, shown, banked: shown };
     let ticks = [s(0.0, Some("a")), s(2.0, Some("b")), s(5.0, Some("a")), s(6.0, None), s(7.0, Some("core_collapse")), s(9.0, Some("a"))];
     let d = durations(&ticks);
     assert_eq!((d["a"], d["b"], d.len()), (2.0 + 1.0, 3.0, 2), "durations: {d:?} (the gap after a tick with no stage, the core collapse's tail left out)");
+    // [M1-D31] Hydrogen burnt under a held si_burn label is main_sequence's; the shown core_collapse cuts whatever is banked.
+    let held = |t, shown, banked| Sample { t, shown: Some(shown), banked: Some(banked) };
+    let ticks = [held(0.0, "si_burn", "si_burn"), held(3.0, "si_burn", "main_sequence"), held(12.0, "core_collapse", "main_sequence"), s(20.0, None)];
+    let d = durations(&ticks);
+    assert_eq!((d.get("si_burn"), d.get("main_sequence"), d.len()), (Some(&3.0), Some(&9.0), 2), "the held label's time counted as silicon's: {d:?}");
 
     let life = |v: [f64; 6]| {
         ["main_sequence", "he_core", "c_burn", "ne_burn", "o_burn", "si_burn"]

@@ -1,0 +1,26 @@
+==== 2026-12-26T12:44:29-05:00 age · clean · a fresh scratch copy of the tree
+== 2026-12-26T12:44:31-05:00 age · task M1-D32 · box laserax-ai :: bash tests/gpu.sh age physics
+-- age · exit=stopped by SIGINT · 407.39 s
+(died of a native fault: signal 2 SIGINT)
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-cfakd5wr/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-cfakd5wr/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 16.54s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 4 tests
+test age::the_age_of_a_sun_like_star_with_iron_painted_into_its_centre_never_jumps ... graders graded on hand-made values
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+PB-PROGRESS age-iron step=3200 of=?
+iron step=3200 t=38.42 stage=main_sequence banked=main_sequence id=1 M=3122.2 X_H,c=0.725 Σ_c=8.811 R=14.6 age=2.1515e8 yr
+PB-PROGRESS age-iron step=6410 of=?
+iron step=6410 t=73.36 stage=main_sequence banked=main_sequence id=1 M=3374.7 X_H,c=0.512 Σ_c=12.432 R=17.0 age=3.7000e8 yr
+SR-HEADLESS DONE steps=7000 sim_time=79.879573 until=unmet
+iron: 7000 steps, exit 2, 437 ticks with an age
+iron: X_H,c fell 0.201 with the iron; the age 2.7926e8 → 3.3977e8 years over the 64 ticks after it
+iron: graded from step 672; each stage's share of the age: main_sequence: 2.646e8 yr = 100.00 % (worst 3.2 × its visit's median, 3.2 × the stage's)
+ok
+test age::the_age_of_the_massive_star_never_falls_and_never_jumps_under_a_paint_and_an_erase ... graders graded on hand-made values
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+PB-PROGRESS age-touch step=3200 of=?
+touch step=3200 t=20.59 stage=main_sequence banked=main_sequence id=1 M=9479.0 X_H,c=0.682 Σ_c=5.732 R=57.4 age=8.1247e5 yr
+

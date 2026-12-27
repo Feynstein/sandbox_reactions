@@ -80,6 +80,9 @@ pub struct SandboxApp {
     wheel: zoom::Wheel,
     /// The held left button's clock: each frame's edit counts its wall-clock share of 1/60 s (§0.5 [M0-D262]).
     hold: left::Hold,
+    /// The page's dataset figures (web::Report).
+    #[cfg(target_arch = "wasm32")]
+    report: crate::web::Report,
     #[cfg(not(target_arch = "wasm32"))]
     status: Option<std::sync::Arc<crate::status::Status>>,
     /// `--capture`'s driver (capture.rs): the app waits on it before it advances.
@@ -149,6 +152,8 @@ impl SandboxApp {
             zoom: Zoom::home(sim.world()),
             wheel: zoom::Wheel::default(),
             hold: left::Hold::default(),
+            #[cfg(target_arch = "wasm32")]
+            report: crate::web::Report::default(),
             sim,
             legend_bars: legend::Bars::default(),
             #[cfg(not(target_arch = "wasm32"))]
@@ -181,11 +186,15 @@ impl SandboxApp {
         }
     }
 
-    /// The web page's URL parameters (§3.5) through the same doors a script's actions use: the view and the rung, the
+    /// The web page's URL parameters (§3.5) through the same doors a script's actions use: the slow-down's checkbox
+    /// (m1_contrat.md §3.2), the view and the rung, the
     /// preset dropped at the world's centre by the panel's path (§4.5), then `steps` forced through the loop and the clock
     /// paused. An error is the line the page fails with.
     #[cfg(target_arch = "wasm32")]
     pub fn open_with(&mut self, query: &crate::web::Query, now: f64) -> Result<(), String> {
+        if query.slowdown_off {
+            self.sim.command(Command::SetSlowDown(false));
+        }
         if let Some(view) = query.view {
             self.sim.view_command(left::ViewCommand::Select(view));
         }
@@ -372,7 +381,7 @@ impl eframe::App for SandboxApp {
             self.zoom.reset(self.sim.world());
         }
         egui::Panel::top("topbar")
-            .exact_size(TOP_BAR_HEIGHT)
+            .exact_size(top_bar_height(ui.ctx()))
             .frame(
                 egui::Frame::NONE
                     .fill(BG_PANEL)
@@ -382,6 +391,10 @@ impl eframe::App for SandboxApp {
             .show(ui, |ui| commands.extend(draw_top_bar(ui, &bar)));
         if let Some(dialog) = &bar.dialog {
             commands.extend(draw_dialog(ui.ctx(), dialog));
+        }
+        #[cfg(target_arch = "wasm32")]
+        if bar.dialog.as_ref().is_none_or(|d| d.yes.command != Command::ConfirmLeave) {
+            crate::web::forget_leave_buttons();
         }
         for command in commands {
             self.sim.command(command);
@@ -475,6 +488,11 @@ impl eframe::App for SandboxApp {
         // The right panel (§4.2, 300 px): the star readout (§4.6), then the centre.
         let star = self.sim.star_panel(now);
         let cell = self.sim.cell_panel();
+        #[cfg(target_arch = "wasm32")]
+        {
+            let (stage, ending) = self.sim.star_ids(now);
+            self.report.frame(now, self.sim.submitted(), self.sim.sim_time(), fps, stage, ending);
+        }
         egui::Panel::right("right")
             .exact_size(RIGHT_PANEL_WIDTH)
             .frame(
@@ -662,6 +680,10 @@ impl eframe::App for SandboxApp {
 const STATUS_BAR_HEIGHT: f32 = 24.0;
 /// The top bar's height in logical px (§4.2).
 pub const TOP_BAR_HEIGHT: f32 = 44.0;
+/// The top bar's height in two rows: the web's, in a window narrower than the bar (m1_contrat.md §4.3).
+pub const TOP_BAR_ROWS_HEIGHT: f32 = 68.0;
+/// Where egui keeps whether the bar was last drawn in two rows.
+const TOP_BAR_WRAPS: &str = "topbar-wraps";
 
 /// The commands of this pass's key presses (§4.10): the bar's (ui::topbar) and the panel's (ui::left).
 #[derive(Default)]
@@ -739,8 +761,17 @@ pub(crate) fn draw_top_bar(ui: &mut egui::Ui, bar: &TopBar) -> Vec<Command> {
     .iter()
     .map(|t| text_width(ui, t))
     .fold(0.0, f32::max);
-    ui.horizontal_centered(|ui| {
-        ui.spacing_mut().item_spacing.x = 8.0;
+    // The bar's two halves: one row, or one under the other (m1_contrat.md §4.3).
+    let clock = |ui: &mut egui::Ui, commands: &mut Vec<Command>| {
+        if let Some(home) = &bar.home {
+            let response = ui.button(text(&home.label, false));
+            #[cfg(target_arch = "wasm32")]
+            crate::web::report_rect("srHome", response.rect);
+            if response.clicked() {
+                commands.push(home.command);
+            }
+            ui.separator();
+        }
         if ui.add(egui::Button::new(text(&bar.play.label, false)).min_size(egui::vec2(play_width, 0.0))).clicked() {
             commands.push(bar.play.command);
         }
@@ -759,7 +790,8 @@ pub(crate) fn draw_top_bar(ui: &mut egui::Ui, bar: &TopBar) -> Vec<Command> {
             ui.set_min_width(readout_width);
             ui.label(text(&bar.speed, bar.paused));
         });
-        ui.separator();
+    };
+    let world = |ui: &mut egui::Ui, commands: &mut Vec<Command>| {
         let mut checked = bar.slow_down.checked;
         if ui.checkbox(&mut checked, text(&bar.slow_down.label, false)).changed() {
             commands.push(Command::SetSlowDown(checked));
@@ -775,8 +807,36 @@ pub(crate) fn draw_top_bar(ui: &mut egui::Ui, bar: &TopBar) -> Vec<Command> {
         if ui.button(text(&bar.clear.label, false)).clicked() {
             commands.push(bar.clear.command);
         }
-    });
+    };
+    // The web's bar alone wraps, in a window narrower than it was last drawn in one row. That width holds while the labels
+    // do, and it is read off a drawn row, never summed from them.
+    let row_width = egui::Id::new("topbar-row-width");
+    let wraps = bar.home.is_some()
+        && ui.ctx().data(|d| d.get_temp::<f32>(row_width)).is_some_and(|width| width > ui.available_width());
+    ui.ctx().data_mut(|d| d.insert_temp(egui::Id::new(TOP_BAR_WRAPS), wraps));
+    if wraps {
+        ui.vertical(|ui| {
+            ui.add_space(8.0);
+            ui.spacing_mut().item_spacing = egui::vec2(8.0, 8.0);
+            ui.horizontal(|ui| clock(ui, &mut commands));
+            ui.horizontal(|ui| world(ui, &mut commands));
+        });
+    } else {
+        let row = ui.horizontal_centered(|ui| {
+            ui.spacing_mut().item_spacing.x = 8.0;
+            clock(ui, &mut commands);
+            ui.separator();
+            world(ui, &mut commands);
+        });
+        ui.ctx().data_mut(|d| d.insert_temp(row_width, row.response.rect.width()));
+    }
     commands
+}
+
+/// The top bar's height as it was last drawn: two rows' where it wrapped (m1_contrat.md §4.3).
+pub(crate) fn top_bar_height(ctx: &egui::Context) -> f32 {
+    let wraps = ctx.data(|d| d.get_temp::<bool>(egui::Id::new(TOP_BAR_WRAPS))).unwrap_or(false);
+    if wraps { TOP_BAR_ROWS_HEIGHT } else { TOP_BAR_HEIGHT }
 }
 
 /// The left panel's width in logical px (§4.2).
@@ -926,7 +986,8 @@ fn draw_left_panel(
     (commands, preset_commands, view_commands, display_commands)
 }
 
-/// The Clear dialog (§4.7), modal over the window: the question, then `world.clear_yes` and `world.clear_no`.
+/// The Clear dialog (§4.7) or the leave dialog (m1_contrat.md §4.3), modal over the window: the question, then its yes and
+/// its no.
 fn draw_dialog(ctx: &egui::Context, dialog: &Dialog) -> Vec<Command> {
     let mut commands = Vec::new();
     egui::Modal::new(egui::Id::new("clear-world")).backdrop_color(theme::backdrop()).show(ctx, |ui| {
@@ -934,7 +995,14 @@ fn draw_dialog(ctx: &egui::Context, dialog: &Dialog) -> Vec<Command> {
         ui.add_space(8.0);
         ui.horizontal(|ui| {
             for button in [&dialog.yes, &dialog.no] {
-                if ui.button(egui::RichText::new(&button.label).size(14.0).color(TEXT_PRIMARY)).clicked() {
+                let response = ui.button(egui::RichText::new(&button.label).size(14.0).color(TEXT_PRIMARY));
+                #[cfg(target_arch = "wasm32")]
+                match button.command {
+                    Command::ConfirmLeave => crate::web::report_rect("srLeave", response.rect),
+                    Command::CancelLeave => crate::web::report_rect("srStay", response.rect),
+                    _ => {}
+                }
+                if response.clicked() {
                     commands.push(button.command);
                 }
             }
@@ -1280,9 +1348,15 @@ mod sim {
         /// A command of the top bar, a key or a script (ui::topbar): the clock's, then the world's.
         pub fn command(&mut self, command: Command) {
             topbar::apply(&mut self.time, command);
+            self.world_bar.set_matter(self.frames.holds_matter());
             match self.world_bar.apply(command) {
                 Some(Effect::Edge(mode)) => self.step.set_edge_mode(&self.queue, mode),
                 Some(Effect::Clear) => self.clear(),
+                // The web's alone: the window's bar has no button that asks it.
+                Some(Effect::Leave) => {
+                    #[cfg(target_arch = "wasm32")]
+                    crate::web::leave();
+                }
                 None => {}
             }
         }
@@ -1302,6 +1376,12 @@ mod sim {
         /// The star readout at egui time `now` (ui::right): the selected object's lines, the rate hidden while paused.
         pub fn star_panel(&self, now: f64) -> StarPanel {
             self.frames.stars().panel(now, self.time.paused())
+        }
+
+        /// The ids of the stage and of the ending that readout names (ui::right::Stars::ids): the web page's report.
+        #[cfg(target_arch = "wasm32")]
+        pub fn star_ids(&self, now: f64) -> (&'static str, &'static str) {
+            self.frames.stars().ids(now)
         }
 
         /// The centres of the remnants to ring over the world (ui::remnant).
@@ -1401,10 +1481,10 @@ mod sim {
         /// One frame of the left button held on `cell` (none: not held), as the tool and the brush size stand (§1.12), standing
         /// for `share` 1/60-s frames of the hold (§0.5 [M0-D262], `left::Hold`): the edit for the next step's P0 — paused, for
         /// the next frame's ([`Sim::frame`], §0.5 [M0-D255]). A full queue (MAX_EDITS in one step) refuses it, and the held
-        /// button asks again.
+        /// button asks again. Heat and Cool hand the engine a quarter of `share` (`left::engine_share`).
         pub fn edit(&mut self, cell: Option<[u32; 2]>, share: f32) -> Result<(), sr_engine::step::edit::EditError> {
             match left::frame_edit(&self.tools, cell) {
-                Some(edit) => self.step.queue_held(&self.queue, &edit, share),
+                Some(edit) => self.step.queue_held(&self.queue, &edit, left::engine_share(self.tools.tool(), share)),
                 None => Ok(()),
             }
         }
@@ -1414,7 +1494,9 @@ mod sim {
         /// share spread over the swept cells — a still disk where `from` is `cell`.
         pub fn stroke(&mut self, cell: [u32; 2], from: [u32; 2], share: f32) -> Result<(), sr_engine::step::edit::EditError> {
             match left::frame_edit(&self.tools, Some(cell)) {
-                Some(edit) => self.step.queue_stroke(&self.queue, &edit, from, share),
+                Some(edit) => {
+                    self.step.queue_stroke(&self.queue, &edit, from, left::engine_share(self.tools.tool(), share))
+                }
                 None => Ok(()),
             }
         }
@@ -1430,12 +1512,10 @@ mod sim {
         }
 
         /// Steps submitted to the engine since the world began.
-        #[cfg(not(target_arch = "wasm32"))]
         pub fn submitted(&self) -> u64 {
             self.submitted
         }
 
-        #[cfg(not(target_arch = "wasm32"))]
         /// The sim time after the last frame read back.
         pub fn sim_time(&self) -> f64 {
             self.sim_time

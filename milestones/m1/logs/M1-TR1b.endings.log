@@ -1,0 +1,153 @@
+== 2026-12-24T11:05:07-05:00 endings[up_under] · task M1-TR1b · box laserax-ai :: bash tests/gpu.sh endings physics a_cloud_at_m_up_over_1_25
+== 2026-12-24T11:05:07-05:00 endings[up_over] · task M1-TR1b · box laserax-ai :: bash tests/gpu.sh endings physics a_cloud_at_m_up_times_1_25
+== 2026-12-24T11:05:07-05:00 endings[bh_under] · task M1-TR1b · box laserax-ai :: bash tests/gpu.sh endings physics a_cloud_at_m_bh_over_1_25
+== 2026-12-24T11:05:07-05:00 endings[bh_over] · task M1-TR1b · box laserax-ai :: bash tests/gpu.sh endings physics a_cloud_at_m_bh_times_1_25
+== 2026-12-24T11:05:07-05:00 endings[sun] · task M1-TR1b · box laserax-ai :: bash tests/gpu.sh endings physics the_sun_like
+-- endings[bh_under] · exit=0 · 1963.81 s
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+    Finished `release` profile [optimized] target(s) in 22.12s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test endings::a_cloud_at_m_bh_over_1_25_ends_a_neutron_star ... bh_under sun cloud of 10972.155 sb (m_ign 2636.3, m_up 6252.3, m_bh 13715.2) — expected Supernova then neutron_star
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+bh_under the drop: step=17 M=10972.147 sb
+SR-HEADLESS DONE steps=23506 sim_time=173.385825 until=met
+bh_under the readout at the drop (M 10972.147): Some(Sure(Supernova)); 23506 steps, exit 0, summary ending [{"age_years":1017794494.1185988,"at_x_h":{"luminosity":133856.92908794284,"radius":87.38876819277273,"sim_time":68.57536456920207,"t_c":100.3889617919922,"x_h_c":0.35},"ending":"neutron_star","id":1,"mass_sb":5258.3744932077825,"mass_suns":5.118124691851074,"predicted_ending":["white_dwarf"],"stage":"neutron_star","stages":[{"from_step":33,"sim_time":0.2909571332857013,"stage":"protostar"},{"from_step":721,"sim_time":4.140931512229145,"stage":"main_sequence"},{"from_step":8513,"sim_time":72.9761687386781,"stage":"he_core"},{"from_step":13265,"sim_time":118.05442605447024,"stage":"o_burn"},{"from_step":14801,"sim_time":129.0979694267735,"stage":"si_burn"},{"from_step":17169,"sim_time":143.13996862061322,"stage":"core_collapse"},{"from_step":17170,"sim_time":143.14557023486122,"stage":"supernova"},{"from_step":21362,"sim_time":163.3087706239894,"stage":"neutron_star"}]}]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 618 filtered out; finished in 1941.23s
+
+
+== 2026-12-24T11:37:51-05:00 endings[massive] · task M1-TR1b · box laserax-ai :: bash tests/gpu.sh endings physics the_massive
+-- endings[up_over] · exit=0 · 2424.70 s
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+    Finished `release` profile [optimized] target(s) in 22.08s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test endings::a_cloud_at_m_up_times_1_25_ends_a_neutron_star ... up_over sun cloud of 7815.394 sb (m_ign 2636.3, m_up 6252.3, m_bh 13715.2) — expected Supernova then neutron_star
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+up_over the drop: step=17 M=7815.385 sb
+SR-HEADLESS DONE steps=31234 sim_time=259.124318 until=met
+up_over the readout at the drop (M 7815.385): Some(Sure(Supernova)); 31234 steps, exit 0, summary ending [{"age_years":1037587082.8448434,"at_x_h":{"luminosity":73056.12230049245,"radius":53.41236532390138,"sim_time":120.17983995145188,"t_c":86.47916412353516,"x_h_c":0.35},"ending":"neutron_star","id":1,"mass_sb":3580.431340901181,"mass_suns":1.898839074517119,"predicted_ending":["white_dwarf"],"stage":"neutron_star","stages":[{"from_step":33,"sim_time":0.3108671074733138,"stage":"protostar"},{"from_step":721,"sim_time":4.468932801857591,"stage":"main_sequence"},{"from_step":15441,"sim_time":147.80436665425077,"stage":"he_core"},{"from_step":20497,"sim_time":194.59159339917824,"stage":"o_burn"},{"from_step":22497,"sim_time":209.57791621191427,"stage":"si_burn"},{"from_step":24177,"sim_time":220.72422221675515,"stage":"iron_core"},{"from_step":26161,"sim_time":232.8926052581519,"stage":"core_collapse"},{"from_step":26162,"sim_time":232.89822654426095,"stage":"supernova"},{"from_step":29234,"sim_time":249.04961635777727,"stage":"neutron_star"}]}]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2402.42s
+
+
+== 2026-12-24T11:45:32-05:00 endings[giant] · task M1-TR1b · box laserax-ai :: bash tests/gpu.sh endings physics the_giant
+-- endings[bh_over] · exit=0 · 3196.55 s
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 22.06s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test endings::a_cloud_at_m_bh_times_1_25_ends_a_black_hole ... bh_over sun cloud of 17143.992 sb (m_ign 2636.3, m_up 6252.3, m_bh 13715.2) — expected BlackHole then black_hole
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+bh_over the drop: step=17 M=17143.928 sb
+SR-HEADLESS DONE steps=25986 sim_time=127.937184 until=met
+bh_over the readout at the drop (M 17143.928): Some(Sure(BlackHole)); 25986 steps, exit 0, summary ending [{"age_years":5815098046.58657,"at_x_h":{"luminosity":383743.6598950633,"radius":201.97497864658055,"sim_time":47.76968010375276,"t_c":113.05450439453124,"x_h_c":0.35},"ending":"black_hole","id":1,"mass_sb":8735.765416502953,"mass_suns":12.995350322492344,"predicted_ending":["supernova"],"stage":"black_hole","stages":[{"from_step":33,"sim_time":0.2693481706082821,"stage":"protostar"},{"from_step":769,"sim_time":4.018037522211671,"stage":"main_sequence"},{"from_step":1169,"sim_time":6.159031208604574,"stage":"he_core"},{"from_step":7617,"sim_time":60.28454092564061,"stage":"o_burn"},{"from_step":8193,"sim_time":64.18960248026997,"stage":"si_burn"},{"from_step":9169,"sim_time":69.43173211673275,"stage":"core_collapse"},{"from_step":9170,"sim_time":69.43633228167892,"stage":"supernova"},{"from_step":9266,"sim_time":69.85027523920871,"stage":"black_hole"}]}]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 618 filtered out; finished in 3174.33s
+
+
+-- endings[massive] · exit=0 · 1945.76 s
+    Finished `release` profile [optimized] target(s) in 0.12s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test endings::the_massive_preset_ends_a_supernova_then_a_neutron_star_as_predicted ... massive massive cloud of 9643.935 sb (m_ign 2636.3, m_up 6252.3, m_bh 13715.2) — expected Supernova then neutron_star
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+massive the drop: step=17 M=9643.920 sb
+SR-HEADLESS DONE steps=26002 sim_time=200.425922 until=met
+massive the readout at the drop (M 9643.920): Some(Sure(Supernova)); 26002 steps, exit 0, summary ending [{"age_years":1017621074.2213622,"at_x_h":{"luminosity":108506.13204827324,"radius":74.70538260603003,"sim_time":84.83792193653062,"t_c":94.81307220458984,"x_h_c":0.35},"ending":"neutron_star","id":1,"mass_sb":4067.8137207832183,"mass_suns":2.63924380867983,"predicted_ending":["white_dwarf"],"stage":"neutron_star","stages":[{"from_step":33,"sim_time":0.2987415133975446,"stage":"protostar"},{"from_step":721,"sim_time":4.249152978882194,"stage":"main_sequence"},{"from_step":10785,"sim_time":97.27694826805964,"stage":"he_core"},{"from_step":15457,"sim_time":141.11334186093882,"stage":"o_burn"},{"from_step":17201,"sim_time":153.86354227596894,"stage":"si_burn"},{"from_step":19201,"sim_time":166.5538301235065,"stage":"iron_core"},{"from_step":19825,"sim_time":170.23033990804106,"stage":"core_collapse"},{"from_step":19826,"sim_time":170.2361274235882,"stage":"supernova"},{"from_step":23922,"sim_time":190.3834205972962,"stage":"neutron_star"}]},{"age_years":201679.19262312353,"ending":null,"id":2,"mass_sb":437.6313831657171,"mass_suns":3.711612745919374e-13,"predicted_ending":["failed_star"],"stage":"cloud","stages":[{"from_step":25586,"sim_time":198.40913000982255,"stage":"cloud"}]}]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 618 filtered out; finished in 1945.13s
+
+
+-- endings[up_under] · exit=0 · 4064.30 s
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+    Finished `release` profile [optimized] target(s) in 22.10s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test endings::a_cloud_at_m_up_over_1_25_ends_a_white_dwarf ... up_under sun cloud of 5001.852 sb (m_ign 2636.3, m_up 6252.3, m_bh 13715.2) — expected WhiteDwarf then white_dwarf
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+up_under the drop: step=17 M=5001.836 sb
+SR-HEADLESS DONE steps=60001 sim_time=534.779681 until=met
+up_under the readout at the drop (M 5001.836): Some(Sure(WhiteDwarf)); 60001 steps, exit 0, summary ending [{"age_years":1353397216.6907578,"at_x_h":{"luminosity":28420.730934866293,"radius":27.02905616177943,"sim_time":242.6786887906492,"t_c":69.36669921875,"x_h_c":0.35},"ending":"white_dwarf","id":1,"mass_sb":3039.0383819127455,"mass_suns":0.6314471345359322,"predicted_ending":["white_dwarf"],"stage":"white_dwarf","stages":[{"from_step":33,"sim_time":0.47263409569859505,"stage":"cloud"},{"from_step":97,"sim_time":1.2180462442338469,"stage":"collapsing"},{"from_step":289,"sim_time":3.174423987045884,"stage":"main_sequence"},{"from_step":32001,"sim_time":336.793638815172,"stage":"he_core"},{"from_step":38001,"sim_time":390.8564759157598,"stage":"o_burn"},{"from_step":40785,"sim_time":412.9392369440757,"stage":"si_burn"},{"from_step":45377,"sim_time":444.8796973405406,"stage":"iron_core"},{"from_step":58385,"sim_time":524.7281952938065,"stage":"white_dwarf"}]}]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 618 filtered out; finished in 4042.00s
+
+
+== 2026-12-24T12:22:08-05:00 endings[ign_under] · task M1-TR1b · box laserax-ai :: bash tests/gpu.sh endings physics a_cloud_at_m_ign_over_1_25
+-- endings[ign_under] · exit=0 · 88.71 s
+    Finished `release` profile [optimized] target(s) in 0.13s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test endings::a_cloud_at_m_ign_over_1_25_fails_to_light ... ign_under sun cloud of 2109.039 sb (m_ign 2636.3, m_up 6252.3, m_bh 13715.2) — expected FailedStar then failed_star
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ign_under the drop: step=17 M=2109.037 sb
+SR-HEADLESS DONE steps=2225 sim_time=31.179910 until=met
+ign_under the readout at the drop (M 2109.037): Some(Sure(FailedStar)); 2225 steps, exit 0, summary ending [{"age_years":2225893164.578054,"ending":"failed_star","id":1,"mass_sb":2100.1907378337346,"mass_suns":0.00293922575921751,"predicted_ending":["failed_star"],"stage":"failed_star","stages":[{"from_step":65,"sim_time":1.6480808276683092,"stage":"collapsing"},{"from_step":513,"sim_time":7.400078466162085,"stage":"failed_star"},{"from_step":641,"sim_time":9.3034132020548,"stage":"collapsing"},{"from_step":753,"sim_time":10.833768582902849,"stage":"failed_star"}]}]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 618 filtered out; finished in 88.47s
+
+
+-- endings[giant] · exit=0 · 3081.13 s
+    Finished `release` profile [optimized] target(s) in 0.11s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test endings::the_giant_preset_ends_a_black_hole_as_predicted ... giant giant cloud of 18963.870 sb (m_ign 2636.3, m_up 6252.3, m_bh 13715.2) — expected BlackHole then black_hole
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+giant the drop: step=17 M=18963.852 sb
+SR-HEADLESS DONE steps=25970 sim_time=118.214813 until=met
+giant the readout at the drop (M 18963.852): Some(Sure(BlackHole)); 25970 steps, exit 0, summary ending [{"age_years":5690646209.584461,"at_x_h":{"luminosity":274452.1662279023,"radius":215.5248379552659,"sim_time":44.02095847623423,"t_c":115.30142211914062,"x_h_c":0.35},"ending":"black_hole","id":1,"mass_sb":10244.420851994306,"mass_suns":16.373521970720372,"predicted_ending":["supernova"],"stage":"black_hole","stages":[{"from_step":33,"sim_time":0.2642502258531749,"stage":"protostar"},{"from_step":785,"sim_time":4.039595189038664,"stage":"main_sequence"},{"from_step":1169,"sim_time":6.058731580153108,"stage":"he_core"},{"from_step":6993,"sim_time":53.558153762016445,"stage":"o_burn"},{"from_step":7457,"sim_time":56.70510710589588,"stage":"si_burn"},{"from_step":8273,"sim_time":61.03431123169139,"stage":"core_collapse"},{"from_step":8274,"sim_time":61.03869146108627,"stage":"supernova"},{"from_step":8354,"sim_time":61.37103753723204,"stage":"black_hole"}]}]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 618 filtered out; finished in 3080.88s
+
+
+-- endings[sun] · exit=0 · 6061.25 s
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+    Finished `release` profile [optimized] target(s) in 22.05s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test endings::the_sun_like_preset_ends_a_white_dwarf_as_predicted ... sun sun cloud of 3136.718 sb (m_ign 2636.3, m_up 6252.3, m_bh 13715.2) — expected WhiteDwarf then white_dwarf
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+sun the drop: step=17 M=3136.714 sb
+sun step=64001 t=719.52 stage=main_sequence
+sun step=128001 t=1402.84 stage=main_sequence
+SR-HEADLESS DONE steps=171009 sim_time=1742.486306 until=met
+sun the readout at the drop (M 3136.714): Some(Sure(WhiteDwarf)); 171009 steps, exit 0, summary ending [{"age_years":10537251713.972923,"at_x_h":{"luminosity":4834.349375222425,"radius":14.569602932711936,"sim_time":1010.447006211616,"t_c":46.91053009033203,"x_h_c":0.35},"ending":"white_dwarf","id":1,"mass_sb":2723.7567197764292,"mass_suns":0.1285485338500008,"predicted_ending":["failed_star","white_dwarf"],"stage":"white_dwarf","stages":[{"from_step":65,"sim_time":1.5430254694074392,"stage":"collapsing"},{"from_step":705,"sim_time":9.244935480877755,"stage":"main_sequence"},{"from_step":144049,"sim_time":1547.186074716039,"stage":"he_core"},{"from_step":151249,"sim_time":1609.387821792625,"stage":"o_burn"},{"from_step":153585,"sim_time":1628.083864562679,"stage":"si_burn"},{"from_step":157649,"sim_time":1656.8691799109802,"stage":"iron_core"},{"from_step":169457,"sim_time":1732.4128737743013,"stage":"white_dwarf"}]}]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 618 filtered out; finished in 6039.03s
+
+

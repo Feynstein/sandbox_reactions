@@ -24,8 +24,11 @@
 //!   (the tick that shows a new stage carries the old one's last share). The stage a tick carries is the *clock's* (§0.5
 //!   [M0-D228]: `Star::burning`, the Watch's own — the shown stage, save the burning stage the ladder holds the display above),
 //!   never the shown label and never recomputed here: a tick without one is an error. «Its stage's median increment» is the
-//!   median of the increments of one *visit* — the run of ticks of one object whose clock's stage is one without a break, so the
-//!   1.4 t.u. helium flash of a touched star and the hydrogen it burns under the held he_core label are two visits — and the ticks
+//!   median of the increments of one *visit* — the run of ticks of one object whose clock's stage is one without a break, a pause
+//!   of the clock being no break ([M1-D11], m1_contrat.md § 5 G-AGE; the lead, 2026-12-23: «A pause keeps the visit»): it banks
+//!   other stages, the age does not grow at all, and it comes back to that stage on the same object. An interval that adds any age
+//!   ends the visit; the pause's own intervals are their stage's, out of this visit's median. So the 1.4 t.u. helium flash of a
+//!   touched star, which gains age, and the hydrogen it burns under the held he_core label are two visits — and the ticks
 //!   graded are those before the first that shows `core_collapse` (the shown label: the star's life, not the collapse transient). Measured on the RTX 5090
 //!   (M0-T107): the displayed stage of a touched star flaps (main_sequence ↔ he_core ↔ o_burn after the paint, and
 //!   main_sequence shown again for the collapsing remnant at X_H,c ≈ 0.1, earning ~100 × the main sequence's rate), so one median
@@ -36,6 +39,10 @@
 //!   not tested for a jump: the hot centre left by a helium flash burns hydrogen at the burn clock's pace and then slows ~200-fold
 //!   (measured, tasks/M0-D231.md). That increment still counts toward its visit's median and its stage's share; the case prints
 //!   how many it skipped and over which steps. The Watch's `burn_clock` is read, never recomputed here.
+//!   Nor is an increment over [`JUMP`] × a jump while its interval adds no more than [`VISIBLE`] of the age ([M1-D32],
+//!   m1_contrat.md § 5 G-AGE; the lead, 2026-12-26: «A jump must be visible»): a leaked hydrogen trace that burns out leaves a long
+//!   trickle, whose median the burn's last strong reading stood 10.05 × over while adding 0.063 % of the age (tasks/M1-D32.md).
+//!   Each such increment is printed with its ratio and its share.
 //! - **The Sun-like age** is read at the ending, after the remnant held `ending_hold` (§0.5 [M0-D95]): the remnant's 10⁸ years
 //!   per t.u. are in it (about 10⁹ years), well inside the factor 1.5.
 //! - Each case prints each stage's share of the age, so a clock that ignores the measured stage durations and still lands on
@@ -54,6 +61,9 @@ use sr_physics::calibration::{self, Calibration};
 
 /// §5.4's «no summary adds more than 10 × its stage's median increment».
 const JUMP: f64 = 10.0;
+/// [M1-D32] An increment over [`JUMP`] × is a jump only when its interval adds more than this share of the age it ends at: at three
+/// significant digits the panel's age cannot move by more than one step of its last digit under it.
+const VISIBLE: f64 = 1e-3;
 /// A visit with fewer increments than this has no median worth a bound: printed, not graded.
 const MIN_TICKS: usize = 8;
 /// §5.4: the Sun-like preset reaches its white dwarf reading within this factor of [`SUN_YEARS`].
@@ -234,9 +244,12 @@ struct StageAge {
     /// (earlier tick's step, later tick's step) of each, and how many of them were over [`JUMP`] × their visit's median.
     skipped: Vec<(u64, u64)>,
     skipped_over: usize,
+    /// The increments of a graded visit over [`JUMP`] × its median that added [`VISIBLE`] of the age at most ([M1-D32]): the later
+    /// tick's step, the ratio and the share. Printed, no jump.
+    unseen: Vec<(u64, f64, f64)>,
 }
 
-/// One visit: consecutive ticks of one object whose clock's stage is one — the run of increments the clock banked to that stage.
+/// One visit: the increments the clock banked to one stage on one object, unbroken save by pauses (other stages that add no age).
 struct Visit {
     /// The clock's (banked) stage.
     stage: String,
@@ -248,6 +261,8 @@ struct Visit {
     starts: Vec<u64>,
     /// Per increment: its interval starts at a tick with the centre on the burn clock (`burn_clock` > 1): not tested for a jump.
     clocked: Vec<bool>,
+    /// Per increment: the years its interval added over the age at its end.
+    added: Vec<f64>,
 }
 
 /// The median an increment is bound by: the median of the increments, of the positive ones when that is 0, `None` when none is.
@@ -263,15 +278,16 @@ fn bound_median(rates: &[f64]) -> Option<f64> {
 /// Each stage's tally and each visit's increments; `Err` names the first tick whose age fell (between two ticks of one object).
 /// An interval's increment is banked to the clock's stage in effect over it — the earlier tick's `banked`, as the clock does (a
 /// stage that ends is banked up to the frame that ends it) — so a tick that banks a new stage carries the old stage's last share,
-/// not the new one's; a visit is a run of ticks of one object with one `banked` stage.
+/// not the new one's; a visit is a run of ticks of one object with one `banked` stage, which a pause does not end ([M1-D11]).
 fn tally(samples: &[Sample]) -> Result<(BTreeMap<String, StageAge>, Vec<Visit>), String> {
     let mut stages: BTreeMap<String, StageAge> = BTreeMap::new();
     let mut visits: Vec<Visit> = Vec::new();
-    let mut open: Option<(u32, String)> = None;
+    // The visit each stage can still go on with, on the object in view: its own, and those a pause has left standing.
+    let mut open: BTreeMap<String, usize> = BTreeMap::new();
     for pair in samples.windows(2) {
         let (a, b) = (&pair[0], &pair[1]);
         if a.id != b.id {
-            open = None;
+            open.clear();
             continue;
         }
         if !(b.age >= a.age) {
@@ -288,17 +304,21 @@ fn tally(samples: &[Sample]) -> Result<(BTreeMap<String, StageAge>, Vec<Visit>),
         }
         let entry = stages.entry(a.banked.clone()).or_default();
         entry.gained += b.age - a.age;
+        // Any age added ends every other stage's visit; an interval that adds none is a pause to them.
+        if b.age > a.age {
+            open.retain(|stage, _| *stage == a.banked);
+        }
         let dt = b.sim_time - a.sim_time;
         if dt <= 0.0 {
             continue;
         }
         let rate = (b.age - a.age) / dt;
         entry.rates.push(rate);
-        if open.as_ref() != Some(&(a.id, a.banked.clone())) {
-            visits.push(Visit { stage: a.banked.clone(), shown: Vec::new(), rates: Vec::new(), steps: Vec::new(), starts: Vec::new(), clocked: Vec::new() });
-            open = Some((a.id, a.banked.clone()));
-        }
-        let v = visits.last_mut().expect("a visit is open");
+        let i = *open.entry(a.banked.clone()).or_insert_with(|| {
+            visits.push(Visit { stage: a.banked.clone(), shown: Vec::new(), rates: Vec::new(), steps: Vec::new(), starts: Vec::new(), clocked: Vec::new(), added: Vec::new() });
+            visits.len() - 1
+        });
+        let v = &mut visits[i];
         if a.stage != a.banked && !v.shown.contains(&a.stage) {
             v.shown.push(a.stage.clone());
         }
@@ -306,6 +326,7 @@ fn tally(samples: &[Sample]) -> Result<(BTreeMap<String, StageAge>, Vec<Visit>),
         v.steps.push(b.step);
         v.starts.push(a.step);
         v.clocked.push(a.burn_clock > 1.0);
+        v.added.push(if b.age > 0.0 { (b.age - a.age) / b.age } else { 0.0 });
     }
     Ok((stages, visits))
 }
@@ -317,7 +338,7 @@ fn until_collapse(samples: &[Sample]) -> &[Sample] {
 }
 
 /// The age series graded on plain values: `Err` names the first tick of the whole life whose age fell, or the first increment, among
-/// the ticks before the first `core_collapse`, over [`JUMP`] × the median of its visit; `Ok` is each stage's tally over the whole
+/// the ticks before the first `core_collapse`, over [`JUMP`] × the median of its visit and adding over [`VISIBLE`] of the age; `Ok` is each stage's tally over the whole
 /// life. A visit with fewer than [`MIN_TICKS`] increments is not graded.
 fn grade_series(samples: &[Sample]) -> Result<BTreeMap<String, StageAge>, String> {
     let (mut stages, _) = tally(samples)?;
@@ -338,14 +359,19 @@ fn grade_series(samples: &[Sample]) -> Result<BTreeMap<String, StageAge>, String
             entry.skipped.push((v.starts[i], v.steps[i]));
             entry.skipped_over += usize::from(v.rates[i] > JUMP * m);
         }
-        if let Some(i) = (0..v.rates.len()).find(|i| !v.clocked[*i] && v.rates[*i] > JUMP * m) {
+        let over: Vec<usize> = (0..v.rates.len()).filter(|i| !v.clocked[*i] && v.rates[*i] > JUMP * m).collect();
+        let visible = |i: usize| v.added[i] > VISIBLE;
+        entry.unseen.extend(over.iter().filter(|i| !visible(**i)).map(|i| (v.steps[*i], v.rates[*i] / m, v.added[*i])));
+        if let Some(i) = over.iter().copied().find(|i| visible(*i)) {
             let shown = if v.shown.is_empty() { String::new() } else { format!(" (shown {})", v.shown.join(", ")) };
             return Err(format!(
-                "the age jumped in {}{shown} at step {}: {:.4e} years per t.u., {:.1} × the median {m:.4e} of this visit of the stage (bound {JUMP} ×)",
+                "the age jumped in {}{shown} at step {}: {:.4e} years per t.u., {:.1} × the median {m:.4e} of this visit of the stage (bound {JUMP} ×), {:.3} % of the age added (bound {:.1} %)",
                 v.stage,
                 v.steps[i],
                 v.rates[i],
-                v.rates[i] / m
+                v.rates[i] / m,
+                100.0 * v.added[i],
+                100.0 * VISIBLE
             ));
         }
     }
@@ -378,8 +404,13 @@ fn shares(samples: &[Sample], stages: &BTreeMap<String, StageAge>) -> String {
                 }
                 _ => String::new(),
             };
+            let unseen: String = s
+                .unseen
+                .iter()
+                .map(|(step, ratio, added)| format!(", {ratio:.2} × at step {step} no jump: {:.3} % of the age", 100.0 * added))
+                .collect();
             format!(
-                "{name}{shown}: {:.3e} yr = {:.2} % (worst {:.1} × its visit's median, {:.1} × the stage's{skipped})",
+                "{name}{shown}: {:.3e} yr = {:.2} % (worst {:.1} × its visit's median, {:.1} × the stage's{skipped}{unseen})",
                 s.gained,
                 100.0 * s.gained / total,
                 s.worst_visit,
@@ -479,6 +510,19 @@ fn touched() -> &'static Life {
         println!("touch: {} steps, exit {}, {} ticks with an age, summary objects {}", l.steps, l.code, l.samples.len(), l.summary["objects"]);
         l
     })
+}
+
+/// A plant's own `cmd` (M1-TR1a; tests/gpu/age_window.rs), never the scope's whole run: the touched life's first `steps` steps,
+/// the age never falling on them — the fall is the only check, and the paint must have landed inside the window (else the clock's
+/// Δφ < 0 was never reached and the window grades nothing about it).
+pub(crate) fn window_never_falls(steps: u64) {
+    let cal = calibration();
+    let l = life("touch-window", "massive", cal.preset_mass_sb.massive, Some("age_touch.json"), "leave", steps);
+    grade_banked(&l).unwrap_or_else(|e| panic!("touch: {e}"));
+    tally(&l.samples).unwrap_or_else(|e| panic!("touch: {e}"));
+    let painted = l.samples.windows(2).any(|p| p[0].id == p[1].id && p[1].mass > p[0].mass * (1.0 + MOVED));
+    assert!(painted, "touch: no paint landed in the first {steps} steps: the window grades nothing about Δφ < 0");
+    println!("touch: the age never fell over {} steps, the paint landed", l.steps);
 }
 
 fn sample(step: u64, id: u32, stage: &str, age: f64, mass: f64, x_h_c: f64) -> Sample {
@@ -647,6 +691,62 @@ fn graders_are_graded() {
     let seen: Vec<(&str, usize)> = visits.iter().map(|v| (v.stage.as_str(), v.rates.len())).collect();
     assert_eq!(seen, [("main_sequence", 20), ("he_core", 1), ("main_sequence", 18)], "a one-tick flip of `banked` is not a visit of its own");
     assert!(grade_series(&flip).is_ok(), "graded a visit under MIN_TICKS");
+    // [M1-D11]'s pattern: the flash's slowdown (19 increments, the first 30 × their median), the clock paused on he_core for 12
+    // intervals that add nothing, then the same burn steady at 80 (the slowdown's first is 7.5 × the whole visit's median).
+    let slowdown = [600.0, 400.0, 250.0, 150.0, 100.0, 70.0, 50.0, 40.0, 30.0, 20.0, 15.0, 10.0, 8.0, 7.0, 6.0, 5.0, 5.0, 5.0, 5.0];
+    let intervals: Vec<(&str, f64)> = slowdown
+        .iter()
+        .map(|g| ("main_sequence", *g))
+        .chain(std::iter::repeat_n(("he_core", 0.0), 12))
+        .chain(std::iter::repeat_n(("main_sequence", 80.0), 40))
+        .collect();
+    // One sample a step: each interval's stage and gain, and a last tick to close the last one.
+    let run = |intervals: &[(&str, f64)]| -> Vec<Sample> {
+        let mut age = 100.0;
+        intervals
+            .iter()
+            .chain(intervals.last())
+            .enumerate()
+            .map(|(i, (stage, gain))| {
+                let s = sample(i as u64 + 1, 1, stage, age, 9000.0, 0.4);
+                age += gain;
+                s
+            })
+            .collect()
+    };
+    let seen = |samples: &[Sample]| -> Vec<(String, usize)> { tally(samples).expect("tallies").1.iter().map(|v| (v.stage.clone(), v.rates.len())).collect() };
+    let paused = run(&intervals);
+    assert_eq!(seen(&paused), [("main_sequence".to_string(), 59), ("he_core".to_string(), 12)], "a pause cut the visit, or its intervals joined it");
+    assert!(grade_series(&paused).is_ok(), "refused a slowdown, a pause and a long steady burn: {:?}", grade_series(&paused));
+    assert!(grade_series(&paused[..20]).unwrap_err().contains("jumped"), "the slowdown alone is not red: the pause case grades nothing");
+    let mut jumped = intervals.clone();
+    jumped[50].1 = 1600.0;
+    assert!(grade_series(&run(&jumped)).unwrap_err().contains("jumped in main_sequence at step 52"), "accepted a jump of 20 × after a pause");
+    // The least age added in the pause cuts: the slowdown is graded alone again.
+    let mut grew = intervals.clone();
+    grew[25].1 = 1e-6;
+    assert!(grade_series(&run(&grew)).unwrap_err().contains("jumped in main_sequence at step 2:"), "kept a visit across a pause that added age");
+    // Another object in the pause cuts, though the first one comes back.
+    let mut swapped = paused.clone();
+    for s in swapped[23..27].iter_mut() {
+        s.id = 2;
+    }
+    assert!(grade_series(&swapped).unwrap_err().contains("jumped in main_sequence at step 2:"), "kept a visit across another object");
+    // [M1-D32]'s pattern: 39 readings of 5 years and one of 100, 20 × their median. On an age where it adds 0.099 % it is no jump
+    // and is printed; at 0.101 %, or on a young star, it is one. The share is of the age at the interval's end.
+    let trickle = |share: f64| -> Vec<Sample> {
+        let mut v = steady(41);
+        let base = 100.0 / share - v[20].age - 95.0;
+        for (i, s) in v.iter_mut().enumerate() {
+            s.age += base + if i >= 20 { 95.0 } else { 0.0 };
+        }
+        v
+    };
+    let unseen = grade_series(&trickle(0.00099)).expect("refused a 20 × reading that adds 0.099 % of the age");
+    let table = shares(&trickle(0.00099), &unseen);
+    assert!(table.contains("20.00 × at step 21 no jump: 0.099 % of the age"), "the reading let through is not printed: {table}");
+    assert!(grade_series(&trickle(0.00101)).unwrap_err().contains("jumped in main_sequence at step 21"), "accepted a 20 × reading that adds 0.101 % of the age");
+    assert!(grade_series(&trickle(0.05)).unwrap_err().contains("jumped"), "accepted a 20 × reading that adds 5 % of the age");
     // A tick with an age and no clock's stage is an error naming its step, never read off the shown label.
     let none = Life { code: 0, summary: Value::Null, samples: Vec::new(), steps: 0, unbanked: Some(7) };
     assert!(grade_banked(&none).unwrap_err().contains("step 7"), "accepted a tick with no clock's stage");

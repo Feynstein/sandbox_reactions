@@ -1,0 +1,39 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling sr-physics v0.0.0 (/tmp/claude-1000/s/759952284083/scratchpad/arm_sum/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/claude-1000/s/759952284083/scratchpad/arm_sum/crates/sr-engine)
+warning: field `banked` is never read
+   --> crates/sr-engine/tests/gpu/squeeze.rs:162:5
+    |
+159 | struct Sample {
+    |        ------ field in this struct
+...
+162 |     banked: Option<&'static str>,
+    |     ^^^^^^
+    |
+    = note: `Sample` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-engine` (test "gpu") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 20.99s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+
+thread 'squeeze::the_graders_are_graded_on_hand_made_values' (3755416) panicked at crates/sr-engine/tests/gpu/squeeze.rs:393:5:
+assertion `left == right` failed: the held label's time counted as silicon's: {"si_burn": 12.0}
+  left: (Some(12.0), None, 1)
+ right: (Some(3.0), Some(9.0), 2)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test squeeze::the_graders_are_graded_on_hand_made_values ... FAILED
+
+failures:
+
+failures:
+    squeeze::the_graders_are_graded_on_hand_made_values
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 621 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+exit 101

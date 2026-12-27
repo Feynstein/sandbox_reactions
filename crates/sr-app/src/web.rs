@@ -4,6 +4,7 @@
 //! presented frame, "error" on a fatal one (with §4.8's message on the page and in `srError`, the line that says why in
 //! `srErrorDetail` — a calibration the engine refuses is `error.calibration`, never `error.no_adapter`, [M0-D207]);
 //! `srAdapter` is the adapter's description. index.html has already checked WebGPU — without it this code never loads (Q4).
+//! Once "ready", [`Report`] adds what the app is doing (m1_contrat.md §3.1).
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -28,14 +29,16 @@ const CANVAS_ID: &str = "sr-canvas";
 const LOADING_ID: &str = "sr-loading";
 
 /// The page's URL parameters (§3.5): `preset=<sun|massive|giant>` dropped at the world's centre, `steps=<n>` run and then
-/// paused, `view=<glow|heat|element|density>`, `rung=<k>` (the bar's key, 0 for Max), and the test hook `calibration=stale`
-/// (§3.5 [M0-D207]): the app starts on a calibration the engine refuses. None is the default page.
+/// paused, `view=<glow|heat|element|density>`, `rung=<k>` (the bar's key, 0 for Max), `slowdown=off` (m1_contrat.md §3.2:
+/// «Slow down for big events» cleared), and the test hook `calibration=stale` (§3.5 [M0-D207]): the app starts on a
+/// calibration the engine refuses. None is the default page.
 #[derive(Default)]
 pub struct Query {
     pub preset: Option<Preset>,
     pub steps: Option<u64>,
     pub view: Option<View>,
     pub rung: Option<usize>,
+    pub slowdown_off: bool,
     pub stale_calibration: bool,
 }
 
@@ -52,6 +55,8 @@ impl Query {
                 "steps" => query.steps = Some(value.parse().map_err(|_| bad("not a whole number"))?),
                 "view" => query.view = Some(left::parse_view(value).ok_or_else(|| bad("not glow, heat, element or density"))?),
                 "rung" => query.rung = Some(value.parse().ok().filter(|k| *k <= 9).ok_or_else(|| bad("not a key from 0 to 9"))?),
+                "slowdown" if value == "off" => query.slowdown_off = true,
+                "slowdown" => return Err(bad("not off")),
                 "calibration" if value == "stale" => query.stale_calibration = true,
                 "calibration" => return Err(bad("not stale")),
                 _ => {}
@@ -86,9 +91,68 @@ pub fn signal_ready() {
 /// `srWorld`: the world's place on the canvas at z = 1 (§3.5 [M0-D144]), "x y w h" in the page's CSS px — where the web
 /// smoke reads the canvas's own image for the dropped star (G-WEB). Written only when it moves.
 pub fn report_world(rect: egui::Rect) {
+    report_rect("srWorld", rect);
+}
+
+/// A place on the canvas, "x y w h" in the page's CSS px, under `key` (m1_contrat.md §3.1): `srWorld`, and the buttons the
+/// web smoke clicks — `srHome`, and `srLeave` and `srStay` while the leave dialog is open. Written only when it moves.
+pub fn report_rect(key: &str, rect: egui::Rect) {
     let place = format!("{} {} {} {}", rect.min.x, rect.min.y, rect.width(), rect.height());
-    if let Some(body) = body().filter(|b| b.dataset().get("srWorld").as_deref() != Some(place.as_str())) {
-        let _ = body.dataset().set("srWorld", &place);
+    if let Some(body) = body().filter(|b| b.dataset().get(key).as_deref() != Some(place.as_str())) {
+        let _ = body.dataset().set(key, &place);
+    }
+}
+
+/// The leave dialog is not on screen: its buttons have no place.
+pub fn forget_leave_buttons() {
+    if let Some(body) = body().filter(|b| b.dataset().get("srLeave").is_some()) {
+        body.dataset().delete("srLeave");
+        body.dataset().delete("srStay");
+    }
+}
+
+/// The Tykun Games page (m1_contrat.md §4.3): `/` of the address that serves the game, never a path relative to its folder.
+const HOME: &str = "/";
+
+/// Leaves the game for [`HOME`] in the same tab; the world goes with the page. In another site's frame only the frame moves.
+pub fn leave() {
+    if let Some(window) = web_sys::window() {
+        if let Err(e) = window.location().assign(HOME) {
+            log::error!("leaving for {HOME}: {e:?}");
+        }
+    }
+}
+
+/// What the app is doing, on the page's dataset once it is "ready" (m1_contrat.md §3.1): `srStage` and `srEnding` written
+/// on the frame they change, `srStep`, `srTime` and `srFps` once a wall second. They only report: nothing reads them back.
+#[derive(Default)]
+pub struct Report {
+    /// egui's time (s) of the last write of the three counters.
+    counted: Option<f64>,
+    stage: Option<&'static str>,
+    ending: Option<&'static str>,
+}
+
+impl Report {
+    /// This frame's figures at egui time `now`; `stage` and `ending` are the Star panel's ids, empty when it shows none.
+    pub fn frame(&mut self, now: f64, step: u64, sim_time: f64, fps: f64, stage: &'static str, ending: &'static str) {
+        if body().and_then(|b| b.dataset().get("srState")).as_deref() != Some("ready") {
+            return;
+        }
+        if self.stage != Some(stage) {
+            set_data("srStage", stage);
+            self.stage = Some(stage);
+        }
+        if self.ending != Some(ending) {
+            set_data("srEnding", ending);
+            self.ending = Some(ending);
+        }
+        if self.counted.is_none_or(|at| now - at >= 1.0) {
+            set_data("srStep", &step.to_string());
+            set_data("srTime", &format!("{sim_time:.3}"));
+            set_data("srFps", &format!("{fps:.0}"));
+            self.counted = Some(now);
+        }
     }
 }
 

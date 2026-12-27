@@ -608,6 +608,7 @@ struct Whole {
     world: WorldConfig,
     state: State,
     booking: Booking,
+    booked: sr_engine::ledger::BookedReader,
     step: Step,
     ledger: sr_engine::ledger::Ledger,
     physics: Physics,
@@ -683,8 +684,9 @@ impl Whole {
             .unwrap();
         let step = if edits { step.with_edits(&gpu.device, &state, &booking, &eos, &physics) } else { step };
         let ledger = sr_engine::ledger::Ledger::new(world, &physics);
+        let booked = sr_engine::ledger::BookedReader::new(&gpu.device, &booking, edits);
         let scene = scene_text.to_string();
-        Whole { gpu, world, state, booking, step, ledger, physics, elements, steps: 0, scene, zero_vacuum }
+        Whole { gpu, world, state, booking, booked, step, ledger, physics, elements, steps: 0, scene, zero_vacuum }
     }
 
     /// One step, then the ledger as headless keeps it: started after the first step, updated after each one.
@@ -695,7 +697,7 @@ impl Whole {
         self.steps += 1;
         let dt = self.step.read_dt(device, queue);
         assert!(dt.non_finite.is_none(), "step {}: the guard found {:?}", self.steps - 1, dt.non_finite);
-        let booked = sr_engine::ledger::take_booked(device, queue, &self.booking);
+        let booked = sr_engine::ledger::take_booked(device, queue, &self.booking, &self.booked);
         let summary = self.step.summarise(device, queue);
         let at = sr_engine::ledger::At { step: self.steps, sim_time: dt.sim_time };
         if self.ledger.start().is_none() {

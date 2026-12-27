@@ -1,0 +1,19 @@
+   Compiling sr-physics v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-physics)
+error[E0063]: missing field `outflow` in initializer of `tracker::Object`
+   --> crates/sr-physics/src/observe/stages.rs:641:9
+    |
+641 |         Object {
+    |         ^^^^^^ missing `outflow`
+
+For more information about this error, try `rustc --explain E0063`.
+error: could not compile `sr-physics` (lib test) due to 1 previous error
+   Compiling sr-physics v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 20.29s
+     Running unittests src/main.rs (build/target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 213 filtered out; finished in 0.00s
+

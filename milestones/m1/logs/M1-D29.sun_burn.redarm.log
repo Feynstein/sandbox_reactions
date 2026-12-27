@@ -1,0 +1,236 @@
+==== 2026-12-25T16:22:42-05:00 sun_burn · clean · a fresh scratch copy of the tree
+== 2026-12-25T16:22:43-05:00 sun_burn · task M1-D29 · box laserax-ai :: bash tests/gpu.sh sunburn physics
+-- sun_burn · exit=0 · 69.22 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-0tpv_cdl/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-0tpv_cdl/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 13.26s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 4 tests
+test sunburn::hydrogen_burns_steadily_at_the_centre ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=3000 sim_time=36.147357 until=none
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=2000 sim_time=58.705652 until=none
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SUNBURN step 3000 t 36.147: centre (400, 399) Σ 8.716 T 34.440 X_H 0.72538; T_max 34.440; bound 3129.24 of 3135.27 (0.9976 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 4000 t 47.474: centre (400, 399) Σ 9.054 T 34.921 X_H 0.72216; T_max 34.921; bound 3129.01 of 3134.16 (0.9975 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 5000 t 58.706: centre (400, 399) Σ 9.284 T 35.308 X_H 0.71871; T_max 35.308; bound 3128.87 of 3132.31 (0.9975 of the preset's 3136.72); sinks 0
+SR-SUNBURN X_H,c: [0.72538, 0.72216, 0.71871]; falls [0.00322, 0.00344] (each ≥ 0.001), 0.00666 over the window (≥ 0.002); least ≥ 0.5
+ok
+test sunburn::it_shines_what_it_burns_and_only_hydrogen_burns ... SR-SUNBURN window: Δt 22.547, L 1808.2, L_nuc 1370.6, L_nuc/L 0.7580 (band (0.5, 2.0)); T_max [34.440, 34.921, 35.308] against 0.5 T_He = 50
+ok
+test sunburn::the_readings_see_what_the_planes_hold ... SR-SUNBURN reading on hand-made planes: Reading { cell: (30, 31), sigma_c: 2.0, x_h_c: 0.6000000238418579, t_c: 6.999998954475347, t_max: 6.999998954475347, mass: 317.0099999997765, bound: 317.0 } (NOT PROVEN on the star)
+ok
+test sunburn::the_star_stays_bound ... SR-SUNBURN bound at step 3000: 3129.24 of the preset's 3136.72 (0.9976), grid 3135.27, sinks 0
+SR-SUNBURN bound at step 4000: 3129.01 of the preset's 3136.72 (0.9975), grid 3134.16, sinks 0
+SR-SUNBURN bound at step 5000: 3128.87 of the preset's 3136.72 (0.9975), grid 3132.31, sinks 0
+ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 618 filtered out; finished in 55.54s
+
+
+==== 2026-12-25T16:23:53-05:00 sun_burn · plant stall-constants · a fresh scratch copy of the tree
+planted stall-constants: tests/plants/stall-constants.patch -> assets/physics.json, assets/calibration.json
+== 2026-12-25T16:23:56-05:00 sun_burn · task M1-D29 · box laserax-ai :: bash tests/gpu.sh sunburn physics
+-- sun_burn · exit=-2 · 86.38 s
+(died of a native fault: signal 2 SIGINT)
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-0tpv_cdl/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-0tpv_cdl/arm1/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 13.71s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 4 tests
+test sunburn::hydrogen_burns_steadily_at_the_centre ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+
+==== 2026-12-25T16:23:53-05:00 sun_burn · plant burn-runaway · a fresh scratch copy of the tree
+planted burn-runaway: tests/plants/burn-runaway.patch -> assets/physics.json, assets/calibration.json
+== 2026-12-25T16:23:56-05:00 sun_burn · task M1-D29 · box laserax-ai :: bash tests/gpu.sh sunburn physics
+-- sun_burn · exit=0 · 86.30 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-0tpv_cdl/arm2/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-0tpv_cdl/arm2/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 12.68s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 4 tests
+test sunburn::hydrogen_burns_steadily_at_the_centre ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=3000 sim_time=36.411681 until=none
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=2000 sim_time=60.762796 until=none
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SUNBURN step 3000 t 36.412: centre (399, 400) Σ 6.771 T 35.214 X_H 0.71628; T_max 35.214; bound 3115.54 of 3134.79 (0.9932 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 4000 t 48.605: centre (399, 400) Σ 6.825 T 35.441 X_H 0.71087; T_max 35.441; bound 3114.90 of 3129.45 (0.9930 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 5000 t 60.763: centre (399, 400) Σ 6.878 T 35.643 X_H 0.70519; T_max 35.643; bound 3114.54 of 3123.98 (0.9929 of the preset's 3136.72); sinks 0
+SR-SUNBURN X_H,c: [0.71628, 0.71087, 0.70519]; falls [0.00541, 0.00568] (each ≥ 0.001), 0.01109 over the window (≥ 0.002); least ≥ 0.5
+ok
+test sunburn::it_shines_what_it_burns_and_only_hydrogen_burns ... SR-SUNBURN window: Δt 24.339, L 2240.4, L_nuc 2087.2, L_nuc/L 0.9316 (band (0.5, 2.0)); T_max [35.214, 35.441, 35.643] against 0.5 T_He = 50
+ok
+test sunburn::the_readings_see_what_the_planes_hold ... SR-SUNBURN reading on hand-made planes: Reading { cell: (30, 31), sigma_c: 2.0, x_h_c: 0.6000000238418579, t_c: 6.999998954475347, t_max: 6.999998954475347, mass: 317.0099999997765, bound: 317.0 } (NOT PROVEN on the star)
+ok
+test sunburn::the_star_stays_bound ... SR-SUNBURN bound at step 3000: 3115.54 of the preset's 3136.72 (0.9932), grid 3134.79, sinks 0
+SR-SUNBURN bound at step 4000: 3114.90 of the preset's 3136.72 (0.9930), grid 3129.45, sinks 0
+SR-SUNBURN bound at step 5000: 3114.54 of the preset's 3136.72 (0.9929), grid 3123.98, sinks 0
+ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 618 filtered out; finished in 73.19s
+
+
+==== 2026-12-25T16:28:56-05:00 sun_burn · clean: proven by M1-D29 2026-12-25T16:27:37-05:00 (fingerprint 202ae6eaf258) · 8 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-D29 2026-12-25T16:25:22-05:00
+==== 2026-12-25T16:27:38-05:00 sun_burn · plant burn-runaway · a fresh scratch copy of the tree
+planted burn-runaway: tests/plants/burn-runaway.patch -> assets/physics.json, assets/calibration.json
+== 2026-12-25T16:27:40-05:00 sun_burn · task M1-D29 · box laserax-ai :: bash tests/gpu.sh sunburn physics
+-- sun_burn · exit=0 · 75.93 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-c99oe20j/arm2/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-c99oe20j/arm2/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 13.86s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 4 tests
+test sunburn::hydrogen_burns_steadily_at_the_centre ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=3000 sim_time=36.411681 until=none
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=2000 sim_time=60.762796 until=none
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SUNBURN step 3000 t 36.412: centre (399, 400) Σ 6.771 T 35.214 X_H 0.71628; T_max 35.214; bound 3115.54 of 3134.79 (0.9932 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 4000 t 48.605: centre (399, 400) Σ 6.825 T 35.441 X_H 0.71087; T_max 35.441; bound 3114.90 of 3129.45 (0.9930 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 5000 t 60.763: centre (399, 400) Σ 6.878 T 35.643 X_H 0.70519; T_max 35.643; bound 3114.54 of 3123.98 (0.9929 of the preset's 3136.72); sinks 0
+SR-SUNBURN X_H,c: [0.71628, 0.71087, 0.70519]; falls [0.00541, 0.00568] (each ≥ 0.001), 0.01109 over the window (≥ 0.002); least ≥ 0.5
+ok
+test sunburn::it_shines_what_it_burns_and_only_hydrogen_burns ... SR-SUNBURN window: Δt 24.339, L 2240.4, L_nuc 2087.2, L_nuc/L 0.9316 (band (0.5, 2.0)); T_max [35.214, 35.441, 35.643] against 0.5 T_He = 50
+ok
+test sunburn::the_readings_see_what_the_planes_hold ... SR-SUNBURN reading on hand-made planes: Reading { cell: (30, 31), sigma_c: 2.0, x_h_c: 0.6000000238418579, t_c: 6.999998954475347, t_max: 6.999998954475347, mass: 317.0099999997765, bound: 317.0 } (NOT PROVEN on the star)
+ok
+test sunburn::the_star_stays_bound ... SR-SUNBURN bound at step 3000: 3115.54 of the preset's 3136.72 (0.9932), grid 3134.79, sinks 0
+SR-SUNBURN bound at step 4000: 3114.90 of the preset's 3136.72 (0.9930), grid 3129.45, sinks 0
+SR-SUNBURN bound at step 5000: 3114.54 of the preset's 3136.72 (0.9929), grid 3123.98, sinks 0
+ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 618 filtered out; finished in 61.63s
+
+
+==== 2026-12-25T20:33:16-05:00 sun_burn · clean · a fresh scratch copy of the tree
+== 2026-12-25T20:33:18-05:00 sun_burn · task M1-D29 · box laserax-ai :: bash tests/gpu.sh sunburn physics
+-- sun_burn · exit=0 · 96.33 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-hcehfx4f/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-hcehfx4f/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 21.62s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 4 tests
+test sunburn::hydrogen_burns_steadily_at_the_centre ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=3000 sim_time=36.147357 until=none
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=2000 sim_time=58.705652 until=none
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SUNBURN step 3000 t 36.147: centre (400, 399) Σ 8.716 T 34.440 X_H 0.72538; T_max 34.440; bound 3129.24 of 3135.27 (0.9976 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 4000 t 47.474: centre (400, 399) Σ 9.054 T 34.921 X_H 0.72216; T_max 34.921; bound 3129.01 of 3134.16 (0.9975 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 5000 t 58.706: centre (400, 399) Σ 9.284 T 35.308 X_H 0.71871; T_max 35.308; bound 3128.87 of 3132.31 (0.9975 of the preset's 3136.72); sinks 0
+SR-SUNBURN X_H,c: [0.72538, 0.72216, 0.71871]; falls [0.00322, 0.00344] (each ≥ 0.001), 0.00666 over the window (≥ 0.002); least ≥ 0.5
+ok
+test sunburn::it_shines_what_it_burns_and_only_hydrogen_burns ... SR-SUNBURN window: Δt 22.547, L 1808.2, L_nuc 1370.6, L_nuc/L 0.7580 (band (0.5, 2.0)); T_max [34.440, 34.921, 35.308] against 0.5 T_He = 50
+ok
+test sunburn::the_readings_see_what_the_planes_hold ... SR-SUNBURN reading on hand-made planes: Reading { cell: (30, 31), sigma_c: 2.0, x_h_c: 0.6000000238418579, t_c: 6.999998954475347, t_max: 6.999998954475347, mass: 317.0099999997765, bound: 317.0 } (NOT PROVEN on the star)
+ok
+test sunburn::the_star_stays_bound ... SR-SUNBURN bound at step 3000: 3129.24 of the preset's 3136.72 (0.9976), grid 3135.27, sinks 0
+SR-SUNBURN bound at step 4000: 3129.01 of the preset's 3136.72 (0.9975), grid 3134.16, sinks 0
+SR-SUNBURN bound at step 5000: 3128.87 of the preset's 3136.72 (0.9975), grid 3132.31, sinks 0
+ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 618 filtered out; finished in 73.79s
+
+
+==== 2026-12-25T20:34:55-05:00 sun_burn · plant stall-constants · a fresh scratch copy of the tree
+planted stall-constants: tests/plants/stall-constants.patch -> assets/physics.json, assets/calibration.json
+== 2026-12-25T20:35:00-05:00 sun_burn · task M1-D29 · box laserax-ai :: bash tests/gpu.sh sunburn physics
+-- sun_burn · exit=101 · 140.06 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-hcehfx4f/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-hcehfx4f/arm1/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 14.21s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 4 tests
+test sunburn::hydrogen_burns_steadily_at_the_centre ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=3000 sim_time=34.441231 until=none
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=2000 sim_time=59.803258 until=none
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SUNBURN step 3000 t 34.441: centre (399, 399) Σ 6.314 T 29.789 X_H 0.73447; T_max 29.789; bound 2976.07 of 3106.02 (0.9488 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 4000 t 47.136: centre (399, 399) Σ 6.360 T 29.910 X_H 0.73447; T_max 29.912; bound 2967.09 of 3062.26 (0.9459 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 5000 t 59.803: centre (399, 399) Σ 6.398 T 29.993 X_H 0.73447; T_max 29.995; bound 2965.28 of 3028.29 (0.9453 of the preset's 3136.72); sinks 0
+SR-SUNBURN X_H,c: [0.73447, 0.73447, 0.73447]; falls [0.00000, -0.00000] (each ≥ 0.001), -0.00000 over the window (≥ 0.002); least ≥ 0.5
+
+thread 'sunburn::hydrogen_burns_steadily_at_the_centre' (479184) panicked at crates/sr-engine/tests/gpu/sunburn.rs:247:9:
+X_H,c fell 0.00000 from step 3000 to 4000, under 0.001: no steady burn
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test sunburn::it_shines_what_it_burns_and_only_hydrogen_burns ... SR-SUNBURN window: Δt 25.349, L 68.9, L_nuc 0.0, L_nuc/L 0.0000 (band (0.5, 2.0)); T_max [29.789, 29.912, 29.995] against 0.5 T_He = 70
+
+thread 'sunburn::it_shines_what_it_burns_and_only_hydrogen_burns' (509429) panicked at crates/sr-engine/tests/gpu/sunburn.rs:280:5:
+L_nuc/L = 0.0000 over the window (L 68.9, L_nuc 0.0), outside (0.5, 2.0)
+FAILED
+test sunburn::the_readings_see_what_the_planes_hold ... SR-SUNBURN reading on hand-made planes: Reading { cell: (30, 31), sigma_c: 2.0, x_h_c: 0.6000000238418579, t_c: 6.999998954475347, t_max: 6.999998954475347, mass: 317.0099999997765, bound: 317.0 } (NOT PROVEN on the star)
+ok
+test sunburn::the_star_stays_bound ... SR-SUNBURN bound at step 3000: 2976.07 of the preset's 3136.72 (0.9488), grid 3106.02, sinks 0
+
+thread 'sunburn::the_star_stays_bound' (509438) panicked at crates/sr-engine/tests/gpu/sunburn.rs:259:9:
+the bound gas holds 0.9488 of the preset's mass at step 3000 (< 0.95)
+FAILED
+
+failures:
+
+failures:
+    sunburn::hydrogen_burns_steadily_at_the_centre
+    sunburn::it_shines_what_it_burns_and_only_hydrogen_burns
+    sunburn::the_star_stays_bound
+
+test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 618 filtered out; finished in 106.16s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-25T20:34:55-05:00 sun_burn · plant burn-runaway · a fresh scratch copy of the tree
+planted burn-runaway: tests/plants/burn-runaway.patch -> assets/physics.json, assets/calibration.json
+== 2026-12-25T20:34:59-05:00 sun_burn · task M1-D29 · box laserax-ai :: bash tests/gpu.sh sunburn physics
+-- sun_burn · exit=101 · 118.12 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-hcehfx4f/arm2/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-hcehfx4f/arm2/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 19.24s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 4 tests
+test sunburn::hydrogen_burns_steadily_at_the_centre ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=3000 sim_time=41.433708 until=none
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=2000 sim_time=73.178767 until=none
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-SUNBURN step 3000 t 41.434: centre (399, 399) Σ 2.305 T 17.147 X_H 0.71126; T_max 17.147; bound 2586.71 of 3047.20 (0.8247 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 4000 t 57.693: centre (399, 399) Σ 3.479 T 19.547 X_H 0.71145; T_max 19.548; bound 2513.35 of 2871.85 (0.8013 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 5000 t 73.179: centre (399, 399) Σ 4.813 T 21.057 X_H 0.71165; T_max 21.057; bound 2478.27 of 2730.71 (0.7901 of the preset's 3136.72); sinks 0
+SR-SUNBURN X_H,c: [0.71126, 0.71145, 0.71165]; falls [-0.00019, -0.00020] (each ≥ 0.001), -0.00039 over the window (≥ 0.002); least ≥ 0.5
+
+thread 'sunburn::hydrogen_burns_steadily_at_the_centre' (472746) panicked at crates/sr-engine/tests/gpu/sunburn.rs:247:9:
+X_H,c fell -0.00019 from step 3000 to 4000, under 0.001: no steady burn
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test sunburn::it_shines_what_it_burns_and_only_hydrogen_burns ... SR-SUNBURN window: Δt 31.731, L 1481.2, L_nuc 0.0, L_nuc/L 0.0000 (band (0.5, 2.0)); T_max [17.147, 19.548, 21.057] against 0.5 T_He = 50
+
+thread 'sunburn::it_shines_what_it_burns_and_only_hydrogen_burns' (503866) panicked at crates/sr-engine/tests/gpu/sunburn.rs:280:5:
+L_nuc/L = 0.0000 over the window (L 1481.2, L_nuc 0.0), outside (0.5, 2.0)
+FAILED
+test sunburn::the_readings_see_what_the_planes_hold ... SR-SUNBURN reading on hand-made planes: Reading { cell: (30, 31), sigma_c: 2.0, x_h_c: 0.6000000238418579, t_c: 6.999998954475347, t_max: 6.999998954475347, mass: 317.0099999997765, bound: 317.0 } (NOT PROVEN on the star)
+ok
+test sunburn::the_star_stays_bound ... SR-SUNBURN bound at step 3000: 2586.71 of the preset's 3136.72 (0.8247), grid 3047.20, sinks 0
+
+thread 'sunburn::the_star_stays_bound' (503869) panicked at crates/sr-engine/tests/gpu/sunburn.rs:259:9:
+the bound gas holds 0.8247 of the preset's mass at step 3000 (< 0.95)
+FAILED
+
+failures:
+
+failures:
+    sunburn::hydrogen_burns_steadily_at_the_centre
+    sunburn::it_shines_what_it_burns_and_only_hydrogen_burns
+    sunburn::the_star_stays_bound
+
+test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 618 filtered out; finished in 98.34s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

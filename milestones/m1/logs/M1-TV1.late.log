@@ -1,0 +1,45 @@
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-CAPTURE start start.png 1760x940
+SR-CAPTURE-STATUS start NVIDIA GeForce RTX 5090 · 6 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE late1-world late1-world.png 1760x940
+SR-CAPTURE-STATUS late1-world NVIDIA GeForce RTX 5090 · 11 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE late1-zoom8 late1-zoom8.png 1760x940
+SR-CAPTURE-STATUS late1-zoom8 NVIDIA GeForce RTX 5090 · 43 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE late1-zoom8b late1-zoom8b.png 1760x940
+SR-CAPTURE-STATUS late1-zoom8b NVIDIA GeForce RTX 5090 · 29 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE late1-back late1-back.png 1760x940
+SR-CAPTURE-STATUS late1-back NVIDIA GeForce RTX 5090 · 34 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE late2-world late2-world.png 1760x940
+SR-CAPTURE-STATUS late2-world NVIDIA GeForce RTX 5090 · 12 fps · 8 steps per frame · 800 × 800 cells
+SR-CAPTURE late2-zoom8 late2-zoom8.png 1760x940
+SR-CAPTURE-STATUS late2-zoom8 NVIDIA GeForce RTX 5090 · 44 fps · 8 steps per frame · 800 × 800 cells
+SR-CAPTURE late2-zoom8b late2-zoom8b.png 1760x940
+SR-CAPTURE-STATUS late2-zoom8b NVIDIA GeForce RTX 5090 · 60 fps · 12 steps per frame · 800 × 800 cells
+SR-CAPTURE late2-back late2-back.png 1760x940
+SR-CAPTURE-STATUS late2-back NVIDIA GeForce RTX 5090 · 53 fps · 12 steps per frame · 800 × 800 cells
+SR-CAPTURE late3-world late3-world.png 1760x940
+SR-CAPTURE-STATUS late3-world NVIDIA GeForce RTX 5090 · 12 fps · 8 steps per frame · 800 × 800 cells
+SR-CAPTURE late3-zoom8 late3-zoom8.png 1760x940
+SR-CAPTURE-STATUS late3-zoom8 NVIDIA GeForce RTX 5090 · 43 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE late3-zoom8b late3-zoom8b.png 1760x940
+SR-CAPTURE-STATUS late3-zoom8b NVIDIA GeForce RTX 5090 · 29 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE late3-back late3-back.png 1760x940
+SR-CAPTURE-STATUS late3-back NVIDIA GeForce RTX 5090 · 34 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE late4-world late4-world.png 1760x940
+SR-CAPTURE-STATUS late4-world NVIDIA GeForce RTX 5090 · 12 fps · 8 steps per frame · 800 × 800 cells
+SR-CAPTURE late4-zoom8 late4-zoom8.png 1760x940
+SR-CAPTURE-STATUS late4-zoom8 NVIDIA GeForce RTX 5090 · 43 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE late4-zoom8b late4-zoom8b.png 1760x940
+SR-CAPTURE-STATUS late4-zoom8b NVIDIA GeForce RTX 5090 · 29 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE late4-back late4-back.png 1760x940
+SR-CAPTURE-STATUS late4-back NVIDIA GeForce RTX 5090 · 34 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE late5-world late5-world.png 1760x940
+SR-CAPTURE-STATUS late5-world NVIDIA GeForce RTX 5090 · 12 fps · 8 steps per frame · 800 × 800 cells
+SR-CAPTURE late5-zoom8 late5-zoom8.png 1760x940
+SR-CAPTURE-STATUS late5-zoom8 NVIDIA GeForce RTX 5090 · 43 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE late5-zoom8b late5-zoom8b.png 1760x940
+SR-CAPTURE-STATUS late5-zoom8b NVIDIA GeForce RTX 5090 · 29 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE late5-back late5-back.png 1760x940
+SR-CAPTURE-STATUS late5-back NVIDIA GeForce RTX 5090 · 34 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 21 build/m1-tv1/late
+rc=0

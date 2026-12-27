@@ -30,6 +30,9 @@
 //! cells 2.6e-3); `held` and the drift without it stay printed (§0.5 [M0-D71]).
 //! A snapshot written before [M0-TG2] is restored with the hold's terms 0.
 //!
+//! M1-D21: the booked terms' read-back copies only the groups a pass of the run writes; its totals against the whole
+//! booking's, bit for bit.
+//!
 //! M0-D173: summary.json is read as written ([`read_as_written`]), so an exact comparison grades the ledger, not serde_json's
 //! best-effort float parse.
 //!
@@ -44,8 +47,8 @@ use serde_json::Value;
 use sr_engine::calibrate::{cold_disk_scene, radius_holding, Matter};
 use sr_engine::dump::{Dump, Sink};
 use sr_engine::headless::{parse_args, run_scene_captured};
-use sr_engine::ledger::{At, Energy, Ledger};
-use sr_engine::state::{WorldConfig, N_TERMS, TERMS};
+use sr_engine::ledger::{take_booked, At, BookedReader, Energy, Ledger};
+use sr_engine::state::{book_totals, Booking, WorldConfig, BOOK_GROUPS, N_TERMS, TERMS};
 use sr_engine::summary::{Block, BlockSummary};
 use sr_physics::registry::{Elements, Physics};
 
@@ -408,6 +411,7 @@ fn block(mass: f32, px: f32, py: f32, kinetic: f32) -> Block {
         neutrino_deposited: 0.0,
         unbound: 0.0,
         sinks: 0,
+        outflow: 0.0,
     };
     b.thermal = 0.5 * mass;
     b.cold = 0.25 * mass;
@@ -428,7 +432,7 @@ fn the_terms_and_the_invariants_on_a_hand_made_summary() {
     let floor = physics.get("sigma_floor").unwrap();
     let world = WorldConfig::new(64, 64).unwrap();
     // A box of 8 × 8 cells: two blocks of 4 × 4, then two more.
-    let summary = |blocks: Vec<Block>, sinks: Vec<Sink>| BlockSummary { origin: [8, 8], size: [8, 8], columns: 2, blocks, sinks };
+    let summary = |blocks: Vec<Block>, sinks: Vec<Sink>| BlockSummary { origin: [8, 8], size: [8, 8], columns: 2, blocks, held: false, sinks };
     let blocks = vec![block(3.0, 1.0, -2.0, 0.5), block(5.0, 0.5, 0.0, 1.5), block(7.0, 0.0, 0.25, 2.0), block(9.0, 0.0, 0.0, 0.0)];
     let sink = Sink { x: 10.0, y: 10.0, vx: 0.5, vy: -0.25, m: 100.0 };
     let outside = floor * (64.0 * 64.0 - 64.0);
@@ -625,7 +629,7 @@ fn gas_driven_against_a_held_block_books_held_and_the_momentum_holds() {
 fn a_snapshot_from_before_the_hold_restores_with_the_held_terms_zero() {
     let physics = Physics::shipped().unwrap();
     let world = WorldConfig::new(64, 64).unwrap();
-    let summary = BlockSummary { origin: [8, 8], size: [8, 8], columns: 2, blocks: vec![block(3.0, 1.0, -2.0, 0.5); 4], sinks: Vec::new() };
+    let summary = BlockSummary { origin: [8, 8], size: [8, 8], columns: 2, blocks: vec![block(3.0, 1.0, -2.0, 0.5); 4], held: false, sinks: Vec::new() };
     let mut ledger = Ledger::new(world, &physics);
     ledger.restart(&summary, At { step: 1, sim_time: 0.5 });
     let mut booked = [0f64; N_TERMS];
@@ -706,3 +710,54 @@ fn a_snapshot_from_before_the_hold_restores_with_the_held_terms_zero() {
     }
 }
 
+
+/// M1-D21: [`take_booked`] copies only the booked groups a pass of the run writes ([`BookedReader`]), into one staging
+/// buffer kept from call to call, and its totals are [`book_totals`]' of the whole read-back, bit for bit. Every slot of
+/// every group the run writes holds a value of its own, the large ones cancelling in part, so that the order of the sum
+/// shows; twice over the same reader, with other values. With P0's edits every booked group is written; without them the
+/// three groups only P0 and its edit chain write stay as cleared. The booked groups are cleared after the read, the frame
+/// accumulators' are not.
+#[test]
+fn the_booked_read_back_equals_the_whole_read_backs_totals_bit_for_bit() {
+    const EDIT_ONLY: [&str; 3] = ["booking.tools_mass", "booking.tools_energy", "booking.edit_potential"];
+    let gpu = crate::device();
+    let world = WorldConfig::new(128, 96).unwrap();
+    let booking = Booking::new(&gpu.device, world).unwrap();
+    let whole = || book_totals(world, &booking.readback(&gpu.device, &gpu.queue));
+    // The run with the edits first: its reads leave the groups the other run never writes cleared.
+    for edits in [true, false] {
+        let reader = BookedReader::new(&gpu.device, &booking, edits);
+        for call in 0..2usize {
+            let mut written = [false; N_TERMS];
+            for (g, group) in BOOK_GROUPS.iter().enumerate() {
+                if !edits && EDIT_ONLY.contains(&group.name) {
+                    continue;
+                }
+                written[group.terms.clone()].fill(true);
+                let bytes: Vec<u8> = (0..group.terms.len() * group.domain.slots(world))
+                    .flat_map(|i| {
+                        let small = ((i * 7919 + g * 131 + call * 17) % 1009 + 1) as f32 * 1e-3;
+                        match i % 5 {
+                            0 => 3.0e17 * small,
+                            2 => -1.0e17,
+                            _ => small,
+                        }
+                        .to_le_bytes()
+                    })
+                    .collect();
+                gpu.queue.write_buffer(booking.group(g), 0, &bytes);
+            }
+            let want = whole();
+            let got = take_booked(&gpu.device, &gpu.queue, &booking, &reader);
+            let after = whole();
+            for (k, term) in TERMS.iter().enumerate() {
+                let at = format!("{} (edits {edits}, call {call})", term.name);
+                assert!(!written[k] || want[k] != 0.0, "{at}: written, and its total is 0");
+                let read = if term.accumulator { 0.0 } else { want[k] };
+                assert_eq!(got[k].to_bits(), read.to_bits(), "{at}: read {:e}, the whole booking holds {read:e}", got[k]);
+                let left = if term.accumulator { want[k] } else { 0.0 };
+                assert_eq!(after[k].to_bits(), left.to_bits(), "{at}: {:e} left after the read, expected {left:e}", after[k]);
+            }
+        }
+    }
+}

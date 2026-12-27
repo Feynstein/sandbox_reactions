@@ -1,0 +1,50 @@
+== M1-D21 linux-pc 2026-12-25T10:33:43-05:00 — binary before the edit
+    Finished `release` profile [optimized] target(s) in 0.28s
+== build after edit 2026-12-25T10:34:38-05:00
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 18.29s
+error: unnecessary use of `clone` to create a slice from a reference
+   --> crates/sr-physics/src/observe/age.rs:656:28
+error: unnecessary use of `clone` to create a slice from a reference
+    --> crates/sr-physics/src/observe/stages.rs:1018:22
+error: unnecessary use of `clone` to create a slice from a reference
+    --> crates/sr-physics/src/observe/stages.rs:1753:22
+error: the loop variable `k` is used to index `near`
+    --> crates/sr-physics/src/reference/hydro.rs:1299:18
+error: could not compile `sr-physics` (lib test) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error[E0560]: struct `edit::Whole` has no field named `booked`
+   --> crates/sr-engine/tests/gpu/edit.rs:688:45
+error[E0609]: no field `booked` on type `&mut edit::Whole`
+   --> crates/sr-engine/tests/gpu/edit.rs:699:89
+error: could not compile `sr-engine` (test "gpu") due to 2 previous errors
+== test build 2026-12-25T10:35:16-05:00
+    Finished `release` profile [optimized] target(s) in 37.25s
+  Executable tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+error: the loop variable `ch` is used to index `CHANNELS`
+   --> crates/sr-engine/tests/gpu/floors.rs:480:19
+error: the loop variable `k` is used to index `CHANNELS`
+   --> crates/sr-engine/tests/gpu/floors.rs:548:18
+error: the loop variable `k` is used to index `CHANNELS`
+   --> crates/sr-engine/tests/gpu/floors.rs:557:18
+error: very complex type used. Consider factoring parts into `type` definitions
+   --> crates/sr-engine/tests/gpu/box.rs:137:17
+error: very complex type used. Consider factoring parts into `type` definitions
+   --> crates/sr-engine/tests/gpu/box.rs:171:16
+  --> crates/sr-engine/tests/gpu/edits_file.rs:94:56
+== Verify 3 windows 2026-12-25T10:36:59-05:00, load 184.59
+before touch rc=2 31 s | SR-HEADLESS DONE steps=13900 sim_time=127.174673 until=unmet
+before massive rc=2 31 s | SR-HEADLESS DONE steps=20700 sim_time=174.725426 until=unmet
+before giant rc=2 35 s | SR-HEADLESS DONE steps=760 sim_time=66.989615 until=unmet
+after touch rc=2 11 s | SR-HEADLESS DONE steps=13900 sim_time=127.174673 until=unmet
+after giant rc=2 12 s | SR-HEADLESS DONE steps=760 sim_time=66.989615 until=unmet
+after massive rc=2 20 s | SR-HEADLESS DONE steps=20700 sim_time=174.725426 until=unmet
+== windows done 2026-12-25T10:37:50-05:00
+== Verify 3 compare
+giant: ledger equal · objects equal (1) · final dumps ['s_9460.bin'] same bytes · escaped 478.6 erased 0.0 vacuum_reset 5.31e-06 swallowed 310.0 edit_potential 0
+massive: ledger equal · objects equal (1) · final dumps ['s_20700.bin'] same bytes · escaped 3432.7 erased 0.0 vacuum_reset 1.12 swallowed 0.0 edit_potential 0
+touch: ledger equal · objects equal (2) · final dumps ['s_13900.bin'] same bytes · escaped 739.8 erased 4038.3 vacuum_reset 1.17 swallowed 0.0 edit_potential 6.095e+05
+== Verify 4 2026-12-25T10:39:13-05:00 load 160.74 155.66 113.76
+after rc=2 11.367065102 s load 162.04 | SR-HEADLESS DONE steps=300 sim_time=1.874977 until=unmet
+before rc=2 54.262162255 s load 150.22 | SR-HEADLESS DONE steps=300 sim_time=1.874977 until=unmet

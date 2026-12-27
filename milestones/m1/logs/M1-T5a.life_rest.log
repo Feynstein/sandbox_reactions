@@ -1,0 +1,9 @@
+web smoke life-start: /usr/bin/google-chrome (159.0.8154.58) on linux, flags --headless=new --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu, http://127.0.0.1:47840
+sandbox: on (--no-sandbox absent from Chrome's command line)
+SR-ADAPTER  (BrowserWebGpu, Other, driver )
+SR-CHROME-ADAPTER vendor=nvidia architecture=turing device= description= fallback=false
+life-start: srState "ready" after 4.6 s
+SR-LIFE 8.0 s after "ready": step=27 time=0.606 fps=61 stage=collapsing ending=-
+SR-LIFE 5 s on: step=49 time=1.132 fps=61 stage=collapsing ending=-
+slowdown=on: srState "error"; srError "URL parameter slowdown=on: not off"
+=== GO ===

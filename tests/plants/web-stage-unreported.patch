@@ -1,0 +1,11 @@
+--- a/crates/sr-app/src/web.rs
++++ b/crates/sr-app/src/web.rs
+@@ -114,7 +114,7 @@
+             return;
+         }
+         if self.stage != Some(stage) {
+-            set_data("srStage", stage);
++            // plant web-stage-unreported (G-LIFE, M1-T5a): the stage is tracked, never written on the page
+             self.stage = Some(stage);
+         }
+         if self.ending != Some(ending) {

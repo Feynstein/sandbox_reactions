@@ -1,0 +1,136 @@
+M1-D30 sweep of a_h_burn, scratch copy /tmp/claude-1000/s/018912141796/scratchpad/d30, RTX 5090, 2026-12-25T19:39:49-05:00
+==== a_h_burn 1e-3 · physics_hash b5fcd3b9370b8cc94cfe3e2c5c4a648b66c27b7fc55768509d2f382d7744bb72 · exit 0
+SR-HEADLESS DONE steps=3000 sim_time=36.411681 until=none
+SR-HEADLESS DONE steps=2000 sim_time=60.762796 until=none
+SR-SUNBURN step 3000 t 36.412: centre (399, 400) Σ 6.771 T 35.214 X_H 0.71628; T_max 35.214; bound 3115.54 of 3134.79 (0.9932 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 4000 t 48.605: centre (399, 400) Σ 6.825 T 35.441 X_H 0.71087; T_max 35.441; bound 3114.90 of 3129.45 (0.9930 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 5000 t 60.763: centre (399, 400) Σ 6.878 T 35.643 X_H 0.70519; T_max 35.643; bound 3114.54 of 3123.98 (0.9929 of the preset's 3136.72); sinks 0
+SR-SUNBURN X_H,c: [0.71628, 0.71087, 0.70519]; falls [0.00541, 0.00568] (each ≥ 0.001), 0.01109 over the window (≥ 0.002); least ≥ 0.5
+test sunburn::it_shines_what_it_burns_and_only_hydrogen_burns ... SR-SUNBURN window: Δt 24.339, L 2240.4, L_nuc 2087.2, L_nuc/L 0.9316 (band (0.5, 2.0)); T_max [35.214, 35.441, 35.643] against 0.5 T_He = 50
+test sunburn::the_readings_see_what_the_planes_hold ... SR-SUNBURN reading on hand-made planes: Reading { cell: (30, 31), sigma_c: 2.0, x_h_c: 0.6000000238418579, t_c: 6.999998954475347, t_max: 6.999998954475347, mass: 317.0099999997765, bound: 317.0 } (NOT PROVEN on the star)
+test sunburn::the_star_stays_bound ... SR-SUNBURN bound at step 3000: 3115.54 of the preset's 3136.72 (0.9932), grid 3134.79, sinks 0
+SR-SUNBURN bound at step 4000: 3114.90 of the preset's 3136.72 (0.9930), grid 3129.45, sinks 0
+SR-SUNBURN bound at step 5000: 3114.54 of the preset's 3136.72 (0.9929), grid 3123.98, sinks 0
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 618 filtered out; finished in 148.90s
+==== a_h_burn 5e-3 · physics_hash ab6ae793340f5883d5cd85d0c1dbd465f608a73c09a3f0d14fb1a50b1f4dafe5 · exit 101
+SR-HEADLESS DONE steps=3000 sim_time=41.433708 until=none
+SR-HEADLESS DONE steps=2000 sim_time=73.178767 until=none
+SR-SUNBURN step 3000 t 41.434: centre (399, 399) Σ 2.305 T 17.147 X_H 0.71126; T_max 17.147; bound 2586.71 of 3047.20 (0.8247 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 4000 t 57.693: centre (399, 399) Σ 3.479 T 19.547 X_H 0.71145; T_max 19.548; bound 2513.35 of 2871.85 (0.8013 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 5000 t 73.179: centre (399, 399) Σ 4.813 T 21.057 X_H 0.71165; T_max 21.057; bound 2478.27 of 2730.71 (0.7901 of the preset's 3136.72); sinks 0
+SR-SUNBURN X_H,c: [0.71126, 0.71145, 0.71165]; falls [-0.00019, -0.00020] (each ≥ 0.001), -0.00039 over the window (≥ 0.002); least ≥ 0.5
+thread 'sunburn::hydrogen_burns_steadily_at_the_centre' (167203) panicked at crates/sr-engine/tests/gpu/sunburn.rs:246:9:
+X_H,c fell -0.00019 from step 3000 to 4000, under 0.001: no steady burn
+test sunburn::it_shines_what_it_burns_and_only_hydrogen_burns ... SR-SUNBURN window: Δt 31.731, L 1481.2, L_nuc 0.0, L_nuc/L 0.0000 (band (0.5, 2.0)); T_max [17.147, 19.548, 21.057] against 0.5 T_He = 50
+thread 'sunburn::it_shines_what_it_burns_and_only_hydrogen_burns' (217384) panicked at crates/sr-engine/tests/gpu/sunburn.rs:279:5:
+L_nuc/L = 0.0000 over the window (L 1481.2, L_nuc 0.0), outside (0.5, 2.0)
+test sunburn::the_readings_see_what_the_planes_hold ... SR-SUNBURN reading on hand-made planes: Reading { cell: (30, 31), sigma_c: 2.0, x_h_c: 0.6000000238418579, t_c: 6.999998954475347, t_max: 6.999998954475347, mass: 317.0099999997765, bound: 317.0 } (NOT PROVEN on the star)
+test sunburn::the_star_stays_bound ... SR-SUNBURN bound at step 3000: 2586.71 of the preset's 3136.72 (0.8247), grid 3047.20, sinks 0
+thread 'sunburn::the_star_stays_bound' (217386) panicked at crates/sr-engine/tests/gpu/sunburn.rs:258:9:
+the bound gas holds 0.8247 of the preset's mass at step 3000 (< 0.95)
+test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 618 filtered out; finished in 110.21s
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+==== a_h_burn 5e-2 · physics_hash a8fb2ceb75d8b3b78791aa5613c2a71f7b48c5a0b8c8fb0968e5db05f6423978 · exit 101
+SR-HEADLESS DONE steps=3000 sim_time=35.251534 until=none
+SR-HEADLESS DONE steps=2000 sim_time=92.522027 until=none
+SR-SUNBURN step 3000 t 35.252: centre (399, 399) Σ 0.023 T 0.539 X_H 0.70412; T_max 0.539; bound 1765.39 of 2920.34 (0.5628 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 4000 t 56.002: centre (399, 399) Σ 0.015 T 0.362 X_H 0.70412; T_max 0.362; bound 1620.89 of 2293.26 (0.5167 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 5000 t 92.522: centre (399, 399) Σ 0.019 T 0.443 X_H 0.70413; T_max 0.443; bound 1487.70 of 1647.57 (0.4743 of the preset's 3136.72); sinks 0
+SR-SUNBURN X_H,c: [0.70412, 0.70412, 0.70413]; falls [-0.00000, -0.00001] (each ≥ 0.001), -0.00001 over the window (≥ 0.002); least ≥ 0.5
+thread 'sunburn::hydrogen_burns_steadily_at_the_centre' (221855) panicked at crates/sr-engine/tests/gpu/sunburn.rs:246:9:
+X_H,c fell -0.00000 from step 3000 to 4000, under 0.001: no steady burn
+test sunburn::it_shines_what_it_burns_and_only_hydrogen_burns ... SR-SUNBURN window: Δt 57.255, L 0.0, L_nuc 0.0, L_nuc/L 0.0000 (band (0.5, 2.0)); T_max [0.539, 0.362, 0.443] against 0.5 T_He = 50
+thread 'sunburn::it_shines_what_it_burns_and_only_hydrogen_burns' (253075) panicked at crates/sr-engine/tests/gpu/sunburn.rs:279:5:
+L_nuc/L = 0.0000 over the window (L 0.0, L_nuc 0.0), outside (0.5, 2.0)
+test sunburn::the_readings_see_what_the_planes_hold ... SR-SUNBURN reading on hand-made planes: Reading { cell: (30, 31), sigma_c: 2.0, x_h_c: 0.6000000238418579, t_c: 6.999998954475347, t_max: 6.999998954475347, mass: 317.0099999997765, bound: 317.0 } (NOT PROVEN on the star)
+test sunburn::the_star_stays_bound ... SR-SUNBURN bound at step 3000: 1765.39 of the preset's 3136.72 (0.5628), grid 2920.34, sinks 0
+thread 'sunburn::the_star_stays_bound' (253077) panicked at crates/sr-engine/tests/gpu/sunburn.rs:258:9:
+the bound gas holds 0.5628 of the preset's mass at step 3000 (< 0.95)
+test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 618 filtered out; finished in 173.83s
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+---- four copies at once, 2026-12-25T19:53:17-05:00
+==== a_h_burn 2e-3 · physics_hash beb2a78a26a37392c104247f4f5920723bfd9fe1f77f9ad3b623415f58660032 · exit 101
+SR-HEADLESS DONE steps=3000 sim_time=34.732763 until=none
+SR-HEADLESS DONE steps=2000 sim_time=58.558218 until=none
+SR-SUNBURN step 3000 t 34.733: centre (399, 400) Σ 5.601 T 26.973 X_H 0.71608; T_max 26.973; bound 2967.74 of 3132.47 (0.9461 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 4000 t 46.279: centre (400, 400) Σ 7.125 T 30.090 X_H 0.71518; T_max 30.090; bound 2956.63 of 3102.09 (0.9426 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 5000 t 58.558: centre (400, 399) Σ 6.379 T 35.516 X_H 0.70645; T_max 35.516; bound 2953.55 of 3055.30 (0.9416 of the preset's 3136.72); sinks 0
+SR-SUNBURN X_H,c: [0.71608, 0.71518, 0.70645]; falls [0.00090, 0.00873] (each ≥ 0.001), 0.00963 over the window (≥ 0.002); least ≥ 0.5
+thread 'sunburn::hydrogen_burns_steadily_at_the_centre' (256776) panicked at crates/sr-engine/tests/gpu/sunburn.rs:246:9:
+X_H,c fell 0.00090 from step 3000 to 4000, under 0.001: no steady burn
+test sunburn::it_shines_what_it_burns_and_only_hydrogen_burns ... SR-SUNBURN window: Δt 23.815, L 2414.6, L_nuc 1023.3, L_nuc/L 0.4238 (band (0.5, 2.0)); T_max [26.973, 30.090, 35.516] against 0.5 T_He = 50
+thread 'sunburn::it_shines_what_it_burns_and_only_hydrogen_burns' (261917) panicked at crates/sr-engine/tests/gpu/sunburn.rs:279:5:
+L_nuc/L = 0.4238 over the window (L 2414.6, L_nuc 1023.3), outside (0.5, 2.0)
+test sunburn::the_readings_see_what_the_planes_hold ... SR-SUNBURN reading on hand-made planes: Reading { cell: (30, 31), sigma_c: 2.0, x_h_c: 0.6000000238418579, t_c: 6.999998954475347, t_max: 6.999998954475347, mass: 317.0099999997765, bound: 317.0 } (NOT PROVEN on the star)
+test sunburn::the_star_stays_bound ... SR-SUNBURN bound at step 3000: 2967.74 of the preset's 3136.72 (0.9461), grid 3132.47, sinks 0
+thread 'sunburn::the_star_stays_bound' (261919) panicked at crates/sr-engine/tests/gpu/sunburn.rs:258:9:
+the bound gas holds 0.9461 of the preset's mass at step 3000 (< 0.95)
+test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 618 filtered out; finished in 123.69s
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+==== a_h_burn 2.5e-3 · physics_hash 856e009da0ef690a7f7cd8b760f9c9de4295d5267d02a25ebd2c7f673a9a8837 · exit 101
+SR-HEADLESS DONE steps=3000 sim_time=36.614180 until=none
+SR-HEADLESS DONE steps=2000 sim_time=61.697358 until=none
+SR-SUNBURN step 3000 t 36.614: centre (399, 400) Σ 4.748 T 25.046 X_H 0.71497; T_max 25.046; bound 2876.37 of 3125.67 (0.9170 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 4000 t 49.046: centre (400, 400) Σ 6.377 T 26.314 X_H 0.71517; T_max 26.314; bound 2855.71 of 3064.48 (0.9104 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 5000 t 61.697: centre (400, 400) Σ 7.997 T 26.703 X_H 0.71537; T_max 26.703; bound 2847.29 of 2994.63 (0.9077 of the preset's 3136.72); sinks 0
+SR-SUNBURN X_H,c: [0.71497, 0.71517, 0.71537]; falls [-0.00020, -0.00020] (each ≥ 0.001), -0.00040 over the window (≥ 0.002); least ≥ 0.5
+thread 'sunburn::hydrogen_burns_steadily_at_the_centre' (258654) panicked at crates/sr-engine/tests/gpu/sunburn.rs:246:9:
+X_H,c fell -0.00020 from step 3000 to 4000, under 0.001: no steady burn
+test sunburn::it_shines_what_it_burns_and_only_hydrogen_burns ... SR-SUNBURN window: Δt 25.073, L 2362.4, L_nuc 0.0, L_nuc/L 0.0000 (band (0.5, 2.0)); T_max [25.046, 26.314, 26.703] against 0.5 T_He = 50
+thread 'sunburn::it_shines_what_it_burns_and_only_hydrogen_burns' (265099) panicked at crates/sr-engine/tests/gpu/sunburn.rs:279:5:
+L_nuc/L = 0.0000 over the window (L 2362.4, L_nuc 0.0), outside (0.5, 2.0)
+test sunburn::the_readings_see_what_the_planes_hold ... SR-SUNBURN reading on hand-made planes: Reading { cell: (30, 31), sigma_c: 2.0, x_h_c: 0.6000000238418579, t_c: 6.999998954475347, t_max: 6.999998954475347, mass: 317.0099999997765, bound: 317.0 } (NOT PROVEN on the star)
+test sunburn::the_star_stays_bound ... SR-SUNBURN bound at step 3000: 2876.37 of the preset's 3136.72 (0.9170), grid 3125.67, sinks 0
+thread 'sunburn::the_star_stays_bound' (265101) panicked at crates/sr-engine/tests/gpu/sunburn.rs:258:9:
+the bound gas holds 0.9170 of the preset's mass at step 3000 (< 0.95)
+test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 618 filtered out; finished in 163.64s
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+==== a_h_burn 3e-3 · physics_hash 75f28a9590eb625d46a2bbbc5cbb9e5ee2edc3870e8fb5537ea1dc87a5182389 · exit 101
+SR-HEADLESS DONE steps=3000 sim_time=37.945933 until=none
+SR-HEADLESS DONE steps=2000 sim_time=64.689197 until=none
+SR-SUNBURN step 3000 t 37.946: centre (399, 399) Σ 3.904 T 22.542 X_H 0.71381; T_max 22.542; bound 2799.09 of 3113.10 (0.8924 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 4000 t 51.424: centre (400, 399) Σ 5.518 T 24.556 X_H 0.71402; T_max 24.557; bound 2766.24 of 3023.17 (0.8819 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 5000 t 64.689: centre (399, 399) Σ 7.100 T 25.311 X_H 0.71424; T_max 25.311; bound 2752.78 of 2933.68 (0.8776 of the preset's 3136.72); sinks 0
+SR-SUNBURN X_H,c: [0.71381, 0.71402, 0.71424]; falls [-0.00021, -0.00022] (each ≥ 0.001), -0.00043 over the window (≥ 0.002); least ≥ 0.5
+thread 'sunburn::hydrogen_burns_steadily_at_the_centre' (257486) panicked at crates/sr-engine/tests/gpu/sunburn.rs:246:9:
+X_H,c fell -0.00021 from step 3000 to 4000, under 0.001: no steady burn
+test sunburn::it_shines_what_it_burns_and_only_hydrogen_burns ... SR-SUNBURN window: Δt 26.732, L 2159.1, L_nuc 0.0, L_nuc/L 0.0000 (band (0.5, 2.0)); T_max [22.542, 24.557, 25.311] against 0.5 T_He = 50
+thread 'sunburn::it_shines_what_it_burns_and_only_hydrogen_burns' (265191) panicked at crates/sr-engine/tests/gpu/sunburn.rs:279:5:
+L_nuc/L = 0.0000 over the window (L 2159.1, L_nuc 0.0), outside (0.5, 2.0)
+test sunburn::the_readings_see_what_the_planes_hold ... SR-SUNBURN reading on hand-made planes: Reading { cell: (30, 31), sigma_c: 2.0, x_h_c: 0.6000000238418579, t_c: 6.999998954475347, t_max: 6.999998954475347, mass: 317.0099999997765, bound: 317.0 } (NOT PROVEN on the star)
+test sunburn::the_star_stays_bound ... SR-SUNBURN bound at step 3000: 2799.09 of the preset's 3136.72 (0.8924), grid 3113.10, sinks 0
+thread 'sunburn::the_star_stays_bound' (265193) panicked at crates/sr-engine/tests/gpu/sunburn.rs:258:9:
+the bound gas holds 0.8924 of the preset's mass at step 3000 (< 0.95)
+test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 618 filtered out; finished in 196.97s
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+==== a_h_burn 4e-3 · physics_hash 1788c95b5d94bdce484beed993ccd03f7f0520e57fb58f494cd2071769b67a67 · exit 101
+SR-HEADLESS DONE steps=3000 sim_time=39.965769 until=none
+SR-HEADLESS DONE steps=2000 sim_time=69.500270 until=none
+SR-SUNBURN step 3000 t 39.966: centre (400, 399) Σ 2.883 T 19.191 X_H 0.71227; T_max 19.192; bound 2672.97 of 3080.95 (0.8522 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 4000 t 55.085: centre (400, 399) Σ 4.323 T 21.833 X_H 0.71249; T_max 21.833; bound 2620.67 of 2942.69 (0.8355 of the preset's 3136.72); sinks 0
+SR-SUNBURN step 5000 t 69.500: centre (400, 399) Σ 5.756 T 22.916 X_H 0.71268; T_max 22.916; bound 2597.94 of 2823.48 (0.8282 of the preset's 3136.72); sinks 0
+SR-SUNBURN X_H,c: [0.71227, 0.71249, 0.71268]; falls [-0.00022, -0.00019] (each ≥ 0.001), -0.00041 over the window (≥ 0.002); least ≥ 0.5
+thread 'sunburn::hydrogen_burns_steadily_at_the_centre' (258087) panicked at crates/sr-engine/tests/gpu/sunburn.rs:246:9:
+X_H,c fell -0.00022 from step 3000 to 4000, under 0.001: no steady burn
+test sunburn::it_shines_what_it_burns_and_only_hydrogen_burns ... SR-SUNBURN window: Δt 29.521, L 1783.3, L_nuc 0.0, L_nuc/L 0.0000 (band (0.5, 2.0)); T_max [19.192, 21.833, 22.916] against 0.5 T_He = 50
+thread 'sunburn::it_shines_what_it_burns_and_only_hydrogen_burns' (264959) panicked at crates/sr-engine/tests/gpu/sunburn.rs:279:5:
+L_nuc/L = 0.0000 over the window (L 1783.3, L_nuc 0.0), outside (0.5, 2.0)
+test sunburn::the_readings_see_what_the_planes_hold ... SR-SUNBURN reading on hand-made planes: Reading { cell: (30, 31), sigma_c: 2.0, x_h_c: 0.6000000238418579, t_c: 6.999998954475347, t_max: 6.999998954475347, mass: 317.0099999997765, bound: 317.0 } (NOT PROVEN on the star)
+test sunburn::the_star_stays_bound ... SR-SUNBURN bound at step 3000: 2672.97 of the preset's 3136.72 (0.8522), grid 3080.95, sinks 0
+thread 'sunburn::the_star_stays_bound' (264961) panicked at crates/sr-engine/tests/gpu/sunburn.rs:258:9:
+the bound gas holds 0.8522 of the preset's mass at step 3000 (< 0.95)
+test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 618 filtered out; finished in 173.19s
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+---- hydrogen burnt by step 3000 (burnt.sh), 2026-12-25T19:59:06-05:00
+154 | ...   panic!("\nSR-SUNBURN BURNT by step 3000: nuc... "nuclear_released")) / 8700.0 / start_mass);
+==== a_h_burn 5e-4 · physics_hash 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402 · exit 101
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+SR-SUNBURN BURNT by step 3000: nuclear_released 0 -> 52260, radiated 150927, mass 3136.72, H burnt / mass 0.00192
+154 | ...   panic!("\nSR-SUNBURN BURNT by step 3000: nuc... "nuclear_released")) / 8700.0 / start_mass);
+==== a_h_burn 2e-3 · physics_hash beb2a78a26a37392c104247f4f5920723bfd9fe1f77f9ad3b623415f58660032 · exit 101
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+SR-SUNBURN BURNT by step 3000: nuclear_released 0 -> 167626, radiated 163138, mass 3136.72, H burnt / mass 0.00614
+154 | ...   panic!("\nSR-SUNBURN BURNT by step 3000: nuc... "nuclear_released")) / 8700.0 / start_mass);
+==== a_h_burn 5e-3 · physics_hash ab6ae793340f5883d5cd85d0c1dbd465f608a73c09a3f0d14fb1a50b1f4dafe5 · exit 101
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+SR-SUNBURN BURNT by step 3000: nuclear_released 0 -> 279406, radiated 148907, mass 3136.72, H burnt / mass 0.01024

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* web/smoke.mjs - the web smoke (G-WEB; m0_contrat.md §5.4, §6.2.3). Project code, M0-T15.
  *
- *   node web/smoke.mjs <ready|no-webgpu|preset|calibration> [--base http://127.0.0.1:47840] [--timeout-s 30]
+ *   node web/smoke.mjs <ready|no-webgpu|preset|calibration|life-start> [--base http://127.0.0.1:47840] [--timeout-s 30]
  *
  * Launches the box's installed Chrome through playwright-core, headless, with §6.2.3's flags (never `--no-sandbox`):
  *   linux-pc   /usr/bin/google-chrome   --headless=new --use-angle=vulkan --enable-features=Vulkan
@@ -25,6 +25,14 @@
  *              line exactly `error.calibration` as strings.rs holds it, never `error.no_adapter`, and srErrorDetail the engine's
  *              `SR-ERROR calibration …` line: a calibration the engine refuses is shown as itself (§4.8). The hook makes
  *              the embedded calibration's world 1x1, so the case holds on a fresh calibration as on a stale one.
+ *   life-start `/?preset=sun&rung=0&slowdown=off` (m1_contrat.md §3.1, §3.2; G-LIFE) reaches srStage "main_sequence" within
+ *              120 s of the page's "ready"; srStep, read twice 5 s apart, has risen; srTime has 3 decimals, srFps is a whole
+ *              number and srEnding is empty. Then `/?slowdown=on` sets srState "error", srError naming the parameter.
+ * The way back to Tykun Games (m1_contrat.md §4.3; G-HOME) rides in `preset` and `no-webgpu`, whose pages are served under
+ * /sandbox-reactions/v1/ as the site serves them (Playwright answers those paths from the server's root, and `/` itself with a
+ * stub): the address is read, never a page's load. `preset`: over the dropped star the bar's button (srHome) opens the dialog,
+ * «Cancel» (srStay) keeps the star, «Leave» (srLeave) lands on `/`; a second, empty world lands there with no dialog.
+ * `no-webgpu`: the page's plain link lands on `/`.
  * Ends in `=== GO ===` (exit 0) or `=== NO-GO: <reason> ===` (exit 1).
  */
 import { createRequire } from 'node:module';
@@ -34,7 +42,9 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
-const CASES = ['ready', 'no-webgpu', 'preset', 'calibration'];
+const CASES = ['ready', 'no-webgpu', 'preset', 'calibration', 'life-start'];
+const LIFE_S = 120; // G-LIFE's budget, from "ready" to the first light
+const SUB = '/sandbox-reactions/v1/'; // where the site serves a build of the game (G-HOME)
 
 const args = process.argv.slice(2);
 const flag = (name, dflt) => { const i = args.indexOf(name); return i >= 0 && args[i + 1] ? args[i + 1] : dflt; };
@@ -76,6 +86,39 @@ function noWebgpuTexts() {
   return { title: stringText('web.no_webgpu_title'), body: stringText('web.no_webgpu_body'), browsers: stringText('web.no_webgpu_browsers') };
 }
 
+// G-HOME: the server has the game at its root and no site, so the page is served under SUB from here, and `/` is a stub.
+async function serveAsTheSite(page) {
+  await page.route((u) => u.pathname.startsWith(SUB), async (route) => {
+    const u = new URL(route.request().url());
+    const answer = await route.fetch({ url: `${base}/${u.pathname.slice(SUB.length)}${u.search}` });
+    await route.fulfill({ response: answer });
+  });
+  await page.route((u) => u.href === `${base}/`, (route) => route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>the main page</title>' }));
+}
+async function landsHome(page, how) {
+  try {
+    await page.waitForURL((u) => u.href === `${base}/`, { timeout: timeoutMs, waitUntil: 'commit' });
+  } catch (e) {
+    throw new Error(`${how}: the address is ${page.url()}, not ${base}/`);
+  }
+  console.log(`SR-HOME ${how}: ${page.url()}`);
+}
+// A button on the canvas, where the app says it is drawn (m1_contrat.md §3.1): pressed and released a frame or more apart.
+async function pressDrawn(page, key) {
+  try {
+    await page.waitForFunction((k) => document.body.dataset[k], key, { timeout: timeoutMs, polling: 100 });
+  } catch (e) {
+    throw new Error(`the page never said where ${key} is (at ${page.url()})`);
+  }
+  await page.waitForTimeout(300); // a dialog's first frame only measures it
+  const [x, y, w, h] = (await page.evaluate((k) => document.body.dataset[k], key)).split(' ').map(Number);
+  await page.mouse.move(x + w / 2, y + h / 2);
+  await page.waitForTimeout(100);
+  await page.mouse.down();
+  await page.waitForTimeout(100);
+  await page.mouse.up();
+}
+
 const browser = await chromium.launch({ executablePath: chrome, headless: true, args: chromeArgs, chromiumSandbox: true });
 let verdict;
 try {
@@ -101,7 +144,9 @@ try {
   page.on('requestfailed', (r) => problems.push(`requestfailed: ${new URL(r.url()).pathname} ${r.failure()?.errorText ?? ''}`));
   page.on('response', (r) => { if (r.status() >= 400) problems.push(`HTTP ${r.status()}: ${new URL(r.url()).pathname}`); });
   const states = kase === 'no-webgpu' ? ['no-webgpu', 'ready', 'error'] : kase === 'calibration' ? ['error', 'ready', 'no-webgpu'] : ['ready', 'error', 'no-webgpu'];
-  const url = { ready: `${base}/`, preset: `${base}/?preset=sun&steps=200`, 'no-webgpu': `${base}/?no-webgpu=1`, calibration: `${base}/?calibration=stale` }[kase];
+  if (kase === 'preset' || kase === 'no-webgpu') await serveAsTheSite(page);
+  const url = { ready: `${base}/`, preset: `${base}${SUB}?preset=sun&steps=200`, 'no-webgpu': `${base}${SUB}?no-webgpu=1`, calibration: `${base}/?calibration=stale`,
+                'life-start': `${base}/?preset=sun&rung=0&slowdown=off` }[kase];
   const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: timeoutMs });
   if (!resp || !resp.ok()) throw new Error(`GET ${url} answered ${resp ? resp.status() : 'nothing'}`);
   const started = Date.now();
@@ -155,6 +200,43 @@ try {
       console.log(`NOTE the adapter reads as software or unknown (${named.trim()}): "ready" does not prove the GPU path`);
     }
     console.log(`${kase}: srState "ready" after ${took} s`);
+    if (kase === 'life-start') {
+      // G-LIFE (m1_contrat.md §3.1): the Sun-like preset at Max lights, and the page says so.
+      const read = () => page.evaluate(() => {
+        const d = document.body.dataset;
+        return { state: d.srState, step: d.srStep, time: d.srTime, fps: d.srFps, stage: d.srStage, ending: d.srEnding };
+      });
+      const said = (a) => `step=${a.step} time=${a.time} fps=${a.fps} stage=${a.stage} ending=${a.ending === '' ? '-' : a.ending}`;
+      const dropped = Date.now();
+      try {
+        await page.waitForFunction(() => document.body.dataset.srStage === 'main_sequence' || document.body.dataset.srState === 'error',
+                                   null, { timeout: LIFE_S * 1000, polling: 500 });
+      } catch (e) {
+        throw new Error(`srStage never read main_sequence in ${LIFE_S} s: ${said(await read())}`);
+      }
+      const first = await read();
+      console.log(`SR-LIFE ${((Date.now() - dropped) / 1000).toFixed(1)} s after "ready": ${said(first)}`);
+      await page.waitForTimeout(5000);
+      const second = await read();
+      console.log(`SR-LIFE 5 s on: ${said(second)}`);
+      const bad = [];
+      if (second.state !== 'ready') bad.push(`srState "${second.state}", not "ready"`);
+      if (first.stage !== 'main_sequence') bad.push(`srStage "${first.stage}", not main_sequence`);
+      if (![first.step, second.step].every((v) => /^\d+$/.test(v ?? ''))) bad.push(`srStep "${first.step}" then "${second.step}": not whole numbers`);
+      else if (Number(second.step) <= Number(first.step)) bad.push(`srStep did not rise in 5 s (${first.step}, then ${second.step})`);
+      if (!/^\d+\.\d{3}$/.test(second.time ?? '')) bad.push(`srTime "${second.time}" is not a time with 3 decimals`);
+      if (!/^\d+$/.test(second.fps ?? '')) bad.push(`srFps "${second.fps}" is not a whole number`);
+      if (second.ending !== '') bad.push(`srEnding "${second.ending}" on the main sequence, not empty`);
+      if (bad.length) throw new Error(bad.join('; '));
+      // §3.2: any other value of the parameter is an error that names it. The star's page goes first: one device at a time.
+      await page.close();
+      const other = await browser.newPage();
+      await other.goto(`${base}/?slowdown=on`, { waitUntil: 'domcontentloaded', timeout: timeoutMs });
+      await other.waitForFunction(() => ['error', 'ready'].includes(document.body.dataset.srState), null, { timeout: timeoutMs, polling: 100 });
+      const got = await other.evaluate(() => ({ state: document.body.dataset.srState, error: document.body.dataset.srError ?? '' }));
+      console.log(`slowdown=on: srState "${got.state}"; srError ${JSON.stringify(got.error)}`);
+      if (got.state !== 'error' || !got.error.includes('slowdown=on')) throw new Error(`?slowdown=on is not an error naming the parameter: srState "${got.state}", srError ${JSON.stringify(got.error)}`);
+    }
     if (kase === 'preset') {
       // The 200 steps run after "ready": read the canvas's own image (toDataURL, decoded in the page) at the world's centre
       // until a pixel there is drawn off bg.space, up to the case's timeout. The world's corners must read bg.space exactly:
@@ -197,6 +279,28 @@ try {
       console.log(`SR-PIXELS world ${px.world} (CSS px), canvas image ${px.image}: ${px.drawn} of the 100x100 at the world's centre (${px.cx}, ${px.cy}) drawn off bg.space #05070D (more than 2 levels); world corners ${px.corners} (${px.cornersBg}/2 bg.space, ±1)`);
       if (px.cornersBg !== 2) throw new Error(`the world's corners read ${px.corners}, not bg.space: the canvas's image is not the app's frame`);
       if (px.drawn === 0) throw new Error('no pixel of the 100 x 100 at the world\'s centre is drawn off bg.space: the preset\'s star is not on the canvas');
+      // G-HOME: over the star the button asks; Cancel keeps it; «Leave» lands on `/`.
+      await pressDrawn(page, 'srHome');
+      await pressDrawn(page, 'srStay');
+      await page.waitForFunction(() => !document.body.dataset.srStay, null, { timeout: timeoutMs, polling: 100 });
+      await page.waitForTimeout(500);
+      const kept = await sample();
+      if (page.url() !== url || kept.error || kept.drawn === 0) {
+        throw new Error(`Cancel did not keep the star: at ${page.url()}, ${kept.error ?? `${kept.drawn} pixels drawn at the world's centre`}`);
+      }
+      console.log(`SR-HOME Cancel: still at ${page.url()}, the star drawn (${kept.drawn} pixels)`);
+      await pressDrawn(page, 'srHome');
+      await pressDrawn(page, 'srLeave');
+      await landsHome(page, '«Leave» over a star');
+      // An empty world holds nothing to lose: the button leaves at once.
+      await page.close();
+      const empty = await browser.newPage();
+      await serveAsTheSite(empty);
+      await empty.goto(`${base}${SUB}`, { waitUntil: 'domcontentloaded', timeout: timeoutMs });
+      await empty.waitForFunction(() => ['ready', 'error'].includes(document.body.dataset.srState), null, { timeout: timeoutMs, polling: 100 });
+      await empty.waitForTimeout(1000); // some frames read back: the world is known empty, not merely unread
+      await pressDrawn(empty, 'srHome');
+      await landsHome(empty, 'an empty world, no dialog');
     }
   } else {
     if (state !== 'no-webgpu') throw new Error(`srState "${state}", not "no-webgpu"`);
@@ -217,6 +321,10 @@ try {
     if (loaded.length) bad.push(`the wasm side was fetched: ${loaded.join(', ')}`);
     if (bad.length) throw new Error(bad.join('; '));
     console.log(`no-webgpu: srState "no-webgpu" after ${took} s, the three web.no_webgpu_* texts exact, no wasm fetched`);
+    const link = await page.evaluate(() => document.getElementById('sr-home')?.textContent ?? null);
+    if (link !== stringText('web.all_games')) throw new Error(`the page's way back reads ${JSON.stringify(link)}, not web.all_games`);
+    await page.click('#sr-home', { timeout: timeoutMs });
+    await landsHome(page, 'the link without WebGPU');
   }
   verdict = null;
 } catch (e) {

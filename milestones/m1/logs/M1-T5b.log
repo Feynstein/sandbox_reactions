@@ -1,0 +1,115 @@
+--- synthetic page: ending
+web life sun: /usr/bin/google-chrome (159.0.8154.58) on linux, flags --headless=new --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu, http://127.0.0.1:38757/ending/?preset=sun&rung=0&slowdown=off
+page: console.error: Failed to load resource: the server responded with a status of 404 (File not found)
+SR-CHROME-ADAPTER none
+visible yes
+life 5.4 step=50 time=0.000 fps=60 stage= ending=- visible=yes
+life 7.5 step=70 time=0.000 fps=60 stage=white_dwarf ending=white_dwarf visible=yes
+ending white_dwarf after 7 s
+=== GO ===
+exit 0
+--- synthetic page: error
+web life sun: /usr/bin/google-chrome (159.0.8154.58) on linux, flags --headless=new --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu, http://127.0.0.1:38757/error/?preset=sun&rung=0&slowdown=off
+page: console.error: Failed to load resource: the server responded with a status of 404 (File not found)
+SR-CHROME-ADAPTER none
+visible yes
+life 3.4 step=30 time=0.000 fps=60 stage= ending=- visible=yes
+=== NO-GO: a fake fatal error ===
+exit 1
+--- synthetic page: limit
+web life sun: /usr/bin/google-chrome (159.0.8154.58) on linux, flags --headless=new --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu, http://127.0.0.1:38757/limit/?preset=sun&rung=0&slowdown=off
+page: console.error: Failed to load resource: the server responded with a status of 404 (File not found)
+SR-CHROME-ADAPTER none
+visible yes
+life 5.4 step=50 time=0.000 fps=60 stage= ending=- visible=yes
+life 10.5 step=100 time=0.000 fps=60 stage= ending=- visible=yes
+life 12.5 step=120 time=0.000 fps=60 stage= ending=- visible=yes
+=== NO-GO: no ending in 0.2 min ===
+exit 1
+--- synthetic page: stand
+web life sun: /usr/bin/google-chrome (159.0.8154.58) on linux, flags --headless=new --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu, http://127.0.0.1:38757/stand/?preset=sun&rung=0&slowdown=off
+page: console.error: Failed to load resource: the server responded with a status of 404 (File not found)
+SR-CHROME-ADAPTER none
+visible yes
+life 5.4 step=0 time=0.000 fps=60 stage= ending=- visible=yes
+life 10.4 step=0 time=0.000 fps=60 stage= ending=- visible=yes
+life 15.4 step=0 time=0.000 fps=60 stage= ending=- visible=yes
+life 20.5 step=0 time=0.000 fps=60 stage= ending=- visible=yes
+life 25.5 step=0 time=0.000 fps=60 stage= ending=- visible=yes
+life 30.0 step=0 time=0.000 fps=60 stage= ending=- visible=yes
+life 35.0 step=0 time=0.000 fps=60 stage= ending=- visible=yes
+life 40.1 step=0 time=0.000 fps=60 stage= ending=- visible=yes
+life 45.1 step=0 time=0.000 fps=60 stage= ending=- visible=yes
+life 50.1 step=0 time=0.000 fps=60 stage= ending=- visible=yes
+life 55.1 step=0 time=0.000 fps=60 stage= ending=- visible=yes
+life 60.2 step=0 time=0.000 fps=60 stage= ending=- visible=yes
+=== NO-GO: the step stands at 0 ===
+exit 1
+--- Verify 1
+services: 0, ready: 0
+=== NO-GO: no --task: start and smoke write a log named by the task, so there is no shared one (`--task <ID>`, or $PB_TASK) ===
+life exit 1
+web: nothing recorded
+services: 1, stopped: 1
+=== GO ===
+web: ready on port 47840, 0.0s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-T5b.launch.web.log)
+services: 1, ready: 1
+=== GO ===
+web life giant: /usr/bin/google-chrome (159.0.8154.58) on linux, flags --headless=new --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu, http://127.0.0.1:47840/?preset=giant&rung=0&slowdown=off
+page: console.error: Failed to load resource: the server responded with a status of 404 (File not found)
+SR-ADAPTER  (BrowserWebGpu, Other, driver )
+SR-CHROME-ADAPTER vendor=nvidia architecture=turing device= description= fallback=false
+visible yes
+life 5.1 step=108 time=0.692 fps=61 stage=protostar ending=- visible=yes
+life 10.1 step=211 time=1.196 fps=61 stage=protostar ending=- visible=yes
+life 15.1 step=302 time=1.594 fps=60 stage=protostar ending=- visible=yes
+life 20.2 step=395 time=2.025 fps=61 stage=protostar ending=- visible=yes
+life 25.2 step=469 time=2.373 fps=60 stage=protostar ending=- visible=yes
+life 30.2 step=559 time=2.788 fps=61 stage=protostar ending=- visible=yes
+life 35.2 step=645 time=3.219 fps=61 stage=protostar ending=- visible=yes
+life 40.3 step=730 time=3.645 fps=61 stage=main_sequence ending=- visible=yes
+life 45.3 step=809 time=4.045 fps=61 stage=main_sequence ending=- visible=yes
+life 50.3 step=884 time=4.425 fps=61 stage=main_sequence ending=- visible=yes
+life 55.3 step=958 time=4.792 fps=61 stage=main_sequence ending=- visible=yes
+life 60.4 step=1031 time=5.179 fps=61 stage=main_sequence ending=- visible=yes
+life 65.4 step=1104 time=5.566 fps=61 stage=main_sequence ending=- visible=yes
+life 70.5 step=1169 time=5.905 fps=60 stage=he_core ending=- visible=yes
+life 75.5 step=1231 time=6.216 fps=61 stage=he_core ending=- visible=yes
+life 80.0 step=1296 time=6.520 fps=61 stage=he_core ending=- visible=yes
+life 85.0 step=1359 time=6.808 fps=60 stage=he_core ending=- visible=yes
+life 90.1 step=1420 time=7.095 fps=60 stage=he_core ending=- visible=yes
+life 95.1 step=1481 time=7.372 fps=61 stage=he_core ending=- visible=yes
+life 100.1 step=1541 time=7.636 fps=60 stage=he_core ending=- visible=yes
+life 105.2 step=1596 time=7.897 fps=61 stage=he_core ending=- visible=yes
+life 110.3 step=1652 time=8.155 fps=61 stage=he_core ending=- visible=yes
+life 115.3 step=1704 time=8.411 fps=60 stage=he_core ending=- visible=yes
+life 120.3 step=1753 time=8.649 fps=61 stage=he_core ending=- visible=yes
+life 125.4 step=1803 time=8.900 fps=61 stage=he_core ending=- visible=yes
+life 130.4 step=1853 time=9.159 fps=59 stage=he_core ending=- visible=yes
+life 135.5 step=1893 time=9.370 fps=57 stage=he_core ending=- visible=yes
+life 140.0 step=1925 time=9.540 fps=59 stage=he_core ending=- visible=yes
+life 145.1 step=1966 time=9.761 fps=60 stage=he_core ending=- visible=yes
+life 150.1 step=2011 time=10.006 fps=61 stage=he_core ending=- visible=yes
+life 155.2 step=2056 time=10.254 fps=60 stage=he_core ending=- visible=yes
+life 160.2 step=2098 time=10.487 fps=58 stage=he_core ending=- visible=yes
+life 165.3 step=2140 time=10.722 fps=61 stage=he_core ending=- visible=yes
+life 170.3 step=2185 time=10.976 fps=61 stage=he_core ending=- visible=yes
+life 175.3 step=2231 time=11.238 fps=60 stage=he_core ending=- visible=yes
+life 180.4 step=2269 time=11.456 fps=60 stage=he_core ending=- visible=yes
+=== NO-GO: no ending in 3 min ===
+life exit 1
+web: pid 2097876 stopped
+services: 1, stopped: 1
+=== GO ===
+36
+progress: still running web[life-start] +2 · elapsed 30 s · ETA ~24 s — thin basis: as long again as the time so far for the 2 unit(s) running past their estimate
+progress: still running web[life-start] +2 · elapsed 1 min · ETA ~57 s — thin basis: as long again as the time so far for the 3 unit(s) running past their estimate
+progress: scope web GO 1 min wall · 1/1 scopes · elapsed 1 min · ETA ~0.00 s — basis: nothing to run on laserax-ai
+web       7/0/0         4 min  GO
+logs: milestones/m1/logs/M1-T5b.<scope>.log · record: loop_times.jsonl · tree e2a000209bc8+6697bbd5b3b7
+anchor: 1 path×scope entries moved by this run
+anchor: 502 paths checked · 20341 skipped (4 classes) · 2 never checked · 68 stale · 0 unclassified · 0 owed · 572 covered of 20913 visible
+uncommitted: 70 path(s) not committed (21 changed, 49 untracked)
+left to the V: plan_lint (1 path(s) the task moved reach it - not run by this claim; the phase-closing V's complete loop runs it)
+verify: 7 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 10 arms owed · 0 NOT RUN · 0 not impacted · 1 min + loop 1.51 s · mode claim · jobs 8 · box laserax-ai · python 3.12.3 · load 17.11->11.03 · base: M1-T5b's start 2026-12-22T20:33:13-05:00
+=== GO ===

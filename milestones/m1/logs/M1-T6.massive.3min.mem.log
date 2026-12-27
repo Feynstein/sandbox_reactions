@@ -1,0 +1,18 @@
+mem t=0 before-chrome RTX_5090_mib=5 Quadro_RTX_4000_mib=235 
+mem t=10 procs=12 rss_mib=1789 pss_mib=892 pss_unread=0 RTX_5090_mib=21 Quadro_RTX_4000_mib=832 
+mem t=21 procs=12 rss_mib=1804 pss_mib=904 pss_unread=0 RTX_5090_mib=21 Quadro_RTX_4000_mib=832 
+mem t=31 procs=12 rss_mib=1790 pss_mib=886 pss_unread=0 RTX_5090_mib=21 Quadro_RTX_4000_mib=832 
+mem t=41 procs=12 rss_mib=1801 pss_mib=798 pss_unread=0 RTX_5090_mib=21 Quadro_RTX_4000_mib=832 
+mem t=51 procs=12 rss_mib=1812 pss_mib=807 pss_unread=0 RTX_5090_mib=21 Quadro_RTX_4000_mib=832 
+mem t=62 procs=12 rss_mib=1843 pss_mib=827 pss_unread=0 RTX_5090_mib=21 Quadro_RTX_4000_mib=840 
+mem t=72 procs=12 rss_mib=1854 pss_mib=834 pss_unread=0 RTX_5090_mib=21 Quadro_RTX_4000_mib=840 
+mem t=82 procs=12 rss_mib=1868 pss_mib=846 pss_unread=0 RTX_5090_mib=21 Quadro_RTX_4000_mib=844 
+mem t=93 procs=12 rss_mib=1886 pss_mib=860 pss_unread=0 RTX_5090_mib=21 Quadro_RTX_4000_mib=844 
+mem t=103 procs=12 rss_mib=1899 pss_mib=871 pss_unread=0 RTX_5090_mib=21 Quadro_RTX_4000_mib=848 
+mem t=113 procs=12 rss_mib=1921 pss_mib=887 pss_unread=0 RTX_5090_mib=21 Quadro_RTX_4000_mib=848 
+mem t=124 procs=12 rss_mib=1934 pss_mib=992 pss_unread=0 RTX_5090_mib=21 Quadro_RTX_4000_mib=848 
+mem t=134 procs=12 rss_mib=1931 pss_mib=986 pss_unread=0 RTX_5090_mib=21 Quadro_RTX_4000_mib=848 
+mem t=144 procs=12 rss_mib=1938 pss_mib=991 pss_unread=0 RTX_5090_mib=21 Quadro_RTX_4000_mib=848 
+mem t=154 procs=12 rss_mib=1944 pss_mib=995 pss_unread=0 RTX_5090_mib=21 Quadro_RTX_4000_mib=848 
+mem t=165 procs=12 rss_mib=1952 pss_mib=1000 pss_unread=0 RTX_5090_mib=21 Quadro_RTX_4000_mib=848 
+mem t=175 procs=12 rss_mib=1959 pss_mib=1005 pss_unread=0 RTX_5090_mib=21 Quadro_RTX_4000_mib=848 

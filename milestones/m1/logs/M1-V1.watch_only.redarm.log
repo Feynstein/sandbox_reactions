@@ -1,0 +1,13 @@
+==== 2026-12-25T16:05:31-05:00 landing: 2 function plant(s) read from this run's own landing on the same tree, not landed again
+==== 2026-12-25T16:05:32-05:00 watch_only · clean · a fresh scratch copy of the tree
+== 2026-12-25T16:05:33-05:00 watch_only · task M1-V1 · box laserax-ai :: {python} tests/watch/check.py
+-- watch_only · exit=1 · 0.11 s
+files scanned: 27 in crates/sr-engine/src/step, crates/sr-engine/shaders; words forbidden: 17 (3 labels + 13 calibration keys + `calibration`); exempt: `m_tov_sb` (§0.5 [M0-D90])
+crates/sr-engine/shaders/floors.wgsl:25: names `m_ch_sb`
+crates/sr-engine/shaders/floors.wgsl:76: names `m_ch_sb`
+crates/sr-engine/shaders/floors.wgsl:102: names `m_ch_sb`
+crates/sr-engine/src/step/mod.rs:58: names `m_ch_sb`
+crates/sr-engine/src/step/mod.rs:926: names `m_ch_sb`
+crates/sr-engine/src/step/mod.rs:951: names `m_ch_sb`
+=== NO-GO: 6 name(s) a label or a calibration value in the step code ===
+

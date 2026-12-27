@@ -1,0 +1,127 @@
+[
+ {
+  "id": "base",
+  "caption": "Sun-like at about step 5,000, paused",
+  "actions": [
+   {
+    "slowdown": false
+   },
+   {
+    "pause": true
+   },
+   {
+    "preset": "sun"
+   },
+   {
+    "steps": 5000
+   },
+   {
+    "select": [
+     400,
+     400
+    ]
+   }
+  ],
+  "frames": 40
+ },
+ {
+  "id": "s30",
+  "caption": "30 steps later",
+  "actions": [
+   {
+    "steps": 30
+   }
+  ],
+  "frames": 6
+ },
+ {
+  "id": "s60",
+  "caption": "60 steps later",
+  "actions": [
+   {
+    "steps": 30
+   }
+  ],
+  "frames": 6
+ },
+ {
+  "id": "s90",
+  "caption": "90 steps later",
+  "actions": [
+   {
+    "steps": 30
+   }
+  ],
+  "frames": 6
+ },
+ {
+  "id": "s120",
+  "caption": "120 steps later",
+  "actions": [
+   {
+    "steps": 30
+   }
+  ],
+  "frames": 6
+ },
+ {
+  "id": "s150",
+  "caption": "150 steps later",
+  "actions": [
+   {
+    "steps": 30
+   }
+  ],
+  "frames": 6
+ },
+ {
+  "id": "s180",
+  "caption": "180 steps later",
+  "actions": [
+   {
+    "steps": 30
+   }
+  ],
+  "frames": 6
+ },
+ {
+  "id": "s210",
+  "caption": "210 steps later",
+  "actions": [
+   {
+    "steps": 30
+   }
+  ],
+  "frames": 6
+ },
+ {
+  "id": "s240",
+  "caption": "240 steps later",
+  "actions": [
+   {
+    "steps": 30
+   }
+  ],
+  "frames": 6
+ },
+ {
+  "id": "s270",
+  "caption": "270 steps later",
+  "actions": [
+   {
+    "steps": 30
+   }
+  ],
+  "frames": 6
+ },
+ {
+  "id": "s300",
+  "caption": "300 steps later",
+  "actions": [
+   {
+    "steps": 30
+   }
+  ],
+  "frames": 6
+ }
+]

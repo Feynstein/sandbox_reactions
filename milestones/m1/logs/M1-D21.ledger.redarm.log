@@ -1,0 +1,345 @@
+==== 2026-12-25T10:44:20-05:00 ledger · clean: proven by M1-D21 2026-12-25T10:39:00-05:00 (fingerprint f4703e479668) · 143 keyed file(s) compared in each arm's copy, no clean copy run · no copy record
+==== 2026-12-25T10:40:29-05:00 ledger · plant ledger-no-escaped · a fresh scratch copy of the tree
+planted ledger-no-escaped: tests/plants/ledger-no-escaped.patch -> crates/sr-engine/src/ledger.rs
+== 2026-12-25T10:40:49-05:00 ledger · task M1-D21 · box laserax-ai :: bash tests/gpu.sh ledger physics
+-- ledger · exit=101 · 102.37 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-9ium3zbr/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-9ium3zbr/arm1/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 34.53s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 9 tests
+test ledger::a_hot_compact_remnant_radiating_into_vacuum_keeps_the_energy_invariant_within_g_cons ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1000 sim_time=8.147025 until=none
+remnant: steps 1..1000, sim time 8.130, R₉₀ 2.834, M 1497.6, τ_dyn 0.1233, |W|₀ 2.3293e5; Δinvariant 1.1199e0 → 7.290e-8 |W| per τ_dyn (bound 1e-3); radiated 2.1723e5, floor_added -9.4689e0, escaped 2.1089e2, ΔW -4.9470e5
+ok
+test ledger::a_snapshot_from_before_the_hold_restores_with_the_held_terms_zero ... ok
+test ledger::bounce_500_steps_the_mass_and_the_momentum_hold ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=3.653458 until=none
+bounce: steps 1..500, mass drift 9.577e-9, momentum drift 6.662e-9 of Σm|u| = 3.541e3, energy drift 4.994e-6 (reported), escaped 0, taken back 3.845e-3 (reported)
+ok
+test ledger::gas_driven_against_a_held_block_books_held_and_the_momentum_holds ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=5.277374 until=none
+SR-LEDGER-HELD wall: held (7.5422e2, 8.5651e-2) = 3.031e-1 of Σm|u| 2.4884e3, escaped [-45.84968088453706,2.097194066158433]; vacuum_reset 2.121e-2 × u_max 22.515 → bound 1.929e-4; mass drift 1.105e-3, momentum drift 4.306e-9 of Σm|u|
+
+thread 'ledger::gas_driven_against_a_held_block_books_held_and_the_momentum_holds' (2724373) panicked at crates/sr-engine/tests/gpu/ledger.rs:618:5:
+mass invariant drift 1.105e-3
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test ledger::leave_500_steps_collapsing_with_mass_leaving_the_mass_holds_and_the_escaped_term_is_in_it ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=3.674840 until=none
+leave: escaped mass 8.761472e0 of 1.008737e3 (8.686e-3), momentum escaped Array [Number(146.01377105212154), Number(-0.000010627159196339303)], mass drift 8.686e-3, momentum drift 3.371e-9 of Σm|u| = 3.553e3, energy drift 4.810e-6 (reported), escaped energy 1.073601e2, taken back 6.087414e-3 = 1.713e-6 of Σm|u| (band 1e-4)
+
+thread 'ledger::leave_500_steps_collapsing_with_mass_leaving_the_mass_holds_and_the_escaped_term_is_in_it' (2731897) panicked at crates/sr-engine/tests/gpu/ledger.rs:304:5:
+mass invariant drift 8.686e-3 (escaped 8.761471808536552)
+FAILED
+test ledger::leave_500_steps_without_gravity_the_momentum_holds_to_what_a_vacuum_reset_removes ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=15.924653 until=none
+leave without gravity: escaped mass 2.856273e2 of 7.315419e2, escaped x momentum 1.303303e3, vacuum_reset 1.963e-2 × u_max 7.003 → bound 8.810e-5; mass drift 3.904e-1, momentum drift 7.348e-8 of Σm|u| = 1.578e3
+
+thread 'ledger::leave_500_steps_without_gravity_the_momentum_holds_to_what_a_vacuum_reset_removes' (2736070) panicked at crates/sr-engine/tests/gpu/ledger.rs:338:5:
+mass invariant drift 3.904e-1
+FAILED
+test ledger::the_booked_read_back_equals_the_whole_read_backs_totals_bit_for_bit ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test ledger::the_held_disk_writes_the_ledgers_held_into_summary_json ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1000 sim_time=8.487118 until=none
+SR-LEDGER-HELD disk M 900: steps 1..1000, held (4.1895e-3, 6.9480e-3) = 2.599e-4 of Σm|u| 3.1220e1; grid (-3.3557e-3, -7.3473e-3); invariant drift 2.964e-5 of Σm|u| with held (band 1e-3), 2.587e-4 without; snapshot's held (0.0000e0, 0.0000e0) + spared (4.1895e-3, 6.9480e-3)
+ok
+test ledger::the_terms_and_the_invariants_on_a_hand_made_summary ... 
+thread 'ledger::the_terms_and_the_invariants_on_a_hand_made_summary' (2745087) panicked at crates/sr-engine/tests/gpu/ledger.rs:477:5:
+assertion `left == right` failed
+  left: 118.00004032
+ right: 122.00004031999998
+FAILED
+
+failures:
+
+failures:
+    ledger::gas_driven_against_a_held_block_books_held_and_the_momentum_holds
+    ledger::leave_500_steps_collapsing_with_mass_leaving_the_mass_holds_and_the_escaped_term_is_in_it
+    ledger::leave_500_steps_without_gravity_the_momentum_holds_to_what_a_vacuum_reset_removes
+    ledger::the_terms_and_the_invariants_on_a_hand_made_summary
+
+test result: FAILED. 5 passed; 4 failed; 0 ignored; 0 measured; 613 filtered out; finished in 67.32s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-25T10:40:29-05:00 ledger · plant ledger-cell-grav-work · a fresh scratch copy of the tree
+planted ledger-cell-grav-work: tests/plants/ledger-cell-grav-work.patch -> crates/sr-engine/shaders/hydro.wgsl
+== 2026-12-25T10:40:50-05:00 ledger · task M1-D21 · box laserax-ai :: bash tests/gpu.sh ledger physics
+-- ledger · exit=101 · 94.68 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-9ium3zbr/arm2/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-9ium3zbr/arm2/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 32.40s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 9 tests
+test ledger::a_hot_compact_remnant_radiating_into_vacuum_keeps_the_energy_invariant_within_g_cons ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1000 sim_time=8.536932 until=none
+remnant: steps 1..1000, sim time 8.520, R₉₀ 4.276, M 1494.8, τ_dyn 0.2287, |W|₀ 2.3293e5; Δinvariant 6.4445e5 → 7.426e-2 |W| per τ_dyn (bound 1e-3); radiated 7.3857e5, floor_added -1.1331e1, escaped 5.3380e2, ΔW -2.4074e5
+
+thread 'ledger::a_hot_compact_remnant_radiating_into_vacuum_keeps_the_energy_invariant_within_g_cons' (2726235) panicked at crates/sr-engine/tests/gpu/ledger.rs:388:5:
+energy invariant drift 7.426e-2 |W| per τ_dyn (Δ 6.4445e5, |W|₀ 2.3293e5, τ_dyn 0.2287)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test ledger::a_snapshot_from_before_the_hold_restores_with_the_held_terms_zero ... ok
+test ledger::bounce_500_steps_the_mass_and_the_momentum_hold ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=3.638024 until=none
+bounce: steps 1..500, mass drift 1.192e-8, momentum drift 7.584e-10 of Σm|u| = 5.155e3, energy drift 1.519e-1 (reported), escaped 0, taken back 4.075e-3 (reported)
+ok
+test ledger::gas_driven_against_a_held_block_books_held_and_the_momentum_holds ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=5.277374 until=none
+SR-LEDGER-HELD wall: held (7.5422e2, 8.5651e-2) = 3.031e-1 of Σm|u| 2.4884e3, escaped [-45.84968088453706,2.097194066158433]; vacuum_reset 2.121e-2 × u_max 22.515 → bound 1.929e-4; mass drift 5.955e-11, momentum drift 4.306e-9 of Σm|u|
+ok
+test ledger::leave_500_steps_collapsing_with_mass_leaving_the_mass_holds_and_the_escaped_term_is_in_it ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=3.679055 until=none
+leave: escaped mass 5.152991e1 of 1.017499e3 (5.064e-2), momentum escaped Array [Number(602.7854706987206), Number(0.0002066870542891527)], mass drift 3.863e-8, momentum drift 1.550e-8 of Σm|u| = 5.128e3, energy drift 1.327e-1 (reported), escaped energy -1.429467e3, taken back 6.866897e-3 = 1.339e-6 of Σm|u| (band 1e-4)
+ok
+test ledger::leave_500_steps_without_gravity_the_momentum_holds_to_what_a_vacuum_reset_removes ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=15.924653 until=none
+leave without gravity: escaped mass 2.856273e2 of 1.017169e3, escaped x momentum 1.303303e3, vacuum_reset 1.963e-2 × u_max 7.003 → bound 8.810e-5; mass drift 1.031e-8, momentum drift 7.348e-8 of Σm|u| = 1.578e3
+ok
+test ledger::the_booked_read_back_equals_the_whole_read_backs_totals_bit_for_bit ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test ledger::the_held_disk_writes_the_ledgers_held_into_summary_json ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1000 sim_time=8.487118 until=none
+SR-LEDGER-HELD disk M 900: steps 1..1000, held (-8.1301e-5, 2.0266e-5) = 3.302e-6 of Σm|u| 2.5374e1; grid (-6.1877e-6, 2.4097e-5); invariant drift 3.837e-6 of Σm|u| with held (band 1e-3), 9.675e-7 without; snapshot's held (0.0000e0, 0.0000e0) + spared (-8.1301e-5, 2.0266e-5)
+ok
+test ledger::the_terms_and_the_invariants_on_a_hand_made_summary ... ok
+
+failures:
+
+failures:
+    ledger::a_hot_compact_remnant_radiating_into_vacuum_keeps_the_energy_invariant_within_g_cons
+
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 613 filtered out; finished in 27.46s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-25T10:40:29-05:00 ledger · plant ledger-no-held · a fresh scratch copy of the tree
+planted ledger-no-held: tests/plants/ledger-no-held.patch -> crates/sr-engine/src/ledger.rs
+== 2026-12-25T10:40:50-05:00 ledger · task M1-D21 · box laserax-ai :: bash tests/gpu.sh ledger physics
+-- ledger · exit=101 · 116.93 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-9ium3zbr/arm4/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-9ium3zbr/arm4/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 31.39s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 9 tests
+test ledger::a_hot_compact_remnant_radiating_into_vacuum_keeps_the_energy_invariant_within_g_cons ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1000 sim_time=8.147025 until=none
+remnant: steps 1..1000, sim time 8.130, R₉₀ 2.834, M 1497.6, τ_dyn 0.1233, |W|₀ 2.3293e5; Δinvariant 1.1199e0 → 7.290e-8 |W| per τ_dyn (bound 1e-3); radiated 2.1723e5, floor_added -9.4689e0, escaped 2.1089e2, ΔW -4.9470e5
+ok
+test ledger::a_snapshot_from_before_the_hold_restores_with_the_held_terms_zero ... 
+thread 'ledger::a_snapshot_from_before_the_hold_restores_with_the_held_terms_zero' (2751399) panicked at crates/sr-engine/tests/gpu/ledger.rs:647:5:
+assertion `left == right` failed
+  left: [4.625, -8.25]
+ right: [5.625, -6.75]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test ledger::bounce_500_steps_the_mass_and_the_momentum_hold ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=3.653458 until=none
+bounce: steps 1..500, mass drift 9.577e-9, momentum drift 6.662e-9 of Σm|u| = 3.541e3, energy drift 4.994e-6 (reported), escaped 0, taken back 3.845e-3 (reported)
+ok
+test ledger::gas_driven_against_a_held_block_books_held_and_the_momentum_holds ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=5.277374 until=none
+SR-LEDGER-HELD wall: held (7.5422e2, 8.5651e-2) = 3.031e-1 of Σm|u| 2.4884e3, escaped [-45.84968088453706,2.097194066158433]; vacuum_reset 2.121e-2 × u_max 22.515 → bound 1.929e-4; mass drift 5.955e-11, momentum drift 3.031e-1 of Σm|u|
+
+thread 'ledger::gas_driven_against_a_held_block_books_held_and_the_momentum_holds' (2751697) panicked at crates/sr-engine/tests/gpu/ledger.rs:619:5:
+momentum drift 3.031e-1 of Σm|u| against 1.929e-4
+FAILED
+test ledger::leave_500_steps_collapsing_with_mass_leaving_the_mass_holds_and_the_escaped_term_is_in_it ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=3.674840 until=none
+leave: escaped mass 8.761472e0 of 1.017499e3 (8.611e-3), momentum escaped Array [Number(146.01377105212154), Number(-0.000010627159196339303)], mass drift 2.700e-8, momentum drift 3.371e-9 of Σm|u| = 3.553e3, energy drift 4.810e-6 (reported), escaped energy 1.073601e2, taken back 6.087414e-3 = 1.713e-6 of Σm|u| (band 1e-4)
+ok
+test ledger::leave_500_steps_without_gravity_the_momentum_holds_to_what_a_vacuum_reset_removes ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=15.924653 until=none
+leave without gravity: escaped mass 2.856273e2 of 1.017169e3, escaped x momentum 1.303303e3, vacuum_reset 1.963e-2 × u_max 7.003 → bound 8.810e-5; mass drift 1.031e-8, momentum drift 7.348e-8 of Σm|u| = 1.578e3
+ok
+test ledger::the_booked_read_back_equals_the_whole_read_backs_totals_bit_for_bit ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test ledger::the_held_disk_writes_the_ledgers_held_into_summary_json ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1000 sim_time=8.487118 until=none
+SR-LEDGER-HELD disk M 900: steps 1..1000, held (4.1895e-3, 6.9480e-3) = 2.599e-4 of Σm|u| 3.1220e1; grid (-3.3557e-3, -7.3473e-3); invariant drift 2.587e-4 of Σm|u| with held (band 1e-3), 5.178e-4 without; snapshot's held (0.0000e0, 0.0000e0) + spared (4.1895e-3, 6.9480e-3)
+
+thread 'ledger::the_held_disk_writes_the_ledgers_held_into_summary_json' (2752660) panicked at crates/sr-engine/tests/gpu/ledger.rs:566:9:
+assertion `left == right` failed: the invariant, axis 0: grid + sinks + escaped + held
+  left: -0.003355741411708024
+ right: 0.000833749860264632
+FAILED
+test ledger::the_terms_and_the_invariants_on_a_hand_made_summary ... ok
+
+failures:
+
+failures:
+    ledger::a_snapshot_from_before_the_hold_restores_with_the_held_terms_zero
+    ledger::gas_driven_against_a_held_block_books_held_and_the_momentum_holds
+    ledger::the_held_disk_writes_the_ledgers_held_into_summary_json
+
+test result: FAILED. 6 passed; 3 failed; 0 ignored; 0 measured; 613 filtered out; finished in 18.97s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-25T10:40:29-05:00 ledger · plant held-core-gpu-whole-g · a fresh scratch copy of the tree
+planted held-core-gpu-whole-g: tests/plants/held-core-gpu-whole-g.patch -> crates/sr-engine/shaders/hydro.wgsl
+== 2026-12-25T10:40:50-05:00 ledger · task M1-D21 · box laserax-ai :: bash tests/gpu.sh ledger physics
+-- ledger · exit=101 · 143.46 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-9ium3zbr/arm5/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-9ium3zbr/arm5/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 29.48s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 9 tests
+test ledger::a_hot_compact_remnant_radiating_into_vacuum_keeps_the_energy_invariant_within_g_cons ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1000 sim_time=8.147025 until=none
+remnant: steps 1..1000, sim time 8.130, R₉₀ 2.834, M 1497.6, τ_dyn 0.1233, |W|₀ 2.3293e5; Δinvariant 1.1199e0 → 7.290e-8 |W| per τ_dyn (bound 1e-3); radiated 2.1723e5, floor_added -9.4689e0, escaped 2.1089e2, ΔW -4.9470e5
+ok
+test ledger::a_snapshot_from_before_the_hold_restores_with_the_held_terms_zero ... ok
+test ledger::bounce_500_steps_the_mass_and_the_momentum_hold ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=3.653458 until=none
+bounce: steps 1..500, mass drift 9.577e-9, momentum drift 6.662e-9 of Σm|u| = 3.541e3, energy drift 4.994e-6 (reported), escaped 0, taken back 3.845e-3 (reported)
+ok
+test ledger::gas_driven_against_a_held_block_books_held_and_the_momentum_holds ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=5.277374 until=none
+SR-LEDGER-HELD wall: held (7.5422e2, 8.5651e-2) = 3.031e-1 of Σm|u| 2.4884e3, escaped [-45.84968088453706,2.097194066158433]; vacuum_reset 2.121e-2 × u_max 22.515 → bound 1.929e-4; mass drift 5.955e-11, momentum drift 4.306e-9 of Σm|u|
+ok
+test ledger::leave_500_steps_collapsing_with_mass_leaving_the_mass_holds_and_the_escaped_term_is_in_it ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=3.674840 until=none
+leave: escaped mass 8.761472e0 of 1.017499e3 (8.611e-3), momentum escaped Array [Number(146.01377105212154), Number(-0.000010627159196339303)], mass drift 2.700e-8, momentum drift 3.371e-9 of Σm|u| = 3.553e3, energy drift 4.810e-6 (reported), escaped energy 1.073601e2, taken back 6.087414e-3 = 1.713e-6 of Σm|u| (band 1e-4)
+ok
+test ledger::leave_500_steps_without_gravity_the_momentum_holds_to_what_a_vacuum_reset_removes ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=15.924653 until=none
+leave without gravity: escaped mass 2.856273e2 of 1.017169e3, escaped x momentum 1.303303e3, vacuum_reset 1.963e-2 × u_max 7.003 → bound 8.810e-5; mass drift 1.031e-8, momentum drift 7.348e-8 of Σm|u| = 1.578e3
+ok
+test ledger::the_booked_read_back_equals_the_whole_read_backs_totals_bit_for_bit ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test ledger::the_held_disk_writes_the_ledgers_held_into_summary_json ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1000 sim_time=8.487118 until=none
+SR-LEDGER-HELD disk M 900: steps 1..1000, held (1.2416e-1, -2.7472e-1) = 9.690e-3 of Σm|u| 3.1112e1; grid (3.7937e-2, 3.0477e-1); invariant drift 5.303e-3 of Σm|u| with held (band 1e-3), 9.872e-3 without; snapshot's held (0.0000e0, 0.0000e0) + spared (1.2416e-1, -2.7472e-1)
+
+thread 'ledger::the_held_disk_writes_the_ledgers_held_into_summary_json' (2764678) panicked at crates/sr-engine/tests/gpu/ledger.rs:568:5:
+invariant drift 5.303e-3 of Σm|u| with held over 1e-3 (without held 9.872e-3): held does not account for what the grid lost
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test ledger::the_terms_and_the_invariants_on_a_hand_made_summary ... ok
+
+failures:
+
+failures:
+    ledger::the_held_disk_writes_the_ledgers_held_into_summary_json
+
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 613 filtered out; finished in 16.36s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-25T10:42:25-05:00 ledger · plant held-wall-gpu-unbooked · a fresh scratch copy of the tree
+planted held-wall-gpu-unbooked: tests/plants/held-wall-gpu-unbooked.patch -> crates/sr-engine/shaders/hydro.wgsl
+== 2026-12-25T10:42:28-05:00 ledger · task M1-D21 · box laserax-ai :: bash tests/gpu.sh ledger physics
+-- ledger · exit=101 · 74.62 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-9ium3zbr/arm6/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-9ium3zbr/arm6/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 19.13s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 9 tests
+test ledger::a_hot_compact_remnant_radiating_into_vacuum_keeps_the_energy_invariant_within_g_cons ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1000 sim_time=8.147025 until=none
+remnant: steps 1..1000, sim time 8.130, R₉₀ 2.834, M 1497.6, τ_dyn 0.1233, |W|₀ 2.3293e5; Δinvariant 1.1199e0 → 7.290e-8 |W| per τ_dyn (bound 1e-3); radiated 2.1723e5, floor_added -9.4689e0, escaped 2.1089e2, ΔW -4.9470e5
+ok
+test ledger::a_snapshot_from_before_the_hold_restores_with_the_held_terms_zero ... ok
+test ledger::bounce_500_steps_the_mass_and_the_momentum_hold ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=3.653458 until=none
+bounce: steps 1..500, mass drift 9.577e-9, momentum drift 6.662e-9 of Σm|u| = 3.541e3, energy drift 4.994e-6 (reported), escaped 0, taken back 3.845e-3 (reported)
+ok
+test ledger::gas_driven_against_a_held_block_books_held_and_the_momentum_holds ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=5.277374 until=none
+SR-LEDGER-HELD wall: held (6.8757e2, 8.5651e-2) = 2.763e-1 of Σm|u| 2.4884e3, escaped [-45.84968088453706,2.097194066158433]; vacuum_reset 2.121e-2 × u_max 22.515 → bound 1.929e-4; mass drift 5.955e-11, momentum drift 2.678e-2 of Σm|u|
+
+thread 'ledger::gas_driven_against_a_held_block_books_held_and_the_momentum_holds' (2774445) panicked at crates/sr-engine/tests/gpu/ledger.rs:619:5:
+momentum drift 2.678e-2 of Σm|u| against 1.929e-4
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test ledger::leave_500_steps_collapsing_with_mass_leaving_the_mass_holds_and_the_escaped_term_is_in_it ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=3.674840 until=none
+leave: escaped mass 8.761472e0 of 1.017499e3 (8.611e-3), momentum escaped Array [Number(146.01377105212154), Number(-0.000010627159196339303)], mass drift 2.700e-8, momentum drift 3.371e-9 of Σm|u| = 3.553e3, energy drift 4.810e-6 (reported), escaped energy 1.073601e2, taken back 6.087414e-3 = 1.713e-6 of Σm|u| (band 1e-4)
+ok
+test ledger::leave_500_steps_without_gravity_the_momentum_holds_to_what_a_vacuum_reset_removes ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=15.924653 until=none
+leave without gravity: escaped mass 2.856273e2 of 1.017169e3, escaped x momentum 1.303303e3, vacuum_reset 1.963e-2 × u_max 7.003 → bound 8.810e-5; mass drift 1.031e-8, momentum drift 7.348e-8 of Σm|u| = 1.578e3
+ok
+test ledger::the_booked_read_back_equals_the_whole_read_backs_totals_bit_for_bit ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test ledger::the_held_disk_writes_the_ledgers_held_into_summary_json ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1000 sim_time=8.487118 until=none
+SR-LEDGER-HELD disk M 900: steps 1..1000, held (1.4858e-3, 9.3560e-3) = 3.034e-4 of Σm|u| 3.1220e1; grid (-3.3557e-3, -7.3473e-3); invariant drift 8.787e-5 of Σm|u| with held (band 1e-3), 2.587e-4 without; snapshot's held (0.0000e0, 0.0000e0) + spared (1.4858e-3, 9.3560e-3)
+ok
+test ledger::the_terms_and_the_invariants_on_a_hand_made_summary ... ok
+
+failures:
+
+failures:
+    ledger::gas_driven_against_a_held_block_books_held_and_the_momentum_holds
+
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 613 filtered out; finished in 24.93s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-25T10:42:32-05:00 ledger · plant ledger-booked-held-unread · a fresh scratch copy of the tree
+planted ledger-booked-held-unread: tests/plants/ledger-booked-held-unread.patch -> crates/sr-engine/src/ledger.rs
+== 2026-12-25T10:42:35-05:00 ledger · task M1-D21 · box laserax-ai :: bash tests/gpu.sh ledger physics
+-- ledger · exit=101 · 104.49 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-9ium3zbr/arm7/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-9ium3zbr/arm7/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 18.59s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 9 tests
+test ledger::a_hot_compact_remnant_radiating_into_vacuum_keeps_the_energy_invariant_within_g_cons ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1000 sim_time=8.147025 until=none
+remnant: steps 1..1000, sim time 8.130, R₉₀ 2.834, M 1497.6, τ_dyn 0.1233, |W|₀ 2.3293e5; Δinvariant 1.1199e0 → 7.290e-8 |W| per τ_dyn (bound 1e-3); radiated 2.1723e5, floor_added -9.4689e0, escaped 2.1089e2, ΔW -4.9470e5
+ok
+test ledger::a_snapshot_from_before_the_hold_restores_with_the_held_terms_zero ... ok
+test ledger::bounce_500_steps_the_mass_and_the_momentum_hold ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=3.653458 until=none
+bounce: steps 1..500, mass drift 9.577e-9, momentum drift 6.662e-9 of Σm|u| = 3.541e3, energy drift 4.994e-6 (reported), escaped 0, taken back 3.845e-3 (reported)
+ok
+test ledger::gas_driven_against_a_held_block_books_held_and_the_momentum_holds ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=5.277374 until=none
+SR-LEDGER-HELD wall: held (0.0000e0, 0.0000e0) = 0.000e0 of Σm|u| 2.4884e3, escaped [-45.84968088453706,2.097194066158433]; vacuum_reset 2.121e-2 × u_max 22.515 → bound 1.929e-4; mass drift 5.955e-11, momentum drift 3.031e-1 of Σm|u|
+
+thread 'ledger::gas_driven_against_a_held_block_books_held_and_the_momentum_holds' (2791497) panicked at crates/sr-engine/tests/gpu/ledger.rs:617:5:
+held 0.000e0 of Σm|u|: not over 100 × the bound 1.929e-4 — the block took no impulse
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test ledger::leave_500_steps_collapsing_with_mass_leaving_the_mass_holds_and_the_escaped_term_is_in_it ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=3.674840 until=none
+leave: escaped mass 8.761472e0 of 1.017499e3 (8.611e-3), momentum escaped Array [Number(146.01377105212154), Number(-0.000010627159196339303)], mass drift 2.700e-8, momentum drift 3.371e-9 of Σm|u| = 3.553e3, energy drift 4.810e-6 (reported), escaped energy 1.073601e2, taken back 6.087414e-3 = 1.713e-6 of Σm|u| (band 1e-4)
+ok
+test ledger::leave_500_steps_without_gravity_the_momentum_holds_to_what_a_vacuum_reset_removes ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=500 sim_time=15.924653 until=none
+leave without gravity: escaped mass 2.856273e2 of 1.017169e3, escaped x momentum 1.303303e3, vacuum_reset 1.963e-2 × u_max 7.003 → bound 8.810e-5; mass drift 1.031e-8, momentum drift 7.348e-8 of Σm|u| = 1.578e3
+ok
+test ledger::the_booked_read_back_equals_the_whole_read_backs_totals_bit_for_bit ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+
+thread 'ledger::the_booked_read_back_equals_the_whole_read_backs_totals_bit_for_bit' (2794936) panicked at crates/sr-engine/tests/gpu/ledger.rs:757:17:
+assertion `left == right` failed: held.spared.mom_x (edits true, call 0): read 0e0, the whole booking holds 1.2675261550467796e20
+  left: 0
+ right: 4907652760271523840
+FAILED
+test ledger::the_held_disk_writes_the_ledgers_held_into_summary_json ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1000 sim_time=8.487118 until=none
+SR-LEDGER-HELD disk M 900: steps 1..1000, held (0.0000e0, 0.0000e0) = 0.000e0 of Σm|u| 3.1220e1; grid (-3.3557e-3, -7.3473e-3); invariant drift 2.587e-4 of Σm|u| with held (band 1e-3), 2.587e-4 without; snapshot's held (0.0000e0, 0.0000e0) + spared (0.0000e0, 0.0000e0)
+ok
+test ledger::the_terms_and_the_invariants_on_a_hand_made_summary ... ok
+
+failures:
+
+failures:
+    ledger::gas_driven_against_a_held_block_books_held_and_the_momentum_holds
+    ledger::the_booked_read_back_equals_the_whole_read_backs_totals_bit_for_bit
+
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 613 filtered out; finished in 43.49s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

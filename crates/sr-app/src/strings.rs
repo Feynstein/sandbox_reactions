@@ -147,6 +147,9 @@ pub const STRINGS: &[(&str, &str)] = &[
     ("web.no_webgpu_title", "Sandbox Reactions needs WebGPU"),
     ("web.no_webgpu_body", "Your browser does not support WebGPU yet. Sandbox Reactions uses it to run its physics on your graphics card."),
     ("web.no_webgpu_browsers", "It runs in Google Chrome on Windows, macOS and ChromeOS (and on Linux with recent Intel or NVIDIA graphics), in Safari 26, and in Firefox on Windows and macOS."),
+    ("web.all_games", "All the games"),
+    ("home.confirm", "Leave the game? Everything in the world will be lost."),
+    ("home.yes", "Leave"),
 ];
 
 /// The text of `key`. A key the table does not hold is a bug in the caller, not a runtime condition.

@@ -1,0 +1,11 @@
+--- a/crates/sr-physics/src/observe/ending.rs
++++ b/crates/sr-physics/src/observe/ending.rs
+@@ -216,7 +216,7 @@
+                 _ => Some(Readout::Predicted(Prediction::Sure(Fate::of_ending(ending)))),
+             };
+         }
+-        if matches!(stage, Stage::CoreCollapse | Stage::Supernova) {
++        if stage == Stage::Supernova {
+             let from = shown.collapse_mass_sb.unwrap_or(mass_sb);
+             let supernova_at_least = |f| if matches!(f, Fate::FailedStar | Fate::WhiteDwarf) { Fate::Supernova } else { f };
+             return self.predict(from).map(|p| Readout::Predicted(map_fates(p, supernova_at_least)));

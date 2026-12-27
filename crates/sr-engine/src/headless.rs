@@ -55,7 +55,7 @@ use sr_physics::registry::{Elements, Physics, Reactions};
 
 use crate::dump::{dump_state, load_dump, Dump, Resume};
 use crate::gpu::Gpu;
-use crate::ledger::{take_booked, At, Ledger};
+use crate::ledger::{take_booked, At, BookedReader, Ledger};
 use crate::render::{Renderer, View, IMAGE_FORMAT};
 use crate::scene::{EdgeMode, Object, Scene, Switches};
 use crate::state::{Booking, SideFields, State, WorldConfig, CHANNELS};
@@ -1105,6 +1105,8 @@ fn execute(args: Args, given: Option<Scene>, mut progress: Option<Progress>) -> 
     };
     // P0's edit pass only for a run that has an edits file: every other run keeps its pass list.
     let step = if edits.is_some() { step.with_edits(&gpu.device, &state, &booking, &eos, &physics) } else { step };
+    // The ledger's read-back: the tools' groups only when P0 is there to write them.
+    let booked_reader = BookedReader::new(&gpu.device, &booking, edits.is_some());
     let first = match &dump {
         Some(d) => {
             if let Err(e) = load_dump(&gpu.queue, &state, &step, d) {
@@ -1242,7 +1244,7 @@ fn execute(args: Args, given: Option<Scene>, mut progress: Option<Progress>) -> 
             return EXIT_NON_FINITE;
         }
         // The ledger: the booked terms since the last chunk, the summary of the state after it.
-        let booked = take_booked(&gpu.device, &gpu.queue, &booking);
+        let booked = take_booked(&gpu.device, &gpu.queue, &booking, &booked_reader);
         let summary = step.summarise(&gpu.device, &gpu.queue);
         let at_step = At { step: first + done, sim_time: dt.sim_time };
         if ledger.start().is_none() {

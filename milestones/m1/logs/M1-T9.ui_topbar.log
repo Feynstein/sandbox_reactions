@@ -1,0 +1,103 @@
+== 2026-12-26T13:02:11-05:00 ui_topbar · task M1-T9 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::topbar::tests
+-- ui_topbar · exit=101 · 3.62 s
+   Compiling sr-app v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 3.51s
+     Running unittests src/main.rs (build/target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 18 tests
+test ui::topbar::tests::numbered_keys_pick_the_numbered_rungs_in_order_and_zero_picks_max ... ok
+test ui::topbar::tests::leaving_asks_over_a_star_cancel_keeps_it_and_an_empty_world_leaves_at_once ... ok
+test ui::topbar::tests::labels_are_byte_exact ... ok
+test ui::topbar::tests::a_numbered_key_past_the_ladder_does_nothing_and_never_lands_on_max ... ok
+test ui::topbar::tests::paused_reads_paused_and_the_button_reads_play ... ok
+test ui::topbar::tests::every_key_is_mapped ... ok
+test ui::topbar::tests::the_readout_at_max_always_shows_the_running_speed ... ok
+test ui::topbar::tests::the_readout_names_the_cap ... ok
+test ui::topbar::tests::the_readout_at_a_rung_that_runs_as_asked ... ok
+test ui::topbar::tests::the_selected_rung_is_one_and_follows_the_clock ... ok
+test ui::topbar::tests::step_pauses_a_running_clock_and_steps_a_paused_one ... ok
+test ui::topbar::tests::the_way_back_is_the_webs_alone ... ok
+test ui::topbar::tests::rungs_above_top_are_never_shown ... ok
+test ui::topbar::tests::plus_and_minus_walk_the_ladder_and_stop_at_its_ends ... ok
+test ui::topbar::tests::max_is_the_last_button_and_the_only_one_not_a_number ... ok
+test ui::topbar::tests::the_slow_down_checkbox_both_ways ... ok
+test ui::topbar::tests::the_web_bar_is_whole_at_1024_px_with_the_way_back_in_it ... FAILED
+test ui::topbar::tests::the_bar_keeps_its_width_through_pause_rungs_and_the_cap ... ok
+
+failures:
+
+---- ui::topbar::tests::the_web_bar_is_whole_at_1024_px_with_the_way_back_in_it stdout ----
+
+thread 'ui::topbar::tests::the_web_bar_is_whole_at_1024_px_with_the_way_back_in_it' (149848) panicked at crates/sr-app/src/ui/topbar.rs:545:9:
+the bar ends at 1487.0313 px of 1024
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    ui::topbar::tests::the_web_bar_is_whole_at_1024_px_with_the_way_back_in_it
+
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 198 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+== 2026-12-26T13:04:14-05:00 ui_topbar · task M1-T9 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::topbar::tests
+-- ui_topbar · exit=0 · 4.18 s
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+    Finished `release` profile [optimized] target(s) in 4.09s
+     Running unittests src/main.rs (build/target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 18 tests
+test ui::topbar::tests::every_key_is_mapped ... ok
+test ui::topbar::tests::paused_reads_paused_and_the_button_reads_play ... ok
+test ui::topbar::tests::max_is_the_last_button_and_the_only_one_not_a_number ... ok
+test ui::topbar::tests::leaving_asks_over_a_star_cancel_keeps_it_and_an_empty_world_leaves_at_once ... ok
+test ui::topbar::tests::numbered_keys_pick_the_numbered_rungs_in_order_and_zero_picks_max ... ok
+test ui::topbar::tests::a_numbered_key_past_the_ladder_does_nothing_and_never_lands_on_max ... ok
+test ui::topbar::tests::the_readout_at_max_always_shows_the_running_speed ... ok
+test ui::topbar::tests::the_readout_at_a_rung_that_runs_as_asked ... ok
+test ui::topbar::tests::the_slow_down_checkbox_both_ways ... ok
+test ui::topbar::tests::the_way_back_is_the_webs_alone ... ok
+test ui::topbar::tests::the_selected_rung_is_one_and_follows_the_clock ... ok
+test ui::topbar::tests::rungs_above_top_are_never_shown ... ok
+test ui::topbar::tests::labels_are_byte_exact ... ok
+test ui::topbar::tests::step_pauses_a_running_clock_and_steps_a_paused_one ... ok
+test ui::topbar::tests::the_readout_names_the_cap ... ok
+test ui::topbar::tests::plus_and_minus_walk_the_ladder_and_stop_at_its_ends ... ok
+test ui::topbar::tests::the_bar_keeps_its_width_through_pause_rungs_and_the_cap ... ok
+test ui::topbar::tests::the_web_bar_is_whole_at_1024_px_with_the_way_back_in_it ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 198 filtered out; finished in 0.01s
+
+
+== 2026-12-26T13:09:51-05:00 ui_topbar · task M1-T9 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::topbar::tests
+-- ui_topbar · exit=0 · 0.21 s
+    Finished `release` profile [optimized] target(s) in 0.11s
+     Running unittests src/main.rs (build/target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 18 tests
+test ui::topbar::tests::every_key_is_mapped ... ok
+test ui::topbar::tests::a_numbered_key_past_the_ladder_does_nothing_and_never_lands_on_max ... ok
+test ui::topbar::tests::labels_are_byte_exact ... ok
+test ui::topbar::tests::leaving_asks_over_a_star_cancel_keeps_it_and_an_empty_world_leaves_at_once ... ok
+test ui::topbar::tests::max_is_the_last_button_and_the_only_one_not_a_number ... ok
+test ui::topbar::tests::numbered_keys_pick_the_numbered_rungs_in_order_and_zero_picks_max ... ok
+test ui::topbar::tests::paused_reads_paused_and_the_button_reads_play ... ok
+test ui::topbar::tests::plus_and_minus_walk_the_ladder_and_stop_at_its_ends ... ok
+test ui::topbar::tests::rungs_above_top_are_never_shown ... ok
+test ui::topbar::tests::step_pauses_a_running_clock_and_steps_a_paused_one ... ok
+test ui::topbar::tests::the_readout_at_a_rung_that_runs_as_asked ... ok
+test ui::topbar::tests::the_readout_at_max_always_shows_the_running_speed ... ok
+test ui::topbar::tests::the_readout_names_the_cap ... ok
+test ui::topbar::tests::the_selected_rung_is_one_and_follows_the_clock ... ok
+test ui::topbar::tests::the_slow_down_checkbox_both_ways ... ok
+test ui::topbar::tests::the_way_back_is_the_webs_alone ... ok
+test ui::topbar::tests::the_web_bar_is_whole_at_1024_px_with_the_way_back_in_it ... ok
+test ui::topbar::tests::the_bar_keeps_its_width_through_pause_rungs_and_the_cap ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 198 filtered out; finished in 0.01s
+
+

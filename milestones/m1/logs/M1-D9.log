@@ -1,0 +1,201 @@
+M1-D9 log, opened 2026-12-23T01:02:31Z, linux-pc
+console.error: Failed to load resource: the server responded with a status of 404 (File not found)
+console.warning: A valid external Instance reference no longer exists.
+index, utilization.gpu [%], clocks.current.sm [MHz], pstate
+0, 0 %, 195 MHz, P8
+1, 19 %, 1005 MHz, P5
+ 20:02:49 up 8 days, 12:20,  9 users,  load average: 13.87, 17.05, 16.80
+{
+ "wall": 20.034,
+ "stepsPerS": 3.49,
+ "step": 77,
+ "time": "1.747",
+ "stage": "collapsing",
+ "rafPerS": 60.1,
+ "jsBusyMsPerS": 83,
+ "stepFrames": {
+  "n": 74,
+  "passes": 9,
+  "direct": 11,
+  "indirect": 556,
+  "binds": 583,
+  "finishMs": 0,
+  "submitMs": 0,
+  "doneMs": 446.4
+ },
+ "otherSubmits": {
+  "n": 1204,
+  "passes": 0,
+  "direct": 0,
+  "indirect": 0,
+  "binds": 0,
+  "finishMs": 0,
+  "submitMs": 0,
+  "doneMs": 357.5
+ },
+ "indirectRange": [
+  556,
+  1276
+ ],
+ "maps": [
+  "7713484 B x74 median 447.5 ms"
+ ],
+ "cpuS": {
+  "gpu-process:1819250": 20.34,
+  "renderer:1819330": 2.47,
+  "gpu-process:1825255": 0.24,
+  "gpu-process:1825256": 0.23,
+  "gpu-process:1825257": 0.29,
+  "gpu-process:1825380": 0.25,
+  "gpu-process:1825450": 0.26,
+  "gpu-process:1825451": 0.28,
+  "gpu-process:1825452": 0.27,
+  "gpu-process:1825540": 0.24,
+  "renderer:1827716": 2.43,
+  "renderer:1827760": 2.32,
+  "renderer:1827813": 2.12,
+  "renderer:1827922": 1.39,
+  "renderer:1827962": 1.3,
+  "renderer:1828021": 1.02,
+  "renderer:1828067": 0.77,
+  "renderer:1828108": 0.67
+ }
+}
+== base
+ "stepsPerS": 1.3,
+ "rafPerS": 55.4,
+  "indirect": 1096,
+  "doneMs": 1664.7
+  "indirect": 0,
+  "doneMs": 1321.8
+  "7713484 B x12 median 1664.7 ms"
+  "gpu-process:1825255": 0.2,
+  "gpu-process:1825257": 0.12,
+  "gpu-process:1825451": 0.19,
+  "gpu-process:1825540": 0.13,
+  "gpu-process:1829857": 8.67,
+== skipval
+ "stepsPerS": null,
+ "rafPerS": 0,
+  "indirect": null,
+  "doneMs": null
+  "indirect": null,
+  "doneMs": null
+  "gpu-process:1825255": 0.41,
+  "gpu-process:1825257": 0.29,
+  "gpu-process:1825451": 0.2,
+  "gpu-process:1825540": 0.29,
+  "gpu-process:1829857": 8.94,
+  "gpu-process:1829947": 8.87,
+== nolabels
+ "stepsPerS": 1.2,
+ "rafPerS": 56.9,
+  "indirect": 1096,
+  "doneMs": 1677
+  "indirect": 0,
+  "doneMs": 1306.2
+  "7713484 B x12 median 1677.6 ms"
+  "gpu-process:1825255": 0.2,
+  "gpu-process:1825257": 0.13,
+  "gpu-process:1825451": 0.19,
+  "gpu-process:1825540": 0.13,
+  "gpu-process:1829857": 8.67,
+  "gpu-process:1829947": 8.7,
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.evaluate: TypeError: Cannot read properties of null (reading 'requestDevice')
+    at eval (eval at evaluate (:370:30), <anonymous>:3:32)
+    at async <anonymous>:396:30
+    at /home/ybelanger/private/sandbox_reactions/milestones/m1/tasks/M1-D9_probe/probe_indirect.mjs:9:24 {
+  log: []
+}
+
+Node.js v24.21.0
+4904 ms wall, 4885 ms cpu, x383  GPU Process | CrGpuMain | toplevel | ThreadControllerImpl::RunTask
+4903 ms wall, 4884 ms cpu, x369  GPU Process | CrGpuMain | gpu,toplevel.flow | Scheduler::RunTask
+4902 ms wall, 4883 ms cpu, x369  GPU Process | CrGpuMain | gpu | GpuChannel::ExecuteDeferredRequest
+4900 ms wall, 4882 ms cpu, x369  GPU Process | CrGpuMain | gpu | WebGPU
+4899 ms wall, 4881 ms cpu, x369  GPU Process | CrGpuMain | gpu,toplevel.flow | CommandBuffer::Flush
+4899 ms wall, 4881 ms cpu, x369  GPU Process | CrGpuMain | gpu | CommandBufferStub::OnAsyncFlush
+4898 ms wall, 4881 ms cpu, x369  GPU Process | CrGpuMain | gpu | CommandBufferService:PutChanged
+4761 ms wall, 4745 ms cpu, x1949  GPU Process | CrGpuMain | disabled-by-default-gpu.dawn | DawnCommands
+4759 ms wall, 4744 ms cpu, x1949  GPU Process | CrGpuMain | disabled-by-default-gpu.dawn | WebGPUDecoderImpl::HandleDawnCommands
+996 ms wall, 987 ms cpu, x657  GPU Process | CrGpuMain | gpu.dawn | Queue::Submit
+539 ms wall, 520 ms cpu, x3682  Renderer | CrRendererMain | toplevel | ThreadControllerImpl::RunTask
+87 ms wall, 63 ms cpu, x1200  GPU Process | VizCompositorThread | toplevel | ThreadControllerImpl::RunTask
+74 ms wall, 54 ms cpu, x2400  GPU Process | VizCompositorThread | viz,benchmark,graphics.pipeline | Graphics.Pipeline
+55 ms wall, 44 ms cpu, x2832  Renderer | Compositor | toplevel | ThreadControllerImpl::RunTask
+45 ms wall, 34 ms cpu, x975  Renderer | Compositor | viz,benchmark,graphics.pipeline | Graphics.Pipeline
+37 ms wall, 37 ms cpu, x72  Renderer | ThreadPoolForegroundWorker | toplevel | ThreadPool_RunTask
+36 ms wall, 29 ms cpu, x522  Renderer | Compositor | toplevel | EpollEvent
+34 ms wall, 25 ms cpu, x300  GPU Process | VizCompositorThread | viz,input.scrolling | DisplayScheduler::OnBeginFrameDeadline
+33 ms wall, 25 ms cpu, x300  GPU Process | VizCompositorThread | viz | DisplayScheduler::DrawAndSwap
+33 ms wall, 25 ms cpu, x300  GPU Process | VizCompositorThread | viz | Display::DrawAndSwap
+26 ms wall, 18 ms cpu, x300  GPU Process | VizCompositorThread | viz | DelayBasedBeginFrameSource::OnTimerTick
+25 ms wall, 20 ms cpu, x650  Renderer | Compositor | toplevel | SimpleWatcher::OnHandleReady
+20 ms wall, 17 ms cpu, x652  GPU Process | Chrome_ChildIOThread | toplevel | EpollEvent
+19 ms wall, 15 ms cpu, x650  Renderer | Compositor | toplevel,mojom | Receive mojo message
+15 ms wall, 13 ms cpu, x692  Renderer | Chrome_ChildIOThread | toplevel | EpollEvent
+14 ms wall, 12 ms cpu, x300  GPU Process | VizCompositorThread | toplevel | SimpleWatcher::OnHandleReady
+10 ms wall, 9 ms cpu, x300  GPU Process | VizCompositorThread | toplevel,mojom | Receive mojo message
+10 ms wall, 6 ms cpu, x1967  Renderer | CrRendererMain | disabled-by-default-gpu.dawn | DawnClientSerializer::Flush
+adapter nvidia turing, fallback false
+250 dispatches, median of 9 submit-to-done: direct 2.8 ms · indirect, one offset 80.1 ms · indirect, 256 offsets 71.7 ms
+500 dispatches, median of 9 submit-to-done: direct 3.2 ms · indirect, one offset 173.3 ms · indirect, 256 offsets 181.7 ms
+1000 dispatches, median of 9 submit-to-done: direct 5.2 ms · indirect, one offset 398.0 ms · indirect, 256 offsets 386.6 ms
+== after the fix
+0, 0 %, 195 MHz
+1, 31 %, 1200 MHz
+ 20:07:59 up 8 days, 12:25,  9 users,  load average: 35.25, 26.82, 20.99
+{
+ "wall": 20.034,
+ "stepsPerS": 14.53,
+ "step": 348,
+ "time": "4.916",
+ "stage": "protostar",
+ "rafPerS": 60.1,
+ "jsBusyMsPerS": 159,
+ "stepFrames": {
+  "n": 304,
+  "passes": 9,
+  "direct": 571,
+  "indirect": 116,
+  "binds": 703,
+  "finishMs": 0,
+  "submitMs": 0,
+  "doneMs": 105.7
+ },
+ "otherSubmits": {
+  "n": 1204,
+  "passes": 0,
+  "direct": 0,
+  "indirect": 0,
+  "binds": 0,
+  "finishMs": 0,
+  "submitMs": 0,
+  "doneMs": 89.9
+ },
+ "indirectRange": [
+  108,
+  432
+ ],
+ "maps": [
+  "7713484 B x304 median 107.8 ms"
+ ],
+ "cpuS": {
+  "gpu-process:1873465": 0.53,
+  "gpu-process:1873625": 0.15,
+  "gpu-process:1874272": 0.64,
+  "gpu-process:1878587": 0.15,
+  "gpu-process:1896199": 19.97,
+ }
+}
+== 700-step sun life, 800x800, sized against direct (dump bits)
+0959c14b309f8ffbfc203878421421dce3359b8a860e0d9abd818b6b409b2d9b  life_direct5090/dumps/s_700.bin
+54cc3c57ad4cdcf0b9636bd4b71bdd0f3dcfacc22e0e6c02bc661b144ee99f3f  life_directQ/dumps/s_700.bin
+0959c14b309f8ffbfc203878421421dce3359b8a860e0d9abd818b6b409b2d9b  life_sized5090/dumps/s_700.bin
+54cc3c57ad4cdcf0b9636bd4b71bdd0f3dcfacc22e0e6c02bc661b144ee99f3f  life_sizedQ/dumps/s_700.bin
+5090 s_700.bin identical
+Q s_700.bin identical

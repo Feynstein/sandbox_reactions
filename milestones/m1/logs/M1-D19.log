@@ -1,0 +1,83 @@
+M1-D19 · linux-pc (laserax-ai), RTX 5090 · probe and fix measured in scratch copies /tmp/claude-1000/s/011070745777/scratchpad/d19 (probe) and /tmp/claude-1000/s/011070745777/scratchpad/d19b (fix)
+--- probe, by variant
+D19 shipped      step   1 t 0.1370: GPU-twin S 5.29e-8 E 4.26e-4 | twin-in-f32-planes - twin S 2.04e-8 E 2.29e-8
+D19 shipped      step   5 t 0.5898: GPU-twin S 2.12e-4 E 5.82e-4 | twin-in-f32-planes - twin S 9.40e-5 E 3.68e-4
+D19 shipped      step  20 t 1.3055: GPU-twin S 2.54e-4 E 5.24e-4 | twin-in-f32-planes - twin S 1.45e-4 E 3.33e-4
+D19 shipped      step  50 t 2.0175: GPU-twin S 4.43e-4 E 6.89e-4 | twin-in-f32-planes - twin S 2.59e-4 E 7.51e-4
+D19 shipped      step 100 t 2.5020: GPU-twin S 4.73e-4 E 4.39e-4 | twin-in-f32-planes - twin S 3.07e-4 E 3.85e-4
+D19 shipped      step 150 t 2.6344: GPU-twin S 5.93e-4 E 2.15e-3 | twin-in-f32-planes - twin S 6.79e-4 E 1.70e-3
+D19 shipped      step 200 t 2.6624: GPU-twin S 7.26e-4 E 2.90e-3 | twin-in-f32-planes - twin S 7.02e-4 E 1.79e-3
+D19 cost by mass step   1 t 0.1370: GPU-twin S 5.29e-8 E 6.69e-7 | twin-in-f32-planes - twin S 2.04e-8 E 2.27e-8
+D19 cost by mass step   5 t 0.5903: GPU-twin S 5.56e-7 E 9.77e-7 | twin-in-f32-planes - twin S 4.21e-8 E 4.25e-8
+D19 cost by mass step  20 t 1.3036: GPU-twin S 1.88e-6 E 1.70e-6 | twin-in-f32-planes - twin S 1.64e-7 E 1.96e-7
+D19 cost by mass step  50 t 2.0146: GPU-twin S 9.79e-6 E 7.12e-6 | twin-in-f32-planes - twin S 8.73e-7 E 9.61e-7
+D19 cost by mass step 100 t 2.5000: GPU-twin S 5.31e-5 E 5.26e-5 | twin-in-f32-planes - twin S 1.81e-7 E 2.83e-7
+D19 cost by mass step 150 t 2.6366: GPU-twin S 9.09e-5 E 1.24e-4 | twin-in-f32-planes - twin S 2.26e-7 E 2.94e-7
+D19 cost by mass step 200 t 2.6667: GPU-twin S 9.73e-5 E 1.36e-4 | twin-in-f32-planes - twin S 2.12e-7 E 3.69e-7
+D19 HLL          step   1 t 0.1370: GPU-twin S 5.19e-8 E 4.59e-4 | twin-in-f32-planes - twin S 1.85e-8 E 2.32e-8
+D19 HLL          step   5 t 0.5903: GPU-twin S 4.02e-4 E 1.58e-3 | twin-in-f32-planes - twin S 4.72e-4 E 1.67e-3
+D19 HLL          step  20 t 1.3057: GPU-twin S 3.29e-4 E 9.54e-4 | twin-in-f32-planes - twin S 3.39e-4 E 8.41e-4
+D19 HLL          step  50 t 2.0179: GPU-twin S 5.89e-4 E 1.56e-3 | twin-in-f32-planes - twin S 6.90e-4 E 1.60e-3
+D19 HLL          step 100 t 2.5055: GPU-twin S 9.07e-4 E 1.02e-3 | twin-in-f32-planes - twin S 1.81e-3 E 1.45e-3
+D19 HLL          step 150 t 2.6681: GPU-twin S 7.47e-4 E 2.09e-3 | twin-in-f32-planes - twin S 1.01e-3 E 2.52e-3
+D19 HLL          step 200 t 2.7042: GPU-twin S 7.03e-4 E 2.09e-3 | twin-in-f32-planes - twin S 8.94e-4 E 2.30e-3
+D19 HLL + mass   step   1 t 0.1370: GPU-twin S 5.19e-8 E 6.57e-7 | twin-in-f32-planes - twin S 1.85e-8 E 2.33e-8
+D19 HLL + mass   step   5 t 0.5901: GPU-twin S 5.70e-7 E 9.95e-7 | twin-in-f32-planes - twin S 4.07e-8 E 3.81e-8
+D19 HLL + mass   step  20 t 1.3036: GPU-twin S 1.89e-6 E 1.76e-6 | twin-in-f32-planes - twin S 1.48e-7 E 1.45e-7
+D19 HLL + mass   step  50 t 2.0149: GPU-twin S 1.01e-5 E 7.95e-6 | twin-in-f32-planes - twin S 6.08e-7 E 6.17e-7
+D19 HLL + mass   step 100 t 2.5028: GPU-twin S 2.81e-5 E 1.67e-5 | twin-in-f32-planes - twin S 2.14e-7 E 2.94e-7
+D19 HLL + mass   step 150 t 2.6712: GPU-twin S 5.38e-5 E 6.22e-5 | twin-in-f32-planes - twin S 4.94e-7 E 5.56e-7
+D19 HLL + mass   step 200 t 2.7111: GPU-twin S 6.68e-5 E 1.53e-4 | twin-in-f32-planes - twin S 5.06e-7 E 6.05e-7
+--- beta
+D19B beta 0.000000 step   5 t 0.5898: GPU-twin S 2.12e-4 E 5.82e-4 | f32-planes twin S 9.40e-5 E 3.68e-4
+D19B beta 0.000000 step  50 t 2.0175: GPU-twin S 4.43e-4 E 6.89e-4 | f32-planes twin S 2.59e-4 E 7.51e-4
+D19B beta 0.000000 step 150 t 2.6344: GPU-twin S 5.93e-4 E 2.15e-3 | f32-planes twin S 6.79e-4 E 1.70e-3
+D19B beta 0.000000 step 200 t 2.6624: GPU-twin S 7.26e-4 E 2.90e-3 | f32-planes twin S 7.02e-4 E 1.79e-3
+D19B beta 1.000000 step   5 t 0.5903: GPU-twin S 5.56e-7 E 9.48e-7 | f32-planes twin S 4.49e-8 E 4.57e-8
+D19B beta 1.000000 step  50 t 2.0168: GPU-twin S 8.96e-6 E 6.57e-6 | f32-planes twin S 6.75e-7 E 7.74e-7
+D19B beta 1.000000 step 150 t 2.6363: GPU-twin S 5.11e-5 E 5.49e-5 | f32-planes twin S 2.00e-7 E 4.98e-7
+D19B beta 1.000000 step 200 t 2.6657: GPU-twin S 5.41e-5 E 5.80e-5 | f32-planes twin S 2.22e-7 E 5.61e-7
+D19B beta 0.100000 step   5 t 0.5904: GPU-twin S 5.61e-7 E 1.01e-6 | f32-planes twin S 4.58e-8 E 4.53e-8
+D19B beta 0.100000 step  50 t 2.0176: GPU-twin S 8.95e-6 E 6.84e-6 | f32-planes twin S 7.92e-7 E 8.46e-7
+D19B beta 0.100000 step 150 t 2.6348: GPU-twin S 4.63e-5 E 4.76e-5 | f32-planes twin S 3.25e-7 E 6.08e-7
+D19B beta 0.100000 step 200 t 2.6638: GPU-twin S 4.97e-5 E 5.23e-5 | f32-planes twin S 3.76e-7 E 6.17e-7
+D19B beta 0.010000 step   5 t 0.5904: GPU-twin S 5.62e-7 E 9.90e-7 | f32-planes twin S 4.45e-8 E 5.17e-8
+D19B beta 0.010000 step  50 t 2.0177: GPU-twin S 9.00e-6 E 6.55e-6 | f32-planes twin S 1.01e-6 E 1.17e-6
+D19B beta 0.010000 step 150 t 2.6348: GPU-twin S 5.39e-5 E 5.49e-5 | f32-planes twin S 4.87e-7 E 9.87e-7
+D19B beta 0.010000 step 200 t 2.6642: GPU-twin S 5.75e-5 E 6.00e-5 | f32-planes twin S 4.35e-7 E 1.08e-6
+--- fix, scratch
+conservation::nothing rc 0 0 s
+jeans rc 0 5 s
+sod rc 0 21 s
+held_core::the_walks rc 0 47 s
+collapse rc 101 55 s
+twin rc 0 71 s
+held_core::gpu rc 0 95 s
+held_core::disk rc 0 266 s
+f_collapse.log:test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 608 filtered out; finished in 54.67s
+f_collapse_only.log:test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 613 filtered out; finished in 4.14s
+f_conservation__nothing.log:test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 619 filtered out; finished in 0.00s
+f_cpu_gpu.log:test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 616 filtered out; finished in 8.43s
+f_face_work.log:test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 237 filtered out; finished in 0.00s
+f_held_core__disk.log:test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 617 filtered out; finished in 265.70s
+f_held_core__gpu.log:test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 600 filtered out; finished in 93.75s
+f_held_core__the_walks.log:test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 617 filtered out; finished in 46.24s
+f_jeans.log:test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 613 filtered out; finished in 4.31s
+f_sod.log:test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 597 filtered out; finished in 20.29s
+f_twin.log:test result: ok. 55 passed; 0 failed; 0 ignored; 0 measured; 564 filtered out; finished in 69.92s
+SR-REF ref_burn.json: 200 steps on SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA: sim time GPU 0.96647 / twin 0.96647 (-0.0001 %, band ±0.05 %); at the GPU's t, the twin in 200 steps: relative L1 Σ 0.000e0 (band 1e-3), E 1.120e-5 (band 1e-3); largest |ΔX| 2.955e-5 in x_Fe (band 1e-4)
+SR-REF ref_burn.json: H mass in the twin fell 15.677 % (at least 1 % required)
+SR-REF ref_disk.json: 200 steps on SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA: sim time GPU 2.66415 / twin 2.66415 (-0.0001 %, band ±0.05 %); at the GPU's t, the twin in 200 steps: relative L1 Σ 5.749e-5 (band 1e-3), E 6.002e-5 (band 1e-3); largest |ΔX| 2.101e-6 in x_He (band 1e-4)
+SR-REF ref_sod.json: 200 steps on SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA: sim time GPU 19.50913 / twin 19.50913 (-0.0000 %, band ±0.05 %); at the GPU's t, the twin in 200 steps: relative L1 Σ 1.815e-7 (band 1e-3), E 1.499e-7 (band 1e-3); largest |ΔX| 7.004e-7 in x_He (band 1e-4)
+test held_core::disk_m1800_rests_held ... SR-HELD-CORE disk M 1800: held 12 at step 0, 12 at 10000 (M0-R11: 12); floor_added -6.1736e-4 over 1000–10000; KE 0.0000e0 → 0.0000e0; held momentum (3.8775e-22, 5.1712e-22); momentum drift 6.463e-22 of Σm|u| 0.0000e0; held cells moving 0
+test held_core::disk_m900_rests_held ... SR-HELD-CORE disk M 900: held 16 at step 0, 16 at 10000 (M0-R11: 16); floor_added 4.0513e0 over 1000–10000; KE 3.8026e1 → 3.7845e1; held momentum (2.5249e-4, 8.2644e-5); momentum drift 2.630e-8 of Σm|u| 3.1146e1; held cells moving 0
+SR-HELD-CORE-GPU disk M 1800: held 12 at step 50, 12 at 10000 (M0-R11: 12); floor_added -6.1738e-4 over 1000–10000; KE 0.0000e0 → 0.0000e0; held momentum (0.0000e0, 0.0000e0); momentum drift 0.000e0 of Σm|u| 0.0000e0; held cells moving 0
+SR-HELD-CORE-GPU disk M 900: held 16 at step 50, 16 at 10000 (M0-R11: 16); floor_added 4.0505e0 over 1000–10000; KE 3.8020e1 → 3.7844e1; held momentum (-4.3332e0, 4.2867e0); momentum drift 6.095e0 of Σm|u| 3.1146e1; held cells moving 0
+SR-HELD-WINDOW GPU "NVIDIA GeForce RTX 5090": floor_added 4.4629e1 of radiated 1.3223e5 = 0.03 % over 10000 steps (bound 15 %; M0-R11's twin 3.8 %); halves 0.01 % and 0.62 % (1.235e1/1.270e5, 3.228e1/5.192e3); held 47 at step 460000; the energy invariant -1.5950e3 of |W| 3.4219e5
+SR-HELD-DAB GPU "NVIDIA GeForce RTX 5090": held 109 at step 305; the ring's hottest 7.704 sb (bound 10), rim d 7–9 (+x) 1.848 / 2.344 / 6.413 sb; over steps 50–305 floor_added -1.8107, created -1.0892 (Δ(E + W) -502.8516, left 501.7623; bound 123 each; 12,339 and 12,340 before M0-D279), sim time 3.313297776505351
+SR-HELD-IRON-DAB GPU "NVIDIA GeForce RTX 5090": held 177 at step 305; the ring's hottest 2.833 sb (bound 4; 9.36 before M0-D280), rim d 7–9 (+x) 1.719 / 0.124 / 0.050 sb; over steps 50–305 floor_added 8.8862 (bound 23; 2,297 before), created 8.8400 (Δ(E + W) -56.5322, left 65.3722), sim time 6.812410866841674
+test held_core::the_walks_dab_rests_on_its_held_core ... SR-HELD-DAB twin: held 109 at step 0, 109 at 305; the ring's hottest 7.703 sb (bound 10; 19.7 before M0-D279), rim d 7–9 (+x) 1.847 / 2.332 / 6.409 sb; floor_added over steps 50–305 -1.8107 (bound 123; 12,343 before); Δ(E + W) -502.934, sim time 3.3132
+test held_core::the_walks_iron_dab_rests_on_its_held_core ... SR-HELD-IRON-DAB twin: held 109 at step 0, 177 at 305 (d 7 held: true); the ring's hottest 2.834 sb (bound 4; 9.36 before M0-D280), rim d 7–9 (+x) 1.718 / 0.124 / 0.050 sb; floor_added over steps 50–305 8.8666 (bound 23; 2,297 before); Δ(E + W) -56.520, sim time 
+--- calibrate_bisect a_life_steps_one_at_a_time, without / with the fix
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 620 filtered out; finished in 4.47s
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.14s

@@ -1,0 +1,679 @@
+diff --git a/tools/pb/verify.py b/tools/pb/verify.py
+index 331765ba..f3b8639b 100755
+--- a/tools/pb/verify.py
++++ b/tools/pb/verify.py
+@@ -20,6 +20,9 @@
+   <any run call above> --eta               what it would run and read, and ~how long on this box from the records -
+                                            nothing started; while a run lasts, <logs_dir>/<TASK>.progress holds its line
+   a run on a pipe (not --json) prints `progress:` lines on stderr - each scope, each campaign, a heartbeat after 30 s
++  carry --from <passes.json> --task <ID>   after an edit to the harness alone (this runner, the manifest's `harness` scripts): the
++                                           passes and red arms that file's hashes stood for, kept on today's - nothing run; a
++                                           scope with any other file or its entry moved is not carried, the file named
+   list     report [--since YYYY-MM-DD] [--budget <s>]      selftest [--shard <k>/<n> | --only <section>[,<section>]]
+   options: -j N | --serial · --json · --manifest <file> · --root <dir> · --logs-root <dir> · --no-progress
+   --logs-root <dir>                        a scratch copy's call: the records (the start, the claim, `arm owed` and pass lines, each
+@@ -76,7 +79,7 @@ ROOT = TOOL_DIR.parent.parent                       # the repository: tools/pb/v
+ MANIFEST = TOOL_DIR / "verify.json"
+ PROG = "python3 tools/pb/verify.py"
+ PARSERS = ("gonogo", "pytest", "jest", "regex", "exit")
+-COMMANDS = ("anchor", "copies", "list", "report", "selftest", "start", "touched")
++COMMANDS = ("anchor", "carry", "copies", "list", "report", "selftest", "start", "touched")
+ BASELINES_KEPT = 20                                 # the newest starts a box keeps (M0-T62)
+ CALLS = ("<scope>... --task <ID>", "<scope>... --claim --task <ID>", "--all --task <ID>", "--all --phase <ID> --task <ID>",
+          "<scope> --case <id> --task <ID>",
+@@ -85,6 +88,7 @@ CALLS = ("<scope>... --task <ID>", "<scope>... --claim --task <ID>", "--all --ta
+          "--redarm <scope> [--with-clean] --task <ID>", "--redarm --moved --task <ID>", "<any run call> --eta", "list",
+          "report [--since YYYY-MM-DD] [--budget <s>]", "start [--fresh] --task <ID>",
+          "touched [--task <ID>] [--path <glob>]", "anchor", "copies",
++         "carry --from <passes.json> --task <ID>",
+          "selftest [--shard <k>/<n> | --only <section>[,<section>]]")
+ TOUCH_KINDS = ("added", "modified", "deleted")
+ # The record's `tier` (M1-T55, DEC-1's smoke tier, N-14): what a run was - a regular task's short check (`smoke`: a scope,
+@@ -119,7 +123,7 @@ PLAN_FILE_RE = re.compile(r"(?:implementation_plan|plan_archive)[^/]*\.md$")
+ CODE_SUFFIXES = (".py", ".sh", ".mjs", ".js", ".cjs", ".ts", ".tsx", ".jsx", ".ps1", ".bat", ".cmd", ".go", ".rs",
+                  ".java", ".c", ".cc", ".cpp", ".h", ".hpp", ".cs", ".rb", ".php", ".swift", ".kt")
+ TOP_KEYS = {"scopes", "smoke", "jobs_cap", "logs_dir", "tree_extra", "anchor", "skip_classes", "vars", "budget",
+-            "adapter_vars", "scratch_keep"}
++            "adapter_vars", "scratch_keep", "harness"}
+ SCOPE_KEYS = {"cmd", "cases", "cases_cmd", "case_cmd", "placeholder", "parse", "regex", "count",
+               "expected", "exclusive", "timeout_s", "cwd", "paths", "box", "plants", "free_ports", "good", "rerun",
+               "outside", "arms_at_once", "manual", "scratch_include", "seed", "needs", "teardown", "holds"}
+@@ -163,6 +167,7 @@ PARTS = {"smoke": "the smoke: --all reads NO-GO until it is fixed",
+          "vars": "every scope whose command holds a placeholder",
+          "budget": "report's budget lines",
+          "adapter_vars": "the record of passes: no pass is read, every scope runs",
++         "harness": "`carry`: no pass is carried past an edited script of the harness",
+          "scratch_keep": "every red arm's copy: --redarm refused, the loop's plants NOT RUN"}   # what each key drives - NOT RUN when bad
+ EXCLUDES = (".git", ".venv", "venv", "node_modules", "models", "data", "var", "output", "__pycache__",
+             ".pytest_cache", "dist")    # the scratch copy's, annex §A.7: by name, at any depth - but a folder git tracks a file under
+@@ -640,6 +645,9 @@ def top_errors(man):
+     av = man.get("adapter_vars", [])
+     if not isinstance(av, list) or not all(isinstance(v, str) and v for v in av):
+         errs["adapter_vars"] = "`adapter_vars` is a list of environment variable names"
++    hs = man.get("harness", [])
++    if not isinstance(hs, list) or not all(isinstance(p, str) and not path_error("x", p) for p in hs):
++        errs["harness"] = "`harness` is a list of paths: the scripts that start a check and grade nothing"
+     ks = man.get("scratch_keep", [])
+     why = ("`scratch_keep` is a list of the folders the copy keeps whole" if not isinstance(ks, list)
+            else next(filter(None, map(keep_error, ks)), None))
+@@ -756,7 +764,7 @@ def clean_floor(name, logs, box, recs=None):
+     for r in green_recs(logs) if recs is None else recs:
+         e = (r.get("scopes") or {}).get(name) if r.get("box") == box else None
+         if (isinstance(e, dict) and e.get("verdict") == "GO" and is_int(e.get("passed")) and not e.get("vouched")
+-                and r.get("mode") not in ("case", "redarm") and r.get("case") is None):
++                and r.get("mode") not in ("case", "redarm", "carry") and r.get("case") is None):
+             return (e["passed"] + int(e.get("failed") or 0) + len(e.get("waived") or []),
+                     f"{r.get('ts', '?')} by {r.get('task', '?')}")
+     return 0, None
+@@ -2495,7 +2503,7 @@ def shared_extra(man, root, logs):
+     return None if extra is None else coverage(man, extra)[2]
+ 
+ 
+-def suite_hash(man, name, root, logs):
++def suite_hash(man, name, root, logs, was=None):
+     """What every case of the scope reads beside its own file, as one hash: its manifest entry (notes, its `plants` -
+     a plant's own reach keys it, cause 4 - and its scheduling aside), every file its case commands name, every
+     `shared_extra` file. One rule for both readers: the anchor's case
+@@ -2506,7 +2514,7 @@ def suite_hash(man, name, root, logs):
+         return None
+     parts = [["entry", json.dumps({k: v for k, v in s.items() if not is_note(k) and k not in ("plants",) + SCHEDULE_KEYS},
+                                   sort_keys=True)]]
+-    parts += [[p, file_sha256(Path(root) / p) or "absent"] for p in sorted(named_files(man, root, s) | set(extra))]
++    parts += [[p, hash_as(root, p, was) or "absent"] for p in sorted(named_files(man, root, s) | set(extra))]
+     return hashlib.sha256(json.dumps(parts).encode("utf-8")).hexdigest()[:16]
+ 
+ 
+@@ -3101,6 +3109,14 @@ def file_sha256(path):
+     return None
+ 
+ 
++RUNNER = "tools/pb/verify.py"                             # this runner, as a path of the tree: always a file of the harness
++
++
++def hash_as(root, p, was=None):
++    """`file_sha256` of the tree's file `p`; with `was` ({path: sha256}, `carry`'s), the bytes a harness file had then."""
++    return was[p] if was and p in was else file_sha256(Path(root) / p)
++
++
+ def patch_targets(text):
+     """The files a unified diff patches, as `apply_unified` reads its headers (git's a/ b/ dropped); a path
+     outside the tree is left out - the patch never applies, so the plant re-runs as an error anyway."""
+@@ -3117,18 +3133,8 @@ def patch_targets(text):
+     return out
+ 
+ 
+-def fingerprint(man, name, root, visible, tool=None):
+-    """The key a scope's pass is read by, as one sha256 (PLAYBOOK §A.2): its manifest entry (canonical JSON, notes,
+-    its `plants` and its scheduling aside), every visible file its `paths` match, every file a `.patch` / `.diff`
+-    plant patches (outside `paths` too; one it creates reads `absent`), the scripts the scope's own commands name,
+-    and this runner. Left out (cause 4): what only defines a plant - its `plants` entry, a function plant's script, a
+-    `.patch` file, a plant's own `cmd` - which its own reach keys (`plant_reach`), so one plant's edit re-runs no
+-    scope (`suite_hash` leaves its `plants` out too). Left out too: the toolchain, the interpreter, the drivers, the
+-    box's GPU - a pass is read on its own box only. None when it cannot be told (the tree unlisted, a member
+-    unreadable): a key nobody can recompute proves nothing."""
+-    s = man["scopes"].get(name)
+-    if visible is None or not isinstance(s, dict):
+-        return None
++def pass_files(s, root, visible):
++    """{path: whether it may be absent} of the files a scope's pass is keyed on, this runner aside (`fingerprint`)."""
+     root, rx = Path(root), globs(s.get("paths"))
+     members = {p: False for p in visible if rx is not None and rx.match(p)}          # path -> may be absent
+     cmds = list(commands(s))                                 # cause 4: a plant's command and `cmd` are its reach's
+@@ -3143,14 +3149,31 @@ def fingerprint(man, name, root, visible, tool=None):
+         with contextlib.suppress(ValueError):
+             members.update({t: False for t in shlex.split(cmd) if t.endswith(CODE_SUFFIXES) and not t.startswith("-")
+                             and t not in members and (root / t).is_file()})
++    return members
++
++
++def fingerprint(man, name, root, visible, tool=None, was=None):
++    """The key a scope's pass is read by, as one sha256 (PLAYBOOK §A.2): its manifest entry (canonical JSON, notes,
++    its `plants` and its scheduling aside), every visible file its `paths` match, every file a `.patch` / `.diff`
++    plant patches (outside `paths` too; one it creates reads `absent`), the scripts the scope's own commands name,
++    and this runner. Left out (cause 4): what only defines a plant - its `plants` entry, a function plant's script, a
++    `.patch` file, a plant's own `cmd` - which its own reach keys (`plant_reach`), so one plant's edit re-runs no
++    scope (`suite_hash` leaves its `plants` out too). Left out too: the toolchain, the interpreter, the drivers, the
++    box's GPU - a pass is read on its own box only. None when it cannot be told (the tree unlisted, a member
++    unreadable): a key nobody can recompute proves nothing. `was` (`carry`): the harness files' hashes to read in place
++    of today's."""
++    s = man["scopes"].get(name)
++    if visible is None or not isinstance(s, dict):
++        return None
++    root, members = Path(root), pass_files(s, root, visible)
+     parts = [["entry", json.dumps({k: v for k, v in s.items() if not is_note(k) and k not in ("plants",) + SCHEDULE_KEYS},
+                                   sort_keys=True)]]
+     for p in sorted(members):
+-        h = file_sha256(root / p)
++        h = hash_as(root, p, was)
+         if h is None and not (members[p] and not (root / p).exists()):
+             return None
+         parts.append([p, h or "absent"])
+-    h = file_sha256(Path(tool or __file__))
++    h = (was or {}).get(RUNNER) or file_sha256(Path(tool or __file__))
+     return None if h is None else hashlib.sha256(json.dumps(parts + [["runner", h]]).encode("utf-8")).hexdigest()
+ 
+ 
+@@ -3178,7 +3201,15 @@ def reach_entry(arm):
+                           .encode("utf-8")).hexdigest()[:16]
+ 
+ 
+-def plant_reach(arm, root, landed=None):
++def arm_scripts(arm, root):
++    """The scripts a plant's own narrower command (`cmd`, DEC-8) names."""
++    with contextlib.suppress(ValueError):
++        return [t for t in shlex.split(str(arm.get("cmd") or "")) if t.endswith(CODE_SUFFIXES) and not t.startswith("-")
++                and (Path(root) / t).is_file()]
++    return []
++
++
++def plant_reach(arm, root, landed=None, was=None):
+     """{path: hash} of what one plant is a function of (census_green GM-3, GB-15's build; M1-T65): its manifest entry
+     (`entry`, notes aside), the scripts of its own narrower `cmd` (DEC-8), and a `.patch` / `.diff` plant's file, every
+     file it patches and every non-glob file its `targets` name. A function plant (cause 4): for each file it changed
+@@ -3186,7 +3217,7 @@ def plant_reach(arm, root, landed=None):
+     and after (`path (planted)`) - never its script's hash, so an edit to one function of a shared script moves that
+     plant's reach alone, and one that leaves what it writes the same moves none. None when that cannot be told: a
+     function plant with no landing, or one that changed nothing (an ERROR at its arm), a patch file that cannot be
+-    read."""
++    read. `was` (`carry`): the harness files its own `cmd` runs, as they read then - never one it patches or targets."""
+     root, patch = Path(root), str(arm.get("patch") or "")
+     files = []
+     if not fn_plant(arm):
+@@ -3197,11 +3228,10 @@ def plant_reach(arm, root, landed=None):
+             return None
+     elif not landed:
+         return None
+-    with contextlib.suppress(ValueError):                    # a plant's own narrower command (DEC-8): its scripts
+-        files += [t for t in shlex.split(str(arm.get("cmd") or "")) if t.endswith(CODE_SUFFIXES) and not t.startswith("-")
+-                  and (root / t).is_file()]
++    planted = set(files)
++    files += arm_scripts(arm, root)
+     out = {"entry": reach_entry(arm)}
+-    out.update({p: short_hash(root / p) for p in sorted(set(files))})
++    out.update({p: (hash_as(root, p, None if p in planted else was) or "absent")[:16] for p in sorted(set(files))})
+     for p, (before, after) in sorted((landed or {}).items()):
+         out[p], out[p + PLANTED] = before, after
+     return out
+@@ -3216,7 +3246,7 @@ def reach_holds(arm, reach, root):
+         short_hash(Path(root) / p) == h for p, h in reach.items() if p != "entry" and not p.endswith(PLANTED))
+ 
+ 
+-def scope_tests(man, name, root, visible, logs):
++def scope_tests(man, name, root, visible, logs, was=None):
+     """{path: hash} of what the scope's check runs and reads beside the code it grades (M1-T65; GB-15's `test_picker`):
+     every visible file its commands name, every file under a folder they name or under its `cwd`, and every
+     `shared_extra` file (M1-D10: graded by no scope, read by any check). None when the tree or `tree_extra` cannot be
+@@ -3227,14 +3257,14 @@ def scope_tests(man, name, root, visible, logs):
+     dirs = set()
+     files = named_files(man, root, s, dirs)
+     pick = [p for p in sorted(set(visible) | set(extra)) if p in files or p in extra or any(p.startswith(d + "/") for d in dirs)]
+-    return {p: short_hash(Path(root) / p) for p in pick}
++    return {p: (hash_as(root, p, was) or "absent")[:16] for p in pick}
+ 
+ 
+-def check_key(man, name, tool=None):
++def check_key(man, name, tool=None, was=None):
+     """The scope's check as one hash (M1-T65): its manifest entry - its plants, `paths`, `expected` and notes aside (a
+     plant's own entry is in its reach; `paths` choose and run nothing; a lowered `expected` is read apart: one raised can
+     only fail more) - and the runner that reads its verdict. None when the runner cannot be read."""
+-    s, h = man["scopes"][name], file_sha256(Path(tool or __file__))
++    s, h = man["scopes"][name], (was or {}).get(RUNNER) or file_sha256(Path(tool or __file__))
+     keep = {k: v for k, v in s.items() if not is_note(k) and k not in ("plants", "paths", "expected") + SCHEDULE_KEYS}
+     return None if h is None else hashlib.sha256(json.dumps([keep, h], sort_keys=True).encode("utf-8")).hexdigest()[:16]
+ 
+@@ -3322,7 +3352,7 @@ def test_hit(edited, failed, tests, root):
+     return None
+ 
+ 
+-def plant_proofs(man, name, root, logs, box, tool=None, visible=None, landing=None):
++def plant_proofs(man, name, root, logs, box, tool=None, visible=None, landing=None, was=None, recs=None):
+     """Each plant's red-arm proof (census_green GM-3, M1-T65; N-16) -> (vouched {plant id: (task, ts)}, why {plant id:
+     why it re-arms}, now {reach, tests, check, tree, failed}). A plant's proof is the newest `redarm` record of this
+     scope on this box, any task's, that armed it: RED there, with the bytes it reached then (`reach`) today's, under
+@@ -3336,30 +3366,39 @@ def plant_proofs(man, name, root, logs, box, tool=None, visible=None, landing=No
+     `outside` is read like any (M1-D9 guards its passes and its clean copy). `now["failed"]`: where each plant's newest
+     red failed; `now["was"]`: the scope's tests that red stood on (N-13: its killing case runs first while they hold).
+     A plant whose newest arm was NOT RUN - its campaign ended before it (N-12) - or STOPPED - running when its campaign
+-    ended (cause 3) - re-arms."""
++    ended (cause 3) - re-arms. A proof a `carry` kept is read where it stands in the record, by the same rules, and names
++    the arm it came from. `was` (`carry`'s own reading): the harness files as they read then; nothing is landed, a
++    function plant read on the files its red read before planting. `now["from"]`: the entry each plant was read in."""
+     s, ad = man["scopes"][name], adapter_of(man)
+     visible = visible_files(root, man, logs) if visible is None else visible
+     arms_ = [a for a in s.get("plants") or [] if isinstance(a, dict)]
+-    landing = scope_landing(man, name, root, logs) if landing is None else landing
++    landing = {} if was is not None else scope_landing(man, name, root, logs) if landing is None else landing
+     lw = landing.get("wrote") or {}
+     unreached = {i: f"it cannot land ({w[:160]})" for i, w in (landing.get("bad") or {}).items()}
+     unreached.update({i: f"its landing: {w[1]}" for i, w in lw.items() if w[1]})
+     landed = {i: w[0] for i, w in lw.items() if not w[1]}
+-    now = {"reach": {a["id"]: plant_reach(a, root, landed=landed.get(a["id"])) for a in arms_},
+-           "tests": scope_tests(man, name, root, visible, logs), "check": check_key(man, name, tool),
++    w_ = {} if was is None else {"was": was}
++    now = {"reach": {a["id"]: plant_reach(a, root, landed=landed.get(a["id"]), **w_) for a in arms_},
++           "tests": scope_tests(man, name, root, visible, logs, **w_), "check": check_key(man, name, tool, **w_), "from": {},
+            "tree": None if s.get("paths") else tree_id(root, man, logs), "failed": {}, "was": {},
+            "recorded": {i: sorted(w) for i, w in landed.items()}, "unreached": unreached}
+     tests, vouched, why, pending = now["tests"], {}, {}, {a["id"] for a in arms_}
+     if tests is None or now["check"] is None or ad is None or (not s.get("paths") and now["tree"] is None):
+         return {}, {i: "(b) the tree, the runner or `adapter_vars` cannot be read - no proof" for i in pending}, now
+-    for r in green_recs(logs):                                    # newest first
+-        sc = (r.get("scopes") or {}).get(name) if r.get("mode") == "redarm" and r.get("box") == box else None
++    by_id = {a["id"]: a for a in arms_}
++    for r, sc in ((r, sc) for r in (green_recs(logs) if recs is None else recs) if r.get("box") == box    # newest first
++                  for r, sc in arm_entries(r, name)):
+         said_ = sc.get("plants") if isinstance(sc, dict) else None
+         for pid in sorted(p for p in pending if isinstance(said_, dict) and said_.get(p) not in (None, "VOUCHED")):
+             pending.discard(pid)
+             now["failed"][pid] = (sc.get("failed_in") or {}).get(pid) if said_[pid] == "RED" and isinstance(
+                 sc.get("failed_in"), dict) else None
+             now["was"][pid] = sc.get("tests") if isinstance(sc.get("tests"), dict) else {}
++            now["from"][pid] = (r, sc)
++            if was is not None and fn_plant(by_id[pid]) and isinstance((sc.get("reach") or {}).get(pid), dict):
++                now["reach"][pid] = {p: reach_entry(by_id[pid]) if p == "entry" else h if p.endswith(PLANTED)
++                                     else (hash_as(root, p, was if p in arm_scripts(by_id[pid], root) else None) or "absent")[:16]
++                                     for p, h in sc["reach"][pid].items()}
+             w = proof_why(r, sc, pid, s, now, ad, root)
+             if w:
+                 why[pid] = w
+@@ -3371,6 +3410,16 @@ def plant_proofs(man, name, root, logs, box, tool=None, visible=None, landing=No
+     return vouched, why, now
+ 
+ 
++def arm_entries(r, name):
++    """[(the record it came from, the scope's entry)] of the red arms one record holds for a scope: a `redarm` record's own,
++    or each proof a `carry` record kept (`carry_scope`), under the task and time of the arm it was carried from."""
++    e = (r.get("scopes") or {}).get(name)
++    if r.get("mode") == "redarm":
++        return [(r, e)]
++    kept = e.get("proofs") if r.get("mode") == "carry" and isinstance(e, dict) else None
++    return [(dict(r, **p["from"]), p) for p in kept or [] if isinstance(p, dict) and isinstance(p.get("from"), dict)]
++
++
+ def older_reach(was, today):
+     """A function plant's reach recorded before cause 4 - its script's hash and the files it changed, none of the bytes it
+     left - read against today's, which holds them: the record is read as before, its plant re-armed once, named so."""
+@@ -3575,6 +3624,14 @@ def evidence(r, e, fp, suite, tree=None, arms=False):
+     return (whole, cases) if whole or cases else None
+ 
+ 
++def who_of(r, e, case=None):
++    """(task, ts) a pass is named by: the run's own; a carried one's is the run it came from, `carried by` said."""
++    f = (e.get("from") or {}) if r.get("mode") == "carry" else {}
++    f = f.get("whole") if case is None else (f.get("cases") or {}).get(case)
++    return ((f"{f['task']}, carried by {r.get('task', '?')}", str(f["ts"])) if isinstance(f, dict)
++            else (str(r.get("task", "?")), str(r.get("ts", "?"))))
++
++
+ def case_unkeyed(s, case, root, visible):
+     """A `--case` whose file - the id, its `:<line>` dropped, read from the scope's `cwd` - is a file under the root that
+     the scope's key does not hold (MV-31): outside its `paths`, or, for a scope with no `paths` (keyed on the tree,
+@@ -3611,7 +3668,7 @@ def green_state(name, logs, box, fp, suite, ad, case=None, tree=None, arms=False
+         ev = evidence(r, e, fp, suite, tree, arms)
+         if ev is None:
+             continue
+-        (whole, cases), who = ev, (str(r.get("task", "?")), str(r.get("ts", "?")))
++        (whole, cases), who = ev, who_of(r, e, case if case is not None and case in ev[1] else None)
+         if case is not None and case in cases:
+             n = cases[case]
+             return ("GO", *who, dict(zip(("passed", "failed", "skipped"), n))) if n else ("NO-GO", *who, {})
+@@ -3635,7 +3692,7 @@ def case_greens(name, logs, box, fp, suite, ad, ids, tree=None, recs=None):
+             continue
+         for c in left & set(ev[1]):
+             if ev[1][c]:
+-                out[c] = (str(r.get("task", "?")), str(r.get("ts", "?")), ev[1][c])
++                out[c] = (*who_of(r, e, c), ev[1][c])
+         left -= set(ev[1])
+         if ev[0] == "NO-GO":
+             break
+@@ -4711,6 +4768,180 @@ def cmd_anchor(man, root):
+     return result(counts, lines=lines, nogo=anchor_nogo(st), anchor=rel(apath, root))
+ 
+ 
++# ------------------------------------------- carry: the passes kept past an edit to the harness alone (M1-D13)
++def harness_files(man):
++    """The declared files of the harness: this runner, then the manifest's `harness` - the scripts that start a check and
++    grade nothing. Editing one says nothing of the code under test; `carry` keeps a pass past these alone."""
++    return (RUNNER,) + tuple(man.get("harness") or () if "harness" not in top_errors(man) else ())
++
++
++def runs_as(root, p):
++    """A harness file's hash today: the runner's is this file's, the key every pass is written under."""
++    return file_sha256(Path(__file__) if p == RUNNER else Path(root) / p)
++
++
++def read_passes(man, path):
++    """(the harness files' hashes then, {scope: its pass then}) of a passes file - one `carry` wrote, or one taken by hand in
++    its shape: `runner`, `scopes` {name: {entry, members {path: sha256}, ...}}, `harness` where it has one. The hashes of
++    the declared harness files alone are read: any other file reads as it is today. It vouches for nothing: a pass is
++    carried only where loop_times.jsonl holds its run."""
++    try:
++        d = json.loads(Path(path).read_text(encoding="utf-8"))
++        scopes = {n: e for n, e in d["scopes"].items() if isinstance(e["members"], dict) and isinstance(e["entry"], dict)}
++        seen = [(RUNNER, d["runner"])] + list((d.get("harness") or {}).items())
++    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
++        raise Refused(f"carry: {shown(str(path))} is no passes file ({type(exc).__name__}: {exc})")
++    seen += [(p, h) for e in scopes.values() for p, h in e["members"].items()]
++    was = {}
++    for p, h in seen:
++        if p in harness_files(man) and was.setdefault(p, h) != h:
++            raise Refused(f"carry: {shown(str(path))} holds two hashes of {p} - its passes were not earned under one harness")
++    return was, scopes
++
++
++def pass_moved(man, name, root, visible, then):
++    """What moved in a scope's pass since the passes file: its entry's first key, or the files that are no harness file -
++    each named -> a phrase, or None when nothing did."""
++    aside = lambda s: {k: v for k, v in s.items() if not is_note(k) and k not in ("plants",) + SCHEDULE_KEYS}    # noqa: E731
++    a, b, own = aside(then["entry"]), aside(man["scopes"][name]), harness_files(man)
++    if a != b:
++        return "its manifest entry moved: " + ", ".join(f"`{k}`" for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k))
++    now = {p: file_sha256(Path(root) / p) or "absent" for p in pass_files(man["scopes"][name], root, visible)}
++    old = then["members"]
++    out = [p for p in sorted(set(now) | set(old)) if p not in own and now.get(p) != old.get(p)]
++    return f"{', '.join(out[:3])}{f' (+{len(out) - 3})' if len(out) > 3 else ''} moved" if out else None
++
++
++def carry_graded(s, root, moved):
++    """The moved harness files a scope grades itself - one a plant of its patches, or the runner under its `paths`: an edit
++    there is an edit to what the scope tests, so nothing of it is carried."""
++    rx, hit = globs(s.get("paths")), set()
++    for a in s.get("plants") or []:
++        patch = str(a.get("patch") or "") if isinstance(a, dict) else ""
++        with contextlib.suppress(OSError, UnicodeDecodeError):
++            hit |= set(patch_targets((Path(root) / patch).read_text(encoding="utf-8")) if patch.endswith((".patch", ".diff")) else ())
++    return sorted(p for p in moved if p in hit or (p == RUNNER and rx is not None and rx.match(p)))
++
++
++def carry_scope(man, name, root, visible, logs, box, ad, recs, moved):
++    """One scope's entry of a `carry` record -> (entry or None, plants kept, why its pass is not kept or None). Its pass, or
++    each case's, is kept when the record holds it GO on today's bytes with the moved harness files read as they were
++    (`moved`: {path: sha256 then}), and no run spoke on today's bytes since - a red there stays the newest word. Each red
++    arm is kept by `plant_proofs`' own rules read the same way: one it would re-arm for any other cause is not kept."""
++    s, ent, src = man["scopes"][name], {}, lambda t, ts: {"task": t.split(", carried by ")[0], "ts": ts}    # noqa: E731
++    keys = [(fingerprint(man, name, root, visible, was=w), suite_hash(man, name, root, logs, w)) for w in (moved, None)]
++    (fp0, su0), (fp1, su1) = keys
++    today = green_state(name, logs, box, fp1, su1, ad, recs=recs)
++    then = green_state(name, logs, box, fp0, su0, ad, recs=recs)
++    why = None
++    if today:
++        why = f"red on today's bytes since {today[2]} by {today[1]}" if today[0] == "NO-GO" else None
++    elif outside(s) or fp1 is None or su1 is None:
++        why = OUTSIDE_WHY if outside(s) else "its files cannot be read"
++    elif then and then[0] == "GO":
++        ent = {"verdict": "GO", "fingerprint": fp1, "suite": su1, "from": {"whole": src(then[1], then[2])}, **then[3]}
++    else:
++        why = "no pass of it stood under that harness"
++    if not ent and fp1 is not None and su1 is not None and not outside(s):
++        ids = {c for r in recs for e in [(r.get("scopes") or {}).get(name)] if isinstance(e, dict) for c in e.get("case_go") or {}}
++        ids -= set(case_greens(name, logs, box, fp1, su1, ad, ids, recs=recs)) | set(case_reds(name, logs, box, fp1, su1, ad, ids, recs=recs))
++        got = case_greens(name, logs, box, fp0, su0, ad, ids, recs=recs) if not (today and today[0] == "GO") else {}
++        if got:
++            ent = {"case_fingerprint": fp1, "suite": su1, "case_go": {c: n for c, (_t, _s, n) in sorted(got.items())},
++                   "case_red": [], "from": {"cases": {c: src(t, ts) for c, (t, ts, _n) in sorted(got.items())}}}
++    proofs = {}
++    if s.get("plants"):
++        vouched, _why, now = plant_proofs(man, name, root, logs, box, visible=visible, was=moved, recs=recs)
++        check, arms = check_key(man, name), {a["id"]: a for a in s["plants"] if isinstance(a, dict)}
++        swap = lambda d, ps: {p: (runs_as(root, p) or "absent")[:16] if p in moved and p in ps else h for p, h in d.items()}    # noqa: E731
++        for pid in sorted(vouched):
++            r, sc = now["from"][pid]
++            tests, reach = swap(sc["tests"], sc["tests"]), swap(sc["reach"][pid], arm_scripts(arms[pid], root))
++            if (check, tests, reach) == (sc.get("check"), sc["tests"], sc["reach"][pid]):
++                continue                                              # it stands on today's bytes as it is
++            p = proofs.setdefault((r["task"], r["ts"]), {
++                "from": {"task": r["task"], "ts": r["ts"]}, "plants": {}, "reach": {}, "failed_in": {}, "tests": tests,
++                "check": check, "adapter": ad, **({"expected": sc["expected"]} if "expected" in sc else {})})
++            p["plants"][pid], p["reach"][pid] = "RED", reach
++            p["failed_in"][pid] = (sc.get("failed_in") or {}).get(pid)
++    if proofs:
++        ent["proofs"] = list(proofs.values())
++    if ent and ad:
++        ent["adapter"] = ad
++    return ent or None, sum(len(p["plants"]) for p in proofs.values()), why
++
++
++def write_passes(man, root, visible, logs, box, ad, path, why):
++    """The passes file of today's tree: each scope's pass that stands, the files it is keyed on and the harness it was read
++    under - what the next edit to the harness carries from. -> how many passes it holds."""
++    recs, out = green_recs(logs), {}
++    for name, s in man["scopes"].items():
++        if name in blocked(man) or not s.get("paths") or outside(s):
++            continue
++        fp, su = fingerprint(man, name, root, visible), suite_hash(man, name, root, logs)
++        st = green_state(name, logs, box, fp, su, ad, recs=recs)
++        if st and st[0] == "GO":
++            out[name] = {"task": st[1], "ts": st[2], "box": box, "fingerprint": fp, "suite": su, "entry": s, "members": {
++                p: file_sha256(Path(root) / p) or "absent" for p in sorted(pass_files(s, root, visible))}}
++    body = {"made": stamp(), "why": why, "runner": runs_as(root, RUNNER), "harness": {p: runs_as(root, p) for p in harness_files(man)},
++            "scopes": out}
++    Path(path).write_text(json.dumps(body, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
++    return len(out)
++
++
++def cmd_carry(man, root, task, src):
++    """`carry --from <passes.json> --task <ID>` (M1-D13): after an edit to the harness alone, the passes and red arms earned
++    under the harness that file names, kept on today's as one `mode: carry` record - nothing run. Each names the run it
++    came from; a scope whose entry or any other file moved is not carried, the file named. It trusts that the harness
++    edit left what each check runs as it was (the entry is compared, a script's inside is not): a script edit that changes
++    a filter, a flag or a variable is the editing task's to show. Then `<logs_dir>/<TASK>.passes.json`, for the next one."""
++    root, box, logs, ad = Path(root), this_box(), logs_of(man, root), adapter_of(man)
++    was, held = read_passes(man, src)
++    visible = visible_files(root, man, logs)
++    if visible is None or ad is None:
++        raise Refused("carry: the tree or `adapter_vars` cannot be read - no key of a pass can be told")
++    now = {p: runs_as(root, p) for p in dict.fromkeys(harness_files(man) + tuple(was))}
++    if None in now.values():
++        raise Refused(f"carry: {', '.join(p for p, h in now.items() if h is None)} of the harness cannot be read")
++    moved = {p: h for p, h in was.items() if h != now[p]}
++    recs, bl, ents, lines, n_pass, n_arm, n_not, stood = green_recs(logs), blocked(man), {}, [], 0, 0, 0, 0
++    lines += [f"harness: {p} moved {h[:12]} -> {now[p][:12]}" for p, h in sorted(moved.items())]
++    lines += [f"harness: {p} - no hash of it in the passes file: read as it is today" for p in now if p not in was]
++    for name in sorted(set(man["scopes"]) | set(held)) if moved else ():
++        s = man["scopes"].get(name)
++        if s is None or name in bl or not s.get("paths"):
++            why, ent, arms = "gone from the manifest" if s is None else bl.get(name) or "no `paths`: keyed on the whole tree", None, 0
++        elif own := carry_graded(s, root, moved):
++            why, ent, arms = f"it grades {', '.join(own)}", None, 0
++        else:
++            ent, arms, why = carry_scope(man, name, root, visible, logs, box, ad, recs, moved)
++            why = why and name in held and pass_moved(man, name, root, visible, held[name]) or why
++        whole = bool(ent and ent.get("verdict"))
++        stood += name in held and not whole and not why              # its pass stands on today's bytes as it is
++        n_pass, n_arm = n_pass + whole, n_arm + arms
++        if ent:
++            ents[name] = ent
++        said = ([f"pass of {ent['from']['whole']['ts']} by {ent['from']['whole']['task']}"] if whole else
++                [f"{len(ent['case_go'])} case(s)"] if ent and ent.get("case_go") else []) + ([f"{arms} red arm(s)"] if arms else [])
++        if said:
++            lines.append(f"{name} · carried: {' · '.join(said)}")
++        if why and name in held and not whole:
++            n_not += 1
++            lines.append(f"{name} · pass not carried: {why}")
++    if ents:
++        rec = {"ts": stamp(), "task": task, "mode": "carry", "seconds": 0.0, "verdict": "GO", "tree": tree_id(root, man, logs),
++               "box": box, "from": rel(Path(src).resolve(), root), "harness": {p: [h, now[p]] for p, h in sorted(moved.items())}, "scopes": ents}
++        with LOCK, open(logs / "loop_times.jsonl", "a", encoding="utf-8") as fh:   # append-only: one line
++            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
++    keep = logs / f"{task}.passes.json"
++    n = write_passes(man, root, visible, logs, box, ad, keep, f"the passes standing after {task}'s carry")
++    lines.append(f"passes: {n} stand on this tree - {rel(keep, root)} (the next harness edit's --from)")
++    return result(f"carry: {n_pass} pass(es) and {n_arm} red arm(s) carried · {n_not} pass(es) not carried · "
++                  f"{f'{stood} standing already · ' if stood else ''}{len(moved)} harness file(s) "
++                  f"moved · nothing run · box {box}", lines=lines, carried=sorted(ents),
++                  nogo="nothing carried: no pass or red arm stood under that harness on the bytes as they are" if moved and not ents and not stood else None)
++
++
+ # ------------------------------------------- copies: each annex tool against the root's own PLAYBOOK.md marker (item 6)
+ COPY_MARKER_RE = re.compile(r"^<!-- pb:file (tools/pb/[\w./-]+) md5:([0-9a-f]{12}) -->$")    # the annex's marker line
+ COPY_VERSION_RE = re.compile(r"^\*\*Version:? ?([0-9]+(?:\.[0-9]+)*)")
+@@ -6360,6 +6591,7 @@ def cmd_report(man, root, since=None, budget=None):
+     `foreign`: counted apart, the rest read - never a traceback, never a number read from a shape it cannot trust."""
+     path, recs, foreign = read_records(man, root)
+     recs = [r for r in recs if not since or r["ts"][:10] >= since]
++    n_carry, recs = sum(r["mode"] == "carry" for r in recs), [r for r in recs if r["mode"] != "carry"]    # no run: it ran nothing
+     if not recs:
+         return result(f"report: 0 runs · {foreign} foreign", lines=manifest_lines(man),
+                       nogo=f"no record of this runner's in {rel(path, root)}" + (f" since {since}" if since else "")
+@@ -6483,7 +6715,8 @@ def cmd_report(man, root, since=None, budget=None):
+     n_loop = sum(r.get("mode") in ("all", "changed") for r in recs)
+     n_read = sum(1 for r in loops if read_of(r)[0])
+     tline, tiers = tier_line(recs)
+-    lines += [tline, aline]
++    lines += [tline, aline] + ([f"carry: {n_carry} record(s) - passes and red arms kept past a harness edit, nothing run, "
++                               "in no count above"] if n_carry else [])
+     counts = (f"report: {len(recs)} runs · {foreign} foreign · {len(loops)} complete loops · "
+               f"{sum(r.get('mode') == 'changed' for r in recs)} changed · {len(by_task)} task label(s) · loops per "
+               f"task {n_loop / (sum(1 for t in looped if any(r.get('mode') in ('all', 'changed') for r in by_task[t])) or 1):.2f} · redundant {len(redundant)} · first-try "
+@@ -13272,6 +13505,116 @@ def selftest(progress=None):
+             rc, out = cp_call(cpr, "--all")
+             check("`copies` takes no scope and no run flag: a wrong call prints the right one", rc == 1
+                   and "the calls:" in out and f"{PROG} copies" in out, out[-300:])
++            # -- CY · carry (M1-D13): the passes and red arms kept past an edit to the harness alone --------------------
++            cy = tmp / "carry"
++            cy_files = {"game.py": "V = 1\n", "run.py": "import runpy, sys\nrunpy.run_path(sys.argv[1])\n", "p.patch":
++                        "--- a/game.py\n+++ b/game.py\n@@ -1 +1 @@\n-V = 1\n+V = 2\n", "t.py":
++                        "g = {}\nexec(open('game.py').read(), g)\nok = g['V'] == 1\n"
++                        "print('%d passed, %d failed, 0 skipped' % (ok, not ok))\nprint('=== GO ===' if ok else '=== NO-GO: V ===')\n"
++                        "raise SystemExit(0 if ok else 1)\n"}
++            cy_cmd = "{python} -S run.py t.py"
++            cy_man = {"logs_dir": "logs", "harness": ["run.py"], "scopes": {
++                "game": {"cmd": cy_cmd, "expected": 1, "paths": ["game.py", "run.py"], "plants": [
++                    {"id": "whole", "patch": "p.patch"}, {"id": "short", "patch": "p.patch", "cmd": cy_cmd + " short", "expected": 1}]},
++                "own": {"cmd": cy_cmd, "expected": 1, "paths": ["tools/pb/*.py"]}}}
++            (cy / "tools" / "pb").mkdir(parents=True)
++            (cy / "tools" / "pb" / "verify.py").write_text("# the runner's place in this tree\n", encoding="utf-8")
++            for n_, b_ in cy_files.items():
++                (cy / n_).write_text(b_, encoding="utf-8")
++            (cy / "verify.json").write_text(json.dumps(cy_man), encoding="utf-8")
++            real_fs, cy_n = file_sha256, [0]
++            cy_old = lambda p: "0" * 64 if Path(p).name == "verify.py" else real_fs(p)      # noqa: E731 - the runner before its edit
++
++            def cy_call(r_, *args):
++                out_ = io.StringIO()
++                with contextlib.redirect_stdout(out_), contextlib.redirect_stderr(io.StringIO()):
++                    rc_ = main(["--root", str(r_), "--manifest", str(r_ / "verify.json"), "--no-progress", "--task", "Y-1", *args])
++                return rc_, out_.getvalue()
++
++            def cy_then():                                    # both scopes GO, both plants RED, the passes file - under the old runner
++                got_ = [cy_call(cy, "game", "own"), cy_call(cy, "--redarm", "game")]
++                m_ = load_manifest(cy / "verify.json")
++                write_passes(m_, cy, visible_files(cy, m_, cy / "logs"), cy / "logs", "SELFBOX", {}, cy / "logs" / "then.json", "t")
++                return got_
++            cy_got = swap_("file_sha256", cy_old, cy_then)
++            check("carry's fixture: two scopes GO, two plants RED, under the runner before its edit",
++                  [rc_ for rc_, _o in cy_got] == [0, 0], [o_[-300:] for _r, o_ in cy_got])
++
++            def cy_root(edits=(), man_=None):                 # a copy of that tree, the harness edited: this runner and run.py
++                cy_n[0] += 1
++                r_ = tmp / f"carry{cy_n[0]}"
++                shutil.copytree(cy, r_)
++                for n_ in ("run.py",) + tuple(edits):
++                    (r_ / n_).write_text(cy_files[n_] + "# edited\n", encoding="utf-8")
++                if man_:
++                    (r_ / "verify.json").write_text(json.dumps(man_), encoding="utf-8")
++                return r_
++            cy_go = lambda r_, *a_: cy_call(r_, *(a_ or ("carry", "--from", str(r_ / "logs" / "then.json"))))     # noqa: E731
++            cy_rows = lambda r_: [json.loads(x_) for x_ in (r_ / "logs" / "loop_times.jsonl").read_text(encoding="utf-8").splitlines()]    # noqa: E731
++
++            def cy_kept():
++                """the harness alone edited: the pass and both red arms read, none run; a second carry adds no record"""
++                r_ = cy_root()
++                before_ = cy_go(r_, "game", "--eta")[1] + cy_go(r_, "--redarm", "game", "--eta")[1]
++                rc_, out_ = cy_go(r_)
++                run_, arm_ = cy_go(r_, "game", "--eta")[1], cy_go(r_, "--redarm", "game", "--eta")[1]
++                n_, last_ = len(cy_rows(r_)), cy_rows(r_)[-1]
++                rc2, out2 = cy_go(r_)
++                bad = [w for w, ok_ in (
++                    ("the edit voided nothing", "1 unit(s) to run" in before_ and "no pass of `game`" in before_),
++                    ("the carry", rc_ == 0 and "carry: 1 pass(es) and 2 red arm(s) carried · 1 pass(es) not carried · 2 harness" in out_),
++                    ("the scope that grades the runner", "own · pass not carried: it grades tools/pb/verify.py" in out_),
++                    ("the pass", "eta: 0 unit(s) to run, 1 read" in run_ and "by Y-1, carried by Y-1" in run_),
++                    ("the red arms", "0 arm(s) to run · 2 plant(s) read" in arm_),
++                    ("the record", last_["mode"] == "carry" and last_["from"] == "logs/then.json" and set(last_["harness"]) == {
++                        RUNNER, "run.py"} and "seconds" not in last_["scopes"]["game"]),
++                    ("the second carry", rc2 == 0 and len(cy_rows(r_)) == n_),
++                    ("the report", "carry: 1 record(s)" in cy_go(r_, "report")[1])) if not ok_]
++                return not bad, "; ".join(bad) + " | " + "\n".join((before_, out_, run_, arm_, out2))[-1500:]
++
++            def cy_moved():
++                """a test file, the graded code or the entry moved too: nothing carried, what moved named"""
++                bad, flag = [], json.loads(json.dumps(cy_man))
++                flag["scopes"]["game"]["cmd"] += " --quick"
++                for what_, edits, man_, said_ in (("t.py", ("t.py",), None, "t.py moved"), ("game.py", ("game.py",), None, "game.py moved"),
++                                                  ("the entry", (), flag, "its manifest entry moved: `cmd`")):
++                    r_ = cy_root(edits, man_)
++                    rc_, out_ = cy_go(r_)
++                    if not (rc_ == 1 and f"game · pass not carried: {said_}" in out_ and "carry: 0 pass(es) and 0 red arm(s)" in out_
++                            and all(x_["mode"] != "carry" for x_ in cy_rows(r_)) and "1 unit(s) to run" in cy_go(r_, "game", "--eta")[1]):
++                        bad.append(f"{what_}: {out_[-500:]}")
++                return not bad, " | ".join(bad)
++
++            def cy_red():
++                """a red written on today's bytes after the harness edit: never covered by the older pass"""
++                r_ = cy_root()
++                m_ = load_manifest(r_ / "verify.json")
++                vis_ = visible_files(r_, m_, r_ / "logs")
++                ent_ = {"verdict": "NO-GO", "passed": 0, "failed": 1, "skipped": 0, "fingerprint": fingerprint(m_, "game", r_, vis_),
++                        "suite": suite_hash(m_, "game", r_, r_ / "logs")}
++                with open(r_ / "logs" / "loop_times.jsonl", "a", encoding="utf-8") as fh_:
++                    fh_.write(json.dumps({"ts": stamp(), "task": "Y-2", "mode": "scope", "seconds": 1.0, "verdict": "NO-GO", "tree": None,
++                                          "box": "SELFBOX", "scopes": {"game": ent_}}) + "\n")
++                _rc, out_ = cy_go(r_)
++                return "game · pass not carried: red on today's bytes since" in out_ and "carry: 0 pass(es)" in out_, out_[-500:]
++            ok, why = cy_kept()
++            check("carry: this runner and a `harness` script edited - the pass and both red arms (one through its own `cmd`) kept, "
++                  "nothing run, each naming its run; the scope that grades the runner not; a second carry writes nothing", ok, why)
++            ok, why = cy_moved()
++            check("carry: a test file, the graded code or the manifest entry moved too - not carried, what moved named, the scope runs",
++                  ok, why)
++            ok, why = cy_red()
++            check("carry: a red on today's bytes stays the newest word, never covered by the pass from before", ok, why)
++            plant_("`carry_moved_test`: any file read as the passes file has it - red, a pass kept past a moved test file",
++                   not swap_("harness_files", lambda man: (RUNNER, "run.py", "t.py"), cy_moved)[0])
++            plant_("`carry_graded_unread`: a scope that grades the runner carried like any - red",
++                   not swap_("carry_graded", lambda s, root, moved: [], cy_kept)[0])
++            real_gs = green_state
++            plant_("`carry_over_red`: today's red read as no word - red, the older pass laid over it",
++                   not swap_("green_state", lambda *a_, **k_: (lambda st_: None if st_ and st_[0] == "NO-GO" else st_)(real_gs(*a_, **k_)),
++                             cy_red)[0])
++            rc, out = cy_call(cy, "carry")
++            check("`carry` with no --from: a wrong call prints the right one", rc == 1 and "carry --from <passes.json>" in out, out[-300:])
+             # -- P · the pool (v13.1, MV-28, M1-T114): the sections as jobs side by side, merged in the serial order ----
+             units_p, named_p = selftest_plan()
+             order_p, reads_p = [nm_ for nm_, _i, _r in named_p], {nm_: r_ for nm_, _i, r_ in named_p}
+@@ -13392,7 +13735,7 @@ class Parser(argparse.ArgumentParser):
+ def build_parser():
+     ap = Parser(prog="verify.py", description="PLAYBOOK annex §A.2 - the one runner. The calls: "
+                 + " · ".join(CALLS) + ". Guide: docs/agent/testing.md")
+-    ap.add_argument("scopes", nargs="*", metavar="scope", help="scope name(s), or one of: anchor, copies, list, report, selftest, start, touched")
++    ap.add_argument("scopes", nargs="*", metavar="scope", help="scope name(s), or one of: anchor, carry, copies, list, report, selftest, start, touched")
+     ap.add_argument("--all", action="store_true", help="the complete loop: every scope, then the smoke")
+     ap.add_argument("--case", help="one case of the one scope named, through its `case_cmd` or `cases` entry")
+     ap.add_argument("--changed", action="store_true", help="every scope a changed path touches, from the coverage anchor")
+@@ -13407,6 +13750,8 @@ def build_parser():
+                     "re-run - every scope and case named runs (as --force), the record marked `kind: measure`, never "
+                     "a redundant loop in `report` (N-18)")
+     ap.add_argument("--fresh", action="store_true", help="start: write the task's baseline again (default: keep the first)")
++    ap.add_argument("--from", dest="from_", metavar="FILE", help="carry: the passes file (`carry` writes <logs_dir>/<TASK>.passes.json) "
++                    "that names the harness files' hashes the passes were earned under")
+     ap.add_argument("--path", help="touched: the paths matching this glob, each with every task that touched it")
+     ap.add_argument("--redarm", metavar="SCOPE", nargs="?", const=True,
+                     help="the scope's plants, one scratch copy each, side by side once the clean copy is GO, each NO-GO - "
+@@ -13480,6 +13825,8 @@ def check_call(a):
+         raise CallError("--fresh goes with `start`")
+     if a.path is not None and cmd != "touched":
+         raise CallError("--path goes with `touched`")
++    if (a.from_ is not None) != (cmd == "carry"):
++        raise CallError("`carry` takes the passes file it keeps from: carry --from <passes.json> --task <ID>")
+     if cmd == "start" and (len(a.scopes) > 1 or a.base):
+         raise CallError("`start` takes --task <ID> and --fresh, nothing else")
+     if a.all and (a.scopes or a.case is not None or a.changed or a.redarm):
+@@ -13556,6 +13903,7 @@ def run_main(a, cmd, what):
+             man = load_manifest(manifest)
+             res = (with_stale(cmd_list(man, root), man, root, list(man["scopes"])) if cmd == "list" else cmd_report(man, root, a.since, a.budget) if cmd == "report"
+                    else cmd_anchor(man, root) if cmd == "anchor"
++                   else cmd_carry(man, root, task_of(a), a.from_) if cmd == "carry"
+                    else cmd_start(man, a, root, manifest) if cmd == "start"
+                    else cmd_touched(man, root, a.task, a.path) if cmd == "touched" else cmd_run(man, a, root, manifest))
+     except CallError as exc:

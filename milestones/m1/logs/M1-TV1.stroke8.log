@@ -1,0 +1,7 @@
+STATUS {"adapter": "NVIDIA GeForce RTX 5090", "fps": 56.0, "frame": 209, "sim_time": 3.577705144882202, "status": "ready", "step": 8}
+T0 4.77498166076839
+SHOT stroke-t0 step=52 sim_time=5.3452763725072145 :: the stroke as just painted
+SHOT stroke-t5 step=281 sim_time=9.939809713512659 :: painted stroke, 5.16 units of game time after the button came up
+SHOT stroke-t12 step=637 sim_time=16.904773565009236 :: painted stroke, 12.13 units of game time after the button came up
+SHOT stroke-t20 step=974 sim_time=24.910902984440327 :: painted stroke, 20.14 units of game time after the button came up
+SHOT stroke-t40 step=1649 sim_time=44.925102116540074 :: painted stroke, 40.15 units of game time after the button came up

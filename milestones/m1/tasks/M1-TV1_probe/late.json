@@ -1,0 +1,366 @@
+[
+ {
+  "id": "start",
+  "caption": "Massive preset dropped, slow-down off, paused",
+  "actions": [
+   {
+    "slowdown": false
+   },
+   {
+    "pause": true
+   },
+   {
+    "preset": "massive"
+   },
+   {
+    "rung": 1
+   }
+  ],
+  "frames": 3
+ },
+ {
+  "id": "late1-world",
+  "caption": "Neutron star, later point 1 of 5 (about step 28,000), paused",
+  "actions": [
+   {
+    "pause": true
+   },
+   {
+    "steps": 28000
+   },
+   {
+    "select": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     900,
+     900
+    ]
+   }
+  ],
+  "frames": 121
+ },
+ {
+  "id": "late1-zoom8",
+  "caption": "Later point 1 of 5, zoom 8, the pointer on the centre cell",
+  "actions": [
+   {
+    "zoom": 8,
+    "at": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     400,
+     400
+    ]
+   }
+  ],
+  "frames": 30
+ },
+ {
+  "id": "late1-zoom8b",
+  "caption": "Later point 1 of 5, 12 steps later, zoom 8",
+  "actions": [
+   {
+    "steps": 12
+   }
+  ],
+  "frames": 30
+ },
+ {
+  "id": "late1-back",
+  "caption": "zoom back",
+  "actions": [
+   {
+    "zoom": 1,
+    "at": [
+     400,
+     400
+    ]
+   }
+  ],
+  "frames": 3
+ },
+ {
+  "id": "late2-world",
+  "caption": "Neutron star, later point 2 of 5 (about step 29,300), paused",
+  "actions": [
+   {
+    "pause": true
+   },
+   {
+    "steps": 1288
+   },
+   {
+    "select": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     900,
+     900
+    ]
+   }
+  ],
+  "frames": 17
+ },
+ {
+  "id": "late2-zoom8",
+  "caption": "Later point 2 of 5, zoom 8, the pointer on the centre cell",
+  "actions": [
+   {
+    "zoom": 8,
+    "at": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     400,
+     400
+    ]
+   }
+  ],
+  "frames": 30
+ },
+ {
+  "id": "late2-zoom8b",
+  "caption": "Later point 2 of 5, 12 steps later, zoom 8",
+  "actions": [
+   {
+    "steps": 12
+   }
+  ],
+  "frames": 30
+ },
+ {
+  "id": "late2-back",
+  "caption": "zoom back",
+  "actions": [
+   {
+    "zoom": 1,
+    "at": [
+     400,
+     400
+    ]
+   }
+  ],
+  "frames": 3
+ },
+ {
+  "id": "late3-world",
+  "caption": "Neutron star, later point 3 of 5 (about step 30,600), paused",
+  "actions": [
+   {
+    "pause": true
+   },
+   {
+    "steps": 1288
+   },
+   {
+    "select": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     900,
+     900
+    ]
+   }
+  ],
+  "frames": 17
+ },
+ {
+  "id": "late3-zoom8",
+  "caption": "Later point 3 of 5, zoom 8, the pointer on the centre cell",
+  "actions": [
+   {
+    "zoom": 8,
+    "at": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     400,
+     400
+    ]
+   }
+  ],
+  "frames": 30
+ },
+ {
+  "id": "late3-zoom8b",
+  "caption": "Later point 3 of 5, 12 steps later, zoom 8",
+  "actions": [
+   {
+    "steps": 12
+   }
+  ],
+  "frames": 30
+ },
+ {
+  "id": "late3-back",
+  "caption": "zoom back",
+  "actions": [
+   {
+    "zoom": 1,
+    "at": [
+     400,
+     400
+    ]
+   }
+  ],
+  "frames": 3
+ },
+ {
+  "id": "late4-world",
+  "caption": "Neutron star, later point 4 of 5 (about step 31,900), paused",
+  "actions": [
+   {
+    "pause": true
+   },
+   {
+    "steps": 1288
+   },
+   {
+    "select": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     900,
+     900
+    ]
+   }
+  ],
+  "frames": 17
+ },
+ {
+  "id": "late4-zoom8",
+  "caption": "Later point 4 of 5, zoom 8, the pointer on the centre cell",
+  "actions": [
+   {
+    "zoom": 8,
+    "at": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     400,
+     400
+    ]
+   }
+  ],
+  "frames": 30
+ },
+ {
+  "id": "late4-zoom8b",
+  "caption": "Later point 4 of 5, 12 steps later, zoom 8",
+  "actions": [
+   {
+    "steps": 12
+   }
+  ],
+  "frames": 30
+ },
+ {
+  "id": "late4-back",
+  "caption": "zoom back",
+  "actions": [
+   {
+    "zoom": 1,
+    "at": [
+     400,
+     400
+    ]
+   }
+  ],
+  "frames": 3
+ },
+ {
+  "id": "late5-world",
+  "caption": "Neutron star, later point 5 of 5 (about step 33,200), paused",
+  "actions": [
+   {
+    "pause": true
+   },
+   {
+    "steps": 1288
+   },
+   {
+    "select": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     900,
+     900
+    ]
+   }
+  ],
+  "frames": 17
+ },
+ {
+  "id": "late5-zoom8",
+  "caption": "Later point 5 of 5, zoom 8, the pointer on the centre cell",
+  "actions": [
+   {
+    "zoom": 8,
+    "at": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     400,
+     400
+    ]
+   }
+  ],
+  "frames": 30
+ },
+ {
+  "id": "late5-zoom8b",
+  "caption": "Later point 5 of 5, 12 steps later, zoom 8",
+  "actions": [
+   {
+    "steps": 12
+   }
+  ],
+  "frames": 30
+ },
+ {
+  "id": "late5-back",
+  "caption": "zoom back",
+  "actions": [
+   {
+    "zoom": 1,
+    "at": [
+     400,
+     400
+    ]
+   }
+  ],
+  "frames": 3
+ }
+]

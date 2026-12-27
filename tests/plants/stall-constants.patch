@@ -32,3 +32,9 @@
    "m_nu": 8,
    "f_dep": 0.05,
    "sigma_bh": 6000,
+--- a/assets/calibration.json
++++ b/assets/calibration.json
+@@ -17,2 +17,2 @@
+-  "physics_hash": "8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402",
++  "physics_hash": "8f869ec6b783846ba25cdb82452a4dcf8f190075762f7d3a8c25279c5979e3f9",
+   "preset_mass_sb": {

@@ -1,0 +1,11 @@
+--- a/tools/pb/verify.py
++++ b/tools/pb/verify.py
+@@ -4318,7 +4318,7 @@
+ 
+     def arm_run(i, arm):
+         """`arm_go`, once the arm holds its share of the sweep's slots (M1-D16); at once where the campaign runs by itself."""
+-        if slots is None:
++        if True:
+             return arm_go(i, arm)
+         whole = arm is None or not narrow_of(arm) and plant_case(arm) is None and "cmd" not in arm
+         cases = s.get("cases") if whole else None

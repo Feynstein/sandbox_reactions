@@ -1,0 +1,69 @@
+==== 2026-12-24T15:48:40-05:00 stages · clean: proven by M1-TR1b, carried by M1-D16 2026-12-24T14:38:19-05:00 (fingerprint 1e754d3eba8a) · 5 keyed file(s) compared in each arm's copy, no clean copy run · no copy record
+==== 2026-12-24T15:42:52-05:00 stages · plant stage-hold-one · a fresh scratch copy of the tree
+planted stage-hold-one: tests/plants/stage-hold-one.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-24T15:42:57-05:00 stages[giant] · task M1-D16 · box laserax-ai :: bash tests/gpu.sh stages physics the_giant
+-- stages[giant] · exit=101 · 341.21 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-u6adanbs/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-u6adanbs/arm1/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 21.73s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test stages::the_giant_preset_shows_its_stages_down_to_black_hole ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+giant step=17 t=0.15 shown=protostar raw=protostar M=18963.9 (m_up_sb 6252.3)
+giant step=753 t=3.88 shown=main_sequence raw=main_sequence M=18948.1 (m_up_sb 6252.3)
+giant step=1137 t=5.89 shown=he_core raw=he_core M=18934.0 (m_up_sb 6252.3)
+giant step=6961 t=53.32 shown=o_burn raw=o_burn M=17377.4 (m_up_sb 6252.3)
+giant step=7425 t=56.51 shown=si_burn raw=si_burn M=17217.0 (m_up_sb 6252.3)
+giant step=8273 t=61.03 shown=core_collapse raw=core_collapse M=16966.1 (m_up_sb 6252.3)
+giant step=8274 t=61.04 shown=supernova raw=supernova M=16965.7 (m_up_sb 6252.3)
+giant step=8322 t=61.24 shown=black_hole raw=black_hole M=16947.9 (m_up_sb 6252.3)
+SR-HEADLESS DONE steps=8322 sim_time=61.236502 until=met
+giant shown (8322 steps, exit 0): [("protostar", 17), ("main_sequence", 753), ("he_core", 1137), ("o_burn", 6961), ("si_burn", 7425), ("core_collapse", 8273), ("supernova", 8274), ("black_hole", 8322)]
+
+thread 'stages::the_giant_preset_shows_its_stages_down_to_black_hole' (1521845) panicked at crates/sr-engine/tests/gpu/stages.rs:203:5:
+giant: displayed (step, stage) without 3 identical raw results behind it: [(753, "main_sequence"), (1137, "he_core"), (6961, "o_burn"), (7425, "si_burn"), (8322, "black_hole")]; shown [("protostar", 17), ("main_sequence", 753), ("he_core", 1137), ("o_burn", 6961), ("si_burn", 7425), ("core_collapse", 8273), ("supernova", 8274), ("black_hole", 8322)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    stages::the_giant_preset_shows_its_stages_down_to_black_hole
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 293.69s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-24T15:42:52-05:00 stages · plant stage-hold-long · a fresh scratch copy of the tree
+planted stage-hold-long: tests/plants/stage-hold-long.patch -> crates/sr-physics/src/observe/stages.rs
+== 2026-12-24T15:42:57-05:00 stages[giant] · task M1-D16 · box laserax-ai :: bash tests/gpu.sh stages physics the_giant
+-- stages[giant] · exit=101 · 330.81 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-u6adanbs/arm2/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-u6adanbs/arm2/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 25.36s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test stages::the_giant_preset_shows_its_stages_down_to_black_hole ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+giant step=2097 t=10.83 shown=main_sequence raw=main_sequence M=18887.1 (m_up_sb 6252.3)
+giant step=8273 t=61.03 shown=core_collapse raw=core_collapse M=16966.1 (m_up_sb 6252.3)
+giant step=8274 t=61.04 shown=supernova raw=supernova M=16965.7 (m_up_sb 6252.3)
+giant step=8946 t=63.51 shown=black_hole raw=black_hole M=16732.5 (m_up_sb 6252.3)
+SR-HEADLESS DONE steps=8946 sim_time=63.512486 until=met
+giant shown (8946 steps, exit 0): [("main_sequence", 2097), ("core_collapse", 8273), ("supernova", 8274), ("black_hole", 8946)]
+
+thread 'stages::the_giant_preset_shows_its_stages_down_to_black_hole' (1520126) panicked at crates/sr-engine/tests/gpu/stages.rs:206:9:
+giant: protostar is missing, or comes before the stages ahead of it (searched from displayed #0); the run ended at step 8946 (exit 0); displayed stages with the step each first showed at: [("main_sequence", 2097), ("core_collapse", 8273), ("supernova", 8274), ("black_hole", 8946)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    stages::the_giant_preset_shows_its_stages_down_to_black_hole
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 304.95s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

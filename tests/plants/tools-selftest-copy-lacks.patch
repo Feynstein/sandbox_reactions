@@ -1,0 +1,11 @@
+--- a/tools/pb/verify.py
++++ b/tools/pb/verify.py
+@@ -4292,7 +4292,7 @@
+ 
+     def arm_in(i, arm, label, copy):
+         scratch_copy(root, copy, include, keep)
+-        lacks = copy_lacks(copy, keyed) if proof else None    # M1-D14: in place of a clean copy, no test run
++        lacks = None
+         if lacks:
+             return lacks, None
+         nar = narrow_of(arm)                                  # MV-32: a narrowed command's own clean - no plant

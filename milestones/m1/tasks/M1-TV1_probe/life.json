@@ -1,0 +1,359 @@
+[
+ {
+  "id": "start",
+  "caption": "Massive preset dropped, slow-down off, paused",
+  "actions": [
+   {
+    "slowdown": false
+   },
+   {
+    "pause": true
+   },
+   {
+    "preset": "massive"
+   }
+  ],
+  "frames": 3
+ },
+ {
+  "id": "iron-core-paused",
+  "caption": "Massive preset at about step 19,900, paused, the star selected",
+  "actions": [
+   {
+    "pause": true
+   },
+   {
+    "steps": 19900
+   },
+   {
+    "select": [
+     400,
+     400
+    ]
+   }
+  ],
+  "frames": 89
+ },
+ {
+  "id": "iron-age-1",
+  "caption": "The same star running at the slowest rung, a few seconds: the age line",
+  "actions": [
+   {
+    "rung": 1
+   },
+   {
+    "pause": false
+   }
+  ],
+  "frames": 200
+ },
+ {
+  "id": "iron-age-2",
+  "caption": "Still running, a little later: the age line",
+  "actions": [],
+  "frames": 200
+ },
+ {
+  "id": "supernova-paused",
+  "caption": "About step 22,000: paused",
+  "actions": [
+   {
+    "pause": true
+   },
+   {
+    "steps": 2000
+   }
+  ],
+  "frames": 19
+ },
+ {
+  "id": "supernova-age",
+  "caption": "Running at the slowest rung at about step 22,000: the age line",
+  "actions": [
+   {
+    "pause": false
+   }
+  ],
+  "frames": 300
+ },
+ {
+  "id": "ns1-world",
+  "caption": "Neutron star, point 1 of 5 (about step 25,000), whole world, paused",
+  "actions": [
+   {
+    "pause": true
+   },
+   {
+    "steps": 2960
+   },
+   {
+    "zoom": 1,
+    "at": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     900,
+     900
+    ]
+   }
+  ],
+  "frames": 23
+ },
+ {
+  "id": "ns1-zoom8",
+  "caption": "Point 1 of 5, zoom 8 on the neutron star, the pointer on its centre cell",
+  "actions": [
+   {
+    "zoom": 8,
+    "at": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     400,
+     400
+    ]
+   }
+  ],
+  "frames": 30
+ },
+ {
+  "id": "ns1-zoom8b",
+  "caption": "Point 1 of 5, 12 steps later, zoom 8",
+  "actions": [
+   {
+    "steps": 12
+   }
+  ],
+  "frames": 30
+ },
+ {
+  "id": "ns2-world",
+  "caption": "Neutron star, point 2 of 5 (about step 25,700), whole world, paused",
+  "actions": [
+   {
+    "pause": true
+   },
+   {
+    "steps": 688
+   },
+   {
+    "zoom": 1,
+    "at": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     900,
+     900
+    ]
+   }
+  ],
+  "frames": 14
+ },
+ {
+  "id": "ns2-zoom8",
+  "caption": "Point 2 of 5, zoom 8 on the neutron star, the pointer on its centre cell",
+  "actions": [
+   {
+    "zoom": 8,
+    "at": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     400,
+     400
+    ]
+   }
+  ],
+  "frames": 30
+ },
+ {
+  "id": "ns2-zoom8b",
+  "caption": "Point 2 of 5, 12 steps later, zoom 8",
+  "actions": [
+   {
+    "steps": 12
+   }
+  ],
+  "frames": 30
+ },
+ {
+  "id": "ns3-world",
+  "caption": "Neutron star, point 3 of 5 (about step 26,500), whole world, paused",
+  "actions": [
+   {
+    "pause": true
+   },
+   {
+    "steps": 788
+   },
+   {
+    "zoom": 1,
+    "at": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     900,
+     900
+    ]
+   }
+  ],
+  "frames": 15
+ },
+ {
+  "id": "ns3-zoom8",
+  "caption": "Point 3 of 5, zoom 8 on the neutron star, the pointer on its centre cell",
+  "actions": [
+   {
+    "zoom": 8,
+    "at": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     400,
+     400
+    ]
+   }
+  ],
+  "frames": 30
+ },
+ {
+  "id": "ns3-zoom8b",
+  "caption": "Point 3 of 5, 12 steps later, zoom 8",
+  "actions": [
+   {
+    "steps": 12
+   }
+  ],
+  "frames": 30
+ },
+ {
+  "id": "ns4-world",
+  "caption": "Neutron star, point 4 of 5 (about step 27,600), whole world, paused",
+  "actions": [
+   {
+    "pause": true
+   },
+   {
+    "steps": 1088
+   },
+   {
+    "zoom": 1,
+    "at": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     900,
+     900
+    ]
+   }
+  ],
+  "frames": 16
+ },
+ {
+  "id": "ns4-zoom8",
+  "caption": "Point 4 of 5, zoom 8 on the neutron star, the pointer on its centre cell",
+  "actions": [
+   {
+    "zoom": 8,
+    "at": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     400,
+     400
+    ]
+   }
+  ],
+  "frames": 30
+ },
+ {
+  "id": "ns4-zoom8b",
+  "caption": "Point 4 of 5, 12 steps later, zoom 8",
+  "actions": [
+   {
+    "steps": 12
+   }
+  ],
+  "frames": 30
+ },
+ {
+  "id": "ns5-world",
+  "caption": "Neutron star, point 5 of 5 (about step 29,200), whole world, paused",
+  "actions": [
+   {
+    "pause": true
+   },
+   {
+    "steps": 1588
+   },
+   {
+    "zoom": 1,
+    "at": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     900,
+     900
+    ]
+   }
+  ],
+  "frames": 18
+ },
+ {
+  "id": "ns5-zoom8",
+  "caption": "Point 5 of 5, zoom 8 on the neutron star, the pointer on its centre cell",
+  "actions": [
+   {
+    "zoom": 8,
+    "at": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     400,
+     400
+    ]
+   }
+  ],
+  "frames": 30
+ },
+ {
+  "id": "ns5-zoom8b",
+  "caption": "Point 5 of 5, 12 steps later, zoom 8",
+  "actions": [
+   {
+    "steps": 12
+   }
+  ],
+  "frames": 30
+ }
+]

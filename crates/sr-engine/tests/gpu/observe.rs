@@ -578,7 +578,7 @@ fn close(a: f64, b: f64) -> bool {
 
 /// Each listed object's `mass_suns`, `predicted_ending` and `ending` are the library's for its `mass_sb` — MassScale::to_suns,
 /// Predictor::predict (the fate ids), no ending in a life's first t.u. — and the last frame's heaviest object's `age_years` is
-/// what the library's AgeClock reads when fed every frame's heaviest object (its mass, central hydrogen and shown stage) — the
+/// what the library's AgeClock reads when fed every frame's heaviest object (its mass, central hydrogen, spending at c and shown stage) — the
 /// stages a life this short shows have no fuel but hydrogen. Within 1e-12: serde_json's float parse is not correctly rounded
 /// (M0-D100); the Watch's own reading of the last frame equals the library's bit for bit.
 #[test]
@@ -608,7 +608,7 @@ fn the_four_readouts_are_the_librarys_for_the_last_frame() {
         };
         let shown = s.shown.map(|id| Stage::from_id(&json!(id)).unwrap());
         assert!(matches!(shown, None | Some(Stage::Cloud | Stage::Collapsing | Stage::Protostar | Stage::MainSequence)), "{shown:?}");
-        let mut o = Object { id: s.id, mass: s.mass, ..Object::default() };
+        let mut o = Object { id: s.id, mass: s.mass, spend_c: s.spend_c, ..Object::default() };
         o.x_c[0] = s.x_h_c;
         clock.update(*t, *t, &[o], |_| shown);
     }
@@ -712,8 +712,9 @@ fn one_block(mass: f32) -> BlockSummary {
         neutrino_deposited: 0.0,
         unbound: 0.0,
         sinks: 0,
+        outflow: 0.0,
     };
-    BlockSummary { origin: [0, 0], size: [8, 8], columns: 2, blocks: vec![block(mass), block(0.0), block(0.0), block(0.0)], sinks: Vec::new() }
+    BlockSummary { origin: [0, 0], size: [8, 8], columns: 2, blocks: vec![block(mass), block(0.0), block(0.0), block(0.0)], held: false, sinks: Vec::new() }
 }
 
 /// With no calibration embedded the four readouts are written null (M0-D103's Deliver): the same frame through a Watch on no
@@ -737,4 +738,91 @@ fn a_watch_with_no_calibration_writes_the_four_as_null() {
     }
     assert!(some["mass_suns"].is_f64() && some["predicted_ending"].is_array(), "{some}");
     assert!(some["ending"].is_null() && some["age_years"].is_null(), "{some}");
+}
+
+/// The heat flowing out through the outer sides of `members` (world blocks), summed in f64 from a dump's F planes with no block's
+/// own sum: a side counts where the block beyond it is not a member, its F the mean of the two cells on each face, the cell's own
+/// where the world ends. With it Σ|F| over every member block's faces, the shared ones too: the scale of the f32 sums' rounding.
+fn through_the_outer_sides(flux: &[f32], width: usize, height: usize, members: &std::collections::BTreeSet<(i64, i64)>) -> (f64, f64) {
+    let cells = width * height;
+    let (mut sum, mut scale) = (0.0, 0.0);
+    for &(bx, by) in members {
+        for (dx, dy) in [(-1i64, 0i64), (1, 0), (0, -1), (0, 1)] {
+            let outer = !members.contains(&(bx + dx, by + dy));
+            for k in 0..4 {
+                let edge = |d: i64| if d > 0 { 3 } else { 0 };
+                let (x, y) = if dx != 0 { (4 * bx + edge(dx), 4 * by + k) } else { (4 * bx + k, 4 * by + edge(dy)) };
+                let at = |x: i64, y: i64| f64::from(flux[if dx != 0 { 0 } else { cells } + y as usize * width + x as usize]);
+                let (nx, ny) = (x + dx, y + dy);
+                let there = nx >= 0 && ny >= 0 && nx < width as i64 && ny < height as i64;
+                let f = 0.5 * (at(x, y) + if there { at(nx, ny) } else { at(x, y) });
+                sum += if outer { (dx + dy) as f64 * f } else { 0.0 };
+                scale += f.abs();
+            }
+        }
+    }
+    (sum, scale)
+}
+
+/// M1-D25 (m1_contrat.md §1.8, G-OUTFLOW) — on the Sun-like life's dumps, each object's outflow in the observers' snapshot is the flux
+/// through its outer sides, summed from the same dump's F: the sides its blocks share cancel. The last one is a star that shines.
+#[test]
+fn a_stars_outflow_is_the_flux_through_its_outer_sides() {
+    let Continued { dir, steps } = continued_life();
+    let real = |v: &Value| v.as_str().and_then(|s| s.parse::<f64>().ok()).unwrap_or_else(|| panic!("not an exact f64: {v}"));
+    let mut last = (0.0, 0.0);
+    for step in (CONTINUE_EVERY..*steps).step_by(CONTINUE_EVERY as usize).chain([*steps]) {
+        let path = dir.join("whole").join("dumps").join(format!("s_{step}.bin"));
+        let dump = Dump::from_bytes(&std::fs::read(&path).unwrap()).unwrap();
+        let flux = dump.flux.as_ref().expect("a P5 run dumps F");
+        let snapshot: Value = serde_json::from_str(&std::fs::read_to_string(observers_path(&path)).unwrap()).unwrap();
+        let tracker = &snapshot["watch"]["tracker"];
+        let objects = tracker["objects"].as_array().expect("objects");
+        assert!(!objects.is_empty(), "step {step}: no object");
+        for o in objects {
+            let p = tracker["previous"].as_array().unwrap().iter().find(|p| p["id"] == o["id"]).expect("the object's blocks");
+            let members = p["blocks"].as_array().unwrap().iter().map(|b| (b[0].as_i64().unwrap(), b[1].as_i64().unwrap())).collect();
+            let (want, scale) = through_the_outer_sides(flux, dump.world.width as usize, dump.world.height as usize, &members);
+            let got = real(&o["outflow"]);
+            println!("step {step} object {}: {} blocks, outflow {got:.4}, through the outer sides {want:.4} (Σ|F| {scale:.4}), L {:.4}", o["id"], members.len(), real(&o["luminosity"]));
+            // 16 faces a block, two values each: under 32 roundings of 2⁻²⁴ on what its faces hold.
+            let band = 32.0 * scale / f64::from(1u32 << 24);
+            assert!((got - want).abs() <= band, "step {step}: {got} against {want}, band {band}");
+            last = (got, band);
+        }
+    }
+    assert!(last.0 > 100.0 * last.1, "the last dump's star shines, far above the rounding: {last:?}");
+}
+
+/// M1-D25, the adversarial line — what a step held across two frames reads: P4 has written its push over `side.flux` and P5 has not
+/// written F back, so the plane is neither step's F and the summary says `held`; the frame that ends the step is not, and its blocks
+/// read the F it left. scenes/sun_disk.json, P5 at its fewest rounds a submission.
+#[test]
+fn a_held_step_leaves_no_flux_to_read_and_the_summary_says_so() {
+    use sr_engine::step::latch::FramePlan;
+    let gpu = super::device();
+    let run = super::dump::Run::sun_disk(&gpu);
+    run.step.run(&gpu.device, &gpu.queue, 30);
+    let size = |s: &BlockSummary| s.blocks.iter().map(|b| f64::from(b.outflow.abs())).sum::<f64>();
+    let whole = run.step.summarise(&gpu.device, &gpu.queue);
+    let was = size(&whole);
+    assert!(!whole.held && was > 0.0);
+    run.step.set_heat_rounds(Some(sr_engine::step::heat::MIN_ROUNDS));
+    let frame = || {
+        let mut encoder = gpu.device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("frame") });
+        run.step.encode_frame(&FramePlan { steps: 1, slow_down: false }, &mut encoder);
+        gpu.queue.submit([encoder.finish()]);
+        gpu.device.poll(wgpu::PollType::wait_indefinitely()).unwrap();
+        run.step.poll_frames(&gpu.device).pop().expect("the frame read back")
+    };
+    let held = (0..64).map(|_| frame()).find(|f| f.report.carried).expect("no frame of 8 rounds left a step held in 64");
+    let push = size(&held.summary);
+    println!("Σ|outflow| of the blocks at step 30 {was:.4e}; with a step held {push:.4e}");
+    assert!(held.summary.held, "the summary taken inside a step says so");
+    assert!(push < 0.5 * was || push > 2.0 * was, "the held step's plane still reads as F: {push:e} against {was:e}");
+    let ended = (0..64).map(|_| frame()).find(|f| !f.report.carried).expect("the held step never ended");
+    assert!(!ended.summary.held);
+    let out = size(&ended.summary);
+    println!("the frame that ends it {out:.4e}");
+    assert!((0.5 * was..2.0 * was).contains(&out), "the ended step's blocks read its F: {out:e} against {was:e}");
 }

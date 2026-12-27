@@ -1,0 +1,26 @@
+== 2026-12-26T01:32:19-05:00 measure_ui[run] · task M1-V1 · box laserax-ai :: bash tests/measure/check.sh {case}
+-- measure_ui[run] · exit=0 · 3.47 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-UI p95_ms=8.318 frames=20 adapter=llvmpipe (LLVM 20.1.2, 256 bits)
+SR-UI render_reserve_ms=8.818 file=/tmp/tmp.Rk2JnIqMrw/cal.json (the next build embeds it)
+measure-ui run: SR-UI p95_ms=8.318, the copy holds render_reserve_ms = p95 + 0.5, every other key and the real file unchanged
+=== GO ===
+
+== 2026-12-26T01:32:23-05:00 measure_ui[refuse] · task M1-V1 · box laserax-ai :: bash tests/measure/check.sh {case}
+-- measure_ui[refuse] · exit=0 · 4.42 s
+measure-ui refuse: a bad frame count, a missing one, --capture beside it, --calibration alone → exit 4; a file that is no calibration → exit 3, untouched; a software adapter without --calibration → exit 3, the real file untouched
+=== GO ===
+
+== 2026-12-26T14:08:49-05:00 measure_ui[run] · task M1-V1 · box laserax-ai :: bash tests/measure/check.sh {case}
+== 2026-12-26T14:08:50-05:00 measure_ui[refuse] · task M1-V1 · box laserax-ai :: bash tests/measure/check.sh {case}
+-- measure_ui[run] · exit=0 · 12.67 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-UI p95_ms=15.716 frames=20 adapter=llvmpipe (LLVM 20.1.2, 256 bits)
+SR-UI render_reserve_ms=16.216 file=/tmp/tmp.MSrlTVhgmM/cal.json (the next build embeds it)
+measure-ui run: SR-UI p95_ms=15.716, the copy holds render_reserve_ms = p95 + 0.5, every other key and the real file unchanged
+=== GO ===
+
+-- measure_ui[refuse] · exit=0 · 18.41 s
+measure-ui refuse: a bad frame count, a missing one, --capture beside it, --calibration alone → exit 4; a file that is no calibration → exit 3, untouched; a software adapter without --calibration → exit 3, the real file untouched
+=== GO ===
+

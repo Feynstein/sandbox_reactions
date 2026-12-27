@@ -38,7 +38,7 @@ use sr_engine::gpu::Gpu;
 use sr_engine::scene::{Scene, TestSettings};
 use sr_engine::state::{book_totals, Booking, SideFields, State as GpuState, WorldConfig, BOOK_GROUPS, TERMS};
 use sr_engine::step::boxfit::BoxMode;
-use sr_engine::step::heat::{set_default_precond, HeatPrecond, HeatReport, HeatSetup, MIN_ROUNDS, SLOTS};
+use sr_engine::step::heat::{set_default_precond, set_direct_levels, HeatPrecond, HeatReport, HeatSetup, MIN_ROUNDS, SLOTS};
 use sr_engine::step::{EosGpu, Passes, Step};
 use sr_physics::eos::Eos;
 use sr_physics::reference::heat::{lambda, Flux, Heat, Pass, TestFlags};
@@ -1803,6 +1803,43 @@ mod multigrid {
         let multigrid = rounds(case, &gpu, &s, &ctx, HeatPrecond::Multigrid);
         println!("SR-MG {}: the first pass converges in {multigrid} V-cycle rounds (the model {model}, the bound {}), {jacobi} Jacobi rounds", case.file, 2 * model);
         assert!(multigrid <= 2 * model, "{multigrid} V-cycle rounds, over 2 × the model's {model}");
+    }
+
+    /// M1-D9 — four steps in a row from `case`'s start, at `rounds` slots a submission: each step's record and submissions, then
+    /// the bits of the state, the light booked, F at every face, side.flux and the rate the next step starts from.
+    fn four_steps(case: &Case, direct: bool, rounds: usize) -> (Vec<(HeatReport, u32)>, Vec<u64>) {
+        struct Back(bool);
+        impl Drop for Back {
+            fn drop(&mut self) {
+                set_direct_levels(self.0);
+            }
+        }
+        let (scene, _, st, _) = load(case);
+        let back = Back(set_direct_levels(direct));
+        let gpu = OnGpu::new(&scene.physics().unwrap(), flags(&scene), &st);
+        drop(back);
+        gpu.step.set_heat_precond(HeatPrecond::Multigrid);
+        let steps = (0..4).map(|_| gpu.pass_in(case.dt, Some(rounds))).collect();
+        let (x, y) = gpu.faces();
+        let rate = gpu.step.heat_rate(&gpu.gpu.device, &gpu.gpu.queue).unwrap();
+        let wide = |v: Vec<f32>| v.into_iter().map(f64::from).collect::<Vec<_>>();
+        let all = [gpu.planes().planes, gpu.radiated(), x, y, wide(read(&gpu.gpu, gpu.side.flux())), wide(rate)];
+        (steps, all.iter().flatten().map(|v| v.to_bits()).collect())
+    }
+
+    /// M1-D9 — the web's recording (`set_direct_levels`: the levels and the V-cycles direct, each entry reading its own word)
+    /// is the desktop's bit for bit, over every slot in one submission and carried at 8 slots a submission.
+    #[test]
+    fn gpu_the_webs_recording_is_the_desktops_bit_for_bit() {
+        for case in [&HOT, &RIM] {
+            for rounds in [SLOTS, MIN_ROUNDS] {
+                let (sized, direct) = (four_steps(case, false, rounds), four_steps(case, true, rounds));
+                println!("SR-MG {} at {rounds} slots a submission: sized {:?}, direct {:?}", case.file, sized.0, direct.0);
+                assert!(sized.0.iter().all(|(r, _)| r.converged && r.rounds > 0), "every step ran the V-cycle");
+                assert_eq!(sized.0, direct.0, "{}: the records and the submissions", case.file);
+                assert!(sized.1 == direct.1, "{}: the web's recording moved a bit at {rounds} slots a submission", case.file);
+            }
+        }
     }
 
     #[test]

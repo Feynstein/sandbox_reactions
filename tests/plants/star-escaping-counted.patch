@@ -1,0 +1,12 @@
+--- a/crates/sr-app/src/ui/right.rs
++++ b/crates/sr-app/src/ui/right.rs
+@@ -338,7 +338,8 @@
+     /// The mass `star.mass` reads (m1_contrat.md §1.6): M, and once the star has exploded only what it holds, M − M_unb. The
+     /// blast's gas is on its way out; counted, it left in one read where it thinned to an object of its own (M1-D1).
+     fn held_mass(&self, o: &Object) -> f64 {
+-        if self.exploded.contains(&o.id) {
++        // Planted: the gas a blast threw off still counts, and leaves in one read where it splits off (M0's readout).
++        if self.exploded.contains(&o.id) && o.unbound < 0.0 {
+             (o.mass - o.unbound).max(0.0)
+         } else {
+             o.mass

@@ -1201,6 +1201,11 @@ struct MgStep {
 @group(0) @binding(22) var<storage, read_write> mg_vec: array<f32>;
 @group(0) @binding(23) var<uniform> mg_layout: MgLayout;
 @group(0) @binding(24) var<uniform> mg_step: MgStep;
+// The web's recording (step/heat.rs `DIRECT_LEVELS`, M1-D9), compiled only there: `//@direct ` stripped. A slot's levels and
+// V-cycle are dispatched over the world's levels, never sized by the GPU, so each entry reads its own word of its slot's args
+// buffer — the size `heat_round` wrote, 0 for an idle one — and does nothing on a 0.
+//@direct @group(0) @binding(25) var<storage, read> mg_words: array<u32>;
+//@direct fn mg_idle(k: u32) -> bool { return mg_words[arrayLength(&mg_words) - 3u * (MGA_COUNT - k)] == 0u; }
 
 var<workgroup> mg_tile: array<f32, 324>;
 // `mg_coarse`'s coarsest level, z (M0-T124): both sides ≤ MG_LAST, so a cell an invocation.
@@ -1316,6 +1321,7 @@ fn mg_residual(l: u32, d: vec2<u32>, x: u32, y: u32, z: u32) -> f32 {
 
 @compute @workgroup_size(8, 8)
 fn mg_level0(@builtin(global_invocation_id) id: vec3<u32>) {
+    //@direct if (mg_idle(MGA_LEVEL0)) { return; }
     if (id.x >= abox.w || id.y >= abox.h) {
         return;
     }
@@ -1356,6 +1362,7 @@ fn mg_level0(@builtin(global_invocation_id) id: vec3<u32>) {
 
 @compute @workgroup_size(8, 8)
 fn mg_coarsen(@builtin(global_invocation_id) id: vec3<u32>) {
+    //@direct if (mg_idle(MGA_COARSEN + mg_step.level)) { return; }
     let l = mg_step.level;
     let fine = mg_dims(l);
     let d = mg_dims(l + 1u);
@@ -1401,6 +1408,7 @@ fn mg_coarsen(@builtin(global_invocation_id) id: vec3<u32>) {
 
 @compute @workgroup_size(16, 16)
 fn mg_smooth(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_id) lid: vec3<u32>, @builtin(local_invocation_index) li: u32) {
+    //@direct if (mg_idle(MGA_SMOOTH + mg_step.level)) { return; }
     let l = mg_step.level;
     let up = mg_step.up;
     let d = mg_dims(l);
@@ -1446,6 +1454,7 @@ fn mg_smooth(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_id
 
 @compute @workgroup_size(8, 8)
 fn mg_restrict(@builtin(global_invocation_id) id: vec3<u32>) {
+    //@direct if (mg_idle(MGA_RESTRICT + mg_step.level)) { return; }
     let l = mg_step.level;
     let fine = mg_dims(l);
     let d = mg_dims(l + 1u);
@@ -1504,6 +1513,7 @@ fn mg_half(l: u32, li: u32, colour: u32) {
 
 @compute @workgroup_size(256)
 fn mg_coarse(@builtin(local_invocation_index) li: u32) {
+    //@direct if (mg_idle(MGA_COARSE)) { return; }
     let first = mg_span().x;
     let last = mg_span().y;
     for (var l = first; l <= last; l++) {

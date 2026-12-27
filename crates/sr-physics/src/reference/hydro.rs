@@ -61,7 +61,8 @@
 //! flux, and a cold collapse's lifted mass is paid by its infall, not by its heat (charged to heat it lost 8× its
 //! entropy, M0-D68). [M0-D286] What is left of a cost (D + c) is shared by the two cells' heat above their floors at the
 //! step's start, A = Σ(ε_th − T_floor/μ) ≥ 0, w_i = A_i/(A_i + A_j) — by Σ when neither has any: by mass, the dense cold
-//! cells beside a held core paid 10–40× the heat they held and P8 refilled them (reports/face_work_share.md). [M0-D287] On
+//! cells beside a held core paid 10–40× the heat they held and P8 refilled them (reports/face_work_share.md). [M1-D19] Each A has
+//! [`FLOOR_SHARE`]·Σ·T_floor/μ added: at the floor A is E's rounding alone, and it split the cost by noise. [M0-D287] On
 //! a face beside a held core (as the flux's) it was shared by Σ whatever the heat; [M0-D296] by Σ still, but no cell pays more than its
 //! heat A plus its own claim on the face (½Δt·p·Δφ where > 0), the overflow to the other, and what neither can pay past
 //! both by Σ: by Σ alone a cold free cell wedged between two held cells, its momentum stopped by the sticky walls, paid ~0.8
@@ -344,6 +345,11 @@ fn species_slopes(l: &[f64; NS], c: &[f64; NS], r: &[f64; NS]) -> [f64; NS] {
 /// slope's three cells'. Measured on the Massive life's s_3326 (a 128 × 128 crop about the core, one twin step): at 1 the
 /// bracket flattens 4,263 of 33,792 slopes (the limiters' ordinary overshoot), at 2 and at 4 the same 3.
 pub const HOT_FACE: f64 = 2.0;
+
+/// [M1-D19] What a face's cost, away from a held core, is shared by beside a cell's heat above its floor A: this part of
+/// the heat its floor holds, Σ·T_floor/μ. In a cell at its floor A is the rounding of E less ½Σ|u|² alone, so by A two such
+/// cells shared the cost by noise (f32 2.9e-3 off the twin in E on G-REF's disk, 6.0e-5 with it).
+pub const FLOOR_SHARE: f64 = 0.01;
 
 /// The slope of a cell along one axis from its two neighbours on that axis; Σ and Π flat where the thermal bracket
 /// (module doc) refuses their faces.
@@ -953,16 +959,18 @@ impl Hydro {
         // The update, in place; a cell with no gas around it stays empty.
         // [M0-D286] Each cell's heat above its floor at the step's start, A = Σ(ε_th − T_floor/μ) ≥ 0: what a face's cost
         // left after the relative motion is shared by (`face_work`).
-        let heat: Vec<f64> = (0..n)
+        // [M1-D19] Beside it, `FLOOR_SHARE` of the heat the floor itself holds.
+        let heat: Vec<[f64; 2]> = (0..n)
             .map(|i| {
                 let sigma = st.get(0, i);
                 if sigma < self.sigma_vac {
-                    return 0.0;
+                    return [0.0; 2];
                 }
                 let x: [f64; NS] = std::array::from_fn(|s| st.get(4 + s, i));
                 let (inv_mu, y_e) = self.thermo(&x);
                 let th = self.eos.thermal(st.get(3, i), sigma, [st.get(1, i), st.get(2, i)], y_e, Self::x_n(&x), 1.0 / inv_mu);
-                (sigma * (th.eps_th - th.floor_added / sigma - self.eos.t_floor() * inv_mu)).max(0.0)
+                let floor = self.eos.t_floor() * inv_mu;
+                [(sigma * (th.eps_th - th.floor_added / sigma - floor)).max(0.0), FLOOR_SHARE * sigma * floor]
             })
             .collect();
         let mut next = st.clone();
@@ -1021,7 +1029,10 @@ impl Hydro {
                         if still {
                             [0.0; 3]
                         } else {
-                            face_work(q, sl, sh, ql, qh, d, dt, heat[lo], heat[hi], beside[lo] || beside[hi])
+                            // Beside the core a cell's cap is its heat alone [M0-D296].
+                            let near = beside[lo] || beside[hi];
+                            let share = |i: usize| if near { heat[i][0] } else { heat[i][0] + heat[i][1] };
+                            face_work(q, sl, sh, ql, qh, d, dt, share(lo), share(hi), near)
                         }
                     };
                     let (kr, kl, kd, ku) = (y * (w + 1) + x + 1, y * (w + 1) + x, (y + 1) * w + x, y * w + x);

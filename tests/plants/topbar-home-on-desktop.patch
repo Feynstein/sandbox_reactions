@@ -1,0 +1,11 @@
+--- a/crates/sr-app/src/ui/topbar.rs
++++ b/crates/sr-app/src/ui/topbar.rs
+@@ -80,7 +80,7 @@
+ 
+ impl Default for WorldBar {
+     fn default() -> Self {
+-        WorldBar { edge: EdgeMode::Leave, dialog: false, leave: false, web: cfg!(target_arch = "wasm32"), matter: false }
++        WorldBar { edge: EdgeMode::Leave, dialog: false, leave: false, web: true, matter: false } // plant topbar-home-on-desktop (G-HOME, M1-T9): the button drawn in the window
+     }
+ }
+ 

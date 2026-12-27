@@ -69,6 +69,8 @@ pub struct Star {
     pub x_h_c: f64,
     pub x_fe_c: f64,
     pub x_n_c: f64,
+    /// Each species' spending at c (`Object::spend_c`, §0.5 [M0-D256]): the age clock's bound on what a frame burned.
+    pub spend_c: [f64; 10],
     pub v_r: f64,
     pub v_r_dyn: f64,
     /// 2P/|W| — the settled test's virial share (§0.5 [M0-D134]); 0 while W is 0.
@@ -225,8 +227,10 @@ pub fn report(summary: &BlockSummary, world_width: u32, sim_dt: f64) -> Report {
                 neutrino_deposited: f64::from(b.neutrino_deposited),
                 unbound: f64::from(b.unbound),
                 sinks: b.sinks,
+                outflow: f64::from(b.outflow),
             })
             .collect(),
+        held: summary.held,
         sinks: summary.sinks.iter().map(|s| SinkData { x: s.x, y: s.y, vx: s.vx, vy: s.vy, m: s.m }).collect(),
     }
 }
@@ -482,6 +486,7 @@ impl Watch {
             x_h_c: o.x_c[X_H],
             x_fe_c: o.x_c[X_FE],
             x_n_c: o.x_c[X_N],
+            spend_c: o.spend_c,
             v_r: o.v_r,
             v_r_dyn: if v_dyn > 0.0 { o.v_r / v_dyn } else { 0.0 },
             virial: if o.potential != 0.0 { 2.0 * o.pressure / o.potential.abs() } else { 0.0 },

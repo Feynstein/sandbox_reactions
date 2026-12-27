@@ -1,0 +1,197 @@
+# M1-T6, linux-pc
+ 20:44:07 up 8 days, 13:01,  9 users,  load average: 20.73, 14.57, 12.50
+web: ready on port 47840, 0.1s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-T6.launch.web.log)
+services: 1, ready: 1
+=== GO ===
+web life sun: /usr/bin/google-chrome (159.0.8154.58) on linux, flags --headless=new --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu, http://127.0.0.1:47840/?preset=sun&rung=0&slowdown=off
+page: console.error: Failed to load resource: the server responded with a status of 404 (File not found)
+SR-ADAPTER  (BrowserWebGpu, Other, driver )
+SR-CHROME-ADAPTER vendor=nvidia architecture=turing device= description= fallback=false
+visible yes
+life 5.1 step=78 time=1.768 fps=61 stage=collapsing ending=- visible=yes
+life 10.2 step=159 time=3.036 fps=61 stage=collapsing ending=- visible=yes
+life 15.2 step=248 time=3.990 fps=61 stage=collapsing ending=- visible=yes
+life 20.2 step=318 time=4.628 fps=61 stage=protostar ending=- visible=yes
+life 25.2 step=404 time=5.457 fps=61 stage=protostar ending=- visible=yes
+life 30.3 step=487 time=6.352 fps=61 stage=protostar ending=- visible=yes
+life 35.3 step=583 time=7.526 fps=61 stage=protostar ending=- visible=yes
+life 40.3 step=683 time=8.865 fps=61 stage=main_sequence ending=- visible=yes
+life 45.3 step=783 time=10.069 fps=61 stage=main_sequence ending=- visible=yes
+life 50.3 step=872 time=11.078 fps=61 stage=main_sequence ending=- visible=yes
+life 55.4 step=959 time=12.110 fps=61 stage=main_sequence ending=- visible=yes
+life 60.4 step=1041 time=13.144 fps=61 stage=main_sequence ending=- visible=yes
+life 65.4 step=1113 time=14.052 fps=61 stage=main_sequence ending=- visible=yes
+life 70.4 step=1201 time=15.114 fps=61 stage=main_sequence ending=- visible=yes
+life 75.5 step=1292 time=16.161 fps=61 stage=main_sequence ending=- visible=yes
+life 80.5 step=1383 time=17.210 fps=61 stage=main_sequence ending=- visible=yes
+life 85.0 step=1475 time=18.304 fps=61 stage=main_sequence ending=- visible=yes
+life 90.0 step=1561 time=19.339 fps=60 stage=main_sequence ending=- visible=yes
+life 95.0 step=1647 time=20.364 fps=61 stage=main_sequence ending=- visible=yes
+life 100.1 step=1729 time=21.326 fps=60 stage=main_sequence ending=- visible=yes
+life 105.1 step=1813 time=22.293 fps=61 stage=main_sequence ending=- visible=yes
+life 110.1 step=1896 time=23.262 fps=60 stage=main_sequence ending=- visible=yes
+life 115.1 step=1975 time=24.178 fps=61 stage=main_sequence ending=- visible=yes
+life 120.1 step=2051 time=25.069 fps=61 stage=main_sequence ending=- visible=yes
+life 125.2 step=2124 time=25.907 fps=61 stage=main_sequence ending=- visible=yes
+life 130.2 step=2196 time=26.694 fps=60 stage=main_sequence ending=- visible=yes
+life 135.2 step=2266 time=27.444 fps=61 stage=main_sequence ending=- visible=yes
+life 140.2 step=2336 time=28.160 fps=61 stage=main_sequence ending=- visible=yes
+life 145.2 step=2407 time=28.923 fps=61 stage=main_sequence ending=- visible=yes
+life 150.3 step=2476 time=29.675 fps=61 stage=main_sequence ending=- visible=yes
+life 155.3 step=2543 time=30.437 fps=61 stage=main_sequence ending=- visible=yes
+life 160.3 step=2609 time=31.175 fps=61 stage=main_sequence ending=- visible=yes
+life 165.3 step=2673 time=31.876 fps=60 stage=main_sequence ending=- visible=yes
+life 170.3 step=2722 time=32.426 fps=61 stage=main_sequence ending=- visible=yes
+life 175.3 step=2783 time=33.124 fps=60 stage=main_sequence ending=- visible=yes
+life 180.4 step=2833 time=33.673 fps=61 stage=main_sequence ending=- visible=yes
+=== NO-GO: no ending in 3 min ===
+lives=1 without_ending=1
+=== NO-GO: 1 of 1 lives read no ending ===
+web: pid 2234509 stopped
+services: 1, stopped: 1
+=== GO ===
+ 20:47:12 up 8 days, 13:04, 10 users,  load average: 4.73, 10.50, 11.35
+ 20:47:17 up 8 days, 13:04, 10 users,  load average: 4.43, 10.34, 11.30
+web: ready on port 47840, 0.0s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-T6.launch.web.log)
+services: 1, ready: 1
+=== GO ===
+web life massive: /usr/bin/google-chrome (159.0.8154.58) on linux, flags --headless=new --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu, http://127.0.0.1:47840/?preset=massive&rung=0&slowdown=off
+page: console.error: Failed to load resource: the server responded with a status of 404 (File not found)
+SR-ADAPTER  (BrowserWebGpu, Other, driver )
+SR-CHROME-ADAPTER vendor=nvidia architecture=turing device= description= fallback=false
+visible yes
+life 5.1 step=113 time=0.833 fps=61 stage=protostar ending=- visible=yes
+life 10.1 step=223 time=1.445 fps=60 stage=protostar ending=- visible=yes
+life 15.1 step=329 time=1.999 fps=61 stage=protostar ending=- visible=yes
+life 20.1 step=432 time=2.560 fps=61 stage=protostar ending=- visible=yes
+life 25.2 step=532 time=3.110 fps=60 stage=protostar ending=- visible=yes
+life 30.2 step=610 time=3.558 fps=61 stage=protostar ending=- visible=yes
+life 35.2 step=704 time=4.083 fps=61 stage=main_sequence ending=- visible=yes
+life 40.2 step=795 time=4.597 fps=61 stage=main_sequence ending=- visible=yes
+life 45.2 step=885 time=5.133 fps=60 stage=main_sequence ending=- visible=yes
+life 50.3 step=968 time=5.618 fps=61 stage=main_sequence ending=- visible=yes
+life 55.3 step=1041 time=6.008 fps=61 stage=main_sequence ending=- visible=yes
+life 60.3 step=1116 time=6.451 fps=61 stage=main_sequence ending=- visible=yes
+life 65.3 step=1190 time=6.866 fps=61 stage=main_sequence ending=- visible=yes
+life 70.4 step=1263 time=7.300 fps=61 stage=main_sequence ending=- visible=yes
+life 75.4 step=1334 time=7.713 fps=61 stage=main_sequence ending=- visible=yes
+life 80.4 step=1402 time=8.061 fps=61 stage=main_sequence ending=- visible=yes
+life 85.4 step=1469 time=8.424 fps=60 stage=main_sequence ending=- visible=yes
+life 90.4 step=1535 time=8.778 fps=60 stage=main_sequence ending=- visible=yes
+life 95.5 step=1595 time=9.084 fps=61 stage=main_sequence ending=- visible=yes
+life 100.5 step=1656 time=9.392 fps=61 stage=main_sequence ending=- visible=yes
+life 105.0 step=1718 time=9.689 fps=60 stage=main_sequence ending=- visible=yes
+life 110.0 step=1777 time=9.956 fps=61 stage=main_sequence ending=- visible=yes
+life 115.1 step=1837 time=10.276 fps=61 stage=main_sequence ending=- visible=yes
+life 120.1 step=1896 time=10.597 fps=60 stage=main_sequence ending=- visible=yes
+life 125.1 step=1954 time=10.908 fps=61 stage=main_sequence ending=- visible=yes
+life 130.1 step=2013 time=11.233 fps=61 stage=main_sequence ending=- visible=yes
+life 135.2 step=2073 time=11.624 fps=61 stage=main_sequence ending=- visible=yes
+life 140.2 step=2133 time=12.018 fps=61 stage=main_sequence ending=- visible=yes
+life 145.2 step=2192 time=12.405 fps=61 stage=main_sequence ending=- visible=yes
+life 150.2 step=2252 time=12.800 fps=61 stage=main_sequence ending=- visible=yes
+life 155.2 step=2302 time=13.090 fps=61 stage=main_sequence ending=- visible=yes
+life 160.3 step=2364 time=13.466 fps=61 stage=main_sequence ending=- visible=yes
+life 165.3 step=2425 time=13.835 fps=61 stage=main_sequence ending=- visible=yes
+life 170.3 step=2485 time=14.224 fps=61 stage=main_sequence ending=- visible=yes
+life 175.4 step=2545 time=14.600 fps=61 stage=main_sequence ending=- visible=yes
+life 180.4 step=2595 time=14.897 fps=60 stage=main_sequence ending=- visible=yes
+=== NO-GO: no ending in 3 min ===
+web life giant: /usr/bin/google-chrome (159.0.8154.58) on linux, flags --headless=new --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu, http://127.0.0.1:47840/?preset=giant&rung=0&slowdown=off
+page: console.error: Failed to load resource: the server responded with a status of 404 (File not found)
+SR-ADAPTER  (BrowserWebGpu, Other, driver )
+SR-CHROME-ADAPTER vendor=nvidia architecture=turing device= description= fallback=false
+visible yes
+life 5.1 step=112 time=0.714 fps=61 stage=protostar ending=- visible=yes
+life 10.1 step=217 time=1.224 fps=60 stage=protostar ending=- visible=yes
+life 15.1 step=313 time=1.641 fps=61 stage=protostar ending=- visible=yes
+life 20.1 step=389 time=1.991 fps=60 stage=protostar ending=- visible=yes
+life 25.2 step=484 time=2.436 fps=61 stage=protostar ending=- visible=yes
+life 30.2 step=574 time=2.858 fps=61 stage=protostar ending=- visible=yes
+life 35.2 step=663 time=3.304 fps=60 stage=protostar ending=- visible=yes
+life 40.2 step=749 time=3.732 fps=61 stage=main_sequence ending=- visible=yes
+life 45.3 step=831 time=4.149 fps=61 stage=main_sequence ending=- visible=yes
+life 50.3 step=907 time=4.540 fps=61 stage=main_sequence ending=- visible=yes
+life 55.3 step=982 time=4.914 fps=61 stage=main_sequence ending=- visible=yes
+life 60.3 step=1058 time=5.317 fps=61 stage=main_sequence ending=- visible=yes
+life 65.3 step=1133 time=5.709 fps=61 stage=main_sequence ending=- visible=yes
+life 70.4 step=1207 time=6.090 fps=61 stage=he_core ending=- visible=yes
+life 75.4 step=1279 time=6.445 fps=61 stage=he_core ending=- visible=yes
+life 80.4 step=1339 time=6.721 fps=61 stage=he_core ending=- visible=yes
+life 85.4 step=1399 time=6.998 fps=61 stage=he_core ending=- visible=yes
+life 90.5 step=1459 time=7.265 fps=61 stage=he_core ending=- visible=yes
+life 95.5 step=1519 time=7.538 fps=61 stage=he_core ending=- visible=yes
+life 100.5 step=1578 time=7.808 fps=60 stage=he_core ending=- visible=yes
+life 105.0 step=1636 time=8.085 fps=61 stage=he_core ending=- visible=yes
+life 110.1 step=1693 time=8.361 fps=61 stage=he_core ending=- visible=yes
+life 115.1 step=1748 time=8.623 fps=61 stage=he_core ending=- visible=yes
+life 120.2 step=1803 time=8.900 fps=61 stage=he_core ending=- visible=yes
+life 125.2 step=1857 time=9.180 fps=61 stage=he_core ending=- visible=yes
+life 130.2 step=1911 time=9.466 fps=61 stage=he_core ending=- visible=yes
+life 135.3 step=1965 time=9.756 fps=61 stage=he_core ending=- visible=yes
+life 140.3 step=2018 time=10.044 fps=61 stage=he_core ending=- visible=yes
+life 145.3 step=2071 time=10.337 fps=61 stage=he_core ending=- visible=yes
+life 150.3 step=2122 time=10.621 fps=61 stage=he_core ending=- visible=yes
+life 155.4 step=2173 time=10.909 fps=61 stage=he_core ending=- visible=yes
+life 160.4 step=2215 time=11.147 fps=61 stage=he_core ending=- visible=yes
+life 165.4 step=2266 time=11.439 fps=61 stage=he_core ending=- visible=yes
+life 170.4 step=2321 time=11.757 fps=61 stage=he_core ending=- visible=yes
+life 175.5 step=2379 time=12.095 fps=60 stage=he_core ending=- visible=yes
+life 180.5 step=2418 time=12.324 fps=60 stage=he_core ending=- visible=yes
+=== NO-GO: no ending in 3 min ===
+lives=2 without_ending=2
+=== NO-GO: 2 of 2 lives read no ending ===
+web: pid 2306881 stopped
+services: 1, stopped: 1
+=== GO ===
+ 20:53:28 up 8 days, 13:11,  9 users,  load average: 3.20, 4.71, 8.32
+SR-ERROR bad arguments: --until "steps:13700": expected sim_time:<t>, event:<kind>, stage:<id> or ending
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=13700 sim_time=125.998600 until=none
+SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-BENCH DONE frames=300 sim_time=12.210672 life_wall_s=14.190 until=none
+SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-BENCH DONE frames=300 sim_time=803.071648 life_wall_s=15.389 until=none
+SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-BENCH DONE frames=300 sim_time=1806.745021 life_wall_s=29.742 until=none
+SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-BENCH DONE frames=300 sim_time=3.324203 life_wall_s=13.120 until=none
+SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-BENCH DONE frames=300 sim_time=128.742593 life_wall_s=26.482 until=none
+SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-BENCH DONE frames=300 sim_time=212.875814 life_wall_s=42.612 until=none
+SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-BENCH DONE frames=300 sim_time=2.509591 life_wall_s=12.918 until=none
+SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-BENCH DONE frames=300 sim_time=67.219922 life_wall_s=33.096 until=none
+SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+SR-BENCH DONE frames=300 sim_time=118.292067 life_wall_s=44.598 until=none
+# 5090 trial, sun 1 min
+ 21:19:08 up 8 days, 13:36,  9 users,  load average: 30.88, 20.13, 16.84
+web: ready on port 47840, 0.1s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-T6.launch.web.log)
+services: 1, ready: 1
+=== GO ===
+web life sun: /usr/bin/google-chrome (159.0.8154.58) on linux, flags --headless=new --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu, http://127.0.0.1:47840/?preset=sun&rung=0&slowdown=off
+page: console.error: Failed to load resource: the server responded with a status of 404 (File not found)
+SR-ADAPTER  (BrowserWebGpu, Other, driver )
+SR-CHROME-ADAPTER vendor=nvidia architecture=blackwell device= description= fallback=false
+visible yes
+life 5.4 step=50 time=1.156 fps=60 stage=collapsing ending=- visible=yes
+life 10.4 step=85 time=1.904 fps=61 stage=collapsing ending=- visible=yes
+life 15.1 step=113 time=2.398 fps=61 stage=collapsing ending=- visible=yes
+life 20.1 step=154 time=2.974 fps=61 stage=collapsing ending=- visible=yes
+life 25.2 step=191 time=3.403 fps=60 stage=collapsing ending=- visible=yes
+life 30.2 step=243 time=3.932 fps=61 stage=collapsing ending=- visible=yes
+life 35.3 step=279 time=4.249 fps=61 stage=collapsing ending=- visible=yes
+life 40.3 step=311 time=4.558 fps=61 stage=protostar ending=- visible=yes
+life 45.4 step=330 time=4.744 fps=60 stage=protostar ending=- visible=yes
+life 50.5 step=351 time=4.944 fps=51 stage=protostar ending=- visible=yes
+life 55.0 step=377 time=5.186 fps=60 stage=protostar ending=- visible=yes
+life 60.1 step=406 time=5.455 fps=61 stage=protostar ending=- visible=yes
+=== NO-GO: no ending in 1 min ===
+lives=1 without_ending=1
+=== NO-GO: 1 of 1 lives read no ending ===
+web: pid 2597170 stopped
+services: 1, stopped: 1
+=== GO ===
+ 21:20:34 up 8 days, 13:38,  9 users,  load average: 24.29, 20.96, 17.44

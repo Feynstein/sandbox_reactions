@@ -18,7 +18,8 @@
 //! hydrogen out and unbinds the star; a star held up without burning (M0-V8's stall) keeps X_H,c flat — the cases read one
 //! run, so neither passes. The margins were stated before the case's first run, from §2.10's cloud as a disk scene on the same
 //! constants (win-laptop, RTX 4080 Laptop, M0-D50; reports/ignition.md). Plants: `stall-constants` (physics.json's ladder, T_ν
-//! and a_r back to M0-TC's) and `burn-runaway` (A_H 1 × 10⁻³).
+//! and a_r back to M0-TC's) and `burn-runaway` (A_H 5 × 10⁻³, ten times the shipped rate; twice
+//! the rate burns steadily and passes: M1-D30).
 
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;

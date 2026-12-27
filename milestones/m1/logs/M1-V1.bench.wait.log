@@ -1,0 +1,52 @@
+monitor start 2026-12-26T15:11:26-05:00
+15:11:26 5090=39% load=67.89 · does not fit
+15:12:26 5090=62% load=31.00 · does not fit
+15:13:26 5090=38% load=20.13 · does not fit
+15:14:27 5090=81% load=25.14 · does not fit
+15:15:27 5090=36% load=26.18 · does not fit
+15:16:27 5090=41% load=21.16 · does not fit
+15:17:27 5090=51% load=20.01 · does not fit
+15:18:27 5090=9% load=18.57 · does not fit
+15:19:27 5090=61% load=18.39 · does not fit
+15:20:27 5090=41% load=19.96 · does not fit
+15:21:27 5090=0% load=22.05 · does not fit
+15:22:08 5090=0% load=15.52 · fits, 1 of 4
+15:22:28 5090=56% load=12.24 · does not fit
+15:23:28 5090=34% load=9.37 · does not fit
+15:23:48 5090=30% load=7.05 · fits, 1 of 4
+15:24:08 5090=7% load=5.47 · fits, 2 of 4
+15:24:28 5090=55% load=6.45 · does not fit
+15:25:28 5090=38% load=10.35 · does not fit
+15:26:28 5090=35% load=21.51 · does not fit
+15:27:28 5090=45% load=26.31 · does not fit
+15:28:28 5090=62% load=17.65 · does not fit
+15:29:29 5090=48% load=13.28 · does not fit
+15:30:29 5090=56% load=10.30 · does not fit
+15:31:09 5090=9% load=9.15 · fits, 1 of 4
+15:31:29 5090=58% load=9.95 · does not fit
+15:32:29 5090=49% load=13.26 · does not fit
+15:32:49 5090=19% load=14.67 · fits, 1 of 4
+15:33:29 5090=25% load=14.79 · fits, 1 of 4
+15:33:49 5090=21% load=13.64 · fits, 2 of 4
+15:34:29 5090=0% load=18.21 · does not fit
+15:35:29 5090=26% load=16.38 · does not fit
+15:36:29 5090=33% load=11.41 · does not fit
+15:36:50 5090=29% load=9.36 · fits, 1 of 4
+15:37:10 5090=0% load=7.26 · fits, 2 of 4
+15:37:30 5090=39% load=8.66 · does not fit
+15:37:50 5090=24% load=10.43 · fits, 1 of 4
+15:38:30 5090=59% load=11.77 · does not fit
+15:39:30 5090=41% load=9.62 · does not fit
+15:40:30 5090=76% load=8.28 · does not fit
+15:41:30 5090=53% load=7.36 · does not fit
+15:42:30 5090=49% load=9.55 · does not fit
+15:43:30 5090=5% load=9.78 · fits, 1 of 4
+15:44:30 5090=30% load=11.56 · fits, 1 of 4
+15:44:50 5090=0% load=9.25 · fits, 2 of 4
+15:45:10 5090=4% load=7.81 · fits, 3 of 4
+15:45:31 5090=5% load=6.30 · fits, 4 of 4
+bench start 2026-12-26T15:45:31-05:00
+bench exit 1 2026-12-26T15:45:34-05:00 5090=0 % load=8.04 10.00 23.10
+monitor done 2026-12-26T15:45:34-05:00
+bench forced, start 2026-12-26T15:45:49-05:00 load=7.36 9.74 22.80 5090=5 %
+bench forced, exit 0 2026-12-26T15:45:57-05:00 load=8.75 9.98 22.74 5090=15 %

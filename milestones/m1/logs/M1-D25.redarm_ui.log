@@ -1,0 +1,25 @@
+progress: still running redarm ui_star: plant star-rate-while-paused +7 · elapsed 30 s · ETA ~31 s — thin basis: as long again as the time so far for the 8 unit(s) running past their estimate
+progress: still running redarm ui_star: plant star-rate-while-paused +7 · elapsed 1 min · ETA ~38 s — thin basis: as long again as the time so far for the 8 unit(s) running past their estimate
+progress: still running redarm ui_star: plant star-dark-as-ten-kelvin +6 · elapsed 2 min · ETA ~45 s — thin basis: as long again as the time so far for the 7 unit(s) running past their estimate
+progress: still running redarm ui_star: plant star-hint-for-escaping +4 · elapsed 2 min · ETA ~1 min — thin basis: as long again as the time so far for the 5 unit(s) running past their estimate
+progress: still running redarm ui_star: plant star-spreading-named +2 · elapsed 3 min · ETA ~1 min — thin basis: as long again as the time so far for the 3 unit(s) running past their estimate
+progress: still running redarm ui_star: plant star-held-push-read · elapsed 3 min · ETA ~2 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: campaign ui_star 14/15 plants · RED 14 · GREEN 0 · ERROR 0 · 3 min
+ui_star · clean: proven by M1-D25 2026-12-25T09:27:59-05:00 (fingerprint d00c695a5a50) · 163 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M0-D261 2026-12-13T22:12:46-05:00
+ui_star · plant star-rate-while-paused · RED (proven: 3 failed) · re-armed: (b) crates/sr-app/src/ui/right.rs moved since its red
+ui_star · plant star-paused-edit-unread · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/banner.rs moved since its red
+ui_star · plant star-share-first-mass · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/right.rs moved since its red
+ui_star · plant star-hole-surface · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/right.rs moved since its red
+ui_star · plant star-rate-still-as-zero · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/right.rs moved since its red
+ui_star · plant star-held-step-dark · RED (proven: 1 failed) · re-armed: (b) crates/sr-physics/src/observe/tracker.rs moved since its red
+ui_star · plant star-dark-as-ten-kelvin · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/right.rs moved since its red
+ui_star · plant star-failed-at-once · RED (proven: 3 failed) · re-armed: (b) crates/sr-app/src/ui/right.rs moved since its red
+ui_star · plant star-escaping-counted · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/right.rs moved since its red
+ui_star · plant star-hint-for-escaping · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/right.rs moved since its red
+ui_star · plant star-protostar-unfallen · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/right.rs moved since its red
+ui_star · plant star-spreading-named · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/right.rs moved since its red
+ui_star · plant star-iron-close-call · vouched (red at M1-D23 2026-12-25T04:02:45-05:00)
+ui_star · plant star-surface-from-light · RED (proven: 2 failed) · re-armed: (a) no red proof yet
+ui_star · plant star-held-push-read · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+redarm: 15 plants · 14 red · 1 vouched · 0 green · 0 errors · scope ui_star · 3 min · 8 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-D25.ui_star.redarm.log
+=== GO ===

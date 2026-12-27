@@ -648,6 +648,7 @@ mod tests {
             radius: 10.0,
             tau_dyn: 10.0,
             luminosity: 10.0,
+            outflow: 10.0,
             luminosity_own: 10.0,
             l_group: [0.0; 7],
             l_nuc: 0.0,

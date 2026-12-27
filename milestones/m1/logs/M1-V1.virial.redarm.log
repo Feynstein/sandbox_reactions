@@ -1,0 +1,50 @@
+==== 2026-12-25T11:52:16-05:00 virial · clean · a fresh scratch copy of the tree
+== 2026-12-25T11:52:23-05:00 virial · task M1-V1 · box laserax-ai :: bash tests/gpu.sh virial physics
+-- virial · exit=0 · 169.01 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-pbx8ad21/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-pbx8ad21/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 43.30s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test virial::the_sun_like_is_in_virial_equilibrium_20_tau_dyn_after_ignition ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=673 sim_time=8.840521 until=met
+SR-VIRIAL ignition at step 673, t 8.841, τ_dyn 1.9985; target t = 48.811 (ignition + 20 τ_dyn)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=4119 sim_time=48.814806 until=met
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-VIRIAL step 4119 t 48.815 (20.00 τ_dyn after ignition at step 673): K 161.3620, ∫Π dA 298904.2659, W -603209.0299 (ledger -603208.9506); 2P/|W| 0.9910 (the object's own Some(0.9909891433507356)); (2K + 2∫Π dA)/W + 1 = +0.00842 (bound 0.03)
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 621 filtered out; finished in 125.38s
+
+
+==== 2026-12-25T13:07:36-05:00 virial · plant pressure-scale · a fresh scratch copy of the tree
+planted pressure-scale: tests/plants/pressure-scale.patch -> crates/sr-engine/shaders/hydro.wgsl
+== 2026-12-25T13:07:41-05:00 virial · task M1-V1 · box laserax-ai :: bash tests/gpu.sh virial physics
+-- virial · exit=101 · 345.89 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-pbx8ad21/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-pbx8ad21/arm1/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 37.04s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test virial::the_sun_like_is_in_virial_equilibrium_20_tau_dyn_after_ignition ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=20000 sim_time=260.535521 until=unmet
+
+thread 'virial::the_sun_like_is_in_virial_equilibrium_20_tau_dyn_after_ignition' (2868125) panicked at crates/sr-engine/tests/gpu/virial.rs:233:5:
+assertion `left == right` failed: the Sun-like run to event:ignition met no end within 20000 steps (exit 2): Some("SR-HEADLESS DONE steps=20000 sim_time=260.535521 until=unmet")
+  left: 2
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    virial::the_sun_like_is_in_virial_equilibrium_20_tau_dyn_after_ignition
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 621 filtered out; finished in 308.65s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

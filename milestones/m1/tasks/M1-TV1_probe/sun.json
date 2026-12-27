@@ -1,0 +1,131 @@
+[
+ {
+  "id": "sun-main",
+  "caption": "Sun-like preset at about step 5,000, paused, the star selected",
+  "actions": [
+   {
+    "slowdown": false
+   },
+   {
+    "pause": true
+   },
+   {
+    "preset": "sun"
+   },
+   {
+    "steps": 5000
+   },
+   {
+    "select": [
+     400,
+     400
+    ]
+   }
+  ],
+  "frames": 40
+ },
+ {
+  "id": "sun-beside-paint",
+  "caption": "A blob of hydrogen painted beside the star, 60 steps later, the star selected",
+  "actions": [
+   {
+    "element": "H"
+   },
+   {
+    "paint": [
+     [
+      540,
+      400
+     ],
+     [
+      548,
+      400
+     ],
+     [
+      556,
+      400
+     ],
+     [
+      540,
+      408
+     ],
+     [
+      548,
+      408
+     ],
+     [
+      556,
+      408
+     ],
+     [
+      544,
+      394
+     ],
+     [
+      552,
+      394
+     ]
+    ]
+   },
+   {
+    "steps": 60
+   },
+   {
+    "select": [
+     400,
+     400
+    ]
+   }
+  ],
+  "frames": 12
+ },
+ {
+  "id": "sun-beside-running",
+  "caption": "The same, running at \u00d71",
+  "actions": [
+   {
+    "pause": false
+   }
+  ],
+  "frames": 200
+ },
+ {
+  "id": "sun-beside-star2",
+  "caption": "A second Sun-like star dropped to the left, 300 steps later, the first star selected",
+  "actions": [
+   {
+    "pause": true
+   },
+   {
+    "preset": "sun",
+    "at": [
+     170,
+     400
+    ]
+   },
+   {
+    "steps": 300
+   },
+   {
+    "select": [
+     400,
+     400
+    ]
+   }
+  ],
+  "frames": 20
+ },
+ {
+  "id": "sun-beside-other",
+  "caption": "The second object selected instead",
+  "actions": [
+   {
+    "select": [
+     170,
+     400
+    ]
+   }
+  ],
+  "frames": 6
+ }
+]

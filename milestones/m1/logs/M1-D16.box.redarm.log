@@ -1,0 +1,211 @@
+==== 2026-12-24T15:56:52-05:00 box · clean · a fresh scratch copy of the tree
+== 2026-12-24T15:56:57-05:00 box · task M1-D16 · box laserax-ai :: bash tests/gpu.sh box physics
+-- box · exit=0 · 45.16 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-b_fnnlkz/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-b_fnnlkz/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 26.52s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 8 tests
+test r#box::a_blob_at_the_box_edge_loses_no_mass_in_bounce_mode ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-BOX box_blob chunk 0: centroid at 294.179, 0.3325 cells per step leftward
+SR-BOX box_blob chunk 1: centroid at 289.005, 0.3234 cells per step leftward
+SR-BOX box_blob chunk 2: centroid at 283.908, 0.3185 cells per step leftward
+SR-BOX box_blob chunk 3: centroid at 278.876, 0.3145 cells per step leftward
+SR-BOX box_blob chunk 4: centroid at 273.903, 0.3108 cells per step leftward
+SR-BOX box_blob chunk 5: centroid at 268.935, 0.3105 cells per step leftward
+SR-BOX box_blob, masses sigma: 2.560023984264e2 vs 2.560023974409e2, |Δ| 9.855e-7 = 3.85e-9 of scale 2.5600e2
+SR-BOX box_blob, masses x_H: 2.560023984264e2 vs 2.560023974409e2, |Δ| 9.855e-7 = 3.85e-9 of scale 2.5600e2
+SR-BOX box_blob, masses x_He: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX box_blob, masses x_C: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX box_blob, masses x_O: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX box_blob, masses x_Ne: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX box_blob, masses x_Mg: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX box_blob, masses x_Si: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX box_blob, masses x_S: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX box_blob, masses x_Fe: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX box_blob, masses x_n: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+ok
+test r#box::an_edit_outside_the_box_refits_it_in_p0_and_the_flag_clears ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+step 4, edit flagged: box [192, 88, 24, 24], from step 4, 3 fits
+ok
+test r#box::sun_disk_in_the_box_matches_the_whole_world_at_step_100_and_its_masses_at_2000 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-BOX sun_disk step 100: box [232, 136, 136, 128] FFT [512, 256]; vacuum_reset 7.488346225429154e-3 vs 7.488345968556409e-3, escaped.mass 0e0 vs 0e0
+SR-BOX sun_disk step 100 sigma: 3.351034538985e3 vs 3.351034509968e3, |Δ| 2.902e-5 = 8.66e-9 of scale 3.3510e3
+SR-BOX sun_disk step 100 mom_x: 1.876097144304e-8 vs -8.697437436922e-9, |Δ| 2.746e-8 = 3.73e-12 of scale 7.3657e3
+SR-BOX sun_disk step 100 mom_y: 2.129036147380e-8 vs 3.175591700710e-8, |Δ| 1.047e-8 = 1.42e-12 of scale 7.3657e3
+SR-BOX sun_disk step 100 energy: 1.008865004705e5 vs 1.008865042383e5, |Δ| 3.768e-3 = 3.73e-8 of scale 1.0089e5
+SR-BOX sun_disk step 100 x_H: 2.461672752100e3 vs 2.461672712087e3, |Δ| 4.001e-5 = 1.63e-8 of scale 2.4617e3
+SR-BOX sun_disk step 100 x_He: 8.327295885296e2 vs 8.327296004492e2, |Δ| 1.192e-5 = 1.43e-8 of scale 8.3273e2
+SR-BOX sun_disk step 100 x_C: 3.082942829885e1 vs 3.082942818926e1, |Δ| 1.096e-7 = 3.55e-9 of scale 3.0829e1
+SR-BOX sun_disk step 100 x_O: 2.580288808281e1 vs 2.580288839271e1, |Δ| 3.099e-7 = 1.20e-8 of scale 2.5803e1
+SR-BOX sun_disk step 100 x_Ne: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX sun_disk step 100 x_Mg: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX sun_disk step 100 x_Si: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX sun_disk step 100 x_S: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX sun_disk step 100 x_Fe: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX sun_disk step 100 x_n: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX sun_disk step 2000: box [8, 0, 584, 400] FFT [2048, 1024]; vacuum_reset 5.89141164171064e-1 vs 5.889953652555731e-1, escaped.mass 1.0173638779469485e0 vs 1.017254698528717e0
+SR-BOX sun_disk step 2000, masses sigma: 3.351034556235e3 vs 3.351034533025e3, |Δ| 2.321e-5 = 6.93e-9 of scale 3.3494e3
+SR-BOX sun_disk step 2000, masses x_H: 2.461828527681e3 vs 2.461828507559e3, |Δ| 2.012e-5 = 8.18e-9 of scale 2.4605e3
+SR-BOX sun_disk step 2000, masses x_He: 8.325836760985e2 vs 8.325836701822e2, |Δ| 5.916e-6 = 7.11e-9 of scale 8.3233e2
+SR-BOX sun_disk step 2000, masses x_C: 3.082407949412e1 vs 3.082407953145e1, |Δ| 3.733e-8 = 1.21e-9 of scale 3.0815e1
+SR-BOX sun_disk step 2000, masses x_O: 2.579836513640e1 vs 2.579836823015e1, |Δ| 3.094e-6 = 1.20e-7 of scale 2.5791e1
+SR-BOX sun_disk step 2000, masses x_Ne: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX sun_disk step 2000, masses x_Mg: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX sun_disk step 2000, masses x_Si: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX sun_disk step 2000, masses x_S: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX sun_disk step 2000, masses x_Fe: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX sun_disk step 2000, masses x_n: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+ok
+test r#box::the_box_is_refit_after_p9_at_step_indices_0_mod_16_and_never_between ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+after 1 steps: box [32, 32, 24, 24], from step 1, 2 fits
+after 16 steps: box [32, 32, 24, 24], from step 1, 2 fits
+after 17 steps: box [192, 88, 24, 24], from step 17, 3 fits
+after 32 steps: box [192, 88, 24, 24], from step 17, 3 fits
+after 33 steps: box [32, 32, 24, 24], from step 33, 4 fits
+ok
+test r#box::the_box_is_the_non_vacuum_cells_grown_by_8_rounded_to_8_and_clamped_at_known_places_edges_and_corners ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+empty world: box [0, 0, 0, 0]
+one cell, middle: box [288, 192, 24, 24]
+on the 8-grid: box [0, 0, 24, 24]
+on the 8-grid, inside: box [8, 8, 24, 24]
+one off the grid: box [0, 0, 16, 16]
+corner (0, 0): box [0, 0, 16, 16]
+corner (799, 799): box [784, 784, 16, 16]
+left edge: box [0, 192, 16, 24]
+right edge (799, 200): box [784, 192, 16, 24]
+top edge: box [288, 0, 24, 16]
+a 100 × 10 block: box [88, 40, 120, 32]
+two far corners: box [0, 0, 800, 800]
+ok
+test r#box::the_fft_size_per_axis_is_the_smallest_power_of_two_at_least_twice_the_box_and_32 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+600 × 400, gas on []: box [0, 0, 0, 0], FFT [32, 32]
+600 × 400, gas on [(4, 4)]: box [0, 0, 16, 16], FFT [32, 32]
+600 × 400, gas on [(300, 200)]: box [288, 192, 24, 24], FFT [64, 64]
+600 × 400, gas on [(0, 0), (599, 399)]: box [0, 0, 600, 400], FFT [2048, 1024]
+2048 × 64, gas on [(0, 0), (2047, 63)]: box [0, 0, 2048, 64], FFT [4096, 128]
+ok
+test r#box::the_passes_read_their_dispatch_sizes_from_the_box ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+Fit: box [88, 40, 40, 32], tiles [5, 4, 1], cells [5, 1, 1], Δt_0 9.108400344848633e-1 (want 9.108400612990104e-1)
+WholeWorld: box [0, 0, 256, 128], tiles [32, 16, 1], cells [128, 1, 1], Δt_0 4.4721364974975586e-1 (want 4.4721359216795703e-1)
+ok
+test r#box::the_whole_world_switch_holds_the_box_at_the_world ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 611 filtered out; finished in 18.37s
+
+
+==== 2026-12-24T15:57:42-05:00 box · plant margin-zero · a fresh scratch copy of the tree
+planted margin-zero: tests/plants/margin-zero.patch -> crates/sr-engine/shaders/reduce.wgsl
+== 2026-12-24T15:57:45-05:00 box · task M1-D16 · box laserax-ai :: bash tests/gpu.sh box physics
+-- box · exit=101 · 41.44 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-b_fnnlkz/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-b_fnnlkz/arm1/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 29.91s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 8 tests
+test r#box::a_blob_at_the_box_edge_loses_no_mass_in_bounce_mode ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-BOX box_blob chunk 0: centroid at 294.986, 0.2821 cells per step leftward
+SR-BOX box_blob chunk 1: centroid at 293.508, 0.0924 cells per step leftward
+SR-BOX box_blob chunk 2: centroid at 292.602, 0.0566 cells per step leftward
+SR-BOX box_blob chunk 3: centroid at 292.187, 0.0260 cells per step leftward
+SR-BOX box_blob chunk 4: centroid at 292.304, -0.0073 cells per step leftward
+SR-BOX box_blob chunk 5: centroid at 292.682, -0.0236 cells per step leftward
+SR-BOX box_blob, masses sigma: 2.560023967995e2 vs 2.560023974409e2, |Δ| 6.414e-7 = 2.51e-9 of scale 2.5600e2
+SR-BOX box_blob, masses x_H: 2.560023967995e2 vs 2.560023974409e2, |Δ| 6.414e-7 = 2.51e-9 of scale 2.5600e2
+SR-BOX box_blob, masses x_He: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX box_blob, masses x_C: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX box_blob, masses x_O: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX box_blob, masses x_Ne: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX box_blob, masses x_Mg: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX box_blob, masses x_Si: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX box_blob, masses x_S: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX box_blob, masses x_Fe: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX box_blob, masses x_n: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+
+thread 'r#box::a_blob_at_the_box_edge_loses_no_mass_in_bounce_mode' (1684734) panicked at crates/sr-engine/tests/gpu/box.rs:502:9:
+the blob moves 0.2821 cells per step, not the 0.35 the margin is graded at
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test r#box::an_edit_outside_the_box_refits_it_in_p0_and_the_flag_clears ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+
+thread 'r#box::an_edit_outside_the_box_refits_it_in_p0_and_the_flag_clears' (1685697) panicked at crates/sr-engine/tests/gpu/box.rs:227:5:
+assertion `left == right` failed
+  left: ([40, 40, 8, 8], 2)
+ right: ([32, 32, 24, 24], 2)
+FAILED
+test r#box::sun_disk_in_the_box_matches_the_whole_world_at_step_100_and_its_masses_at_2000 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-BOX sun_disk step 100: box [256, 160, 88, 80] FFT [256, 256]; vacuum_reset 2.3295965562972754e-3 vs 7.488345968556409e-3, escaped.mass 0e0 vs 0e0
+SR-BOX sun_disk step 100 sigma: 3.351034526147e3 vs 3.351034509968e3, |Δ| 1.618e-5 = 4.83e-9 of scale 3.3510e3
+SR-BOX sun_disk step 100 mom_x: -4.615230864147e-8 vs -8.697437436922e-9, |Δ| 3.745e-8 = 5.09e-12 of scale 7.3657e3
+SR-BOX sun_disk step 100 mom_y: 5.722540663555e-9 vs 3.175591700710e-8, |Δ| 2.603e-8 = 3.53e-12 of scale 7.3657e3
+SR-BOX sun_disk step 100 energy: 9.869079300514e4 vs 1.008865042383e5, |Δ| 2.196e3 = 2.18e-2 of scale 1.0089e5
+SR-BOX sun_disk step 100 x_H: 2.461671364969e3 vs 2.461672712087e3, |Δ| 1.347e-3 = 5.47e-7 of scale 2.4617e3
+SR-BOX sun_disk step 100 x_He: 8.327308827948e2 vs 8.327296004492e2, |Δ| 1.282e-3 = 1.54e-6 of scale 8.3273e2
+SR-BOX sun_disk step 100 x_C: 3.082947498010e1 vs 3.082942818926e1, |Δ| 4.679e-5 = 1.52e-6 of scale 3.0829e1
+SR-BOX sun_disk step 100 x_O: 2.580292765993e1 vs 2.580288839271e1, |Δ| 3.927e-5 = 1.52e-6 of scale 2.5803e1
+SR-BOX sun_disk step 100 x_Ne: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX sun_disk step 100 x_Mg: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX sun_disk step 100 x_Si: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX sun_disk step 100 x_S: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX sun_disk step 100 x_Fe: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+SR-BOX sun_disk step 100 x_n: 0.000000000000e0 vs 0.000000000000e0, |Δ| 0.000e0 = NaN of scale 0.0000e0
+
+thread 'r#box::sun_disk_in_the_box_matches_the_whole_world_at_step_100_and_its_masses_at_2000' (1685703) panicked at crates/sr-engine/tests/gpu/box.rs:388:5:
+sun_disk step 100: outside the 1e-6 band: energy (2.18e-2 of scale), x_He (1.54e-6 of scale), x_C (1.52e-6 of scale), x_O (1.52e-6 of scale)
+FAILED
+test r#box::the_box_is_refit_after_p9_at_step_indices_0_mod_16_and_never_between ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+after 1 steps: box [40, 40, 8, 8], from step 1, 2 fits
+
+thread 'r#box::the_box_is_refit_after_p9_at_step_indices_0_mod_16_and_never_between' (1685799) panicked at crates/sr-engine/tests/gpu/box.rs:212:9:
+assertion `left == right` failed: after 1 steps
+  left: ([40, 40, 8, 8], 1, 2)
+ right: ([32, 32, 24, 24], 1, 2)
+FAILED
+test r#box::the_box_is_the_non_vacuum_cells_grown_by_8_rounded_to_8_and_clamped_at_known_places_edges_and_corners ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+empty world: box [0, 0, 0, 0]
+one cell, middle: box [296, 200, 8, 8]
+
+thread 'r#box::the_box_is_the_non_vacuum_cells_grown_by_8_rounded_to_8_and_clamped_at_known_places_edges_and_corners' (1685809) panicked at crates/sr-engine/tests/gpu/box.rs:157:9:
+assertion `left == right` failed: one cell, middle
+  left: [296, 200, 8, 8]
+ right: [288, 192, 24, 24]
+FAILED
+test r#box::the_fft_size_per_axis_is_the_smallest_power_of_two_at_least_twice_the_box_and_32 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+600 × 400, gas on []: box [0, 0, 0, 0], FFT [32, 32]
+600 × 400, gas on [(4, 4)]: box [0, 0, 8, 8], FFT [32, 32]
+600 × 400, gas on [(300, 200)]: box [296, 200, 8, 8], FFT [32, 32]
+
+thread 'r#box::the_fft_size_per_axis_is_the_smallest_power_of_two_at_least_twice_the_box_and_32' (1685863) panicked at crates/sr-engine/tests/gpu/box.rs:182:9:
+assertion `left == right` failed: the formula against the hand-worked sizes
+  left: [32, 32]
+ right: [64, 64]
+FAILED
+test r#box::the_passes_read_their_dispatch_sizes_from_the_box ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+Fit: box [96, 48, 24, 16], tiles [3, 2, 1], cells [2, 1, 1], Δt_0 9.108400344848633e-1 (want 9.108400612990104e-1)
+
+thread 'r#box::the_passes_read_their_dispatch_sizes_from_the_box' (1685876) panicked at crates/sr-engine/tests/gpu/box.rs:268:9:
+assertion `left == right` failed: Fit
+  left: [96, 48, 24, 16]
+ right: [88, 40, 40, 32]
+FAILED
+test r#box::the_whole_world_switch_holds_the_box_at_the_world ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+
+failures:
+
+failures:
+    r#box::a_blob_at_the_box_edge_loses_no_mass_in_bounce_mode
+    r#box::an_edit_outside_the_box_refits_it_in_p0_and_the_flag_clears
+    r#box::sun_disk_in_the_box_matches_the_whole_world_at_step_100_and_its_masses_at_2000
+    r#box::the_box_is_refit_after_p9_at_step_indices_0_mod_16_and_never_between
+    r#box::the_box_is_the_non_vacuum_cells_grown_by_8_rounded_to_8_and_clamped_at_known_places_edges_and_corners
+    r#box::the_fft_size_per_axis_is_the_smallest_power_of_two_at_least_twice_the_box_and_32
+    r#box::the_passes_read_their_dispatch_sizes_from_the_box
+
+test result: FAILED. 1 passed; 7 failed; 0 ignored; 0 measured; 611 filtered out; finished in 11.30s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

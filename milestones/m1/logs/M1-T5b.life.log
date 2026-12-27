@@ -1,0 +1,42 @@
+web life giant: /usr/bin/google-chrome (159.0.8154.58) on linux, flags --headless=new --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu, http://127.0.0.1:47840/?preset=giant&rung=0&slowdown=off
+page: console.error: Failed to load resource: the server responded with a status of 404 (File not found)
+SR-ADAPTER  (BrowserWebGpu, Other, driver )
+SR-CHROME-ADAPTER vendor=nvidia architecture=turing device= description= fallback=false
+visible yes
+life 5.1 step=108 time=0.692 fps=61 stage=protostar ending=- visible=yes
+life 10.1 step=211 time=1.196 fps=61 stage=protostar ending=- visible=yes
+life 15.1 step=302 time=1.594 fps=60 stage=protostar ending=- visible=yes
+life 20.2 step=395 time=2.025 fps=61 stage=protostar ending=- visible=yes
+life 25.2 step=469 time=2.373 fps=60 stage=protostar ending=- visible=yes
+life 30.2 step=559 time=2.788 fps=61 stage=protostar ending=- visible=yes
+life 35.2 step=645 time=3.219 fps=61 stage=protostar ending=- visible=yes
+life 40.3 step=730 time=3.645 fps=61 stage=main_sequence ending=- visible=yes
+life 45.3 step=809 time=4.045 fps=61 stage=main_sequence ending=- visible=yes
+life 50.3 step=884 time=4.425 fps=61 stage=main_sequence ending=- visible=yes
+life 55.3 step=958 time=4.792 fps=61 stage=main_sequence ending=- visible=yes
+life 60.4 step=1031 time=5.179 fps=61 stage=main_sequence ending=- visible=yes
+life 65.4 step=1104 time=5.566 fps=61 stage=main_sequence ending=- visible=yes
+life 70.5 step=1169 time=5.905 fps=60 stage=he_core ending=- visible=yes
+life 75.5 step=1231 time=6.216 fps=61 stage=he_core ending=- visible=yes
+life 80.0 step=1296 time=6.520 fps=61 stage=he_core ending=- visible=yes
+life 85.0 step=1359 time=6.808 fps=60 stage=he_core ending=- visible=yes
+life 90.1 step=1420 time=7.095 fps=60 stage=he_core ending=- visible=yes
+life 95.1 step=1481 time=7.372 fps=61 stage=he_core ending=- visible=yes
+life 100.1 step=1541 time=7.636 fps=60 stage=he_core ending=- visible=yes
+life 105.2 step=1596 time=7.897 fps=61 stage=he_core ending=- visible=yes
+life 110.3 step=1652 time=8.155 fps=61 stage=he_core ending=- visible=yes
+life 115.3 step=1704 time=8.411 fps=60 stage=he_core ending=- visible=yes
+life 120.3 step=1753 time=8.649 fps=61 stage=he_core ending=- visible=yes
+life 125.4 step=1803 time=8.900 fps=61 stage=he_core ending=- visible=yes
+life 130.4 step=1853 time=9.159 fps=59 stage=he_core ending=- visible=yes
+life 135.5 step=1893 time=9.370 fps=57 stage=he_core ending=- visible=yes
+life 140.0 step=1925 time=9.540 fps=59 stage=he_core ending=- visible=yes
+life 145.1 step=1966 time=9.761 fps=60 stage=he_core ending=- visible=yes
+life 150.1 step=2011 time=10.006 fps=61 stage=he_core ending=- visible=yes
+life 155.2 step=2056 time=10.254 fps=60 stage=he_core ending=- visible=yes
+life 160.2 step=2098 time=10.487 fps=58 stage=he_core ending=- visible=yes
+life 165.3 step=2140 time=10.722 fps=61 stage=he_core ending=- visible=yes
+life 170.3 step=2185 time=10.976 fps=61 stage=he_core ending=- visible=yes
+life 175.3 step=2231 time=11.238 fps=60 stage=he_core ending=- visible=yes
+life 180.4 step=2269 time=11.456 fps=60 stage=he_core ending=- visible=yes
+=== NO-GO: no ending in 3 min ===

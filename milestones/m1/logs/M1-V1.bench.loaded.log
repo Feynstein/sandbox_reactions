@@ -1,0 +1,106 @@
+== 2026-12-26T01:32:57-05:00 bench · task M1-V1 · box laserax-ai :: bash tests/gpu.sh bench physics
+-- bench · exit=0 · 9.58 s
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 7 tests
+test bench::bad_arguments_are_exit_4 ... SR-ERROR bad arguments: --adapter is needed
+SR-ERROR bad arguments: exactly one of --frames and --until is needed
+SR-ERROR bad arguments: exactly one of --frames and --until is needed
+SR-ERROR bad arguments: --rung is needed
+SR-ERROR bad arguments: --frames "0": not a frame count
+SR-ERROR bad arguments: --slowdown "maybe": on or off
+SR-ERROR bad arguments: unknown argument "--bogus"
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ERROR bad arguments: --rung "7": one of 0.1, 0.3, 1, 3, 10, 30, 100 or max
+ok
+test bench::frame_cost_includes_the_drawing ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test bench::life_wall_s_follows_its_formula_from_the_frame_list ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test bench::off_cap_is_zero_at_a_numbered_rung_and_at_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test bench::the_switch_is_counted ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test bench::until_stops_on_its_condition_or_runs_out ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-BENCH DONE frames=14 sim_time=0.206401 life_wall_s=0.353 until=met
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-BENCH DONE frames=37 sim_time=0.491723 life_wall_s=0.808 until=unmet
+ok
+test bench::writes_bench_json_with_every_key ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-BENCH DONE frames=12 sim_time=0.180614 life_wall_s=0.337 until=none
+ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 615 filtered out; finished in 9.44s
+
+
+== 2026-12-26T14:07:31-05:00 bench · task M1-V1 · box laserax-ai :: bash tests/gpu.sh bench physics
+-- bench · exit=101 · 42.77 s
+    Finished `release` profile [optimized] target(s) in 0.12s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 7 tests
+test bench::bad_arguments_are_exit_4 ... SR-ERROR bad arguments: --adapter is needed
+SR-ERROR bad arguments: exactly one of --frames and --until is needed
+SR-ERROR bad arguments: exactly one of --frames and --until is needed
+SR-ERROR bad arguments: --rung is needed
+SR-ERROR bad arguments: --frames "0": not a frame count
+SR-ERROR bad arguments: --slowdown "maybe": on or off
+SR-ERROR bad arguments: unknown argument "--bogus"
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ERROR bad arguments: --rung "7": one of 0.1, 0.3, 1, 3, 10, 30, 100 or max
+ok
+test bench::frame_cost_includes_the_drawing ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test bench::life_wall_s_follows_its_formula_from_the_frame_list ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test bench::off_cap_is_zero_at_a_numbered_rung_and_at_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+
+thread 'bench::off_cap_is_zero_at_a_numbered_rung_and_at_max' (1237170) panicked at crates/sr-engine/tests/gpu/bench.rs:175:5:
+N_max read the cost of a step: [FrameRec { frame_ms: 73.94186599999999, steps: 1, n_max: 1, f_target: 30, at_max: true }, FrameRec { frame_ms: 69.444678, steps: 1, n_max: 1, f_target: 30, at_max: true }, FrameRec { frame_ms: 55.529716, steps: 1, n_max: 1, f_target: 30, at_max: true }, FrameRec { frame_ms: 47.156229, steps: 1, n_max: 1, f_target: 30, at_max: true }, FrameRec { frame_ms: 30.904635, steps: 1, n_max: 1, f_target: 30, at_max: true }, FrameRec { frame_ms: 36.538171, steps: 1, n_max: 1, f_target: 30, at_max: true }, FrameRec { frame_ms: 23.393728999999997, steps: 1, n_max: 1, f_target: 30, at_max: true }, FrameRec { frame_ms: 24.288532, steps: 1, n_max: 1, f_target: 30, at_max: true }, FrameRec { frame_ms: 41.712785000000004, steps: 1, n_max: 1, f_target: 30, at_max: true }, FrameRec { frame_ms: 50.125595000000004, steps: 1, n_max: 1, f_target: 30, at_max: true }, FrameRec { frame_ms: 34.081283, steps: 1, n_max: 1, f_target: 30, at_max: true }, FrameRec { frame_ms: 41.448574, steps: 1, n_max: 1, f_target: 30, at_max: true }, FrameRec { frame_ms: 22.291272, steps: 1, n_max: 1, f_target: 30, at_max: true }, FrameRec { frame_ms: 23.622187999999998, steps: 1, n_max: 1, f_target: 30, at_max: true }, FrameRec { frame_ms: 16.737256, steps: 1, n_max: 1, f_target: 30, at_max: true }, FrameRec { frame_ms: 18.89656, steps: 1, n_max: 1, f_target: 30, at_max: true }, FrameRec { frame_ms: 24.687764, steps: 1, n_max: 1, f_target: 30, at_max: true }, FrameRec { frame_ms: 28.342543000000003, steps: 1, n_max: 1, f_target: 30, at_max: true }, FrameRec { frame_ms: 26.524811999999997, steps: 1, n_max: 1, f_target: 30, at_max: true }, FrameRec { frame_ms: 18.861575, steps: 1, n_max: 1, f_target: 30, at_max: true }]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test bench::the_switch_is_counted ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test bench::until_stops_on_its_condition_or_runs_out ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-BENCH DONE frames=14 sim_time=0.206401 life_wall_s=0.791 until=met
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-BENCH DONE frames=40 sim_time=0.503584 life_wall_s=1.273 until=unmet
+ok
+test bench::writes_bench_json_with_every_key ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-BENCH DONE frames=12 sim_time=0.180614 life_wall_s=0.445 until=none
+ok
+
+failures:
+
+failures:
+    bench::off_cap_is_zero_at_a_numbered_rung_and_at_max
+
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 615 filtered out; finished in 42.40s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

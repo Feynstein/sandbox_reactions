@@ -4,7 +4,7 @@
 //! What the state holds comes from a [`BlockSummary`] — the blocks' f32 sums added in f64 in the blocks' order, the box's
 //! blocks row-major, so the same summary gives the same bits (§1.3.4) — and the sinks it carries. What left the grid by a
 //! route (escaped, erased, vacuum_reset, painted, …) comes from the booking: the caller reads its totals
-//! ([`take_booked`]: [`book_totals`]' fixed-order f64 sums, each booking buffer cleared after) and hands them over; the
+//! ([`take_booked`]: [`book_totals`](crate::state::book_totals)' fixed-order f64 sums, each booking buffer cleared after) and hands them over; the
 //! ledger keeps the f64 cumulative, the slots hold one interval. The frame accumulators (radiated, nuclear, neutrino) are
 //! the summary's own: each [`Step::summarise`](crate::step::Step::summarise) sums them and clears them, so every summary
 //! holds what accrued since the one before.
@@ -38,7 +38,8 @@ use serde_json::{json, Value};
 use sr_physics::observe::tracker::{exact, read_exact, read_list, read_whole};
 use sr_physics::registry::Physics;
 
-use crate::state::{book_totals, Booking, WorldConfig, BOOK_GROUPS, N_TERMS, TERMS};
+use crate::state::{Booking, WorldConfig, BOOK_GROUPS, N_TERMS, TERMS};
+use crate::step::Pass;
 use crate::summary::BlockSummary;
 
 /// Where a record was taken: the step count and the sim time at the summary.
@@ -392,18 +393,84 @@ impl Ledger {
     }
 }
 
-/// Reads every booked term's total since the booking was last cleared ([`book_totals`]: f64, term by term, row by row, slot
-/// by slot) and clears the booking buffers that hold booked terms; the frame accumulators' buffers are left to the
-/// summary, which clears them ([`Step::summarise`](crate::step::Step::summarise)). Blocks on the device (native and
+/// What [`take_booked`] reads of the booking, and the staging buffer it reads it into, kept from one call to the next.
+///
+/// A group is read when a pass of the run can write it; each group has one writer pass (`TERMS`' `writer`):
+/// - always: `booking.sinks` (P3 sinks), `booking.escaped` (P4 hydro), `booking.floors` (P8 floors), `booking.held`
+///   (P4 hydro's commit), `booking.vacuum_reset_mom` (P8 floors);
+/// - only in a run with P0's edits ([`Step::with_edits`](crate::step::Step::with_edits)): `booking.tools_mass` and
+///   `booking.tools_energy` (P0 edits), `booking.edit_potential` (P2 gravity's edit chain, which only `with_edits` adds);
+/// - never: `booking.heat` (P5), `booking.reactions` (P6) and `booking.neutrino_heating` (P7), the frame accumulators,
+///   which the summary sums.
+///
+/// A group added to [`BOOK_GROUPS`] is read in every run unless it is an accumulator's or P0's.
+pub struct BookedReader {
+    /// The indices into [`BOOK_GROUPS`] that are read, in order.
+    groups: Vec<usize>,
+    staging: wgpu::Buffer,
+}
+
+impl BookedReader {
+    /// The reader of `booking` for a run whose step has P0's edits (`edits`) or not.
+    pub fn new(device: &wgpu::Device, booking: &Booking, edits: bool) -> BookedReader {
+        let groups: Vec<usize> = (0..BOOK_GROUPS.len())
+            .filter(|&g| {
+                let (group, first) = (&BOOK_GROUPS[g], &TERMS[BOOK_GROUPS[g].terms.start]);
+                !first.accumulator && (edits || !(first.writer == Pass::Edits || group.name == "booking.edit_potential"))
+            })
+            .collect();
+        let staging = device.create_buffer(&wgpu::BufferDescriptor {
+            label: Some("ledger.booked"),
+            size: groups.iter().map(|&g| booking.group(g).size()).sum(),
+            usage: wgpu::BufferUsages::MAP_READ | wgpu::BufferUsages::COPY_DST,
+            mapped_at_creation: false,
+        });
+        BookedReader { groups, staging }
+    }
+}
+
+/// Reads every booked term's total since the booking was last cleared and clears the booking buffers that hold booked
+/// terms; the frame accumulators' buffers are left to the summary, which clears them
+/// ([`Step::summarise`](crate::step::Step::summarise)). Only `reader`'s groups are copied: the totals are
+/// [`book_totals`](crate::state::book_totals)' of the whole booking, bit for bit (f64, term by term, row by row, slot by
+/// slot), with 0 for the accumulators and for the groups no pass of the run writes. Blocks on the device (native and
 /// headless only, §6.3).
-pub fn take_booked(device: &wgpu::Device, queue: &wgpu::Queue, booking: &Booking) -> [f64; N_TERMS] {
-    let totals = book_totals(booking.world(), &booking.readback(device, queue));
-    let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("ledger.clear") });
+pub fn take_booked(device: &wgpu::Device, queue: &wgpu::Queue, booking: &Booking, reader: &BookedReader) -> [f64; N_TERMS] {
+    let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("ledger.booked") });
+    let mut offset = 0;
+    for &g in &reader.groups {
+        let buffer = booking.group(g);
+        encoder.copy_buffer_to_buffer(buffer, 0, &reader.staging, offset, buffer.size());
+        offset += buffer.size();
+    }
     for (g, group) in BOOK_GROUPS.iter().enumerate() {
         if !TERMS[group.terms.start].accumulator {
             encoder.clear_buffer(booking.group(g), 0, None);
         }
     }
     queue.submit([encoder.finish()]);
+    let (tx, rx) = std::sync::mpsc::channel();
+    reader.staging.map_async(wgpu::MapMode::Read, .., move |r| {
+        let _ = tx.send(r);
+    });
+    device.poll(wgpu::PollType::wait_indefinitely()).unwrap_or_else(|e| panic!("ledger.booked: device lost: {e}"));
+    rx.recv().expect("map callback dropped").unwrap_or_else(|e| panic!("ledger.booked: map failed: {e}"));
+    let mut totals = [0f64; N_TERMS];
+    {
+        let view = reader.staging.get_mapped_range(..).expect("mapped for reading");
+        let (values, mut base) = (view.as_chunks::<4>().0, 0);
+        for &g in &reader.groups {
+            let group = &BOOK_GROUPS[g];
+            let (slots, rows) = (group.domain.slots(booking.world()), group.domain.rows(booking.world()));
+            for total in &mut totals[group.terms.clone()] {
+                let plane = &values[base..base + slots];
+                for row in &rows {
+                    *total += plane[row.clone()].iter().map(|&b| f64::from(f32::from_le_bytes(b))).sum::<f64>();
+                }
+                base += slots;
+            }
+        }
+    }
+    reader.staging.unmap();
     totals
 }

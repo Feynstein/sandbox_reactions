@@ -1,0 +1,280 @@
+== 2026-12-25T22:10:16-05:00 squeeze · task M1-V1 · box laserax-ai :: bash tests/gpu.sh squeeze physics
+-- squeeze · exit=101 · 5491.38 s
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+    Finished `release` profile [optimized] target(s) in 0.31s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 5 tests
+sun: preset sun at 3136.7; calibration physics_hash 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402; Q_H 8700
+massive: preset massive at 9643.9; calibration physics_hash 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402; Q_H 8700
+graders: graded on hand-made values (calibration physics_hash 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402, Q_H 8700)
+test squeeze::the_graders_are_graded_on_hand_made_values ... ok
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+massive step=17 t=0.17 shown=none M=9643.9 X_H,c=0.735
+sun step=17 t=0.42 shown=none M=3136.7 X_H,c=0.735
+massive step=33 t=0.30 shown=protostar M=9643.9 X_H,c=0.735
+sun step=65 t=1.54 shown=collapsing M=3136.7 X_H,c=0.735
+sun step=705 t=9.24 shown=main_sequence M=3130.2 X_H,c=0.731
+massive step=721 t=4.25 shown=main_sequence M=9631.4 X_H,c=0.734
+test squeeze::the_main_sequences_run_sun_like_massive_giant has been running for over 60 seconds
+test squeeze::the_massive_stage_durations_run_h_he_c_ne_o_si has been running for over 60 seconds
+test squeeze::the_sun_like_main_sequence_keeps_tau_kh_over_tau_dyn_at_ten has been running for over 60 seconds
+test squeeze::the_sun_like_main_sequence_keeps_tau_nuc_over_tau_kh_at_ten has been running for over 60 seconds
+sun step=2001 t=24.7 X_H,c=0.728 M=3116.6 M_core=1259.6 τ_dyn=1.128 τ_KH=124.57 τ_nuc=3563.5 τ_KH/τ_dyn=110.4 τ_nuc/τ_KH=28.6
+sun step=4001 t=47.5 X_H,c=0.722 M=3123.8 M_core=1390.4 τ_dyn=0.982 τ_KH=167.40 τ_nuc=4862.0 τ_KH/τ_dyn=170.4 τ_nuc/τ_KH=29.0
+sun step=6001 t=69.9 X_H,c=0.715 M=3125.3 M_core=1430.4 τ_dyn=0.972 τ_KH=185.37 τ_nuc=5364.2 τ_KH/τ_dyn=190.8 τ_nuc/τ_KH=28.9
+sun step=8001 t=92.2 X_H,c=0.708 M=3126.4 M_core=1441.9 τ_dyn=0.966 τ_KH=194.29 τ_nuc=5577.1 τ_KH/τ_dyn=201.1 τ_nuc/τ_KH=28.7
+sun step=10001 t=114.5 X_H,c=0.700 M=3126.8 M_core=1445.9 τ_dyn=0.966 τ_KH=194.16 τ_nuc=5521.1 τ_KH/τ_dyn=201.0 τ_nuc/τ_KH=28.4
+massive step=10785 t=97.28 shown=he_core M=8989.9 X_H,c=0.256
+sun step=12001 t=136.8 X_H,c=0.693 M=3127.0 M_core=1448.7 τ_dyn=0.967 τ_KH=186.94 τ_nuc=5264.3 τ_KH/τ_dyn=193.4 τ_nuc/τ_KH=28.2
+sun step=14001 t=159.1 X_H,c=0.685 M=3126.8 M_core=1449.4 τ_dyn=0.969 τ_KH=178.87 τ_nuc=4987.3 τ_KH/τ_dyn=184.6 τ_nuc/τ_KH=27.9
+massive step=15457 t=141.11 shown=o_burn M=8545.4 X_H,c=0.055
+sun step=16001 t=181.4 X_H,c=0.677 M=3126.9 M_core=1452.9 τ_dyn=0.969 τ_KH=177.97 τ_nuc=4913.2 τ_KH/τ_dyn=183.6 τ_nuc/τ_KH=27.6
+massive step=17201 t=153.86 shown=si_burn M=7959.8 X_H,c=0.039
+sun step=18001 t=203.7 X_H,c=0.670 M=3127.3 M_core=1451.8 τ_dyn=0.972 τ_KH=173.76 τ_nuc=4743.9 τ_KH/τ_dyn=178.8 τ_nuc/τ_KH=27.3
+sun step=20001 t=226.1 X_H,c=0.662 M=3127.2 M_core=1451.2 τ_dyn=0.972 τ_KH=170.03 τ_nuc=4594.1 τ_KH/τ_dyn=175.0 τ_nuc/τ_KH=27.0
+sun step=22001 t=248.5 X_H,c=0.654 M=3127.0 M_core=1451.6 τ_dyn=0.972 τ_KH=165.83 τ_nuc=4433.0 τ_KH/τ_dyn=170.6 τ_nuc/τ_KH=26.7
+sun step=24001 t=270.9 X_H,c=0.646 M=3126.9 M_core=1454.3 τ_dyn=0.972 τ_KH=162.01 τ_nuc=4286.9 τ_KH/τ_dyn=166.6 τ_nuc/τ_KH=26.5
+massive step=19233 t=166.70 shown=iron_core M=6953.5 X_H,c=0.000
+sun step=26001 t=293.3 X_H,c=0.639 M=3126.7 M_core=1458.1 τ_dyn=0.972 τ_KH=158.98 τ_nuc=4162.8 τ_KH/τ_dyn=163.5 τ_nuc/τ_KH=26.2
+massive step=19825 t=170.18 shown=core_collapse M=6631.6 X_H,c=0.001
+SR-HEADLESS DONE steps=19825 sim_time=170.184743 until=met
+massive: 19825 steps, exit 0, durations (t.u.) {"he_core": 43.83826578781009, "iron_core": 3.4844394442625344, "main_sequence": 93.02711583627388, "o_burn": 12.749842974822968, "protostar": 3.9504841775633395, "si_burn": 12.83585280366242}
+massive: durations before the core collapse {"he_core": 43.83826578781009, "iron_core": 3.4844394442625344, "main_sequence": 93.02711583627388, "o_burn": 12.749842974822968, "protostar": 3.9504841775633395, "si_burn": 12.83585280366242}; not shown (parenthesised, §0.5 [M0-D169]): ["c_burn", "ne_burn"]
+
+thread 'squeeze::the_massive_stage_durations_run_h_he_c_ne_o_si' (1054500) panicked at crates/sr-engine/tests/gpu/squeeze.rs:436:9:
+massive: o_burn (12.75 t.u.) does not outlast si_burn (12.84 t.u.): {"he_core": 43.83826578781009, "iron_core": 3.4844394442625344, "main_sequence": 93.02711583627388, "o_burn": 12.749842974822968, "protostar": 3.9504841775633395, "si_burn": 12.83585280366242}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test squeeze::the_massive_stage_durations_run_h_he_c_ne_o_si ... FAILED
+sun step=28001 t=315.7 X_H,c=0.631 M=3126.5 M_core=1462.2 τ_dyn=0.973 τ_KH=156.10 τ_nuc=4043.9 τ_KH/τ_dyn=160.5 τ_nuc/τ_KH=25.9
+sun step=30001 t=338.2 X_H,c=0.623 M=3126.3 M_core=1466.3 τ_dyn=0.973 τ_KH=153.24 τ_nuc=3926.5 τ_KH/τ_dyn=157.5 τ_nuc/τ_KH=25.6
+sun step=32001 t=360.6 X_H,c=0.615 M=3126.0 M_core=1468.3 τ_dyn=0.973 τ_KH=149.62 τ_nuc=3790.5 τ_KH/τ_dyn=153.8 τ_nuc/τ_KH=25.3
+sun step=34001 t=383.0 X_H,c=0.607 M=3125.8 M_core=1472.2 τ_dyn=0.973 τ_KH=146.38 τ_nuc=3666.3 τ_KH/τ_dyn=150.4 τ_nuc/τ_KH=25.0
+sun step=36001 t=405.5 X_H,c=0.598 M=3125.5 M_core=1475.2 τ_dyn=0.973 τ_KH=143.31 τ_nuc=3546.8 τ_KH/τ_dyn=147.2 τ_nuc/τ_KH=24.8
+sun step=38001 t=427.9 X_H,c=0.590 M=3125.1 M_core=1479.0 τ_dyn=0.973 τ_KH=139.82 τ_nuc=3420.0 τ_KH/τ_dyn=143.6 τ_nuc/τ_KH=24.5
+sun step=40001 t=450.4 X_H,c=0.582 M=3124.8 M_core=1483.6 τ_dyn=0.974 τ_KH=136.96 τ_nuc=3310.0 τ_KH/τ_dyn=140.6 τ_nuc/τ_KH=24.2
+sun step=42001 t=472.8 X_H,c=0.574 M=3124.4 M_core=1488.6 τ_dyn=0.975 τ_KH=134.20 τ_nuc=3203.3 τ_KH/τ_dyn=137.7 τ_nuc/τ_KH=23.9
+sun step=44001 t=495.3 X_H,c=0.565 M=3124.0 M_core=1492.9 τ_dyn=0.976 τ_KH=131.44 τ_nuc=3097.4 τ_KH/τ_dyn=134.7 τ_nuc/τ_KH=23.6
+sun step=46001 t=517.7 X_H,c=0.557 M=3123.6 M_core=1497.1 τ_dyn=0.977 τ_KH=128.03 τ_nuc=2978.4 τ_KH/τ_dyn=131.0 τ_nuc/τ_KH=23.3
+sun step=48001 t=540.2 X_H,c=0.548 M=3123.1 M_core=1501.8 τ_dyn=0.978 τ_KH=125.27 τ_nuc=2875.5 τ_KH/τ_dyn=128.1 τ_nuc/τ_KH=23.0
+sun step=50001 t=562.6 X_H,c=0.540 M=3122.6 M_core=1506.4 τ_dyn=0.979 τ_KH=121.97 τ_nuc=2762.3 τ_KH/τ_dyn=124.5 τ_nuc/τ_KH=22.6
+sun step=52001 t=585.1 X_H,c=0.531 M=3122.1 M_core=1511.1 τ_dyn=0.981 τ_KH=119.14 τ_nuc=2660.2 τ_KH/τ_dyn=121.5 τ_nuc/τ_KH=22.3
+sun step=54001 t=607.5 X_H,c=0.523 M=3121.6 M_core=1516.6 τ_dyn=0.982 τ_KH=115.99 τ_nuc=2553.3 τ_KH/τ_dyn=118.2 τ_nuc/τ_KH=22.0
+sun step=56001 t=629.9 X_H,c=0.514 M=3121.1 M_core=1522.3 τ_dyn=0.982 τ_KH=113.26 τ_nuc=2456.5 τ_KH/τ_dyn=115.3 τ_nuc/τ_KH=21.7
+sun step=58001 t=652.3 X_H,c=0.505 M=3120.6 M_core=1528.4 τ_dyn=0.983 τ_KH=110.43 τ_nuc=2359.4 τ_KH/τ_dyn=112.3 τ_nuc/τ_KH=21.4
+sun step=60001 t=674.7 X_H,c=0.496 M=3120.2 M_core=1533.0 τ_dyn=0.985 τ_KH=107.20 τ_nuc=2255.2 τ_KH/τ_dyn=108.8 τ_nuc/τ_KH=21.0
+sun step=62001 t=697.1 X_H,c=0.487 M=3119.7 M_core=1539.5 τ_dyn=0.986 τ_KH=104.39 τ_nuc=2161.3 τ_KH/τ_dyn=105.9 τ_nuc/τ_KH=20.7
+sun step=64001 t=719.5 X_H,c=0.478 M=3119.1 M_core=1546.5 τ_dyn=0.987 τ_KH=101.79 τ_nuc=2072.7 τ_KH/τ_dyn=103.2 τ_nuc/τ_KH=20.4
+sun step=66001 t=741.8 X_H,c=0.469 M=3118.5 M_core=1553.7 τ_dyn=0.987 τ_KH=99.21 τ_nuc=1986.0 τ_KH/τ_dyn=100.5 τ_nuc/τ_KH=20.0
+sun step=68001 t=764.2 X_H,c=0.460 M=3118.0 M_core=1561.1 τ_dyn=0.988 τ_KH=96.66 τ_nuc=1900.8 τ_KH/τ_dyn=97.9 τ_nuc/τ_KH=19.7
+sun step=70001 t=786.5 X_H,c=0.450 M=3117.4 M_core=1568.2 τ_dyn=0.989 τ_KH=93.90 τ_nuc=1813.1 τ_KH/τ_dyn=95.0 τ_nuc/τ_KH=19.3
+sun step=72001 t=808.8 X_H,c=0.441 M=3116.8 M_core=1576.1 τ_dyn=0.989 τ_KH=91.33 τ_nuc=1730.2 τ_KH/τ_dyn=92.3 τ_nuc/τ_KH=18.9
+sun step=74001 t=831.0 X_H,c=0.431 M=3116.2 M_core=1584.3 τ_dyn=0.990 τ_KH=88.81 τ_nuc=1649.8 τ_KH/τ_dyn=89.7 τ_nuc/τ_KH=18.6
+sun step=76001 t=853.2 X_H,c=0.422 M=3115.6 M_core=1591.9 τ_dyn=0.992 τ_KH=86.00 τ_nuc=1565.7 τ_KH/τ_dyn=86.7 τ_nuc/τ_KH=18.2
+sun step=78001 t=875.4 X_H,c=0.412 M=3114.9 M_core=1600.4 τ_dyn=0.993 τ_KH=83.32 τ_nuc=1485.6 τ_KH/τ_dyn=83.9 τ_nuc/τ_KH=17.8
+sun step=80001 t=897.6 X_H,c=0.402 M=3114.2 M_core=1609.5 τ_dyn=0.993 τ_KH=80.79 τ_nuc=1409.6 τ_KH/τ_dyn=81.3 τ_nuc/τ_KH=17.4
+sun step=82001 t=919.7 X_H,c=0.392 M=3113.4 M_core=1618.8 τ_dyn=0.994 τ_KH=78.21 τ_nuc=1333.5 τ_KH/τ_dyn=78.7 τ_nuc/τ_KH=17.1
+sun step=84001 t=941.8 X_H,c=0.382 M=3112.9 M_core=1628.4 τ_dyn=0.995 τ_KH=75.67 τ_nuc=1259.7 τ_KH/τ_dyn=76.0 τ_nuc/τ_KH=16.6
+sun step=86001 t=963.8 X_H,c=0.372 M=3112.1 M_core=1638.8 τ_dyn=0.996 τ_KH=73.24 τ_nuc=1189.2 τ_KH/τ_dyn=73.5 τ_nuc/τ_KH=16.2
+sun step=88001 t=985.7 X_H,c=0.361 M=3111.4 M_core=1649.6 τ_dyn=0.996 τ_KH=70.88 τ_nuc=1120.8 τ_KH/τ_dyn=71.1 τ_nuc/τ_KH=15.8
+sun step=90001 t=1007.6 X_H,c=0.351 M=3110.6 M_core=1660.9 τ_dyn=0.997 τ_KH=68.49 τ_nuc=1053.9 τ_KH/τ_dyn=68.7 τ_nuc/τ_KH=15.4
+sun step=92001 t=1029.5 X_H,c=0.340 M=3109.8 M_core=1672.3 τ_dyn=0.998 τ_KH=66.00 τ_nuc=986.7 τ_KH/τ_dyn=66.1 τ_nuc/τ_KH=15.0
+sun step=94001 t=1051.2 X_H,c=0.330 M=3108.8 M_core=1684.4 τ_dyn=0.998 τ_KH=63.64 τ_nuc=923.8 τ_KH/τ_dyn=63.7 τ_nuc/τ_KH=14.5
+sun step=96001 t=1072.9 X_H,c=0.319 M=3107.8 M_core=1697.3 τ_dyn=0.999 τ_KH=61.32 τ_nuc=863.2 τ_KH/τ_dyn=61.4 τ_nuc/τ_KH=14.1
+sun step=98001 t=1094.5 X_H,c=0.308 M=3106.9 M_core=1710.6 τ_dyn=0.999 τ_KH=58.98 τ_nuc=803.8 τ_KH/τ_dyn=59.0 τ_nuc/τ_KH=13.6
+sun step=100001 t=1116.1 X_H,c=0.297 M=3106.0 M_core=1724.5 τ_dyn=1.000 τ_KH=56.66 τ_nuc=746.5 τ_KH/τ_dyn=56.7 τ_nuc/τ_KH=13.2
+sun step=102001 t=1137.5 X_H,c=0.287 M=3104.9 M_core=1739.3 τ_dyn=1.000 τ_KH=54.39 τ_nuc=691.3 τ_KH/τ_dyn=54.4 τ_nuc/τ_KH=12.7
+sun step=104001 t=1158.8 X_H,c=0.275 M=3103.8 M_core=1754.8 τ_dyn=1.001 τ_KH=52.15 τ_nuc=637.9 τ_KH/τ_dyn=52.1 τ_nuc/τ_KH=12.2
+sun step=106001 t=1180.1 X_H,c=0.264 M=3102.5 M_core=1771.2 τ_dyn=1.001 τ_KH=49.94 τ_nuc=586.4 τ_KH/τ_dyn=49.9 τ_nuc/τ_KH=11.7
+sun step=108001 t=1201.2 X_H,c=0.253 M=3101.2 M_core=1788.5 τ_dyn=1.000 τ_KH=47.77 τ_nuc=537.0 τ_KH/τ_dyn=47.8 τ_nuc/τ_KH=11.2
+sun step=110001 t=1222.2 X_H,c=0.241 M=3099.7 M_core=1806.6 τ_dyn=1.000 τ_KH=45.62 τ_nuc=489.5 τ_KH/τ_dyn=45.6 τ_nuc/τ_KH=10.7
+sun step=112001 t=1243.0 X_H,c=0.229 M=3098.2 M_core=1826.0 τ_dyn=0.999 τ_KH=43.50 τ_nuc=444.3 τ_KH/τ_dyn=43.5 τ_nuc/τ_KH=10.2
+sun step=114001 t=1263.7 X_H,c=0.218 M=3096.4 M_core=1846.4 τ_dyn=0.998 τ_KH=41.43 τ_nuc=401.0 τ_KH/τ_dyn=41.5 τ_nuc/τ_KH=9.7
+sun step=116001 t=1284.2 X_H,c=0.206 M=3094.5 M_core=1868.2 τ_dyn=0.996 τ_KH=39.41 τ_nuc=360.3 τ_KH/τ_dyn=39.6 τ_nuc/τ_KH=9.1
+sun step=118001 t=1304.6 X_H,c=0.194 M=3092.6 M_core=1891.3 τ_dyn=0.994 τ_KH=37.41 τ_nuc=321.8 τ_KH/τ_dyn=37.6 τ_nuc/τ_KH=8.6
+sun step=120001 t=1324.8 X_H,c=0.182 M=3090.1 M_core=1916.2 τ_dyn=0.991 τ_KH=35.48 τ_nuc=285.7 τ_KH/τ_dyn=35.8 τ_nuc/τ_KH=8.1
+sun step=122001 t=1344.7 X_H,c=0.170 M=3087.3 M_core=1942.9 τ_dyn=0.987 τ_KH=33.60 τ_nuc=252.7 τ_KH/τ_dyn=34.0 τ_nuc/τ_KH=7.5
+sun step=124001 t=1364.5 X_H,c=0.160 M=3084.5 M_core=1971.8 τ_dyn=0.983 τ_KH=31.78 τ_nuc=223.0 τ_KH/τ_dyn=32.3 τ_nuc/τ_KH=7.0
+sun step=126001 t=1384.1 X_H,c=0.150 M=3081.0 M_core=2003.3 τ_dyn=0.984 τ_KH=30.09 τ_nuc=197.6 τ_KH/τ_dyn=30.6 τ_nuc/τ_KH=6.6
+sun step=128001 t=1403.5 X_H,c=0.138 M=3077.3 M_core=2035.2 τ_dyn=0.977 τ_KH=28.33 τ_nuc=170.3 τ_KH/τ_dyn=29.0 τ_nuc/τ_KH=6.0
+sun step=130001 t=1422.7 X_H,c=0.127 M=3073.0 M_core=2070.4 τ_dyn=0.971 τ_KH=26.62 τ_nuc=146.2 τ_KH/τ_dyn=27.4 τ_nuc/τ_KH=5.5
+sun step=132001 t=1441.6 X_H,c=0.118 M=3068.0 M_core=2109.5 τ_dyn=0.971 τ_KH=25.03 τ_nuc=125.7 τ_KH/τ_dyn=25.8 τ_nuc/τ_KH=5.0
+sun step=134001 t=1460.3 X_H,c=0.110 M=3062.5 M_core=2150.6 τ_dyn=0.928 τ_KH=23.61 τ_nuc=109.6 τ_KH/τ_dyn=25.4 τ_nuc/τ_KH=4.6
+sun step=136001 t=1478.7 X_H,c=0.099 M=3057.2 M_core=2192.5 τ_dyn=0.886 τ_KH=22.00 τ_nuc=90.6 τ_KH/τ_dyn=24.8 τ_nuc/τ_KH=4.1
+sun step=138001 t=1496.8 X_H,c=0.089 M=3050.7 M_core=2239.3 τ_dyn=0.872 τ_KH=20.42 τ_nuc=74.0 τ_KH/τ_dyn=23.4 τ_nuc/τ_KH=3.6
+sun step=140001 t=1514.5 X_H,c=0.079 M=3043.8 M_core=2291.6 τ_dyn=0.751 τ_KH=18.87 τ_nuc=59.6 τ_KH/τ_dyn=25.1 τ_nuc/τ_KH=3.2
+sun step=142001 t=1531.8 X_H,c=0.070 M=3036.7 M_core=2348.5 τ_dyn=0.694 τ_KH=17.32 τ_nuc=47.1 τ_KH/τ_dyn=25.0 τ_nuc/τ_KH=2.7
+sun step=144001 t=1548.8 X_H,c=0.061 M=3029.5 M_core=2401.5 τ_dyn=0.623 τ_KH=15.46 τ_nuc=35.8 τ_KH/τ_dyn=24.8 τ_nuc/τ_KH=2.3
+sun step=144225 t=1550.64 shown=he_core M=3028.6 X_H,c=0.060
+SR-HEADLESS DONE steps=144225 sim_time=1550.644633 until=met
+sun: 144225 steps, exit 0, durations (t.u.) {"collapsing": 7.697921139188111, "main_sequence": 1541.4037197371945}
+sun: τ_KH/τ_dyn over 72 readings of 72 (steps 2001 → 144001): worst 23.42 at step 138001 (t 1496.8, X_H,c 0.089)
+sun τ_KH/τ_dyn: 72 readings, all ≥ 10, worst 23.42 (calibration physics_hash 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402, Q_H 8700)
+sun: τ_nuc/τ_KH over 45 readings of 72 (steps 2001 → 90001): worst 15.39 at step 90001 (t 1007.6, X_H,c 0.351)
+giant: preset giant at 18963.9; calibration physics_hash 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402; Q_H 8700
+sun τ_nuc/τ_KH: 45 readings, all ≥ 10, worst 15.39 (calibration physics_hash 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402, Q_H 8700)
+test squeeze::the_sun_like_main_sequence_keeps_tau_kh_over_tau_dyn_at_ten ... ok
+test squeeze::the_sun_like_main_sequence_keeps_tau_nuc_over_tau_kh_at_ten ... ok
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+giant step=17 t=0.15 shown=none M=18963.9 X_H,c=0.735
+giant step=33 t=0.26 shown=protostar M=18963.9 X_H,c=0.735
+giant step=785 t=4.04 shown=main_sequence M=18946.6 X_H,c=0.733
+giant step=1169 t=6.06 shown=he_core M=18933.0 X_H,c=0.717
+giant step=6993 t=53.56 shown=o_burn M=17364.5 X_H,c=0.220
+giant step=7457 t=56.71 shown=si_burn M=17207.6 X_H,c=0.197
+giant step=8273 t=61.04 shown=core_collapse M=16965.6 X_H,c=0.144
+SR-HEADLESS DONE steps=8273 sim_time=61.036898 until=met
+giant: 8273 steps, exit 0, durations (t.u.) {"he_core": 47.50152411265299, "main_sequence": 2.0193974408321083, "o_burn": 3.1472544581629336, "protostar": 3.7754400582052767, "si_burn": 4.329031580127776}
+main sequences (t.u.): Sun-like 1541.40, Massive 93.03, Giant 2.02
+main sequences: Sun-like 1541.40 > Massive 93.03 > Giant 2.02 t.u. (calibration physics_hash 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402, Q_H 8700)
+test squeeze::the_main_sequences_run_sun_like_massive_giant ... ok
+
+failures:
+
+failures:
+    squeeze::the_massive_stage_durations_run_h_he_c_ne_o_si
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 617 filtered out; finished in 5490.90s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+== 2026-12-26T14:02:00-05:00 squeeze · task M1-V1 · box laserax-ai :: bash tests/gpu.sh squeeze physics
+-- squeeze · exit=0 · 1496.66 s
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+    Finished `release` profile [optimized] target(s) in 0.47s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 5 tests
+sun: preset sun at 3136.7; calibration physics_hash 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402; Q_H 8700
+massive: preset massive at 9643.9; calibration physics_hash 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402; Q_H 8700
+graders: graded on hand-made values (calibration physics_hash 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402, Q_H 8700)
+test squeeze::the_graders_are_graded_on_hand_made_values ... ok
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+massive step=17 t=0.17 shown=none M=9643.9 X_H,c=0.735
+sun step=17 t=0.42 shown=none M=3136.7 X_H,c=0.735
+massive step=33 t=0.30 shown=protostar M=9643.9 X_H,c=0.735
+sun step=65 t=1.54 shown=collapsing M=3136.7 X_H,c=0.735
+sun step=705 t=9.24 shown=main_sequence M=3130.2 X_H,c=0.731
+massive step=721 t=4.25 shown=main_sequence M=9631.4 X_H,c=0.734
+sun step=2001 t=24.7 X_H,c=0.728 M=3116.6 M_core=1259.6 τ_dyn=1.128 τ_KH=124.57 τ_nuc=3563.5 τ_KH/τ_dyn=110.4 τ_nuc/τ_KH=28.6
+test squeeze::the_main_sequences_run_sun_like_massive_giant has been running for over 60 seconds
+test squeeze::the_massive_stage_durations_run_h_he_c_ne_o_si has been running for over 60 seconds
+test squeeze::the_sun_like_main_sequence_keeps_tau_kh_over_tau_dyn_at_ten has been running for over 60 seconds
+test squeeze::the_sun_like_main_sequence_keeps_tau_nuc_over_tau_kh_at_ten has been running for over 60 seconds
+sun step=4001 t=47.5 X_H,c=0.722 M=3123.8 M_core=1390.4 τ_dyn=0.982 τ_KH=167.40 τ_nuc=4862.0 τ_KH/τ_dyn=170.4 τ_nuc/τ_KH=29.0
+sun step=6001 t=69.9 X_H,c=0.715 M=3125.3 M_core=1430.4 τ_dyn=0.972 τ_KH=185.37 τ_nuc=5364.2 τ_KH/τ_dyn=190.8 τ_nuc/τ_KH=28.9
+sun step=8001 t=92.2 X_H,c=0.708 M=3126.4 M_core=1441.9 τ_dyn=0.966 τ_KH=194.29 τ_nuc=5577.1 τ_KH/τ_dyn=201.1 τ_nuc/τ_KH=28.7
+sun step=10001 t=114.5 X_H,c=0.700 M=3126.8 M_core=1445.9 τ_dyn=0.966 τ_KH=194.16 τ_nuc=5521.1 τ_KH/τ_dyn=201.0 τ_nuc/τ_KH=28.4
+massive step=10785 t=97.28 shown=he_core M=8989.9 X_H,c=0.256
+sun step=12001 t=136.8 X_H,c=0.693 M=3127.0 M_core=1448.7 τ_dyn=0.967 τ_KH=186.94 τ_nuc=5264.3 τ_KH/τ_dyn=193.4 τ_nuc/τ_KH=28.2
+sun step=14001 t=159.1 X_H,c=0.685 M=3126.8 M_core=1449.4 τ_dyn=0.969 τ_KH=178.87 τ_nuc=4987.3 τ_KH/τ_dyn=184.6 τ_nuc/τ_KH=27.9
+massive step=15457 t=141.11 shown=o_burn M=8545.4 X_H,c=0.055
+sun step=16001 t=181.4 X_H,c=0.677 M=3126.9 M_core=1452.9 τ_dyn=0.969 τ_KH=177.97 τ_nuc=4913.2 τ_KH/τ_dyn=183.6 τ_nuc/τ_KH=27.6
+massive step=17201 t=153.86 shown=si_burn M=7959.8 X_H,c=0.039
+sun step=18001 t=203.7 X_H,c=0.670 M=3127.3 M_core=1451.8 τ_dyn=0.972 τ_KH=173.76 τ_nuc=4743.9 τ_KH/τ_dyn=178.8 τ_nuc/τ_KH=27.3
+sun step=20001 t=226.1 X_H,c=0.662 M=3127.2 M_core=1451.2 τ_dyn=0.972 τ_KH=170.03 τ_nuc=4594.1 τ_KH/τ_dyn=175.0 τ_nuc/τ_KH=27.0
+sun step=22001 t=248.5 X_H,c=0.654 M=3127.0 M_core=1451.6 τ_dyn=0.972 τ_KH=165.83 τ_nuc=4433.0 τ_KH/τ_dyn=170.6 τ_nuc/τ_KH=26.7
+massive step=19233 t=166.70 shown=iron_core M=6953.5 X_H,c=0.000
+sun step=24001 t=270.9 X_H,c=0.646 M=3126.9 M_core=1454.3 τ_dyn=0.972 τ_KH=162.01 τ_nuc=4286.9 τ_KH/τ_dyn=166.6 τ_nuc/τ_KH=26.5
+massive step=19825 t=170.18 shown=core_collapse M=6631.6 X_H,c=0.001
+SR-HEADLESS DONE steps=19825 sim_time=170.184743 until=met
+massive: 19825 steps, exit 0, durations (t.u.) {"he_core": 36.8883938184008, "iron_core": 3.4844394442625344, "main_sequence": 108.93638753285632, "o_burn": 12.749842974822968, "protostar": 3.9504841775633395, "si_burn": 3.8764530764892697}; the shown label's, not graded, {"he_core": 43.83826578781009, "iron_core": 3.4844394442625344, "main_sequence": 93.02711583627388, "o_burn": 12.749842974822968, "protostar": 3.9504841775633395, "si_burn": 12.83585280366242}
+massive: durations before the core collapse {"he_core": 36.8883938184008, "iron_core": 3.4844394442625344, "main_sequence": 108.93638753285632, "o_burn": 12.749842974822968, "protostar": 3.9504841775633395, "si_burn": 3.8764530764892697}; not shown (parenthesised, §0.5 [M0-D169]): ["c_burn", "ne_burn"]
+massive: H > He > C > {Ne, O} > Si over {"he_core": 36.8883938184008, "iron_core": 3.4844394442625344, "main_sequence": 108.93638753285632, "o_burn": 12.749842974822968, "protostar": 3.9504841775633395, "si_burn": 3.8764530764892697} (calibration physics_hash 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402, Q_H 8700)
+test squeeze::the_massive_stage_durations_run_h_he_c_ne_o_si ... ok
+sun step=26001 t=293.3 X_H,c=0.639 M=3126.7 M_core=1458.1 τ_dyn=0.972 τ_KH=158.98 τ_nuc=4162.8 τ_KH/τ_dyn=163.5 τ_nuc/τ_KH=26.2
+sun step=28001 t=315.7 X_H,c=0.631 M=3126.5 M_core=1462.2 τ_dyn=0.973 τ_KH=156.10 τ_nuc=4043.9 τ_KH/τ_dyn=160.5 τ_nuc/τ_KH=25.9
+sun step=30001 t=338.2 X_H,c=0.623 M=3126.3 M_core=1466.3 τ_dyn=0.973 τ_KH=153.24 τ_nuc=3926.5 τ_KH/τ_dyn=157.5 τ_nuc/τ_KH=25.6
+sun step=32001 t=360.6 X_H,c=0.615 M=3126.0 M_core=1468.3 τ_dyn=0.973 τ_KH=149.62 τ_nuc=3790.5 τ_KH/τ_dyn=153.8 τ_nuc/τ_KH=25.3
+sun step=34001 t=383.0 X_H,c=0.607 M=3125.8 M_core=1472.2 τ_dyn=0.973 τ_KH=146.38 τ_nuc=3666.3 τ_KH/τ_dyn=150.4 τ_nuc/τ_KH=25.0
+sun step=36001 t=405.5 X_H,c=0.598 M=3125.5 M_core=1475.2 τ_dyn=0.973 τ_KH=143.31 τ_nuc=3546.8 τ_KH/τ_dyn=147.2 τ_nuc/τ_KH=24.8
+sun step=38001 t=427.9 X_H,c=0.590 M=3125.1 M_core=1479.0 τ_dyn=0.973 τ_KH=139.82 τ_nuc=3420.0 τ_KH/τ_dyn=143.6 τ_nuc/τ_KH=24.5
+sun step=40001 t=450.4 X_H,c=0.582 M=3124.8 M_core=1483.6 τ_dyn=0.974 τ_KH=136.96 τ_nuc=3310.0 τ_KH/τ_dyn=140.6 τ_nuc/τ_KH=24.2
+sun step=42001 t=472.8 X_H,c=0.574 M=3124.4 M_core=1488.6 τ_dyn=0.975 τ_KH=134.20 τ_nuc=3203.3 τ_KH/τ_dyn=137.7 τ_nuc/τ_KH=23.9
+sun step=44001 t=495.3 X_H,c=0.565 M=3124.0 M_core=1492.9 τ_dyn=0.976 τ_KH=131.44 τ_nuc=3097.4 τ_KH/τ_dyn=134.7 τ_nuc/τ_KH=23.6
+sun step=46001 t=517.7 X_H,c=0.557 M=3123.6 M_core=1497.1 τ_dyn=0.977 τ_KH=128.03 τ_nuc=2978.4 τ_KH/τ_dyn=131.0 τ_nuc/τ_KH=23.3
+sun step=48001 t=540.2 X_H,c=0.548 M=3123.1 M_core=1501.8 τ_dyn=0.978 τ_KH=125.27 τ_nuc=2875.5 τ_KH/τ_dyn=128.1 τ_nuc/τ_KH=23.0
+sun step=50001 t=562.6 X_H,c=0.540 M=3122.6 M_core=1506.4 τ_dyn=0.979 τ_KH=121.97 τ_nuc=2762.3 τ_KH/τ_dyn=124.5 τ_nuc/τ_KH=22.6
+sun step=52001 t=585.1 X_H,c=0.531 M=3122.1 M_core=1511.1 τ_dyn=0.981 τ_KH=119.14 τ_nuc=2660.2 τ_KH/τ_dyn=121.5 τ_nuc/τ_KH=22.3
+sun step=54001 t=607.5 X_H,c=0.523 M=3121.6 M_core=1516.6 τ_dyn=0.982 τ_KH=115.99 τ_nuc=2553.3 τ_KH/τ_dyn=118.2 τ_nuc/τ_KH=22.0
+sun step=56001 t=629.9 X_H,c=0.514 M=3121.1 M_core=1522.3 τ_dyn=0.982 τ_KH=113.26 τ_nuc=2456.5 τ_KH/τ_dyn=115.3 τ_nuc/τ_KH=21.7
+sun step=58001 t=652.3 X_H,c=0.505 M=3120.6 M_core=1528.4 τ_dyn=0.983 τ_KH=110.43 τ_nuc=2359.4 τ_KH/τ_dyn=112.3 τ_nuc/τ_KH=21.4
+sun step=60001 t=674.7 X_H,c=0.496 M=3120.2 M_core=1533.0 τ_dyn=0.985 τ_KH=107.20 τ_nuc=2255.2 τ_KH/τ_dyn=108.8 τ_nuc/τ_KH=21.0
+sun step=62001 t=697.1 X_H,c=0.487 M=3119.7 M_core=1539.5 τ_dyn=0.986 τ_KH=104.39 τ_nuc=2161.3 τ_KH/τ_dyn=105.9 τ_nuc/τ_KH=20.7
+sun step=64001 t=719.5 X_H,c=0.478 M=3119.1 M_core=1546.5 τ_dyn=0.987 τ_KH=101.79 τ_nuc=2072.7 τ_KH/τ_dyn=103.2 τ_nuc/τ_KH=20.4
+sun step=66001 t=741.8 X_H,c=0.469 M=3118.5 M_core=1553.7 τ_dyn=0.987 τ_KH=99.21 τ_nuc=1986.0 τ_KH/τ_dyn=100.5 τ_nuc/τ_KH=20.0
+sun step=68001 t=764.2 X_H,c=0.460 M=3118.0 M_core=1561.1 τ_dyn=0.988 τ_KH=96.66 τ_nuc=1900.8 τ_KH/τ_dyn=97.9 τ_nuc/τ_KH=19.7
+sun step=70001 t=786.5 X_H,c=0.450 M=3117.4 M_core=1568.2 τ_dyn=0.989 τ_KH=93.90 τ_nuc=1813.1 τ_KH/τ_dyn=95.0 τ_nuc/τ_KH=19.3
+sun step=72001 t=808.8 X_H,c=0.441 M=3116.8 M_core=1576.1 τ_dyn=0.989 τ_KH=91.33 τ_nuc=1730.2 τ_KH/τ_dyn=92.3 τ_nuc/τ_KH=18.9
+sun step=74001 t=831.0 X_H,c=0.431 M=3116.2 M_core=1584.3 τ_dyn=0.990 τ_KH=88.81 τ_nuc=1649.8 τ_KH/τ_dyn=89.7 τ_nuc/τ_KH=18.6
+sun step=76001 t=853.2 X_H,c=0.422 M=3115.6 M_core=1591.9 τ_dyn=0.992 τ_KH=86.00 τ_nuc=1565.7 τ_KH/τ_dyn=86.7 τ_nuc/τ_KH=18.2
+sun step=78001 t=875.4 X_H,c=0.412 M=3114.9 M_core=1600.4 τ_dyn=0.993 τ_KH=83.32 τ_nuc=1485.6 τ_KH/τ_dyn=83.9 τ_nuc/τ_KH=17.8
+sun step=80001 t=897.6 X_H,c=0.402 M=3114.2 M_core=1609.5 τ_dyn=0.993 τ_KH=80.79 τ_nuc=1409.6 τ_KH/τ_dyn=81.3 τ_nuc/τ_KH=17.4
+sun step=82001 t=919.7 X_H,c=0.392 M=3113.4 M_core=1618.8 τ_dyn=0.994 τ_KH=78.21 τ_nuc=1333.5 τ_KH/τ_dyn=78.7 τ_nuc/τ_KH=17.1
+sun step=84001 t=941.8 X_H,c=0.382 M=3112.9 M_core=1628.4 τ_dyn=0.995 τ_KH=75.67 τ_nuc=1259.7 τ_KH/τ_dyn=76.0 τ_nuc/τ_KH=16.6
+sun step=86001 t=963.8 X_H,c=0.372 M=3112.1 M_core=1638.8 τ_dyn=0.996 τ_KH=73.24 τ_nuc=1189.2 τ_KH/τ_dyn=73.5 τ_nuc/τ_KH=16.2
+sun step=88001 t=985.7 X_H,c=0.361 M=3111.4 M_core=1649.6 τ_dyn=0.996 τ_KH=70.88 τ_nuc=1120.8 τ_KH/τ_dyn=71.1 τ_nuc/τ_KH=15.8
+sun step=90001 t=1007.6 X_H,c=0.351 M=3110.6 M_core=1660.9 τ_dyn=0.997 τ_KH=68.49 τ_nuc=1053.9 τ_KH/τ_dyn=68.7 τ_nuc/τ_KH=15.4
+sun step=92001 t=1029.5 X_H,c=0.340 M=3109.8 M_core=1672.3 τ_dyn=0.998 τ_KH=66.00 τ_nuc=986.7 τ_KH/τ_dyn=66.1 τ_nuc/τ_KH=15.0
+sun step=94001 t=1051.2 X_H,c=0.330 M=3108.8 M_core=1684.4 τ_dyn=0.998 τ_KH=63.64 τ_nuc=923.8 τ_KH/τ_dyn=63.7 τ_nuc/τ_KH=14.5
+sun step=96001 t=1072.9 X_H,c=0.319 M=3107.8 M_core=1697.3 τ_dyn=0.999 τ_KH=61.32 τ_nuc=863.2 τ_KH/τ_dyn=61.4 τ_nuc/τ_KH=14.1
+sun step=98001 t=1094.5 X_H,c=0.308 M=3106.9 M_core=1710.6 τ_dyn=0.999 τ_KH=58.98 τ_nuc=803.8 τ_KH/τ_dyn=59.0 τ_nuc/τ_KH=13.6
+sun step=100001 t=1116.1 X_H,c=0.297 M=3106.0 M_core=1724.5 τ_dyn=1.000 τ_KH=56.66 τ_nuc=746.5 τ_KH/τ_dyn=56.7 τ_nuc/τ_KH=13.2
+sun step=102001 t=1137.5 X_H,c=0.287 M=3104.9 M_core=1739.3 τ_dyn=1.000 τ_KH=54.39 τ_nuc=691.3 τ_KH/τ_dyn=54.4 τ_nuc/τ_KH=12.7
+sun step=104001 t=1158.8 X_H,c=0.275 M=3103.8 M_core=1754.8 τ_dyn=1.001 τ_KH=52.15 τ_nuc=637.9 τ_KH/τ_dyn=52.1 τ_nuc/τ_KH=12.2
+sun step=106001 t=1180.1 X_H,c=0.264 M=3102.5 M_core=1771.2 τ_dyn=1.001 τ_KH=49.94 τ_nuc=586.4 τ_KH/τ_dyn=49.9 τ_nuc/τ_KH=11.7
+sun step=108001 t=1201.2 X_H,c=0.253 M=3101.2 M_core=1788.5 τ_dyn=1.000 τ_KH=47.77 τ_nuc=537.0 τ_KH/τ_dyn=47.8 τ_nuc/τ_KH=11.2
+sun step=110001 t=1222.2 X_H,c=0.241 M=3099.7 M_core=1806.6 τ_dyn=1.000 τ_KH=45.62 τ_nuc=489.5 τ_KH/τ_dyn=45.6 τ_nuc/τ_KH=10.7
+sun step=112001 t=1243.0 X_H,c=0.229 M=3098.2 M_core=1826.0 τ_dyn=0.999 τ_KH=43.50 τ_nuc=444.3 τ_KH/τ_dyn=43.5 τ_nuc/τ_KH=10.2
+sun step=114001 t=1263.7 X_H,c=0.218 M=3096.4 M_core=1846.4 τ_dyn=0.998 τ_KH=41.43 τ_nuc=401.0 τ_KH/τ_dyn=41.5 τ_nuc/τ_KH=9.7
+sun step=116001 t=1284.2 X_H,c=0.206 M=3094.5 M_core=1868.2 τ_dyn=0.996 τ_KH=39.41 τ_nuc=360.3 τ_KH/τ_dyn=39.6 τ_nuc/τ_KH=9.1
+sun step=118001 t=1304.6 X_H,c=0.194 M=3092.6 M_core=1891.3 τ_dyn=0.994 τ_KH=37.41 τ_nuc=321.8 τ_KH/τ_dyn=37.6 τ_nuc/τ_KH=8.6
+sun step=120001 t=1324.8 X_H,c=0.182 M=3090.1 M_core=1916.2 τ_dyn=0.991 τ_KH=35.48 τ_nuc=285.7 τ_KH/τ_dyn=35.8 τ_nuc/τ_KH=8.1
+sun step=122001 t=1344.7 X_H,c=0.170 M=3087.3 M_core=1942.9 τ_dyn=0.987 τ_KH=33.60 τ_nuc=252.7 τ_KH/τ_dyn=34.0 τ_nuc/τ_KH=7.5
+sun step=124001 t=1364.5 X_H,c=0.160 M=3084.5 M_core=1971.8 τ_dyn=0.983 τ_KH=31.78 τ_nuc=223.0 τ_KH/τ_dyn=32.3 τ_nuc/τ_KH=7.0
+sun step=126001 t=1384.1 X_H,c=0.150 M=3081.0 M_core=2003.3 τ_dyn=0.984 τ_KH=30.09 τ_nuc=197.6 τ_KH/τ_dyn=30.6 τ_nuc/τ_KH=6.6
+sun step=128001 t=1403.5 X_H,c=0.138 M=3077.3 M_core=2035.2 τ_dyn=0.977 τ_KH=28.33 τ_nuc=170.3 τ_KH/τ_dyn=29.0 τ_nuc/τ_KH=6.0
+sun step=130001 t=1422.7 X_H,c=0.127 M=3073.0 M_core=2070.4 τ_dyn=0.971 τ_KH=26.62 τ_nuc=146.2 τ_KH/τ_dyn=27.4 τ_nuc/τ_KH=5.5
+sun step=132001 t=1441.6 X_H,c=0.118 M=3068.0 M_core=2109.5 τ_dyn=0.971 τ_KH=25.03 τ_nuc=125.7 τ_KH/τ_dyn=25.8 τ_nuc/τ_KH=5.0
+sun step=134001 t=1460.3 X_H,c=0.110 M=3062.5 M_core=2150.6 τ_dyn=0.928 τ_KH=23.61 τ_nuc=109.6 τ_KH/τ_dyn=25.4 τ_nuc/τ_KH=4.6
+sun step=136001 t=1478.7 X_H,c=0.099 M=3057.2 M_core=2192.5 τ_dyn=0.886 τ_KH=22.00 τ_nuc=90.6 τ_KH/τ_dyn=24.8 τ_nuc/τ_KH=4.1
+sun step=138001 t=1496.8 X_H,c=0.089 M=3050.7 M_core=2239.3 τ_dyn=0.872 τ_KH=20.42 τ_nuc=74.0 τ_KH/τ_dyn=23.4 τ_nuc/τ_KH=3.6
+sun step=140001 t=1514.5 X_H,c=0.079 M=3043.8 M_core=2291.6 τ_dyn=0.751 τ_KH=18.87 τ_nuc=59.6 τ_KH/τ_dyn=25.1 τ_nuc/τ_KH=3.2
+sun step=142001 t=1531.8 X_H,c=0.070 M=3036.7 M_core=2348.5 τ_dyn=0.694 τ_KH=17.32 τ_nuc=47.1 τ_KH/τ_dyn=25.0 τ_nuc/τ_KH=2.7
+sun step=144001 t=1548.8 X_H,c=0.061 M=3029.5 M_core=2401.5 τ_dyn=0.623 τ_KH=15.46 τ_nuc=35.8 τ_KH/τ_dyn=24.8 τ_nuc/τ_KH=2.3
+sun step=144225 t=1550.64 shown=he_core M=3028.6 X_H,c=0.060
+SR-HEADLESS DONE steps=144225 sim_time=1550.644633 until=met
+sun: 144225 steps, exit 0, durations (t.u.) {"collapsing": 7.697921139188111, "main_sequence": 1541.4037197371945}; the shown label's, not graded, {"collapsing": 7.697921139188111, "main_sequence": 1541.4037197371945}
+sun: τ_KH/τ_dyn over 72 readings of 72 (steps 2001 → 144001): worst 23.42 at step 138001 (t 1496.8, X_H,c 0.089)
+sun: τ_nuc/τ_KH over 45 readings of 72 (steps 2001 → 90001): worst 15.39 at step 90001 (t 1007.6, X_H,c 0.351)
+giant: preset giant at 18963.9; calibration physics_hash 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402; Q_H 8700
+sun τ_KH/τ_dyn: 72 readings, all ≥ 10, worst 23.42 (calibration physics_hash 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402, Q_H 8700)
+sun τ_nuc/τ_KH: 45 readings, all ≥ 10, worst 15.39 (calibration physics_hash 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402, Q_H 8700)
+test squeeze::the_sun_like_main_sequence_keeps_tau_kh_over_tau_dyn_at_ten ... ok
+test squeeze::the_sun_like_main_sequence_keeps_tau_nuc_over_tau_kh_at_ten ... ok
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+giant step=17 t=0.15 shown=none M=18963.9 X_H,c=0.735
+giant step=33 t=0.26 shown=protostar M=18963.9 X_H,c=0.735
+giant step=785 t=4.04 shown=main_sequence M=18946.6 X_H,c=0.733
+giant step=1169 t=6.06 shown=he_core M=18933.0 X_H,c=0.717
+giant step=6993 t=53.56 shown=o_burn M=17364.5 X_H,c=0.220
+giant step=7457 t=56.71 shown=si_burn M=17207.6 X_H,c=0.197
+giant step=8273 t=61.04 shown=core_collapse M=16965.6 X_H,c=0.144
+SR-HEADLESS DONE steps=8273 sim_time=61.036898 until=met
+giant: 8273 steps, exit 0, durations (t.u.) {"he_core": 14.46015433454886, "main_sequence": 38.1466594748199, "o_burn": 3.1472544581629336, "protostar": 3.7754400582052767, "si_burn": 1.2431393242441118}; the shown label's, not graded, {"he_core": 47.50152411265299, "main_sequence": 2.0193974408321083, "o_burn": 3.1472544581629336, "protostar": 3.7754400582052767, "si_burn": 4.329031580127776}
+main sequences (t.u.): Sun-like 1541.40, Massive 108.94, Giant 38.15
+main sequences: Sun-like 1541.40 > Massive 108.94 > Giant 38.15 t.u. (calibration physics_hash 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402, Q_H 8700)
+test squeeze::the_main_sequences_run_sun_like_massive_giant ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 617 filtered out; finished in 1495.99s
+
+

@@ -1,0 +1,348 @@
+--- [2026-12-22T18:29:33-05:00] replay 25,400 -> 25,600, dumps every 5
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=25600 sim_time=198.545166 until=none
+wall 15.07 s
+25405 #1 M=4770 unb=599 R=289 c=[400, 400] vr=0.29 L=103325
+25410 #1 M=4767 unb=599 R=289 c=[400, 400] vr=0.27 L=112090
+25415 #1 M=4764 unb=600 R=289 c=[400, 400] vr=0.33 L=118639
+25420 #1 M=4761 unb=582 R=289 c=[400, 400] vr=0.36 L=105945
+25425 #1 M=4759 unb=567 R=288 c=[400, 400] vr=0.32 L=78110
+25430 #1 M=4756 unb=557 R=288 c=[400, 400] vr=0.30 L=58279
+25435 #1 M=4753 unb=577 R=288 c=[400, 400] vr=0.36 L=53989
+25440 #1 M=4750 unb=600 R=288 c=[400, 400] vr=0.42 L=82408
+25445 #1 M=4747 unb=607 R=288 c=[400, 400] vr=0.44 L=128428
+25450 #1 M=4743 unb=592 R=288 c=[400, 400] vr=0.40 L=132027
+25455 #1 M=4740 unb=579 R=288 c=[400, 400] vr=0.35 L=105082
+25460 #1 M=4736 unb=572 R=288 c=[400, 400] vr=0.31 L=83494
+25465 #1 M=4732 unb=575 R=288 c=[400, 400] vr=0.29 L=76821
+25470 #1 M=4728 unb=586 R=288 c=[400, 400] vr=0.30 L=85727
+25475 #1 M=4724 unb=596 R=288 c=[400, 400] vr=0.33 L=109957
+25480 #1 M=4078 unb=0 R=2 c=[400, 400] vr=-0.51 L=0 | #2 M=642 unb=580 R=918 c=[800, 0] vr=1.90 L=118155
+25485 #1 M=4077 unb=0 R=2 c=[400, 400] vr=-0.58 L=0 | #2 M=640 unb=567 R=918 c=[800, 0] vr=1.90 L=91127
+25490 #1 M=4076 unb=0 R=2 c=[400, 400] vr=-0.66 L=0 | #2 M=637 unb=559 R=919 c=[800, 0] vr=1.91 L=71346
+25495 #1 M=4076 unb=0 R=2 c=[400, 400] vr=-0.68 L=0 | #2 M=634 unb=558 R=919 c=[800, 0] vr=1.91 L=62390
+25500 #1 M=4075 unb=0 R=2 c=[400, 400] vr=-0.66 L=0 | #2 M=632 unb=562 R=919 c=[800, 0] vr=1.92 L=63481
+25505 #1 M=4074 unb=0 R=2 c=[400, 400] vr=-0.62 L=0 | #2 M=629 unb=578 R=920 c=[800, 0] vr=1.92 L=74634
+25510 #1 M=4074 unb=0 R=2 c=[400, 400] vr=-0.54 L=0 | #2 M=627 unb=579 R=920 c=[800, 0] vr=1.93 L=98442
+25515 #1 M=4073 unb=0 R=2 c=[400, 400] vr=-0.54 L=0 | #2 M=624 unb=570 R=920 c=[800, 0] vr=1.93 L=95803
+25520 #1 M=4073 unb=0 R=2 c=[400, 400] vr=-0.60 L=0 | #2 M=621 unb=567 R=921 c=[800, 0] vr=1.93 L=85206
+25525 #1 M=4072 unb=0 R=2 c=[400, 400] vr=-0.62 L=0 | #2 M=619 unb=570 R=921 c=[800, 0] vr=1.94 L=83552
+25530 #1 M=4072 unb=0 R=2 c=[400, 400] vr=-0.60 L=0 | #2 M=617 unb=577 R=921 c=[800, 0] vr=1.94 L=91818
+25535 #1 M=4072 unb=0 R=2 c=[400, 400] vr=-0.54 L=0 | #2 M=614 unb=588 R=921 c=[800, 0] vr=1.94 L=111870
+25540 #1 M=4071 unb=0 R=2 c=[400, 400] vr=-0.49 L=0 | #2 M=612 unb=575 R=922 c=[800, 0] vr=1.95 L=117924
+25545 #1 M=4071 unb=0 R=2 c=[400, 400] vr=-0.52 L=0 | #2 M=609 unb=565 R=922 c=[800, 0] vr=1.95 L=98754
+25550 #1 M=4071 unb=0 R=2 c=[400, 400] vr=-0.75 L=0 | #2 M=607 unb=557 R=922 c=[800, 0] vr=1.96 L=81697
+25555 #1 M=4070 unb=0 R=2 c=[400, 400] vr=-0.51 L=0 | #2 M=605 unb=554 R=922 c=[800, 0] vr=1.96 L=71468
+25560 #1 M=4070 unb=0 R=2 c=[400, 400] vr=-0.46 L=0 | #2 M=602 unb=566 R=923 c=[800, 0] vr=1.96 L=73899
+25565 #1 M=4070 unb=0 R=2 c=[400, 400] vr=-0.42 L=0 | #2 M=600 unb=586 R=923 c=[800, 0] vr=1.97 L=100770
+25570 #1 M=4069 unb=0 R=2 c=[400, 400] vr=-0.37 L=0 | #2 M=598 unb=596 R=923 c=[800, 0] vr=1.97 L=153478
+25575 #1 M=4069 unb=0 R=2 c=[400, 400] vr=-0.35 L=0 | #2 M=595 unb=589 R=924 c=[800, 0] vr=1.97 L=183633
+25580 #1 M=4069 unb=0 R=2 c=[400, 400] vr=-0.44 L=0 | #2 M=593 unb=565 R=924 c=[800, 0] vr=1.98 L=134027
+25585 #1 M=4069 unb=0 R=2 c=[400, 400] vr=-0.55 L=0 | #2 M=591 unb=548 R=924 c=[800, 0] vr=1.98 L=88590
+25590 #1 M=4068 unb=0 R=2 c=[400, 400] vr=-0.58 L=0 | #2 M=588 unb=538 R=925 c=[800, 0] vr=1.98 L=64218
+25595 #1 M=4068 unb=0 R=2 c=[400, 400] vr=-0.49 L=0 | #2 M=586 unb=553 R=925 c=[800, 0] vr=1.99 L=59686
+25600 #1 M=4068 unb=0 R=2 c=[400, 400] vr=-0.43 L=0 | #2 M=584 unb=559 R=925 c=[800, 0] vr=1.99 L=80322
+== step 23800 t 190.038 centre 399,400 total 5103
+r   0-  8 M  4010.58 vr   -0.49 vesc  70.47 e   599.01 phi -2482.89 unbound     0.0 ballistic     0.0 infalling   176.3 smax 7.96e+02 blocks_over 1.000
+r   8- 16 M     1.48 vr  -22.06 vesc  26.36 e    35.19 phi  -347.45 unbound     0.0 ballistic     0.0 infalling     1.5 smax 3.13e-03 blocks_over 1.000
+r  16- 32 M     4.62 vr  -13.65 vesc  18.68 e    29.97 phi  -174.49 unbound     0.0 ballistic     0.0 infalling     4.6 smax 2.33e-03 blocks_over 1.000
+r  32- 64 M    15.15 vr   -7.41 vesc  13.34 e    26.62 phi   -88.99 unbound     0.0 ballistic     0.0 infalling    15.2 smax 1.80e-03 blocks_over 1.000
+r  64-128 M    54.77 vr   -2.31 vesc   9.63 e    24.36 phi   -46.41 unbound     0.0 ballistic     0.0 infalling    54.8 smax 1.51e-03 blocks_over 1.000
+r 128-192 M    93.11 vr    1.23 vesc   7.68 e    22.82 phi   -29.46 unbound     0.9 ballistic     0.0 infalling     9.4 smax 1.50e-03 blocks_over 1.000
+r 192-256 M   140.13 vr    3.75 vesc   6.67 e    21.63 phi   -22.22 unbound   140.0 ballistic     0.0 infalling     0.0 smax 1.62e-03 blocks_over 1.000
+r 256-320 M   195.83 vr    5.82 vesc   6.02 e    20.52 phi   -18.11 unbound   195.8 ballistic    86.5 infalling     0.0 smax 1.77e-03 blocks_over 1.000
+r 320-400 M   330.13 vr    7.78 vesc   5.48 e    19.15 phi   -15.01 unbound   330.1 ballistic   330.1 infalling     0.0 smax 1.88e-03 blocks_over 1.000
+r 400-600 M   257.64 vr    9.64 vesc   4.98 e    17.41 phi   -12.38 unbound   257.6 ballistic   257.6 infalling     0.0 smax 1.90e-03 blocks_over 1.000
+outside 16: M 1091.4 unbound 924.5 bound 166.9; ballistic unbound 674.3
+== step 24600 t 193.808 centre 399,400 total 4931
+r   0-  8 M  4025.16 vr   -0.93 vesc  70.34 e   567.65 phi -2473.82 unbound     0.1 ballistic     0.0 infalling   379.8 smax 8.46e+02 blocks_over 1.000
+r   8- 16 M     1.29 vr  -22.64 vesc  26.38 e    37.93 phi  -347.98 unbound     0.0 ballistic     0.0 infalling     1.3 smax 2.83e-03 blocks_over 1.000
+r  16- 32 M     3.98 vr  -14.26 vesc  18.68 e    32.22 phi  -174.39 unbound     0.0 ballistic     0.0 infalling     4.0 smax 2.06e-03 blocks_over 1.000
+r  32- 64 M    12.93 vr   -7.98 vesc  13.31 e    28.22 phi   -88.56 unbound     0.0 ballistic     0.0 infalling    12.9 smax 1.56e-03 blocks_over 1.000
+r  64-128 M    46.07 vr   -2.87 vesc   9.57 e    25.55 phi   -45.83 unbound     0.0 ballistic     0.0 infalling    46.1 smax 1.29e-03 blocks_over 1.000
+r 128-192 M    76.97 vr    0.60 vesc   7.59 e    23.85 phi   -28.80 unbound     2.9 ballistic     0.0 infalling    20.6 smax 1.23e-03 blocks_over 1.000
+r 192-256 M   114.36 vr    3.04 vesc   6.56 e    22.59 phi   -21.53 unbound   114.4 ballistic     0.0 infalling     0.0 smax 1.32e-03 blocks_over 1.000
+r 256-320 M   158.96 vr    5.05 vesc   5.90 e    21.44 phi   -17.42 unbound   159.0 ballistic    21.5 infalling     0.0 smax 1.43e-03 blocks_over 1.000
+r 320-400 M   271.14 vr    7.01 vesc   5.36 e    20.07 phi   -14.37 unbound   271.1 ballistic   271.1 infalling     0.0 smax 1.57e-03 blocks_over 1.000
+r 400-600 M   219.85 vr    8.98 vesc   4.86 e    18.31 phi   -11.82 unbound   219.8 ballistic   219.8 infalling     0.0 smax 1.63e-03 blocks_over 1.000
+outside 16: M 904.3 unbound 767.2 bound 137.1; ballistic unbound 512.5
+== step 25475 t 197.943 centre 399,400 total 4783
+r   0-  8 M  4039.35 vr   -0.37 vesc  70.59 e   575.09 phi -2491.30 unbound     0.0 ballistic     0.0 infalling   334.4 smax 8.46e+02 blocks_over 1.000
+r   8- 16 M     1.13 vr  -23.08 vesc  26.40 e    34.81 phi  -348.57 unbound     0.0 ballistic     0.0 infalling     1.1 smax 2.49e-03 blocks_over 1.000
+r  16- 32 M     3.46 vr  -14.69 vesc  18.68 e    29.37 phi  -174.40 unbound     0.0 ballistic     0.0 infalling     3.5 smax 1.80e-03 blocks_over 1.000
+r  32- 64 M    11.11 vr   -8.45 vesc  13.29 e    25.30 phi   -88.27 unbound     0.0 ballistic     0.0 infalling    11.1 smax 1.36e-03 blocks_over 1.000
+r  64-128 M    38.93 vr   -3.38 vesc   9.53 e    22.52 phi   -45.37 unbound     0.0 ballistic     0.0 infalling    38.9 smax 1.10e-03 blocks_over 0.582
+r 128-192 M    63.95 vr    0.01 vesc   7.52 e    20.85 phi   -28.25 unbound     0.0 ballistic     0.0 infalling    29.7 smax 1.02e-03 blocks_over 0.329
+r 192-256 M    93.71 vr    2.36 vesc   6.47 e    19.70 phi   -20.95 unbound    65.4 ballistic     0.0 infalling     0.0 smax 1.08e-03 blocks_over 1.000
+r 256-320 M   128.99 vr    4.29 vesc   5.80 e    18.69 phi   -16.84 unbound   129.0 ballistic     0.0 infalling     0.0 smax 1.16e-03 blocks_over 1.000
+r 320-400 M   219.77 vr    6.20 vesc   5.26 e    17.57 phi   -13.82 unbound   219.8 ballistic   190.6 infalling     0.0 smax 1.28e-03 blocks_over 1.000
+r 400-600 M   182.44 vr    8.23 vesc   4.76 e    16.18 phi   -11.33 unbound   182.4 ballistic   182.4 infalling     0.0 smax 1.41e-03 blocks_over 1.000
+outside 16: M 742.4 unbound 596.6 bound 145.8; ballistic unbound 373.0
+== step 25480 t 197.967 centre 399,400 total 4782
+r   0-  8 M  4039.43 vr   -0.39 vesc  70.56 e   573.11 phi -2489.45 unbound     0.0 ballistic     0.0 infalling   328.0 smax 8.46e+02 blocks_over 1.000
+r   8- 16 M     1.13 vr  -23.08 vesc  26.40 e    27.05 phi  -348.59 unbound     0.0 ballistic     0.0 infalling     1.1 smax 2.48e-03 blocks_over 1.000
+r  16- 32 M     3.46 vr  -14.69 vesc  18.68 e    23.21 phi  -174.40 unbound     0.0 ballistic     0.0 infalling     3.5 smax 1.80e-03 blocks_over 1.000
+r  32- 64 M    11.10 vr   -8.45 vesc  13.29 e    20.92 phi   -88.27 unbound     0.0 ballistic     0.0 infalling    11.1 smax 1.36e-03 blocks_over 1.000
+r  64-128 M    38.90 vr   -3.39 vesc   9.53 e    19.61 phi   -45.37 unbound     0.0 ballistic     0.0 infalling    38.9 smax 1.10e-03 blocks_over 0.566
+r 128-192 M    63.89 vr    0.01 vesc   7.52 e    18.81 phi   -28.25 unbound     0.0 ballistic     0.0 infalling    29.7 smax 1.02e-03 blocks_over 0.288
+r 192-256 M    93.61 vr    2.36 vesc   6.47 e    18.20 phi   -20.95 unbound    50.1 ballistic     0.0 infalling     0.0 smax 1.08e-03 blocks_over 0.999
+r 256-320 M   128.85 vr    4.29 vesc   5.80 e    17.61 phi   -16.84 unbound   128.8 ballistic     0.0 infalling     0.0 smax 1.16e-03 blocks_over 1.000
+r 320-400 M   219.51 vr    6.20 vesc   5.26 e    16.86 phi   -13.82 unbound   219.5 ballistic   190.1 infalling     0.0 smax 1.28e-03 blocks_over 1.000
+r 400-600 M   182.24 vr    8.22 vesc   4.76 e    15.81 phi   -11.33 unbound   182.2 ballistic   182.2 infalling     0.0 smax 1.41e-03 blocks_over 1.000
+outside 16: M 741.6 unbound 580.7 bound 160.9; ballistic unbound 372.3
+== step 25600 t 198.545 centre 399,400 total 4765
+r   0-  8 M  4041.29 vr   -0.34 vesc  70.60 e   578.00 phi -2492.16 unbound     0.0 ballistic     0.0 infalling   306.4 smax 8.46e+02 blocks_over 1.000
+r   8- 16 M     1.11 vr  -23.14 vesc  26.41 e    29.29 phi  -348.70 unbound     0.0 ballistic     0.0 infalling     1.1 smax 2.44e-03 blocks_over 1.000
+r  16- 32 M     3.39 vr  -14.77 vesc  18.68 e    24.88 phi  -174.41 unbound     0.0 ballistic     0.0 infalling     3.4 smax 1.77e-03 blocks_over 1.000
+r  32- 64 M    10.88 vr   -8.52 vesc  13.28 e    21.80 phi   -88.24 unbound     0.0 ballistic     0.0 infalling    10.9 smax 1.34e-03 blocks_over 1.000
+r  64-128 M    38.05 vr   -3.46 vesc   9.52 e    19.80 phi   -45.32 unbound     0.0 ballistic     0.0 infalling    38.1 smax 1.08e-03 blocks_over 0.281
+r 128-192 M    62.36 vr   -0.07 vesc   7.51 e    18.62 phi   -28.18 unbound     0.0 ballistic     0.0 infalling    30.9 smax 9.94e-04 blocks_over 0.000
+r 192-256 M    91.20 vr    2.27 vesc   6.46 e    17.78 phi   -20.88 unbound    43.2 ballistic     0.0 infalling     0.0 smax 1.05e-03 blocks_over 0.738
+r 256-320 M   125.35 vr    4.19 vesc   5.79 e    17.01 phi   -16.77 unbound   125.3 ballistic     0.0 infalling     0.0 smax 1.13e-03 blocks_over 1.000
+r 320-400 M   213.40 vr    6.09 vesc   5.25 e    16.10 phi   -13.76 unbound   213.4 ballistic   178.1 infalling     0.0 smax 1.24e-03 blocks_over 1.000
+r 400-600 M   177.48 vr    8.11 vesc   4.75 e    14.89 phi   -11.27 unbound   177.5 ballistic   177.5 infalling     0.0 smax 1.38e-03 blocks_over 1.000
+outside 16: M 722.1 unbound 559.5 bound 162.7; ballistic unbound 355.6
+== step 26200 t 201.409 centre 399,400 total 4687
+r   0-  8 M  4050.13 vr   -0.50 vesc  70.01 e   551.29 phi -2450.84 unbound     0.0 ballistic     0.0 infalling   391.8 smax 8.46e+02 blocks_over 1.000
+r   8- 16 M     1.02 vr  -23.30 vesc  26.43 e    30.98 phi  -349.22 unbound     0.0 ballistic     0.0 infalling     1.0 smax 2.28e-03 blocks_over 1.000
+r  16- 32 M     3.12 vr  -14.97 vesc  18.68 e    26.11 phi  -174.50 unbound     0.0 ballistic     0.0 infalling     3.1 smax 1.66e-03 blocks_over 1.000
+r  32- 64 M     9.91 vr   -8.79 vesc  13.28 e    22.44 phi   -88.12 unbound     0.0 ballistic     0.0 infalling     9.9 smax 1.24e-03 blocks_over 0.651
+r  64-128 M    34.29 vr   -3.77 vesc   9.50 e    20.14 phi   -45.10 unbound     0.0 ballistic     0.0 infalling    34.3 smax 9.82e-04 blocks_over 0.000
+r 128-192 M    55.62 vr   -0.43 vesc   7.47 e    18.87 phi   -27.91 unbound     0.0 ballistic     0.0 infalling    35.7 smax 8.84e-04 blocks_over 0.000
+r 192-256 M    80.61 vr    1.86 vesc   6.42 e    18.02 phi   -20.59 unbound    34.7 ballistic     0.0 infalling     0.0 smax 9.26e-04 blocks_over 0.000
+r 256-320 M   110.00 vr    3.73 vesc   5.74 e    17.30 phi   -16.48 unbound   110.0 ballistic     0.0 infalling     0.0 smax 9.86e-04 blocks_over 0.000
+r 320-400 M   186.39 vr    5.58 vesc   5.19 e    16.49 phi   -13.47 unbound   186.4 ballistic   125.7 infalling     0.0 smax 1.08e-03 blocks_over 0.839
+r 400-600 M   155.75 vr    7.59 vesc   4.69 e    15.44 phi   -11.02 unbound   155.8 ballistic   155.8 infalling     0.0 smax 1.24e-03 blocks_over 1.000
+outside 16: M 635.7 unbound 486.8 bound 148.9; ballistic unbound 281.5
+== step 26600 t 203.302 centre 399,400 total 4643
+r   0-  8 M  4055.63 vr   -0.55 vesc  69.98 e   543.19 phi -2448.64 unbound     0.0 ballistic     0.0 infalling   488.1 smax 8.46e+02 blocks_over 1.000
+r   8- 16 M     0.97 vr  -23.31 vesc  26.44 e    36.08 phi  -349.52 unbound     0.0 ballistic     0.0 infalling     1.0 smax 2.17e-03 blocks_over 1.000
+r  16- 32 M     2.96 vr  -15.03 vesc  18.68 e    30.42 phi  -174.56 unbound     0.0 ballistic     0.0 infalling     3.0 smax 1.57e-03 blocks_over 1.000
+r  32- 64 M     9.36 vr   -8.90 vesc  13.27 e    25.97 phi   -88.07 unbound     0.0 ballistic     0.0 infalling     9.4 smax 1.17e-03 blocks_over 0.339
+r  64-128 M    32.15 vr   -3.94 vesc   9.48 e    22.99 phi   -44.98 unbound     0.0 ballistic     0.0 infalling    32.2 smax 9.26e-04 blocks_over 0.000
+r 128-192 M    51.80 vr   -0.64 vesc   7.45 e    21.38 phi   -27.75 unbound     0.0 ballistic     0.0 infalling    38.2 smax 8.22e-04 blocks_over 0.000
+r 192-256 M    74.66 vr    1.62 vesc   6.39 e    20.35 phi   -20.42 unbound    51.9 ballistic     0.0 infalling     0.0 smax 8.57e-04 blocks_over 0.000
+r 256-320 M   101.41 vr    3.46 vesc   5.71 e    19.49 phi   -16.31 unbound   101.4 ballistic     0.0 infalling     0.0 smax 9.08e-04 blocks_over 0.000
+r 320-400 M   171.18 vr    5.27 vesc   5.16 e    18.56 phi   -13.32 unbound   171.2 ballistic    96.7 infalling     0.0 smax 9.93e-04 blocks_over 0.000
+r 400-600 M   143.07 vr    7.26 vesc   4.66 e    17.40 phi   -10.87 unbound   143.1 ballistic   143.1 infalling     0.0 smax 1.16e-03 blocks_over 0.854
+outside 16: M 586.6 unbound 467.5 bound 119.1; ballistic unbound 239.8
+snapshots 103 unread 0
+black_hole       n    5 median 0.0076 p90 0.2655 max 0.2910 build/d276/giant2/dumps/s_8700.observers.json
+core_collapse    n    1 median 0.0000 p90 0.0000 max 0.0000 build/calibrate_runs/2026-10-21T15-23-36Z/m_bh_sb-01/checkpoint/s_60001.observers.json
+iron_core        n    2 median 0.4826 p90 0.3812 max 0.4826 build/m0-d208/keep/massive_s_12500.observers.json
+main_sequence    n    3 median 0.0000 p90 0.0000 max 0.2007 build/m0-d208/keep/m22304_s_7000.observers.json
+neutron_star     n   78 median 0.0000 p90 0.1260 max 0.1531 build/d296/gpu/life28400/dumps/s_24900.observers.json
+o_burn           n    1 median 0.1201 p90 0.1201 max 0.1201 build/calibrate_runs/2026-11-20T15-02-03Z/m_up_sb-04/checkpoint/s_24001.observers.json
+si_burn          n    1 median 0.0922 p90 0.0922 max 0.0922 build/m0-d208/keep/m27414_s_6000.observers.json
+supernova        n   11 median 0.1705 p90 0.1811 max 0.1920 build/kept_d286_d287/d287/dumps/s_23700.observers.json
+white_dwarf      n    1 median 0.0000 p90 0.0000 max 0.0000 build/td/sun/dumps/s_170836.observers.json
+build/m1-d1/replay/dumps
+  today     25405: 3.98 Suns -> 25600: 2.64; biggest move at 25480: 4724 -> 4078 (-13.7 %), 3.88 -> 2.66 Suns; median move in Suns 0.03 %, max 31.6 %
+  held only 25405: 2.81 Suns -> 25600: 2.64; biggest move at 25480: 4128 -> 4078 (-1.2 %), 2.74 -> 2.66 Suns; median move in Suns 0.03 %, max 3.1 %
+build/d296/gpu/life28400/dumps
+  today     23800: 4.74 Suns -> 28400: 2.66; biggest move at 25500: 4773 -> 4075 (-14.6 %), 3.99 -> 2.65 Suns; median move in Suns 0.06 %, max 33.5 %
+  held only 23800: 2.83 Suns -> 28400: 2.66; biggest move at 25500: 4177 -> 4075 (-2.5 %), 2.83 -> 2.65 Suns; median move in Suns 0.06 %, max 6.2 %
+build/m0-d208/keep/massive_s_12500.observers.json M 10738 unb 5182: 17.53 vs held 5.90 Suns
+build/kept_d286_d287/d287/dumps/s_23700.observers.json M 5129 unb 985: 4.80 vs held 2.77 Suns
+--- [2026-12-22T18:31:53-05:00] explosion replay: massive_s_12500 -> 17,000, dumps every 50
+SR-ERROR bad dump: --continue: build/m0-d208/keep/massive_s_12500.observers.json is scene "calibrate:d208:13874.329", the run's "preset:massive"
+wall 0.23 s
+--- [2026-12-22T18:32:20-05:00] ui_star, iterating
+   Compiling sr-app v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 3.99s
+     Running unittests src/main.rs (build/target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 26 tests
+test ui::right::star_tests::a_close_call_names_both_fates ... ok
+test ui::right::star_tests::a_remnant_stage_reads_the_fate_that_is_its_own_under_the_stage_label ... ok
+test ui::right::star_tests::a_black_hole_reads_no_surface_and_no_core ... ok
+test ui::right::star_tests::a_click_on_empty_space_keeps_the_selection ... ok
+test ui::right::star_tests::a_collapse_seen_first_keeps_its_name_through_the_wait ... ok
+test ui::right::star_tests::a_new_world_starts_with_no_object_and_no_selection ... ok
+test ui::right::star_tests::a_standing_age_reads_still_only_while_the_clock_runs ... ok
+test ui::right::star_tests::a_light_stroke_reads_gas_cloud_until_ten_time_units_as_a_failed_star ... ok
+test ui::right::star_tests::each_line_is_byte_exact_in_the_contracts_order ... ok
+test ui::right::star_tests::no_object_reads_star_none_and_several_add_the_hint ... ok
+test ui::right::star_tests::the_ending_replaces_the_fate ... ok
+test ui::right::star_tests::every_stage_has_a_label_row ... ok
+test ui::right::star_tests::a_star_that_has_held_a_stage_reads_it_and_ages ... ok
+test ui::right::star_tests::after_a_blast_the_mass_is_what_the_star_holds_and_the_split_moves_it_little ... ok
+test ui::right::star_tests::the_selection_holds_the_id_when_the_list_reorders ... ok
+test ui::right::star_tests::two_stars_that_drift_apart_still_read_as_two ... ok
+test ui::right::star_tests::a_right_click_selects_the_object_under_the_cursor ... ok
+test ui::right::star_tests::the_share_of_its_cloud_is_m_over_the_most_m_its_id_has_held ... ok
+test ui::right::star_tests::no_light_reads_the_words_and_a_dim_remnant_its_number ... ok
+test ui::right::star_tests::the_rate_is_hidden_while_paused_and_before_it_exists ... ok
+test ui::right::star_tests::the_supergiant_rows_switch_at_m_up ... ok
+test ui::right::star_tests::the_default_is_the_heaviest_object ... ok
+test ui::right::star_tests::a_paused_edit_moves_no_stage_hold_age_or_power ... ok
+test ui::right::star_tests::a_step_held_across_frames_leaves_the_surface_line_as_it_was ... ok
+test ui::right::star_tests::a_paused_drop_reads_its_mass_in_the_edits_frame_with_no_step ... ok
+test ui::right::star_tests::a_paused_clear_reads_no_star_yet_with_no_step ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 184 filtered out; finished in 0.10s
+
+--- [2026-12-22T18:32:51-05:00] explosion replay: build/d285/massive/dumps/s_20000.bin -> 21000, dumps every 10
+SR-HEADLESS DONE steps=21000 sim_time=176.282565 until=none
+wall 34.99 s
+--- [2026-12-22T18:33:26-05:00] explosion replay: build/m1-d1/blast/dumps/s_21000.bin -> 23800, dumps every 50
+SR-HEADLESS DONE steps=23800 sim_time=189.795378 until=none
+wall 83.10 s
+== blast
+20010 t 171.11 iron_core objects 1 M 6545 unb 2486 today 8.55 now 8.55 Suns 
+20020 t 171.17 iron_core objects 1 M 6539 unb 2469 today 8.54 now 8.54 Suns move -0.1 % (today -0.1 %)
+20030 t 171.22 iron_core objects 1 M 6534 unb 2462 today 8.53 now 8.53 Suns move -0.1 % (today -0.1 %)
+20040 t 171.27 iron_core objects 1 M 6529 unb 2459 today 8.52 now 8.52 Suns move -0.1 % (today -0.1 %)
+20050 t 171.33 iron_core objects 1 M 6524 unb 2455 today 8.51 now 8.51 Suns move -0.1 % (today -0.1 %)
+20060 t 171.38 iron_core objects 1 M 6520 unb 2449 today 8.50 now 8.50 Suns move -0.1 % (today -0.1 %)
+20070 t 171.43 iron_core objects 1 M 6515 unb 2442 today 8.49 now 8.49 Suns move -0.1 % (today -0.1 %)
+20080 t 171.48 iron_core objects 1 M 6510 unb 2435 today 8.48 now 8.48 Suns move -0.1 % (today -0.1 %)
+20090 t 171.54 iron_core objects 1 M 6505 unb 2428 today 8.47 now 8.47 Suns move -0.1 % (today -0.1 %)
+20100 t 171.59 iron_core objects 1 M 6500 unb 2422 today 8.46 now 8.46 Suns move -0.1 % (today -0.1 %)
+20110 t 171.64 iron_core objects 1 M 6495 unb 2416 today 8.45 now 8.45 Suns move -0.1 % (today -0.1 %)
+20120 t 171.69 iron_core objects 1 M 6490 unb 2411 today 8.45 now 8.45 Suns move -0.1 % (today -0.1 %)
+20130 t 171.74 iron_core objects 1 M 6485 unb 2407 today 8.44 now 8.44 Suns move -0.1 % (today -0.1 %)
+20140 t 171.80 iron_core objects 1 M 6481 unb 2402 today 8.43 now 8.43 Suns move -0.1 % (today -0.1 %)
+20150 t 171.85 iron_core objects 1 M 6476 unb 2398 today 8.42 now 8.42 Suns move -0.1 % (today -0.1 %)
+20160 t 171.90 iron_core objects 1 M 6471 unb 2393 today 8.41 now 8.41 Suns move -0.1 % (today -0.1 %)
+20170 t 171.95 iron_core objects 1 M 6466 unb 2388 today 8.40 now 8.40 Suns move -0.1 % (today -0.1 %)
+20180 t 172.00 iron_core objects 1 M 6461 unb 2383 today 8.39 now 8.39 Suns move -0.1 % (today -0.1 %)
+20190 t 172.05 iron_core objects 1 M 6457 unb 2378 today 8.38 now 8.38 Suns move -0.1 % (today -0.1 %)
+20200 t 172.10 iron_core objects 1 M 6452 unb 2373 today 8.37 now 8.37 Suns move -0.1 % (today -0.1 %)
+20210 t 172.16 iron_core objects 1 M 6447 unb 2368 today 8.36 now 8.36 Suns move -0.1 % (today -0.1 %)
+20220 t 172.21 iron_core objects 1 M 6442 unb 2362 today 8.35 now 8.35 Suns move -0.1 % (today -0.1 %)
+20230 t 172.26 iron_core objects 1 M 6437 unb 2358 today 8.35 now 8.35 Suns move -0.1 % (today -0.1 %)
+20240 t 172.31 iron_core objects 1 M 6433 unb 2364 today 8.34 now 8.34 Suns move -0.1 % (today -0.1 %)
+20250 t 172.36 iron_core objects 1 M 6428 unb 2361 today 8.33 now 8.33 Suns move -0.1 % (today -0.1 %)
+20260 t 172.42 iron_core objects 1 M 6423 unb 2348 today 8.32 now 8.32 Suns move -0.1 % (today -0.1 %)
+20270 t 172.47 iron_core objects 1 M 6418 unb 2344 today 8.31 now 8.31 Suns move -0.1 % (today -0.1 %)
+20280 t 172.52 iron_core objects 1 M 6413 unb 2338 today 8.30 now 8.30 Suns move -0.1 % (today -0.1 %)
+20290 t 172.57 iron_core objects 1 M 6408 unb 2321 today 8.29 now 8.29 Suns move -0.1 % (today -0.1 %)
+20300 t 172.63 iron_core objects 1 M 6403 unb 2307 today 8.28 now 8.28 Suns move -0.1 % (today -0.1 %)
+20310 t 172.68 iron_core objects 1 M 6398 unb 2295 today 8.27 now 8.27 Suns move -0.1 % (today -0.1 %)
+20320 t 172.73 iron_core objects 1 M 6393 unb 2282 today 8.26 now 8.26 Suns move -0.1 % (today -0.1 %)
+20330 t 172.79 iron_core objects 1 M 6388 unb 2278 today 8.25 now 8.25 Suns move -0.1 % (today -0.1 %)
+20340 t 172.84 iron_core objects 1 M 6383 unb 2265 today 8.24 now 8.24 Suns move -0.1 % (today -0.1 %)
+20350 t 172.89 iron_core objects 1 M 6378 unb 2252 today 8.23 now 8.23 Suns move -0.1 % (today -0.1 %)
+20360 t 172.95 iron_core objects 1 M 6373 unb 2251 today 8.23 now 8.23 Suns move -0.1 % (today -0.1 %)
+20370 t 173.00 iron_core objects 1 M 6368 unb 2239 today 8.22 now 8.22 Suns move -0.1 % (today -0.1 %)
+20380 t 173.06 iron_core objects 1 M 6363 unb 2226 today 8.21 now 8.21 Suns move -0.1 % (today -0.1 %)
+20390 t 173.11 iron_core objects 1 M 6358 unb 2226 today 8.20 now 8.20 Suns move -0.1 % (today -0.1 %)
+20400 t 173.16 iron_core objects 1 M 6353 unb 2216 today 8.19 now 8.19 Suns move -0.1 % (today -0.1 %)
+20410 t 173.22 iron_core objects 1 M 6348 unb 2204 today 8.18 now 8.18 Suns move -0.1 % (today -0.1 %)
+20420 t 173.27 iron_core objects 1 M 6343 unb 2206 today 8.17 now 8.17 Suns move -0.1 % (today -0.1 %)
+20430 t 173.32 iron_core objects 1 M 6338 unb 2195 today 8.16 now 8.16 Suns move -0.1 % (today -0.1 %)
+20440 t 173.38 iron_core objects 1 M 6334 unb 2184 today 8.15 now 8.15 Suns move -0.1 % (today -0.1 %)
+20450 t 173.43 iron_core objects 1 M 6329 unb 2187 today 8.14 now 8.14 Suns move -0.1 % (today -0.1 %)
+20460 t 173.48 iron_core objects 1 M 6324 unb 2176 today 8.13 now 8.13 Suns move -0.1 % (today -0.1 %)
+20470 t 173.53 core_collapse objects 1 M 6319 unb 2167 today 8.12 now 8.12 Suns move -0.1 % (today -0.1 %)
+20480 t 173.58 supernova objects 1 M 6314 unb 2177 today 8.12 now 2.76 Suns move -34.5 % (today -0.1 %)
+20490 t 173.64 supernova objects 1 M 6310 unb 2176 today 8.11 now 2.75 Suns move -0.1 % (today -0.1 %)
+20500 t 173.69 supernova objects 1 M 6305 unb 2163 today 8.10 now 2.77 Suns move +0.2 % (today -0.1 %)
+20510 t 173.74 supernova objects 1 M 6300 unb 2165 today 8.09 now 2.75 Suns move -0.2 % (today -0.1 %)
+20520 t 173.79 supernova objects 1 M 6295 unb 2162 today 8.08 now 2.75 Suns move -0.1 % (today -0.1 %)
+20530 t 173.84 supernova objects 1 M 6290 unb 2152 today 8.07 now 2.76 Suns move +0.1 % (today -0.1 %)
+20540 t 173.90 supernova objects 1 M 6286 unb 2148 today 8.06 now 2.76 Suns move -0.0 % (today -0.1 %)
+20550 t 173.95 supernova objects 1 M 6281 unb 2146 today 8.05 now 2.75 Suns move -0.1 % (today -0.1 %)
+20560 t 174.00 supernova objects 1 M 6276 unb 2136 today 8.04 now 2.76 Suns move +0.1 % (today -0.1 %)
+20570 t 174.05 supernova objects 1 M 6271 unb 2135 today 8.04 now 2.75 Suns move -0.1 % (today -0.1 %)
+20580 t 174.11 supernova objects 1 M 6267 unb 2131 today 8.03 now 2.75 Suns move -0.0 % (today -0.1 %)
+20590 t 174.16 supernova objects 1 M 6262 unb 2123 today 8.02 now 2.76 Suns move +0.1 % (today -0.1 %)
+20600 t 174.21 supernova objects 1 M 6257 unb 2127 today 8.01 now 2.75 Suns move -0.2 % (today -0.1 %)
+20610 t 174.26 supernova objects 1 M 6253 unb 2140 today 8.00 now 2.71 Suns move -0.4 % (today -0.1 %)
+20620 t 174.31 supernova objects 1 M 6248 unb 2121 today 7.99 now 2.74 Suns move +0.4 % (today -0.1 %)
+20630 t 174.36 supernova objects 1 M 6243 unb 2115 today 7.97 now 2.74 Suns move +0.0 % (today -0.1 %)
+20640 t 174.41 supernova objects 1 M 6238 unb 2124 today 7.95 now 2.72 Suns move -0.3 % (today -0.1 %)
+20650 t 174.46 supernova objects 1 M 6234 unb 2116 today 7.94 now 2.72 Suns move +0.1 % (today -0.1 %)
+20660 t 174.52 supernova objects 1 M 6229 unb 2103 today 7.92 now 2.74 Suns move +0.2 % (today -0.1 %)
+20670 t 174.57 supernova objects 1 M 6224 unb 2110 today 7.91 now 2.72 Suns move -0.3 % (today -0.1 %)
+20680 t 174.62 supernova objects 1 M 6220 unb 2102 today 7.89 now 2.72 Suns move +0.1 % (today -0.1 %)
+20690 t 174.67 supernova objects 1 M 6215 unb 2090 today 7.88 now 2.74 Suns move +0.2 % (today -0.1 %)
+20700 t 174.73 supernova objects 1 M 6210 unb 2101 today 7.86 now 2.71 Suns move -0.4 % (today -0.1 %)
+20710 t 174.78 supernova objects 1 M 6205 unb 2082 today 7.85 now 2.73 Suns move +0.3 % (today -0.1 %)
+20720 t 174.83 supernova objects 1 M 6201 unb 2058 today 7.83 now 2.77 Suns move +0.5 % (today -0.1 %)
+20730 t 174.88 supernova objects 1 M 6196 unb 2066 today 7.82 now 2.74 Suns move -0.3 % (today -0.1 %)
+20740 t 174.93 supernova objects 1 M 6191 unb 2072 today 7.80 now 2.73 Suns move -0.3 % (today -0.1 %)
+20750 t 174.99 supernova objects 1 M 6187 unb 2052 today 7.78 now 2.75 Suns move +0.4 % (today -0.1 %)
+20760 t 175.04 supernova objects 1 M 6182 unb 2064 today 7.77 now 2.72 Suns move -0.4 % (today -0.1 %)
+20770 t 175.09 supernova objects 1 M 6177 unb 2074 today 7.76 now 2.70 Suns move -0.3 % (today -0.1 %)
+20780 t 175.14 supernova objects 1 M 6173 unb 2080 today 7.74 now 2.68 Suns move -0.3 % (today -0.1 %)
+20790 t 175.19 supernova objects 1 M 6168 unb 2059 today 7.73 now 2.71 Suns move +0.4 % (today -0.1 %)
+20800 t 175.24 supernova objects 1 M 6164 unb 2050 today 7.71 now 2.72 Suns move +0.1 % (today -0.1 %)
+20810 t 175.30 supernova objects 1 M 6159 unb 2060 today 7.70 now 2.69 Suns move -0.4 % (today -0.1 %)
+20820 t 175.35 supernova objects 1 M 6154 unb 2060 today 7.68 now 2.68 Suns move -0.1 % (today -0.1 %)
+20830 t 175.40 supernova objects 1 M 6150 unb 2039 today 7.67 now 2.71 Suns move +0.4 % (today -0.1 %)
+20840 t 175.45 supernova objects 1 M 6145 unb 2040 today 7.65 now 2.70 Suns move -0.1 % (today -0.1 %)
+20850 t 175.50 supernova objects 1 M 6140 unb 2056 today 7.64 now 2.67 Suns move -0.5 % (today -0.1 %)
+20860 t 175.55 supernova objects 1 M 6136 unb 2051 today 7.62 now 2.67 Suns move +0.0 % (today -0.1 %)
+20870 t 175.61 supernova objects 1 M 6131 unb 2026 today 7.61 now 2.70 Suns move +0.5 % (today -0.1 %)
+20880 t 175.66 supernova objects 1 M 6127 unb 2021 today 7.59 now 2.70 Suns move +0.0 % (today -0.1 %)
+20890 t 175.71 supernova objects 1 M 6122 unb 2035 today 7.58 now 2.67 Suns move -0.5 % (today -0.1 %)
+20900 t 175.76 supernova objects 1 M 6117 unb 2025 today 7.56 now 2.68 Suns move +0.1 % (today -0.1 %)
+20910 t 175.82 supernova objects 1 M 6113 unb 2006 today 7.55 now 2.70 Suns move +0.3 % (today -0.1 %)
+20920 t 175.87 supernova objects 1 M 6108 unb 2022 today 7.53 now 2.67 Suns move -0.5 % (today -0.1 %)
+20930 t 175.92 supernova objects 1 M 6104 unb 2024 today 7.52 now 2.66 Suns move -0.1 % (today -0.1 %)
+20940 t 175.97 supernova objects 1 M 6099 unb 2017 today 7.50 now 2.66 Suns move +0.1 % (today -0.1 %)
+20950 t 176.02 supernova objects 1 M 6095 unb 1995 today 7.49 now 2.69 Suns move +0.4 % (today -0.1 %)
+20960 t 176.07 supernova objects 1 M 6090 unb 2003 today 7.48 now 2.67 Suns move -0.3 % (today -0.1 %)
+20970 t 176.13 supernova objects 1 M 6085 unb 2003 today 7.46 now 2.66 Suns move -0.1 % (today -0.1 %)
+20980 t 176.18 supernova objects 1 M 6081 unb 1983 today 7.45 now 2.69 Suns move +0.4 % (today -0.1 %)
+20990 t 176.23 supernova objects 1 M 6076 unb 1990 today 7.43 now 2.67 Suns move -0.3 % (today -0.1 %)
+21000 t 176.28 supernova objects 1 M 6072 unb 1990 today 7.42 now 2.66 Suns move -0.1 % (today -0.1 %)
+== after
+21050 t 176.54 supernova objects 1 M 6049 unb 1957 today 7.35 now 2.68 Suns 
+21100 t 176.80 supernova objects 1 M 6026 unb 1937 today 7.27 now 2.67 Suns move -0.1 % (today -0.4 %)
+21150 t 177.07 supernova objects 1 M 6003 unb 1915 today 7.20 now 2.67 Suns move -0.0 % (today -0.4 %)
+21200 t 177.33 supernova objects 1 M 5981 unb 1910 today 7.13 now 2.64 Suns move -0.4 % (today -0.4 %)
+21250 t 177.60 supernova objects 1 M 5958 unb 1872 today 7.06 now 2.67 Suns move +0.4 % (today -0.4 %)
+21300 t 177.86 supernova objects 1 M 5935 unb 1834 today 6.99 now 2.70 Suns move +0.4 % (today -0.4 %)
+21350 t 178.12 supernova objects 1 M 5914 unb 1861 today 6.93 now 2.61 Suns move -1.2 % (today -0.4 %)
+21400 t 178.37 supernova objects 1 M 5892 unb 1826 today 6.87 now 2.64 Suns move +0.3 % (today -0.4 %)
+21450 t 178.62 supernova objects 1 M 5872 unb 1798 today 6.80 now 2.65 Suns move +0.2 % (today -0.4 %)
+21500 t 178.88 supernova objects 1 M 5851 unb 1750 today 6.74 now 2.70 Suns move +0.7 % (today -0.4 %)
+21550 t 179.13 supernova objects 1 M 5830 unb 1718 today 6.68 now 2.71 Suns move +0.3 % (today -0.4 %)
+21600 t 179.38 supernova objects 1 M 5809 unb 1684 today 6.62 now 2.74 Suns move +0.3 % (today -0.4 %)
+21650 t 179.63 supernova objects 1 M 5789 unb 1648 today 6.56 now 2.76 Suns move +0.4 % (today -0.4 %)
+21700 t 179.89 supernova objects 1 M 5768 unb 1606 today 6.50 now 2.80 Suns move +0.5 % (today -0.4 %)
+21750 t 180.14 supernova objects 1 M 5748 unb 1595 today 6.44 now 2.78 Suns move -0.2 % (today -0.4 %)
+21800 t 180.40 supernova objects 1 M 5728 unb 1569 today 6.38 now 2.80 Suns move +0.2 % (today -0.3 %)
+21850 t 180.65 supernova objects 1 M 5708 unb 1545 today 6.32 now 2.80 Suns move +0.1 % (today -0.3 %)
+21900 t 180.91 supernova objects 1 M 5688 unb 1525 today 6.27 now 2.80 Suns move +0.0 % (today -0.3 %)
+21950 t 181.16 supernova objects 1 M 5669 unb 1500 today 6.21 now 2.81 Suns move +0.1 % (today -0.3 %)
+22000 t 181.42 supernova objects 1 M 5649 unb 1474 today 6.16 now 2.82 Suns move +0.1 % (today -0.3 %)
+22050 t 181.67 supernova objects 1 M 5630 unb 1462 today 6.10 now 2.81 Suns move -0.2 % (today -0.3 %)
+22100 t 181.93 supernova objects 1 M 5611 unb 1429 today 6.05 now 2.83 Suns move +0.3 % (today -0.3 %)
+22150 t 182.18 supernova objects 1 M 5592 unb 1411 today 6.00 now 2.83 Suns move -0.0 % (today -0.3 %)
+22200 t 182.43 supernova objects 1 M 5574 unb 1396 today 5.95 now 2.83 Suns move -0.1 % (today -0.3 %)
+22250 t 182.69 supernova objects 1 M 5556 unb 1379 today 5.90 now 2.83 Suns move -0.0 % (today -0.3 %)
+22300 t 182.94 supernova objects 1 M 5538 unb 1361 today 5.85 now 2.83 Suns move +0.0 % (today -0.3 %)
+22350 t 183.18 supernova objects 1 M 5520 unb 1411 today 5.80 now 2.71 Suns move -1.6 % (today -0.3 %)
+22400 t 183.41 supernova objects 1 M 5504 unb 1400 today 5.76 now 2.70 Suns move -0.1 % (today -0.3 %)
+22450 t 183.64 supernova objects 1 M 5488 unb 1339 today 5.72 now 2.78 Suns move +1.1 % (today -0.3 %)
+22500 t 183.87 supernova objects 1 M 5473 unb 1310 today 5.67 now 2.80 Suns move +0.3 % (today -0.3 %)
+22550 t 184.10 supernova objects 1 M 5457 unb 1259 today 5.63 now 2.86 Suns move +0.9 % (today -0.3 %)
+22600 t 184.33 supernova objects 1 M 5441 unb 1266 today 5.59 now 2.82 Suns move -0.6 % (today -0.3 %)
+22650 t 184.55 supernova objects 1 M 5426 unb 1230 today 5.55 now 2.86 Suns move +0.5 % (today -0.3 %)
+22700 t 184.78 supernova objects 1 M 5411 unb 1241 today 5.51 now 2.81 Suns move -0.6 % (today -0.3 %)
+22750 t 185.00 supernova objects 1 M 5397 unb 1225 today 5.47 now 2.82 Suns move +0.0 % (today -0.3 %)
+22800 t 185.23 supernova objects 1 M 5382 unb 1193 today 5.43 now 2.85 Suns move +0.4 % (today -0.3 %)
+22850 t 185.45 supernova objects 1 M 5368 unb 1190 today 5.40 now 2.83 Suns move -0.3 % (today -0.3 %)
+22900 t 185.67 supernova objects 1 M 5354 unb 1185 today 5.36 now 2.81 Suns move -0.2 % (today -0.3 %)
+22950 t 185.89 supernova objects 1 M 5340 unb 1193 today 5.33 now 2.77 Suns move -0.5 % (today -0.3 %)
+23000 t 186.12 supernova objects 1 M 5325 unb 1187 today 5.29 now 2.76 Suns move -0.2 % (today -0.3 %)
+23050 t 186.35 supernova objects 1 M 5311 unb 1189 today 5.25 now 2.73 Suns move -0.4 % (today -0.3 %)
+23100 t 186.58 supernova objects 1 M 5297 unb 1199 today 5.22 now 2.69 Suns move -0.6 % (today -0.3 %)
+23150 t 186.82 supernova objects 1 M 5283 unb 1148 today 5.18 now 2.75 Suns move +0.9 % (today -0.3 %)
+23200 t 187.05 supernova objects 1 M 5269 unb 1133 today 5.15 now 2.76 Suns move +0.0 % (today -0.3 %)
+23250 t 187.28 supernova objects 1 M 5256 unb 1100 today 5.11 now 2.79 Suns move +0.5 % (today -0.3 %)
+23300 t 187.50 supernova objects 1 M 5243 unb 1108 today 5.08 now 2.75 Suns move -0.5 % (today -0.2 %)
+23350 t 187.73 supernova objects 1 M 5229 unb 1067 today 5.05 now 2.80 Suns move +0.7 % (today -0.3 %)
+23400 t 187.96 supernova objects 1 M 5216 unb 1048 today 5.01 now 2.81 Suns move +0.1 % (today -0.3 %)
+23450 t 188.19 supernova objects 1 M 5203 unb 1078 today 4.98 now 2.74 Suns move -1.0 % (today -0.2 %)
+23500 t 188.42 supernova objects 1 M 5191 unb 1047 today 4.95 now 2.77 Suns move +0.4 % (today -0.2 %)
+23550 t 188.65 supernova objects 1 M 5178 unb 1030 today 4.92 now 2.77 Suns move +0.1 % (today -0.2 %)
+23600 t 188.88 supernova objects 1 M 5165 unb 1051 today 4.89 now 2.72 Suns move -0.8 % (today -0.2 %)
+23650 t 189.11 supernova objects 1 M 5153 unb 1008 today 4.86 now 2.77 Suns move +0.7 % (today -0.2 %)
+23700 t 189.34 supernova objects 1 M 5141 unb 995 today 4.83 now 2.77 Suns move +0.0 % (today -0.2 %)
+23750 t 189.57 supernova objects 1 M 5129 unb 979 today 4.80 now 2.78 Suns move +0.1 % (today -0.2 %)
+23800 t 189.80 supernova objects 1 M 5117 unb 993 today 4.77 now 2.74 Suns move -0.6 % (today -0.2 %)

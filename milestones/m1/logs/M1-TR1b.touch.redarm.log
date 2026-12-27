@@ -1,0 +1,29 @@
+==== 2026-12-24T18:24:12-05:00 touch · clean: proven by M1-TR1b, carried by M1-D17 2026-12-24T14:38:19-05:00 (fingerprint e92b1753aa9f) · 7 keyed file(s) compared in each arm's copy, no clean copy run · no copy record
+==== 2026-12-24T18:02:34-05:00 touch · plant edit-ignored · a fresh scratch copy of the tree
+planted edit-ignored: tests/plants/edit-ignored.patch -> crates/sr-engine/shaders/edit.wgsl
+== 2026-12-24T18:02:37-05:00 touch · task M1-TR1b · box laserax-ai :: bash tests/gpu.sh touch_window physics
+-- touch · exit=101 · 1294.42 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-2d2g98w4/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-2d2g98w4/arm1/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 36.42s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test touch_window::the_erase_lands_in_the_massives_first_9000_steps ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+erase the drop: step=16 M=9643.925 sb
+SR-HEADLESS DONE steps=9000 sim_time=79.238884 until=unmet
+
+thread 'touch_window::the_erase_lands_in_the_massives_first_9000_steps' (3661914) panicked at crates/sr-engine/tests/gpu/touch.rs:467:5:
+erase: no edit ever landed: the mass never jumped in 8996 steps (X_H,c 0.386 at the last frame; the edits wait for 0.5)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    touch_window::the_erase_lands_in_the_massives_first_9000_steps
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 1257.80s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

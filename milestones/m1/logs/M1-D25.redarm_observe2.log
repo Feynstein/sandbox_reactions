@@ -1,0 +1,45 @@
+progress: still running redarm observe_run: plant until-never-met · elapsed 30 s · ETA ~2 min — thin basis: one case of observe_run: last run of observe_run on laserax-ai (2026-12-25) (no arm of plant until-never-met with seconds on record)
+progress: still running redarm observe_run: plant until-never-met · elapsed 1 min · ETA ~2 min — thin basis: one case of observe_run: last run of observe_run on laserax-ai (2026-12-25) (no arm of plant until-never-met with seconds on record)
+progress: still running redarm observe_run: plant until-never-met · elapsed 2 min · ETA ~1 min — thin basis: one case of observe_run: last run of observe_run on laserax-ai (2026-12-25) (no arm of plant until-never-met with seconds on record)
+progress: still running redarm observe_run: plant until-never-met · elapsed 2 min · ETA ~36 s — thin basis: one case of observe_run: last run of observe_run on laserax-ai (2026-12-25) (no arm of plant until-never-met with seconds on record)
+progress: still running redarm observe_run: plant until-never-met · elapsed 3 min · ETA ~6.21 s — thin basis: one case of observe_run: last run of observe_run on laserax-ai (2026-12-25) (no arm of plant until-never-met with seconds on record)
+progress: still running redarm observe_run: plant until-never-met · elapsed 3 min · ETA ~3 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm observe_run: plant until-never-met · elapsed 4 min · ETA ~3 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm observe_run: plant until-never-met · elapsed 4 min · ETA ~4 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm observe_run: plant until-never-met · elapsed 5 min · ETA ~4 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm observe_run: plant until-never-met · elapsed 5 min · ETA ~5 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm observe_run: plant until-never-met · elapsed 6 min · ETA ~5 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm observe_run: plant until-never-met · elapsed 6 min · ETA ~6 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm observe_run: plant until-never-met · elapsed 7 min · ETA ~6 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm observe_run: plant until-never-met · elapsed 7 min · ETA ~7 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm observe_run: plant until-never-met · elapsed 8 min · ETA ~7 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm observe_run: plant until-never-met · elapsed 8 min · ETA ~8 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm observe_run: plant until-never-met · elapsed 9 min · ETA ~8 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm observe_run: plant until-never-met · elapsed 9 min · ETA ~9 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm observe_run: plant until-never-met · elapsed 10 min · ETA ~9 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm observe_run: plant until-never-met · elapsed 10 min · ETA ~10 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm observe_run: plant until-never-met · elapsed 11 min · ETA ~10 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm observe_run: plant until-never-met · elapsed 11 min · ETA ~11 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm observe_run: plant until-never-met · elapsed 12 min · ETA ~11 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm observe_run: plant until-never-met · elapsed 12 min · ETA ~12 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm observe_run: plant until-never-met · elapsed 13 min · ETA ~12 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm observe_run: plant until-never-met · elapsed 13 min · ETA ~13 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm observe_run: plant until-never-met · elapsed 14 min · ETA ~13 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm observe_run: plant until-never-met · elapsed 14 min · ETA ~14 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm observe_run: plant until-never-met · elapsed 15 min · ETA ~14 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm observe_run: plant until-never-met · elapsed 15 min · ETA ~15 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: campaign observe_run 1/9 plants · RED 0 · GREEN 0 · ERROR 1 · 15 min
+observe_run · clean: proven by M1-D25 2026-12-25T09:30:31-05:00 (fingerprint d0cad864b9f0) · 181 keyed file(s) compared in each arm's copy, no clean copy run · no copy record
+observe_run · plant until-never-met · ERROR (timed out after 900 s; 0 case(s) < expected 17) · re-armed: (a) its last arm (M1-D25 2026-12-25T10:07:39-05:00) was ERROR
+observe_run · plant continue-ignited-left-out · vouched (red at M1-D25 2026-12-25T09:49:15-05:00)
+observe_run · plant continue-ledger-start-lost · vouched (red at M1-D25 2026-12-25T09:49:15-05:00)
+observe_run · plant lone-sink-left-out · vouched (red at M1-D25 2026-12-25T09:49:15-05:00)
+observe_run · plant dt-empty-box-unbounded · vouched (red at M1-D25 2026-12-25T10:07:39-05:00)
+observe_run · plant ending-any-object · vouched (red at M1-D25 2026-12-25T09:49:15-05:00)
+observe_run · plant age-not-carried · vouched (red at M1-D25 2026-12-25T09:49:15-05:00)
+observe_run · plant wisp-cut-nominal · vouched (red at M1-D25 2026-12-25T10:07:39-05:00)
+observe_run · plant outflow-own-cell · vouched (red at M1-D25 2026-12-25T10:07:39-05:00)
+FAILED:
+  plant until-never-met: timed out after 900 s; 0 case(s) < expected 17 - an error, not a red
+redarm: 9 plants · 0 red · 8 vouched · 0 green · 1 errors · scope observe_run · 15 min · 1 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-D25.observe_run.redarm.log
+=== NO-GO: plant until-never-met: timed out after 900 s; 0 case(s) < expected 17 - an error, not a red ===

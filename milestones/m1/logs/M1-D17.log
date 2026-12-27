@@ -1,0 +1,103 @@
+== 2026-12-24T16:52:00-05:00 Verify 1 BEFORE · box laserax-ai · tests/gpu.sh md5 c0dd0226273bbfa540cadca1bd241a6c
+-- gpu.sh squeeze physics the --list
+squeeze::the_graders_are_graded_on_hand_made_values: test
+squeeze::the_main_sequences_run_sun_like_massive_giant: test
+squeeze::the_massive_stage_durations_run_h_he_c_ne_o_si: test
+squeeze::the_sun_like_main_sequence_keeps_tau_kh_over_tau_dyn_at_ten: test
+squeeze::the_sun_like_main_sequence_keeps_tau_nuc_over_tau_kh_at_ten: test
+5 tests, 0 benchmarks
+-- gpu.sh touch physics --list
+touch::hydrogen_painted_onto_the_sun_like_star_ends_it_a_neutron_star_or_a_black_hole_as_its_new_prediction_says: test
+touch::the_massive_star_erased_from_outside_in_ends_a_white_dwarf_as_its_new_prediction_says: test
+2 tests, 0 benchmarks
+-- gpu.sh fit physics --list
+fit::the_giant_life_keeps_its_bound_gas_16_cells_from_the_edge: test
+fit::the_massive_life_keeps_its_bound_gas_16_cells_from_the_edge: test
+fit::the_sun_like_life_keeps_its_bound_gas_16_cells_from_the_edge: test
+3 tests, 0 benchmarks
+-- gpu.sh squeeze physics --list
+squeeze::the_graders_are_graded_on_hand_made_values: test
+squeeze::the_main_sequences_run_sun_like_massive_giant: test
+squeeze::the_massive_stage_durations_run_h_he_c_ne_o_si: test
+squeeze::the_sun_like_main_sequence_keeps_tau_kh_over_tau_dyn_at_ten: test
+squeeze::the_sun_like_main_sequence_keeps_tau_nuc_over_tau_kh_at_ten: test
+5 tests, 0 benchmarks
+== 2026-12-24T16:52:08-05:00 Verify 1 AFTER · tests/gpu.sh md5 79adb62ab968609cc99e79acc8e31075
+-- gpu.sh squeeze physics the --list
+ARGS test --release --locked -p sr-engine --test gpu squeeze::the -- --nocapture --test-threads=4
+squeeze::the_graders_are_graded_on_hand_made_values: test
+squeeze::the_main_sequences_run_sun_like_massive_giant: test
+squeeze::the_massive_stage_durations_run_h_he_c_ne_o_si: test
+squeeze::the_sun_like_main_sequence_keeps_tau_kh_over_tau_dyn_at_ten: test
+squeeze::the_sun_like_main_sequence_keeps_tau_nuc_over_tau_kh_at_ten: test
+5 tests, 0 benchmarks
+-- gpu.sh touch physics --list
+ARGS test --release --locked -p sr-engine --test gpu touch:: -- --nocapture --test-threads=4
+touch::hydrogen_painted_onto_the_sun_like_star_ends_it_a_neutron_star_or_a_black_hole_as_its_new_prediction_says: test
+touch::the_massive_star_erased_from_outside_in_ends_a_white_dwarf_as_its_new_prediction_says: test
+2 tests, 0 benchmarks
+-- gpu.sh fit physics --list
+ARGS test --release --locked -p sr-engine --test gpu fit:: -- --nocapture --test-threads=4
+fit::the_giant_life_keeps_its_bound_gas_16_cells_from_the_edge: test
+fit::the_massive_life_keeps_its_bound_gas_16_cells_from_the_edge: test
+fit::the_sun_like_life_keeps_its_bound_gas_16_cells_from_the_edge: test
+3 tests, 0 benchmarks
+-- gpu.sh squeeze physics --list
+ARGS test --release --locked -p sr-engine --test gpu squeeze:: -- --nocapture --test-threads=4
+squeeze::the_graders_are_graded_on_hand_made_values: test
+squeeze::the_main_sequences_run_sun_like_massive_giant: test
+squeeze::the_massive_stage_durations_run_h_he_c_ne_o_si: test
+squeeze::the_sun_like_main_sequence_keeps_tau_kh_over_tau_dyn_at_ten: test
+squeeze::the_sun_like_main_sequence_keeps_tau_nuc_over_tau_kh_at_ten: test
+5 tests, 0 benchmarks
+-- gpu.sh ledger --list (a module not named: its flag)
+ARGS test --release --locked -p sr-engine --test gpu ledger:: -- --nocapture --test-threads=1
+== 2026-12-24T16:52:37-05:00 carry
+harness: tests/gpu.sh moved 6f468e83be48 -> 8e86de81701a
+adapter · carried: 1 red arm(s)
+age · carried: pass of 2026-12-23T17:37:04-05:00 by M1-D12 · 4 red arm(s)
+booking · carried: 1 red arm(s)
+box · carried: 1 red arm(s)
+burn_cell · carried: 6 red arm(s)
+burn_order · carried: 1 red arm(s)
+calibrate_bisect · carried: pass of 2026-12-24T16:33:15-05:00 by M1-D20 · 12 red arm(s)
+calibrate_order · carried: 4 red arm(s)
+calibration · carried: 4 red arm(s)
+classify · pass not carried: crates/sr-physics/src/reference/hydro.rs moved
+conservation · carried: 2 red arm(s)
+conservation · pass not carried: crates/sr-engine/shaders/hydro.wgsl moved
+cpu_gpu · carried: 2 red arm(s)
+edits · carried: 9 red arm(s)
+ending · pass not carried: crates/sr-physics/src/reference/hydro.rs moved
+endings · carried: pass of 2026-12-24T14:38:19-05:00 by M1-TR1b
+fft · carried: 1 red arm(s)
+fit · carried: pass of 2026-12-24T14:38:19-05:00 by M1-TR1b
+glow · carried: 3 red arm(s)
+grav_selfforce · carried: 4 red arm(s)
+heat_multigrid · carried: 2 red arm(s)
+held_core · carried: 2 red arm(s)
+latch · carried: 2 red arm(s)
+ledger · carried: 3 red arm(s)
+neutrino · carried: 3 red arm(s)
+objects · pass not carried: crates/sr-physics/src/reference/hydro.rs moved
+readouts · carried: 2 red arm(s)
+squeeze · carried: pass of 2026-12-24T14:38:19-05:00 by M1-TR1b
+stages · carried: pass of 2026-12-24T14:38:19-05:00 by M1-TR1b · 2 red arm(s)
+state · carried: 2 red arm(s)
+touch · carried: pass of 2026-12-24T14:38:19-05:00 by M1-TR1b
+passes: 12 stand on this tree - milestones/m1/logs/M1-D17.passes.json (the next harness edit's --from)
+carry: 7 pass(es) and 73 red arm(s) carried · 4 pass(es) not carried · 3 standing already · 1 harness file(s) moved · nothing run · box laserax-ai
+=== GO ===
+== 2026-12-24T16:52:44-05:00 Verify 3
+stages    read, not run: GO on these bytes at 2026-12-24T14:38:19-05:00 by M1-TR1b, carried by M1-D17
+eta: 0 unit(s) to run, 5 read and not run, ~0.00 s — basis: nothing to run on laserax-ai · mode scope · jobs 8 · nothing started
+=== GO ===
+== 2026-12-24T16:57:30-05:00 probe in /tmp/claude-1000/s/959571002465/scratchpad/d17 (fit massive and giant cut at 2,500 steps, exit 2 accepted) · RTX 5090
+alone_massive: exit=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 618 filtered out; finished in 46.80s
+alone_giant: exit=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 618 filtered out; finished in 51.36s
+together: exit=0 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 617 filtered out; finished in 63.83s
+massive lines: alone 29 sha1 a467e8522fe5 · together 29 sha1 a467e8522fe5
+giant lines: alone 29 sha1 6ccc19cd0694 · together 29 sha1 6ccc19cd0694
+== 2026-12-24 Verify 2 on whole lives, the lead's run on laserax-ai, pasted in the session: fit::the_massive + fit::the_giant, --test-threads=4
+giant: 25954 steps, exit 0, 259 checkpoints; closest bound gas Σ≥1e-4 0.5 cells, Σ≥1e-3 0.5, Σ≥1e-2 98.5, Σ≥1e-1 270.5
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 617 filtered out; finished in 1699.97s

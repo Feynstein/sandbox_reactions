@@ -168,7 +168,8 @@ but for `hover` and `select`.
   the ring at z = 8 is `ui_remnant`'s as a view model, its look M0-TV3's on a GPU.
 - **The star readout** (`ui/right.rs`, `Stars`; scope `ui_star`, M0-T92): the selected object's stage (the Supergiant rows at M ≥ M_up), `star.mass`,
   `star.fate` (which names the remnant from the supernova on, §0.5 [M0-D253]), or `star.ending` once a remnant holds, `star.remnant` while the star is ringed (below), `star.age`, `star.rate` (**hidden while paused**; `star.rate_still`, «Age stands still until the next stage», while it would read under 0.01 milliseconds, m1_contrat.md §1.4), `star.surface` (`star.surface_dark`, «Surface: no light», where no light was read, m1_contrat.md §1.3), `star.core` (neither for a black hole, §0.5 [M0-D267]); `star.none`
-  with no object, `star.select_hint` with several. The app runs its own tracker, stage tracker, age clock and predictor (beside the banner's
+  with no object, `star.select_hint` with several that hold together. **Once the star has shown Supernova, `star.mass` and its share leave out the
+  escaping gas** (M − M_unb), and an object three quarters or more unbound does not count for the hint (m1_contrat.md §1.6). The app runs its own tracker, stage tracker, age clock and predictor (beside the banner's
   `Watch`, so the GPU scopes stay out of the UI's claim); `banner::Frames` owns `Stars` and restarts it with the world. **The selection is by the
   tracker's id**: the heaviest by default; a right click selects the nearest centre within max(R, 3 cells); a click on empty space keeps the
   selection; a list that shifts under it keeps the id; a new world empties it.
@@ -328,6 +329,21 @@ Results agree across adapters within G-REF's tolerances, never bit for bit (§6.
   `no-webgpu` (the §4.9 page — `navigator.gpu` or `requestAdapter` missing, or `?no-webgpu=1`, the test hook; the wasm is
   never loaded); `error` (§4.8's message, detail in `data-sr-error-detail`). `srAdapter` carries the adapter description —
   browsers hide adapter names, so it reads sparse. URL parameters for smoke and captures: §3.5.
+- **The way back to Tykun Games** (m1_contrat.md §4.3): on the web alone the top bar opens with «All the games», to `/` of the serving address (it asks first over a world with matter; `body.dataset` `srHome`, `srLeave`, `srStay` give the buttons' places), takes two rows in a window narrower than the bar, and the no-WebGPU page has the same link.
+- **What the app is doing** (m1_contrat.md §3.1; `web.rs` `Report`): once `srState` is `ready`, `body.dataset` also carries
+  `srStep` (steps submitted since the page opened), `srTime` (sim time in t.u., 3 decimals), `srFps` (the status bar's),
+  `srStage` (the id of the stage the Star panel names; empty with no object) and `srEnding` (`failed_star`, `white_dwarf`,
+  `neutron_star` or `black_hole` once the panel shows «Ending»; empty before). `srStage` and `srEnding` are written on the frame
+  they change, the other three once a wall second. They only report. A hidden tab draws no frame, so they stand still.
+- **A life in the browser** (`web/life.mjs`, m1_contrat.md §3.3): `python3 tools/pb/launch.py start web --task <ID>`, then
+  `node web/life.mjs --preset <sun|massive|giant> [--minutes <n>, 60] [--base <url>] [--log <file>]`, then `launch.py stop
+  web --task <ID>`. It starts and stops no server, and `--base` names one that launch.py put on another port than 47840. It
+  opens the preset at Max with the slow-down off in the smoke's Chrome, writes one `life …` line every 5 s (`--log` is
+  rewritten by each run), and ends `=== GO ===` only when it read an ending. A run past 10 minutes is the lead's (§ Long runs).
+- **The page draws off-screen** (`web/index.html` `offscreen`, M1-D10): the app draws on an `OffscreenCanvas` and each finished frame goes to
+  `sr-canvas` as an `ImageBitmap`. Drawn on directly, linux-pc's headless Chrome 159 with the smoke's Vulkan flags keeps ≈ 13 KB a frame in its GPU process
+  and each step slows with it. Headed Chrome (Xvfb, the same flags) does not leak, and runs as fast either way. Without an off-screen WebGPU
+  context the page draws on `sr-canvas` directly. Headless frames now wait for the card: ≈ 15 to 25 a second in a life, not 61.
 - No hosting in M0 (§6.2.5). A browser without WebGPU gets the §4.9 page, never a WebGL path (Q4, FROZEN).
 - **The web smoke** (`web/smoke.mjs`, M0-T15, §6.2.3): the installed Chrome through playwright-core with the Linux Vulkan
   flags on linux-pc and Chrome's own D3D12 backend on win-laptop (the `web` scope last GO there 2026-10-30, M0-D107). Chrome is
@@ -343,6 +359,7 @@ before the first pass in this order:
 | `view` | `glow` · `heat` · `element` · `density` | the view's button |
 | `rung` | key 0–9 | the bar's key — 1–9 the numbered rungs, 0 Max |
 | `preset` | `sun` · `massive` · `giant` | armed and dropped at the world's centre by the panel's path |
+| `slowdown` | `off` | «Slow down for big events» cleared, by the checkbox's own command, before the rest (m1_contrat.md §3.2) |
 | `steps` | whole number n | n steps queued, **then the clock paused** (a page opened with `steps` ends paused) |
 | `no-webgpu` | `1` | index.html's test hook (§3.5): the §4.9 page, the wasm never loaded; not the app's |
 

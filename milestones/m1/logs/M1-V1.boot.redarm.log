@@ -1,0 +1,195 @@
+==== 2026-12-25T16:00:00-05:00 boot · clean · a fresh scratch copy of the tree
+== 2026-12-25T16:00:01-05:00 boot · task M1-V1 · box laserax-ai :: bash tests/smoke.sh headless-boot
+-- boot · exit=0 · 22.57 s
+headless-boot: ready - exit 0, 7.3s (log /tmp/pb-redarm-ve1uy_ul/arm0/milestones/m1/logs/M1-V1.launch.headless-boot.log)
+headless-boot: pid 2636127 not signalled - gone
+headless-boot: log /tmp/pb-redarm-ve1uy_ul/arm0/milestones/m1/logs/M1-V1.launch.headless-boot.log
+services: 1, ready: 1, failures: 0
+summary.json: 13 keys of §2.12.2, steps = 200
+git revision: a clean tree -> 642376d
+git revision: only assets/calibration.json rewritten and a log written -> 642376d
+git revision: a source changed -> 642376d-dirty
+git revision: a new source untracked -> 642376d-dirty
+git revision: no repository -> unknown
+--- summary.json (verbatim, as checked) ---
+{
+  "adapter": {
+    "backend": "Vulkan",
+    "driver": "NVIDIA",
+    "name": "Quadro RTX 4000"
+  },
+  "events": [],
+  "git": "unknown",
+  "ledger": {
+    "end": {
+      "energy": {
+        "cold": 163656.27735048413,
+        "edit_potential": 0.0,
+        "escaped": 0.0,
+        "floor_added": -0.45304732676098924,
+        "invariant": -180591.92010621767,
+        "kinetic": 61347.05696858371,
+        "neutrino_deposited": 0.0,
+        "neutrino_lost": 0.0,
+        "nuclear_released": 661.0534777641296,
+        "potential": -517889.45880953566,
+        "radiated": 59.15470456668936,
+        "swallowed": 0.0,
+        "thermal": 112895.6501101208,
+        "tools": 0.0
+      },
+      "mass": {
+        "cleared": 0.0,
+        "erased": 0.0,
+        "escaped": 0.0,
+        "grid": 3136.709408234954,
+        "invariant": 3136.724180820215,
+        "painted": 0.0,
+        "preset_dropped": 0.0,
+        "sinks": 0.0,
+        "vacuum_reset": 0.014772585261185078
+      },
+      "momentum": {
+        "escaped": [
+          0.00011512359748997933,
+          -0.000025182661398816253
+        ],
+        "grid": [
+          -0.0002081414340864285,
+          -0.00001013045721265371
+        ],
+        "held": [
+          0.0,
+          0.0
+        ],
+        "invariant": [
+          -0.00009301783659644916,
+          -0.00003531311861146996
+        ],
+        "sinks": [
+          0.0,
+          0.0
+        ]
+      },
+      "sim_time": 3.5309715382754803,
+      "step": 200
+    },
+    "start": {
+      "energy": {
+        "cold": 34686.05440887809,
+        "edit_potential": 0.0,
+        "escaped": 0.0,
+        "floor_added": 0.0,
+        "invariant": -180592.8434381918,
+        "kinetic": 9.6238660964882,
+        "neutrino_deposited": 0.0,
+        "neutrino_lost": 0.0,
+        "nuclear_released": 0.0,
+        "potential": -239195.6454319942,
+        "radiated": 0.0,
+        "swallowed": 0.0,
+        "thermal": 23907.123718827832,
+        "tools": 0.0
+      },
+      "mass": {
+        "cleared": 0.0,
+        "erased": 0.0,
+        "escaped": 0.0,
+        "grid": 3136.724194696655,
+        "invariant": 3136.724194696655,
+        "painted": 0.0,
+        "preset_dropped": 0.0,
+        "sinks": 0.0,
+        "vacuum_reset": 0.0
+      },
+      "momentum": {
+        "escaped": [
+          0.0,
+          0.0
+        ],
+        "grid": [
+          6.07222318649292e-7,
+          -4.246830940246582e-7
+        ],
+        "held": [
+          0.0,
+          0.0
+        ],
+        "invariant": [
+          6.07222318649292e-7,
+          -4.246830940246582e-7
+        ],
+        "sinks": [
+          0.0,
+          0.0
+        ]
+      },
+      "sim_time": 0.030442580580711365,
+      "step": 1
+    },
+    "taken_back": 0.001965063624083996
+  },
+  "max_gas_speed": 9.5134868406486,
+  "objects": [
+    {
+      "age_years": null,
+      "ending": null,
+      "id": 1,
+      "mass_sb": 3136.1914043314755,
+      "mass_suns": 0.9975637520656073,
+      "predicted_ending": [
+        "white_dwarf"
+      ],
+      "stage": null,
+      "stages": []
+    }
+  ],
+  "scene": "preset:sun",
+  "sim_time": 3.5309715382754803,
+  "standins": {
+    "s1": false,
+    "s2": false
+  },
+  "steps": 200,
+  "tool": "sandbox-reactions 0.0.0",
+  "until": {
+    "condition": "steps:200",
+    "met": true
+  },
+  "version": 1,
+  "wall_s": 1.9494401749999999,
+  "world": {
+    "edge": "leave",
+    "height": 800,
+    "width": 800
+  }
+}
+
+--- end summary.json ---
+boot headless-boot: built in 7 s, booted and checked in 16 s
+=== GO ===
+
+==== 2026-12-25T16:00:24-05:00 boot · plant scene-refuse · a fresh scratch copy of the tree
+planted scene-refuse: tests/plants/scene-refuse.patch -> crates/sr-engine/src/scene.rs
+== 2026-12-25T16:00:27-05:00 boot · task M1-V1 · box laserax-ai :: bash tests/smoke.sh headless-boot
+-- boot · exit=1 · 5.96 s
+headless-boot: exited 4 (log /tmp/pb-redarm-ve1uy_ul/arm1/milestones/m1/logs/M1-V1.launch.headless-boot.log)
+headless-boot: pid 2643595 not signalled - gone
+headless-boot: log /tmp/pb-redarm-ve1uy_ul/arm1/milestones/m1/logs/M1-V1.launch.headless-boot.log
+services: 1, ready: 0, failures: 1
+FAIL headless-boot: exited 4 (log /tmp/pb-redarm-ve1uy_ul/arm1/milestones/m1/logs/M1-V1.launch.headless-boot.log)
+=== NO-GO: launch.py smoke headless-boot did not end GO ===
+
+==== 2026-12-25T16:00:24-05:00 boot · plant git-dirty-mark-dropped · a fresh scratch copy of the tree
+planted git-dirty-mark-dropped: tests/plants/git-dirty-mark-dropped.patch -> crates/sr-engine/src/headless.rs
+== 2026-12-25T16:00:27-05:00 boot · task M1-V1 · box laserax-ai :: bash tests/smoke.sh headless-boot
+-- boot · exit=1 · 21.16 s
+headless-boot: ready - exit 0, 3.1s (log /tmp/pb-redarm-ve1uy_ul/arm2/milestones/m1/logs/M1-V1.launch.headless-boot.log)
+headless-boot: pid 2645333 not signalled - gone
+headless-boot: log /tmp/pb-redarm-ve1uy_ul/arm2/milestones/m1/logs/M1-V1.launch.headless-boot.log
+services: 1, ready: 1, failures: 0
+summary.json: 13 keys of §2.12.2, steps = 200
+git revision: a clean tree -> 0aabec6
+git revision: only assets/calibration.json rewritten and a log written -> 0aabec6
+=== NO-GO: summary.json git is "0aabec6" with a source changed, expected "0aabec6-dirty" ===
+

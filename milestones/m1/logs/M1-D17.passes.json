@@ -1,0 +1,918 @@
+{
+ "made": "2026-12-24T16:52:44-05:00",
+ "why": "the passes standing after M1-D17's carry",
+ "runner": "5e4a99f7942efdbe2fe0e8b9a4c5f73142ae4c8a4803d460b239e7889ed0d8b1",
+ "harness": {
+  "tools/pb/verify.py": "5e4a99f7942efdbe2fe0e8b9a4c5f73142ae4c8a4803d460b239e7889ed0d8b1",
+  "tests/gpu.sh": "8e86de81701a3ebd417338b1541019e7bf1f14348e43618ca3fdfa2c50bb8576",
+  "tests/cargo.sh": "80a46110af998ba4bab7d0906e33ba1280e68787e49beaec8efe2861e11525ba"
+ },
+ "scopes": {
+  "tools_selftest": {
+   "task": "M1-D16",
+   "ts": "2026-12-24T16:02:08-05:00",
+   "box": "laserax-ai",
+   "fingerprint": "7f68dea8ffc834d5d611b052bb9a2bf68aaf43c0e316d649d857c0d9ae9e6c76",
+   "suite": "6915d8b011838a36",
+   "entry": {
+    "desc": "each annex tool's own red-armed selftest - proves the tools, never the game",
+    "cases": {
+     "plan": "{python} tools/pb/plan.py selftest",
+     "verify": "{python} tools/pb/verify.py selftest",
+     "launch": "{python} tools/pb/launch.py selftest",
+     "review_page": "{python} tools/pb/review_page.py selftest",
+     "status_page": "{python} tools/pb/status_page.py selftest",
+     "content_gate": "{python} tools/pb/content_gate.py selftest",
+     "rung_record": "{python} tools/pb/rung_record.py selftest",
+     "capture_web": "node tools/pb/capture_web.mjs selftest",
+     "switch": "node tools/pb/switch.mjs selftest",
+     "scratch_copy": "bash tools/pb/scratch_copy.sh --selftest",
+     "capture_web_py": "{python} tools/pb/capture_web.py selftest",
+     "plants": "{python} tools/pb/plants.py selftest",
+     "reconnect": "{python} tools/pb/reconnect.py selftest"
+    },
+    "expected": 13,
+    "timeout_s": 600,
+    "paths": [
+     "tools/pb/*.py",
+     "tools/pb/*.mjs",
+     "tools/pb/*.sh",
+     "tests/plants/tools-selftest-*.patch"
+    ],
+    "plants": [
+     {
+      "id": "tools-selftest-scratch",
+      "patch": "tests/plants/tools-selftest-scratch.patch"
+     },
+     {
+      "id": "tools-selftest-arms-at-once",
+      "patch": "tests/plants/tools-selftest-arms-at-once.patch",
+      "case": "verify"
+     },
+     {
+      "id": "tools-selftest-launch-records",
+      "patch": "tests/plants/tools-selftest-launch-records.patch",
+      "case": "launch"
+     },
+     {
+      "id": "tools-selftest-sigint",
+      "patch": "tests/plants/tools-selftest-sigint.patch",
+      "case": "verify"
+     },
+     {
+      "id": "redarm-runs-clean",
+      "patch": "tests/plants/tools-selftest-redarm-runs-clean.patch",
+      "case": "verify"
+     },
+     {
+      "id": "redarm-stale-record",
+      "patch": "tests/plants/tools-selftest-redarm-stale-record.patch",
+      "case": "verify"
+     },
+     {
+      "id": "progress-step",
+      "patch": "tests/plants/tools-selftest-progress.patch",
+      "case": "verify"
+     },
+     {
+      "id": "carry-moved",
+      "patch": "tests/plants/tools-selftest-carry-moved.patch",
+      "case": "verify"
+     },
+     {
+      "id": "copy-lacks",
+      "patch": "tests/plants/tools-selftest-copy-lacks.patch",
+      "case": "verify"
+     },
+     {
+      "id": "sweep-limit",
+      "patch": "tests/plants/tools-selftest-sweep-limit.patch",
+      "case": "verify"
+     }
+    ]
+   },
+   "members": {
+    "tests/plants/tools-selftest-arms-at-once.patch": "48fe3c5d11987061be37160621a5cea96e3a0dbf3bac04f25a7f7572e24182a6",
+    "tests/plants/tools-selftest-carry-moved.patch": "7058fd0d2e097cd685c893828722c320d0643ab0ed1a03f7ac1d9bcfdf77e5f1",
+    "tests/plants/tools-selftest-copy-lacks.patch": "f4b00afda650eb47105080307ed0dc6bb2721660db242d203acb202267619d52",
+    "tests/plants/tools-selftest-launch-records.patch": "a3d7e2026afa4ef4cc5aef75cf1097e09c0f0c69c2ef2e4d9ab1ed51fdaaac06",
+    "tests/plants/tools-selftest-progress.patch": "df664e11ecfba4f668d11afe45f9c2fbd842b038042be78f1e964c2f6f4e925d",
+    "tests/plants/tools-selftest-redarm-runs-clean.patch": "9db5ea8d740bc37d6cc8ca136daf0beb2667057b2ef23a644a5c23b41cc6f85f",
+    "tests/plants/tools-selftest-redarm-stale-record.patch": "8c72557e31730b07ae6eb8e20b9d6ad426dcf35effdab527441b60da27a72ca7",
+    "tests/plants/tools-selftest-scratch.patch": "6b363d430a5218dafe02281886cf64b7a7610532af562fc06b3bb63aec23c7d6",
+    "tests/plants/tools-selftest-sigint.patch": "a9d983734924058d04297d4e4bb7911ff7b0f0cdbb56494245eb813980f666fb",
+    "tests/plants/tools-selftest-sweep-limit.patch": "386219e02f352232f95de290aefefa032b3a5d8151c28ec512954ac9cae0c326",
+    "tools/pb/capture_web.mjs": "39f3e3c27060da42f8397624c611f821fe7ef3272fb05b90680736c555b5d517",
+    "tools/pb/capture_web.py": "4ad77eeb44eff360adda84af5beb4d707a11626d305f4898cc56d3324b6569e2",
+    "tools/pb/content_gate.py": "1c1053a15f51f9f95a5953d23a25dbaefedd043e582b418dfb0b0d3e54f433c3",
+    "tools/pb/launch.py": "9269dcdbd828f6d61ebb19c4be0cebbf0c359bfc9a15540aee6421f3ce572aa2",
+    "tools/pb/plan.py": "0026d6f8605f203c31bcefb9f9fcbf4af836020d57139e6a6705f4776a9d3638",
+    "tools/pb/plants.py": "8e7924b782a6ca608c24e56566da94901af7d0d98fa3d857311d80360d6365a0",
+    "tools/pb/reconnect.py": "c1d5b7e9df04c04fa2a7bfa4b6890058148ae650d99c3929d28f1a391115658c",
+    "tools/pb/review_page.py": "7b1a0f3ddda00692be2cdaf77b55516d267ea359c55d99bb3d71c7d7099d926b",
+    "tools/pb/rung_record.py": "a25195da92576a8ffbdfba125a6235ad9b98435f7ec9ffa1e9e20f298628fe0a",
+    "tools/pb/scratch_copy.sh": "37d0dbf2d35de936ac5f25919a74dc4bf7b47f9639294e7ff1908047cdd03011",
+    "tools/pb/status_page.py": "bff840ec4b2873bfa7559b62bf11a8b4f29cc5c0e9df647fbba64df74b86936d",
+    "tools/pb/switch.mjs": "b114a18395a440d6099d396f3281e4df526585bf4b999a79fcb664335109ec52",
+    "tools/pb/verify.py": "5e4a99f7942efdbe2fe0e8b9a4c5f73142ae4c8a4803d460b239e7889ed0d8b1"
+   }
+  },
+  "stages": {
+   "task": "M1-TR1b, carried by M1-D17",
+   "ts": "2026-12-24T14:38:19-05:00",
+   "box": "laserax-ai",
+   "fingerprint": "988fc25b9fe1644e02d68141aa7d570e7e16e34b4817a91fd1ade4da7ec06d5c",
+   "suite": "5b589af44dbdd1f5",
+   "entry": {
+    "desc": "The visible life (contract §5.2's G-STAGES as §0.5 [M0-T103] reads it; M0-T103): crates/sr-engine/tests/gpu/stages.rs — each preset's whole life on the physics adapter at calibration's masses (`life:<preset>`, the run's progress hook, `--until stage:<the row's last stage>` so frames of 16 steps and not the 256-step chunk of M0-V8's flag), the heaviest object's DISPLAYED stage read every frame (the stages the app's readout shows — never the raw ones). Pass: the displayed ids hold the preset's row as a subsequence in order — sun: (cloud), (collapsing), (protostar), main_sequence, (h_shell), he_core, (he_shell), (planetary_nebula), white_dwarf; massive: (cloud), (collapsing), protostar, main_sequence, (h_shell), he_core, {(c_burn), (ne_burn), o_burn} in either order, si_burn, iron_core, core_collapse, supernova, neutron_star; giant: (cloud), (collapsing), protostar, main_sequence, he_core, core_collapse, (supernova), black_hole — every displayed stage but core_collapse and supernova had 3 identical raw results behind it (§1.9.3), the Massive's h_shell and he_core, at their first display, only at mass ≥ m_up_sb (the Supergiant labels; its later he_core flickers, after the star has lost mass, are printed, not graded), and the run met its last stage (`--max-steps` ends an unmet one, exit 2). Each case first grades the matcher on hand-made lists (a missing stage, a wrong order, the parenthesised ones left out, the unordered slot swapped; [M0-D297] the Sun-like's own list since M0-D285, without he_shell, held, and refused without he_core and without white_dwarf). Measured on the RTX 4090 before this scope (the calibration's own lives, recalibrated file 8096991d…, 16-step frames): Sun-like collapsing, main_sequence 9.3, he_core 1,508.7, o_burn, si_burn, he_shell 1,701.5, iron_core, white_dwarf 1,962.4 (never cloud, protostar, h_shell, planetary_nebula — §0.5 [M0-T103] parenthesised them); Massive protostar … neutron_star 183.3 and Giant protostar … black_hole 64.5, both from the drop (no cloud). ⏱ (R12): a life is long — the Sun-like's about 171,000 steps, over 10 minutes — so the lead's run, one visible terminal, `--changed` only on its own files. [M0-D211] Three cases, one life each, selectable with `--case sun | massive | giant` (`bash tests/gpu.sh stages physics the_sun_like | the_massive | the_giant`, the tests unchanged); `timeout_s` 54,000 (21,600 until M0-V16 raised it on 2026-12-07, the lead: «just upgrade the time if its longer on the 4090») is each case's own: the Sun-like's step cap (320,000) at the loop's measured pace (`endings` green inside the RTX 4090's `--all`, 506,520 steps in 21,462 s, 42 ms a step) is 13,600 s; alone on linux-pc's RTX 5090 the Giant took 121 s (8,562 steps) and the Massive 413 s (25,458 steps, 16.2 ms a step), so the Sun-like's ≈ 171,000 steps ≈ 2,800 s (×7.7 margin) and its cap 5,200 s. Not covered: the first 90 minutes of the 4090's `--all` (all ⏱ scopes at once, 156 ms a step) held for a whole Sun-like life (≈ 26,600 s). Plants stage-hold-one (the display hold 3 → 1: every flicker displays — the 3-results check reds, measured on the Giant, RTX 4090) and stage-hold-long (3 → 40: protostar, o_burn, si_burn and the rest vanish — the matcher reds, protostar missing, Giant, RTX 4090). §5.2's own plant no-push (P4's radiation force zeroed) moved neither the Giant's nor the Massive's displayed stages (RTX 4090, same lives) and the sun's nebula it removes is parenthesised since §0.5 [M0-T103]: retired from the scope, its patch not kept. [M1-TR1b] Each plant's arm runs its `case`, `giant`.",
+    "cases": {
+     "sun": "bash tests/gpu.sh stages physics the_sun_like",
+     "massive": "bash tests/gpu.sh stages physics the_massive",
+     "giant": "bash tests/gpu.sh stages physics the_giant"
+    },
+    "parse": "regex",
+    "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
+    "expected": 3,
+    "timeout_s": 54000,
+    "arms_at_once": 4,
+    "paths": [
+     "crates/sr-engine/tests/gpu/stages.rs",
+     "tests/gpu.sh",
+     "tests/plants/stage-hold-one.patch",
+     "tests/plants/stage-hold-long.patch"
+    ],
+    "plants": [
+     {
+      "id": "stage-hold-one",
+      "patch": "tests/plants/stage-hold-one.patch",
+      "case": "giant"
+     },
+     {
+      "id": "stage-hold-long",
+      "patch": "tests/plants/stage-hold-long.patch",
+      "case": "giant"
+     }
+    ]
+   },
+   "members": {
+    "crates/sr-engine/tests/gpu/stages.rs": "a62e5727f319372b0cb470c74eb5d71a763beb214cb08d53cf8a8e110245a275",
+    "crates/sr-physics/src/observe/stages.rs": "c715526722ff8f627019d25478b43c545cc0641a0a75251a877f0b1c19e6ca37",
+    "tests/gpu.sh": "8e86de81701a3ebd417338b1541019e7bf1f14348e43618ca3fdfa2c50bb8576",
+    "tests/plants/stage-hold-long.patch": "878d5a7c09c590516986ce9c09d53ed194f8c46ecd234407d9812b530a3c4cff",
+    "tests/plants/stage-hold-one.patch": "843ffd5304a79f85912382c5eb9ba5b96e1adb1a170e040cf5c1ff691a113b18"
+   }
+  },
+  "endings": {
+   "task": "M1-TR1b, carried by M1-D17",
+   "ts": "2026-12-24T14:38:19-05:00",
+   "box": "laserax-ai",
+   "fingerprint": "5f6d5e1834337fdfcb825ed192acf81b54af33935c708302feaf720d4297e8d4",
+   "suite": "716a58aaab81ee13",
+   "entry": {
+    "desc": "Each ending as predicted (contract §5.2's G-END; M0-T104; ⏱, R12): crates/sr-engine/tests/gpu/endings.rs — `bash tests/gpu.sh endings physics`, eight cases, one whole life each to its ending (`--until ending`, the remnant held `ending_hold`, never a stage passing through), through `run_scene_captured`'s progress hook: the three presets at calibration's `preset_mass_sb` (sun → white_dwarf, massive → neutron_star after a supernova, giant → black_hole) and a Sun-like-shaped cloud at each calibrated threshold ÷ 1.25 and × 1.25 in sandbox mass (m_ign_sb: failed_star | white_dwarf, the ÷ 1.25 side only — the × 1.25 cloud is not graded, R22, M0-D240; m_up_sb: white_dwarf | neutron_star; m_bh_sb: neutron_star | black_hole). Pass: the engine's `Predictor` read on the heaviest object's mass at the first frame is the sure fate the case's side of its threshold names (never a close call), the life met its ending, summary.json's `objects[until.object].ending` is the ending that fate leads to (a supernova leads to a neutron star) and non-null (the remnant held), and summary.json's `standins` reads {s1: false, s2: false} (§5.2: whether S1 or S2 was enabled). Each case first grades its grader on hand-made values (another ending, a close call, an ending not held, no ending met, a stand-in on, another object's ending). A life is long — the Sun-like's about 197,000 steps, over 10 minutes — so the lead's run, `timeout_s` 54,000. [M0-D221] Eight cases (nine until M0-D240 retired `ign_over`, the m_ign × 1.25 cloud — its test stays in endings.rs, not run), one life each, selectable with `--case ign_under | up_under | up_over | bh_under | bh_over | sun | massive | giant` (`bash tests/gpu.sh endings physics <a test-name prefix>`, the tests unchanged: the five clouds' names start `a_cloud_at_m_<ign|up|bh>_<over|times>_1_25` (`ign` only `_over`), the presets' `the_sun_like`, `the_massive`, `the_giant`; ids are the tests' own short names, `over` in a test's name being the ÷ 1.25 side = `_under`); `timeout_s` 54,000 (21,600 until M0-V16 raised it on 2026-12-07, the lead: «just upgrade the time if its longer on the 4090») is each case's own, not the eight's together: the largest step cap, 400,000, at the loop's measured pace (green 2026-11-23 inside the RTX 4090's `--all`, 506,520 steps in 21,462 s, 42 ms a step) is 16,800 s (×1.29), alone on linux-pc's RTX 5090 at 16.2 ms a step (M0-D211's Massive) 6,500 s; the lives' own measured walls on the 5090 alone (M0-T104): giant 197 s, massive 195 s, m_up × 1.25 205 s, m_up ÷ 1.25 321 s, m_ign ÷ 1.25 12 s, the Sun-like and m_ign × 1.25 ≈ 2,800–3,200 s by their 170,000–197,000 steps; the budgets are for the cases one after another or a few at once (`arms_at_once` 1 is the red-arm's), never nine lives together on one GPU — that is what starved the 4090's run of 2026-11-25. Plant fate-swap (§5.2: the prediction's supernova band bounded by M_up where M_BH belongs). Paths: its own test, `tests/gpu.sh` and the plant — not crates/** (R12). [M1-TR1b] The plant's arm runs its `case`, `massive`.",
+    "cases": {
+     "ign_under": "bash tests/gpu.sh endings physics a_cloud_at_m_ign_over_1_25",
+     "up_under": "bash tests/gpu.sh endings physics a_cloud_at_m_up_over_1_25",
+     "up_over": "bash tests/gpu.sh endings physics a_cloud_at_m_up_times_1_25",
+     "bh_under": "bash tests/gpu.sh endings physics a_cloud_at_m_bh_over_1_25",
+     "bh_over": "bash tests/gpu.sh endings physics a_cloud_at_m_bh_times_1_25",
+     "sun": "bash tests/gpu.sh endings physics the_sun_like",
+     "massive": "bash tests/gpu.sh endings physics the_massive",
+     "giant": "bash tests/gpu.sh endings physics the_giant"
+    },
+    "parse": "regex",
+    "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
+    "expected": 8,
+    "timeout_s": 54000,
+    "arms_at_once": 4,
+    "paths": [
+     "crates/sr-engine/tests/gpu/endings.rs",
+     "tests/gpu.sh",
+     "tests/plants/fate-swap.patch"
+    ],
+    "plants": [
+     {
+      "id": "fate-swap",
+      "patch": "tests/plants/fate-swap.patch",
+      "case": "massive"
+     }
+    ]
+   },
+   "members": {
+    "crates/sr-engine/tests/gpu/endings.rs": "479474e570faf05866ae121b329983094283add2ebccdaf1c649e1b6e378e720",
+    "crates/sr-physics/src/observe/ending.rs": "75f4fc17a45415f2b28f51aef9f7a208e08b8d3090048c648eea7e5062fb593f",
+    "tests/gpu.sh": "8e86de81701a3ebd417338b1541019e7bf1f14348e43618ca3fdfa2c50bb8576",
+    "tests/plants/fate-swap.patch": "9e99b07b394dbc3692a13d45316bb332dcd6f42e64f5b4dc0e711e91b91cd2cc"
+   }
+  },
+  "touch": {
+   "task": "M1-TR1b, carried by M1-D17",
+   "ts": "2026-12-24T14:38:19-05:00",
+   "box": "laserax-ai",
+   "fingerprint": "e92b1753aa9f37d0933b15c10ff83b4fdd879f6ca3b15e96937579cc1e4ba53a",
+   "suite": "bbcec70d988445b6",
+   "entry": {
+    "desc": "Touch any time (contract §5.2's G-TOUCH; M0-T105; ⏱, R12): crates/sr-engine/tests/gpu/touch.rs — `bash tests/gpu.sh touch physics`, two cases, one whole life each to its ending (`--until ending`) under an edits file (`--edits`, §2.12.5) whose every entry fires when the heaviest object's central hydrogen first falls under 0.5: scenes/touch_paint.json paints hydrogen onto the Sun-like preset's centre (radius 40, 45 frames on the 800 × 800 calibration [M0-D270], to about 1.25 × m_up_sb) and scenes/touch_erase.json erases the Massive preset from outside in (four rings of sixteen radius-40 disks at 100, 80, 62 and 54 cells (the fourth's four diagonals at 53, M0-D210), the outer first, every cell a dx, dy from the world's centre, to about m_up_sb ÷ 2; [M0-D191]). Pass: the engine's `Predictor` at the drop reads the sure old fate (white dwarf | supernova), an edit lands (the object's mass jumps over 1 % on its frame before), the mass read 64 steps after it is within 6 % of the case's target, the `Predictor` on that mass — read after the edit, never at the drop — is a sure fate the case allows (supernova or black hole | white dwarf) and not the old one, and summary.json's `objects[until.object].ending` is the ending that new fate leads to (white_dwarf for the erase case). [M0-D180] The paint case runs with `--edge bounce` (summary.json's `world.edge` graded; under `leave` the painted star outgrows the world) and its supernova fate is graded on a `supernova` event of the ending's object, then neutron_star or black_hole (§0.5 [M0-D180]). Each case grades its grader on hand-made values first. The Sun-like's life to X_H,c 0.5 is long — the lead's run, `timeout_s` 54,000. Plant edit-ignored (M0-T76's patch, §5.2: P0 drops edits on non-vacuum cells). Paths: its own test, the two edits files, `tests/gpu.sh` and the plant — not crates/** (R12). [M1-TR1b] The plant's arm runs its own `cmd`, not the two lives: `bash tests/gpu.sh touch_window physics` (touch_window.rs), the erase case cut at 9,000 steps, red when no edit lands.",
+    "cmd": "bash tests/gpu.sh touch physics",
+    "parse": "regex",
+    "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
+    "expected": 2,
+    "timeout_s": 54000,
+    "arms_at_once": 4,
+    "paths": [
+     "crates/sr-engine/tests/gpu/touch.rs",
+     "crates/sr-engine/tests/gpu/touch_window.rs",
+     "scenes/touch_paint.json",
+     "scenes/touch_erase.json",
+     "tests/gpu.sh",
+     "tests/plants/edit-ignored.patch"
+    ],
+    "plants": [
+     {
+      "id": "edit-ignored",
+      "patch": "tests/plants/edit-ignored.patch",
+      "cmd": "bash tests/gpu.sh touch_window physics",
+      "expected": 1
+     }
+    ]
+   },
+   "members": {
+    "crates/sr-engine/shaders/edit.wgsl": "cc881087fba403fa194df3b90292a4ab9e47773040c454424a7d2e2ae752336d",
+    "crates/sr-engine/tests/gpu/touch.rs": "c9d6e216e2369404f66931ab43559a0a013df04e860401175687306943f686c4",
+    "crates/sr-engine/tests/gpu/touch_window.rs": "89a2f643b064562948b64f1c3d1052eaf423a2d5f40c28affa86eeba7991ad25",
+    "scenes/touch_erase.json": "284bfb1de9769984fbdeba2da83969166feb3b4bfb96737696b8f9edc95e6f36",
+    "scenes/touch_paint.json": "802c220881d45a0799db9a50929d7b778274cabc1d7e188295a945c0eb5db23e",
+    "tests/gpu.sh": "8e86de81701a3ebd417338b1541019e7bf1f14348e43618ca3fdfa2c50bb8576",
+    "tests/plants/edit-ignored.patch": "909a040800ff3cf4fb8f7796d49620d464bc14c5bde2491d483c10e2d6321b6a"
+   }
+  },
+  "age": {
+   "task": "M1-D12, carried by M1-D17",
+   "ts": "2026-12-23T17:37:04-05:00",
+   "box": "laserax-ai",
+   "fingerprint": "006bf52ea00822250fd05220994aff912f0fc9ed1387c73ed2915f268163ea3a",
+   "suite": "c0905da0673c574e",
+   "entry": {
+    "desc": "The age clock over a touched life (contract §5.4's G-AGE; M0-T107; ⏱, R12): crates/sr-engine/tests/gpu/age.rs — `bash tests/gpu.sh age physics`, four cases (expected 4): the graders on hand-made values (a falling age, a jump, a clock off the Sun's life, a short visit, another object's clock, the Sun-like reading either side of its factor, the paint and the erase each refused when they did not land); the Massive preset under scenes/age_touch.json (twelve radius-20 hydrogen paints of 8 frames at the core when X_H,c first falls under 0.5, then sixteen radius-40 erase disks at 100 cells and two at 80 when it first falls under 0.3, ≈ 32 % of the mass) to its ending, through `run_scene_captured`'s progress hook; the Sun-like preset to its white dwarf; and (M0-D256) the Sun-like preset under scenes/age_iron.json (twenty radius-6 iron paints of 8 frames at the core when X_H,c first falls under 0.72, early on its main sequence) for 9,000 steps. Pass: the age (`Tick::star.age_years`, the Watch's AgeClock) never decreases between two ticks of one object across the whole life; before the first core_collapse tick no increment (years per t.u. between ticks, banked to the earlier tick's stage) is over 10 × the median of its visit of its stage (the lead's reading, 2026-11-19: «Per-visit, to core collapse»; the stage-wide ratio is printed beside it, never graded; M1-D11: a visit goes on across a pause — other stages banked, no age gained at all, then the same stage on the same object; any age added ends it; M0-D232: an increment whose earlier tick has `burn_clock` > 1, §2.5.2's burn clock at c, is not tested for a jump — still in its visit's median and share, printed as skipped); the iron landed on the main sequence and lowered X_H,c at least 0.05 within 64 ticks (the dilution reached c), and its life reads no jump (the clock counts burned fuel, §0.5 [M0-D256]); the paint raised X_H,c at least 0.02 (the clock's Δφ < 0 exercised) and the erase took at least 20 % of the mass; the Sun-like life's white dwarf reads `age_years` within a factor 1.5 of 1.21 × 10¹⁰ years in summary.json; each stage's share of the age is printed (the adversarial reading). Fail: NO-GO. The lives are long — the touched Massive's about 28,000 steps and 6 minutes, the Sun-like's about 179,000 steps and over 10 minutes, the iron's 9,000 steps — so the lead's run, `timeout_s` 54,000. Plant phi-unclamped (§5.4: Δφ < 0 not clamped in the clock — M0-D256: the fuel's rise and the gain both unclamped); plant age-burn-unbounded (M0-D256: the fall not bounded by the reactions' spending at c, the abundance clock — the iron case jumps); plant burn-clock-skips-all (M0-D232: the grader skips every increment); plant age-pause-cuts-visit (M1-D12: a pause ends the visit again — the graders case). Paths: its own test, the edits file, `tests/gpu.sh` and the plant — not crates/** (R12).",
+    "cmd": "bash tests/gpu.sh age physics",
+    "parse": "regex",
+    "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
+    "expected": 4,
+    "timeout_s": 54000,
+    "arms_at_once": 4,
+    "paths": [
+     "crates/sr-engine/tests/gpu/age.rs",
+     "crates/sr-engine/tests/gpu/age_window.rs",
+     "scenes/age_touch.json",
+     "tests/gpu.sh",
+     "tests/plants/phi-unclamped.patch",
+     "tests/plants/burn-clock-skips-all.patch",
+     "scenes/age_iron.json",
+     "tests/plants/age-burn-unbounded.patch",
+     "tests/plants/age-pause-cuts-visit.patch"
+    ],
+    "plants": [
+     {
+      "id": "phi-unclamped",
+      "patch": "tests/plants/phi-unclamped.patch",
+      "cmd": "bash tests/gpu.sh age_window physics the_age_never",
+      "expected": 1
+     },
+     {
+      "id": "burn-clock-skips-all",
+      "patch": "tests/plants/burn-clock-skips-all.patch",
+      "cmd": "bash tests/gpu.sh age physics the_graders",
+      "expected": 1
+     },
+     {
+      "id": "age-burn-unbounded",
+      "patch": "tests/plants/age-burn-unbounded.patch",
+      "cmd": "bash tests/gpu.sh age physics the_age_of_a_sun_like_star_with_iron",
+      "expected": 1
+     },
+     {
+      "id": "age-pause-cuts-visit",
+      "patch": "tests/plants/age-pause-cuts-visit.patch",
+      "cmd": "bash tests/gpu.sh age physics the_graders",
+      "expected": 1
+     }
+    ]
+   },
+   "members": {
+    "crates/sr-engine/tests/gpu/age.rs": "a9211346232c08c04450f61869efbf5f01d206d7ef369645ed710c6a320bdc8d",
+    "crates/sr-engine/tests/gpu/age_window.rs": "a1e83ecf4f53bea67e182c6fb44eef05d44207b06fc73bd54984818db118d2fa",
+    "crates/sr-physics/src/observe/age.rs": "0ee65b54cbb128d0a2a42fcdbd819c2c49cf5146438c83762de46e624f5fb51c",
+    "scenes/age_iron.json": "0ab848f4255b8e79bde88513e8e1ab999c3867e9b2917bf1afd1e31d8526fa5b",
+    "scenes/age_touch.json": "8061966217c72cb2f8bd63f8d560af6c09b7ea7f86a400e7214589783e4599b3",
+    "tests/gpu.sh": "8e86de81701a3ebd417338b1541019e7bf1f14348e43618ca3fdfa2c50bb8576",
+    "tests/plants/age-burn-unbounded.patch": "b30ea2215c0a5298e5bc7ebe5716e34548405c8508bd8723def8ddc4a2ab15f2",
+    "tests/plants/age-pause-cuts-visit.patch": "3b136a184d11dc79093a3db394191f7540d5b196a0f2aa889a042cc0a64d1256",
+    "tests/plants/burn-clock-skips-all.patch": "d12c2f78f353da20eb16df7cd7735caad64f41a9d54fdc853aeb840518079e63",
+    "tests/plants/phi-unclamped.patch": "1a0d539f66539c5520f4206a2991564ddf5de208708dc5ab48b4fb14e4fadfd3"
+   }
+  },
+  "squeeze": {
+   "task": "M1-TR1b, carried by M1-D17",
+   "ts": "2026-12-24T14:38:19-05:00",
+   "box": "laserax-ai",
+   "fingerprint": "073009f0827b359fe650524c1ac330e5fb42b8748e9d5e53f54cb350adf42ce7",
+   "suite": "96b1ba5bb73967bf",
+   "entry": {
+    "desc": "The clocks' order (contract §5.2's G-SQUEEZE; M0-T98b; ⏱, R12): crates/sr-engine/tests/gpu/squeeze.rs — `bash tests/gpu.sh squeeze physics`, five cases (expected 5), the presets at calibration's masses on the physics adapter (the calibration refused when stale, G-CAL; its physics_hash and Q_H printed beside every verdict): the graders on hand-made values (the clocks of a hand-made snapshot and Σ plane, a gap just under 10 or a NaN refused, τ_nuc/τ_KH not graded under X_H,c 0.35, the stage clock banking to the first core_collapse, the chain H > He > C > {Ne, O} > Si with its parenthesised C and Ne shown and not, a tie, a missing required stage, K3's order and a tie); the Sun-like life to its first he_core with a checkpoint every 2,000 steps, at each showing main_sequence τ_dyn (the tracker's), τ_KH = |W|/2L and τ_nuc = X_H,c · M_core(8 cells) · Q_H / L read from the checkpoint's snapshot and dump — one case per ratio; the Massive's life to core_collapse (displayed stage durations); and the Giant's with both (main-sequence durations). Pass: τ_KH/τ_dyn ≥ 10 at every main-sequence checkpoint and τ_nuc/τ_KH ≥ 10 at every one with X_H,c ≥ 0.35 (§1.10.2's Sun anchor; τ_nuc goes to 0 with the fuel, so the readings under it are printed, never graded), each over at least 10 readings, the life ending in he_core (exit 0); the Massive's displayed durations (sim time shown before the first core_collapse, summed over visits, banked to the earlier tick's stage) main_sequence > he_core > c_burn > {ne_burn, o_burn} > si_burn strictly, main_sequence, he_core, o_burn and si_burn all shown, c_burn and ne_burn graded only when shown (§0.5 [M0-D169] parenthesised them); main_sequence's displayed time Sun-like > Massive > Giant, each shown. Fail: NO-GO — G-SQUEEZE is UNVERIFIED (§5.5): a red is a D or a question, never a looser number. The first broken gap, or a Sun-like cloud showing failed_star before any main_sequence, cuts the life at once (the readings so far kept). Measured on the RTX 5090, 2026-11-20 (M0-T98b): Massive main_sequence 103.5 > he_core 30.6 > o_burn 12.0 > si_burn 3.6 t.u. (c_burn and ne_burn never shown), 20,273 steps in 131 s; Giant main_sequence 42.4 t.u., 7,969 steps in 51 s; the Sun-like's first 14,000 steps (100 s): τ_KH/τ_dyn 113–214, τ_nuc/τ_KH 28–29 at t 25–158 (the whole main sequence ≈ 130,000 steps, over 10 minutes: the lead's run, `timeout_s` 54,000). Plant q-h-tiny (§5.2: Q_H ÷ 100 — physics.json's q_h 8700 → 87, with the calibration's physics_hash rewritten to the new assets' so G-CAL stays green and the red is physics': the cloud shows failed_star at step 545, no main sequence; the Sun-like cases red in 4 s, RTX 5090). Paths: its own test, `tests/gpu.sh` and the plant — not crates/** (R12). [M1-TR1b] The plant's arm runs its own `cmd`: the Sun-like τ_KH/τ_dyn case alone, which the planted Q_H cuts in seconds.",
+    "cmd": "bash tests/gpu.sh squeeze physics",
+    "parse": "regex",
+    "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
+    "expected": 5,
+    "timeout_s": 54000,
+    "arms_at_once": 4,
+    "paths": [
+     "crates/sr-engine/tests/gpu/squeeze.rs",
+     "tests/gpu.sh",
+     "tests/plants/q-h-tiny.patch"
+    ],
+    "plants": [
+     {
+      "id": "q-h-tiny",
+      "patch": "tests/plants/q-h-tiny.patch",
+      "cmd": "bash tests/gpu.sh squeeze physics the_sun_like_main_sequence_keeps_tau_kh",
+      "expected": 1
+     }
+    ]
+   },
+   "members": {
+    "assets/calibration.json": "fb937e7e5b87fa41f45bf63098faee1092b94ac75b3abab0421a9da48aa91c95",
+    "assets/physics.json": "cc2685135a28ce6a88d22567ed7940e0bb977193afdf0550b1f533b00f458742",
+    "crates/sr-engine/tests/gpu/squeeze.rs": "6b0707adb398e57b09d98f76a1dc455dd77bfff7493b3b2d7b76a3eb7aaed74c",
+    "tests/gpu.sh": "8e86de81701a3ebd417338b1541019e7bf1f14348e43618ca3fdfa2c50bb8576",
+    "tests/plants/q-h-tiny.patch": "4ac5286867cd463f3cc5d7941bf70ea0f7bdaa7919d14268cf533d8fb2edb62a"
+   }
+  },
+  "fit": {
+   "task": "M1-TR1b, carried by M1-D17",
+   "ts": "2026-12-24T14:38:19-05:00",
+   "box": "laserax-ai",
+   "fingerprint": "92fca4deba724849fbd74746978552be10ae486e4a4b680aaf5b2d29fb26e85a",
+   "suite": "cd18f4fe44707246",
+   "entry": {
+    "desc": "G-FIT, every life fits the world (contract §5.2, as §0.5 [M0-T99a] words it; M0-T99b; ⏱, R12): crates/sr-engine/tests/gpu/fit.rs — `bash tests/gpu.sh fit physics`, three cases (expected 3, one life each: Sun-like, Massive, Giant), the preset at calibration's mass (`Scene::preset_mass`, the calibration refused when stale, G-CAL; its physics_hash printed) run through `run_scene_captured` to `--until ending` on the physics adapter with a checkpoint every 100 steps (the Sun-like every 1,000; a checkpoint moves nothing the life computes, M0-D77), each checkpoint's dump read: φ the §1.4.2 kernel's solve over Σ by the CPU reference with the sinks' softened pull, ε_th the equation of state's own from the dump's energy, momentum and mass fractions (exact — lives.md bracketed it), a cell bound when ½|u|² + ε_th + φ < 0, its distance its centre's to the nearest world edge. Each case grades its graders on hand-made values first (a bound dense clump 5.5 cells from each edge refused, the same clump hot, fast, under the floor or 16.5 cells out accepted, a sink's pull counted, a NaN Σ and a short plane refused). Pass: at every checkpoint no bound gas at Σ ≥ 1e-2 within 16 cells of an edge (§0.5 [M0-T99a]'s floor; a fainter bound halo allowed), the life ends (exit 0), at least 10 checkpoints; each life prints its closest bound gas at Σ ≥ 1e-4, 1e-3, 1e-2, 1e-1 beside M0-T99a's table. Fail: NO-GO — G-FIT is UNVERIFIED (§5.5, a tuning target): a red is a D or a question to the lead, never a looser number. The first violation cuts the life at once (the readings so far kept); `SR_FIT_NO_CUT=1` reads a red life to its end (every reading still graded; for a D). Measured on the RTX 5090, 2026-11-20 (M0-T99b): Massive GO (23,170 steps, 222 s, closest bound gas at Σ ≥ 1e-2 17.5 cells at step 13,809, t 131.2: a margin of 1.5 cells); Giant RED (cut at step 2,913, t 20.5, 15.5 cells; read on, 76 of 167 checkpoints break it, steps 2,913–12,002 = t 20.5–77.6, bound gas up to Σ 0.033 on the edge, 0.5 cells, along the world's centre column — M0-D202); the Sun-like case NOT RUN (≈ 180,000 steps, over 10 minutes: the lead's run, `timeout_s` 54,000). Plant preset-wide (§5.2 [M0-D225]: the preset dropped at the 600 × 400 world's centre (300, 200) — scene.rs `Scene::preset_mass`: 200 cells from the top edge, the Giant case cut at step 3,601 in 65 s, 14.5 cells, RTX 5090; radii × 3 was blind on 800 × 800, M0-V15 F5). Paths: its own test, `tests/gpu.sh` and the plant — not crates/** (R12). [M1-TR1b] The plant's arm runs its own `cmd`: the Giant's life alone (`… fit physics the_giant_life`).",
+    "cmd": "bash tests/gpu.sh fit physics",
+    "parse": "regex",
+    "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
+    "expected": 3,
+    "timeout_s": 54000,
+    "arms_at_once": 4,
+    "paths": [
+     "crates/sr-engine/tests/gpu/fit.rs",
+     "tests/gpu.sh",
+     "tests/plants/preset-wide.patch"
+    ],
+    "plants": [
+     {
+      "id": "preset-wide",
+      "patch": "tests/plants/preset-wide.patch",
+      "cmd": "bash tests/gpu.sh fit physics the_giant_life",
+      "expected": 1
+     }
+    ]
+   },
+   "members": {
+    "crates/sr-engine/src/scene.rs": "5ae2de3747648dc9b700b3bd500ea161e9a9714bdec7201dc0c4b0af6f782426",
+    "crates/sr-engine/tests/gpu/fit.rs": "49c2c894710c6de38fe0d657d666b4e54e638bcd9710b48c5d77086d315989d1",
+    "tests/gpu.sh": "8e86de81701a3ebd417338b1541019e7bf1f14348e43618ca3fdfa2c50bb8576",
+    "tests/plants/preset-wide.patch": "7f50d1c8b8dbc836c3a66dfc399c1ba12cf1e3ca830489a94ba9dad117b343bb"
+   }
+  },
+  "face_work": {
+   "task": "M1-D19",
+   "ts": "2026-12-24T16:20:42-05:00",
+   "box": "laserax-ai",
+   "fingerprint": "4063863084b862a760d932e1a008ad9a656a08419bf5b4b27347cf8809a8467e",
+   "suite": "f7adeedbfc0e4d66",
+   "entry": {
+    "desc": "§1.4.2's face work on the twin, no GPU (contract §1.4.2, §0.5 [M0-D68], [M0-D286]; M0-D286): `face_work` on a face that lifts mass up φ at rest (a cost no relative motion pays) — the cold dense cell, no heat above its floor, pays none of it and the hot cell all of it; the cost shared 3 : 1 by heats 30 and 10; by Σ when neither cell has heat; a gain shared by Σ whatever the heat (1e-15 / 1e-12). The shader's heat share mirrors the twin's (hydro.wgsl `heat_at`, `face_work`); no GPU case discriminates it yet (held_core's gpu_disk_m900_agrees_with_the_twin_at_step_200 passes with the shader alone back on Σ: E L1 1.3e-5, band 1e-3 — M0-D286, reports/face_work_share.md). face-work-mass-share puts the twin's cost back on Σ. [M0-D287] On a face beside a held core (either free cell has a held face-neighbour) the face flux there, when the face converges (u_L > u_R), is HLL's (its diffusive mass flux across a density step closing at ±0.1), HLLC's opening and away from the core (1e-14, bit for bit). near-hll-off turns the HLL branch off. [M0-D296] Beside a held core a cost's rest is shared by Σ, each cell paying at most its heat plus its own claim ½Δt·p·Δφ > 0 on the face, the overflow to the other, what neither can pay by Σ (§0.5 [M0-D296]): M0-D292's measured wedged face (the cold iron cell at rest between two held cells, A 0, beside an infalling neighbour, A 2.956e4; extra −8,339) — the wedged cell pays back its own claim alone, its energy moving by its kinetic part (1e-9; by Σ, [M0-D287], 0.77 of the rest), summed the mass flux's work; LIFT's cost 0.06 under heats (1, 1) by Σ, (0.01, 1) the dense cell its heat and the thin cell the rest, (0.01, 0.005) each its heat and the rest by Σ, (0, 0) by Σ — summed exactly the cost (1e-15). near-share-heat (the heat share beside the core wherever there is heat, D286's, on the twin and in hydro.wgsl — held_core's disk_m900 grades the GPU's) and near-share-mass (the Σ share uncapped, D287's, twin and hydro.wgsl) each turn it red",
+    "cmd": "bash tests/cpu.sh sr-physics reference::hydro",
+    "parse": "regex",
+    "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
+    "expected": 6,
+    "timeout_s": 900,
+    "arms_at_once": 8,
+    "paths": [
+     "crates/sr-physics/src/reference/**",
+     "crates/sr-physics/src/lib.rs",
+     "crates/sr-physics/Cargo.toml",
+     "Cargo.toml",
+     "Cargo.lock",
+     "rust-toolchain.toml",
+     ".cargo/**",
+     "tests/cargo.sh",
+     "tests/cpu.sh",
+     "tests/plants/face-work-mass-share.patch",
+     "tests/plants/near-hll-off.patch",
+     "tests/plants/near-share-heat.patch",
+     "tests/plants/near-share-mass.patch"
+    ],
+    "plants": [
+     {
+      "id": "face-work-mass-share",
+      "patch": "tests/plants/face-work-mass-share.patch"
+     },
+     {
+      "id": "near-hll-off",
+      "patch": "tests/plants/near-hll-off.patch"
+     },
+     {
+      "id": "near-share-heat",
+      "patch": "tests/plants/near-share-heat.patch"
+     },
+     {
+      "id": "near-share-mass",
+      "patch": "tests/plants/near-share-mass.patch"
+     }
+    ]
+   },
+   "members": {
+    ".cargo/config.toml": "c11b746f5babec4e918b71e25ea349164cbef5047fbf9dcc52abdf6b8917181f",
+    "Cargo.lock": "f6a3bd6cd18c7e39cd7ee0e5801210e94ed86da086bd97ed59633d2330e2b573",
+    "Cargo.toml": "0681300c1037daae89ea53e00df0fa2312f7728e9bda9d210519f5b80bdf5947",
+    "crates/sr-engine/shaders/hydro.wgsl": "602fc5a491ee6090494fc58c026fd0f297002893e1eadc6cb87157e04a232053",
+    "crates/sr-physics/Cargo.toml": "d4d0d801b2d796fb2b2b2fb1809e6de32caf47eaf9fda6d1aaa53cfcda204a05",
+    "crates/sr-physics/src/lib.rs": "3b7f9509f0da750082adce7034e1756ebc4aadd716929f6cd54536c3f5eec329",
+    "crates/sr-physics/src/reference/fft.rs": "23e3b023d48941eea388d5a917f5ef890f07fec10e822b5a396bb062bdf6e6f8",
+    "crates/sr-physics/src/reference/floors.rs": "a35b723802a817834daa31479c9082b022e801878aeae2a78802614500edbb44",
+    "crates/sr-physics/src/reference/grav.rs": "730564d778d0291303ad42e78ee0f5cb4ceace47d96ad1edf680276d8a7ddb81",
+    "crates/sr-physics/src/reference/heat.rs": "2098797c12027f02ac895624d2cd9fa4d62f00f9bc6bafcc969e9ad773da3aff",
+    "crates/sr-physics/src/reference/hydro.rs": "7b80a1d24942ba3e3ae08d317e0248be6d139857363ad29d2b59bd15c4be3370",
+    "crates/sr-physics/src/reference/mod.rs": "0bcb5cdeb902fd6048adbeddb7dbb2e73a136befc8bee27646231489e3ae0f28",
+    "crates/sr-physics/src/reference/nuheat.rs": "37e7da9b89417dd6cde9fe4cfe8d87da831f2e35700f898dfa247666683c5cce",
+    "crates/sr-physics/src/reference/react.rs": "49c896eef1df5c084aa518fee9b06186cd33b5cd7106b879bae5ce26c4da4b31",
+    "crates/sr-physics/src/reference/riemann.rs": "0da8ef307d39a8eface1ee0eed02cb13557dfaa1e74b39ec6530b4c62dc6a73e",
+    "crates/sr-physics/src/reference/sheet.rs": "a0e5cf02ad922bcb2842c6dfa9d6ee49eebc3f30e1692b92bfdc0722b6072c28",
+    "crates/sr-physics/src/reference/sinks.rs": "3d01b43fe13d80e5d2eb8e64201e7a3841ba8a45c4e74de759745c1a6bcf83b6",
+    "rust-toolchain.toml": "8af593165d09602222b3870105bb5b457fda1033e0123b99523e487d3d7fba30",
+    "tests/cargo.sh": "80a46110af998ba4bab7d0906e33ba1280e68787e49beaec8efe2861e11525ba",
+    "tests/cpu.sh": "f8f5feaff7ebd366310ad9ac1ed875636dac61692a731d46c1b39f27e617cc1e",
+    "tests/plants/face-work-mass-share.patch": "294a646bd4ed57618fa2c150b052651dc307bdcbfc65e728e9647bc9af884291",
+    "tests/plants/near-hll-off.patch": "a9e7339f8d83a38ed448d56e7ba8cf718b4509871483bc131a2b6b7d1f9ffa7c",
+    "tests/plants/near-share-heat.patch": "b2a6a6859a6b1f9a139e078f72e20b0994f5a47daebbd4b9ef75742a071c6fad",
+    "tests/plants/near-share-mass.patch": "33a7326658df324d5f09b6dfe33ed7e6b861a264fbea6514241d70fab0a1ee3a"
+   }
+  },
+  "time_control": {
+   "task": "M0-D295, carried by M1-D16",
+   "ts": "2026-12-21T13:59:05-05:00",
+   "box": "laserax-ai",
+   "fingerprint": "ebfc19c946f62f5b5e4cff1577be1d45b429f1abdbec69044c9580bfbef46799",
+   "suite": "e1b050cb80a39c3a",
+   "entry": {
+    "desc": "time control, no GPU (contract §1.8, §3.2, §4.3, §4.12): the ladder below TOP / 1.5 then Max [M0-TJ2], the game at ×1 running, select/faster/slower at the ends, N = min(N_max, ⌈owed/Δt_est⌉) with owed booked from read-back frames and bounded to [−Δt_est, one frame], N_max from the 16-frame c_step average and R_reserve, the cap readout at 30 of the last 60 frames, 10,000 capped frames then ×0.1 with no backlog, Max planning N_max at 30 frames from its first frame and owing nothing over 10,000 frames, its readout always the running speed, the slow-down from Max landing on ×1 or ×0.1, pause and one step per press, the slow-down only ever slower with no auto-return, the latch's stopped steps never owed, the empty world's Δt survived, speed text at two significant digits, the latch's iron cuts booked once per star by the objects absorbing into N_Fe, else the sink holders, else no object — which slows only as the world's first cut (`IronCuts`, §0.5 [M0-D265], [M0-D295]; plant slowdown-unclaimed-after-star) (M0-T24)",
+    "cmd": "bash tests/cpu.sh sr-physics time",
+    "parse": "regex",
+    "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
+    "expected": 27,
+    "timeout_s": 900,
+    "arms_at_once": 8,
+    "paths": [
+     "crates/sr-physics/src/time.rs",
+     "crates/sr-physics/src/lib.rs",
+     "crates/sr-physics/Cargo.toml",
+     "Cargo.toml",
+     "Cargo.lock",
+     "rust-toolchain.toml",
+     ".cargo/**",
+     "tests/cargo.sh",
+     "tests/cpu.sh",
+     "tests/plants/slowdown-*.patch",
+     "tests/plants/time-max-*.patch"
+    ],
+    "plants": [
+     {
+      "id": "slowdown-auto-return",
+      "patch": "tests/plants/slowdown-auto-return.patch"
+     },
+     {
+      "id": "slowdown-supernova-no-takeover",
+      "patch": "tests/plants/slowdown-supernova-no-takeover.patch"
+     },
+     {
+      "id": "time-max-paced",
+      "patch": "tests/plants/time-max-paced.patch"
+     },
+     {
+      "id": "slowdown-unclaimed-after-star",
+      "patch": "tests/plants/slowdown-unclaimed-after-star.patch"
+     }
+    ]
+   },
+   "members": {
+    ".cargo/config.toml": "c11b746f5babec4e918b71e25ea349164cbef5047fbf9dcc52abdf6b8917181f",
+    "Cargo.lock": "f6a3bd6cd18c7e39cd7ee0e5801210e94ed86da086bd97ed59633d2330e2b573",
+    "Cargo.toml": "0681300c1037daae89ea53e00df0fa2312f7728e9bda9d210519f5b80bdf5947",
+    "crates/sr-physics/Cargo.toml": "d4d0d801b2d796fb2b2b2fb1809e6de32caf47eaf9fda6d1aaa53cfcda204a05",
+    "crates/sr-physics/src/lib.rs": "3b7f9509f0da750082adce7034e1756ebc4aadd716929f6cd54536c3f5eec329",
+    "crates/sr-physics/src/time.rs": "2e521764142cd6e1892cd3450aac5c313eacab54ade5acf170605f2eb6093ec6",
+    "rust-toolchain.toml": "8af593165d09602222b3870105bb5b457fda1033e0123b99523e487d3d7fba30",
+    "tests/cargo.sh": "80a46110af998ba4bab7d0906e33ba1280e68787e49beaec8efe2861e11525ba",
+    "tests/cpu.sh": "f8f5feaff7ebd366310ad9ac1ed875636dac61692a731d46c1b39f27e617cc1e",
+    "tests/plants/slowdown-auto-return.patch": "99ee387c65ea4d4ae3f21c4a83afea97ea366b262cd2eee944390921c59dc3a9",
+    "tests/plants/slowdown-supernova-no-takeover.patch": "761907e2e760936ae0433d46c8aa9659ad7ee5819dc30e57382ebdcddd14596b",
+    "tests/plants/slowdown-unclaimed-after-star.patch": "ac26e0aa8099d863458813d000b7a47bcf8278aa29bb0356a493652ef02e70b0",
+    "tests/plants/time-max-paced.patch": "bd44e08029a694f26033c58ef94c8baae7259b518709738a5230ad8cad707a5d"
+   }
+  },
+  "formats": {
+   "task": "M1-T3, carried by M1-D16",
+   "ts": "2026-12-22T16:34:46-05:00",
+   "box": "laserax-ai",
+   "fingerprint": "71e9b41c57c21e7b452aebc9e3b0a58bd84de41f006061a714d6a3dd40bdca24",
+   "suite": "5dbb74ee6d9bbf80",
+   "entry": {
+    "desc": "number formats (contract §4.12, M0-T75): crates/sr-app/src/format.rs — mass (3 significant digits, units.suns), temperature (grouping below 10^6 K, then million, then billion), age and rate (the largest unit whose value is >= 1, 365.25 days a year), speeds (rungs as written, the actual at 2 significant digits, Max as time.rung_max), inspector numbers (3 significant digits, scientific below 0.001 and from 100,000), mix percentages, integers for fps and steps, each through the string table's templates; every example §4.12 gives byte-identical and each boundary judged after rounding (999,999 K is 1.00 million K). The bin's own unit tests, `format::` (sr-app is bin-only, so cpu.sh's --bin mode). Plant format-grouping (no thousands separator). [M0-D257] A reading (the star's surface and core, the inspector) above T_Si's 3.3e9 K is units.kelvin_over, «over 3.3 billion K»; at the cap and under it the temperature; a setting never capped. Plant reading-uncapped: the cap removed. [M0-D264] The legend's cursor label is the inspector's capped reading (plant format-legend-uncapped: back on the uncapped temperature); steps per frame that read 1 take status.line_one_step, «1 step per frame» (plant format-steps-plural: never the singular); hours and minutes sit between days and seconds, «7.20 hours» (plant format-age-no-hours: the two rows removed). [M0-D272] A mass under 0.001 Suns, judged after rounding, reads units.suns_under, «under 0.001 Suns» — walk 3's 1.61e-18, the Star panel's line with its share and the inspector's hole; 0.0009996 Suns is «0.00100 Suns» (plant format-mass-no-floor: the floor removed).",
+    "cmd": "bash tests/cpu.sh sr-app --bin format",
+    "parse": "regex",
+    "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
+    "expected": 23,
+    "timeout_s": 900,
+    "arms_at_once": 8,
+    "paths": [
+     "crates/sr-app/src/format.rs",
+     "crates/sr-app/src/strings.rs",
+     "crates/sr-app/src/main.rs",
+     "Cargo.toml",
+     "Cargo.lock",
+     "rust-toolchain.toml",
+     ".cargo/**",
+     "tests/cargo.sh",
+     "tests/cpu.sh",
+     "tests/plants/format-*.patch",
+     "tests/plants/reading-uncapped.patch"
+    ],
+    "plants": [
+     {
+      "id": "format-grouping",
+      "patch": "tests/plants/format-grouping.patch"
+     },
+     {
+      "id": "reading-uncapped",
+      "patch": "tests/plants/reading-uncapped.patch"
+     },
+     {
+      "id": "format-legend-uncapped",
+      "patch": "tests/plants/format-legend-uncapped.patch"
+     },
+     {
+      "id": "format-steps-plural",
+      "patch": "tests/plants/format-steps-plural.patch"
+     },
+     {
+      "id": "format-age-no-hours",
+      "patch": "tests/plants/format-age-no-hours.patch"
+     },
+     {
+      "id": "format-mass-no-floor",
+      "patch": "tests/plants/format-mass-no-floor.patch"
+     }
+    ]
+   },
+   "members": {
+    ".cargo/config.toml": "c11b746f5babec4e918b71e25ea349164cbef5047fbf9dcc52abdf6b8917181f",
+    "Cargo.lock": "f6a3bd6cd18c7e39cd7ee0e5801210e94ed86da086bd97ed59633d2330e2b573",
+    "Cargo.toml": "0681300c1037daae89ea53e00df0fa2312f7728e9bda9d210519f5b80bdf5947",
+    "crates/sr-app/src/format.rs": "2290bb50da7138691c8fd4d8e312a9ba0458e95b9b30a7b83a37e1fae89989fe",
+    "crates/sr-app/src/main.rs": "3d48073f8a29f67ef2b7d4ae344f468ab63bbe1524bbf37eed9fdc88f6489633",
+    "crates/sr-app/src/strings.rs": "27f97b1bdbb40295e1a2dda0fa7012988f07444839330d352bd8fd8fb66ae04c",
+    "rust-toolchain.toml": "8af593165d09602222b3870105bb5b457fda1033e0123b99523e487d3d7fba30",
+    "tests/cargo.sh": "80a46110af998ba4bab7d0906e33ba1280e68787e49beaec8efe2861e11525ba",
+    "tests/cpu.sh": "f8f5feaff7ebd366310ad9ac1ed875636dac61692a731d46c1b39f27e617cc1e",
+    "tests/plants/format-age-no-hours.patch": "ce86d2ad116023458fb0f101881d9f52395531feae4a72f8fd027f3a33c4880b",
+    "tests/plants/format-grouping.patch": "0a326f3930cceae34f06f69f0a85257f789c0ffabecfcfbc3338413cb97bc155",
+    "tests/plants/format-legend-uncapped.patch": "68013b801bbf3b07afc3e45f0a4445b25c4e9493db36009611e7c068c134847d",
+    "tests/plants/format-mass-no-floor.patch": "d4c634b9e99581e48e26479fc91f061107d2d49d2524c9ff2a52f0e44cf5f65c",
+    "tests/plants/format-steps-plural.patch": "85265f11adcd1c49aef16959909bae022a6d9337376e4ccd5d607fd1ba6604d4",
+    "tests/plants/reading-uncapped.patch": "efb8a4ce1268d197dda6a09b6afb24dfe4d69c5b14361ced79ad566e21a2c5ee"
+   }
+  },
+  "blackbody": {
+   "task": "M0-D290, carried by M1-D16",
+   "ts": "2026-12-21T10:46:37-05:00",
+   "box": "laserax-ai",
+   "fingerprint": "f4fe93a89c09983ea55d45c2448ceca67927ad4de1f163acbeac86dd591c1231",
+   "suite": "2a6fd3870655e9e5",
+   "entry": {
+    "desc": "the blackbody table (contract §1.11, M0-T79), no GPU: crates/sr-engine/src/render.rs — 512 entries over log T from 1,000 K to 40,000 K, Planck's B_λ over 380–780 nm in 5 nm steps against Wyman's multi-lobe fit, the IEC 61966-2-1 matrix, clamped ≥ 0, normalised to the largest channel, sRGB-encoded; c₂ from the exact SI constants, the blue-to-red ratio rising with T, 6,500 K near white, 1,000 K red-dominant, 40,000 K blue-dominant, the fit against the CIE 1931 values at 440, 555 and 600 nm (5 %, tails 0.005 absolute), the lookup's end colours. blackbody-matrix-transpose uses the matrix's columns for its rows [M0-T126] the dimming D (§1.11 [M0-R12]): every table entry 1 at S ≤ 3,000 K; monotone in T, 1 at the top and under 0.5 at 3,000 K for S = 10⁵, 10⁷, 10⁹ K, 1 at T = S; the lookup following the table, clamped, and within 2 × 10⁻³ of the exact formula between entries [M0-D290] the light ring's curve `ring_at`: none before the event and from RING_SECONDS on; radius 0 and the full peak at the event, past 120 cells (the Giant's disc) by its end; radius rising, width widening and peak not rising over 100 ages; the full peak still at half its time.",
+    "cmd": "bash tests/cpu.sh sr-engine render",
+    "parse": "regex",
+    "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
+    "expected": 12,
+    "timeout_s": 900,
+    "arms_at_once": 8,
+    "paths": [
+     "crates/sr-engine/src/render.rs",
+     "crates/sr-engine/src/lib.rs",
+     "crates/sr-engine/Cargo.toml",
+     "Cargo.toml",
+     "Cargo.lock",
+     "rust-toolchain.toml",
+     ".cargo/**",
+     "tests/cargo.sh",
+     "tests/cpu.sh",
+     "tests/plants/blackbody-*.patch"
+    ],
+    "plants": [
+     {
+      "id": "blackbody-matrix-transpose",
+      "patch": "tests/plants/blackbody-matrix-transpose.patch"
+     }
+    ]
+   },
+   "members": {
+    ".cargo/config.toml": "c11b746f5babec4e918b71e25ea349164cbef5047fbf9dcc52abdf6b8917181f",
+    "Cargo.lock": "f6a3bd6cd18c7e39cd7ee0e5801210e94ed86da086bd97ed59633d2330e2b573",
+    "Cargo.toml": "0681300c1037daae89ea53e00df0fa2312f7728e9bda9d210519f5b80bdf5947",
+    "crates/sr-engine/Cargo.toml": "b9bd95528626bb2e6a0ed6dd0cca4b20f63103b6183825d5ad8f05e404f2e556",
+    "crates/sr-engine/src/lib.rs": "ec060a7b0db214ed8184d381e0620965f8c39a31dee77ac7b924a592439e5876",
+    "crates/sr-engine/src/render.rs": "3fe8651090f3a5cae809d7c42e00b3652e2923c27f8ab5a49524c7f70ab85d65",
+    "rust-toolchain.toml": "8af593165d09602222b3870105bb5b457fda1033e0123b99523e487d3d7fba30",
+    "tests/cargo.sh": "80a46110af998ba4bab7d0906e33ba1280e68787e49beaec8efe2861e11525ba",
+    "tests/cpu.sh": "f8f5feaff7ebd366310ad9ac1ed875636dac61692a731d46c1b39f27e617cc1e",
+    "tests/plants/blackbody-matrix-transpose.patch": "7a831ed874c1aff202f3eacfd9002a680b149efd8adb1d61b495295d76cc3f8a"
+   }
+  },
+  "calibrate_bisect": {
+   "task": "M1-D20, carried by M1-D17",
+   "ts": "2026-12-24T16:33:15-05:00",
+   "box": "laserax-ai",
+   "fingerprint": "e19d2a0fb88afdd6b79f815babb9c2bfc46d7c8510727aaeac7d6169549c7c42",
+   "suite": "457efd444d34f301",
+   "entry": {
+    "desc": "`calibrate` items 3–4, the bisection driver and the items' sides (contract §2.11 items 3–4, §3.3, §6.4; M0-T68; M0-D60; M0-D72), no GPU and no life run but the last case — every other run a stub: `calibrate::bisect` on a stubbed outcome closes on a known threshold from five masses inside a 100–20,000 bracket within BISECT_TOLERANCE (2 %: bracket width ≤ 2 %, value within 1 %, the threshold inside the final bracket, BISECT_TOLERANCE itself 0.02), asks the bracket's low then high end first, stays inside the bracket and spends exactly 2 + ⌈log₂(ln(200)/ln 1.02)⌉ runs (a bracket already within 2 % spends 2); a bracket whose ends agree (both Heavy, both Light) or run the wrong way round is refused after two runs naming `--bracket`, a bad bracket or tolerance is exit 4 with no run; a failing run stops the bisection with its own error (exit 6) and no run after it; each item's side of a life (`side_ign`: ignition over, failed_star under · `side_up`: core collapse over, white_dwarf under · `side_bh`: black_hole over, neutron_star under, anything else refused); `measure` over a stub physics finds m_ign, m_up and m_bh within 1 % and logs one `SR-CALIBRATE run` line per run with mass, side, ending, steps and wall time, an unplaced run logged with side=none and refused; `--bracket` outside one bisected item, an inverted or malformed bracket, `--max-steps 0`, a bad name in a `--only` list and a not-yet-built item are exit 4 before any GPU is touched. Plant bisect-tolerance: BISECT_TOLERANCE 0.02 → 0.2 (the driver stops at 20 %). M0-D60, two short real lives on the test adapter (the nominal cloud and 1.02 × it, ignition ends each; m_ign's bracket refused after two runs): each run line closes on `record=<dir>` under build/calibrate_runs/, where summary.json (with its ignition event) and events.jsonl stay and no dumps/ does, the two folders differ, `SR-CALIBRATE progress item= mass= step= sim_time= stage=` lines come every 50 steps before the first run line, and a third life cut at --max-steps 64 is exit 6 whose error names its kept record. Plant calibrate-record-removed: the run's whole folder removed after it is read. M0-D72, `--resume DIR` on the same short lives: resumed whole, both run lines say `replayed`, equal the unbroken ones, no progress line and the same exit 6; cut during the second life (its record gone, or half-written) the first is replayed and only the second run, in the same folder; a record of another mass (at run 1 or run 2), another adapter or another item, and a folder that is not one, are exit 4 before any life runs; items 1–2 ignore the flag. M0-D74, the failed life's `progress.json` (a finished life's goes): its item, stage and step are the terminal's last `SR-CALIBRATE progress` line's, its `heat_unconverged` count that line's, the trail of stages ends on the stage now, `started` is UTC and no `.tmp` is left, and the life's `SR-WARN heat unconverged` lines are counted into the line, never printed. Plant calibrate-resume-any-mass: a record replayed whatever its mass. And `headless::capturing(true, …)`: a life's `SR-WARN heat unconverged` lines are counted into `unconverged_steps()` and neither printed nor kept while every other line is, a run that does not count says them all. Plants calibrate-progress-wrong-stage: progress.json written with a stage the terminal did not say; calibrate-heat-warnings-printed: the lines counted and printed too. M0-D75: m_up_sb's lives stop once their side is known — `Threshold::until` is `CollapseOrEnding` for m_up_sb, `IgnitionOrEnding` for m_ign_sb and `Ending` for m_bh_sb, the condition reads `collapse|ending` and `--until` does not parse it, and `Watch::holds` is true on a `core_collapse` event and false on `ignition`, `supernova` and `sink_formed` — and, since §0.5 [M0-D95], on an `ending` event alone (the life's ending is the heaviest object's; a watch that saw no frame has none); the records `--resume` reads back side as they should whichever condition stopped them (a record of the binary before M0-D75, run to its ending, heavy; one cut at the core collapse with no `ending` event heavy; one showing a neutron star or a black hole without the event heavy; a white dwarf's ending light; a collapse-less, ending-less record refused); `--progress-every N` gives a life a progress line each frame of 16 steps at N = 16 (the default 10,000 shows none in a short life), progress.json carries `progress_every`, items 1–2 ignore it, and 0, a negative, a fraction, a word or no value is exit 4 before any GPU; one real life seeded with a black hole (the observe scope's sink cloud) stops under `CollapseOrEnding` the frame it shows `black_hole` — `until.met`, no `ending` — where `Ending` runs on to the ending. Plants calibrate-up-until-ending: m_up_sb's until left `Ending`; calibrate-progress-every-ignored: `--progress-every` parsed and not passed to the lives. M0-D77, `--checkpoint-every M` (the save interval, apart from `--progress-every N`) and `--resume` continuing a cut life, two real short lives (the nominal cloud and 1.02 × it): the unbroken invocation leaves no checkpoint; the same cut at `--max-steps 130` with progress every 16 and a checkpoint every 48 keeps one whole pair `checkpoint/s_97.bin` + `.observers.json` (saves at the first frame boundary past each multiple: 49, 97), progress lines at 17, 33 … 129 and a progress.json with `checkpoint_step` 97; `--resume` continues the first life from it — `SR-CALIBRATE continue … from step 97`, the run line says `continued from step 97`, no progress line at or before it, the run lines equal the unbroken ones' and the life's summary.json but for `wall_s` and its events.jsonl byte for byte the unbroken life's, no checkpoint or progress.json left — and runs the second fresh; a continued life cut again says `continued_from_step` 97 and its new `checkpoint_step` and carries the cut run's stage trail; a checkpoint of another mass, of another physics_hash or adapter, a snapshot of another step beside its dump, a torn dump and a dump with no snapshot are not used (`SR-WARN checkpoint not used (…)`, the life runs from step 0), a torn newer pair leaves the older whole one; `--checkpoint-every` 0, a negative, a fraction, a word or no value is exit 4 before any GPU; and a continued life whose restored state already met its `until` (the nominal cloud's ignition) ends at once, `until.met`, at the step it began. Plants calibrate-checkpoint-without-observers: the checkpoint loaded without `--continue` (the observers start over); calibrate-checkpoint-on-the-tick: the checkpoint written on the progress tick (the two flags tied); calibrate-checkpoint-step-unchecked: the pair's step check removed (a snapshot of another step used); continue-until-unchecked: a continued life's restored `until` not read. M0-D80, a life's frames under a progress hook: the trigger reads the state alone (`one_step_next`: a step at P5's ceiling in the frame just run, or the heaviest object's raw stage core_collapse; never wall time); a 16 × 16 iron block at Σ 400 and T 3,000 (gravity on, nothing moving, 64 × 64) runs one step a frame from step 2 through its core collapse, one tick a step, the stretch's last tick the collapse over (27 one-step frames, steps 2–28, the gate shut; hot enough to stay over the hold's band, where M0-D281's cap leaves the last step to rounding, M1-D20), then frames of 16 ticking only on the 64-step grid, the collapse steps 0.6–3 s each before M0-D87, ~all in P6; timeout_s 2,700 since M0-D80 (the red-arm's arms share one build target and queue on it, the wait inside each arm's timeout: 7 of 12 arms timed out at 900 s on laserax-ai, 2026-10-22); the same life cut at 30 with a checkpoint every 20 (its ticks and events through 30 the unbroken life's, one_step true in the snapshot) and continued from s_20, the unbroken life's ticks after 20, summary.json but wall_s and events.jsonl; and the m_ign life's progress lines end ` | raw=`, each followed by six rows (frame, star, core, centre, light, world; four named numbers, ≤ 80 columns), progress.json the same keys; calibrate::paint keeps the text once its colour codes are stripped and colours the hard physics. Plant calibrate-one-step-never: one_step_next always false (one-step frames never engage). M0-D95, a life's ending is its heaviest object's (§0.5 [M0-D95]), read back by `--resume`: m_bh_sb's heavy record whose fragment (1,700) ended neutron_star before the star (30,000) ended black_hole sides heavy, `ending=black_hole`; the same record stopped on the fragment's ending alone (the binary before M0-D95) is on no side, exit 6 — never light. [M0-D205] `--resume` replays a finished life only on the default world: a record of 600 × 400 or naming none, first or later life, is exit 4 before any life runs naming both worlds, the default's replays (records by hand, no GPU).",
+    "cmd": "bash tests/gpu.sh calibrate_bisect physics",
+    "parse": "regex",
+    "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
+    "expected": 20,
+    "timeout_s": 2700,
+    "arms_at_once": 4,
+    "paths": [
+     "crates/sr-engine/**",
+     "crates/sr-physics/**",
+     "assets/**",
+     "scenes/**",
+     "tests/gpu.sh",
+     "Cargo.toml",
+     "Cargo.lock",
+     "rust-toolchain.toml",
+     ".cargo/**",
+     "tests/cargo.sh",
+     "tests/plants/bisect-tolerance.patch",
+     "tests/plants/calibrate-record-removed.patch",
+     "tests/plants/calibrate-resume-any-mass.patch",
+     "tests/plants/calibrate-progress-wrong-stage.patch",
+     "tests/plants/calibrate-heat-warnings-printed.patch",
+     "tests/plants/calibrate-up-until-ending.patch",
+     "tests/plants/calibrate-progress-every-ignored.patch",
+     "tests/plants/calibrate-checkpoint-without-observers.patch",
+     "tests/plants/calibrate-checkpoint-on-the-tick.patch",
+     "tests/plants/calibrate-checkpoint-step-unchecked.patch",
+     "tests/plants/continue-until-unchecked.patch",
+     "tests/plants/calibrate-one-step-never.patch"
+    ],
+    "plants": [
+     {
+      "id": "bisect-tolerance",
+      "patch": "tests/plants/bisect-tolerance.patch"
+     },
+     {
+      "id": "calibrate-record-removed",
+      "patch": "tests/plants/calibrate-record-removed.patch"
+     },
+     {
+      "id": "calibrate-resume-any-mass",
+      "patch": "tests/plants/calibrate-resume-any-mass.patch"
+     },
+     {
+      "id": "calibrate-progress-wrong-stage",
+      "patch": "tests/plants/calibrate-progress-wrong-stage.patch"
+     },
+     {
+      "id": "calibrate-heat-warnings-printed",
+      "patch": "tests/plants/calibrate-heat-warnings-printed.patch"
+     },
+     {
+      "id": "calibrate-up-until-ending",
+      "patch": "tests/plants/calibrate-up-until-ending.patch"
+     },
+     {
+      "id": "calibrate-progress-every-ignored",
+      "patch": "tests/plants/calibrate-progress-every-ignored.patch"
+     },
+     {
+      "id": "calibrate-checkpoint-without-observers",
+      "patch": "tests/plants/calibrate-checkpoint-without-observers.patch"
+     },
+     {
+      "id": "calibrate-checkpoint-on-the-tick",
+      "patch": "tests/plants/calibrate-checkpoint-on-the-tick.patch"
+     },
+     {
+      "id": "calibrate-checkpoint-step-unchecked",
+      "patch": "tests/plants/calibrate-checkpoint-step-unchecked.patch"
+     },
+     {
+      "id": "continue-until-unchecked",
+      "patch": "tests/plants/continue-until-unchecked.patch"
+     },
+     {
+      "id": "calibrate-one-step-never",
+      "patch": "tests/plants/calibrate-one-step-never.patch"
+     }
+    ]
+   },
+   "members": {
+    ".cargo/config.toml": "c11b746f5babec4e918b71e25ea349164cbef5047fbf9dcc52abdf6b8917181f",
+    "Cargo.lock": "f6a3bd6cd18c7e39cd7ee0e5801210e94ed86da086bd97ed59633d2330e2b573",
+    "Cargo.toml": "0681300c1037daae89ea53e00df0fa2312f7728e9bda9d210519f5b80bdf5947",
+    "assets/calibration.json": "fb937e7e5b87fa41f45bf63098faee1092b94ac75b3abab0421a9da48aa91c95",
+    "assets/elements.json": "a495b6fc4fb0aea4b99fdb3c269cf552fc926ceb7b20ea41b7ae882e935f9fae",
+    "assets/physics.json": "cc2685135a28ce6a88d22567ed7940e0bb977193afdf0550b1f533b00f458742",
+    "assets/reactions.json": "24acf4aa6773903ea432cf1e25dde9ffbb1ad7ac9a7f514b901ee727408e3500",
+    "crates/sr-engine/Cargo.toml": "b9bd95528626bb2e6a0ed6dd0cca4b20f63103b6183825d5ad8f05e404f2e556",
+    "crates/sr-engine/shaders/edit.wgsl": "cc881087fba403fa194df3b90292a4ab9e47773040c454424a7d2e2ae752336d",
+    "crates/sr-engine/shaders/eos.wgsl": "e38bc554446c5056b6b7f5d7fa3a9cca5cd2bcfd0a98ac61e4b705715cbb4ccd",
+    "crates/sr-engine/shaders/fft.wgsl": "112336a2362d98d02cf95a9b5e338618731776dcc571652c9595646f0c44922f",
+    "crates/sr-engine/shaders/floors.wgsl": "f42f3d14294be3f09883028be93850a670c3755d7ceb3446cfb4349f7a7da534",
+    "crates/sr-engine/shaders/glow.wgsl": "0e683a14d01a43cfa0e74f6e9a2cf69235eb053a22d41c6cb6fedbc6daa0cd75",
+    "crates/sr-engine/shaders/grav.wgsl": "b781ea17661cd4ccdb48319e0eea05dd6cf4e37b2a5d8c81a286511b09506e38",
+    "crates/sr-engine/shaders/heat.wgsl": "f37d8add3ab2b9913cc6bb66d72e4e80919da243774f3c9fba27dd62605f648e",
+    "crates/sr-engine/shaders/hydro.wgsl": "602fc5a491ee6090494fc58c026fd0f297002893e1eadc6cb87157e04a232053",
+    "crates/sr-engine/shaders/latch.wgsl": "5deef647833d3664fae680242f96f7446d239221f43280eb3c7cacc7eadc3839",
+    "crates/sr-engine/shaders/nuheat.wgsl": "5cc25206e9d534d61e12c6ea6a735183855accd34a6627c598c4a0299023a016",
+    "crates/sr-engine/shaders/react.wgsl": "9a35f2fb3ea3e06247f080e6cfcc9ce6c77dce6567574fba480ebb52a1e7a19f",
+    "crates/sr-engine/shaders/reduce.wgsl": "e1aeb1fae82a06acfc3d8de6da9c2bc6ad0f58d4f025690e4206105bcfb4866c",
+    "crates/sr-engine/shaders/render.wgsl": "b470c2921832aa95fe924a02ec477b3f4e879b532ef19acb718f66c0cb4ca0c4",
+    "crates/sr-engine/shaders/sinks.wgsl": "3446b5a6755357d4f4f9e01e1def1fcd7e470c7e0af7bb02adb27dfc443afefc",
+    "crates/sr-engine/shaders/summary.wgsl": "51b372234ba4ff0d39c5c58bebfefbc0e40c22ff63d36b98c669ecd30983a25e",
+    "crates/sr-engine/src/bench.rs": "b350dd857b42d7f566960991bfa25c8d3d443f8639e02afde670d3399fbbbeaf",
+    "crates/sr-engine/src/calibrate.rs": "b1eb708cc865c48569caed7520f3ea9d9e2e8c34ec602bca0ab1ee8c9eb8cb65",
+    "crates/sr-engine/src/dump.rs": "0927ee8c3dabcd7b615d2de5f077480a9ec7b340e3397df5352c208fa4ff9d35",
+    "crates/sr-engine/src/gpu.rs": "79af4e315561dabdd962a7318b8ef3debe6cc645fc520ee2012ee25dd8510feb",
+    "crates/sr-engine/src/headless.rs": "6d463b6a1d5f77fa7d4d92a9c355bd31f08bce05c06e24f3d8a333a997507a55",
+    "crates/sr-engine/src/ledger.rs": "eaddee5d0cea562c89e82d755aaa8440b2467fcafc4d52f92a2a5c6db48a6c9c",
+    "crates/sr-engine/src/lib.rs": "ec060a7b0db214ed8184d381e0620965f8c39a31dee77ac7b924a592439e5876",
+    "crates/sr-engine/src/render.rs": "3fe8651090f3a5cae809d7c42e00b3652e2923c27f8ab5a49524c7f70ab85d65",
+    "crates/sr-engine/src/scene.rs": "5ae2de3747648dc9b700b3bd500ea161e9a9714bdec7201dc0c4b0af6f782426",
+    "crates/sr-engine/src/state.rs": "64414939dbe0e6583f537b360ce7debec80f28634c4b77d621aa2e0e8842fd9f",
+    "crates/sr-engine/src/step/boxfit.rs": "6dc0218ac53c798f99dd9be27294402ee036ddf32805212fa60e6fdc50b78443",
+    "crates/sr-engine/src/step/dt.rs": "e07c68201c1cc6bd7e46a532205590b41f704d694f87d1e61ab2eb13cef9a3dd",
+    "crates/sr-engine/src/step/edit.rs": "44ad75ad89d30ea0089b2e04a794176d032cdef7d3fbdaab76e5a0de9644fd88",
+    "crates/sr-engine/src/step/fft.rs": "79e843590df67c51231614a6c2cb2a814de6211794c4b669252563d73d502fe2",
+    "crates/sr-engine/src/step/grav.rs": "059b1e029b2c663b87a3b5acf6c3145a156f1bf1b44d1a46f5b4c9abd8e886fe",
+    "crates/sr-engine/src/step/heat.rs": "4aa15c5f2aef3eededd159871a435b1ed4190c449551646bf29cb015d5eb541e",
+    "crates/sr-engine/src/step/hydro.rs": "248f4830e4a24789fc74ac629a0fa80eca3a170d6d54d1f898acbb12e1b5ebb5",
+    "crates/sr-engine/src/step/latch.rs": "c68ac4870dbc63a02561d6accb8269d41e1688030eb2566fd0adfefbf64e1adf",
+    "crates/sr-engine/src/step/mod.rs": "595c4da701f7867b3e853b763d3a40b9c89131d067ce1d36772cd06f5a3c78a0",
+    "crates/sr-engine/src/step/nuheat.rs": "18447e422cda710c5470ce2389b6ebb4e6d7fec712fceb466f4648bd58fee67d",
+    "crates/sr-engine/src/step/react.rs": "18224f1e7051a751f419badd749be0894cb855d54660b1f0ac0fb9c8af9226c2",
+    "crates/sr-engine/src/step/sinks.rs": "25f163be6ae8a5ca1686179c3ddce68ed64a9c8c2f79a4c681943f62842f5bd2",
+    "crates/sr-engine/src/summary.rs": "67ca6208ab06c8647922d42595c34e3b7b48220612fb4883202fc6e847f03dd2",
+    "crates/sr-engine/src/watch.rs": "db5b35684b1c49c7827a3bdb0a1d999e959ce9134e8b381cf601a73fb2db783d",
+    "crates/sr-engine/tests/gpu/age.rs": "a9211346232c08c04450f61869efbf5f01d206d7ef369645ed710c6a320bdc8d",
+    "crates/sr-engine/tests/gpu/age_window.rs": "a1e83ecf4f53bea67e182c6fb44eef05d44207b06fc73bd54984818db118d2fa",
+    "crates/sr-engine/tests/gpu/bench.rs": "5d72a0177a1bfa634a5ea6e99f3455894d8739430e128615cbc5bb25b70a21eb",
+    "crates/sr-engine/tests/gpu/booking.rs": "3d9089bc2539422b6de7e575e0a3c3517e7baca3e7b05bac64b5ccace3d36985",
+    "crates/sr-engine/tests/gpu/box.rs": "e02028976befafe7d4500f23c36fdc79c3abe0d47423b84ae8515ef0bb7de827",
+    "crates/sr-engine/tests/gpu/burn.rs": "bceeab370325028a649c27ad72413678a36648f7dc393d8f73a9cf6d08537e22",
+    "crates/sr-engine/tests/gpu/calibrate_bisect.rs": "b483a7dba8b24d2c736d67782fccca9e0c4039dc0c82e39e6381f26487401dd0",
+    "crates/sr-engine/tests/gpu/calibrate_cold.rs": "0c1e213130396a627f0b150e1930d723258232d078994e7c26ad4e352b5e9e99",
+    "crates/sr-engine/tests/gpu/calibrate_order.rs": "0ea0fe5313f706a14b746b8db914b413c7a7a9f6e4638d6f3a06890eef91c538",
+    "crates/sr-engine/tests/gpu/calibration.rs": "a3fe0bfbe3e8845577ba485a798d9bf19c5009817782f54749a8b4c24ba85e68",
+    "crates/sr-engine/tests/gpu/cold_core.rs": "8a95785867ae08491b2224d43c353ab2eeadc65e00e60cbcaf8b28e34932d283",
+    "crates/sr-engine/tests/gpu/collapse.rs": "327b49abf68f57ea72babc5a5b38e9b8ffd9278e1403344ab030c605ff3c8d83",
+    "crates/sr-engine/tests/gpu/conservation.rs": "4fc250502bbe932672634189fb5875ab21919ecbd55c829a1025cf62607b5af5",
+    "crates/sr-engine/tests/gpu/conservation_window.rs": "8186215768e8b90a45fb65c573dd15183965367cd77512a20c97b03cc69436e7",
+    "crates/sr-engine/tests/gpu/cpu_gpu.rs": "93c8dd89b2b2c7273267373bf6753bea76059ac909cbfd392e86fc8dcbdfc815",
+    "crates/sr-engine/tests/gpu/dt.rs": "c428f55de20b1428510275d1c1c6c47acb86e815f2b476a196a6ed63838778b5",
+    "crates/sr-engine/tests/gpu/dump.rs": "2e05731ce795f094d6b62d750a140e11f486ee1a3a0f33ac2e4b68924cff9938",
+    "crates/sr-engine/tests/gpu/edges.rs": "d41c6027938992481bf9a8c9da8f2e024904d7239ffb954430d941a0cfa9cc91",
+    "crates/sr-engine/tests/gpu/edit.rs": "b6c5013040daa2a956178e99cb9641da5c356f156350a6f7fc5bcb6de6a4888d",
+    "crates/sr-engine/tests/gpu/edits_file.rs": "98f95c5271ac91a27f47738bc481df8e9ef7075ab34f3a13c6f547dc55f79b2f",
+    "crates/sr-engine/tests/gpu/endings.rs": "479474e570faf05866ae121b329983094283add2ebccdaf1c649e1b6e378e720",
+    "crates/sr-engine/tests/gpu/extents.rs": "742cba340b049a369ea939669d2facd9b6844e626caf22c7044b8ab3551f8fa0",
+    "crates/sr-engine/tests/gpu/fft.rs": "e40b803a66fd2dd81885e8c30546095de9b53efcb862cefa2b7d9ba5efb235fc",
+    "crates/sr-engine/tests/gpu/fit.rs": "49c2c894710c6de38fe0d657d666b4e54e638bcd9710b48c5d77086d315989d1",
+    "crates/sr-engine/tests/gpu/floors.rs": "905de309591fda8ce2cde7bf16e41095008e6b55048a64303fc7b9c3c82a7fb9",
+    "crates/sr-engine/tests/gpu/fps.rs": "2b43943c29083407495aef34d084ee92e07233d6acf9c828e39db21defa2466d",
+    "crates/sr-engine/tests/gpu/frames.rs": "b4653b61c58b4fafc05360630e9e063c9846d393e65ed4cccabe96afaf3485c2",
+    "crates/sr-engine/tests/gpu/glow.rs": "793f55d5bc53a12c0a17b1087585a18af1270afbe01ef3f7a601bc8f59d4d8b2",
+    "crates/sr-engine/tests/gpu/grav.rs": "7231c57d436ad52204502c5904069b567efd12705a48ec6626f5985e70893e32",
+    "crates/sr-engine/tests/gpu/heat.rs": "f40013edd0552a022232f841e799a0335d9b96179b607b157e21fd736524d541",
+    "crates/sr-engine/tests/gpu/held_core.rs": "eb66bc7ec8fd7285977476641655b56d99f6a7b018863cd16901d96eb861dce6",
+    "crates/sr-engine/tests/gpu/jeans.rs": "fc9d73504fc024305ba7a74ae59dbdcf10d10a6adf2093b9c9ba987fca5809bf",
+    "crates/sr-engine/tests/gpu/latch.rs": "abc9ed81c5af0adc38bf2ccbddeec8d38a4416e834a937075ad7d18e4bde5370",
+    "crates/sr-engine/tests/gpu/ledger.rs": "6537e09461dcfcde763c3a2c366ecdb28558326e9aa89dcf4d326faeadd8b573",
+    "crates/sr-engine/tests/gpu/main.rs": "8b17caab3ebe5b2238bbeba80228f7b7ce6c4d07adf7c5cbe915204f348560b0",
+    "crates/sr-engine/tests/gpu/multi.rs": "fabe2f92789672dc1c0bc3d4e8cf52adce83910d221355000424ccf710c44c3a",
+    "crates/sr-engine/tests/gpu/neutrino.rs": "2fb5607167d461de668be442f7f8cab2329c285fe0fe0ee6f6b26f1063fe82ca",
+    "crates/sr-engine/tests/gpu/nuheat.rs": "a102f338db3926a22f4d6363c2c89fa140d0d4db6baac008ad349833e5cedd5c",
+    "crates/sr-engine/tests/gpu/observe.rs": "3b00e9c513e736e05d7ca785cc6098f9122c56ca17a8e92b2516ad111145681f",
+    "crates/sr-engine/tests/gpu/preset.rs": "d74b2435779b51532c70c03c3c3a9e1cb0504dbcf05a8a912dbd4000445b8f64",
+    "crates/sr-engine/tests/gpu/radforce.rs": "1192365212dc2b99c1483af7b53f2480f8a445b0a9d8c731d4ed92a168306080",
+    "crates/sr-engine/tests/gpu/readouts.rs": "9b94c824bac2c3eed251bd332a3c01e7a452255f37efd886ffc3c51cc2627c7e",
+    "crates/sr-engine/tests/gpu/scene.rs": "15b33a00d16832a476cbc1291ed1e3d1eccc3f7cf1cddfb537ed97305d8cde65",
+    "crates/sr-engine/tests/gpu/sink.rs": "5ed6ec83a554b1b7d4085f5ef955c3f78194342270d01dddb416125df4d62883",
+    "crates/sr-engine/tests/gpu/sod.rs": "7cbbe27dfd0431eeb0e278b36ffcb5d569329c99c49da08990ad200b4b4cb9ff",
+    "crates/sr-engine/tests/gpu/squeeze.rs": "6b0707adb398e57b09d98f76a1dc455dd77bfff7493b3b2d7b76a3eb7aaed74c",
+    "crates/sr-engine/tests/gpu/stage_order.rs": "9d5d04f22b7bb8ab895577f48769978656b9b9adc3caedf84be052bc54889e39",
+    "crates/sr-engine/tests/gpu/stages.rs": "a62e5727f319372b0cb470c74eb5d71a763beb214cb08d53cf8a8e110245a275",
+    "crates/sr-engine/tests/gpu/state.rs": "1eeb97063c9705a1cfd005686e5e3b5141c684ddd076b2d2ea6b98f4f3034528",
+    "crates/sr-engine/tests/gpu/summary.rs": "378626eaaa53c496f36d745782a829227c4bd96ceceaac51431ffe5bc96cef4b",
+    "crates/sr-engine/tests/gpu/sunburn.rs": "1e3ceeeabb2e630c99c43bce16c9075773c669db35d695bed2e59d986e95cd3f",
+    "crates/sr-engine/tests/gpu/thermostat.rs": "fc92c87c293062304ed12e5f345a533c23a45a98e337ca954cf72dc74e4e9c22",
+    "crates/sr-engine/tests/gpu/timing.rs": "9382763c001b9154b94e3353ca14dd1bdb0de99ac5f1ad452f0899bcc582ac79",
+    "crates/sr-engine/tests/gpu/top.rs": "c2ca26ca4e5362d16c34523f138c36f6c2cf038484ea24149822b78d20625e06",
+    "crates/sr-engine/tests/gpu/touch.rs": "c9d6e216e2369404f66931ab43559a0a013df04e860401175687306943f686c4",
+    "crates/sr-engine/tests/gpu/touch_window.rs": "89a2f643b064562948b64f1c3d1052eaf423a2d5f40c28affa86eeba7991ad25",
+    "crates/sr-engine/tests/gpu/twin.rs": "75fc0f47dab0c76e058327d852a163685f02ea8ce950e5e09e5a94ff83a1211e",
+    "crates/sr-engine/tests/gpu/views.rs": "0a33a34fddaa333001ac48285dc32a7404d10d0d220b5dafd7ee12ecef6a6a11",
+    "crates/sr-engine/tests/gpu/virial.rs": "55cc8ff1ab78e5e3f3d531cf7feddc4e0291390c3de89149d80f9458c1f2aec6",
+    "crates/sr-engine/tests/gpu/warp.rs": "ece61a86c93c4664ff2bac6b9f25f235fb9a0ffba01d637de98f9584a1774152",
+    "crates/sr-physics/Cargo.toml": "d4d0d801b2d796fb2b2b2fb1809e6de32caf47eaf9fda6d1aaa53cfcda204a05",
+    "crates/sr-physics/build.rs": "c8c1f42d8ddbf5956512c999c75755429b30806b23f088b1556730f720a4e127",
+    "crates/sr-physics/src/calibration.rs": "6c665295be53f90c2bc870c275d5b0d879622926431d5837053b606fc2edd456",
+    "crates/sr-physics/src/calibration_embed.rs": "01577e55362e94b189fd5301233992ce1bcc11682d38f1fd915c6284a0e7c3e0",
+    "crates/sr-physics/src/eos.rs": "2a7bfa5467ee15710f4388a344198ae2cc46390222e6081bcf97eaeafc95bb0d",
+    "crates/sr-physics/src/lib.rs": "3b7f9509f0da750082adce7034e1756ebc4aadd716929f6cd54536c3f5eec329",
+    "crates/sr-physics/src/observe/age.rs": "0ee65b54cbb128d0a2a42fcdbd819c2c49cf5146438c83762de46e624f5fb51c",
+    "crates/sr-physics/src/observe/ending.rs": "75f4fc17a45415f2b28f51aef9f7a208e08b8d3090048c648eea7e5062fb593f",
+    "crates/sr-physics/src/observe/mod.rs": "414ddafe7095bb8d8981104a4521243e4ed74b74b271a41d39755a55cb24c9b9",
+    "crates/sr-physics/src/observe/stages.rs": "c715526722ff8f627019d25478b43c545cc0641a0a75251a877f0b1c19e6ca37",
+    "crates/sr-physics/src/observe/tracker.rs": "756bd3dcfdbd68aab3edaa7ed6b4a7cf93dca325c2ae207d2ec19af7ccd7f01a",
+    "crates/sr-physics/src/observe/translate.rs": "ff762664498984a3e18cd9f22ba77b2706b7148701d6966d52bc238de274f488",
+    "crates/sr-physics/src/rates.rs": "bb8c219b09c5718ed8786dbe2169905802f0fc9a3053315f3d50aab5df34c6ea",
+    "crates/sr-physics/src/reference/fft.rs": "23e3b023d48941eea388d5a917f5ef890f07fec10e822b5a396bb062bdf6e6f8",
+    "crates/sr-physics/src/reference/floors.rs": "a35b723802a817834daa31479c9082b022e801878aeae2a78802614500edbb44",
+    "crates/sr-physics/src/reference/grav.rs": "730564d778d0291303ad42e78ee0f5cb4ceace47d96ad1edf680276d8a7ddb81",
+    "crates/sr-physics/src/reference/heat.rs": "2098797c12027f02ac895624d2cd9fa4d62f00f9bc6bafcc969e9ad773da3aff",
+    "crates/sr-physics/src/reference/hydro.rs": "7b80a1d24942ba3e3ae08d317e0248be6d139857363ad29d2b59bd15c4be3370",
+    "crates/sr-physics/src/reference/mod.rs": "0bcb5cdeb902fd6048adbeddb7dbb2e73a136befc8bee27646231489e3ae0f28",
+    "crates/sr-physics/src/reference/nuheat.rs": "37e7da9b89417dd6cde9fe4cfe8d87da831f2e35700f898dfa247666683c5cce",
+    "crates/sr-physics/src/reference/react.rs": "49c896eef1df5c084aa518fee9b06186cd33b5cd7106b879bae5ce26c4da4b31",
+    "crates/sr-physics/src/reference/riemann.rs": "0da8ef307d39a8eface1ee0eed02cb13557dfaa1e74b39ec6530b4c62dc6a73e",
+    "crates/sr-physics/src/reference/sheet.rs": "a0e5cf02ad922bcb2842c6dfa9d6ee49eebc3f30e1692b92bfdc0722b6072c28",
+    "crates/sr-physics/src/reference/sinks.rs": "3d01b43fe13d80e5d2eb8e64201e7a3841ba8a45c4e74de759745c1a6bcf83b6",
+    "crates/sr-physics/src/registry.rs": "8ca0ef636ad502e9601dbeaea2199243305489e6eb6a7d87e18ad62a5498aa37",
+    "crates/sr-physics/src/time.rs": "2e521764142cd6e1892cd3450aac5c313eacab54ade5acf170605f2eb6093ec6",
+    "crates/sr-physics/src/units.rs": "416ad14d35ad8b3bbbacb89fe3259c1a3697b039ceead60301d471a487087e9d",
+    "rust-toolchain.toml": "8af593165d09602222b3870105bb5b457fda1033e0123b99523e487d3d7fba30",
+    "scenes/age_iron.json": "0ab848f4255b8e79bde88513e8e1ab999c3867e9b2917bf1afd1e31d8526fa5b",
+    "scenes/age_touch.json": "8061966217c72cb2f8bd63f8d560af6c09b7ea7f86a400e7214589783e4599b3",
+    "scenes/asym_blob.json": "5f735c789aba2635414ce87697fb7969d048c1884414d6e08e3aec37c7731e0f",
+    "scenes/box_blob.json": "ec8970e68f6d3661a1f04a8427da13f7be17566cdf38d107172b1204814e2446",
+    "scenes/cold_co_disk.json": "fdcd788910359c0651ddd6019512ad8203ffe9ed271eddad8ddeb152eab81aea",
+    "scenes/cold_disk.json": "f89127e364c95838dc1cb330222e49134f3c320983c151f7cdfd0f785a363fe9",
+    "scenes/edge_pulse.json": "618df1a6e6e49613ac2e2aabe03fb41e28ff2dbd9cf1df5961d1049d7b291ce7",
+    "scenes/edits_triggers.json": "8cb18bb6613947c5b1b7d56d370d4fa5b1914db66f5c2eac951b04afd3555034",
+    "scenes/fill_world.json": "0093aa9c829acb4724bd40e08e18dc9cae888583489bb1f5d4bfb29c2d214fcc",
+    "scenes/heat_ceiling.bin": "b7ee2486482cde43ee44da79d5f667ff5320c1d9edf763080b031571d6627408",
+    "scenes/heat_hot.json": "8943fcef774f5e1c005e9184e731feea2e612aa8df8a6f8ad8fd5cda6585d482",
+    "scenes/heat_overflow.bin": "76d72d19fe0f6fa0f28daa19da2e489fcf71138e44abf418b4a5f46132cb8ef7",
+    "scenes/heat_pulse.json": "b78531467ab76ecd88e9bd4847b5f891b44364cc1d4692385feb2318454e28bf",
+    "scenes/heat_rim.json": "597fccca539569117c46b26fe4f2f95899b7d646d89d35cd42f362d3269f7f2d",
+    "scenes/heat_spot.json": "1d932fd0cbfeac1bf743b5be944237d6e3422ca8540d274d7296b19114feed1f",
+    "scenes/jeans_ripple.json": "d38307bdffa5034f95b21a9c314253338a2b2931f3cb823a0a962608b1546bd5",
+    "scenes/massive_930.bin": "619d8b5dc1cfc5193cbf943e538c4af50f3a143add48b09a848c4cb30bcf835d",
+    "scenes/ref_burn.json": "21c411a732778e70c8a4abb2b2557fda575bcff2321c73d28bfd52f5fb18614b",
+    "scenes/ref_disk.json": "507cc5fadaea79dd7632a4b8d580b8d482d6ace353ff05518cc06f3e6441a9f6",
+    "scenes/ref_sod.json": "42a936be1c313ca071f27eeb0e428bc5ae32f4b72f2fc9f9e875d68db7ba3646",
+    "scenes/remnant_window.bin": "3c5e31026f96afd32c429b7e80b04ef9b8c12586cdaa81e9de9d6db0bb801107",
+    "scenes/sink_cloud.json": "e66da14c874c7d4b4395ec1ada8fc0b2c4a44b3b7f6ec0adbfd4e341707dda03",
+    "scenes/sod.json": "59d096f6cad5f4b3bfabf4fc74401b71f57ee0941c33d2347304cdc7e4d8f376",
+    "scenes/sun_13593.bin": "9c535d779365776dc66700970d46ca931ca71a63f217a9625a5f2dddbf4b746f",
+    "scenes/sun_13593.observers": "65cb29aa05603801149b4d6525ae5a8338455e2fb0a2f1bff0ebab88e737ec28",
+    "scenes/sun_13900.bin": "a5994bde81385db80a90f1f64a31e0af3c757a00a06ed16ed7177aa966e6f924",
+    "scenes/sun_disk.json": "d61089819acf86b320ddc26d77ea1d32e616cad2a7a4bc2d66d0ab1188a95da3",
+    "scenes/thin_cell.bin": "e8457b7f6375b642486bf9d8bad9ff52dce70cec4269ca7e67fd00d84c045a62",
+    "scenes/touch_erase.json": "284bfb1de9769984fbdeba2da83969166feb3b4bfb96737696b8f9edc95e6f36",
+    "scenes/touch_paint.json": "802c220881d45a0799db9a50929d7b778274cabc1d7e188295a945c0eb5db23e",
+    "scenes/tune_fit_giant.json": "dcfb5b871a1b240fef35971d191db9e13226f400d34f85f0e6bc2ca59ecb0cfe",
+    "scenes/tune_fit_massive.json": "f229964af5fed6fa11ac4b353bc3ce10f6ccafc561ce58f79e0d350334c1636c",
+    "scenes/tune_fit_sun.json": "67bdd0257638a54086054bc2a45b914f62baf3916d181d0b2b0b8ea7e8a2e9b0",
+    "scenes/tune_k1_massive.json": "7e677e1f1b1fcdd974f1fe6718e3adc661e8be782f1849ab664adb76bd5a917e",
+    "scenes/tune_k1_sun.json": "9b99f4b2036d00ff053124ab49396c9706f6a0c4e4398e7b2b964e901c67eff3",
+    "scenes/two_suns.json": "42db546f45b45bb30069b1f75bf44f1b5fc07fa69c5afd57d465003de06aa4c8",
+    "tests/cargo.sh": "80a46110af998ba4bab7d0906e33ba1280e68787e49beaec8efe2861e11525ba",
+    "tests/gpu.sh": "8e86de81701a3ebd417338b1541019e7bf1f14348e43618ca3fdfa2c50bb8576",
+    "tests/plants/bisect-tolerance.patch": "55ed7ac863acb77e0445bc5afa5f4a7f7d65d588afe14e44727c2a56e95bcbc3",
+    "tests/plants/calibrate-checkpoint-on-the-tick.patch": "05b78b046a702d4b8bedf5ae11bd88b8043664d9b0f1a93b5e8dc8574f770f8c",
+    "tests/plants/calibrate-checkpoint-step-unchecked.patch": "7df38410ee85b4499904703de103566038c8c5a218d68e066a5d85531bc9537c",
+    "tests/plants/calibrate-checkpoint-without-observers.patch": "35daba8e9fc9fca1fab358c7e31590825c4b5cc315bb3fa1e300c5a3d7c1ec63",
+    "tests/plants/calibrate-heat-warnings-printed.patch": "d8c41e514715097347c457cd11cc602c570e7311e9f943d831c1423dbccf8ed7",
+    "tests/plants/calibrate-one-step-never.patch": "cfad9d0a65f2d4b12a8b2e97d8d408f9a8254bd7ba36f1820f5aaa502dcbd67c",
+    "tests/plants/calibrate-progress-every-ignored.patch": "c75de68b0de99bbeb55ceeec0aac1192e9bb1489ec27a8efde0235c11815ce0c",
+    "tests/plants/calibrate-progress-wrong-stage.patch": "07e86505a968647c633eb12aea92bef8c4044a3bfcb2d459504adc61c98b65e5",
+    "tests/plants/calibrate-record-removed.patch": "39f1f79c92ee4d3ed5b565fc06fa457227dbf3f6f648d288fa3acf19afe279cb",
+    "tests/plants/calibrate-resume-any-mass.patch": "3ccdf88d03d5e6109e166e994d5ef482d8d6f23cd96af72d939e979389c371bb",
+    "tests/plants/calibrate-up-until-ending.patch": "902865ac9ee691d9eabbdaee4c9f36d3bb0266bd07ecfaf7dd5b378f2ed90086",
+    "tests/plants/continue-until-unchecked.patch": "94185e3a5cd6bceabae0b42fbc68d2632ade6a91f76c1cd869df8e0d47d74aba"
+   }
+  }
+ }
+}

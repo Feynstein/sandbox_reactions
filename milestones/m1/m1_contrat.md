@@ -19,6 +19,19 @@ in §0.3's first column, which is M0's throughout.
 | Q2 | What does the age line say while the age stands? | «Age stands still until the next stage» (Recommended), shown as «Explains why the age is not moving and what will restart it. It replaces the «1 s ≈ …» line only while the rate would read zero.» | §1.4 |
 | Q3 | How strong are Heat and Cool? (shown with §1.2's M1 columns, two of its M0 figures in the question) | A quarter of today (Recommended), shown as «One second roughly doubles the game's inner temperature. A tap is a nudge, and holding for 2 to 3 seconds still makes gas glow.» The question said that a weaker tool also makes a fast stroke of Heat a little fainter. | §1.2 |
 | Q4 | What is a just-painted stroke called? | «Gas cloud» at first (Recommended), shown as «It reads «Gas cloud» until it has stayed cold and still for 10 units of game time (about 8 seconds at ×1), then «Failed star». The game already waits that long before it announces an ending. The age starts small too. Display only, no physics change.» | §1.5 |
+| [M1-D1] Q5, asked by M1-D1 the same day | What should «Mass» show once a star has exploded? (80 % of the gas the split takes is escaping) | Only what it holds (Recommended), shown as «From the explosion on, gas that is escaping no longer counts. […] The big fall then comes during the explosion itself, when the gas is thrown off; I have not replayed that part yet. No new words. Before the explosion nothing changes.» | §1.6 |
+| [M1-D1] Q6, the same call | Should the select hint ignore gas that is mostly escaping? | Ignore escaping gas (Recommended), shown as «The hint shows only when there are two or more objects that hold together. Two real stars drifting apart still show it. The escaping cloud can still be right-clicked.» | §1.6 |
+| [M1-D11] Q7, asked by M1-D11 on 2026-12-23 | How should the age check treat a pause of the clock in the middle of a visit? | «A pause keeps the visit (Recommended)», shown as «If the clock leaves a stage, adds no years, then returns to that stage, it counts as one visit. […] The limit stays at 10 times, and every reading graded today is still graded.» | §5, G-AGE |
+| [M1-D19] Q8, asked by M1-D19 on 2026-12-24 | May the fix of the noise-split cost be kept, though the 7 long life groups passed on the physics before it? | «(a) Keep it, no extra run (Recommended)», shown as «The fix goes in now. The 7 groups are not re-run for it: M1-V1's planned full run (--all --force, about 3 h 37 min) already runs every life once on the final code, and would show any change. Until then their passes are marked as measured before the fix.» | §0.3, its last row |
+| [M1-D22] Q9, asked by M1-D22 on 2026-12-25 | What should the panel call a light dab of hydrogen while it is still spreading? | «(a) «Gas cloud» until at rest (Recommended)», shown as «It becomes «Failed star» once it has been cold and still for 10 units, which is your earlier ruling word for word. […] Gas that never comes to rest stays «Gas cloud».» | §1.5 |
+| [M1-D22] Q10, the same call | What should the line under the age say while the dab is a gas cloud and its age stands at 1.00 million years? | «(a) Keep today's sentence (Recommended)», shown as ««Age stands still until the next stage». It is true here, you already approved the words, and nothing new is needed.» | §1.4, unchanged |
+| [M1-D23] Q11, asked by M1-D23 on 2026-12-25 | What should the «Fate» line say once a massive star has built its iron core? | «(a) Name the explosion alone (Recommended)», shown as «From the iron core on, a star heavy enough to explode reads «Fate: supernova, then a neutron star», with no «white dwarf» and no «close call». A light star, like the Sun-like one, still reads «Fate: white dwarf» there. Before the iron core nothing changes. Display only, no physics change, no new words.» | §1.7 |
+| [M1-D24] Q12, asked by M1-D24 on 2026-12-25 | A second star makes the first star's «Surface» wrong, and no way of splitting the light that leaves at the world's border can fix it. What should «Surface» do? | «(a) Measure at the star (Recommended)», shown as ««Surface» reads the light flowing out of the star itself, so a neighbour no longer changes it […]. A star alone in its world also moves: about 1 % in light, some 15 K, when steady; during flashes and collapses the number would react sooner, by an amount I have not measured. Only this line changes: stages, ages and physics keep today's light.» | §1.8 |
+| [M1-D31] Q13, asked by M1-D31 on 2026-12-26 | The Massive shows «burning silicon» for 12.84 t.u. and «burning oxygen» for 12.75, though its centre burns silicon for 3.88 of them and leaked hydrogen for 8.96. What should change? | «(a) Test reads the burn (Recommended)», shown as «The test times what the centre really burns, as the age clock and its test already do since 2026-11-29. Oxygen 12.75 against silicon 3.88, a wide pass. One line in the M1 contract says so. The order itself stays as strict as today. No physics and no screen text changes: the panel still says «burning silicon» during those 9 units.» | §0.3, its G-SQUEEZE row |
+| [M1-T9] Q15, asked in M1-D32's session, 2026-12-26 | What does the button back to the main Tykun Games page read? | «1. As circuits does it», so «All the games» (the words Circuits' own button has) | §4.3 |
+| [M1-T9] Q16, the same session | What does a click on it do while a star is in the world? | «2. Yes it asks first» | §4.3 |
+| [M1-T9] Q17, asked by M1-T9 on 2026-12-26 | The bar is 1373 px without the new button and 1487 with it, and T9 wants it whole at 1024 px. What should it do? | «Wrap to two rows (Recommended)», shown as «Only when the window is narrower than the bar, it takes a second row, so every control stays reachable down to 1024 px and T9's check passes as written. The world gets about 30 px less height in those windows. Wide windows look as planned.» | §4.3 |
+| [M1-D32] Q14, asked by M1-D32 on 2026-12-26 | One reading of the touched Massive's age is 10.05 times its visit's typical pace (limit 10): leaked hydrogen burning out, 9,904 years on 15.8 million, the clock right. What should change? | «(a) A jump must be visible (Recommended)», shown as «The limit stays at 10 times, but a reading over it fails only if it also adds more than 0.1 % of the star's age, which is at most one step of the last digit shown. The screen and physics do not change. Cost: a real leap smaller than that would only be printed, not fail.» | §5, G-AGE |
 
 - **0.3 Passages of M0's contract replaced** (PLAYBOOK §9 — passage · what replaces it · why · built by):
 
@@ -29,9 +42,18 @@ in §0.3's first column, which is M0's throughout.
 | §1.10.3 «under 10 K 10 K», for an object with no light or no radius; §4.6 `star.surface` in that case | §1.3 | Q1 | M1-T2 |
 | §4.6 «`star.rate` (hidden while paused)» | §1.4 | Q2 | M1-T3 |
 | §4.6 «the stage label» and §1.10.4 «remnant stages add 1 × 10⁸ years per t.u.», for a failed star's first 10 t.u. in the app | §1.5 | Q4 | M1-T8 |
+| [M1-D1] §4.6 `star.mass` as the object's M (§1.9.2) and [M0-D268]'s share of it, once a star has exploded; §4.6 `star.select_hint` «with several» | §1.6 | Q5, Q6 | M1-D1 |
 | §3.5's list of attributes and URL parameters | §3.1, §3.2 (added, none removed) | M1 plays a whole life in the browser | M1-T5a |
 | §4.1 «Every user-visible string … is one row of the block below» | §4.1: the rows of both blocks together | two new strings | M1-T3 |
 | §5.4 G-STR «strings.rs equals §4.1's block both ways» | §5, G-STR | the same | M1-T3 |
+| [M1-D11] §5.4 G-AGE «no summary adds more than 10 × its stage's median increment», the visit its median is taken over (M0-T107's «Per-visit, to core collapse», M0-D229) | §5, G-AGE | Q7 | M1-D12 |
+| [M1-D19] §0.5 [M0-D286] «w_i = A_i/(A_i + A_j), by Σ when both are 0» | away from a held core w_i = B_i/(B_i + B_j), B = A + 0.01·Σ·T_floor/μ (`FLOOR_SHARE`, the twin and the shader); by Σ when both are 0; beside a held core [M0-D296] unchanged | at the floor A is rounding alone, so noise split the cost and the GPU left G-REF's band · Q8 | M1-D19 |
+| [M1-D23] §1.9.5's bands and its «Within ±10 % … the readout names both, "(close call)"» between a white dwarf and a supernova, for the panel's line at the stage iron_core; §0.5 [M0-D253]'s «the supernova stage names the ending the supernova leaves», which core_collapse now does too | §1.7 | Q11 | M1-D23 |
+| [M1-D24] §1.10.3's L, the object's light with §0.5 [M0-D53]'s share of the light outside every object, for the panel's «Surface» line; [M0-D53] itself stands for everything else | §1.8 | Q12 | M1-D25 |
+| [M1-D28] §5.4 G-WATCH «names … a calibration value other than the physics hash», as [M0-D90] reads it | the step may also name `m_ch_sb`, the iron hold's gate ([M0-D273]), which `floors::m_ch_sb` computes in-process from the run's physics, never read; the step still names no `calibration` (any case); scan tests/watch/check.py's EXEMPT, plant `calibration-key-in-step` | the ground the lead gave for `m_tov_sb` at M0-D90, 2026-10-23 | M1-D28 |
+| [M1-D31] §5.2 G-SQUEEZE «the Massive preset's stage durations H > He > C > {Ne, O} > Si; main-sequence durations Sun-like > Massive > Giant», read since M0-T98b off the displayed stage | the durations are the sim time by the stage the age clock banks (§0.5 [M0-D228], `ObjectStage::burning`), up to the first core_collapse shown; both orders stay exact, and the display, the ladder ([M0-D227]) and `stage_durations_sb` stay as they are; plants `squeeze-label-sum`, `squeeze-label-tick` | Q13 | M1-D31 |
+| [M1-D32] §5.4 G-AGE «no summary adds more than 10 × its stage's median increment» | §5, G-AGE: over 10 × is a jump only when that summary's interval adds more than 0.1 % of the age; the 10 ×, the median, the visits and [M0-D231]'s skip stay; plant `age-jump-never-visible` | Q14 | M1-D32 |
+| [M1-T9] §4.2 «**Top bar** (44 px), left to right: Pause/Play · …», for the web page alone (a new first button; two rows in a narrow window), and §4.9 «Without WebGPU (Q4): …», which gains a link | §4.3 | the lead, 2026-12-26: «we can add a button to go back to the main tykungames page» | M1-T9 |
 
 - **0.4 Corrections to M0's text** — read these where M0's file says otherwise; nothing in the code changes:
   - M0 §5.1 **G-HEAT2** still names the scope `heat-rkl2` and the plant `rkl2-s-minus-one`. In force since [M0-TJ4]: scope
@@ -44,7 +66,9 @@ in §0.3's first column, which is M0's throughout.
     (reports/contract_rulings.md, M0's Q4; M0-V17's O2). The ruling itself stays FROZEN.
 - **0.5 Readings of mine** — each cheap to reverse, none asked: the 0.01-millisecond threshold and the « no frame » case of §1.4 ·
   the stage shown during §1.5's wait when the gas already had one · `srEnding` and `slowdown=off` in §3, which the plan's list of
-  attributes did not name · that headless runs keep M0's readout (§1.5).
+  attributes did not name · that headless runs keep M0's readout (§1.5) · [M1-D1] §1.6's three quarters, and that «exploded» is the stage Supernova having been shown ·
+  [M1-D23] §1.7's cut, and that the close call between a supernova and a black hole stays at the iron core: the question named the 8-Sun limit alone ·
+  [M1-T9] §4.3's «an empty world leaves at once», the leave dialog's words, and that empty means no cell at or over Σ_vac and no sink.
 
 ## §1 Architecture & registries — what the tools do and what the readout says
 Source layout, dependencies, passes, gravity and registries: M0 §1.1 to §1.8, unchanged. No clause of this section changes the
@@ -121,17 +145,53 @@ With r the rate of M0 §1.10.4 («1 s ≈ …»), in years per wall second:
   the stage ends.
 
 ### 1.5 What just-painted gas is called (M1-T8)
-- **The wait.** While the tracker has shown `failed_star` for less than 10 t.u. without a break (M0 §1.9.5's own minimum), the panel
-  shows the last of cloud, collapsing and protostar that this object showed, and «Gas cloud» (`stage.cloud`) if it showed none.
-  From 10 t.u. on it shows «Failed star: too light to ignite».
-- **The count** runs in sim time from the first frame the tracker shows `failed_star`, and starts over if it shows another stage.
-  It does not move while the game is paused.
+- **The wait.** [M1-D22] While the tracker shows `failed_star` but the gas has not yet read it, frame after frame, for 10 t.u. (M0
+  §1.9.5's own minimum), the panel shows the furthest of cloud, collapsing and protostar this object has read, and «Gas cloud»
+  (`stage.cloud`) if none. From 10 t.u. on it shows «Failed star: too light to ignite», for as long as the tracker shows that stage.
+- **The count** [M1-D22] runs in sim time on what the gas reads each frame, not on the stage shown, which never steps back: from the
+  third `failed_star` result in a row, starting over once another stage has read three in a row. So gas that spreads is a «Gas
+  cloud» until it is at rest (Q9). It does not move while the game is paused.
+- **A protostar** [M1-D22] is named only after a collapse: until the gas has read collapsing three frames in a row, a shown protostar
+  reads «Gas cloud», its age a cloud's. A stroke's first results can read protostar by chance: `failed_star`'s row needs some light.
 - **The age** during the wait is banked on the stage the panel shows. The 1 × 10⁸ years per t.u. start with the name. So a new
   stroke is under 2 million years old when it is first called a failed star (a cloud and a collapse, 1 million each at most).
 - **Unchanged:** `star.fate`, which still says «failed star (too light to ignite)» from the start, and `star.ending` with its own hold
-  counted from the same first frame. A failed star already named keeps its name when more gas is painted on.
+  counted from the first frame the tracker shows `failed_star`. A failed star already named keeps its name when more gas is painted on.
 - **Where.** In the app's readout alone (crates/sr-app/src/ui/right.rs). The tracker, M0 §1.9.3's rows, the slow-down's observers,
   `summary.json` and the calibration keep reading `failed_star` as M0 does, so no ⏱ scope can move.
+
+### 1.6 «Mass» once a star has exploded, and the select hint (M1-D1)
+- **The mass.** From the first frame an object shows Supernova, and for as long as it then shows core collapse, Supernova, Neutron star
+  or Black hole, `star.mass` reads M − M_unb (M0 §1.9.2's own two quantities): what the star holds. Before that, and for a star
+  that collapsed with no supernova, it reads M as M0 does.
+- **The share** is that same mass over the most M the id has held ([M0-D268]'s peak, unchanged).
+- **It falls once, at the explosion**, in the read where the name becomes Supernova: the gas is counted as leaving from then on.
+- **The hint.** `star.select_hint` counts the objects with M_unb under three quarters of M. The others are gas on its way out; a right
+  click still selects them, and they read all of their own M.
+- **Unchanged:** the fate, the ending, the Supergiant names, the age and which object is the default all read M. An object's light stays
+  its own (§1.3), so the neutron star still reads «Surface: no light» while the thrown-off gas is an object.
+- **Where.** In the app's readout alone (crates/sr-app/src/ui/right.rs); the tracker, `summary.json` and the calibration keep M, so no
+  ⏱ scope can move.
+
+### 1.7 «Fate» from the iron core on (M1-D23)
+- **At the stage iron_core**, a star M0 §1.9.5 reads as a white dwarf, or as the close call between a white dwarf and a supernova,
+  names one fate from its mass M now: `fate.supernova` from √(m_ch_sb · m_up_sb) up, `fate.white_dwarf` below.
+- **Why not m_up_sb:** it is the mass of a cloud, and a star that explodes has lost about a third of its own by its iron core. The cut is midway, as
+  a ratio, between the heaviest white dwarf and the lightest cloud that explodes; both come from calibration, so it follows them.
+- **At core_collapse** the line reads as at the supernova ([M0-D253]): the mass at core collapse, never a white dwarf or a failed star.
+- **Unchanged:** every stage before the iron core; a heavier star's fate, its close call to a black hole included; the engine's `ending`,
+  `predicted_ending` in `summary.json` and the calibration. It is the panel's line alone (`Predictor::shown_readout`), so no ⏱ scope can move.
+
+### 1.8 «Surface» is measured at the star (M1-D24, built by M1-D25)
+- **The light it reads.** `star.surface` reads the object's outflow: the heat flowing out through the outer sides of its member blocks, less what flows in,
+  from the engine's own heat flux F (M0 §2.2's `side.flux`) at the frame's last step. Each block reports the net flux through its four sides, a side's
+  flux the mean of F in the cells on its two sides, so the sides two member blocks share cancel and the object's outflow is its blocks' sum.
+- **The rest is M0 §1.10.3 as it is:** the same radius, the same scale (5,772 K at `t_eff_sun_sb`, not recalibrated), the 10-K floor.
+- **No outflow:** where it is not above 0, §1.3's words. So a cold cloud that takes in more light than it gives reads «Surface: no light».
+- **A frame in which no step ended** keeps the outflow the object had, as its powers do.
+- **After an explosion** the neutron star reads its own outflow, whatever object the thrown-off gas is; this replaces §1.6's last words on it.
+- **Why:** a settled star's thin halo fills the world, so its light leaves at the world's border, 400 cells away, where nothing tells whose it is.
+- **Unchanged:** the object's L, its shares ([M0-D53]) and all that reads them: the stages, ignition, the age, `summary.json`, the calibration.
 
 ## §2 Data model
 - Phase 1 changes nothing in M0 §2: no channel, constant, preset, file format or saved data. `git diff -- assets/` stays empty.
@@ -150,6 +210,8 @@ On `document.body.dataset`, beside M0 §3.5's `srState`, `srAdapter`, `srWorld`,
 | `srFps` | frames a second, a whole number | the status bar's |
 | `srStage` | the id (M0 §1.9.3) of the stage the Star panel names, §1.5's wait included; empty with no object | the selected star (M0 §1.9.6) |
 | `srEnding` | `failed_star`, `white_dwarf`, `neutron_star` or `black_hole` once the panel shows `star.ending`; empty before | the same star |
+| [M1-T9] `srHome` | the place of §4.3's button, "x y w h" in CSS px, as `srWorld` | the drawn bar |
+| [M1-T9] `srLeave`, `srStay` | the places of the leave dialog's yes and no; absent while it is shut | the drawn dialog |
 
 - They are absent until `srState` is `"ready"`. `srStage` and `srEnding` are written on the frame they change, the other three
   once a wall second.
@@ -180,11 +242,26 @@ M0 §4.1 lists them.
 ```strings
 star.surface_dark = "Surface: no light"
 star.rate_still = "Age stands still until the next stage"
+web.all_games = "All the games"
+home.confirm = "Leave the game? Everything in the world will be lost."
+home.yes = "Leave"
 ```
 ### 4.2 The Star panel's lines
 Order and layout as M0 §4.6. `star.surface_dark` takes `star.surface`'s place and `star.rate_still` takes `star.rate`'s, so no line
 moves when the words change. Both fit on one line: at 14 px in the app's own font they
 take 218 and 101 px of the panel's 284 (M1-TC, 2026-12-22, from the font file, not in the window). No colour, size or token is new.
+
+### 4.3 The way back to Tykun Games (M1-T9)
+- **On the web only**, the top bar opens with `web.all_games`, ahead of Pause/Play and its own separator. The window's bar is M0
+  §4.2's, unchanged.
+- A click leaves for `/` of the address that serves the game, in the same tab — never a path relative to the game's folder.
+- Over a world that holds matter a dialog opens first, modal as Clear's: `home.confirm`, then `home.yes` and `world.clear_no`.
+  Its no keeps the world; its yes leaves. An empty world is left at once, with no dialog. Empty: the last frame read back holds
+  no cell at or over Σ_vac and no sink, or a Clear was asked since.
+- **A window narrower than the web bar** shows it in two rows, the panel 68 px high instead of 44: `web.all_games` to the
+  speed readout, then the slow-down, the edge and Clear. Whole down to 1024 px (Q17). The window's bar never wraps.
+- The page without WebGPU (M0 §4.9) shows `web.all_games` as a plain link to `/`, under its two paragraphs.
+- The page inside another site's frame: `/` opens inside the frame. Nothing is built for it.
 
 ## §5 Non-regression guarantees
 M0 §5 stands, read with §0.4. Each row below is added or replaced by M1. A plant's name is a proposal its block may change; the
@@ -196,6 +273,11 @@ row is frozen once its plant has been seen red.
 | G-SURFACE | A burning star with a halo and a second object reads its temperature; no light reads the words; a dim remnant reads its number (§1.3) | `objects` or `ui_star`, where the fix is | one, named by its block | M1-T2 |
 | G-STILL | §1.4's table, all four cases side by side | `ui_star` | `star-rate-still-as-zero` | M1-T3 |
 | G-STR (replaces M0's) | crates/sr-app/src/strings.rs equals M0 §4.1's block with M1 §4.1's laid over it, both ways, byte for byte; web/index.html as M0 | `strings` | M0's `string-typo` | M1-T3 |
-| G-NAME | A light stroke reads «Gas cloud» at 9 t.u. and «Failed star» at 11, its age under 2 million years at the change; its fate and its ending as M0 (§1.5) | `ui_star` | `star-failed-at-once` | M1-T8 |
+| G-NAME | A light stroke reads «Gas cloud» at 9 t.u. and «Failed star» at 11, its age under 2 million years at the change; its fate and its ending as M0 (§1.5). [M1-D22] So does one whose first results read protostar or failed star by chance and that then spreads, the 10 t.u. counted from when it is still | `ui_star` | `star-failed-at-once`, `star-protostar-unfallen`, `star-spreading-named` | M1-T8, M1-D22 |
+| G-HELD | [M1-D1] After a blast the gas's split into its own object moves «Mass» by under 5 % and brings no hint; before a blast M is whole; two real stars that drift apart read as two (§1.6) | `ui_star` | `star-escaping-counted`, `star-hint-for-escaping` | M1-D1 |
+| G-FATE | [M1-D23] A star that explodes names the supernova alone at its iron core and its core collapse, even lighter than M_up's close call; a light star's iron core names its white dwarf; the stages before read as M0 (§1.7) | `ending`, `ui_star` | `ending-iron-close-call`, `ending-collapse-names-mass`, `star-iron-close-call` | M1-D23 |
+| G-OUTFLOW | [M1-D24] A second object in the world, or the light leaving at its border, does not move a star's «Surface»; the object's L is as M0 (§1.8) | `observe_run`, `ui_star` | `outflow-own-cell`, `star-surface-from-light`, `star-held-push-read` | M1-D25 |
 | G-HEATCOOL | 1 s of Heat multiplies ε_th by 1.05^15.25 and of Cool by 0.95^15.25, alike at 30, 60 and 390 frames a second; the Brush as M0 (§1.2) | `ui_tools` | `tools-heat-full-strength` | M1-T4 |
 | G-LIFE | `/?preset=sun&rung=0&slowdown=off` reaches `srStage` `main_sequence` within 120 s with `srStep` rising (§3.1, §3.2) | `web`, case `life-start` | `web-stage-unreported` | M1-T5a |
+| G-HOME | [M1-T9] The web bar opens with «All the games», whole at 1024 px; a click over a star asks, Cancel keeps the star, «Leave» lands on `/` from a page served under /sandbox-reactions/v1/; an empty world leaves at once; the no-WebGPU link lands there too; the window's bar is unchanged (§4.3) | `ui_topbar`, `web` | `topbar-home-on-desktop`, `web-home-relative` | M1-T9 |
+| G-AGE (adds to M0's) | [M1-D11] A visit of a stage goes on across a pause: the clock banks other stages, the age does not grow at all, and the clock comes back to that stage on the same object. An interval that adds any age ends the visit, as before. The 10 ×, the ticks graded and [M0-D231]'s skip are M0's. [M1-D32] A summary over 10 × is a jump only when its interval adds more than 0.1 % of the age at its end; one that adds less is printed with its step, ratio and share | `age` | `age-pause-cuts-visit`, `age-jump-never-visible` | M1-D12, M1-D32 |

@@ -1,0 +1,24 @@
+progress: scope capture GO 27 s wall · 1/1 scopes · elapsed 28 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+capture   3/0/0          30 s  GO
+logs: milestones/m1/logs/M1-D6.<scope>.log · record: loop_times.jsonl · tree e2a000209bc8+d4ec85662c14
+anchor: 56 path×scope entries moved by this run
+anchor: 502 paths checked · 20348 skipped (4 classes) · 2 never checked · 68 stale · 0 unclassified · 0 owed · 572 covered of 20920 visible
+verify: 3 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 27 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 1.11->3.11
+=== GO ===
+progress: still running redarm capture: plant capture-no-captions +7 · elapsed 30 s · ETA ~22 s — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm capture: plant capture-edge-ignored +6 · elapsed 1 min · ETA ~52 s — thin basis: as long again as the time so far for the 6 unit(s) running past their estimate
+progress: still running redarm capture: plant capture-edge-ignored +4 · elapsed 2 min · ETA ~1 min — thin basis: as long again as the time so far for the 5 unit(s) running past their estimate
+progress: still running redarm capture: plant capture-paint-ignored +2 · elapsed 2 min · ETA ~2 min — thin basis: as long again as the time so far for the 3 unit(s) running past their estimate
+progress: campaign capture 9/9 plants · RED 9 · GREEN 0 · ERROR 0 · 2 min
+capture · clean: proven by M1-D6 2026-12-23T11:50:29-05:00 (fingerprint f17ed9536f35) · a copy passed for M0-D233 2026-11-30T20:20:32-05:00
+capture · plant capture-no-captions · RED (proven: capture[smoke]: 1 failed; capture[smoke]: its own verdict NO-GO: the captures do not match §3.3) · re-armed: (c) the scope's check changed since its red - its entry or the runner
+capture · plant capture-edge-ignored · RED (proven: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the top bar of edge-leave is the same as edge's: th) · re-armed: (b) crates/sr-app/src/desktop.rs moved since its red
+capture · plant capture-paint-ignored · RED (proven: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the world's upper-left corner of paint differs from) · re-armed: (b) crates/sr-app/src/desktop.rs moved since its red
+capture · plant capture-star-panel-blank · RED (proven: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the right panel of select holds 3835 lit pixels, st) · re-armed: (b) crates/sr-app/src/desktop.rs moved since its red
+capture · plant capture-hover-ignored · RED (proven: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the right panel of hover is the same as select's: t) · re-armed: (b) crates/sr-app/src/desktop.rs moved since its red
+capture · plant capture-hover-off-world · RED (proven: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the right panel of hover-outside holds 10574 lit pi) · re-armed: (b) crates/sr-app/src/desktop.rs moved since its red
+capture · plant capture-glow-white-ignored · RED (proven: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the world of star-glow-white is the same as star-gl) · re-armed: (b) crates/sr-app/src/desktop.rs moved since its red
+capture · plant capture-zoom-ignored · RED (proven: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the world of star-zoom is the same as star-heat-fit) · re-armed: (b) crates/sr-app/src/desktop.rs moved since its red
+capture · plant capture-preset-at-ignored · RED (proven: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the world's upper-left of drop-at is the same as st) · re-armed: (b) crates/sr-app/src/desktop.rs moved since its red
+redarm: 9 plants · 9 red · 0 vouched · 0 green · 0 errors · scope capture · 2 min · 8 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-D6.capture.redarm.log
+=== GO ===

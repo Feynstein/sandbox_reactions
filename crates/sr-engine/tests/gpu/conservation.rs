@@ -583,6 +583,28 @@ fn the_supernova_in_a_leave_world_keeps_the_energy_invariant_within_g_cons() {
     energy_case(supernova_life());
 }
 
+// ---- the windows: a plant's own `cmd` (M1-TR1a; tests/gpu/conservation_window.rs), never the scope's whole run ----
+
+/// The supernova's first `steps` steps, the energy invariant graded as [`energy_case`] grades the life's. No ending to reach, so
+/// none of the life's own checks is read: a plant that breaks the life is red on the drift it names.
+pub(crate) fn window_energy(steps: u64) {
+    let cal = calibration::resolve(calibration::EMBEDDED, true).unwrap().expect("a calibration");
+    let scene = Scene::preset_mass("massive", cal.preset_mass_sb.massive, Default::default()).unwrap();
+    let l = run_life("window-supernova", scene, &["--edge", "leave"], 500, steps);
+    report(&l);
+    energy_case(&l);
+}
+
+/// The Sun-like life's first `steps` steps, the momentum invariant and the take-back's bound graded as [`momentum_case`] grades
+/// the life's.
+pub(crate) fn window_take_back(steps: u64) {
+    let cal = calibration::resolve(calibration::EMBEDDED, true).unwrap().expect("a calibration");
+    let scene = Scene::preset_mass("sun", cal.preset_mass_sb.sun, Default::default()).unwrap();
+    let l = run_life("window-sun", scene, &["--edge", "bounce"], 1_000, steps);
+    report(&l);
+    momentum_case(&l);
+}
+
 // ---- the grader, graded on hand-made records ----
 
 #[test]

@@ -1,0 +1,7 @@
+# M1-D9 | launch web | 2026-12-22T20:11:56-0500
+$ python3 -m http.server 47840 --bind 127.0.0.1 --directory web/dist
+127.0.0.1 - - [22/Dec/2026 20:11:57] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [22/Dec/2026 20:11:57] code 404, message File not found
+127.0.0.1 - - [22/Dec/2026 20:11:57] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [22/Dec/2026 20:11:57] "GET /sandbox-reactions.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Dec/2026 20:11:57] "GET /sandbox-reactions_bg.wasm HTTP/1.1" 200 -

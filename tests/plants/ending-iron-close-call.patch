@@ -1,0 +1,11 @@
+--- a/crates/sr-physics/src/observe/ending.rs
++++ b/crates/sr-physics/src/observe/ending.rs
+@@ -222,7 +222,7 @@
+             return self.predict(from).map(|p| Readout::Predicted(map_fates(p, supernova_at_least)));
+         }
+         let prediction = match self.predict(mass_sb)? {
+-            Prediction::Sure(Fate::WhiteDwarf) | Prediction::CloseCall(Fate::WhiteDwarf, Fate::Supernova) if stage == Stage::IronCore => {
++            Prediction::Sure(Fate::WhiteDwarf) | Prediction::CloseCall(Fate::WhiteDwarf, Fate::Supernova) if stage == Stage::Cloud => {
+                 Prediction::Sure(if mass_sb >= self.iron_cut { Fate::Supernova } else { Fate::WhiteDwarf })
+             }
+             other => other,

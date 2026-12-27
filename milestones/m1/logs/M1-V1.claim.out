@@ -1,0 +1,12 @@
+progress: scope plan_lint GO 0.07 s wall · 1/1 scopes · elapsed 2.46 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+plan_lint  142/0/0      0.06 s  GO
+FLAG type: milestones/m1/tasks/M1-V1_probe/reasons.py changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: milestones/m1/tasks/M1-V1_probe/rows.py changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: milestones/m1/tasks/M1-V1_probe/v1_held.rs changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: tools/pb/proposals.md changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+logs: milestones/m1/logs/M1-V1.<scope>.log · record: loop_times.jsonl · tree e2a000209bc8+d2c503fbf780
+anchor: 1 path×scope entries moved by this run
+anchor: 506 paths checked · 20402 skipped (4 classes) · 7 never checked · 76 stale · 0 unclassified · 0 owed · 589 covered of 20991 visible
+uncommitted: 181 path(s) not committed (54 changed, 127 untracked)
+verify: 142 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 arms owed · 0 NOT RUN · 0 not impacted · 0.17 s + loop 1.29 s · mode claim · jobs 8 · box laserax-ai · python 3.12.3 · load 2.96->2.96 · base: M1-V1's start 2026-12-25T10:46:48-05:00
+=== GO ===

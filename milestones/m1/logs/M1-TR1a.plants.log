@@ -1,0 +1,287 @@
+== 2026-12-23T12:19:20-05:00 plant no-grav-work · bash tests/gpu.sh conservation_window physics energy
+   Compiling sr-physics v0.0.0 (/tmp/claude-1000/s/729079349891/scratchpad/tr1a_copy/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/claude-1000/s/729079349891/scratchpad/tr1a_copy/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 23.74s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test conservation_window::energy_over_the_supernovas_first_2000_steps ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=2000 sim_time=11.793356 until=unmet
+window-supernova: 2000 steps, 4 checkpoints, t 0.02 → 11.79; edge "leave"; invariants at the end: mass 9.643941e3 (start 9.643941e3), momentum (+2.2256e-4, +2.8182e-4) (start (+2.0053e-7, +1.1958e-6)), energy +1.900025e5 (start -5.508871e5); |W| 5.4950e5
+window-supernova: energy invariant drift 8.892e0 |W| per τ_dyn at worst, bound 1e-3
+window-supernova: 4 of 4 windows over the bound; the five worst — 1505..2000: 8.89e0 · 513..1009: 1.05e0 · 1009..1505: 9.55e-1 · 1..513: 8.77e-2
+window-supernova: the worst window — steps 1505..2000, Δinvariant +8.7351e5: potential +8.7352e5 · radiated +7.6347e5 · thermal -5.4828e5 · cold -1.1074e5 · kinetic -9.9315e4 · nuclear_released -5.5393e3 · floor_added +2.7481e2 · escaped +1.1736e2 · neutrino_lost +0.0000e0 · neutrino_deposited +0.0000e0 · swallowed +0.0000e0 · tools +0.0000e0 · edit_potential +0.0000e0
+window-supernova: the whole life — steps 1..2000, Δinvariant +7.4089e5: radiated +4.9149e6 · nuclear_released -3.9681e6 · floor_added -2.4240e6 · kinetic +1.9192e6 · potential +7.4090e5 · thermal -3.6043e5 · cold -8.6351e4 · neutrino_lost +4.6723e3 · escaped +1.1736e2 · neutrino_deposited +0.0000e0 · swallowed +0.0000e0 · tools +0.0000e0 · edit_potential +0.0000e0
+
+thread 'conservation_window::energy_over_the_supernovas_first_2000_steps' (3172292) panicked at crates/sr-engine/tests/gpu/conservation.rs:547:5:
+window-supernova: energy invariant drift 8.892e0 |W| per τ_dyn, steps 1505..2000, over 1e-3 (UNVERIFIED: a D for a conservative gravity, §0.4)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    conservation_window::energy_over_the_supernovas_first_2000_steps
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 617 filtered out; finished in 47.92s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+exit=101 wall=72 s — plant no-grav-work · conservation_window energy
+== 2026-12-23T12:20:32-05:00 plant mid-predictor-sigma · bash tests/gpu.sh conservation_window physics energy
+   Compiling sr-physics v0.0.0 (/tmp/claude-1000/s/729079349891/scratchpad/tr1a_copy/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/claude-1000/s/729079349891/scratchpad/tr1a_copy/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 23.17s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test conservation_window::energy_over_the_supernovas_first_2000_steps ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=2000 sim_time=12.146184 until=unmet
+window-supernova: 2000 steps, 4 checkpoints, t 0.02 → 12.15; edge "leave"; invariants at the end: mass 9.643941e3 (start 9.643941e3), momentum (+1.1342e-5, +5.4709e-7) (start (+5.8376e-7, -2.2532e-7)), energy -5.507917e5 (start -5.508901e5); |W| 1.8809e6
+window-supernova: energy invariant drift 5.686e-5 |W| per τ_dyn at worst, bound 1e-3
+window-supernova: 0 of 4 windows over the bound; the five worst — 1505..2000: 5.69e-5 · 1009..1505: 3.23e-5 · 513..1009: 1.80e-5 · 1..513: 1.76e-5
+window-supernova: the worst window — steps 1505..2000, Δinvariant +4.8900e1: radiated +1.9064e5 · nuclear_released -1.2304e5 · potential -8.7796e4 · cold +2.5661e4 · thermal -8.7932e3 · kinetic +2.9702e3 · floor_added +2.4487e2 · escaped +1.6651e2 · neutrino_lost +0.0000e0 · neutrino_deposited +0.0000e0 · swallowed +0.0000e0 · tools +0.0000e0 · edit_potential +0.0000e0
+window-supernova: the whole life — steps 1..2000, Δinvariant +9.8372e1: radiated +6.9118e5 · potential -5.9055e5 · nuclear_released -3.3201e5 · cold +1.4791e5 · thermal +4.5407e4 · kinetic +3.7258e4 · floor_added +7.4418e2 · escaped +1.6651e2 · neutrino_lost +0.0000e0 · neutrino_deposited +0.0000e0 · swallowed +0.0000e0 · tools +0.0000e0 · edit_potential +0.0000e0
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 617 filtered out; finished in 40.02s
+
+exit=0 wall=63 s — plant mid-predictor-sigma · conservation_window energy
+== 2026-12-23T12:21:35-05:00 plant escaped-potential-unbooked · bash tests/gpu.sh conservation_window physics energy
+   Compiling sr-physics v0.0.0 (/tmp/claude-1000/s/729079349891/scratchpad/tr1a_copy/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/claude-1000/s/729079349891/scratchpad/tr1a_copy/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 27.32s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test conservation_window::energy_over_the_supernovas_first_2000_steps ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=2000 sim_time=12.150802 until=unmet
+window-supernova: 2000 steps, 4 checkpoints, t 0.02 → 12.15; edge "leave"; invariants at the end: mass 9.643941e3 (start 9.643941e3), momentum (+8.4697e-6, +1.4118e-5) (start (+2.0053e-7, +1.1958e-6)), energy -5.508527e5 (start -5.508975e5); |W| 1.8816e6
+window-supernova: energy invariant drift 1.930e-5 |W| per τ_dyn at worst, bound 1e-3
+window-supernova: 0 of 4 windows over the bound; the five worst — 1505..2000: 1.93e-5 · 513..1009: 1.43e-5 · 1009..1505: 1.35e-5 · 1..513: 1.16e-5
+window-supernova: the worst window — steps 1505..2000, Δinvariant +1.6600e1: radiated +1.9052e5 · nuclear_released -1.2319e5 · potential -8.8532e4 · cold +2.5857e4 · thermal -8.0371e3 · kinetic +2.9781e3 · floor_added +2.4454e2 · escaped +1.7400e2 · neutrino_lost +0.0000e0 · neutrino_deposited +0.0000e0 · swallowed +0.0000e0 · tools +0.0000e0 · edit_potential +0.0000e0
+window-supernova: the whole life — steps 1..2000, Δinvariant +4.4864e1: radiated +6.9135e5 · potential -5.9119e5 · nuclear_released -3.3222e5 · cold +1.4807e5 · thermal +4.5856e4 · kinetic +3.7261e4 · floor_added +7.4311e2 · escaped +1.7400e2 · neutrino_lost +0.0000e0 · neutrino_deposited +0.0000e0 · swallowed +0.0000e0 · tools +0.0000e0 · edit_potential +0.0000e0
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 617 filtered out; finished in 32.63s
+
+exit=0 wall=61 s — plant escaped-potential-unbooked · conservation_window energy
+== 2026-12-23T12:22:36-05:00 plant ledger-w-start-phi · bash tests/gpu.sh conservation_window physics energy
+   Compiling sr-physics v0.0.0 (/tmp/claude-1000/s/729079349891/scratchpad/tr1a_copy/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/claude-1000/s/729079349891/scratchpad/tr1a_copy/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 13.94s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test conservation_window::energy_over_the_supernovas_first_2000_steps ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=2000 sim_time=12.150802 until=unmet
+window-supernova: 2000 steps, 4 checkpoints, t 0.02 → 12.15; edge "leave"; invariants at the end: mass 9.643941e3 (start 9.643941e3), momentum (+8.4697e-6, +1.4118e-5) (start (+2.0053e-7, +1.1958e-6)), energy -5.506684e5 (start -5.509015e5); |W| 1.8814e6
+window-supernova: energy invariant drift 4.443e-4 |W| per τ_dyn at worst, bound 1e-3
+window-supernova: 0 of 4 windows over the bound; the five worst — 1009..1505: 4.44e-4 · 513..1009: 2.97e-4 · 1..513: 2.44e-4 · 1505..2000: 2.31e-4
+window-supernova: the worst window — steps 1009..1505, Δinvariant -3.4071e2: radiated +2.8231e5 · nuclear_released -1.5032e5 · potential -1.3687e5 · cold +3.4921e4 · thermal -1.9113e4 · kinetic -1.1510e4 · floor_added +2.3896e2 · neutrino_lost +0.0000e0 · neutrino_deposited +0.0000e0 · escaped +0.0000e0 · swallowed +0.0000e0 · tools +0.0000e0 · edit_potential +0.0000e0
+window-supernova: the whole life — steps 1..2000, Δinvariant +2.3314e2: radiated +6.9135e5 · potential -5.9100e5 · nuclear_released -3.3222e5 · cold +1.4807e5 · thermal +4.5856e4 · kinetic +3.7261e4 · floor_added +7.4311e2 · escaped +1.6637e2 · neutrino_lost +0.0000e0 · neutrino_deposited +0.0000e0 · swallowed +0.0000e0 · tools +0.0000e0 · edit_potential +0.0000e0
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 617 filtered out; finished in 29.05s
+
+exit=0 wall=43 s — plant ledger-w-start-phi · conservation_window energy
+== 2026-12-23T12:23:19-05:00 plant grav-net-self-force · bash tests/gpu.sh conservation_window physics take_back
+   Compiling sr-physics v0.0.0 (/tmp/claude-1000/s/729079349891/scratchpad/tr1a_copy/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/claude-1000/s/729079349891/scratchpad/tr1a_copy/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 15.24s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test conservation_window::take_back_over_the_sun_likes_first_2000_steps ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=2000 sim_time=24.587492 until=unmet
+window-sun: 2000 steps, 2 checkpoints, t 0.03 → 24.59; edge "bounce"; invariants at the end: mass 3.136724e3 (start 3.136724e3), momentum (-7.2443e-7, -3.0529e-6) (start (-6.8173e-7, +1.3597e-7)), energy -1.805759e5 (start -1.805928e5); |W| 5.5779e5
+window-sun: momentum invariant drift 3.467e-9 of the running peak Σm|u| at worst (step 1009); over the instant Σm|u| 8.340e-9 (step 2000, not graded); at the end Δp (-4.2698e-8, -3.1889e-6) of Σm|u| 3.8238e2; bound 1e-5
+window-sun: the whole life's momentum terms — steps 1..2000, Δinvariant (-4.2698e-8, -3.1889e-6): grid (-5.5363e-3, -2.5947e-4) · sinks (+0.0000e0, +0.0000e0) · escaped (+5.5362e-3, +2.5628e-4) · held (+0.0000e0, +0.0000e0)
+window-sun: |Δp| along the life — 1009: 4.12e-6 (Σm|u| 1.19e3) · 2000: 3.19e-6 (Σm|u| 3.82e2)
+window-sun: taken back over the life 7.711483e1 = 6.491e-2 of the running peak Σm|u| 1.1880e3 (2000 steps); at worst 6.491e-2 of the running peak (step 2000), bound 5e-3 at every checkpoint and at the end (M0-D246); an f32 sum of 2000 steps: ulp 7.629e-6, so a step's take-back under 3.815e-6 (9.89e-5 of the mean step's 3.856e-2) adds nothing at the end, and the sum's rounding is at most 7.629e-3 = 9.89e-5 of it (6.42e-6 of the peak)
+window-sun: taken back along the life — 1009: 4.022e1 = 3.39e-2 of the peak · 2000: 7.711e1 = 6.49e-2 of the peak
+
+thread 'conservation_window::take_back_over_the_sun_likes_first_2000_steps' (3221251) panicked at crates/sr-engine/tests/gpu/conservation.rs:529:5:
+window-sun: taken back 6.491e-2 of the running peak Σm|u| at step 2000, over 5e-3 (§5.1 G-CONS, §0.5 [M0-D214]: a force that is not P4's own)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    conservation_window::take_back_over_the_sun_likes_first_2000_steps
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 617 filtered out; finished in 22.03s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+exit=101 wall=37 s — plant grav-net-self-force · conservation_window take_back
+== 2026-12-23T12:24:08-05:00 plant mid-predictor-sigma · bash tests/gpu.sh conservation physics the_supernova_in_a_leave_world_keeps_the_energy
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling sr-physics v0.0.0 (/tmp/claude-1000/s/729079349891/scratchpad/tr1a_copy/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/claude-1000/s/729079349891/scratchpad/tr1a_copy/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 19.61s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test conservation::the_supernova_in_a_leave_world_keeps_the_energy_invariant_within_g_cons ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=26146 sim_time=201.245957 until=met
+supernova: 26146 steps, 52 checkpoints, t 0.02 → 200.57; edge "leave"; invariants at the end: mass 9.643941e3 (start 9.643941e3), momentum (-1.2001e-2, +9.6849e-3) (start (+5.8376e-7, -2.2532e-7)), energy -6.769895e5 (start -5.508901e5); |W| 8.6798e6
+supernova: energy invariant drift 3.284e-1 |W| per τ_dyn at worst, bound 1e-3
+supernova: 25 of 52 windows over the bound; the five worst — 21506..22002: 3.28e-1 · 24002..24514: 1.55e-1 · 19009..19505: 9.47e-2 · 20002..20514: 9.22e-2 · 22002..22514: 9.11e-2
+supernova: the worst window — steps 21506..22002, Δinvariant -5.5703e4: potential -1.9572e6 · radiated +1.0909e6 · nuclear_released +1.0809e6 · floor_added -4.7112e5 · cold +3.4182e5 · thermal -1.8897e5 · kinetic +2.7569e4 · escaped +1.7412e4 · neutrino_lost +3.0308e3 · neutrino_deposited -3.6593e0 · swallowed +0.0000e0 · tools +0.0000e0 · edit_potential +0.0000e0
+supernova: the whole life — steps 1..26002, Δinvariant -1.2610e5: radiated +3.7712e7 · nuclear_released -3.1453e7 · potential -7.3894e6 · cold +1.9306e6 · floor_added -1.1163e6 · escaped +3.9385e5 · thermal -3.3718e5 · neutrino_lost +1.0128e5 · kinetic +3.2073e4 · neutrino_deposited -8.3776e1 · swallowed +0.0000e0 · tools +0.0000e0 · edit_potential +0.0000e0
+
+thread 'conservation::the_supernova_in_a_leave_world_keeps_the_energy_invariant_within_g_cons' (3229286) panicked at crates/sr-engine/tests/gpu/conservation.rs:547:5:
+supernova: energy invariant drift 3.284e-1 |W| per τ_dyn, steps 21506..22002, over 1e-3 (UNVERIFIED: a D for a conservative gravity, §0.4)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    conservation::the_supernova_in_a_leave_world_keeps_the_energy_invariant_within_g_cons
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 617 filtered out; finished in 779.45s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+exit=101 wall=800 s — plant mid-predictor-sigma · conservation the_supernova_in_a_leave_world_keeps_the_energy
+== 2026-12-23T12:37:28-05:00 plant escaped-potential-unbooked · bash tests/gpu.sh conservation physics the_supernova_in_a_leave_world_keeps_the_energy
+   Compiling sr-physics v0.0.0 (/tmp/claude-1000/s/729079349891/scratchpad/tr1a_copy/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/claude-1000/s/729079349891/scratchpad/tr1a_copy/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 18.73s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test conservation::the_supernova_in_a_leave_world_keeps_the_energy_invariant_within_g_cons ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=26002 sim_time=200.425922 until=met
+supernova: 26002 steps, 51 checkpoints, t 0.02 → 198.02; edge "leave"; invariants at the end: mass 9.643942e3 (start 9.643941e3), momentum (-1.5819e-2, -2.5569e-2) (start (+2.0053e-7, +1.1958e-6)), energy -4.667050e5 (start -5.508975e5); |W| 8.3770e6
+supernova: energy invariant drift 4.562e-2 |W| per τ_dyn at worst, bound 1e-3
+supernova: 28 of 51 windows over the bound; the five worst — 18001..18513: 4.56e-2 · 17505..18001: 4.55e-2 · 18513..19009: 4.35e-2 · 17009..17505: 4.29e-2 · 19009..19505: 3.97e-2
+supernova: the worst window — steps 18001..18513, Δinvariant +4.7566e3: radiated +1.5599e6 · nuclear_released -1.3806e6 · potential -3.6140e5 · cold +1.4972e5 · escaped +2.7597e4 · thermal +9.5035e3 · neutrino_lost +2.9660e3 · kinetic -2.9649e3 · neutrino_deposited +0.0000e0 · swallowed +0.0000e0 · floor_added +0.0000e0 · tools +0.0000e0 · edit_potential +0.0000e0
+supernova: the whole life — steps 1..25506, Δinvariant +8.4193e4: radiated +3.7000e7 · nuclear_released -2.9984e7 · potential -7.0867e6 · floor_added -1.9330e6 · cold +1.7574e6 · escaped +4.7448e5 · thermal -2.9169e5 · neutrino_lost +1.2566e5 · kinetic +2.2625e4 · neutrino_deposited -7.7926e2 · swallowed +0.0000e0 · tools +0.0000e0 · edit_potential +0.0000e0
+
+thread 'conservation::the_supernova_in_a_leave_world_keeps_the_energy_invariant_within_g_cons' (3392203) panicked at crates/sr-engine/tests/gpu/conservation.rs:547:5:
+supernova: energy invariant drift 4.562e-2 |W| per τ_dyn, steps 18001..18513, over 1e-3 (UNVERIFIED: a D for a conservative gravity, §0.4)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    conservation::the_supernova_in_a_leave_world_keeps_the_energy_invariant_within_g_cons
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 617 filtered out; finished in 518.01s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+exit=101 wall=537 s — plant escaped-potential-unbooked · conservation the_supernova_in_a_leave_world_keeps_the_energy
+== 2026-12-23T12:46:25-05:00 plant ledger-w-start-phi · bash tests/gpu.sh conservation physics the_supernova_in_a_leave_world_keeps_the_energy
+   Compiling sr-physics v0.0.0 (/tmp/claude-1000/s/729079349891/scratchpad/tr1a_copy/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/claude-1000/s/729079349891/scratchpad/tr1a_copy/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 22.78s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test conservation::the_supernova_in_a_leave_world_keeps_the_energy_invariant_within_g_cons ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=26002 sim_time=200.425922 until=met
+supernova: 26002 steps, 51 checkpoints, t 0.02 → 198.02; edge "leave"; invariants at the end: mass 9.643942e3 (start 9.643941e3), momentum (-1.5819e-2, -2.5569e-2) (start (+2.0053e-7, +1.1958e-6)), energy -5.508134e5 (start -5.509015e5); |W| 8.3770e6
+supernova: energy invariant drift 5.308e-2 |W| per τ_dyn at worst, bound 1e-3
+supernova: 12 of 51 windows over the bound; the five worst — 20514..21010: 5.31e-2 · 21010..21506: 4.33e-2 · 23010..23506: 1.56e-2 · 22002..22514: 1.04e-2 · 22514..23010: 9.97e-3
+supernova: the worst window — steps 20514..21010, Δinvariant +8.6131e3: radiated +1.5501e6 · nuclear_released -1.3202e6 · potential -3.0639e5 · thermal +1.1931e5 · cold -6.7727e4 · escaped +2.2457e4 · neutrino_lost +1.5185e4 · kinetic -4.1451e3 · neutrino_deposited -1.0431e0 · swallowed +0.0000e0 · floor_added +0.0000e0 · tools +0.0000e0 · edit_potential +0.0000e0
+supernova: the whole life — steps 1..25506, Δinvariant +8.8147e1: radiated +3.7000e7 · nuclear_released -2.9984e7 · potential -7.0866e6 · floor_added -1.9330e6 · cold +1.7574e6 · escaped +3.9031e5 · thermal -2.9169e5 · neutrino_lost +1.2566e5 · kinetic +2.2625e4 · neutrino_deposited -7.7926e2 · swallowed +0.0000e0 · tools +0.0000e0 · edit_potential +0.0000e0
+
+thread 'conservation::the_supernova_in_a_leave_world_keeps_the_energy_invariant_within_g_cons' (3508153) panicked at crates/sr-engine/tests/gpu/conservation.rs:547:5:
+supernova: energy invariant drift 5.308e-2 |W| per τ_dyn, steps 20514..21010, over 1e-3 (UNVERIFIED: a D for a conservative gravity, §0.4)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    conservation::the_supernova_in_a_leave_world_keeps_the_energy_invariant_within_g_cons
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 617 filtered out; finished in 564.59s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+exit=101 wall=587 s — plant ledger-w-start-phi · conservation the_supernova_in_a_leave_world_keeps_the_energy
+== 2026-12-23T12:56:12-05:00 plant burn-clock-skips-all · bash tests/gpu.sh age physics the_graders
+   Compiling sr-physics v0.0.0 (/tmp/claude-1000/s/729079349891/scratchpad/tr1a_copy/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/claude-1000/s/729079349891/scratchpad/tr1a_copy/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 21.63s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test age::the_graders_refuse_a_falling_age_a_jump_and_a_clock_off_the_suns_life ... 
+thread 'age::the_graders_refuse_a_falling_age_a_jump_and_a_clock_off_the_suns_life' (3702600) panicked at crates/sr-engine/tests/gpu/age.rs:533:34:
+called `Result::unwrap_err()` on an `Ok` value: {"main_sequence": StageAge { gained: 695.0, rates: [5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 505.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0], worst_visit: 101.0, worst_stage: 101.0, skipped: [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9), (9, 10), (10, 11), (11, 12), (12, 13), (13, 14), (14, 15), (15, 16), (16, 17), (17, 18), (18, 19), (19, 20), (20, 21), (21, 22), (22, 23), (23, 24), (24, 25), (25, 26), (26, 27), (27, 28), (28, 29), (29, 30), (30, 31), (31, 32), (32, 33), (33, 34), (34, 35), (35, 36), (36, 37), (37, 38), (38, 39), (39, 40)], skipped_over: 1 }}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    age::the_graders_refuse_a_falling_age_a_jump_and_a_clock_off_the_suns_life
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 617 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+exit=101 wall=22 s — plant burn-clock-skips-all · age the_graders
+== 2026-12-23T12:56:34-05:00 plant phi-unclamped · bash tests/gpu.sh age_window physics the_age_never
+   Compiling sr-physics v0.0.0 (/tmp/claude-1000/s/729079349891/scratchpad/tr1a_copy/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/claude-1000/s/729079349891/scratchpad/tr1a_copy/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 22.77s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test age_window::the_age_never_falls_over_the_touched_lifes_first_8000_steps ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+PB-PROGRESS age-touch-window step=3200 of=?
+touch-window step=3200 t=20.59 stage=main_sequence banked=main_sequence id=1 M=9479.0 X_H,c=0.682 Σ_c=5.734 R=57.5 age=8.1317e5 yr
+PB-PROGRESS age-touch-window step=6400 of=?
+touch-window step=6400 t=52.63 stage=main_sequence banked=main_sequence id=1 M=9104.5 X_H,c=0.534 Σ_c=7.671 R=52.6 age=3.4551e6 yr
+SR-HEADLESS DONE steps=8000 sim_time=69.746790 until=unmet
+
+thread 'age_window::the_age_never_falls_over_the_touched_lifes_first_8000_steps' (3709359) panicked at crates/sr-engine/tests/gpu/age.rs:491:42:
+touch: the age fell between step 7040 and step 7056 (object 1, stage main_sequence → main_sequence): 4.080590e6 → 3.790193e6 years
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    age_window::the_age_never_falls_over_the_touched_lifes_first_8000_steps
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 617 filtered out; finished in 933.90s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+exit=101 wall=957 s — plant phi-unclamped · age_window the_age_never
+== 2026-12-23T13:12:31-05:00 plant age-burn-unbounded · bash tests/gpu.sh age physics the_age_of_a_sun_like_star_with_iron
+   Compiling sr-physics v0.0.0 (/tmp/claude-1000/s/729079349891/scratchpad/tr1a_copy/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/claude-1000/s/729079349891/scratchpad/tr1a_copy/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 12.75s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test age::the_age_of_a_sun_like_star_with_iron_painted_into_its_centre_never_jumps ... graders graded on hand-made values
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+PB-PROGRESS age-iron step=3200 of=?
+iron step=3200 t=38.43 stage=main_sequence banked=main_sequence id=1 M=3122.2 X_H,c=0.725 Σ_c=8.811 R=14.6 age=2.1991e8 yr
+PB-PROGRESS age-iron step=6412 of=?
+iron step=6412 t=73.39 stage=main_sequence banked=main_sequence id=1 M=3374.7 X_H,c=0.512 Σ_c=12.433 R=17.0 age=1.6232e9 yr
+SR-HEADLESS DONE steps=7000 sim_time=79.884996 until=unmet
+iron: 7000 steps, exit 2, 437 ticks with an age
+iron: X_H,c fell 0.201 with the iron; the age 2.8643e8 → 1.5930e9 years over the 64 ticks after it
+
+thread 'age::the_age_of_a_sun_like_star_with_iron_painted_into_its_centre_never_jumps' (100514) panicked at crates/sr-engine/tests/gpu/age.rs:791:58:
+iron: the age jumped in main_sequence at step 4640: 4.0536e9 years per t.u., 1108.6 × the median 3.6563e6 of this visit of the stage (bound 10 ×)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    age::the_age_of_a_sun_like_star_with_iron_painted_into_its_centre_never_jumps
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 617 filtered out; finished in 498.91s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+exit=101 wall=511 s — plant age-burn-unbounded · age the_age_of_a_sun_like_star_with_iron

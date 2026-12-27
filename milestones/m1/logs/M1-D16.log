@@ -1,0 +1,139 @@
+M1-D16 log · linux-pc · RTX 5090 (UUID per nvidia-smi) · started 2026-12-24T15:25:04-0500
+GPU 0: NVIDIA GeForce RTX 5090 (UUID: GPU-22698415-4236-6cdf-a7ca-f2be237ded2a)
+GPU 1: Quadro RTX 4000 (UUID: GPU-c305a483-5c18-2182-03ae-92554ffc530f)
+build start 15:25:04
+    Finished `release` profile [optimized] target(s) in 0.12s
+  Executable tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+== memory 15:25:21
+  2472 MiB  card 0    20.3 s  cut        sun_burn  sunburn::
+  2037 MiB  card 0    14.6 s  ok 5       timing  timing::
+  1265 MiB  card 0    20.1 s  cut        latch  latch::
+  1222 MiB  card 0    20.1 s  cut        dump  dump::
+  1058 MiB  card 0    20.1 s  cut        top_speed  top::the_life
+  1058 MiB  card 0    20.1 s  cut        warp  warp::
+  1053 MiB  card 0    20.1 s  cut        fps  fps::rung_
+  1006 MiB  card 0    20.1 s  cut        fps  fps::the_whole_life
+  1006 MiB  card 0     3.2 s  ok 1       top_speed  top::max_plans
+   887 MiB  card 0    10.1 s  ok 8       ledger  ledger::
+   875 MiB  card 0    20.1 s  cut        observe_run  observe::
+   866 MiB  card 0    20.1 s  cut        endings  endings::a_cloud_at_m_ign_over_1_25
+   858 MiB  card 0    20.1 s  cut        conservation  conservation::
+   850 MiB  card 0    20.1 s  cut        stages  stages::the_massive
+   850 MiB  card 0    20.1 s  cut        endings  endings::the_massive
+   850 MiB  card 0    20.1 s  cut        fit  fit::
+   848 MiB  card 0    20.1 s  cut        stages  stages::the_sun_like
+   848 MiB  card 0    20.1 s  cut        endings  endings::the_sun_like
+   848 MiB  card 0    20.1 s  cut        squeeze  squeeze::
+   848 MiB  card 0    20.1 s  cut        virial  virial::
+   844 MiB  card 0    20.1 s  cut        stages  stages::the_giant
+   844 MiB  card 0    20.1 s  cut        endings  endings::the_giant
+   843 MiB  card 0    20.1 s  cut        multi  multi::
+   839 MiB  card 0    14.7 s  ok 35      sink  sink::
+   838 MiB  card 0    20.1 s  cut        endings  endings::a_cloud_at_m_bh_over_1_25
+   834 MiB  card 0    20.1 s  cut        endings  endings::a_cloud_at_m_up_times_1_25
+   830 MiB  card 0    20.1 s  cut        calibrate_bisect  calibrate_bisect::
+   821 MiB  card 0    20.1 s  cut        edits  edit::
+   812 MiB  card 0    20.1 s  cut        stage_order  stage_order::
+   804 MiB  card 0    20.1 s  cut        endings  endings::a_cloud_at_m_bh_times_1_25
+   802 MiB  card 0    20.1 s  cut        touch  touch::
+   800 MiB  card 0    20.1 s  cut        endings  endings::a_cloud_at_m_up_over_1_25
+   744 MiB  card 0    20.1 s  cut        age  age::
+   675 MiB  card 0     5.2 s  ok 16      heat_stiff  heat::stiff::
+   669 MiB  card 0     1.8 s  ok 8       scene  scene::
+   607 MiB  card 0    10.7 s  ok 7       extents  extents::
+   567 MiB  card 0     8.0 s  ok 8       box  box::
+   533 MiB  card 0     4.9 s  FAILED 2   cpu_gpu  cpu_gpu::
+   438 MiB  card 0     3.3 s  ok 8       heat_limiter  heat::limiter::
+   433 MiB  card 0     6.1 s  ok 15      nu_heat  nuheat::
+   409 MiB  card 0     6.9 s  ok 22      burn_cell  burn::cell::
+   409 MiB  card 0     3.1 s  ok 18      neutrino  neutrino::
+   401 MiB  card 0     7.4 s  ok 5       heat_multigrid  heat::multigrid::
+   309 MiB  card 0     5.7 s  ok 14      radiation_force  radforce::
+   257 MiB  card 0     9.4 s  ok 6       frames  frames::
+   235 MiB  card 0     6.0 s  ok 7       bench  bench::
+   229 MiB  card 0    10.2 s  ok 21      sod  sod::
+   225 MiB  card 0     3.5 s  ok 8       dt  dt::
+   223 MiB  card 0     7.9 s  ok 7       edges  edges::
+   223 MiB  card 0     2.1 s  ok 6       twin  twin::
+   223 MiB  card 0     2.6 s  ok 14      heat_gauss  heat::gauss::
+   223 MiB  card 0     2.2 s  ok 8       heat_implicit  heat::implicit::
+   223 MiB  card 0     8.4 s  ok 8       cold_core  cold_core::
+   219 MiB  card 0     7.1 s  ok 6       edits_file  edits_file::
+   217 MiB  card 0     7.2 s  ok 7       summary  summary::
+   216 MiB  card 0     1.6 s  ok 4       burn_order  burn::order::
+   213 MiB  card 0     2.9 s  ok 13      grav_force  grav::force::
+   213 MiB  card 0     1.7 s  ok 7       grav_selfforce  grav::selfforce::
+   213 MiB  card 0     5.1 s  ok 12      floors  floors::
+   213 MiB  card 0    20.1 s  cut        views  views::
+   211 MiB  card 0     2.2 s  ok 4       booking  booking::
+   211 MiB  card 0     4.6 s  ok 10      glow  glow::
+   204 MiB  card 0     3.8 s  ok 8       fft  fft::
+   204 MiB  card 0     3.6 s  ok 12      state  state::
+    10 MiB  card 0     2.1 s  ok 6       collapse  collapse::
+     9 MiB  card 0     1.9 s  ok 10      adapter  adapter::
+     6 MiB  card 0     0.6 s  ok 6       jeans  jeans::
+     0 MiB  card -    20.0 s  cut        preset_cloud  preset::
+     0 MiB  card -     0.0 s  ok 1       fps  fps::refuses
+     0 MiB  card -     0.0 s  ok 1       top_speed  top::refuses
+     0 MiB  card -     0.0 s  ok 1       thermostat  thermostat::the_graders
+     0 MiB  card -     0.3 s  ok 14      calibration  calibration::
+     0 MiB  card -     1.3 s  ok 9       calibrate_cold  calibrate_cold::
+     0 MiB  card -    20.0 s  cut        held_core  held_core::
+     0 MiB  card -     0.1 s  ok 15      calibrate_order  calibrate_order::
+     0 MiB  card -     0.0 s  ok 12      readouts  readouts::
+76 commands; the card's peak with 3 at a time: {0: 5909, 1: 240}
+== slow ledger 15:31:36
+n=1  slowest    9.2 s  mean    9.2 s  per test    9.2 s  a process 887 MiB  card peak 3507 MiB  use 34 %  ['ok 8']
+n=2  slowest   12.5 s  mean   11.8 s  per test    6.3 s  a process 887 MiB  card peak 4433 MiB  use 65 %  ['ok 8']
+n=4  slowest   35.3 s  mean   21.7 s  per test    8.8 s  a process 887 MiB  card peak 5922 MiB  use 46 %  ['ok 8']
+n=6  slowest   48.3 s  mean   33.0 s  per test    8.0 s  a process 887 MiB  card peak 7997 MiB  use 47 %  ['ok 8']
+n=8  slowest   58.5 s  mean   44.9 s  per test    7.3 s  a process 887 MiB  card peak 9041 MiB  use 44 %  ['ok 8']
+n=1  slowest    9.4 s  mean    9.4 s  per test    9.4 s  a process 887 MiB  card peak 3242 MiB  use 21 %  ['ok 8']
+== slow conservation_window::energy 15:34:45
+n=2  slowest   49.4 s  mean   49.3 s  per test   24.7 s  a process 848 MiB  card peak 4541 MiB  use 71 %  ['ok 1']
+n=3  slowest   59.8 s  mean   59.6 s  per test   19.9 s  a process 848 MiB  card peak 5278 MiB  use 77 %  ['ok 1']
+== slow conservation_window::energy 15:38:37
+n=4  slowest   73.8 s  mean   69.8 s  per test   18.4 s  a process 848 MiB  card peak 4580 MiB  use 85 %  ['ok 1']
+n=6  slowest  104.6 s  mean   98.1 s  per test   17.4 s  a process 848 MiB  card peak 7035 MiB  use 88 %  ['ok 1']
+  Executable unittests src/lib.rs (build/target/release/deps/sr_physics-966c57c717c01f2d)
+  Executable unittests src/main.rs (build/target/release/deps/sandbox_reactions-2151d31dcc418aca)
+== CPU tests, 1 then 8 at once 15:41:51
+crates/sr-physics alone: 0 .325861218
+crates/sr-physics slowest of 8: 0 .792126517
+crates/sr-app alone: 0 1.306689532
+crates/sr-app slowest of 8: 0 5.344991832
+Mem:             188          30          16           0         129         157
+1 9 build fps top_speed state latch bench warp timing frames
+2 2 sun_burn held_core
+4 53 burn_cell burn_order neutrino sink nu_heat summary ledger preset_cloud observe_run stage_order stages endings touch conservation age squeeze fit virial thermostat multi edits edits_file sod edges collapse jeans twin cpu_gpu heat_gauss heat_implicit heat_limiter heat_stiff heat_multigrid radiation_force grav_force grav_selfforce fft adapter booking floors dt box scene dump calibration calibrate_cold cold_core calibrate_bisect calibrate_order readouts views extents glow
+8 27 registry eos rates objects classify ending age_clock fft_twin riemann face_work sheet time_control strings formats blackbody ui_topbar ui_banner ui_theme ui_world ui_tools ui_presets ui_display ui_star ui_legend ui_zoom ui_remnant ui_inspect
+== cpu_gpu at bd1416a0 Thu Dec 10 16:13:45 2026 -0500: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 579 filtered out; finished in 11.45s 
+== cpu_gpu at ab35a065: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 595 filtered out; finished in 27.90s 
+== cpu_gpu at 3452a6f9: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 585 filtered out; finished in 28.77s 
+== cpu_gpu at b98a8466: 
+== cpu_gpu at 5f72d6be: 
+== cpu_gpu at 2a8dda6f: 
+== cpu_gpu at 5672310c: 
+== cpu_gpu at a35ba1cd: 
+== cpu_gpu at a35ba1cd: ref_disk.json: relative L1 in E 2.8963834692815804e-3 > 1e-3 test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 609 filtered out; finished in 28.23s 
+== cpu_gpu at b98a8466: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 599 filtered out; finished in 13.21s 
+== real sweep of eos rates grav_selfforce fft 15:51:49
+(the empty cpu_gpu lines above: my 200 s limit ran out while queued for the build, not a verdict; two were run again)
+eos · clean · GO
+eos · plant eos-exponent · RED (proven: 7 failed) · re-armed: (c) the scope's check changed since its red - its entry or the runner
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope eos · 3 min · 2 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-D16.eos.redarm.log
+rates · clean · GO
+rates · plant rates-table-shift · RED (proven: 3 failed) · re-armed: (c) the scope's check changed since its red - its entry or the runner
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope rates · 3 min · 2 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-D16.rates.redarm.log
+grav_selfforce · clean · GO
+grav_selfforce · plant grav-kernel-shift · RED (proven: 7 failed) · re-armed: (c) the scope's check changed since its red - its entry or the runner
+grav_selfforce · plant grav-gradient-backward · RED (proven: 4 failed) · re-armed: (c) the scope's check changed since its red - its entry or the runner
+grav_selfforce · plant grav-ring-one-sided · RED (proven: 2 failed) · re-armed: (c) the scope's check changed since its red - its entry or the runner
+grav_selfforce · plant grav-twin-ring-one-sided · RED (proven: 3 failed) · re-armed: (c) the scope's check changed since its red - its entry or the runner
+redarm: 4 plants · 4 red · 0 vouched · 0 green · 0 errors · scope grav_selfforce · 3 min · 4 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-D16.grav_selfforce.redarm.log
+fft · clean · GO
+fft · plant fft-gpu-bitreverse · RED (proven: 7 failed) · re-armed: (c) the scope's check changed since its red - its entry or the runner
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope fft · 3 min · 2 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-D16.fft.redarm.log
+4 group(s) side by side within 8 slots (at most 8 held at once), then 0 alone, one after another
+moved: 4 of 4 armed scopes, plants RED 7, GREEN 0, ERROR 0 · 3 min · box laserax-ai · 0 arms owed
+=== GO ===

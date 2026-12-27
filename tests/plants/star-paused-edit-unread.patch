@@ -1,8 +1,8 @@
 --- a/crates/sr-app/src/ui/banner.rs
 +++ b/crates/sr-app/src/ui/banner.rs
-@@ -243,7 +243,7 @@
-             self.watched = world;
-         }
+@@ -286,7 +286,7 @@
+         let summary = &frame.summary;
+         self.matter = !summary.sinks.is_empty() || summary.blocks.iter().any(|b| b.max_sigma >= self.sigma_vac);
          if sent == Sent::Edits {
 -            self.stars.refresh(&frame.summary);
 +            // Planted: the edits' frame read by no observer — the readout catches up at the next step (M0-D261's plant).

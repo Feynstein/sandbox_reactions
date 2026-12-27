@@ -1,0 +1,36 @@
+   Compiling sr-physics v0.0.0 (/tmp/claude-1000/s/759952284083/scratchpad/d31/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/claude-1000/s/759952284083/scratchpad/d31/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 12.75s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 2 tests
+giant: preset giant at 18963.9; calibration physics_hash 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402; Q_H 8700
+mup: preset massive at 7815.0; calibration physics_hash 8e2de6e4ab6eb78757c35d2686bf6ac59be47a568a2f5bede1f7008953886402; Q_H 8700
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+mup step=17 t=0.17 shown=none M=7815.0 X_H,c=0.735
+giant step=17 t=0.15 shown=none M=18963.9 X_H,c=0.735
+mup step=33 t=0.31 shown=protostar M=7815.0 X_H,c=0.735
+giant step=33 t=0.26 shown=protostar M=18963.9 X_H,c=0.735
+mup step=721 t=4.47 shown=main_sequence M=7802.6 X_H,c=0.734
+giant step=785 t=4.04 shown=main_sequence M=18946.6 X_H,c=0.733
+giant step=1169 t=6.06 shown=he_core M=18933.0 X_H,c=0.717
+test squeeze::d31_giant has been running for over 60 seconds
+test squeeze::d31_mup has been running for over 60 seconds
+giant step=6993 t=53.56 shown=o_burn M=17364.5 X_H,c=0.220
+giant step=7457 t=56.71 shown=si_burn M=17207.6 X_H,c=0.197
+giant step=8273 t=61.04 shown=core_collapse M=16965.6 X_H,c=0.144
+SR-HEADLESS DONE steps=8273 sim_time=61.036898 until=met
+giant: 8273 steps, exit 0, durations (t.u.) {"he_core": 47.50152411265299, "main_sequence": 2.0193974408321083, "o_burn": 3.1472544581629336, "protostar": 3.7754400582052767, "si_burn": 4.329031580127776}
+test squeeze::d31_giant ... ok
+mup step=15457 t=147.95 shown=he_core M=7196.1 X_H,c=0.211
+mup step=20481 t=194.46 shown=o_burn M=6814.2 X_H,c=0.038
+mup step=22465 t=209.38 shown=si_burn M=6309.1 X_H,c=0.022
+mup step=24305 t=221.82 shown=iron_core M=5634.1 X_H,c=0.001
+mup step=26145 t=233.09 shown=core_collapse M=4970.2 X_H,c=0.014
+SR-HEADLESS DONE steps=26145 sim_time=233.092428 until=met
+mup: 26145 steps, exit 0, durations (t.u.) {"he_core": 46.50967760384083, "iron_core": 11.27680607419461, "main_sequence": 143.48599677160382, "o_burn": 14.91231523733586, "protostar": 4.157620294485241, "si_burn": 12.439339831471443}
+test squeeze::d31_mup ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 622 filtered out; finished in 321.40s
+

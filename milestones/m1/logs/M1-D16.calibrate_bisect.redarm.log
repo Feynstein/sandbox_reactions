@@ -1,0 +1,13 @@
+==== 2026-12-24T15:59:48-05:00 calibrate_bisect · clean · a fresh scratch copy of the tree
+== 2026-12-24T15:59:51-05:00 calibrate_bisect · task M1-D16 · box laserax-ai :: bash tests/gpu.sh calibrate_bisect physics
+-- calibrate_bisect · exit=stopped by SIGINT · 38.82 s
+(died of a native fault: signal 2 SIGINT)
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-men994ia/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-men994ia/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 24.08s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 20 tests
+test calibrate_bisect::a_bracket_whose_ends_agree_is_refused_after_two_runs ... ok
+test calibrate_bisect::a_continued_life_that_already_met_its_until_ends_at_once ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+

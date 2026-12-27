@@ -1,0 +1,12 @@
+--- a/crates/sr-app/src/ui/right.rs
++++ b/crates/sr-app/src/ui/right.rs
+@@ -106,7 +106,8 @@
+                 (Stage::Protostar, Some(Stage::Collapsing)) => self.early = Some(Stage::Protostar),
+                 _ => {}
+             }
+-            self.still_since = (s.raw == Stage::FailedStar).then(|| self.still_since.unwrap_or(now));
++            // Planted: the count goes on while the gas spreads.
++            self.still_since = self.still_since.or((s.raw == Stage::FailedStar).then_some(now));
+         }
+         if s.raw == Stage::FailedStar && self.still_since.is_some_and(|since| now - since >= ENDING_HOLD_MIN) {
+             self.failed = true;

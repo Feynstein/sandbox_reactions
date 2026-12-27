@@ -86,7 +86,6 @@ impl Tools {
         Tools { tool: Tool::Brush, species: paintable.first().copied().unwrap_or(0), radius: DEFAULT_RADIUS, paintable }
     }
 
-    #[cfg(test)]
     pub fn tool(&self) -> Tool {
         self.tool
     }
@@ -471,6 +470,18 @@ pub fn preset_key_command(key: egui::Key) -> Option<PresetCommand> {
 pub const HOLD_RATE: f64 = 60.0;
 /// The most wall time one drawn frame counts for: a stall (a frame drawn late, the window dragged) counts this and no more.
 pub const HOLD_STALL_S: f64 = 0.1;
+/// What a held Heat or Cool stands for, of the frame's share (m1_contrat.md §1.2): a quarter of M0's strength.
+pub const HEAT_COOL_STRENGTH: f32 = 0.25;
+
+/// The share the app hands the engine for `tool`'s held edit (m1_contrat.md §1.2): Heat's and Cool's cut to
+/// [`HEAT_COOL_STRENGTH`], the Brush's and the Eraser's as they are. Applied where the edit is handed over and nowhere
+/// else: [`Hold`] counts in M0's units, so a refused share is owed in them and is never cut twice.
+pub fn engine_share(tool: Tool, share: f32) -> f32 {
+    match tool {
+        Tool::Heat | Tool::Cool => share * HEAT_COOL_STRENGTH,
+        Tool::Brush | Tool::Eraser => share,
+    }
+}
 
 /// The held button's clock (§0.5 [M0-D262]): the share, in 1/60-s frames, that each drawn frame's edit stands for — the first
 /// frame of a press one (a tap is one 60-Hz frame at any rate), each later frame its wall-clock Δ since the last × 60,
@@ -938,16 +949,24 @@ mod tools_tests {
         (0..frames).map(|i| hold.frame(100.0 + i as f64 / fps, true).expect("held")).collect()
     }
 
-    /// M0-D262 (walk 2, TW2-W4): a 1-s hold is 60 shares within one frame's at 30, 60 and 390 fps, so Heat multiplies ε_th by
-    /// ≈ 1.05⁶⁰ ≈ 18.7 whatever the screen — at 390 fps one share a frame was 1.05³⁹⁰ ≈ 2 × 10⁸.
+    /// M0-D262 (walk 2, TW2-W4): a 1-s hold is 60 shares within one frame's at 30, 60 and 390 fps, whatever the screen — at
+    /// 390 fps one share a frame was 1.05³⁹⁰ ≈ 2 × 10⁸. G-HEATCOOL (m1_contrat.md §1.2): of those, Heat and Cool hand the
+    /// engine a quarter, so 1 s held multiplies ε_th by 1.05^15.25 or 0.95^15.25; the Brush and the Eraser hand it all.
     #[test]
     fn a_hold_counts_its_wall_time_not_its_frames() {
         for fps in [30.0, 60.0, 144.0, 390.0] {
             let shares = held_shares(fps, 1.0);
             let total: f32 = shares.iter().sum();
             assert!((total - 60.0).abs() <= 1.001, "{fps} fps: a 1-s hold is {total} shares, not 60 within one");
-            let heat = 1.05f64.powf(f64::from(total));
-            assert!((heat / 1.05f64.powi(60)).ln().abs() <= 1.001 * 1.05f64.ln(), "{fps} fps: Heat held 1 s × {heat}");
+            // The frame at 1 s included: 1 + 60 shares, a quarter of them Heat's or Cool's.
+            let shares_to_1s = held_shares(fps, 1.0 + 1.0 / fps);
+            for (tool, factor) in [(Tool::Heat, 1.05f64), (Tool::Cool, 0.95)] {
+                let handed: f64 = shares_to_1s.iter().map(|&s| f64::from(engine_share(tool, s))).sum();
+                assert!((handed - 15.25).abs() < 1e-4, "{fps} fps: {tool:?} held 1 s × {}, not {factor}^15.25", factor.powf(handed));
+            }
+            for tool in [Tool::Brush, Tool::Eraser] {
+                assert!(shares_to_1s.iter().all(|&s| engine_share(tool, s) == s), "{fps} fps: {tool:?} keeps M0's strength");
+            }
             assert_eq!(shares[0], 1.0, "{fps} fps: a press's first frame is one 60-Hz frame");
         }
         let (slow, fast) = (held_shares(60.0, 0.25).iter().sum::<f32>(), held_shares(390.0, 0.25).iter().sum::<f32>());

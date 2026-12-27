@@ -1,0 +1,7 @@
+1760x960: first seen: srHome=9 12.5 92.4375 18 srState=loading · srHome 9 12.5 92.4375 18 · srWorld 440 54 800 800 · srLeave 718 485 44.21875 18 · srStay 770.21875 485 49.3125 18
+1280x800: first seen: srHome=9 12.5 92.4375 18 srState=loading · srHome 9 9 92.4375 18 · srWorld 200 -14 800 800 · srLeave 478 405 44.21875 18 · srStay 530.21875 405 49.3125 18
+1024x768: first seen: srHome=9 12.5 92.4375 18 srState=loading · srHome 9 9 92.4375 18 · srWorld 72 -30 800 800 · srLeave 350 389 44.21875 18 · srStay 402.21875 389 49.3125 18
+painted, then the button: asks · at http://127.0.0.1:47895/index.html
+cleared: picture taken, no place given
+probe stopped: give the yes button as x,y
+cleared, then the button: left at once · at http://127.0.0.1:47895/

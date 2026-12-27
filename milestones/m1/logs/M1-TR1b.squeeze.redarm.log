@@ -1,0 +1,35 @@
+==== 2026-12-24T17:37:06-05:00 squeeze · clean: proven by M1-TR1b, carried by M1-D17 2026-12-24T14:38:19-05:00 (fingerprint 073009f0827b) · 5 keyed file(s) compared in each arm's copy, no clean copy run · no copy record
+==== 2026-12-24T17:36:21-05:00 squeeze · plant q-h-tiny · a fresh scratch copy of the tree
+planted q-h-tiny: tests/plants/q-h-tiny.patch -> assets/physics.json, assets/calibration.json
+== 2026-12-24T17:36:23-05:00 squeeze · task M1-TR1b · box laserax-ai :: bash tests/gpu.sh squeeze physics the_sun_like_main_sequence_keeps_tau_kh
+-- squeeze · exit=101 · 42.19 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-7bcr9n5p/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-7bcr9n5p/arm1/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 19.34s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+sun: preset sun at 3136.7; calibration physics_hash 02a1e635d87aa4c27b69eb13e7c00aa1e46fa411f6f61bd2f1ae68402a4fad6e; Q_H 87
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+sun step=17 t=0.42 shown=none M=3136.7 X_H,c=0.735
+sun step=65 t=1.54 shown=collapsing M=3136.7 X_H,c=0.735
+sun step=545 t=7.15 shown=failed_star M=3133.2 X_H,c=0.732
+
+thread 'squeeze::the_sun_like_main_sequence_keeps_tau_kh_over_tau_dyn_at_ten' (3331163) panicked at crates/sr-engine/tests/gpu/squeeze.rs:271:13:
+cut: failed_star shown at step 545 (t 7.15) before any main_sequence
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+sun: 545 steps, exit -1, durations (t.u.) {"collapsing": 5.610667618922889}
+
+thread 'squeeze::the_sun_like_main_sequence_keeps_tau_kh_over_tau_dyn_at_ten' (3331163) panicked at crates/sr-engine/tests/gpu/squeeze.rs:341:5:
+sun: the run was cut: Some("cut: failed_star shown at step 545 (t 7.15) before any main_sequence")
+test squeeze::the_sun_like_main_sequence_keeps_tau_kh_over_tau_dyn_at_ten ... FAILED
+
+failures:
+
+failures:
+    squeeze::the_sun_like_main_sequence_keeps_tau_kh_over_tau_dyn_at_ten
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 22.56s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

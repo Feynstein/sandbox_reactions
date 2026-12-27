@@ -1,0 +1,6 @@
+web smoke life-start: /usr/bin/google-chrome (159.0.8154.58) on linux, flags --headless=new --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu, http://127.0.0.1:47840
+sandbox: on (--no-sandbox absent from Chrome's command line)
+SR-ADAPTER  (BrowserWebGpu, Other, driver )
+SR-CHROME-ADAPTER vendor=nvidia architecture=turing device= description= fallback=false
+life-start: srState "ready" after 4.6 s
+=== NO-GO: life-start: srStage never read main_sequence in 360 s: step=491 time=6.398 fps=61 stage=protostar ending=- ===

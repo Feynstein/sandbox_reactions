@@ -1,0 +1,31 @@
+==== 2026-12-24T18:17:48-05:00 endings · clean: proven by M1-TR1b, carried by M1-D17 2026-12-24T14:38:19-05:00 (fingerprint 5f6d5e183433) · 4 keyed file(s) compared in each arm's copy, no clean copy run · no copy record
+==== 2026-12-24T18:02:34-05:00 endings · plant fate-swap · a fresh scratch copy of the tree
+planted fate-swap: tests/plants/fate-swap.patch -> crates/sr-physics/src/observe/ending.rs
+== 2026-12-24T18:02:37-05:00 endings[massive] · task M1-TR1b · box laserax-ai :: bash tests/gpu.sh endings physics the_massive
+-- endings[massive] · exit=101 · 910.16 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-5ycw4hod/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-5ycw4hod/arm1/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 50.77s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test endings::the_massive_preset_ends_a_supernova_then_a_neutron_star_as_predicted ... massive massive cloud of 9643.935 sb (m_ign 2636.3, m_up 6252.3, m_bh 13715.2) — expected Supernova then neutron_star
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+massive the drop: step=17 M=9643.920 sb
+SR-HEADLESS DONE steps=25986 sim_time=200.384710 until=met
+massive the readout at the drop (M 9643.920): Some(Sure(BlackHole)); 25986 steps, exit 0, summary ending [{"age_years":1018580176.421284,"at_x_h":{"luminosity":108500.93872179365,"radius":74.70781502869049,"sim_time":84.83723344421014,"t_c":94.8150863647461,"x_h_c":0.35},"ending":"neutron_star","id":1,"mass_sb":4066.18823928386,"mass_suns":2.63652385243952,"predicted_ending":["white_dwarf"],"stage":"neutron_star","stages":[{"from_step":33,"sim_time":0.2987415133975446,"stage":"protostar"},{"from_step":721,"sim_time":4.249225690960884,"stage":"main_sequence"},{"from_step":10785,"sim_time":97.27634152723476,"stage":"he_core"},{"from_step":15457,"sim_time":141.11460731504485,"stage":"o_burn"},{"from_step":17201,"sim_time":153.86445028986782,"stage":"si_burn"},{"from_step":19233,"sim_time":166.70030309353024,"stage":"iron_core"},{"from_step":19825,"sim_time":170.18474253779277,"stage":"core_collapse"},{"from_step":19826,"sim_time":170.19053288223222,"stage":"supernova"},{"from_step":23874,"sim_time":190.3327002339065,"stage":"neutron_star"}]},{"age_years":194748.33556450903,"ending":null,"id":2,"mass_sb":438.0196011792869,"mass_suns":3.7597490060884554e-13,"predicted_ending":["failed_star"],"stage":"cloud","stages":[{"from_step":25570,"sim_time":198.4372268943116,"stage":"cloud"}]}]
+
+thread 'endings::the_massive_preset_ends_a_supernova_then_a_neutron_star_as_predicted' (3669757) panicked at crates/sr-engine/tests/gpu/endings.rs:161:9:
+massive: the prediction at the drop is Some(Sure(BlackHole)), not the sure Supernova
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    endings::the_massive_preset_ends_a_supernova_then_a_neutron_star_as_predicted
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 822.53s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

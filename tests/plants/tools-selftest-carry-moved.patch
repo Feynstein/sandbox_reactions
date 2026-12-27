@@ -1,0 +1,11 @@
+--- a/tools/pb/verify.py
++++ b/tools/pb/verify.py
+@@ -4793,7 +4793,7 @@
+     seen += [(p, h) for e in scopes.values() for p, h in e["members"].items()]
+     was = {}
+     for p, h in seen:
+-        if p in harness_files(man) and was.setdefault(p, h) != h:
++        if was.setdefault(p, h) != h:
+             raise Refused(f"carry: {shown(str(path))} holds two hashes of {p} - its passes were not earned under one harness")
+     return was, scopes
+ 

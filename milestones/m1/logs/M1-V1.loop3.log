@@ -1,0 +1,373 @@
+loop start 2026-12-26T14:01:52-05:00
+progress: still running age +7 · elapsed 30 s · ETA ~42 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +7 · elapsed 1 min · ETA ~41 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +7 · elapsed 2 min · ETA ~41 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: scope multi GO 2 min wall · 1/65 scopes · elapsed 2 min · ETA ~40 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +7 · elapsed 2 min · ETA ~40 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: scope stage_order GO 3 min wall · 2/65 scopes · elapsed 3 min · ETA ~40 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +7 · elapsed 3 min · ETA ~39 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: scope latch GO 55 s wall · 3/65 scopes · elapsed 4 min · ETA ~39 min — thin basis: as long again as the time so far for the 2 unit(s) running past their estimate
+progress: scope calibrate_bisect GO 3 min wall · 4/65 scopes · elapsed 4 min · ETA ~39 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: scope dump GO 2 min wall · 5/65 scopes · elapsed 4 min · ETA ~39 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: scope observe_run GO 4 min wall · 6/65 scopes · elapsed 4 min · ETA ~38 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: scope box GO 23 s wall · 7/65 scopes · elapsed 4 min · ETA ~38 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: scope timing GO 32 s wall · 8/65 scopes · elapsed 4 min · ETA ~38 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: scope views GO 54 s wall · 9/65 scopes · elapsed 5 min · ETA ~38 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: scope preset_cloud GO 58 s wall · 10/65 scopes · elapsed 5 min · ETA ~38 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: scope ledger GO 21 s wall · 11/65 scopes · elapsed 5 min · ETA ~38 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: scope edits GO 24 s wall · 12/65 scopes · elapsed 5 min · ETA ~38 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: scope frames GO 14 s wall · 13/65 scopes · elapsed 5 min · ETA ~37 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: scope edges GO 18 s wall · 14/65 scopes · elapsed 5 min · ETA ~37 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: scope heat_multigrid GO 17 s wall · 15/65 scopes · elapsed 5 min · ETA ~37 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: scope sod GO 15 s wall · 16/65 scopes · elapsed 5 min · ETA ~37 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: scope cold_core GO 17 s wall · 17/65 scopes · elapsed 5 min · ETA ~37 min — thin basis: as long again as the time so far for the 3 unit(s) running past their estimate
+progress: scope radiation_force GO 41 s wall · 18/65 scopes · elapsed 6 min · ETA ~37 min — thin basis: as long again as the time so far for the 3 unit(s) running past their estimate
+progress: scope boot GO 48 s wall · 19/65 scopes · elapsed 6 min · ETA ~37 min — thin basis: as long again as the time so far for the 2 unit(s) running past their estimate
+progress: scope edits_file GO 46 s wall · 20/65 scopes · elapsed 6 min · ETA ~37 min — thin basis: as long again as the time so far for the 3 unit(s) running past their estimate
+progress: scope heat_stiff GO 38 s wall · 21/65 scopes · elapsed 6 min · ETA ~37 min — thin basis: as long again as the time so far for the 3 unit(s) running past their estimate
+progress: scope burn_cell GO 25 s wall · 22/65 scopes · elapsed 6 min · ETA ~37 min — thin basis: as long again as the time so far for the 2 unit(s) running past their estimate
+progress: scope sink GO 1 min wall · 23/65 scopes · elapsed 6 min · ETA ~37 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: scope bench NO-GO 43 s wall · 24/65 scopes · elapsed 6 min · ETA ~36 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: scope cpu_gpu GO 21 s wall · 25/65 scopes · elapsed 7 min · ETA ~36 min — thin basis: as long again as the time so far for the 3 unit(s) running past their estimate
+progress: scope heat_limiter GO 17 s wall · 26/65 scopes · elapsed 7 min · ETA ~36 min — thin basis: as long again as the time so far for the 2 unit(s) running past their estimate
+progress: scope neutrino GO 18 s wall · 27/65 scopes · elapsed 7 min · ETA ~36 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: scope floors GO 29 s wall · 28/65 scopes · elapsed 7 min · ETA ~36 min — thin basis: as long again as the time so far for the 3 unit(s) running past their estimate
+progress: scope heat_gauss GO 23 s wall · 29/65 scopes · elapsed 7 min · ETA ~36 min — thin basis: as long again as the time so far for the 3 unit(s) running past their estimate
+progress: scope dt GO 23 s wall · 30/65 scopes · elapsed 7 min · ETA ~36 min — thin basis: as long again as the time so far for the 2 unit(s) running past their estimate
+progress: scope extents GO 37 s wall · 31/65 scopes · elapsed 7 min · ETA ~36 min — thin basis: as long again as the time so far for the 2 unit(s) running past their estimate
+progress: scope nu_heat GO 26 s wall · 32/65 scopes · elapsed 7 min · ETA ~36 min — thin basis: as long again as the time so far for the 2 unit(s) running past their estimate
+progress: scope measure_ui GO 20 s wall · 33/65 scopes · elapsed 7 min · ETA ~37 min — thin basis: as long again as the time so far for the 3 unit(s) running past their estimate
+progress: scope heat_implicit GO 10 s wall · 34/65 scopes · elapsed 7 min · ETA ~37 min — thin basis: as long again as the time so far for the 4 unit(s) running past their estimate
+progress: scope state GO 16 s wall · 35/65 scopes · elapsed 7 min · ETA ~37 min — thin basis: as long again as the time so far for the 3 unit(s) running past their estimate
+progress: scope grav_force GO 14 s wall · 36/65 scopes · elapsed 8 min · ETA ~37 min — thin basis: as long again as the time so far for the 4 unit(s) running past their estimate
+progress: scope summary GO 16 s wall · 37/65 scopes · elapsed 8 min · ETA ~37 min — thin basis: as long again as the time so far for the 3 unit(s) running past their estimate
+progress: scope scene GO 9.10 s wall · 38/65 scopes · elapsed 8 min · ETA ~37 min — thin basis: as long again as the time so far for the 4 unit(s) running past their estimate
+progress: scope fft GO 14 s wall · 39/65 scopes · elapsed 8 min · ETA ~37 min — thin basis: as long again as the time so far for the 4 unit(s) running past their estimate
+progress: scope collapse GO 6.90 s wall · 40/65 scopes · elapsed 8 min · ETA ~37 min — thin basis: as long again as the time so far for the 3 unit(s) running past their estimate
+progress: scope booking GO 9.00 s wall · 41/65 scopes · elapsed 8 min · ETA ~37 min — thin basis: as long again as the time so far for the 4 unit(s) running past their estimate
+progress: scope twin GO 6.55 s wall · 42/65 scopes · elapsed 8 min · ETA ~37 min — thin basis: as long again as the time so far for the 3 unit(s) running past their estimate
+progress: scope glow GO 15 s wall · 43/65 scopes · elapsed 8 min · ETA ~37 min — thin basis: as long again as the time so far for the 3 unit(s) running past their estimate
+progress: scope adapter GO 9.24 s wall · 44/65 scopes · elapsed 8 min · ETA ~37 min — thin basis: as long again as the time so far for the 4 unit(s) running past their estimate
+progress: scope jeans GO 4.04 s wall · 45/65 scopes · elapsed 8 min · ETA ~37 min — thin basis: as long again as the time so far for the 3 unit(s) running past their estimate
+progress: scope burn_order GO 4.78 s wall · 46/65 scopes · elapsed 8 min · ETA ~37 min — thin basis: as long again as the time so far for the 2 unit(s) running past their estimate
+progress: scope ui_legend GO 1.17 s wall · 47/65 scopes · elapsed 8 min · ETA ~37 min — thin basis: as long again as the time so far for the 4 unit(s) running past their estimate
+progress: scope ui_presets GO 1.07 s wall · 48/65 scopes · elapsed 8 min · ETA ~37 min — thin basis: as long again as the time so far for the 3 unit(s) running past their estimate
+progress: scope calibration GO 0.62 s wall · 49/65 scopes · elapsed 8 min · ETA ~37 min — thin basis: as long again as the time so far for the 4 unit(s) running past their estimate
+progress: scope calibrate_cold GO 2.28 s wall · 50/65 scopes · elapsed 8 min · ETA ~37 min — thin basis: as long again as the time so far for the 3 unit(s) running past their estimate
+progress: scope grav_selfforce GO 5.13 s wall · 51/65 scopes · elapsed 8 min · ETA ~37 min — thin basis: as long again as the time so far for the 4 unit(s) running past their estimate
+progress: scope ui_zoom GO 1.12 s wall · 52/65 scopes · elapsed 8 min · ETA ~37 min — thin basis: as long again as the time so far for the 4 unit(s) running past their estimate
+progress: scope ui_tools GO 0.37 s wall · 53/65 scopes · elapsed 8 min · ETA ~37 min — thin basis: as long again as the time so far for the 3 unit(s) running past their estimate
+progress: scope calibrate_order GO 1.52 s wall · 54/65 scopes · elapsed 8 min · ETA ~37 min — thin basis: as long again as the time so far for the 2 unit(s) running past their estimate
+progress: scope build GO 2.08 s wall · 55/65 scopes · elapsed 8 min · ETA ~37 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: scope plan_lint GO 0.17 s wall · 56/65 scopes · elapsed 8 min · ETA ~37 min — thin basis: as long again as the time so far for the 4 unit(s) running past their estimate
+progress: scope ui_display GO 0.67 s wall · 57/65 scopes · elapsed 8 min · ETA ~37 min — thin basis: as long again as the time so far for the 4 unit(s) running past their estimate
+progress: scope readouts GO 0.62 s wall · 58/65 scopes · elapsed 8 min · ETA ~42 min — thin basis: as long again as the time so far for the 3 unit(s) running past their estimate
+progress: scope formats GO 0.62 s wall · 59/65 scopes · elapsed 8 min · ETA ~49 min — thin basis: as long again as the time so far for the 2 unit(s) running past their estimate
+progress: scope ui_remnant GO 0.52 s wall · 60/65 scopes · elapsed 8 min · ETA ~59 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: scope ui_inspect GO 0.32 s wall · 61/65 scopes · elapsed 8 min · ETA ~1 h 13 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running age +3 · elapsed 8 min · ETA ~1 h 13 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running age +3 · elapsed 9 min · ETA ~1 h 13 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running age +3 · elapsed 9 min · ETA ~1 h 12 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: scope held_core GO 9 min wall · 62/65 scopes · elapsed 9 min · ETA ~1 h 33 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +2 · elapsed 10 min · ETA ~1 h 33 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: scope warp GO 10 min wall · 63/65 scopes · elapsed 10 min · ETA ~2 h 18 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 11 min · ETA ~2 h 17 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 11 min · ETA ~2 h 17 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 12 min · ETA ~2 h 16 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 12 min · ETA ~2 h 16 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 13 min · ETA ~2 h 15 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 13 min · ETA ~2 h 15 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 14 min · ETA ~2 h 14 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 14 min · ETA ~2 h 14 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 15 min · ETA ~2 h 13 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 15 min · ETA ~2 h 13 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 16 min · ETA ~2 h 12 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 16 min · ETA ~2 h 12 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 17 min · ETA ~2 h 11 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 17 min · ETA ~2 h 11 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 18 min · ETA ~2 h 10 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 18 min · ETA ~2 h 10 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 19 min · ETA ~2 h 09 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 19 min · ETA ~2 h 09 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 20 min · ETA ~2 h 08 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 20 min · ETA ~2 h 08 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 21 min · ETA ~2 h 07 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 21 min · ETA ~2 h 07 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 22 min · ETA ~2 h 06 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 22 min · ETA ~2 h 06 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 23 min · ETA ~2 h 05 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 23 min · ETA ~2 h 05 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 24 min · ETA ~2 h 04 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 24 min · ETA ~2 h 04 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age +1 · elapsed 25 min · ETA ~2 h 03 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: scope squeeze GO 25 min wall · 64/65 scopes · elapsed 25 min · ETA ~3 h 00 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 26 min · ETA ~3 h 00 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 26 min · ETA ~2 h 59 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 27 min · ETA ~2 h 59 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 27 min · ETA ~2 h 58 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 28 min · ETA ~2 h 58 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 28 min · ETA ~2 h 57 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 29 min · ETA ~2 h 57 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 29 min · ETA ~2 h 56 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 30 min · ETA ~2 h 56 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 30 min · ETA ~2 h 55 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 31 min · ETA ~2 h 55 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 31 min · ETA ~2 h 54 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 32 min · ETA ~2 h 54 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 32 min · ETA ~2 h 53 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 33 min · ETA ~2 h 53 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 33 min · ETA ~2 h 52 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 34 min · ETA ~2 h 52 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 34 min · ETA ~2 h 51 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 35 min · ETA ~2 h 51 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 35 min · ETA ~2 h 50 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 36 min · ETA ~2 h 50 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 36 min · ETA ~2 h 49 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 37 min · ETA ~2 h 49 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 37 min · ETA ~2 h 48 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 38 min · ETA ~2 h 48 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 38 min · ETA ~2 h 47 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 39 min · ETA ~2 h 47 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 39 min · ETA ~2 h 46 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 40 min · ETA ~2 h 46 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 40 min · ETA ~2 h 45 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 41 min · ETA ~2 h 45 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 41 min · ETA ~2 h 44 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 42 min · ETA ~2 h 44 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 42 min · ETA ~2 h 43 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 43 min · ETA ~2 h 43 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 43 min · ETA ~2 h 42 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 44 min · ETA ~2 h 42 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 44 min · ETA ~2 h 41 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 45 min · ETA ~2 h 41 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 45 min · ETA ~2 h 40 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 46 min · ETA ~2 h 40 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 46 min · ETA ~2 h 39 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 47 min · ETA ~2 h 39 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 47 min · ETA ~2 h 38 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 48 min · ETA ~2 h 38 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 48 min · ETA ~2 h 37 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 49 min · ETA ~2 h 37 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 49 min · ETA ~2 h 36 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 50 min · ETA ~2 h 36 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 50 min · ETA ~2 h 35 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 51 min · ETA ~2 h 35 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 51 min · ETA ~2 h 34 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 52 min · ETA ~2 h 34 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 52 min · ETA ~2 h 33 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 53 min · ETA ~2 h 33 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 53 min · ETA ~2 h 32 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 54 min · ETA ~2 h 32 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 54 min · ETA ~2 h 31 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 55 min · ETA ~2 h 31 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 55 min · ETA ~2 h 30 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 56 min · ETA ~2 h 30 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 56 min · ETA ~2 h 29 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: still running age · elapsed 57 min · ETA ~2 h 29 min — basis: 67 units from 65 last-run records on laserax-ai (2026-12-26 to 2026-12-26)
+progress: scope age GO 57 min wall · 65/65 scopes · elapsed 57 min · ETA ~0.00 s — basis: nothing to run on laserax-ai
+progress: still running redarm age: plant burn-clock-skips-all +2 · elapsed 57 min · ETA ~3 h 25 min — thin basis: one case of age: last run of age on laserax-ai (2026-12-26) (no arm of plant age-jump-never-visible with seconds on record; no arm of plant age-pause-cuts-visit with seconds on record; no arm of plant burn-clock-skips-all with seconds on record)
+progress: still running redarm age: plant burn-clock-skips-all +1 · elapsed 58 min · ETA ~3 h 24 min — thin basis: one case of age: last run of age on laserax-ai (2026-12-26) (no arm of plant age-jump-never-visible with seconds on record; no arm of plant age-pause-cuts-visit with seconds on record; no arm of plant burn-clock-skips-all with seconds on record)
+progress: still running redarm age: plant burn-clock-skips-all · elapsed 58 min · ETA ~3 h 24 min — thin basis: one case of age: last run of age on laserax-ai (2026-12-26) (no arm of plant age-jump-never-visible with seconds on record; no arm of plant age-pause-cuts-visit with seconds on record; no arm of plant burn-clock-skips-all with seconds on record)
+progress: campaign age 3/5 plants · RED 3 · GREEN 0 · ERROR 0 · 2 min
+progress: still running redarm squeeze: plant squeeze-label-sum +1 · elapsed 59 min · ETA ~1 h 31 min — thin basis: one case of squeeze: last run of squeeze on laserax-ai (2026-12-26) (no arm of plant squeeze-label-sum with seconds on record; no arm of plant squeeze-label-tick with seconds on record)
+progress: still running redarm squeeze: plant squeeze-label-sum +1 · elapsed 1 h 00 min · ETA ~1 h 31 min — thin basis: one case of squeeze: last run of squeeze on laserax-ai (2026-12-26) (no arm of plant squeeze-label-sum with seconds on record; no arm of plant squeeze-label-tick with seconds on record)
+progress: still running redarm squeeze: plant squeeze-label-sum +1 · elapsed 1 h 00 min · ETA ~1 h 30 min — thin basis: one case of squeeze: last run of squeeze on laserax-ai (2026-12-26) (no arm of plant squeeze-label-sum with seconds on record; no arm of plant squeeze-label-tick with seconds on record)
+progress: still running redarm squeeze: plant squeeze-label-sum +1 · elapsed 1 h 01 min · ETA ~1 h 30 min — thin basis: one case of squeeze: last run of squeeze on laserax-ai (2026-12-26) (no arm of plant squeeze-label-sum with seconds on record; no arm of plant squeeze-label-tick with seconds on record)
+progress: still running redarm squeeze: plant squeeze-label-tick · elapsed 1 h 01 min · ETA ~1 h 29 min — thin basis: one case of squeeze: last run of squeeze on laserax-ai (2026-12-26) (no arm of plant squeeze-label-sum with seconds on record; no arm of plant squeeze-label-tick with seconds on record)
+progress: still running redarm squeeze: plant squeeze-label-tick · elapsed 1 h 02 min · ETA ~1 h 29 min — thin basis: one case of squeeze: last run of squeeze on laserax-ai (2026-12-26) (no arm of plant squeeze-label-sum with seconds on record; no arm of plant squeeze-label-tick with seconds on record)
+progress: still running redarm squeeze: plant squeeze-label-tick · elapsed 1 h 02 min · ETA ~1 h 28 min — thin basis: one case of squeeze: last run of squeeze on laserax-ai (2026-12-26) (no arm of plant squeeze-label-sum with seconds on record; no arm of plant squeeze-label-tick with seconds on record)
+progress: still running redarm squeeze: plant squeeze-label-tick · elapsed 1 h 03 min · ETA ~1 h 28 min — thin basis: one case of squeeze: last run of squeeze on laserax-ai (2026-12-26) (no arm of plant squeeze-label-sum with seconds on record; no arm of plant squeeze-label-tick with seconds on record)
+progress: still running redarm squeeze: plant squeeze-label-tick · elapsed 1 h 03 min · ETA ~1 h 27 min — thin basis: one case of squeeze: last run of squeeze on laserax-ai (2026-12-26) (no arm of plant squeeze-label-sum with seconds on record; no arm of plant squeeze-label-tick with seconds on record)
+progress: still running redarm squeeze: plant squeeze-label-tick · elapsed 1 h 04 min · ETA ~1 h 27 min — thin basis: one case of squeeze: last run of squeeze on laserax-ai (2026-12-26) (no arm of plant squeeze-label-sum with seconds on record; no arm of plant squeeze-label-tick with seconds on record)
+progress: still running redarm squeeze: plant squeeze-label-tick · elapsed 1 h 04 min · ETA ~1 h 26 min — thin basis: one case of squeeze: last run of squeeze on laserax-ai (2026-12-26) (no arm of plant squeeze-label-sum with seconds on record; no arm of plant squeeze-label-tick with seconds on record)
+progress: still running redarm squeeze: plant squeeze-label-tick · elapsed 1 h 05 min · ETA ~1 h 26 min — thin basis: one case of squeeze: last run of squeeze on laserax-ai (2026-12-26) (no arm of plant squeeze-label-sum with seconds on record; no arm of plant squeeze-label-tick with seconds on record)
+progress: still running redarm squeeze: plant squeeze-label-tick · elapsed 1 h 05 min · ETA ~1 h 25 min — thin basis: one case of squeeze: last run of squeeze on laserax-ai (2026-12-26) (no arm of plant squeeze-label-sum with seconds on record; no arm of plant squeeze-label-tick with seconds on record)
+progress: still running redarm squeeze: plant squeeze-label-tick · elapsed 1 h 06 min · ETA ~1 h 25 min — thin basis: one case of squeeze: last run of squeeze on laserax-ai (2026-12-26) (no arm of plant squeeze-label-sum with seconds on record; no arm of plant squeeze-label-tick with seconds on record)
+progress: still running redarm squeeze: plant squeeze-label-tick · elapsed 1 h 06 min · ETA ~1 h 24 min — thin basis: one case of squeeze: last run of squeeze on laserax-ai (2026-12-26) (no arm of plant squeeze-label-sum with seconds on record; no arm of plant squeeze-label-tick with seconds on record)
+progress: still running redarm squeeze: plant squeeze-label-tick · elapsed 1 h 07 min · ETA ~1 h 24 min — thin basis: one case of squeeze: last run of squeeze on laserax-ai (2026-12-26) (no arm of plant squeeze-label-sum with seconds on record; no arm of plant squeeze-label-tick with seconds on record)
+progress: campaign squeeze 2/3 plants · RED 2 · GREEN 0 · ERROR 0 · 8 min
+plan_lint         148/0/0      0.17 s  GO
+tools_selftest    GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 7f68dea8ffc8 — not re-run)
+toolchain         GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 4e56b02fd99b — not re-run)
+build             2/0/0        3.40 s  GO
+registry          GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 5f4afd4a654b — not re-run)
+eos               GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 345fc987c22c — not re-run)
+rates             GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint f2f3e8479135 — not re-run)
+burn_cell         22/0/0         25 s  GO
+burn_order        4/0/0        4.78 s  GO
+neutrino          18/0/0         18 s  GO
+sink              35/0/0        1 min  GO
+nu_heat           15/0/0         26 s  GO
+summary           7/0/0          16 s  GO
+ledger            9/0/0          21 s  GO
+preset_cloud      5/0/0          58 s  GO
+observe_run       17/0/0        4 min  GO
+objects           GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 90db375bb880 — not re-run)
+classify          GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 41187190d0a3 — not re-run)
+stage_order       3/0/0         3 min  GO
+stages            GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 0e8099cc2b6f — not re-run)
+endings           GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 745df283f1cb — not re-run)
+touch             GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint e92b1753aa9f — not re-run)
+conservation      GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint f896c0689516 — not re-run)
+age               4/0/0        57 min  GO
+squeeze           5/0/0        25 min  GO
+fit               GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 92fca4deba72 — not re-run)
+fps               GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 89f8d751a542 — not re-run)
+top_speed         GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint cbcb200a9389 — not re-run)
+virial            GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint e88ecae8a051 — not re-run)
+thermostat        GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 721e344560ed — not re-run)
+ending            GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint cdde806e766f — not re-run)
+age_clock         GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint a9971f538764 — not re-run)
+multi             5/0/0         2 min  GO
+edits             28/0/0         24 s  GO
+edits_file        6/0/0          46 s  GO
+fft_twin          GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 00bc77aecf00 — not re-run)
+riemann           GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 72e1717a84f3 — not re-run)
+face_work         GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 4063863084b8 — not re-run)
+sheet             GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 2ec21f3d666f — not re-run)
+sod               21/0/0         15 s  GO
+edges             7/0/0          18 s  GO
+collapse          6/0/0        6.90 s  GO
+jeans             6/0/0        4.04 s  GO
+sun_burn          GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint aef592aea8f4 — not re-run)
+twin              6/0/0        6.55 s  GO
+cpu_gpu           3/0/0          21 s  GO
+heat_gauss        14/0/0         23 s  GO
+heat_implicit     8/0/0          10 s  GO
+heat_limiter      8/0/0          17 s  GO
+heat_stiff        16/0/0         38 s  GO
+heat_multigrid    5/0/0          17 s  GO
+radiation_force   14/0/0         41 s  GO
+grav_force        13/0/0         14 s  GO
+grav_selfforce    7/0/0        5.13 s  GO
+fft               8/0/0          14 s  GO
+time_control      GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint ebfc19c946f6 — not re-run)
+strings           GO (already GO on these bytes at 2026-12-26T13:04:21-05:00 by M1-T9, fingerprint faf2e7345c24 — not re-run)
+formats           23/0/0       0.62 s  GO
+blackbody         GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint f4fe93a89c09 — not re-run)
+adapter           10/0/0       9.24 s  GO
+state             12/0/0         16 s  GO
+booking           4/0/0        9.00 s  GO
+floors            12/0/0         29 s  GO
+dt                8/0/0          23 s  GO
+box               8/0/0          23 s  GO
+latch             7/0/0          55 s  GO
+bench             6/1/0          43 s  NO-GO
+warp              5/0/0        10 min  GO
+timing            5/0/0          32 s  GO
+scene             8/0/0        9.10 s  GO
+dump              14/0/0        2 min  GO
+boot              1/0/0          48 s  GO
+desktop           GO (already GO on these bytes at 2026-12-26T13:53:07-05:00 by M1-V1, fingerprint 00f59959af1d — not re-run)
+web               GO (already GO on these bytes at 2026-12-26T13:07:10-05:00 by M1-T9, fingerprint 398511a548af — not re-run)
+capture           GO (already GO on these bytes at 2026-12-26T13:53:07-05:00 by M1-V1, fingerprint 4e6df2e114f3 — not re-run)
+measure_ui        2/0/0          31 s  GO
+licences          GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint f274d54fdb34 — not re-run)
+watch_only        GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint fb66592fffa8 — not re-run)
+calibration       14/0/0       0.62 s  GO
+calibrate_cold    9/0/0        2.27 s  GO
+cold_core         8/0/0          17 s  GO
+held_core         33/0/0        9 min  GO
+calibrate_status  GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint eea8ba22046a — not re-run)
+calibrate_bisect  20/0/0        3 min  GO
+calibrate_order   15/0/0       1.52 s  GO
+readouts          12/0/0       0.62 s  GO
+views             16/0/0         54 s  GO
+extents           7/0/0          37 s  GO
+glow              10/0/0         15 s  GO
+frames            6/0/0          14 s  GO
+ui_topbar         GO (already GO on these bytes at 2026-12-26T13:09:52-05:00 by M1-T9, fingerprint 0ac8b3af9670 — not re-run)
+ui_banner         GO (already GO on these bytes at 2026-12-26T13:09:40-05:00 by M1-T9, fingerprint 0b744a86ff92 — not re-run)
+ui_theme          GO (already GO on these bytes at 2026-12-26T13:09:40-05:00 by M1-T9, fingerprint f090b20b6d32 — not re-run)
+ui_world          GO (already GO on these bytes at 2026-12-26T13:04:21-05:00 by M1-T9, fingerprint f4f5962df461 — not re-run)
+ui_tools          28/0/0       0.37 s  GO
+ui_presets        7/0/0        1.07 s  GO
+ui_display        11/0/0       0.67 s  GO
+ui_star           GO (already GO on these bytes at 2026-12-26T13:09:40-05:00 by M1-T9, fingerprint 2c33c26a6d37 — not re-run)
+ui_legend         29/0/0       1.17 s  GO
+ui_zoom           13/0/0       1.12 s  GO
+ui_remnant        6/0/0        0.52 s  GO
+ui_inspect        11/0/0       0.32 s  GO
+age · clean: proven by M1-V1 2026-12-26T14:58:52-05:00 (fingerprint 873a0d7e87a5) · 11 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-TR1a 2026-12-23T20:02:16-05:00
+age · plant phi-unclamped · vouched (red at M1-TR1a 2026-12-23T20:02:16-05:00)
+age · plant burn-clock-skips-all · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/tests/gpu/age.rs moved since its red
+age · plant age-burn-unbounded · vouched (red at M1-TR1a 2026-12-23T20:02:16-05:00)
+age · plant age-pause-cuts-visit · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/tests/gpu/age.rs moved since its red
+age · plant age-jump-never-visible · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+redarm: 5 plants · 3 red · 2 vouched · 0 green · 0 errors · scope age · 2 min · 3 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V1.age.redarm.log
+squeeze · clean: proven by M1-V1 2026-12-26T14:58:52-05:00 (fingerprint c6cd995ac3c8) · 7 keyed file(s) compared in each arm's copy, no clean copy run · no copy record
+squeeze · plant q-h-tiny · vouched (red at M1-TR1b 2026-12-24T17:37:07-05:00)
+squeeze · plant squeeze-label-sum · RED (proven: 1 failed) · re-armed: (a) no red proof yet · no copy record: its failing check must be the plant's own - squeeze::the_graders_are_graded_on_hand_made_values
+squeeze · plant squeeze-label-tick · RED (proven: 1 failed) · re-armed: (a) no red proof yet · no copy record: its failing check must be the plant's own - squeeze::the_massive_stage_durations_run_h_he_c_ne_o_si
+redarm: 3 plants · 2 red · 1 vouched · 0 green · 0 errors · scope squeeze · 8 min · 2 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V1.squeeze.redarm.log
+ui_topbar · red-arm proven by M1-T9 2026-12-26T13:09:26-05:00 (topbar-above-top, topbar-home-on-desktop, topbar-pause-width, topbar-paused-unmarked) - not re-run
+watch_only · red-arm proven by M1-D28 2026-12-25T16:21:11-05:00 (calibration-in-step, calibration-key-in-step, stage-in-step) - not re-run
+web · red-arm proven by M1-T5a 2026-12-22T20:32:08-05:00 (web-autoload, web-no-port-range, web-port-ignored, web-port-literal, web-stop-lost); M1-T9 2026-12-26T13:17:51-05:00 (never-ready, web-calibration-as-adapter, web-home-relative, web-no-gpu-check, web-preset-not-dropped, web-stage-unreported); M1-V1 2026-12-26T13:51:42-05:00 (smoke-no-sandbox) - not re-run
+FLAG type: crates/sr-app/src/desktop.rs changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: crates/sr-app/src/strings.rs changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: crates/sr-app/src/ui/banner.rs changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: crates/sr-app/src/ui/topbar.rs changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: crates/sr-app/src/web.rs changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: crates/sr-engine/tests/gpu/age.rs changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: crates/sr-engine/tests/gpu/age.rs changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: crates/sr-engine/tests/gpu/squeeze.rs changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: crates/sr-engine/tests/gpu/squeeze.rs changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: crates/sr-engine/tests/gpu/sunburn.rs changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: crates/sr-engine/tests/gpu/sunburn.rs changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: milestones/m1/tasks/M1-D30_probe/burnt.sh changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: milestones/m1/tasks/M1-D30_probe/hash.rs changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: milestones/m1/tasks/M1-D30_probe/sweep.py changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: milestones/m1/tasks/M1-D31_probe/split.py changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: milestones/m1/tasks/M1-D32_probe/opts.py changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: milestones/m1/tasks/M1-D32_probe/visits.py changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: milestones/m1/tasks/M1-V1_probe/age_visits.py changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: milestones/m1/tasks/M1-V1_probe/home_look.mjs changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: milestones/m1/tasks/M1-V1_probe/reasons.py changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: milestones/m1/tasks/M1-V1_probe/rows.py changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: milestones/m1/tasks/M1-V1_probe/stage_durations.py changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: milestones/m1/tasks/M1-V1_probe/v1_held.rs changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: tests/plants/age-jump-never-visible.patch changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: tests/plants/age-jump-never-visible.patch changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: tests/plants/burn-clock-skips-all.patch changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: tests/plants/burn-clock-skips-all.patch changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: tests/plants/burn-runaway.patch changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: tests/plants/burn-runaway.patch changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: tests/plants/smoke-no-sandbox.patch changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: tests/plants/smoke-no-sandbox.patch changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: tests/plants/squeeze-label-sum.patch changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: tests/plants/squeeze-label-sum.patch changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: tests/plants/squeeze-label-tick.patch changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: tests/plants/squeeze-label-tick.patch changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: tests/plants/stall-constants.patch changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: tests/plants/stall-constants.patch changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: tests/plants/star-paused-edit-unread.patch changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: tests/plants/star-paused-edit-unread.patch changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: tests/plants/topbar-home-on-desktop.patch changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: tests/plants/topbar-home-on-desktop.patch changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: tests/plants/topbar-pause-width.patch changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: tests/plants/topbar-pause-width.patch changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: tests/plants/web-home-relative.patch changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: tests/plants/web-home-relative.patch changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: tests/watch/check.py changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: tests/watch/check.py changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: tools/pb/proposals.md changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: tools/pb/verify.json changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: tools/pb/verify.json changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: web/index.html changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: web/smoke.mjs changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: scope `age` changed in tools/pb/verify.json - M1-V1's Deliver: names neither it nor the manifest
+FLAG oracle: scope `squeeze` changed in tools/pb/verify.json - M1-V1's Deliver: names neither it nor the manifest
+FLAG oracle: scope `ui_topbar` changed in tools/pb/verify.json - M1-V1's Deliver: names neither it nor the manifest
+FLAG oracle: scope `watch_only` changed in tools/pb/verify.json - M1-V1's Deliver: names neither it nor the manifest
+FLAG oracle: scope `web` changed in tools/pb/verify.json - M1-V1's Deliver: names neither it nor the manifest
+phase: 46 task(s) from M1-TE1's start 2026-12-22T10:26:41-05:00 to M1-V1's start 2026-12-25T10:46:48-05:00 · 19883 path(s) moved, read from the tasks' starts - M1-TE1 19637, M1-D4 4, M1-TP 5, M1-D5 3, M1-TC 3, M1-TB 5, M1-R1a 12, M1-D7 13, M1-R1b 8, M1-R2 13, M1-R3 11, M1-TJ1 4, M1-T1 9, M1-T3 12, M1-T2 18, M1-D8 4, M1-T8 6, M1-D1 15, M1-D2 18, M1-D3 9, M1-T4 7, M1-T5a 12, M1-D9 15, M1-T5b 4, M1-T6 4, M1-D10 7, M1-D6 5, M1-TR1a 9, M1-D11 3, M1-D12 7, M1-TR1b 7, M1-D13 8, M1-D14 8, M1-D15 4, M1-D16 10, M1-D19 9, M1-D20 5, M1-D17 6, M1-D18 5, M1-TV1 17, M1-D22 12, M1-D23 15, M1-D24 5, M1-D25 26, M1-D26 3, M1-D21 10
+phase red: bench · reaches M1-D7 (crates/sr-engine/shaders/hydro.wgsl, crates/sr-engine/tests/gpu/sod.rs, crates/sr-physics/src/reference/hydro.rs) · reaches M1-R3 (assets/calibration.json) · reaches M1-T2 (crates/sr-engine/src/watch.rs, crates/sr-physics/src/observe/tracker.rs) · reaches M1-D8 (crates/sr-engine/src/watch.rs, crates/sr-engine/tests/gpu/observe.rs) · reaches M1-D9 (crates/sr-engine/shaders/heat.wgsl, crates/sr-engine/src/step/heat.rs, crates/sr-engine/src/step/latch.rs ...) · reaches M1-TR1a (crates/sr-engine/tests/gpu/age.rs, crates/sr-engine/tests/gpu/age_window.rs, crates/sr-engine/tests/gpu/conservation.rs ...) · reaches M1-D12 (crates/sr-engine/tests/gpu/age.rs) · reaches M1-TR1b (crates/sr-engine/tests/gpu/main.rs, crates/sr-engine/tests/gpu/touch.rs, crates/sr-engine/tests/gpu/touch_window.rs) · reaches M1-D15 (tests/cargo.sh) · reaches M1-D19 (crates/sr-engine/shaders/hydro.wgsl, crates/sr-physics/src/reference/hydro.rs) · reaches M1-D20 (crates/sr-engine/tests/gpu/calibrate_bisect.rs) · reaches M1-D17 (tests/gpu.sh) · reaches M1-D23 (crates/sr-physics/src/observe/ending.rs) · reaches M1-D25 (crates/sr-engine/shaders/summary.wgsl, crates/sr-engine/src/step/latch.rs, crates/sr-engine/src/step/mod.rs ...) · reaches M1-D21 (crates/sr-engine/src/headless.rs, crates/sr-engine/src/ledger.rs, crates/sr-engine/tests/gpu/edit.rs ...) - one D per red above the V, naming the task
+logs: milestones/m1/logs/M1-V1.<scope>.log · record: loop_times.jsonl · tree e2a000209bc8+1919d106809b
+anchor: 315 path×scope entries moved by this run
+anchor: 457 paths checked · 20421 skipped (4 classes) · 137 never checked · 0 stale · 0 unclassified · 0 owed · 594 covered of 21015 visible
+uncommitted: 217 path(s) not committed (66 changed, 151 untracked)
+FAILED:
+  bench: 1 failed · log milestones/m1/logs/M1-V1.bench.log
+verify: 1295 passed, 1 failed, 0 skipped · 101/102 scopes GO · 0 skipped · 0 owed · 0 arms owed · 37 not re-run · 0 NOT RUN · 0 not impacted · 57 min + loop 10 min · mode all · jobs 8 · box laserax-ai · python 3.12.3 · load 54.42->148.98 · base: M1-V1's start 2026-12-25T10:46:48-05:00 · phase 46 task(s) from M1-TE1's start 2026-12-22T10:26:41-05:00
+=== NO-GO: bench: 1 failed · log milestones/m1/logs/M1-V1.bench.log ===
+loop exit 1 2026-12-26T15:09:18-05:00

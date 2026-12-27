@@ -6,6 +6,9 @@
 //! The world's two actions (§4.2, §4.7) join the clock's: `edge.label` with its two choices, and `world.clear`, which opens
 //! a dialog whose yes is the only way a Clear is asked. The clock's state is `TimeControl`'s; the edge mode and the dialog
 //! are `WorldBar`'s, whose `apply` hands back the `Effect` the world must carry out (desktop.rs's `Sim::command`).
+//!
+//! On the web the bar opens with `web.all_games`, the way back to the Tykun Games page (m1_contrat.md §4.3): over a world that
+//! holds matter it asks first, and an empty world it leaves at once. The window's bar has no such button.
 
 use eframe::egui;
 use sr_engine::scene::EdgeMode;
@@ -41,6 +44,12 @@ pub enum Command {
     ConfirmClear,
     /// The dialog's `world.clear_no`.
     CancelClear,
+    /// `web.all_games`, the web bar's first button: leaves an empty world at once, else opens its dialog.
+    Home,
+    /// The dialog's `home.yes`.
+    ConfirmLeave,
+    /// That dialog's `world.clear_no`.
+    CancelLeave,
 }
 
 /// What the world must carry out for a command (§1.12, §2.8).
@@ -50,6 +59,8 @@ pub enum Effect {
     Edge(EdgeMode),
     /// The engine's `Clear` edit, queued for the next step's P0 — settings (rung, view, edge mode, slow-down) kept.
     Clear,
+    /// The page goes to the Tykun Games page (`web::leave`), the world lost with it.
+    Leave,
 }
 
 /// The world's actions' state: the edge mode the world runs in (a new world starts in *leave*, §2.8) and whether the Clear
@@ -57,12 +68,19 @@ pub enum Effect {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct WorldBar {
     edge: EdgeMode,
+    /// The Clear dialog is open.
     dialog: bool,
+    /// The leave dialog is open; never both at once.
+    leave: bool,
+    /// The bar is the web page's: it holds `web.all_games`.
+    web: bool,
+    /// The world holds matter, as the last frame read back says (`Frames::holds_matter`): leaving would lose it.
+    matter: bool,
 }
 
 impl Default for WorldBar {
     fn default() -> Self {
-        WorldBar { edge: EdgeMode::Leave, dialog: false }
+        WorldBar { edge: EdgeMode::Leave, dialog: false, leave: false, web: cfg!(target_arch = "wasm32"), matter: false }
     }
 }
 
@@ -71,9 +89,18 @@ impl WorldBar {
         self.edge
     }
 
-    /// Does what `command` asks of the edge choice and the dialog; the clock's commands are not its. A Clear comes out of the
-    /// dialog's yes alone, and only while the dialog is open.
+    /// Whether the world holds matter, for the next `Command::Home`.
+    pub fn set_matter(&mut self, matter: bool) {
+        self.matter = matter;
+    }
+
+    /// Does what `command` asks of the edge choice and the dialogs; the clock's commands are not its. A Clear comes out of the
+    /// Clear dialog's yes alone, and only while that dialog is open; a Leave out of the leave dialog's yes, or of
+    /// `Command::Home` over an empty world.
     pub fn apply(&mut self, command: Command) -> Option<Effect> {
+        if command == Command::OpenClear {
+            self.leave = false;
+        }
         match command {
             Command::SetEdge(mode) => {
                 self.edge = mode;
@@ -88,6 +115,16 @@ impl WorldBar {
                 None
             }
             Command::ConfirmClear => std::mem::take(&mut self.dialog).then_some(Effect::Clear),
+            Command::Home => {
+                self.dialog = false;
+                self.leave = self.matter;
+                (!self.matter).then_some(Effect::Leave)
+            }
+            Command::CancelLeave => {
+                self.leave = false;
+                None
+            }
+            Command::ConfirmLeave => std::mem::take(&mut self.leave).then_some(Effect::Leave),
             _ => None,
         }
     }
@@ -122,7 +159,7 @@ pub struct EdgeChoice {
     pub bounce: Choice,
 }
 
-/// The Clear dialog (§4.7).
+/// The Clear dialog (§4.7), or the leave dialog (m1_contrat.md §4.3).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Dialog {
     pub text: String,
@@ -139,6 +176,8 @@ pub struct SlowDown {
 /// The bar, left to right (§4.2).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct TopBar {
+    /// `web.all_games`, at the bar's left end: the web's alone.
+    pub home: Option<Button>,
     /// `time.pause` while running, `time.play` while paused.
     pub play: Button,
     pub step: Button,
@@ -151,7 +190,7 @@ pub struct TopBar {
     pub edge: EdgeChoice,
     /// `world.clear`: opens the dialog.
     pub clear: Button,
-    /// Open while a Clear awaits its answer.
+    /// Open while a Clear, or a leave, awaits its answer.
     pub dialog: Option<Dialog>,
 }
 
@@ -202,12 +241,25 @@ pub fn view(time: &TimeControl, world: &WorldBar) -> TopBar {
             bounce: choice("edge.bounce", EdgeMode::Bounce, world.edge),
         },
         clear: Button { label: strings::get("world.clear").to_string(), command: Command::OpenClear },
-        dialog: world.dialog.then(|| Dialog {
-            text: strings::get("world.clear_confirm").to_string(),
-            yes: Button { label: strings::get("world.clear_yes").to_string(), command: Command::ConfirmClear },
-            no: Button { label: strings::get("world.clear_no").to_string(), command: Command::CancelClear },
-        }),
+        home: world.web.then(|| Button { label: strings::get("web.all_games").to_string(), command: Command::Home }),
+        dialog: dialog_of(world),
     }
+}
+
+/// The dialog that is open, if one is.
+fn dialog_of(world: &WorldBar) -> Option<Dialog> {
+    let (text, yes, confirm, cancel) = if world.leave {
+        ("home.confirm", "home.yes", Command::ConfirmLeave, Command::CancelLeave)
+    } else if world.dialog {
+        ("world.clear_confirm", "world.clear_yes", Command::ConfirmClear, Command::CancelClear)
+    } else {
+        return None;
+    };
+    Some(Dialog {
+        text: strings::get(text).to_string(),
+        yes: Button { label: strings::get(yes).to_string(), command: confirm },
+        no: Button { label: strings::get("world.clear_no").to_string(), command: cancel },
+    })
 }
 
 fn choice(key: &str, mode: EdgeMode, current: EdgeMode) -> Choice {
@@ -252,6 +304,7 @@ pub fn apply(time: &mut TimeControl, command: Command) {
         Command::Slower => time.slower(),
         Command::SetSlowDown(on) => time.set_slow_down(on),
         Command::SetEdge(_) | Command::OpenClear | Command::ConfirmClear | Command::CancelClear => {}
+        Command::Home | Command::ConfirmLeave | Command::CancelLeave => {}
     }
 }
 
@@ -461,6 +514,82 @@ mod tests {
             apply(&mut time, Command::Slower);
         }
         assert_eq!(bar_of(&time).rungs.first().map(|r| r.selected), Some(true));
+    }
+
+    /// The web's bar over a world that does or does not hold matter.
+    fn web_world(matter: bool) -> WorldBar {
+        let mut world = WorldBar { web: true, ..WorldBar::default() };
+        world.set_matter(matter);
+        world
+    }
+
+    /// Draws `bar` twice in a window `width` px wide, as two frames of the app would, inside the panel's 8 px margins
+    /// (desktop.rs): the second frame's rectangle and the panel height it asks for.
+    fn drawn(bar: &TopBar, width: f32) -> (egui::Rect, f32) {
+        let ctx = egui::Context::default();
+        crate::ui::theme::install(&ctx);
+        let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(width, 768.0));
+        let mut used = egui::Rect::NOTHING;
+        for _ in 0..2 {
+            let input = egui::RawInput { screen_rect: Some(screen), ..Default::default() };
+            let _ = ctx.run_ui(input, |ui| {
+                egui::Frame::NONE.inner_margin(egui::Margin::symmetric(8, 0)).show(ui, |ui| {
+                    crate::desktop::draw_top_bar(ui, bar);
+                    used = ui.min_rect();
+                });
+            });
+        }
+        (used, crate::desktop::top_bar_height(&ctx))
+    }
+
+    /// The narrow browser the bar must fit whole: 1024 px, where it takes a second row. A wide one keeps one row, and so
+    /// does the window's bar at any width.
+    #[test]
+    fn the_web_bar_is_whole_at_1024_px_with_the_way_back_in_it() {
+        let mut time = clock(None);
+        run_capped(&mut time, 8, 0.5);
+        let web = view(&time, &web_world(false));
+        assert!(web.home.is_some());
+        let (used, height) = drawn(&web, 1024.0);
+        assert!(used.right() <= 1016.0, "the bar ends at {} px of 1024", used.right());
+        assert_eq!(height, crate::desktop::TOP_BAR_ROWS_HEIGHT);
+        assert!(used.bottom() <= height, "two rows end at {} px of the panel's {height}", used.bottom());
+        let (used, height) = drawn(&web, 1760.0);
+        assert_eq!(height, crate::desktop::TOP_BAR_HEIGHT, "one row at the default window");
+        assert!(used.right() <= 1752.0, "the bar ends at {} px of 1760", used.right());
+        assert_eq!(drawn(&view(&time, &WorldBar::default()), 1024.0).1, crate::desktop::TOP_BAR_HEIGHT, "the window's bar");
+    }
+
+    #[test]
+    fn the_way_back_is_the_webs_alone() {
+        let time = clock(None);
+        assert_eq!(view(&time, &WorldBar::default()).home, None, "the window's bar, unchanged");
+        let home = view(&time, &web_world(false)).home.expect("the web's bar opens with it");
+        assert_eq!((home.label.as_str(), home.command), ("All the games", Command::Home));
+    }
+
+    #[test]
+    fn leaving_asks_over_a_star_cancel_keeps_it_and_an_empty_world_leaves_at_once() {
+        let time = clock(None);
+        let mut world = web_world(true);
+        assert_eq!(world.apply(Command::ConfirmLeave), None, "yes with no dialog open");
+        assert_eq!(world.apply(Command::Home), None, "a star: nothing leaves yet");
+        let dialog = view(&time, &world).dialog.expect("the dialog is open");
+        assert_eq!(dialog.text, "Leave the game? Everything in the world will be lost.");
+        assert_eq!((dialog.yes.label.as_str(), dialog.no.label.as_str()), ("Leave", "Cancel"));
+        assert_eq!(world.apply(dialog.no.command), None, "Cancel");
+        assert_eq!(view(&time, &world).dialog, None);
+        assert_eq!(world.apply(dialog.yes.command), None, "a yes after the cancel has no dialog to answer");
+        world.apply(Command::Home);
+        assert_eq!(world.apply(dialog.yes.command), Some(Effect::Leave));
+        // Delete over the leave dialog asks the Clear instead: one dialog, and its yes clears, never leaves.
+        world.apply(Command::Home);
+        world.apply(Command::OpenClear);
+        assert_eq!(view(&time, &world).dialog.map(|d| d.yes.command), Some(Command::ConfirmClear));
+        assert_eq!(world.apply(Command::ConfirmLeave), None);
+        let mut empty = web_world(false);
+        assert_eq!(empty.apply(Command::Home), Some(Effect::Leave), "an empty world");
+        assert_eq!(view(&time, &empty).dialog, None, "and opens no dialog");
     }
 
     #[test]

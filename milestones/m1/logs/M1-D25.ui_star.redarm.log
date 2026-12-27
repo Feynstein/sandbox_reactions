@@ -1,0 +1,909 @@
+==== 2026-12-25T09:31:02-05:00 ui_star · clean: proven by M1-D25 2026-12-25T09:27:59-05:00 (fingerprint d00c695a5a50) · 163 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M0-D261 2026-12-13T22:12:46-05:00
+==== 2026-12-25T09:28:00-05:00 ui_star · plant star-rate-while-paused · a fresh scratch copy of the tree
+planted star-rate-while-paused: tests/plants/star-rate-while-paused.patch -> crates/sr-app/src/ui/right.rs
+== 2026-12-25T09:28:25-05:00 ui_star · task M1-D25 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::right::star_tests
+-- ui_star · exit=101 · 37.57 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm1/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm1/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 7.32s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 29 tests
+test ui::right::star_tests::a_black_hole_reads_no_surface_and_no_core ... FAILED
+test ui::right::star_tests::a_close_call_names_both_fates ... ok
+test ui::right::star_tests::a_remnant_stage_reads_the_fate_that_is_its_own_under_the_stage_label ... ok
+test ui::right::star_tests::a_standing_age_reads_still_only_while_the_clock_runs ... FAILED
+test ui::right::star_tests::each_line_is_byte_exact_in_the_contracts_order ... ok
+test ui::right::star_tests::a_click_on_empty_space_keeps_the_selection ... ok
+test ui::right::star_tests::no_object_reads_star_none_and_several_add_the_hint ... ok
+test ui::right::star_tests::a_right_click_selects_the_object_under_the_cursor ... ok
+test ui::right::star_tests::the_rate_is_hidden_while_paused_and_before_it_exists ... FAILED
+test ui::right::star_tests::the_ending_replaces_the_fate ... ok
+test ui::right::star_tests::a_star_that_has_held_a_stage_reads_it_and_ages ... ok
+test ui::right::star_tests::a_collapse_seen_first_keeps_its_name_through_the_wait ... ok
+test ui::right::star_tests::every_stage_has_a_label_row ... ok
+test ui::right::star_tests::a_light_stroke_reads_gas_cloud_until_ten_time_units_as_a_failed_star ... ok
+test ui::right::star_tests::a_new_world_starts_with_no_object_and_no_selection ... ok
+test ui::right::star_tests::after_a_blast_the_mass_is_what_the_star_holds_and_the_split_moves_it_little ... ok
+test ui::right::star_tests::the_share_of_its_cloud_is_m_over_the_most_m_its_id_has_held ... ok
+test ui::right::star_tests::the_default_is_the_heaviest_object ... ok
+test ui::right::star_tests::the_selection_holds_the_id_when_the_list_reorders ... ok
+test ui::right::star_tests::two_stars_that_drift_apart_still_read_as_two ... ok
+test ui::right::star_tests::the_supergiant_rows_switch_at_m_up ... ok
+test ui::right::star_tests::a_second_object_and_light_at_the_border_move_l_and_not_the_surface ... ok
+test ui::right::star_tests::no_light_reads_the_words_and_a_dim_remnant_its_number ... ok
+test ui::right::star_tests::an_iron_core_about_to_explode_names_the_supernova_alone ... ok
+test ui::right::star_tests::a_stroke_that_spreads_reads_gas_cloud_whatever_its_first_results ... ok
+test ui::right::star_tests::a_step_held_across_frames_leaves_the_surface_line_as_it_was ... ok
+test ui::right::star_tests::a_paused_drop_reads_its_mass_in_the_edits_frame_with_no_step ... ok
+test ui::right::star_tests::a_paused_edit_moves_no_stage_hold_age_or_power ... ok
+test ui::right::star_tests::a_paused_clear_reads_no_star_yet_with_no_step ... ok
+
+failures:
+
+---- ui::right::star_tests::a_black_hole_reads_no_surface_and_no_core stdout ----
+
+thread 'ui::right::star_tests::a_black_hole_reads_no_surface_and_no_core' (638667) panicked at crates/sr-app/src/ui/right.rs:1098:13:
+the rest of the readout stays: ["Black hole", "Mass: 1.00 Suns · 97.8% of its cloud", "Fate: black hole", "Remnant: ringed in the world", "Age: 4.57 billion years", "1 s ≈ 12.3 thousand years"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- ui::right::star_tests::a_standing_age_reads_still_only_while_the_clock_runs stdout ----
+
+thread 'ui::right::star_tests::a_standing_age_reads_still_only_while_the_clock_runs' (638679) panicked at crates/sr-app/src/ui/right.rs:745:13:
+assertion `left == right` failed: paused at 0
+  left: Some("Age stands still until the next stage")
+ right: None
+
+---- ui::right::star_tests::the_rate_is_hidden_while_paused_and_before_it_exists stdout ----
+
+thread 'ui::right::star_tests::the_rate_is_hidden_while_paused_and_before_it_exists' (638692) panicked at crates/sr-app/src/ui/right.rs:729:9:
+paused: ["Main sequence: burning hydrogen", "Mass: 1.00 Suns · 97.8% of its cloud", "Fate: white dwarf", "Age: 4.57 billion years", "1 s ≈ 12.3 thousand years", "Surface: 5,770 K", "Core: 15.7 million K"]
+
+
+failures:
+    ui::right::star_tests::a_black_hole_reads_no_surface_and_no_core
+    ui::right::star_tests::a_standing_age_reads_still_only_while_the_clock_runs
+    ui::right::star_tests::the_rate_is_hidden_while_paused_and_before_it_exists
+
+test result: FAILED. 26 passed; 3 failed; 0 ignored; 0 measured; 184 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-25T09:28:00-05:00 ui_star · plant star-paused-edit-unread · a fresh scratch copy of the tree
+planted star-paused-edit-unread: tests/plants/star-paused-edit-unread.patch -> crates/sr-app/src/ui/banner.rs
+== 2026-12-25T09:28:24-05:00 ui_star · task M1-D25 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::right::star_tests
+-- ui_star · exit=101 · 9.08 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm2/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm2/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm2/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 8.89s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 29 tests
+test ui::right::star_tests::a_close_call_names_both_fates ... ok
+test ui::right::star_tests::a_remnant_stage_reads_the_fate_that_is_its_own_under_the_stage_label ... ok
+test ui::right::star_tests::each_line_is_byte_exact_in_the_contracts_order ... ok
+test ui::right::star_tests::a_click_on_empty_space_keeps_the_selection ... ok
+test ui::right::star_tests::a_right_click_selects_the_object_under_the_cursor ... ok
+test ui::right::star_tests::no_object_reads_star_none_and_several_add_the_hint ... ok
+test ui::right::star_tests::a_black_hole_reads_no_surface_and_no_core ... ok
+test ui::right::star_tests::the_rate_is_hidden_while_paused_and_before_it_exists ... ok
+test ui::right::star_tests::the_ending_replaces_the_fate ... ok
+test ui::right::star_tests::a_collapse_seen_first_keeps_its_name_through_the_wait ... ok
+test ui::right::star_tests::a_star_that_has_held_a_stage_reads_it_and_ages ... ok
+test ui::right::star_tests::a_light_stroke_reads_gas_cloud_until_ten_time_units_as_a_failed_star ... ok
+test ui::right::star_tests::every_stage_has_a_label_row ... ok
+test ui::right::star_tests::a_new_world_starts_with_no_object_and_no_selection ... ok
+test ui::right::star_tests::a_standing_age_reads_still_only_while_the_clock_runs ... ok
+test ui::right::star_tests::after_a_blast_the_mass_is_what_the_star_holds_and_the_split_moves_it_little ... ok
+test ui::right::star_tests::the_share_of_its_cloud_is_m_over_the_most_m_its_id_has_held ... ok
+test ui::right::star_tests::the_default_is_the_heaviest_object ... ok
+test ui::right::star_tests::the_supergiant_rows_switch_at_m_up ... ok
+test ui::right::star_tests::the_selection_holds_the_id_when_the_list_reorders ... ok
+test ui::right::star_tests::two_stars_that_drift_apart_still_read_as_two ... ok
+test ui::right::star_tests::a_second_object_and_light_at_the_border_move_l_and_not_the_surface ... ok
+test ui::right::star_tests::no_light_reads_the_words_and_a_dim_remnant_its_number ... ok
+test ui::right::star_tests::a_stroke_that_spreads_reads_gas_cloud_whatever_its_first_results ... ok
+test ui::right::star_tests::an_iron_core_about_to_explode_names_the_supernova_alone ... ok
+test ui::right::star_tests::a_paused_edit_moves_no_stage_hold_age_or_power ... FAILED
+test ui::right::star_tests::a_paused_drop_reads_its_mass_in_the_edits_frame_with_no_step ... FAILED
+test ui::right::star_tests::a_step_held_across_frames_leaves_the_surface_line_as_it_was ... ok
+test ui::right::star_tests::a_paused_clear_reads_no_star_yet_with_no_step ... ok
+
+failures:
+
+---- ui::right::star_tests::a_paused_edit_moves_no_stage_hold_age_or_power stdout ----
+
+thread 'ui::right::star_tests::a_paused_edit_moves_no_stage_hold_age_or_power' (629587) panicked at crates/sr-app/src/ui/right.rs:1224:9:
+the painted mass reads at once: 0.5232861328707628 → 0.5232861328707628
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- ui::right::star_tests::a_paused_drop_reads_its_mass_in_the_edits_frame_with_no_step stdout ----
+
+thread 'ui::right::star_tests::a_paused_drop_reads_its_mass_in_the_edits_frame_with_no_step' (629586) panicked at crates/sr-app/src/ui/right.rs:1191:9:
+assertion `left == right` failed: the dropped cloud is read before any step: StarPanel { heading: "Star", lines: [], note: Some("No star yet. Paint gas or drop a star.") }
+  left: Some("No star yet. Paint gas or drop a star.")
+ right: None
+
+
+failures:
+    ui::right::star_tests::a_paused_drop_reads_its_mass_in_the_edits_frame_with_no_step
+    ui::right::star_tests::a_paused_edit_moves_no_stage_hold_age_or_power
+
+test result: FAILED. 27 passed; 2 failed; 0 ignored; 0 measured; 184 filtered out; finished in 0.06s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-25T09:28:00-05:00 ui_star · plant star-share-first-mass · a fresh scratch copy of the tree
+planted star-share-first-mass: tests/plants/star-share-first-mass.patch -> crates/sr-app/src/ui/right.rs
+== 2026-12-25T09:28:25-05:00 ui_star · task M1-D25 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::right::star_tests
+-- ui_star · exit=101 · 30.32 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm3/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm3/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm3/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 7.66s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 29 tests
+test ui::right::star_tests::a_close_call_names_both_fates ... ok
+test ui::right::star_tests::a_remnant_stage_reads_the_fate_that_is_its_own_under_the_stage_label ... ok
+test ui::right::star_tests::a_click_on_empty_space_keeps_the_selection ... ok
+test ui::right::star_tests::each_line_is_byte_exact_in_the_contracts_order ... ok
+test ui::right::star_tests::a_black_hole_reads_no_surface_and_no_core ... ok
+test ui::right::star_tests::no_object_reads_star_none_and_several_add_the_hint ... ok
+test ui::right::star_tests::a_collapse_seen_first_keeps_its_name_through_the_wait ... ok
+test ui::right::star_tests::a_light_stroke_reads_gas_cloud_until_ten_time_units_as_a_failed_star ... ok
+test ui::right::star_tests::a_star_that_has_held_a_stage_reads_it_and_ages ... ok
+test ui::right::star_tests::a_standing_age_reads_still_only_while_the_clock_runs ... ok
+test ui::right::star_tests::a_right_click_selects_the_object_under_the_cursor ... ok
+test ui::right::star_tests::a_new_world_starts_with_no_object_and_no_selection ... ok
+test ui::right::star_tests::every_stage_has_a_label_row ... ok
+test ui::right::star_tests::the_ending_replaces_the_fate ... ok
+test ui::right::star_tests::the_rate_is_hidden_while_paused_and_before_it_exists ... ok
+test ui::right::star_tests::after_a_blast_the_mass_is_what_the_star_holds_and_the_split_moves_it_little ... ok
+test ui::right::star_tests::the_selection_holds_the_id_when_the_list_reorders ... ok
+test ui::right::star_tests::the_default_is_the_heaviest_object ... ok
+test ui::right::star_tests::the_share_of_its_cloud_is_m_over_the_most_m_its_id_has_held ... FAILED
+test ui::right::star_tests::two_stars_that_drift_apart_still_read_as_two ... ok
+test ui::right::star_tests::a_second_object_and_light_at_the_border_move_l_and_not_the_surface ... ok
+test ui::right::star_tests::the_supergiant_rows_switch_at_m_up ... ok
+test ui::right::star_tests::no_light_reads_the_words_and_a_dim_remnant_its_number ... ok
+test ui::right::star_tests::an_iron_core_about_to_explode_names_the_supernova_alone ... ok
+test ui::right::star_tests::a_stroke_that_spreads_reads_gas_cloud_whatever_its_first_results ... ok
+test ui::right::star_tests::a_paused_edit_moves_no_stage_hold_age_or_power ... FAILED
+test ui::right::star_tests::a_paused_drop_reads_its_mass_in_the_edits_frame_with_no_step ... ok
+test ui::right::star_tests::a_step_held_across_frames_leaves_the_surface_line_as_it_was ... ok
+test ui::right::star_tests::a_paused_clear_reads_no_star_yet_with_no_step ... ok
+
+failures:
+
+---- ui::right::star_tests::the_share_of_its_cloud_is_m_over_the_most_m_its_id_has_held stdout ----
+
+thread 'ui::right::star_tests::the_share_of_its_cloud_is_m_over_the_most_m_its_id_has_held' (636245) panicked at crates/sr-app/src/ui/right.rs:1146:9:
+assertion `left == right` failed: a gain is the new peak
+  left: 110.0
+ right: 100.0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- ui::right::star_tests::a_paused_edit_moves_no_stage_hold_age_or_power stdout ----
+
+thread 'ui::right::star_tests::a_paused_edit_moves_no_stage_hold_age_or_power' (636227) panicked at crates/sr-app/src/ui/right.rs:1225:9:
+assertion `left == right` failed: the mass alone moved
+  left: Facts { stage: MainSequence, supergiant: false, mass_suns: 0.5232861328707628, cloud_share: 120.0, readout: Some(Predicted(Sure(WhiteDwarf))), age_years: 0.0, rate: Some(0.0), surface_kelvin: Some(2159.686451367323), core_kelvin: 822374.7100344124 }
+ right: Facts { stage: MainSequence, supergiant: false, mass_suns: 0.5232861328707628, cloud_share: 100.0, readout: Some(Predicted(Sure(WhiteDwarf))), age_years: 0.0, rate: Some(0.0), surface_kelvin: Some(2159.686451367323), core_kelvin: 822374.7100344124 }
+
+
+failures:
+    ui::right::star_tests::a_paused_edit_moves_no_stage_hold_age_or_power
+    ui::right::star_tests::the_share_of_its_cloud_is_m_over_the_most_m_its_id_has_held
+
+test result: FAILED. 27 passed; 2 failed; 0 ignored; 0 measured; 184 filtered out; finished in 0.06s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-25T09:28:00-05:00 ui_star · plant star-hole-surface · a fresh scratch copy of the tree
+planted star-hole-surface: tests/plants/star-hole-surface.patch -> crates/sr-app/src/ui/right.rs
+== 2026-12-25T09:28:24-05:00 ui_star · task M1-D25 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::right::star_tests
+-- ui_star · exit=101 · 15.91 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm4/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm4/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm4/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 7.22s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 29 tests
+test ui::right::star_tests::a_close_call_names_both_fates ... ok
+test ui::right::star_tests::a_black_hole_reads_no_surface_and_no_core ... FAILED
+test ui::right::star_tests::a_remnant_stage_reads_the_fate_that_is_its_own_under_the_stage_label ... ok
+test ui::right::star_tests::each_line_is_byte_exact_in_the_contracts_order ... ok
+test ui::right::star_tests::a_click_on_empty_space_keeps_the_selection ... ok
+test ui::right::star_tests::a_collapse_seen_first_keeps_its_name_through_the_wait ... ok
+test ui::right::star_tests::a_right_click_selects_the_object_under_the_cursor ... ok
+test ui::right::star_tests::no_object_reads_star_none_and_several_add_the_hint ... ok
+test ui::right::star_tests::a_new_world_starts_with_no_object_and_no_selection ... ok
+test ui::right::star_tests::the_ending_replaces_the_fate ... ok
+test ui::right::star_tests::every_stage_has_a_label_row ... ok
+test ui::right::star_tests::the_rate_is_hidden_while_paused_and_before_it_exists ... ok
+test ui::right::star_tests::a_light_stroke_reads_gas_cloud_until_ten_time_units_as_a_failed_star ... ok
+test ui::right::star_tests::a_standing_age_reads_still_only_while_the_clock_runs ... ok
+test ui::right::star_tests::a_star_that_has_held_a_stage_reads_it_and_ages ... ok
+test ui::right::star_tests::after_a_blast_the_mass_is_what_the_star_holds_and_the_split_moves_it_little ... ok
+test ui::right::star_tests::the_default_is_the_heaviest_object ... ok
+test ui::right::star_tests::the_selection_holds_the_id_when_the_list_reorders ... ok
+test ui::right::star_tests::the_share_of_its_cloud_is_m_over_the_most_m_its_id_has_held ... ok
+test ui::right::star_tests::the_supergiant_rows_switch_at_m_up ... ok
+test ui::right::star_tests::two_stars_that_drift_apart_still_read_as_two ... ok
+test ui::right::star_tests::a_second_object_and_light_at_the_border_move_l_and_not_the_surface ... ok
+test ui::right::star_tests::no_light_reads_the_words_and_a_dim_remnant_its_number ... FAILED
+test ui::right::star_tests::an_iron_core_about_to_explode_names_the_supernova_alone ... ok
+test ui::right::star_tests::a_stroke_that_spreads_reads_gas_cloud_whatever_its_first_results ... ok
+test ui::right::star_tests::a_step_held_across_frames_leaves_the_surface_line_as_it_was ... ok
+test ui::right::star_tests::a_paused_clear_reads_no_star_yet_with_no_step ... ok
+test ui::right::star_tests::a_paused_drop_reads_its_mass_in_the_edits_frame_with_no_step ... ok
+test ui::right::star_tests::a_paused_edit_moves_no_stage_hold_age_or_power ... ok
+
+failures:
+
+---- ui::right::star_tests::a_black_hole_reads_no_surface_and_no_core stdout ----
+
+thread 'ui::right::star_tests::a_black_hole_reads_no_surface_and_no_core' (632028) panicked at crates/sr-app/src/ui/right.rs:1097:13:
+assertion `left == right` failed: ["Black hole", "Mass: 1.00 Suns · 97.8% of its cloud", "Fate: black hole", "Remnant: ringed in the world", "Age: 4.57 billion years", "Surface: 5,770 K", "Core: 15.7 million K"]
+  left: 2
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- ui::right::star_tests::no_light_reads_the_words_and_a_dim_remnant_its_number stdout ----
+
+thread 'ui::right::star_tests::no_light_reads_the_words_and_a_dim_remnant_its_number' (632049) panicked at crates/sr-app/src/ui/right.rs:1417:9:
+a black hole has neither line
+
+
+failures:
+    ui::right::star_tests::a_black_hole_reads_no_surface_and_no_core
+    ui::right::star_tests::no_light_reads_the_words_and_a_dim_remnant_its_number
+
+test result: FAILED. 27 passed; 2 failed; 0 ignored; 0 measured; 184 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-25T09:28:00-05:00 ui_star · plant star-rate-still-as-zero · a fresh scratch copy of the tree
+planted star-rate-still-as-zero: tests/plants/star-rate-still-as-zero.patch -> crates/sr-app/src/ui/right.rs
+== 2026-12-25T09:28:25-05:00 ui_star · task M1-D25 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::right::star_tests
+-- ui_star · exit=101 · 23.03 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm5/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm5/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm5/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 7.31s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 29 tests
+test ui::right::star_tests::a_close_call_names_both_fates ... ok
+test ui::right::star_tests::a_remnant_stage_reads_the_fate_that_is_its_own_under_the_stage_label ... ok
+test ui::right::star_tests::a_standing_age_reads_still_only_while_the_clock_runs ... FAILED
+test ui::right::star_tests::each_line_is_byte_exact_in_the_contracts_order ... ok
+test ui::right::star_tests::a_click_on_empty_space_keeps_the_selection ... ok
+test ui::right::star_tests::no_object_reads_star_none_and_several_add_the_hint ... ok
+test ui::right::star_tests::a_right_click_selects_the_object_under_the_cursor ... ok
+test ui::right::star_tests::a_black_hole_reads_no_surface_and_no_core ... ok
+test ui::right::star_tests::the_ending_replaces_the_fate ... ok
+test ui::right::star_tests::the_rate_is_hidden_while_paused_and_before_it_exists ... ok
+test ui::right::star_tests::a_collapse_seen_first_keeps_its_name_through_the_wait ... ok
+test ui::right::star_tests::every_stage_has_a_label_row ... ok
+test ui::right::star_tests::a_light_stroke_reads_gas_cloud_until_ten_time_units_as_a_failed_star ... ok
+test ui::right::star_tests::a_new_world_starts_with_no_object_and_no_selection ... ok
+test ui::right::star_tests::a_star_that_has_held_a_stage_reads_it_and_ages ... ok
+test ui::right::star_tests::after_a_blast_the_mass_is_what_the_star_holds_and_the_split_moves_it_little ... ok
+test ui::right::star_tests::the_selection_holds_the_id_when_the_list_reorders ... ok
+test ui::right::star_tests::the_default_is_the_heaviest_object ... ok
+test ui::right::star_tests::the_share_of_its_cloud_is_m_over_the_most_m_its_id_has_held ... ok
+test ui::right::star_tests::two_stars_that_drift_apart_still_read_as_two ... ok
+test ui::right::star_tests::the_supergiant_rows_switch_at_m_up ... ok
+test ui::right::star_tests::a_second_object_and_light_at_the_border_move_l_and_not_the_surface ... ok
+test ui::right::star_tests::no_light_reads_the_words_and_a_dim_remnant_its_number ... ok
+test ui::right::star_tests::a_stroke_that_spreads_reads_gas_cloud_whatever_its_first_results ... ok
+test ui::right::star_tests::an_iron_core_about_to_explode_names_the_supernova_alone ... ok
+test ui::right::star_tests::a_paused_edit_moves_no_stage_hold_age_or_power ... ok
+test ui::right::star_tests::a_paused_drop_reads_its_mass_in_the_edits_frame_with_no_step ... ok
+test ui::right::star_tests::a_paused_clear_reads_no_star_yet_with_no_step ... ok
+test ui::right::star_tests::a_step_held_across_frames_leaves_the_surface_line_as_it_was ... ok
+
+failures:
+
+---- ui::right::star_tests::a_standing_age_reads_still_only_while_the_clock_runs stdout ----
+
+thread 'ui::right::star_tests::a_standing_age_reads_still_only_while_the_clock_runs' (633944) panicked at crates/sr-app/src/ui/right.rs:744:13:
+assertion `left == right` failed: running at 0
+  left: Some("1 s ≈ 0.00 milliseconds")
+ right: Some("Age stands still until the next stage")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    ui::right::star_tests::a_standing_age_reads_still_only_while_the_clock_runs
+
+test result: FAILED. 28 passed; 1 failed; 0 ignored; 0 measured; 184 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-25T09:28:00-05:00 ui_star · plant star-held-step-dark · a fresh scratch copy of the tree
+planted star-held-step-dark: tests/plants/star-held-step-dark.patch -> crates/sr-physics/src/observe/tracker.rs
+== 2026-12-25T09:28:26-05:00 ui_star · task M1-D25 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::right::star_tests
+-- ui_star · exit=101 · 56.57 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm6/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm6/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm6/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 10.52s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 29 tests
+test ui::right::star_tests::a_black_hole_reads_no_surface_and_no_core ... ok
+test ui::right::star_tests::a_new_world_starts_with_no_object_and_no_selection ... ok
+test ui::right::star_tests::a_light_stroke_reads_gas_cloud_until_ten_time_units_as_a_failed_star ... FAILED
+test ui::right::star_tests::a_close_call_names_both_fates ... ok
+test ui::right::star_tests::the_share_of_its_cloud_is_m_over_the_most_m_its_id_has_held ... ok
+test ui::right::star_tests::a_remnant_stage_reads_the_fate_that_is_its_own_under_the_stage_label ... ok
+test ui::right::star_tests::every_stage_has_a_label_row ... ok
+test ui::right::star_tests::an_iron_core_about_to_explode_names_the_supernova_alone ... ok
+test ui::right::star_tests::a_click_on_empty_space_keeps_the_selection ... ok
+test ui::right::star_tests::a_star_that_has_held_a_stage_reads_it_and_ages ... ok
+test ui::right::star_tests::each_line_is_byte_exact_in_the_contracts_order ... ok
+test ui::right::star_tests::no_light_reads_the_words_and_a_dim_remnant_its_number ... ok
+test ui::right::star_tests::a_right_click_selects_the_object_under_the_cursor ... ok
+test ui::right::star_tests::a_collapse_seen_first_keeps_its_name_through_the_wait ... ok
+test ui::right::star_tests::no_object_reads_star_none_and_several_add_the_hint ... ok
+test ui::right::star_tests::the_selection_holds_the_id_when_the_list_reorders ... ok
+test ui::right::star_tests::the_default_is_the_heaviest_object ... ok
+test ui::right::star_tests::a_standing_age_reads_still_only_while_the_clock_runs ... ok
+test ui::right::star_tests::after_a_blast_the_mass_is_what_the_star_holds_and_the_split_moves_it_little ... ok
+test ui::right::star_tests::the_ending_replaces_the_fate ... ok
+test ui::right::star_tests::the_rate_is_hidden_while_paused_and_before_it_exists ... ok
+test ui::right::star_tests::the_supergiant_rows_switch_at_m_up ... ok
+test ui::right::star_tests::a_second_object_and_light_at_the_border_move_l_and_not_the_surface ... ok
+test ui::right::star_tests::a_stroke_that_spreads_reads_gas_cloud_whatever_its_first_results ... ok
+test ui::right::star_tests::two_stars_that_drift_apart_still_read_as_two ... ok
+test ui::right::star_tests::a_paused_drop_reads_its_mass_in_the_edits_frame_with_no_step ... ok
+test ui::right::star_tests::a_paused_edit_moves_no_stage_hold_age_or_power ... ok
+test ui::right::star_tests::a_step_held_across_frames_leaves_the_surface_line_as_it_was ... ok
+test ui::right::star_tests::a_paused_clear_reads_no_star_yet_with_no_step ... ok
+
+failures:
+
+---- ui::right::star_tests::a_light_stroke_reads_gas_cloud_until_ten_time_units_as_a_failed_star stdout ----
+
+thread 'ui::right::star_tests::a_light_stroke_reads_gas_cloud_until_ten_time_units_as_a_failed_star' (641719) panicked at crates/sr-app/src/ui/right.rs:920:9:
+assertion `left == right` failed: 10 t.u. in: the change
+  left: "Gas cloud"
+ right: "Failed star: too light to ignite"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    ui::right::star_tests::a_light_stroke_reads_gas_cloud_until_ten_time_units_as_a_failed_star
+
+test result: FAILED. 28 passed; 1 failed; 0 ignored; 0 measured; 184 filtered out; finished in 0.13s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-25T09:28:00-05:00 ui_star · plant star-dark-as-ten-kelvin · a fresh scratch copy of the tree
+planted star-dark-as-ten-kelvin: tests/plants/star-dark-as-ten-kelvin.patch -> crates/sr-app/src/ui/right.rs
+== 2026-12-25T09:28:26-05:00 ui_star · task M1-D25 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::right::star_tests
+-- ui_star · exit=101 · 72.49 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm7/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm7/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm7/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 15.81s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 29 tests
+test ui::right::star_tests::a_close_call_names_both_fates ... ok
+test ui::right::star_tests::a_click_on_empty_space_keeps_the_selection ... ok
+test ui::right::star_tests::a_black_hole_reads_no_surface_and_no_core ... ok
+test ui::right::star_tests::a_collapse_seen_first_keeps_its_name_through_the_wait ... ok
+test ui::right::star_tests::a_new_world_starts_with_no_object_and_no_selection ... ok
+test ui::right::star_tests::a_light_stroke_reads_gas_cloud_until_ten_time_units_as_a_failed_star ... ok
+test ui::right::star_tests::a_right_click_selects_the_object_under_the_cursor ... ok
+test ui::right::star_tests::each_line_is_byte_exact_in_the_contracts_order ... ok
+test ui::right::star_tests::a_star_that_has_held_a_stage_reads_it_and_ages ... ok
+test ui::right::star_tests::no_object_reads_star_none_and_several_add_the_hint ... ok
+test ui::right::star_tests::after_a_blast_the_mass_is_what_the_star_holds_and_the_split_moves_it_little ... ok
+test ui::right::star_tests::the_ending_replaces_the_fate ... ok
+test ui::right::star_tests::the_default_is_the_heaviest_object ... ok
+test ui::right::star_tests::a_standing_age_reads_still_only_while_the_clock_runs ... ok
+test ui::right::star_tests::every_stage_has_a_label_row ... ok
+test ui::right::star_tests::no_light_reads_the_words_and_a_dim_remnant_its_number ... FAILED
+test ui::right::star_tests::a_second_object_and_light_at_the_border_move_l_and_not_the_surface ... ok
+test ui::right::star_tests::a_remnant_stage_reads_the_fate_that_is_its_own_under_the_stage_label ... ok
+test ui::right::star_tests::an_iron_core_about_to_explode_names_the_supernova_alone ... ok
+test ui::right::star_tests::the_rate_is_hidden_while_paused_and_before_it_exists ... ok
+test ui::right::star_tests::the_selection_holds_the_id_when_the_list_reorders ... ok
+test ui::right::star_tests::two_stars_that_drift_apart_still_read_as_two ... ok
+test ui::right::star_tests::a_stroke_that_spreads_reads_gas_cloud_whatever_its_first_results ... ok
+test ui::right::star_tests::the_share_of_its_cloud_is_m_over_the_most_m_its_id_has_held ... ok
+test ui::right::star_tests::the_supergiant_rows_switch_at_m_up ... ok
+test ui::right::star_tests::a_paused_edit_moves_no_stage_hold_age_or_power ... ok
+test ui::right::star_tests::a_paused_drop_reads_its_mass_in_the_edits_frame_with_no_step ... ok
+test ui::right::star_tests::a_step_held_across_frames_leaves_the_surface_line_as_it_was ... ok
+test ui::right::star_tests::a_paused_clear_reads_no_star_yet_with_no_step ... ok
+
+failures:
+
+---- ui::right::star_tests::no_light_reads_the_words_and_a_dim_remnant_its_number stdout ----
+
+thread 'ui::right::star_tests::no_light_reads_the_words_and_a_dim_remnant_its_number' (656767) panicked at crates/sr-app/src/ui/right.rs:1408:9:
+assertion `left == right` failed
+  left: "Surface: 10.0 K"
+ right: "Surface: no light"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    ui::right::star_tests::no_light_reads_the_words_and_a_dim_remnant_its_number
+
+test result: FAILED. 28 passed; 1 failed; 0 ignored; 0 measured; 184 filtered out; finished in 0.09s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-25T09:28:00-05:00 ui_star · plant star-failed-at-once · a fresh scratch copy of the tree
+planted star-failed-at-once: tests/plants/star-failed-at-once.patch -> crates/sr-app/src/ui/right.rs
+== 2026-12-25T09:28:26-05:00 ui_star · task M1-D25 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::right::star_tests
+-- ui_star · exit=101 · 46.37 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm8/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm8/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm8/crates/sr-app)
+warning: unreachable pattern
+   --> crates/sr-app/src/ui/right.rs:122:67
+    |
+121 |             Stage::FailedStar => None,
+    |             ----------------- matches all the relevant values
+122 |             Stage::Cloud | Stage::Collapsing | Stage::Protostar | Stage::FailedStar => Some(self.early.unwrap_or(Stage::Cloud)),
+    |                                                                   ^^^^^^^^^^^^^^^^^ no value can reach this
+    |
+    = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-app` (bin "sandbox-reactions" test) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 9.05s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 29 tests
+test ui::right::star_tests::a_click_on_empty_space_keeps_the_selection ... ok
+test ui::right::star_tests::a_light_stroke_reads_gas_cloud_until_ten_time_units_as_a_failed_star ... FAILED
+test ui::right::star_tests::a_black_hole_reads_no_surface_and_no_core ... ok
+test ui::right::star_tests::a_right_click_selects_the_object_under_the_cursor ... ok
+test ui::right::star_tests::every_stage_has_a_label_row ... ok
+test ui::right::star_tests::after_a_blast_the_mass_is_what_the_star_holds_and_the_split_moves_it_little ... ok
+test ui::right::star_tests::a_close_call_names_both_fates ... ok
+test ui::right::star_tests::no_light_reads_the_words_and_a_dim_remnant_its_number ... ok
+test ui::right::star_tests::a_collapse_seen_first_keeps_its_name_through_the_wait ... FAILED
+test ui::right::star_tests::a_standing_age_reads_still_only_while_the_clock_runs ... ok
+test ui::right::star_tests::a_stroke_that_spreads_reads_gas_cloud_whatever_its_first_results ... FAILED
+test ui::right::star_tests::no_object_reads_star_none_and_several_add_the_hint ... ok
+test ui::right::star_tests::a_remnant_stage_reads_the_fate_that_is_its_own_under_the_stage_label ... ok
+test ui::right::star_tests::a_new_world_starts_with_no_object_and_no_selection ... ok
+test ui::right::star_tests::each_line_is_byte_exact_in_the_contracts_order ... ok
+test ui::right::star_tests::a_second_object_and_light_at_the_border_move_l_and_not_the_surface ... ok
+test ui::right::star_tests::the_default_is_the_heaviest_object ... ok
+test ui::right::star_tests::an_iron_core_about_to_explode_names_the_supernova_alone ... ok
+test ui::right::star_tests::a_star_that_has_held_a_stage_reads_it_and_ages ... ok
+test ui::right::star_tests::the_ending_replaces_the_fate ... ok
+test ui::right::star_tests::the_rate_is_hidden_while_paused_and_before_it_exists ... ok
+test ui::right::star_tests::the_selection_holds_the_id_when_the_list_reorders ... ok
+test ui::right::star_tests::two_stars_that_drift_apart_still_read_as_two ... ok
+test ui::right::star_tests::the_share_of_its_cloud_is_m_over_the_most_m_its_id_has_held ... ok
+test ui::right::star_tests::the_supergiant_rows_switch_at_m_up ... ok
+test ui::right::star_tests::a_step_held_across_frames_leaves_the_surface_line_as_it_was ... ok
+test ui::right::star_tests::a_paused_edit_moves_no_stage_hold_age_or_power ... ok
+test ui::right::star_tests::a_paused_drop_reads_its_mass_in_the_edits_frame_with_no_step ... ok
+test ui::right::star_tests::a_paused_clear_reads_no_star_yet_with_no_step ... ok
+
+failures:
+
+---- ui::right::star_tests::a_light_stroke_reads_gas_cloud_until_ten_time_units_as_a_failed_star stdout ----
+
+thread 'ui::right::star_tests::a_light_stroke_reads_gas_cloud_until_ten_time_units_as_a_failed_star' (640896) panicked at crates/sr-app/src/ui/right.rs:911:9:
+assertion `left == right` failed: 9 t.u. in
+  left: (Some(FailedStar), "Failed star: too light to ignite")
+ right: (Some(FailedStar), "Gas cloud")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- ui::right::star_tests::a_collapse_seen_first_keeps_its_name_through_the_wait stdout ----
+
+thread 'ui::right::star_tests::a_collapse_seen_first_keeps_its_name_through_the_wait' (640895) panicked at crates/sr-app/src/ui/right.rs:943:9:
+assertion `left == right` failed: 9 t.u. in
+  left: (Some(FailedStar), "Failed star: too light to ignite")
+ right: (Some(FailedStar), "Collapsing cloud")
+
+---- ui::right::star_tests::a_stroke_that_spreads_reads_gas_cloud_whatever_its_first_results stdout ----
+
+thread 'ui::right::star_tests::a_stroke_that_spreads_reads_gas_cloud_whatever_its_first_results' (640908) panicked at crates/sr-app/src/ui/right.rs:970:13:
+assertion `left == right` failed: Protostar first: 9 t.u. still
+  left: "Failed star: too light to ignite"
+ right: "Gas cloud"
+
+
+failures:
+    ui::right::star_tests::a_collapse_seen_first_keeps_its_name_through_the_wait
+    ui::right::star_tests::a_light_stroke_reads_gas_cloud_until_ten_time_units_as_a_failed_star
+    ui::right::star_tests::a_stroke_that_spreads_reads_gas_cloud_whatever_its_first_results
+
+test result: FAILED. 26 passed; 3 failed; 0 ignored; 0 measured; 184 filtered out; finished in 0.07s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-25T09:28:33-05:00 ui_star · plant star-escaping-counted · a fresh scratch copy of the tree
+planted star-escaping-counted: tests/plants/star-escaping-counted.patch -> crates/sr-app/src/ui/right.rs
+== 2026-12-25T09:28:35-05:00 ui_star · task M1-D25 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::right::star_tests
+-- ui_star · exit=101 · 77.85 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm9/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm9/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm9/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 14.17s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 29 tests
+test ui::right::star_tests::a_close_call_names_both_fates ... ok
+test ui::right::star_tests::a_click_on_empty_space_keeps_the_selection ... ok
+test ui::right::star_tests::a_collapse_seen_first_keeps_its_name_through_the_wait ... ok
+test ui::right::star_tests::a_remnant_stage_reads_the_fate_that_is_its_own_under_the_stage_label ... ok
+test ui::right::star_tests::a_light_stroke_reads_gas_cloud_until_ten_time_units_as_a_failed_star ... ok
+test ui::right::star_tests::each_line_is_byte_exact_in_the_contracts_order ... ok
+test ui::right::star_tests::every_stage_has_a_label_row ... ok
+test ui::right::star_tests::a_black_hole_reads_no_surface_and_no_core ... ok
+test ui::right::star_tests::a_standing_age_reads_still_only_while_the_clock_runs ... ok
+test ui::right::star_tests::a_new_world_starts_with_no_object_and_no_selection ... ok
+test ui::right::star_tests::after_a_blast_the_mass_is_what_the_star_holds_and_the_split_moves_it_little ... FAILED
+test ui::right::star_tests::no_object_reads_star_none_and_several_add_the_hint ... ok
+test ui::right::star_tests::a_star_that_has_held_a_stage_reads_it_and_ages ... ok
+test ui::right::star_tests::the_ending_replaces_the_fate ... ok
+test ui::right::star_tests::the_rate_is_hidden_while_paused_and_before_it_exists ... ok
+test ui::right::star_tests::a_right_click_selects_the_object_under_the_cursor ... ok
+test ui::right::star_tests::no_light_reads_the_words_and_a_dim_remnant_its_number ... ok
+test ui::right::star_tests::the_share_of_its_cloud_is_m_over_the_most_m_its_id_has_held ... ok
+test ui::right::star_tests::the_default_is_the_heaviest_object ... ok
+test ui::right::star_tests::a_second_object_and_light_at_the_border_move_l_and_not_the_surface ... ok
+test ui::right::star_tests::two_stars_that_drift_apart_still_read_as_two ... ok
+test ui::right::star_tests::the_selection_holds_the_id_when_the_list_reorders ... ok
+test ui::right::star_tests::the_supergiant_rows_switch_at_m_up ... ok
+test ui::right::star_tests::a_stroke_that_spreads_reads_gas_cloud_whatever_its_first_results ... ok
+test ui::right::star_tests::an_iron_core_about_to_explode_names_the_supernova_alone ... ok
+test ui::right::star_tests::a_paused_edit_moves_no_stage_hold_age_or_power ... ok
+test ui::right::star_tests::a_paused_drop_reads_its_mass_in_the_edits_frame_with_no_step ... ok
+test ui::right::star_tests::a_step_held_across_frames_leaves_the_surface_line_as_it_was ... ok
+test ui::right::star_tests::a_paused_clear_reads_no_star_yet_with_no_step ... ok
+
+failures:
+
+---- ui::right::star_tests::after_a_blast_the_mass_is_what_the_star_holds_and_the_split_moves_it_little stdout ----
+
+thread 'ui::right::star_tests::after_a_blast_the_mass_is_what_the_star_holds_and_the_split_moves_it_little' (679828) panicked at crates/sr-app/src/ui/right.rs:1274:9:
+4699.999999999997 100
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    ui::right::star_tests::after_a_blast_the_mass_is_what_the_star_holds_and_the_split_moves_it_little
+
+test result: FAILED. 28 passed; 1 failed; 0 ignored; 0 measured; 184 filtered out; finished in 0.11s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-25T09:28:41-05:00 ui_star · plant star-hint-for-escaping · a fresh scratch copy of the tree
+planted star-hint-for-escaping: tests/plants/star-hint-for-escaping.patch -> crates/sr-app/src/ui/right.rs
+== 2026-12-25T09:28:42-05:00 ui_star · task M1-D25 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::right::star_tests
+-- ui_star · exit=101 · 85.78 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm10/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm10/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm10/crates/sr-app)
+warning: constant `ESCAPING_SHARE` is never used
+  --> crates/sr-app/src/ui/right.rs:47:7
+   |
+47 | const ESCAPING_SHARE: f64 = 0.75;
+   |       ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sr-app` (bin "sandbox-reactions" test) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 14.99s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 29 tests
+test ui::right::star_tests::a_click_on_empty_space_keeps_the_selection ... ok
+test ui::right::star_tests::a_light_stroke_reads_gas_cloud_until_ten_time_units_as_a_failed_star ... ok
+test ui::right::star_tests::a_black_hole_reads_no_surface_and_no_core ... ok
+test ui::right::star_tests::a_collapse_seen_first_keeps_its_name_through_the_wait ... ok
+test ui::right::star_tests::a_new_world_starts_with_no_object_and_no_selection ... ok
+test ui::right::star_tests::a_close_call_names_both_fates ... ok
+test ui::right::star_tests::a_remnant_stage_reads_the_fate_that_is_its_own_under_the_stage_label ... ok
+test ui::right::star_tests::a_standing_age_reads_still_only_while_the_clock_runs ... ok
+test ui::right::star_tests::after_a_blast_the_mass_is_what_the_star_holds_and_the_split_moves_it_little ... FAILED
+test ui::right::star_tests::no_object_reads_star_none_and_several_add_the_hint ... ok
+test ui::right::star_tests::the_ending_replaces_the_fate ... ok
+test ui::right::star_tests::the_rate_is_hidden_while_paused_and_before_it_exists ... ok
+test ui::right::star_tests::every_stage_has_a_label_row ... ok
+test ui::right::star_tests::a_right_click_selects_the_object_under_the_cursor ... ok
+test ui::right::star_tests::a_star_that_has_held_a_stage_reads_it_and_ages ... ok
+test ui::right::star_tests::the_selection_holds_the_id_when_the_list_reorders ... ok
+test ui::right::star_tests::a_second_object_and_light_at_the_border_move_l_and_not_the_surface ... ok
+test ui::right::star_tests::the_share_of_its_cloud_is_m_over_the_most_m_its_id_has_held ... ok
+test ui::right::star_tests::two_stars_that_drift_apart_still_read_as_two ... ok
+test ui::right::star_tests::each_line_is_byte_exact_in_the_contracts_order ... ok
+test ui::right::star_tests::the_default_is_the_heaviest_object ... ok
+test ui::right::star_tests::the_supergiant_rows_switch_at_m_up ... ok
+test ui::right::star_tests::no_light_reads_the_words_and_a_dim_remnant_its_number ... ok
+test ui::right::star_tests::an_iron_core_about_to_explode_names_the_supernova_alone ... ok
+test ui::right::star_tests::a_stroke_that_spreads_reads_gas_cloud_whatever_its_first_results ... ok
+test ui::right::star_tests::a_step_held_across_frames_leaves_the_surface_line_as_it_was ... ok
+test ui::right::star_tests::a_paused_edit_moves_no_stage_hold_age_or_power ... ok
+test ui::right::star_tests::a_paused_drop_reads_its_mass_in_the_edits_frame_with_no_step ... ok
+test ui::right::star_tests::a_paused_clear_reads_no_star_yet_with_no_step ... ok
+
+failures:
+
+---- ui::right::star_tests::after_a_blast_the_mass_is_what_the_star_holds_and_the_split_moves_it_little stdout ----
+
+thread 'ui::right::star_tests::after_a_blast_the_mass_is_what_the_star_holds_and_the_split_moves_it_little' (708725) panicked at crates/sr-app/src/ui/right.rs:1286:9:
+assertion `left == right` failed: one star, and its gas on the way out
+  left: (2, Some("Right-click a star to select it."))
+ right: (1, None)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    ui::right::star_tests::after_a_blast_the_mass_is_what_the_star_holds_and_the_split_moves_it_little
+
+test result: FAILED. 28 passed; 1 failed; 0 ignored; 0 measured; 184 filtered out; finished in 0.10s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-25T09:28:48-05:00 ui_star · plant star-protostar-unfallen · a fresh scratch copy of the tree
+planted star-protostar-unfallen: tests/plants/star-protostar-unfallen.patch -> crates/sr-app/src/ui/right.rs
+== 2026-12-25T09:28:49-05:00 ui_star · task M1-D25 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::right::star_tests
+-- ui_star · exit=101 · 93.97 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm11/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm11/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm11/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 15.37s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 29 tests
+test ui::right::star_tests::a_close_call_names_both_fates ... ok
+test ui::right::star_tests::a_click_on_empty_space_keeps_the_selection ... ok
+test ui::right::star_tests::a_collapse_seen_first_keeps_its_name_through_the_wait ... ok
+test ui::right::star_tests::a_light_stroke_reads_gas_cloud_until_ten_time_units_as_a_failed_star ... ok
+test ui::right::star_tests::a_right_click_selects_the_object_under_the_cursor ... ok
+test ui::right::star_tests::a_new_world_starts_with_no_object_and_no_selection ... ok
+test ui::right::star_tests::a_standing_age_reads_still_only_while_the_clock_runs ... ok
+test ui::right::star_tests::a_black_hole_reads_no_surface_and_no_core ... ok
+test ui::right::star_tests::every_stage_has_a_label_row ... ok
+test ui::right::star_tests::after_a_blast_the_mass_is_what_the_star_holds_and_the_split_moves_it_little ... ok
+test ui::right::star_tests::no_light_reads_the_words_and_a_dim_remnant_its_number ... ok
+test ui::right::star_tests::an_iron_core_about_to_explode_names_the_supernova_alone ... ok
+test ui::right::star_tests::no_object_reads_star_none_and_several_add_the_hint ... ok
+test ui::right::star_tests::a_remnant_stage_reads_the_fate_that_is_its_own_under_the_stage_label ... ok
+test ui::right::star_tests::each_line_is_byte_exact_in_the_contracts_order ... ok
+test ui::right::star_tests::the_ending_replaces_the_fate ... ok
+test ui::right::star_tests::the_default_is_the_heaviest_object ... ok
+test ui::right::star_tests::a_star_that_has_held_a_stage_reads_it_and_ages ... ok
+test ui::right::star_tests::the_rate_is_hidden_while_paused_and_before_it_exists ... ok
+test ui::right::star_tests::the_selection_holds_the_id_when_the_list_reorders ... ok
+test ui::right::star_tests::the_share_of_its_cloud_is_m_over_the_most_m_its_id_has_held ... ok
+test ui::right::star_tests::a_stroke_that_spreads_reads_gas_cloud_whatever_its_first_results ... FAILED
+test ui::right::star_tests::the_supergiant_rows_switch_at_m_up ... ok
+test ui::right::star_tests::two_stars_that_drift_apart_still_read_as_two ... ok
+test ui::right::star_tests::a_second_object_and_light_at_the_border_move_l_and_not_the_surface ... ok
+test ui::right::star_tests::a_step_held_across_frames_leaves_the_surface_line_as_it_was ... ok
+test ui::right::star_tests::a_paused_edit_moves_no_stage_hold_age_or_power ... ok
+test ui::right::star_tests::a_paused_clear_reads_no_star_yet_with_no_step ... ok
+test ui::right::star_tests::a_paused_drop_reads_its_mass_in_the_edits_frame_with_no_step ... ok
+
+failures:
+
+---- ui::right::star_tests::a_stroke_that_spreads_reads_gas_cloud_whatever_its_first_results stdout ----
+
+thread 'ui::right::star_tests::a_stroke_that_spreads_reads_gas_cloud_whatever_its_first_results' (737176) panicked at crates/sr-app/src/ui/right.rs:965:17:
+assertion `left == right` failed: t = 3: the tracker keeps its first stage
+  left: (Some(Protostar), "Protostar: contracting")
+ right: (Some(Protostar), "Gas cloud")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    ui::right::star_tests::a_stroke_that_spreads_reads_gas_cloud_whatever_its_first_results
+
+test result: FAILED. 28 passed; 1 failed; 0 ignored; 0 measured; 184 filtered out; finished in 0.07s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-25T09:28:56-05:00 ui_star · plant star-spreading-named · a fresh scratch copy of the tree
+planted star-spreading-named: tests/plants/star-spreading-named.patch -> crates/sr-app/src/ui/right.rs
+== 2026-12-25T09:28:57-05:00 ui_star · task M1-D25 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::right::star_tests
+-- ui_star · exit=101 · 102.02 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm12/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm12/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm12/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 15.67s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 29 tests
+test ui::right::star_tests::a_close_call_names_both_fates ... ok
+test ui::right::star_tests::a_click_on_empty_space_keeps_the_selection ... ok
+test ui::right::star_tests::a_black_hole_reads_no_surface_and_no_core ... ok
+test ui::right::star_tests::a_new_world_starts_with_no_object_and_no_selection ... ok
+test ui::right::star_tests::a_light_stroke_reads_gas_cloud_until_ten_time_units_as_a_failed_star ... ok
+test ui::right::star_tests::a_remnant_stage_reads_the_fate_that_is_its_own_under_the_stage_label ... ok
+test ui::right::star_tests::a_right_click_selects_the_object_under_the_cursor ... ok
+test ui::right::star_tests::a_collapse_seen_first_keeps_its_name_through_the_wait ... FAILED
+test ui::right::star_tests::a_standing_age_reads_still_only_while_the_clock_runs ... ok
+test ui::right::star_tests::no_object_reads_star_none_and_several_add_the_hint ... ok
+test ui::right::star_tests::the_rate_is_hidden_while_paused_and_before_it_exists ... ok
+test ui::right::star_tests::every_stage_has_a_label_row ... ok
+test ui::right::star_tests::the_ending_replaces_the_fate ... ok
+test ui::right::star_tests::a_star_that_has_held_a_stage_reads_it_and_ages ... ok
+test ui::right::star_tests::after_a_blast_the_mass_is_what_the_star_holds_and_the_split_moves_it_little ... ok
+test ui::right::star_tests::the_share_of_its_cloud_is_m_over_the_most_m_its_id_has_held ... ok
+test ui::right::star_tests::the_supergiant_rows_switch_at_m_up ... ok
+test ui::right::star_tests::each_line_is_byte_exact_in_the_contracts_order ... ok
+test ui::right::star_tests::the_selection_holds_the_id_when_the_list_reorders ... ok
+test ui::right::star_tests::the_default_is_the_heaviest_object ... ok
+test ui::right::star_tests::two_stars_that_drift_apart_still_read_as_two ... ok
+test ui::right::star_tests::a_second_object_and_light_at_the_border_move_l_and_not_the_surface ... ok
+test ui::right::star_tests::a_stroke_that_spreads_reads_gas_cloud_whatever_its_first_results ... FAILED
+test ui::right::star_tests::no_light_reads_the_words_and_a_dim_remnant_its_number ... ok
+test ui::right::star_tests::an_iron_core_about_to_explode_names_the_supernova_alone ... ok
+test ui::right::star_tests::a_step_held_across_frames_leaves_the_surface_line_as_it_was ... ok
+test ui::right::star_tests::a_paused_drop_reads_its_mass_in_the_edits_frame_with_no_step ... ok
+test ui::right::star_tests::a_paused_edit_moves_no_stage_hold_age_or_power ... ok
+test ui::right::star_tests::a_paused_clear_reads_no_star_yet_with_no_step ... ok
+
+failures:
+
+---- ui::right::star_tests::a_collapse_seen_first_keeps_its_name_through_the_wait stdout ----
+
+thread 'ui::right::star_tests::a_collapse_seen_first_keeps_its_name_through_the_wait' (761723) panicked at crates/sr-app/src/ui/right.rs:949:9:
+assertion `left == right` failed: 9 t.u. into the second wait
+  left: "Failed star: too light to ignite"
+ right: "Collapsing cloud"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- ui::right::star_tests::a_stroke_that_spreads_reads_gas_cloud_whatever_its_first_results stdout ----
+
+thread 'ui::right::star_tests::a_stroke_that_spreads_reads_gas_cloud_whatever_its_first_results' (761736) panicked at crates/sr-app/src/ui/right.rs:970:13:
+assertion `left == right` failed: FailedStar first: 9 t.u. still
+  left: "Failed star: too light to ignite"
+ right: "Gas cloud"
+
+
+failures:
+    ui::right::star_tests::a_collapse_seen_first_keeps_its_name_through_the_wait
+    ui::right::star_tests::a_stroke_that_spreads_reads_gas_cloud_whatever_its_first_results
+
+test result: FAILED. 27 passed; 2 failed; 0 ignored; 0 measured; 184 filtered out; finished in 0.09s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-25T09:29:03-05:00 ui_star · plant star-surface-from-light · a fresh scratch copy of the tree
+planted star-surface-from-light: tests/plants/star-surface-from-light.patch -> crates/sr-app/src/ui/right.rs
+== 2026-12-25T09:29:05-05:00 ui_star · task M1-D25 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::right::star_tests
+-- ui_star · exit=101 · 106.62 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm14/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm14/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm14/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 12.11s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 29 tests
+test ui::right::star_tests::a_close_call_names_both_fates ... ok
+test ui::right::star_tests::a_black_hole_reads_no_surface_and_no_core ... ok
+test ui::right::star_tests::a_click_on_empty_space_keeps_the_selection ... ok
+test ui::right::star_tests::a_collapse_seen_first_keeps_its_name_through_the_wait ... ok
+test ui::right::star_tests::a_remnant_stage_reads_the_fate_that_is_its_own_under_the_stage_label ... ok
+test ui::right::star_tests::a_new_world_starts_with_no_object_and_no_selection ... ok
+test ui::right::star_tests::a_right_click_selects_the_object_under_the_cursor ... ok
+test ui::right::star_tests::a_light_stroke_reads_gas_cloud_until_ten_time_units_as_a_failed_star ... ok
+test ui::right::star_tests::each_line_is_byte_exact_in_the_contracts_order ... ok
+test ui::right::star_tests::no_object_reads_star_none_and_several_add_the_hint ... ok
+test ui::right::star_tests::the_ending_replaces_the_fate ... ok
+test ui::right::star_tests::the_rate_is_hidden_while_paused_and_before_it_exists ... ok
+test ui::right::star_tests::every_stage_has_a_label_row ... ok
+test ui::right::star_tests::a_star_that_has_held_a_stage_reads_it_and_ages ... ok
+test ui::right::star_tests::a_standing_age_reads_still_only_while_the_clock_runs ... ok
+test ui::right::star_tests::after_a_blast_the_mass_is_what_the_star_holds_and_the_split_moves_it_little ... ok
+test ui::right::star_tests::the_default_is_the_heaviest_object ... ok
+test ui::right::star_tests::no_light_reads_the_words_and_a_dim_remnant_its_number ... FAILED
+test ui::right::star_tests::a_second_object_and_light_at_the_border_move_l_and_not_the_surface ... FAILED
+test ui::right::star_tests::the_supergiant_rows_switch_at_m_up ... ok
+test ui::right::star_tests::two_stars_that_drift_apart_still_read_as_two ... ok
+test ui::right::star_tests::the_selection_holds_the_id_when_the_list_reorders ... ok
+test ui::right::star_tests::the_share_of_its_cloud_is_m_over_the_most_m_its_id_has_held ... ok
+test ui::right::star_tests::an_iron_core_about_to_explode_names_the_supernova_alone ... ok
+test ui::right::star_tests::a_stroke_that_spreads_reads_gas_cloud_whatever_its_first_results ... ok
+test ui::right::star_tests::a_paused_edit_moves_no_stage_hold_age_or_power ... ok
+test ui::right::star_tests::a_step_held_across_frames_leaves_the_surface_line_as_it_was ... ok
+test ui::right::star_tests::a_paused_drop_reads_its_mass_in_the_edits_frame_with_no_step ... ok
+test ui::right::star_tests::a_paused_clear_reads_no_star_yet_with_no_step ... ok
+
+failures:
+
+---- ui::right::star_tests::no_light_reads_the_words_and_a_dim_remnant_its_number stdout ----
+
+thread 'ui::right::star_tests::no_light_reads_the_words_and_a_dim_remnant_its_number' (780103) panicked at crates/sr-app/src/ui/right.rs:1408:9:
+assertion `left == right` failed
+  left: "Surface: 2,160 K"
+ right: "Surface: no light"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- ui::right::star_tests::a_second_object_and_light_at_the_border_move_l_and_not_the_surface stdout ----
+
+thread 'ui::right::star_tests::a_second_object_and_light_at_the_border_move_l_and_not_the_surface' (780093) panicked at crates/sr-app/src/ui/right.rs:1392:13:
+assertion `left == right` failed: second true, border 5
+  left: "Surface: 2,160 K"
+ right: "Surface: 3,930 K"
+
+
+failures:
+    ui::right::star_tests::a_second_object_and_light_at_the_border_move_l_and_not_the_surface
+    ui::right::star_tests::no_light_reads_the_words_and_a_dim_remnant_its_number
+
+test result: FAILED. 27 passed; 2 failed; 0 ignored; 0 measured; 184 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+
+==== 2026-12-25T09:29:12-05:00 ui_star · plant star-held-push-read · a fresh scratch copy of the tree
+planted star-held-push-read: tests/plants/star-held-push-read.patch -> crates/sr-physics/src/observe/tracker.rs
+== 2026-12-25T09:29:15-05:00 ui_star · task M1-D25 · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::right::star_tests
+-- ui_star · exit=101 · 106.79 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm15/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm15/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/tmp/pb-redarm-cn6h7lmk/arm15/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 10.40s
+     Running unittests src/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 29 tests
+test ui::right::star_tests::a_close_call_names_both_fates ... ok
+test ui::right::star_tests::a_remnant_stage_reads_the_fate_that_is_its_own_under_the_stage_label ... ok
+test ui::right::star_tests::a_new_world_starts_with_no_object_and_no_selection ... ok
+test ui::right::star_tests::a_light_stroke_reads_gas_cloud_until_ten_time_units_as_a_failed_star ... ok
+test ui::right::star_tests::a_click_on_empty_space_keeps_the_selection ... ok
+test ui::right::star_tests::each_line_is_byte_exact_in_the_contracts_order ... ok
+test ui::right::star_tests::no_object_reads_star_none_and_several_add_the_hint ... ok
+test ui::right::star_tests::a_black_hole_reads_no_surface_and_no_core ... ok
+test ui::right::star_tests::a_collapse_seen_first_keeps_its_name_through_the_wait ... ok
+test ui::right::star_tests::a_star_that_has_held_a_stage_reads_it_and_ages ... ok
+test ui::right::star_tests::a_right_click_selects_the_object_under_the_cursor ... ok
+test ui::right::star_tests::every_stage_has_a_label_row ... ok
+test ui::right::star_tests::the_default_is_the_heaviest_object ... ok
+test ui::right::star_tests::a_standing_age_reads_still_only_while_the_clock_runs ... ok
+test ui::right::star_tests::the_ending_replaces_the_fate ... ok
+test ui::right::star_tests::after_a_blast_the_mass_is_what_the_star_holds_and_the_split_moves_it_little ... ok
+test ui::right::star_tests::the_rate_is_hidden_while_paused_and_before_it_exists ... ok
+test ui::right::star_tests::the_selection_holds_the_id_when_the_list_reorders ... ok
+test ui::right::star_tests::the_share_of_its_cloud_is_m_over_the_most_m_its_id_has_held ... ok
+test ui::right::star_tests::two_stars_that_drift_apart_still_read_as_two ... ok
+test ui::right::star_tests::the_supergiant_rows_switch_at_m_up ... ok
+test ui::right::star_tests::a_second_object_and_light_at_the_border_move_l_and_not_the_surface ... ok
+test ui::right::star_tests::an_iron_core_about_to_explode_names_the_supernova_alone ... ok
+test ui::right::star_tests::no_light_reads_the_words_and_a_dim_remnant_its_number ... ok
+test ui::right::star_tests::a_stroke_that_spreads_reads_gas_cloud_whatever_its_first_results ... ok
+test ui::right::star_tests::a_paused_edit_moves_no_stage_hold_age_or_power ... ok
+test ui::right::star_tests::a_step_held_across_frames_leaves_the_surface_line_as_it_was ... FAILED
+test ui::right::star_tests::a_paused_drop_reads_its_mass_in_the_edits_frame_with_no_step ... ok
+test ui::right::star_tests::a_paused_clear_reads_no_star_yet_with_no_step ... ok
+
+failures:
+
+---- ui::right::star_tests::a_step_held_across_frames_leaves_the_surface_line_as_it_was stdout ----
+
+thread 'ui::right::star_tests::a_step_held_across_frames_leaves_the_surface_line_as_it_was' (794421) panicked at crates/sr-app/src/ui/right.rs:1368:13:
+assertion `left == right` failed: three steps and a fourth held
+  left: "Surface: no light"
+ right: "Surface: 2,160 K"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    ui::right::star_tests::a_step_held_across_frames_leaves_the_surface_line_as_it_was
+
+test result: FAILED. 28 passed; 1 failed; 0 ignored; 0 measured; 184 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `-p sr-app --bin sandbox-reactions`
+

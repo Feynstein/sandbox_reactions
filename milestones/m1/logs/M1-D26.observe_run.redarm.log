@@ -1,0 +1,30 @@
+==== 2026-12-25T10:29:23-05:00 observe_run · clean: proven by M1-D25 2026-12-25T09:30:31-05:00 (fingerprint d0cad864b9f0) · 181 keyed file(s) compared in each arm's copy, no clean copy run · no copy record
+==== 2026-12-25T10:28:33-05:00 observe_run · plant until-never-met · a fresh scratch copy of the tree
+planted until-never-met: tests/plants/until-never-met.patch -> crates/sr-engine/src/headless.rs
+== 2026-12-25T10:28:37-05:00 observe_run · task M1-D26 · box laserax-ai :: bash tests/gpu.sh observe physics until_a_stage
+-- observe_run · exit=101 · 44.80 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-35i545ys/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-35i545ys/arm1/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 34.20s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test observe::until_a_stage_stops_at_the_frame_that_shows_it ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=2000 sim_time=9.434777 until=unmet
+
+thread 'observe::until_a_stage_stops_at_the_frame_that_shows_it' (2389202) panicked at crates/sr-engine/tests/gpu/observe.rs:87:5:
+assertion `left == right` failed: ["SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA", "SR-HEADLESS DONE steps=2000 sim_time=9.434777 until=unmet"]
+  left: 2
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    observe::until_a_stage_stops_at_the_frame_that_shows_it
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 620 filtered out; finished in 10.34s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

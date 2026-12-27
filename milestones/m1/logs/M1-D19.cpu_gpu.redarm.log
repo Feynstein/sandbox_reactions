@@ -1,0 +1,76 @@
+==== 2026-12-24T16:23:00-05:00 cpu_gpu · clean: proven by M1-D19 2026-12-24T16:20:42-05:00 (fingerprint 39bd5336da8d) · 140 keyed file(s) compared in each arm's copy, no clean copy run · no copy record
+==== 2026-12-24T16:20:45-05:00 cpu_gpu · plant cfl-gpu · a fresh scratch copy of the tree
+planted cfl-gpu: tests/plants/cfl-gpu.patch -> crates/sr-engine/src/step/dt.rs
+== 2026-12-24T16:20:51-05:00 cpu_gpu · task M1-D19 · box laserax-ai :: bash tests/gpu.sh cpu_gpu physics
+-- cpu_gpu · exit=101 · 104.83 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-0gh9qabe/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-0gh9qabe/arm1/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 36.20s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 3 tests
+test cpu_gpu::the_burning_field_gpu_against_the_twin ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-REF ref_burn.json: 200 steps on SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA: sim time GPU 0.94874 / twin 0.96647 (-1.8351 %, band ±0.05 %); at the GPU's t, the twin in 195 steps: relative L1 Σ 0.000e0 (band 1e-3), E 4.134e-4 (band 1e-3); largest |ΔX| 5.491e-3 in x_Fe (band 1e-4)
+
+thread 'cpu_gpu::the_burning_field_gpu_against_the_twin' (2017810) panicked at crates/sr-engine/tests/gpu/cpu_gpu.rs:169:5:
+ref_burn.json: sim time at 200 steps GPU 0.9487377009354532 / twin 0.9664731148444414: the clocks part by 1.8350654184356552e-2 > 5e-4
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test cpu_gpu::the_collapsing_disk_gpu_against_the_twin ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-REF ref_disk.json: 200 steps on SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA: sim time GPU 2.66057 / twin 2.66415 (-0.1344 %, band ±0.05 %); at the GPU's t, the twin in 194 steps: relative L1 Σ 7.891e-3 (band 1e-3), E 1.430e-2 (band 1e-3); largest |ΔX| 1.239e-5 in x_H (band 1e-4)
+
+thread 'cpu_gpu::the_collapsing_disk_gpu_against_the_twin' (2019891) panicked at crates/sr-engine/tests/gpu/cpu_gpu.rs:169:5:
+ref_disk.json: sim time at 200 steps GPU 2.6605747483554296 / twin 2.664154361950687: the clocks part by 1.3436209426831436e-3 > 5e-4
+FAILED
+test cpu_gpu::the_sod_strip_gpu_against_the_twin ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-REF ref_sod.json: 200 steps on SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA: sim time GPU 19.03189 / twin 19.50913 (-2.4463 %, band ±0.05 %); at the GPU's t, the twin in 195 steps: relative L1 Σ 2.541e-5 (band 1e-3), E 3.324e-5 (band 1e-3); largest |ΔX| 1.695e-4 in x_H (band 1e-4)
+
+thread 'cpu_gpu::the_sod_strip_gpu_against_the_twin' (2022376) panicked at crates/sr-engine/tests/gpu/cpu_gpu.rs:169:5:
+ref_sod.json: sim time at 200 steps GPU 19.031887352466583 / twin 19.509130285495946: the clocks part by 2.446254271950654e-2 > 5e-4
+FAILED
+
+failures:
+
+failures:
+    cpu_gpu::the_burning_field_gpu_against_the_twin
+    cpu_gpu::the_collapsing_disk_gpu_against_the_twin
+    cpu_gpu::the_sod_strip_gpu_against_the_twin
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 616 filtered out; finished in 35.40s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-24T16:20:45-05:00 cpu_gpu · plant share-floor-off · a fresh scratch copy of the tree
+planted share-floor-off: tests/plants/share-floor-off.patch -> crates/sr-physics/src/reference/hydro.rs, crates/sr-engine/shaders/hydro.wgsl
+== 2026-12-24T16:20:52-05:00 cpu_gpu · task M1-D19 · box laserax-ai :: bash tests/gpu.sh cpu_gpu physics
+-- cpu_gpu · exit=101 · 127.76 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-0gh9qabe/arm2/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-0gh9qabe/arm2/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 38.86s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 3 tests
+test cpu_gpu::the_burning_field_gpu_against_the_twin ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-REF ref_burn.json: 200 steps on SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA: sim time GPU 0.96647 / twin 0.96647 (-0.0001 %, band ±0.05 %); at the GPU's t, the twin in 200 steps: relative L1 Σ 0.000e0 (band 1e-3), E 1.120e-5 (band 1e-3); largest |ΔX| 2.955e-5 in x_Fe (band 1e-4)
+SR-REF ref_burn.json: H mass in the twin fell 15.677 % (at least 1 % required)
+ok
+test cpu_gpu::the_collapsing_disk_gpu_against_the_twin ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-REF ref_disk.json: 200 steps on SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA: sim time GPU 2.66240 / twin 2.66278 (-0.0142 %, band ±0.05 %); at the GPU's t, the twin in 200 steps: relative L1 Σ 7.261e-4 (band 1e-3), E 2.896e-3 (band 1e-3); largest |ΔX| 1.907e-6 in x_H (band 1e-4)
+
+thread 'cpu_gpu::the_collapsing_disk_gpu_against_the_twin' (2027273) panicked at crates/sr-engine/tests/gpu/cpu_gpu.rs:174:5:
+ref_disk.json: relative L1 in E 2.8963834692815804e-3 > 1e-3
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test cpu_gpu::the_sod_strip_gpu_against_the_twin ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-REF ref_sod.json: 200 steps on SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA: sim time GPU 19.50913 / twin 19.50913 (-0.0000 %, band ±0.05 %); at the GPU's t, the twin in 200 steps: relative L1 Σ 1.815e-7 (band 1e-3), E 1.499e-7 (band 1e-3); largest |ΔX| 7.004e-7 in x_He (band 1e-4)
+ok
+
+failures:
+
+failures:
+    cpu_gpu::the_collapsing_disk_gpu_against_the_twin
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 616 filtered out; finished in 20.15s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

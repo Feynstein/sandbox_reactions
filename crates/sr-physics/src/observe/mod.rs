@@ -49,6 +49,8 @@ pub struct BlockData {
     pub unbound: f64,
     /// The sinks whose position lies in the block: bit k for [`Report::sinks`]' k.
     pub sinks: u32,
+    /// The net heat flowing out through the block's sides at the frame's last step, energy per time (m1_contrat.md §1.8).
+    pub outflow: f64,
 }
 
 /// A sink after the frame (§2.6): position in world cells, velocity, mass.
@@ -73,5 +75,7 @@ pub struct Report {
     pub columns: u32,
     /// The box's blocks, row-major from its origin.
     pub blocks: Vec<BlockData>,
+    /// The frame ends inside a step (P5's carry, §0.5 [M0-TJ4] (6)): the blocks' `outflow` was not measured.
+    pub held: bool,
     pub sinks: Vec<SinkData>,
 }

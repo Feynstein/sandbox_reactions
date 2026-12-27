@@ -1,0 +1,11 @@
+--- a/crates/sr-engine/tests/gpu/age.rs
++++ b/crates/sr-engine/tests/gpu/age.rs
+@@ -360,7 +360,7 @@
+             entry.skipped_over += usize::from(v.rates[i] > JUMP * m);
+         }
+         let over: Vec<usize> = (0..v.rates.len()).filter(|i| !v.clocked[*i] && v.rates[*i] > JUMP * m).collect();
+-        let visible = |i: usize| v.added[i] > VISIBLE;
++        let visible = |i: usize| v.added[i] > 1.0;
+         entry.unseen.extend(over.iter().filter(|i| !visible(**i)).map(|i| (v.steps[*i], v.rates[*i] / m, v.added[*i])));
+         if let Some(i) = over.iter().copied().find(|i| visible(*i)) {
+             let shown = if v.shown.is_empty() { String::new() } else { format!(" (shown {})", v.shown.join(", ")) };

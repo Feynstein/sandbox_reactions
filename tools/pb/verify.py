@@ -20,6 +20,9 @@
   <any run call above> --eta               what it would run and read, and ~how long on this box from the records -
                                            nothing started; while a run lasts, <logs_dir>/<TASK>.progress holds its line
   a run on a pipe (not --json) prints `progress:` lines on stderr - each scope, each campaign, a heartbeat after 30 s
+  carry --from <passes.json> --task <ID>   after an edit to the harness alone (this runner, the manifest's `harness` scripts): the
+                                           passes and red arms that file's hashes stood for, kept on today's - nothing run; a
+                                           scope with any other file or its entry moved is not carried, the file named
   list     report [--since YYYY-MM-DD] [--budget <s>]      selftest [--shard <k>/<n> | --only <section>[,<section>]]
   options: -j N | --serial · --json · --manifest <file> · --root <dir> · --logs-root <dir> · --no-progress
   --logs-root <dir>                        a scratch copy's call: the records (the start, the claim, `arm owed` and pass lines, each
@@ -76,7 +79,7 @@ ROOT = TOOL_DIR.parent.parent                       # the repository: tools/pb/v
 MANIFEST = TOOL_DIR / "verify.json"
 PROG = "python3 tools/pb/verify.py"
 PARSERS = ("gonogo", "pytest", "jest", "regex", "exit")
-COMMANDS = ("anchor", "copies", "list", "report", "selftest", "start", "touched")
+COMMANDS = ("anchor", "carry", "copies", "list", "report", "selftest", "start", "touched")
 BASELINES_KEPT = 20                                 # the newest starts a box keeps (M0-T62)
 CALLS = ("<scope>... --task <ID>", "<scope>... --claim --task <ID>", "--all --task <ID>", "--all --phase <ID> --task <ID>",
          "<scope> --case <id> --task <ID>",
@@ -85,6 +88,7 @@ CALLS = ("<scope>... --task <ID>", "<scope>... --claim --task <ID>", "--all --ta
          "--redarm <scope> [--with-clean] --task <ID>", "--redarm --moved --task <ID>", "<any run call> --eta", "list",
          "report [--since YYYY-MM-DD] [--budget <s>]", "start [--fresh] --task <ID>",
          "touched [--task <ID>] [--path <glob>]", "anchor", "copies",
+         "carry --from <passes.json> --task <ID>",
          "selftest [--shard <k>/<n> | --only <section>[,<section>]]")
 TOUCH_KINDS = ("added", "modified", "deleted")
 # The record's `tier` (M1-T55, DEC-1's smoke tier, N-14): what a run was - a regular task's short check (`smoke`: a scope,
@@ -119,7 +123,7 @@ PLAN_FILE_RE = re.compile(r"(?:implementation_plan|plan_archive)[^/]*\.md$")
 CODE_SUFFIXES = (".py", ".sh", ".mjs", ".js", ".cjs", ".ts", ".tsx", ".jsx", ".ps1", ".bat", ".cmd", ".go", ".rs",
                  ".java", ".c", ".cc", ".cpp", ".h", ".hpp", ".cs", ".rb", ".php", ".swift", ".kt")
 TOP_KEYS = {"scopes", "smoke", "jobs_cap", "logs_dir", "tree_extra", "anchor", "skip_classes", "vars", "budget",
-            "adapter_vars", "scratch_keep"}
+            "adapter_vars", "scratch_keep", "harness"}
 SCOPE_KEYS = {"cmd", "cases", "cases_cmd", "case_cmd", "placeholder", "parse", "regex", "count",
               "expected", "exclusive", "timeout_s", "cwd", "paths", "box", "plants", "free_ports", "good", "rerun",
               "outside", "arms_at_once", "manual", "scratch_include", "seed", "needs", "teardown", "holds"}
@@ -163,6 +167,7 @@ PARTS = {"smoke": "the smoke: --all reads NO-GO until it is fixed",
          "vars": "every scope whose command holds a placeholder",
          "budget": "report's budget lines",
          "adapter_vars": "the record of passes: no pass is read, every scope runs",
+         "harness": "`carry`: no pass is carried past an edited script of the harness",
          "scratch_keep": "every red arm's copy: --redarm refused, the loop's plants NOT RUN"}   # what each key drives - NOT RUN when bad
 EXCLUDES = (".git", ".venv", "venv", "node_modules", "models", "data", "var", "output", "__pycache__",
             ".pytest_cache", "dist")    # the scratch copy's, annex §A.7: by name, at any depth - but a folder git tracks a file under
@@ -640,6 +645,9 @@ def top_errors(man):
     av = man.get("adapter_vars", [])
     if not isinstance(av, list) or not all(isinstance(v, str) and v for v in av):
         errs["adapter_vars"] = "`adapter_vars` is a list of environment variable names"
+    hs = man.get("harness", [])
+    if not isinstance(hs, list) or not all(isinstance(p, str) and not path_error("x", p) for p in hs):
+        errs["harness"] = "`harness` is a list of paths: the scripts that start a check and grade nothing"
     ks = man.get("scratch_keep", [])
     why = ("`scratch_keep` is a list of the folders the copy keeps whole" if not isinstance(ks, list)
            else next(filter(None, map(keep_error, ks)), None))
@@ -756,7 +764,7 @@ def clean_floor(name, logs, box, recs=None):
     for r in green_recs(logs) if recs is None else recs:
         e = (r.get("scopes") or {}).get(name) if r.get("box") == box else None
         if (isinstance(e, dict) and e.get("verdict") == "GO" and is_int(e.get("passed")) and not e.get("vouched")
-                and r.get("mode") not in ("case", "redarm") and r.get("case") is None):
+                and r.get("mode") not in ("case", "redarm", "carry") and r.get("case") is None):
             return (e["passed"] + int(e.get("failed") or 0) + len(e.get("waived") or []),
                     f"{r.get('ts', '?')} by {r.get('task', '?')}")
     return 0, None
@@ -2495,7 +2503,7 @@ def shared_extra(man, root, logs):
     return None if extra is None else coverage(man, extra)[2]
 
 
-def suite_hash(man, name, root, logs):
+def suite_hash(man, name, root, logs, was=None):
     """What every case of the scope reads beside its own file, as one hash: its manifest entry (notes, its `plants` -
     a plant's own reach keys it, cause 4 - and its scheduling aside), every file its case commands name, every
     `shared_extra` file. One rule for both readers: the anchor's case
@@ -2506,7 +2514,7 @@ def suite_hash(man, name, root, logs):
         return None
     parts = [["entry", json.dumps({k: v for k, v in s.items() if not is_note(k) and k not in ("plants",) + SCHEDULE_KEYS},
                                   sort_keys=True)]]
-    parts += [[p, file_sha256(Path(root) / p) or "absent"] for p in sorted(named_files(man, root, s) | set(extra))]
+    parts += [[p, hash_as(root, p, was) or "absent"] for p in sorted(named_files(man, root, s) | set(extra))]
     return hashlib.sha256(json.dumps(parts).encode("utf-8")).hexdigest()[:16]
 
 
@@ -3101,6 +3109,14 @@ def file_sha256(path):
     return None
 
 
+RUNNER = "tools/pb/verify.py"                             # this runner, as a path of the tree: always a file of the harness
+
+
+def hash_as(root, p, was=None):
+    """`file_sha256` of the tree's file `p`; with `was` ({path: sha256}, `carry`'s), the bytes a harness file had then."""
+    return was[p] if was and p in was else file_sha256(Path(root) / p)
+
+
 def patch_targets(text):
     """The files a unified diff patches, as `apply_unified` reads its headers (git's a/ b/ dropped); a path
     outside the tree is left out - the patch never applies, so the plant re-runs as an error anyway."""
@@ -3117,18 +3133,8 @@ def patch_targets(text):
     return out
 
 
-def fingerprint(man, name, root, visible, tool=None):
-    """The key a scope's pass is read by, as one sha256 (PLAYBOOK §A.2): its manifest entry (canonical JSON, notes,
-    its `plants` and its scheduling aside), every visible file its `paths` match, every file a `.patch` / `.diff`
-    plant patches (outside `paths` too; one it creates reads `absent`), the scripts the scope's own commands name,
-    and this runner. Left out (cause 4): what only defines a plant - its `plants` entry, a function plant's script, a
-    `.patch` file, a plant's own `cmd` - which its own reach keys (`plant_reach`), so one plant's edit re-runs no
-    scope (`suite_hash` leaves its `plants` out too). Left out too: the toolchain, the interpreter, the drivers, the
-    box's GPU - a pass is read on its own box only. None when it cannot be told (the tree unlisted, a member
-    unreadable): a key nobody can recompute proves nothing."""
-    s = man["scopes"].get(name)
-    if visible is None or not isinstance(s, dict):
-        return None
+def pass_files(s, root, visible):
+    """{path: whether it may be absent} of the files a scope's pass is keyed on, this runner aside (`fingerprint`)."""
     root, rx = Path(root), globs(s.get("paths"))
     members = {p: False for p in visible if rx is not None and rx.match(p)}          # path -> may be absent
     cmds = list(commands(s))                                 # cause 4: a plant's command and `cmd` are its reach's
@@ -3143,14 +3149,31 @@ def fingerprint(man, name, root, visible, tool=None):
         with contextlib.suppress(ValueError):
             members.update({t: False for t in shlex.split(cmd) if t.endswith(CODE_SUFFIXES) and not t.startswith("-")
                             and t not in members and (root / t).is_file()})
+    return members
+
+
+def fingerprint(man, name, root, visible, tool=None, was=None):
+    """The key a scope's pass is read by, as one sha256 (PLAYBOOK §A.2): its manifest entry (canonical JSON, notes,
+    its `plants` and its scheduling aside), every visible file its `paths` match, every file a `.patch` / `.diff`
+    plant patches (outside `paths` too; one it creates reads `absent`), the scripts the scope's own commands name,
+    and this runner. Left out (cause 4): what only defines a plant - its `plants` entry, a function plant's script, a
+    `.patch` file, a plant's own `cmd` - which its own reach keys (`plant_reach`), so one plant's edit re-runs no
+    scope (`suite_hash` leaves its `plants` out too). Left out too: the toolchain, the interpreter, the drivers, the
+    box's GPU - a pass is read on its own box only. None when it cannot be told (the tree unlisted, a member
+    unreadable): a key nobody can recompute proves nothing. `was` (`carry`): the harness files' hashes to read in place
+    of today's."""
+    s = man["scopes"].get(name)
+    if visible is None or not isinstance(s, dict):
+        return None
+    root, members = Path(root), pass_files(s, root, visible)
     parts = [["entry", json.dumps({k: v for k, v in s.items() if not is_note(k) and k not in ("plants",) + SCHEDULE_KEYS},
                                   sort_keys=True)]]
     for p in sorted(members):
-        h = file_sha256(root / p)
+        h = hash_as(root, p, was)
         if h is None and not (members[p] and not (root / p).exists()):
             return None
         parts.append([p, h or "absent"])
-    h = file_sha256(Path(tool or __file__))
+    h = (was or {}).get(RUNNER) or file_sha256(Path(tool or __file__))
     return None if h is None else hashlib.sha256(json.dumps(parts + [["runner", h]]).encode("utf-8")).hexdigest()
 
 
@@ -3178,7 +3201,15 @@ def reach_entry(arm):
                           .encode("utf-8")).hexdigest()[:16]
 
 
-def plant_reach(arm, root, landed=None):
+def arm_scripts(arm, root):
+    """The scripts a plant's own narrower command (`cmd`, DEC-8) names."""
+    with contextlib.suppress(ValueError):
+        return [t for t in shlex.split(str(arm.get("cmd") or "")) if t.endswith(CODE_SUFFIXES) and not t.startswith("-")
+                and (Path(root) / t).is_file()]
+    return []
+
+
+def plant_reach(arm, root, landed=None, was=None):
     """{path: hash} of what one plant is a function of (census_green GM-3, GB-15's build; M1-T65): its manifest entry
     (`entry`, notes aside), the scripts of its own narrower `cmd` (DEC-8), and a `.patch` / `.diff` plant's file, every
     file it patches and every non-glob file its `targets` name. A function plant (cause 4): for each file it changed
@@ -3186,7 +3217,7 @@ def plant_reach(arm, root, landed=None):
     and after (`path (planted)`) - never its script's hash, so an edit to one function of a shared script moves that
     plant's reach alone, and one that leaves what it writes the same moves none. None when that cannot be told: a
     function plant with no landing, or one that changed nothing (an ERROR at its arm), a patch file that cannot be
-    read."""
+    read. `was` (`carry`): the harness files its own `cmd` runs, as they read then - never one it patches or targets."""
     root, patch = Path(root), str(arm.get("patch") or "")
     files = []
     if not fn_plant(arm):
@@ -3197,11 +3228,10 @@ def plant_reach(arm, root, landed=None):
             return None
     elif not landed:
         return None
-    with contextlib.suppress(ValueError):                    # a plant's own narrower command (DEC-8): its scripts
-        files += [t for t in shlex.split(str(arm.get("cmd") or "")) if t.endswith(CODE_SUFFIXES) and not t.startswith("-")
-                  and (root / t).is_file()]
+    planted = set(files)
+    files += arm_scripts(arm, root)
     out = {"entry": reach_entry(arm)}
-    out.update({p: short_hash(root / p) for p in sorted(set(files))})
+    out.update({p: (hash_as(root, p, None if p in planted else was) or "absent")[:16] for p in sorted(set(files))})
     for p, (before, after) in sorted((landed or {}).items()):
         out[p], out[p + PLANTED] = before, after
     return out
@@ -3216,7 +3246,7 @@ def reach_holds(arm, reach, root):
         short_hash(Path(root) / p) == h for p, h in reach.items() if p != "entry" and not p.endswith(PLANTED))
 
 
-def scope_tests(man, name, root, visible, logs):
+def scope_tests(man, name, root, visible, logs, was=None):
     """{path: hash} of what the scope's check runs and reads beside the code it grades (M1-T65; GB-15's `test_picker`):
     every visible file its commands name, every file under a folder they name or under its `cwd`, and every
     `shared_extra` file (M1-D10: graded by no scope, read by any check). None when the tree or `tree_extra` cannot be
@@ -3227,14 +3257,14 @@ def scope_tests(man, name, root, visible, logs):
     dirs = set()
     files = named_files(man, root, s, dirs)
     pick = [p for p in sorted(set(visible) | set(extra)) if p in files or p in extra or any(p.startswith(d + "/") for d in dirs)]
-    return {p: short_hash(Path(root) / p) for p in pick}
+    return {p: (hash_as(root, p, was) or "absent")[:16] for p in pick}
 
 
-def check_key(man, name, tool=None):
+def check_key(man, name, tool=None, was=None):
     """The scope's check as one hash (M1-T65): its manifest entry - its plants, `paths`, `expected` and notes aside (a
     plant's own entry is in its reach; `paths` choose and run nothing; a lowered `expected` is read apart: one raised can
     only fail more) - and the runner that reads its verdict. None when the runner cannot be read."""
-    s, h = man["scopes"][name], file_sha256(Path(tool or __file__))
+    s, h = man["scopes"][name], (was or {}).get(RUNNER) or file_sha256(Path(tool or __file__))
     keep = {k: v for k, v in s.items() if not is_note(k) and k not in ("plants", "paths", "expected") + SCHEDULE_KEYS}
     return None if h is None else hashlib.sha256(json.dumps([keep, h], sort_keys=True).encode("utf-8")).hexdigest()[:16]
 
@@ -3322,7 +3352,7 @@ def test_hit(edited, failed, tests, root):
     return None
 
 
-def plant_proofs(man, name, root, logs, box, tool=None, visible=None, landing=None):
+def plant_proofs(man, name, root, logs, box, tool=None, visible=None, landing=None, was=None, recs=None):
     """Each plant's red-arm proof (census_green GM-3, M1-T65; N-16) -> (vouched {plant id: (task, ts)}, why {plant id:
     why it re-arms}, now {reach, tests, check, tree, failed}). A plant's proof is the newest `redarm` record of this
     scope on this box, any task's, that armed it: RED there, with the bytes it reached then (`reach`) today's, under
@@ -3336,30 +3366,39 @@ def plant_proofs(man, name, root, logs, box, tool=None, visible=None, landing=No
     `outside` is read like any (M1-D9 guards its passes and its clean copy). `now["failed"]`: where each plant's newest
     red failed; `now["was"]`: the scope's tests that red stood on (N-13: its killing case runs first while they hold).
     A plant whose newest arm was NOT RUN - its campaign ended before it (N-12) - or STOPPED - running when its campaign
-    ended (cause 3) - re-arms."""
+    ended (cause 3) - re-arms. A proof a `carry` kept is read where it stands in the record, by the same rules, and names
+    the arm it came from. `was` (`carry`'s own reading): the harness files as they read then; nothing is landed, a
+    function plant read on the files its red read before planting. `now["from"]`: the entry each plant was read in."""
     s, ad = man["scopes"][name], adapter_of(man)
     visible = visible_files(root, man, logs) if visible is None else visible
     arms_ = [a for a in s.get("plants") or [] if isinstance(a, dict)]
-    landing = scope_landing(man, name, root, logs) if landing is None else landing
+    landing = {} if was is not None else scope_landing(man, name, root, logs) if landing is None else landing
     lw = landing.get("wrote") or {}
     unreached = {i: f"it cannot land ({w[:160]})" for i, w in (landing.get("bad") or {}).items()}
     unreached.update({i: f"its landing: {w[1]}" for i, w in lw.items() if w[1]})
     landed = {i: w[0] for i, w in lw.items() if not w[1]}
-    now = {"reach": {a["id"]: plant_reach(a, root, landed=landed.get(a["id"])) for a in arms_},
-           "tests": scope_tests(man, name, root, visible, logs), "check": check_key(man, name, tool),
+    w_ = {} if was is None else {"was": was}
+    now = {"reach": {a["id"]: plant_reach(a, root, landed=landed.get(a["id"]), **w_) for a in arms_},
+           "tests": scope_tests(man, name, root, visible, logs, **w_), "check": check_key(man, name, tool, **w_), "from": {},
            "tree": None if s.get("paths") else tree_id(root, man, logs), "failed": {}, "was": {},
            "recorded": {i: sorted(w) for i, w in landed.items()}, "unreached": unreached}
     tests, vouched, why, pending = now["tests"], {}, {}, {a["id"] for a in arms_}
     if tests is None or now["check"] is None or ad is None or (not s.get("paths") and now["tree"] is None):
         return {}, {i: "(b) the tree, the runner or `adapter_vars` cannot be read - no proof" for i in pending}, now
-    for r in green_recs(logs):                                    # newest first
-        sc = (r.get("scopes") or {}).get(name) if r.get("mode") == "redarm" and r.get("box") == box else None
+    by_id = {a["id"]: a for a in arms_}
+    for r, sc in ((r, sc) for r in (green_recs(logs) if recs is None else recs) if r.get("box") == box    # newest first
+                  for r, sc in arm_entries(r, name)):
         said_ = sc.get("plants") if isinstance(sc, dict) else None
         for pid in sorted(p for p in pending if isinstance(said_, dict) and said_.get(p) not in (None, "VOUCHED")):
             pending.discard(pid)
             now["failed"][pid] = (sc.get("failed_in") or {}).get(pid) if said_[pid] == "RED" and isinstance(
                 sc.get("failed_in"), dict) else None
             now["was"][pid] = sc.get("tests") if isinstance(sc.get("tests"), dict) else {}
+            now["from"][pid] = (r, sc)
+            if was is not None and fn_plant(by_id[pid]) and isinstance((sc.get("reach") or {}).get(pid), dict):
+                now["reach"][pid] = {p: reach_entry(by_id[pid]) if p == "entry" else h if p.endswith(PLANTED)
+                                     else (hash_as(root, p, was if p in arm_scripts(by_id[pid], root) else None) or "absent")[:16]
+                                     for p, h in sc["reach"][pid].items()}
             w = proof_why(r, sc, pid, s, now, ad, root)
             if w:
                 why[pid] = w
@@ -3369,6 +3408,16 @@ def plant_proofs(man, name, root, logs, box, tool=None, visible=None, landing=No
             break
     why.update({p: "(a) no red proof yet" for p in pending})
     return vouched, why, now
+
+
+def arm_entries(r, name):
+    """[(the record it came from, the scope's entry)] of the red arms one record holds for a scope: a `redarm` record's own,
+    or each proof a `carry` record kept (`carry_scope`), under the task and time of the arm it was carried from."""
+    e = (r.get("scopes") or {}).get(name)
+    if r.get("mode") == "redarm":
+        return [(r, e)]
+    kept = e.get("proofs") if r.get("mode") == "carry" and isinstance(e, dict) else None
+    return [(dict(r, **p["from"]), p) for p in kept or [] if isinstance(p, dict) and isinstance(p.get("from"), dict)]
 
 
 def older_reach(was, today):
@@ -3575,6 +3624,14 @@ def evidence(r, e, fp, suite, tree=None, arms=False):
     return (whole, cases) if whole or cases else None
 
 
+def who_of(r, e, case=None):
+    """(task, ts) a pass is named by: the run's own; a carried one's is the run it came from, `carried by` said."""
+    f = (e.get("from") or {}) if r.get("mode") == "carry" else {}
+    f = f.get("whole") if case is None else (f.get("cases") or {}).get(case)
+    return ((f"{f['task']}, carried by {r.get('task', '?')}", str(f["ts"])) if isinstance(f, dict)
+            else (str(r.get("task", "?")), str(r.get("ts", "?"))))
+
+
 def case_unkeyed(s, case, root, visible):
     """A `--case` whose file - the id, its `:<line>` dropped, read from the scope's `cwd` - is a file under the root that
     the scope's key does not hold (MV-31): outside its `paths`, or, for a scope with no `paths` (keyed on the tree,
@@ -3611,7 +3668,7 @@ def green_state(name, logs, box, fp, suite, ad, case=None, tree=None, arms=False
         ev = evidence(r, e, fp, suite, tree, arms)
         if ev is None:
             continue
-        (whole, cases), who = ev, (str(r.get("task", "?")), str(r.get("ts", "?")))
+        (whole, cases), who = ev, who_of(r, e, case if case is not None and case in ev[1] else None)
         if case is not None and case in cases:
             n = cases[case]
             return ("GO", *who, dict(zip(("passed", "failed", "skipped"), n))) if n else ("NO-GO", *who, {})
@@ -3635,7 +3692,7 @@ def case_greens(name, logs, box, fp, suite, ad, ids, tree=None, recs=None):
             continue
         for c in left & set(ev[1]):
             if ev[1][c]:
-                out[c] = (str(r.get("task", "?")), str(r.get("ts", "?")), ev[1][c])
+                out[c] = (*who_of(r, e, c), ev[1][c])
         left -= set(ev[1])
         if ev[0] == "NO-GO":
             break
@@ -3767,7 +3824,7 @@ def copy_proof(name, logs, box, entry, rules):
     speaks: GO stands, NO-GO does not. Not keyed on the bytes: a copy that passed once stands until what a clean copy
     runs or the copy rules change - a plant added, a `paths` entry or `expected` moved keep it. A clean arm of one
     case, a record of another box, entry or rules says nothing - a scope red in a copy and GO on the tree reads every
-    plant RED by the copy alone, so a red arm stands on a pass of the tree only beside this record."""
+    plant RED by the copy alone: a whole pass now has each copy compared in this record's place (`copy_lacks`, M1-D14)."""
     entries = (entry,) if isinstance(entry, str) else tuple(entry)
     for r in green_recs(logs):
         e = (r.get("scopes") or {}).get(name) if r.get("mode") == "redarm" and r.get("box") == box else None
@@ -3777,6 +3834,45 @@ def copy_proof(name, logs, box, entry, rules):
             continue
         return (str(r.get("task", "?")), str(r.get("ts", "?"))) if e["clean"] == "GO" else None
     return None
+
+
+def spared(proof, copied):
+    """The pass a campaign's clean copy is spared by, or None (M1-D14; the lead: « I dont want to re-run stuff we already
+    ran »): the whole scope GO on these bytes spares it with or without a copy record - `copy_lacks` compares every arm's
+    copy in its place; a pass of the plants' cases alone (`clean_proof`'s third) only beside a copy record, as before."""
+    return proof if proof and (copied or proof[2] is None) else None
+
+
+def raw_hash(path):
+    """A file's sha256 byte for byte (`file_sha256` reads CRLF as LF), or None when it cannot be read."""
+    with contextlib.suppress(OSError):
+        return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    return None
+
+
+def keyed_bytes(s, root, visible):
+    """{path: `raw_hash`} of the files the scope's pass is keyed on (`pass_files`), None for one absent from the tree. This
+    runner is not among them: it is the process that runs the arms, never read from a copy."""
+    return {} if visible is None else {p: raw_hash(Path(root) / p) for p in pass_files(s, root, visible)}
+
+
+def copy_lacks(copy, keyed):
+    """Why the pass does not speak for this fresh copy, before its plant is applied, or None (M1-D14): each file the pass
+    is keyed on (`keyed_bytes`, read when the campaign began) is in the copy byte for byte. A copy that lacks one would
+    read its plant RED by the copy alone. A file no key names - git-ignored, under no `paths` - is not seen here: a red
+    with no copy record beside it names its failing check instead (`failing_checks`)."""
+    bad = [f"{'lacks' if h is not None and not (Path(copy) / p).is_file() else 'holds other bytes of'} {p}"
+           for p, h in sorted(keyed.items()) if raw_hash(Path(copy) / p) != h]
+    return (f"its copy {', '.join(bad[:3])}{f' and {len(bad) - 3} more' if len(bad) > 3 else ''} - the pass is keyed on "
+            f"{'it' if len(bad) == 1 else 'them'}, so it does not stand for this copy") if bad else None
+
+
+FAILING_RE = re.compile(r"^(?:    (\w+(?:::\w+)+)|(?:FAIL|ERROR): (\S.*))$", re.M)
+
+
+def failing_checks(text):
+    """The checks an arm's log names as failed: libtest's `failures:` list, unittest's `FAIL: <test>` - [] when none is."""
+    return sorted({(a or b).strip() for a, b in FAILING_RE.findall(text)})
 
 
 def green_why(name, logs, box, fp, suite, ad, tree=None):
@@ -3816,6 +3912,57 @@ def arm_workers(s, jobs, n):
     if cap is None and s.get("exclusive"):
         return 1
     return max(1, min(int(jobs), n, cap or n))
+
+
+def sweep_shares(s):
+    """True when the scope's campaign may run beside another scope's in the sweep (M1-D16): it declares `arms_at_once`
+    above 1 - its author's word that its arms stand company - and is not `exclusive`, holds no port and no outside
+    resource. A scope that declares none, or 1 (a timing or frame-paced check), is swept alone, as every scope was."""
+    k = s.get("arms_at_once")
+    return is_int(k) and k > 1 and not (s.get("exclusive") or s.get("free_ports") or s.get("holds"))
+
+
+def arm_slots(s, jobs, at_once=1):
+    """How many of the sweep's `jobs` slots one arm holds (M1-D16): `arms_at_once: k` says k arms of the scope fill the
+    machine, so an arm holds `jobs // k`, at least 1, for each of its cases running at once - never above the jobs."""
+    jobs, k = max(1, int(jobs)), s.get("arms_at_once")
+    return min(jobs, max(1, jobs // k if is_int(k) and k > 0 else 1) * max(1, at_once))
+
+
+class Slots:
+    """The sweep's one machine-wide limit (M1-D16): `total` slots every arm of every campaign running side by side takes
+    its share of (`arm_slots`) before it copies the tree, first come first served, so an arm that needs many is never
+    passed over for ever. `peak`: the most held at once."""
+
+    def __init__(self, total):
+        self.total = self.free = max(1, int(total))
+        self.peak, self.line, self.cv = 0, [], threading.Condition()
+
+    @contextlib.contextmanager
+    def held(self, n, off=lambda: False):
+        """Hold `n` slots for the block -> True; False, holding none, once `off()` (its campaign ended, the run stopped)."""
+        n, me, got = max(1, min(int(n), self.total)), object(), False
+        with self.cv:
+            self.line.append(me)
+            try:
+                while not off():
+                    got = self.line[0] is me and self.free >= n
+                    if got:
+                        break
+                    self.cv.wait(0.5)
+            finally:
+                self.line.remove(me)
+                self.cv.notify_all()
+            if got:
+                self.free -= n
+                self.peak = max(self.peak, self.total - self.free)
+        try:
+            yield got
+        finally:
+            if got:
+                with self.cv:
+                    self.free += n
+                    self.cv.notify_all()
 
 
 def arm_jobs(clean, jobs, inner):
@@ -4013,7 +4160,7 @@ def redarm_gate(man, name, root, box):
 
 def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracked_fn=None, tool=None,
            clean="auto", given=None, claim=False, all_plants=False, tier="smoke", show=True, only=None, force=(), skip=(),
-           settle=()):
+           settle=(), slots=None):
     """The red-arm campaign of one scope: a fresh scratch copy per arm - the clean copy must go GO (a red
     with no plant proves nothing), each declared plant, planted in its own copy, must go NO-GO; a timeout
     or a command that did not start is an error, never a red. The arms run side by side, up to `jobs`
@@ -4029,10 +4176,12 @@ def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracke
     the record of passes has the scope GO, whole, on these bytes on this box and adapter (`clean_proof`: a run of
     the real tree, any task's, or a red arm's clean arm; or, when every plant names a `case`, each of those cases GO
     on its own), or `given` ((task, ts): the claim's own green run, not yet read back) stands for it - never for a
-    scope marked `outside` (M1-D9: its clean copy runs at every campaign, as `--with-clean`) - and only
-    beside the copy record (`copy_proof`, M1-D8): a clean arm GO in a copy under this copy key (`copy_key`: a plant
-    added, `paths` or `expected` moved keep it) and these copy rules on this box. With none, one clean copy runs whatever the mode, and its record (`copy`) spares every later
-    campaign; a clean copy NO-GO ends the campaign NO-GO, its plants not counted. `clean`: "auto" - the record when
+    scope marked `outside` (M1-D9: its clean copy runs at every campaign, as `--with-clean`). A whole pass needs no more
+    (M1-D14, `spared`): every arm's fresh copy is compared, byte for byte, with the files that pass is keyed on
+    (`copy_lacks`), one missing or different an ERROR naming it, so NO-GO - never a silent re-run. The cases' passes stand
+    only beside the copy record (`copy_proof`, M1-D8): a clean arm GO in a copy under this copy key (`copy_key`: a plant
+    added, `paths` or `expected` moved keep it) and these copy rules on this box. With no pass standing and no copy record,
+    one clean copy runs whatever the mode, and is recorded (`copy`); a clean copy NO-GO ends the campaign NO-GO, its plants not counted. `clean`: "auto" - the record when
     one stands, else the clean arm (the sweep, the claim's plant check); "record" - the CLI's `--redarm <scope>`:
     the plants only, and with a copy record but no pass nothing runs, NO-GO naming why (`green_why`) and the run to
     make first; "fresh" - `--with-clean`: the clean arm and every plant whatever the record says. The tree itself is
@@ -4059,7 +4208,9 @@ def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracke
     M1-D45: `skip` - plants the claim leaves unlanded (`claim_defer`); `settle` - the sweep's owed plants a claim left
     unlanded, armed only where their proof, on this landing, falls: one it vouches for settles VOUCHED, and a campaign
     with nothing to arm writes that word alone (`"settled": true`, no clean, no arm). Each record keeps its landing's
-    `landing` {plants, workers, seconds} - `--eta`'s basis for the next landing."""
+    `landing` {plants, workers, seconds} - `--eta`'s basis for the next landing.
+    M1-D16: `slots` - the sweep's (`Slots`): each arm starts once it holds its share of them (`arm_slots`), whatever other
+    campaign runs beside this one; none, the arms are bounded by `arm_workers` alone."""
     box, root = box or this_box(), Path(root)
     logs = Path(logs) if logs else logs_of(man, root)
     s, keep = redarm_gate(man, name, root, box), tuple(man.get("scratch_keep") or ())
@@ -4076,6 +4227,7 @@ def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracke
     t0 = time.monotonic()
     visible = visible_files(root, man, logs)
     fp = fingerprint(man, name, root, visible, tool)       # the bytes, before
+    keyed = keyed_bytes(s, root, visible)                  # the same files, as every arm's copy must hold them (M1-D14)
     suite = suite_hash(man, name, root, logs)
     landing = scope_landing(man, name, root, logs, jobs, log=log, task=task, skip=skip)   # cause 4: every function plant, armed or not
     landed_ = ({"landing": {"plants": landing["fresh"], "workers": landing["workers"], "seconds": landing["seconds"]}}
@@ -4132,9 +4284,9 @@ def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracke
                           landed=landed, unlanded=sorted(bad))
     ekey, rkey = copy_key(s), copy_rules(keep)                      # written under `copy_key`, read under `copy_keys`
     marked, clean = outside(s), "fresh" if outside(s) else clean    # a marked scope: its clean copy at every campaign
-    copied = None if clean == "fresh" else copy_proof(name, logs, box, copy_keys(s), rkey)   # no copy passed yet: one runs
-    proof = None if not copied else (tuple(given[:2]) + (None,) if given else clean_proof(
-        name, logs, box, fp, suite, ad, tree, cases=None if None in need else need))
+    copied = None if clean == "fresh" else copy_proof(name, logs, box, copy_keys(s), rkey)
+    proof = None if clean == "fresh" else spared(tuple(given[:2]) + (None,) if given else clean_proof(
+        name, logs, box, fp, suite, ad, tree, cases=None if None in need else need), copied)   # M1-D14: a whole pass is enough
     if clean == "record" and copied and not proof:
         each = "" if None in need else " (or each case its plants name: " + ", ".join(
             f"python3 tools/pb/verify.py {name} --case {c} --task {task}" for c in sorted(need)) + ")"
@@ -4165,6 +4317,16 @@ def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracke
     tmp = Path(tempfile.mkdtemp(prefix=SCRATCH_PREFIX, dir=str(scratch_root())))
 
     def arm_run(i, arm):
+        """`arm_go`, once the arm holds its share of the sweep's slots (M1-D16); at once where the campaign runs by itself."""
+        if slots is None:
+            return arm_go(i, arm)
+        whole = arm is None or not narrow_of(arm) and plant_case(arm) is None and "cmd" not in arm
+        cases = s.get("cases") if whole else None
+        n = 1 if not whole or "cmd" in s else min(cjobs if arm is None else inner, len(cases) if cases else int(jobs))
+        with slots.held(arm_slots(s, jobs, n), lambda: bool(halt) or STOP.is_set()) as go:
+            return arm_go(i, arm) if go else None
+
+    def arm_go(i, arm):
         """One arm in its own copy -> (why it is an error, or None; its scope's row, or None), or None: never started,
         the campaign ended at an arm before it (`arm_stops`, N-12) - decided by that arm, so no later arm starts. The arm
         that ends it stops the arms still running (cause 3, `cut_arms`): each is named `stopped`, its row never read."""
@@ -4193,6 +4355,9 @@ def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracke
 
     def arm_in(i, arm, label, copy):
         scratch_copy(root, copy, include, keep)
+        lacks = copy_lacks(copy, keyed) if proof else None    # M1-D14: in place of a clean copy, no test run
+        if lacks:
+            return lacks, None
         nar = narrow_of(arm)                                  # MV-32: a narrowed command's own clean - no plant
         case, first = (nar[0] if nar else plant_case(arm)), None
         args = nar[1] if nar else plant_args(arm)
@@ -4237,6 +4402,8 @@ def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracke
                 texts[i] = part(i).read_text(encoding="utf-8", errors="replace")
         return None, row
 
+    stood = (f"{len(keyed)} keyed file(s) compared in each arm's copy, no clean copy run"
+             + (f" · a copy passed for {copied[0]} {copied[1]}" if copied else " · no copy record"))
     done, halt = {}, []                                      # halt: [the arm the campaign ended at] (N-12)
     running, cut = set(), set()                              # the arms in flight; those the end stopped (cause 3)
     price = campaign_price(logs, box, name, jobs, workers, any(a is None for _i, a in todo),   # before this campaign's own record
@@ -4256,7 +4423,7 @@ def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracke
             if proof:
                 fh.write(f"==== {stamp()} {name} · clean: proven by {proof[0]} {proof[1]} (fingerprint {(fp or '?')[:12]})"
                          + (f" - its cases {', '.join(proof[2])}" if proof[2] else "")
-                         + f" · a copy passed for {copied[0]} {copied[1]}\n")
+                         + f" · {stood}\n")
             elif marked:
                 fh.write(f"==== {stamp()} {name} · clean: {OUTSIDE_WHY} - its clean copy runs at every campaign\n")
             elif clean != "fresh" and not copied:
@@ -4282,7 +4449,7 @@ def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracke
         clean = "PROVEN"
         lines.append(f"{name} · clean: proven by {proof[0]} {proof[1]} (fingerprint {(fp or '?')[:12]})"
                      + (f" - its cases {', '.join(proof[2])}" if proof[2] else "")
-                     + f" · a copy passed for {copied[0]} {copied[1]}")
+                     + f" · {stood}")
     elif 0 in cut or 0 not in done:                         # cause 3: stopped (or never started) by the campaign's end
         clean = "STOPPED"
         lines.append(f"{name} · clean · stopped: the campaign ended at {stop}")
@@ -4356,7 +4523,11 @@ def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracke
         elif honest:
             red += 1
             where[arm["id"]] = arm_failed(texts.get(i, ""), name, s, one, root, now["tests"] or {})
+            shown_ = failing_checks(texts.get(i, "")) if proof and not copied else []
             lines.append(f"{name} · {label} · RED (proven: {'; '.join(row['reasons'])[:120]}){because}"
+                         + (f" · no copy record: its failing check must be the plant's own - "
+                            f"{', '.join(shown_[:3]) or 'read it in the log'}{' ...' if len(shown_) > 3 else ''}"
+                            if proof and not copied else "")
                          + (f" · reach recorded, not declared: {', '.join(wrote[arm['id']][0][:3])}"
                             f"{' ...' if len(wrote[arm['id']][0]) > 3 else ''}" if arm["id"] in wrote and bare_plant(arm)
                             else ""))
@@ -4459,7 +4630,10 @@ def moved_sweep(man, root, task, jobs, box=None, logs=None, tool=None):
     longer vouches for on this box (`plant_proofs`: no red yet, a file it reaches moved, a test it failed in, its check
     or its `expected`) is red-armed, one campaign each, re-arming those plants alone and writing its own record; the rest
     are named with the proof each plant stands on. GO only when every campaign is GO; nothing moved is GO, named; no
-    armed scope at all is NO-GO."""
+    armed scope at all is NO-GO.
+    M1-D16: the campaigns of the scopes that share the machine (`sweep_shares`) run first, side by side, the longest
+    first, their arms within one limit of `jobs` slots (`Slots`); then the others, one after another, each alone.
+    Lines and verdict stay in manifest order."""
     box, root = box or this_box(), Path(root)
     logs = Path(logs) if logs else logs_of(man, root)
     if not any(isinstance(s, dict) and s.get("plants") for s in man["scopes"].values()):
@@ -4467,36 +4641,54 @@ def moved_sweep(man, root, task, jobs, box=None, logs=None, tool=None):
                       nogo="no scope declares plants - nothing to sweep (§8: a check ships red-armed)")
     plan = sweep_plan(man, root, box, logs, tool)
     t0, lines, fails, n = time.monotonic(), [], [], {"moved": 0, "here": 0, "red": 0, "green": 0, "errors": 0}
-    est = {p["name"]: campaign_eta(man, p["name"], root, jobs, box, logs, "auto", landing=True)["secs"]
-           for p in plan if p["moved"]}                       # each campaign at its last seconds on this box (else its basis chain)
-    live = Live(len(est), est, 1, path=logs / f"{task}.progress", head="redarm --moved: ").begin()   # one line, the sweep's
+    moved = [p["name"] for p in plan if p["moved"]]
+    price = {i: campaign_eta(man, i, root, jobs, box, logs, "auto", landing=True) for i in moved}
+    est = {i: c["secs"] for i, c in price.items()}            # each campaign at its last seconds on this box (else its basis chain)
+    beside, alone = sweep_order(man, est, jobs)
+    slots, done = Slots(jobs), {}
+    live = Live(len(est), est, max(1, min(len(beside), int(jobs))), path=logs / f"{task}.progress",
+                head="redarm --moved: ").begin()              # one line, the sweep's
+
+    def campaign(p, shared=None):
+        """One scope's campaign -> (its lines, its failures, its counts)."""
+        name = p["name"]
+        live.start(name)
+        try:
+            r = redarm(man, name, root, task, jobs, box=box, logs=logs, tool=tool, tier="complete", show=False,
+                       force=set(p["owed"]) - p["unlanded"], settle=p["unlanded"], slots=shared)
+        except Refused as exc:
+            return [f"{name} · refused ({exc})"], [f"redarm {name}: {exc}"], {}
+        finally:
+            live.end(name)
+        owed = [f"{name} · arm owed by {t}: {(r['data'].get('arms') or {}).get(i, 'not armed')}"
+                for i, t in sorted(p["owed"].items())]        # §14.5 (3): one line per owed plant
+        return (r["lines"] + [r["counts"]] + owed,
+                [f"redarm {name}: {x}" for x in (r["failures"] or ([r["nogo"]] if r["nogo"] else []))], r["data"])
+
+    by = {p["name"]: p for p in plan}
     try:
-        for p in plan:
-            name = p["name"]
-            n["here"] += p["here"]
-            if not p["moved"]:
-                lines.append(p["line"])
-                fails += [p["fail"]] if p["fail"] else []
-                continue
-            n["moved"] += 1
-            live.start(name)
-            try:
-                r = redarm(man, name, root, task, jobs, box=box, logs=logs, tool=tool, tier="complete", show=False,
-                           force=set(p["owed"]) - p["unlanded"], settle=p["unlanded"])
-            except Refused as exc:
-                lines.append(f"{name} · refused ({exc})")
-                fails.append(f"redarm {name}: {exc}")
-                continue
-            finally:
-                live.end(name)
-            lines += r["lines"] + [r["counts"]]
-            lines += [f"{name} · arm owed by {t}: {(r['data'].get('arms') or {}).get(i, 'not armed')}"
-                      for i, t in sorted(p["owed"].items())]                    # §14.5 (3): one line per owed plant
-            for k in ("red", "green", "errors"):
-                n[k] += r["data"].get(k, 0)
-            fails += [f"redarm {name}: {x}" for x in (r["failures"] or ([r["nogo"]] if r["nogo"] else []))]
+        if beside:
+            with ThreadPoolExecutor(max_workers=max(1, int(jobs))) as pool:
+                futs = {i: pool.submit(campaign, by[i], slots) for i in beside}
+                done.update({i: f.result() for i, f in futs.items()})
+        for i in alone:
+            done[i] = campaign(by[i])
     finally:
         live.finish()
+    for p in plan:                                            # manifest order, whatever order they ended in
+        n["here"] += p["here"]
+        if not p["moved"]:
+            lines.append(p["line"])
+            fails += [p["fail"]] if p["fail"] else []
+            continue
+        n["moved"] += 1
+        says, bad, data = done[p["name"]]
+        lines, fails = lines + says, fails + bad
+        for k in ("red", "green", "errors"):
+            n[k] += data.get(k, 0)
+    if beside:
+        lines.append(f"{len(beside)} group(s) side by side within {slots.total} slots (at most {slots.peak} held at once), then "
+                     f"{len(alone)} alone, one after another")
     if not n["moved"] and not fails:
         lines.append(f"nothing moved: every armed scope on this box stands on its proof ({n['here']})")
     left = owed_count(owed_arms(man, logs, box))                  # §14.5 (4): the V's gate reads ` · 0 arms owed`
@@ -4504,7 +4696,25 @@ def moved_sweep(man, root, task, jobs, box=None, logs=None, tool=None):
         fails.append(f"{left} arms still owed - each named above; the complete tier refuses until none is")
     counts = (f"moved: {n['moved']} of {n['here']} armed scopes, plants RED {n['red']}, GREEN {n['green']}, "
               f"ERROR {n['errors']} · {duration_text(time.monotonic() - t0)} · box {box} · {left} arms owed")
-    return result(counts, failures=fails, lines=lines, **n)
+    return result(counts, failures=fails, lines=lines, slots=slots.peak, **n)
+
+
+def sweep_order(man, est, jobs):
+    """(the scopes the sweep runs side by side, longest first; those it runs one after another, in manifest order) of the
+    moved ones, `est` {name: seconds} (M1-D16). One job, or one sharing scope: nothing to run beside, all in order."""
+    beside = sorted((i for i in est if sweep_shares(man["scopes"][i])), key=lambda i: -(est[i] or 0.0))
+    if int(jobs) < 2 or len(beside) < 2:
+        return [], list(est)
+    return beside, [i for i in est if i not in beside]
+
+
+def sweep_seconds(man, price, jobs):
+    """The sweep's length from its campaigns' prices {name: `campaign_eta`'s}: those side by side at the longest one, or
+    their slots x seconds over the jobs where that is more; the others summed (M1-D16)."""
+    beside, alone = sweep_order(man, {i: c["secs"] for i, c in price.items()}, jobs)
+    held = lambda i: min(int(jobs), arm_slots(man["scopes"][i], jobs) * max(1, price[i].get("workers") or 1))  # noqa: E731
+    side = max([price[i]["secs"] for i in beside] + [sum(price[i]["secs"] * held(i) for i in beside) / max(1, int(jobs))])
+    return side + sum(price[i]["secs"] for i in alone)
 
 
 # --------------------------------------------------- the loop's flags: an oracle edit, a write off its type
@@ -4556,11 +4766,12 @@ def manifest_changes(man, root, manifest, rev, git=git_out):
 
 def scope_changes(man, olds):
     """{scope: 'added' | 'changed'} of the manifest in `man` against the scopes mapping `olds`, a note's
-    wording aside; None when `olds` is no mapping."""
+    wording and the schedule keys aside (M1-D16: `arms_at_once` raised is no change of a check, so no claim arms the
+    scope's plants again for it, as no key reads it); None when `olds` is no mapping."""
     if not isinstance(olds, dict):
         return None
-    canon = lambda s: json.dumps({k: v for k, v in s.items() if not is_note(k)} if isinstance(s, dict) else s,  # noqa: E731
-                                 sort_keys=True)
+    canon = lambda s: json.dumps({k: v for k, v in s.items() if not is_note(k) and k not in SCHEDULE_KEYS}  # noqa: E731
+                                 if isinstance(s, dict) else s, sort_keys=True)
     return {n: Change.of(s, olds.get(n)) for n, s in man["scopes"].items()
             if n not in olds or not isinstance(olds[n], dict) or canon(s) != canon(olds[n])}
 
@@ -4709,6 +4920,180 @@ def cmd_anchor(man, root):
     st = anchor_status(man, root, anchor_read(apath), visible)
     counts, lines = anchor_lines(st)
     return result(counts, lines=lines, nogo=anchor_nogo(st), anchor=rel(apath, root))
+
+
+# ------------------------------------------- carry: the passes kept past an edit to the harness alone (M1-D13)
+def harness_files(man):
+    """The declared files of the harness: this runner, then the manifest's `harness` - the scripts that start a check and
+    grade nothing. Editing one says nothing of the code under test; `carry` keeps a pass past these alone."""
+    return (RUNNER,) + tuple(man.get("harness") or () if "harness" not in top_errors(man) else ())
+
+
+def runs_as(root, p):
+    """A harness file's hash today: the runner's is this file's, the key every pass is written under."""
+    return file_sha256(Path(__file__) if p == RUNNER else Path(root) / p)
+
+
+def read_passes(man, path):
+    """(the harness files' hashes then, {scope: its pass then}) of a passes file - one `carry` wrote, or one taken by hand in
+    its shape: `runner`, `scopes` {name: {entry, members {path: sha256}, ...}}, `harness` where it has one. The hashes of
+    the declared harness files alone are read: any other file reads as it is today. It vouches for nothing: a pass is
+    carried only where loop_times.jsonl holds its run."""
+    try:
+        d = json.loads(Path(path).read_text(encoding="utf-8"))
+        scopes = {n: e for n, e in d["scopes"].items() if isinstance(e["members"], dict) and isinstance(e["entry"], dict)}
+        seen = [(RUNNER, d["runner"])] + list((d.get("harness") or {}).items())
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        raise Refused(f"carry: {shown(str(path))} is no passes file ({type(exc).__name__}: {exc})")
+    seen += [(p, h) for e in scopes.values() for p, h in e["members"].items()]
+    was = {}
+    for p, h in seen:
+        if p in harness_files(man) and was.setdefault(p, h) != h:
+            raise Refused(f"carry: {shown(str(path))} holds two hashes of {p} - its passes were not earned under one harness")
+    return was, scopes
+
+
+def pass_moved(man, name, root, visible, then):
+    """What moved in a scope's pass since the passes file: its entry's first key, or the files that are no harness file -
+    each named -> a phrase, or None when nothing did."""
+    aside = lambda s: {k: v for k, v in s.items() if not is_note(k) and k not in ("plants",) + SCHEDULE_KEYS}    # noqa: E731
+    a, b, own = aside(then["entry"]), aside(man["scopes"][name]), harness_files(man)
+    if a != b:
+        return "its manifest entry moved: " + ", ".join(f"`{k}`" for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k))
+    now = {p: file_sha256(Path(root) / p) or "absent" for p in pass_files(man["scopes"][name], root, visible)}
+    old = then["members"]
+    out = [p for p in sorted(set(now) | set(old)) if p not in own and now.get(p) != old.get(p)]
+    return f"{', '.join(out[:3])}{f' (+{len(out) - 3})' if len(out) > 3 else ''} moved" if out else None
+
+
+def carry_graded(s, root, moved):
+    """The moved harness files a scope grades itself - one a plant of its patches, or the runner under its `paths`: an edit
+    there is an edit to what the scope tests, so nothing of it is carried."""
+    rx, hit = globs(s.get("paths")), set()
+    for a in s.get("plants") or []:
+        patch = str(a.get("patch") or "") if isinstance(a, dict) else ""
+        with contextlib.suppress(OSError, UnicodeDecodeError):
+            hit |= set(patch_targets((Path(root) / patch).read_text(encoding="utf-8")) if patch.endswith((".patch", ".diff")) else ())
+    return sorted(p for p in moved if p in hit or (p == RUNNER and rx is not None and rx.match(p)))
+
+
+def carry_scope(man, name, root, visible, logs, box, ad, recs, moved):
+    """One scope's entry of a `carry` record -> (entry or None, plants kept, why its pass is not kept or None). Its pass, or
+    each case's, is kept when the record holds it GO on today's bytes with the moved harness files read as they were
+    (`moved`: {path: sha256 then}), and no run spoke on today's bytes since - a red there stays the newest word. Each red
+    arm is kept by `plant_proofs`' own rules read the same way: one it would re-arm for any other cause is not kept."""
+    s, ent, src = man["scopes"][name], {}, lambda t, ts: {"task": t.split(", carried by ")[0], "ts": ts}    # noqa: E731
+    keys = [(fingerprint(man, name, root, visible, was=w), suite_hash(man, name, root, logs, w)) for w in (moved, None)]
+    (fp0, su0), (fp1, su1) = keys
+    today = green_state(name, logs, box, fp1, su1, ad, recs=recs)
+    then = green_state(name, logs, box, fp0, su0, ad, recs=recs)
+    why = None
+    if today:
+        why = f"red on today's bytes since {today[2]} by {today[1]}" if today[0] == "NO-GO" else None
+    elif outside(s) or fp1 is None or su1 is None:
+        why = OUTSIDE_WHY if outside(s) else "its files cannot be read"
+    elif then and then[0] == "GO":
+        ent = {"verdict": "GO", "fingerprint": fp1, "suite": su1, "from": {"whole": src(then[1], then[2])}, **then[3]}
+    else:
+        why = "no pass of it stood under that harness"
+    if not ent and fp1 is not None and su1 is not None and not outside(s):
+        ids = {c for r in recs for e in [(r.get("scopes") or {}).get(name)] if isinstance(e, dict) for c in e.get("case_go") or {}}
+        ids -= set(case_greens(name, logs, box, fp1, su1, ad, ids, recs=recs)) | set(case_reds(name, logs, box, fp1, su1, ad, ids, recs=recs))
+        got = case_greens(name, logs, box, fp0, su0, ad, ids, recs=recs) if not (today and today[0] == "GO") else {}
+        if got:
+            ent = {"case_fingerprint": fp1, "suite": su1, "case_go": {c: n for c, (_t, _s, n) in sorted(got.items())},
+                   "case_red": [], "from": {"cases": {c: src(t, ts) for c, (t, ts, _n) in sorted(got.items())}}}
+    proofs = {}
+    if s.get("plants"):
+        vouched, _why, now = plant_proofs(man, name, root, logs, box, visible=visible, was=moved, recs=recs)
+        check, arms = check_key(man, name), {a["id"]: a for a in s["plants"] if isinstance(a, dict)}
+        swap = lambda d, ps: {p: (runs_as(root, p) or "absent")[:16] if p in moved and p in ps else h for p, h in d.items()}    # noqa: E731
+        for pid in sorted(vouched):
+            r, sc = now["from"][pid]
+            tests, reach = swap(sc["tests"], sc["tests"]), swap(sc["reach"][pid], arm_scripts(arms[pid], root))
+            if (check, tests, reach) == (sc.get("check"), sc["tests"], sc["reach"][pid]):
+                continue                                              # it stands on today's bytes as it is
+            p = proofs.setdefault((r["task"], r["ts"]), {
+                "from": {"task": r["task"], "ts": r["ts"]}, "plants": {}, "reach": {}, "failed_in": {}, "tests": tests,
+                "check": check, "adapter": ad, **({"expected": sc["expected"]} if "expected" in sc else {})})
+            p["plants"][pid], p["reach"][pid] = "RED", reach
+            p["failed_in"][pid] = (sc.get("failed_in") or {}).get(pid)
+    if proofs:
+        ent["proofs"] = list(proofs.values())
+    if ent and ad:
+        ent["adapter"] = ad
+    return ent or None, sum(len(p["plants"]) for p in proofs.values()), why
+
+
+def write_passes(man, root, visible, logs, box, ad, path, why):
+    """The passes file of today's tree: each scope's pass that stands, the files it is keyed on and the harness it was read
+    under - what the next edit to the harness carries from. -> how many passes it holds."""
+    recs, out = green_recs(logs), {}
+    for name, s in man["scopes"].items():
+        if name in blocked(man) or not s.get("paths") or outside(s):
+            continue
+        fp, su = fingerprint(man, name, root, visible), suite_hash(man, name, root, logs)
+        st = green_state(name, logs, box, fp, su, ad, recs=recs)
+        if st and st[0] == "GO":
+            out[name] = {"task": st[1], "ts": st[2], "box": box, "fingerprint": fp, "suite": su, "entry": s, "members": {
+                p: file_sha256(Path(root) / p) or "absent" for p in sorted(pass_files(s, root, visible))}}
+    body = {"made": stamp(), "why": why, "runner": runs_as(root, RUNNER), "harness": {p: runs_as(root, p) for p in harness_files(man)},
+            "scopes": out}
+    Path(path).write_text(json.dumps(body, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return len(out)
+
+
+def cmd_carry(man, root, task, src):
+    """`carry --from <passes.json> --task <ID>` (M1-D13): after an edit to the harness alone, the passes and red arms earned
+    under the harness that file names, kept on today's as one `mode: carry` record - nothing run. Each names the run it
+    came from; a scope whose entry or any other file moved is not carried, the file named. It trusts that the harness
+    edit left what each check runs as it was (the entry is compared, a script's inside is not): a script edit that changes
+    a filter, a flag or a variable is the editing task's to show. Then `<logs_dir>/<TASK>.passes.json`, for the next one."""
+    root, box, logs, ad = Path(root), this_box(), logs_of(man, root), adapter_of(man)
+    was, held = read_passes(man, src)
+    visible = visible_files(root, man, logs)
+    if visible is None or ad is None:
+        raise Refused("carry: the tree or `adapter_vars` cannot be read - no key of a pass can be told")
+    now = {p: runs_as(root, p) for p in dict.fromkeys(harness_files(man) + tuple(was))}
+    if None in now.values():
+        raise Refused(f"carry: {', '.join(p for p, h in now.items() if h is None)} of the harness cannot be read")
+    moved = {p: h for p, h in was.items() if h != now[p]}
+    recs, bl, ents, lines, n_pass, n_arm, n_not, stood = green_recs(logs), blocked(man), {}, [], 0, 0, 0, 0
+    lines += [f"harness: {p} moved {h[:12]} -> {now[p][:12]}" for p, h in sorted(moved.items())]
+    lines += [f"harness: {p} - no hash of it in the passes file: read as it is today" for p in now if p not in was]
+    for name in sorted(set(man["scopes"]) | set(held)) if moved else ():
+        s = man["scopes"].get(name)
+        if s is None or name in bl or not s.get("paths"):
+            why, ent, arms = "gone from the manifest" if s is None else bl.get(name) or "no `paths`: keyed on the whole tree", None, 0
+        elif own := carry_graded(s, root, moved):
+            why, ent, arms = f"it grades {', '.join(own)}", None, 0
+        else:
+            ent, arms, why = carry_scope(man, name, root, visible, logs, box, ad, recs, moved)
+            why = why and name in held and pass_moved(man, name, root, visible, held[name]) or why
+        whole = bool(ent and ent.get("verdict"))
+        stood += name in held and not whole and not why              # its pass stands on today's bytes as it is
+        n_pass, n_arm = n_pass + whole, n_arm + arms
+        if ent:
+            ents[name] = ent
+        said = ([f"pass of {ent['from']['whole']['ts']} by {ent['from']['whole']['task']}"] if whole else
+                [f"{len(ent['case_go'])} case(s)"] if ent and ent.get("case_go") else []) + ([f"{arms} red arm(s)"] if arms else [])
+        if said:
+            lines.append(f"{name} · carried: {' · '.join(said)}")
+        if why and name in held and not whole:
+            n_not += 1
+            lines.append(f"{name} · pass not carried: {why}")
+    if ents:
+        rec = {"ts": stamp(), "task": task, "mode": "carry", "seconds": 0.0, "verdict": "GO", "tree": tree_id(root, man, logs),
+               "box": box, "from": rel(Path(src).resolve(), root), "harness": {p: [h, now[p]] for p, h in sorted(moved.items())}, "scopes": ents}
+        with LOCK, open(logs / "loop_times.jsonl", "a", encoding="utf-8") as fh:   # append-only: one line
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    keep = logs / f"{task}.passes.json"
+    n = write_passes(man, root, visible, logs, box, ad, keep, f"the passes standing after {task}'s carry")
+    lines.append(f"passes: {n} stand on this tree - {rel(keep, root)} (the next harness edit's --from)")
+    return result(f"carry: {n_pass} pass(es) and {n_arm} red arm(s) carried · {n_not} pass(es) not carried · "
+                  f"{f'{stood} standing already · ' if stood else ''}{len(moved)} harness file(s) "
+                  f"moved · nothing run · box {box}", lines=lines, carried=sorted(ents),
+                  nogo="nothing carried: no pass or red arm stood under that harness on the bytes as they are" if moved and not ents and not stood else None)
 
 
 # ------------------------------------------- copies: each annex tool against the root's own PLAYBOOK.md marker (item 6)
@@ -5563,7 +5948,7 @@ def campaign_eta(man, name, root, jobs, box, logs, clean, given=False, all_plant
     basis) and named in the line; the claim's plant check prices its landing itself (`eta_plants`), so it leaves this off."""
     s, logs = man["scopes"][name], Path(logs)
     plants = [a for a in s.get("plants") or [] if isinstance(a, dict)]
-    out = {"run": 0, "read": 0, "secs": 0.0, "ests": [], "nogo": None}
+    out = {"run": 0, "read": 0, "secs": 0.0, "ests": [], "nogo": None, "workers": 0}
     if not plants:
         return dict(out, line=f"{name} · no plant", nogo=f"`{name}` declares no plant - an unarmed scope (§8)")
     n_land = sum(1 for a in plants if fn_plant(a) and a.get("id") not in set(skip)) if landing else 0
@@ -5588,9 +5973,9 @@ def campaign_eta(man, name, root, jobs, box, logs, clean, given=False, all_plant
     clean = "fresh" if outside(s) else clean
     copied = None if clean == "fresh" else copy_proof(name, logs, box, copy_keys(s), copy_rules(tuple(man.get("scratch_keep") or ())))
     need = {plant_case(a) for a in armed}
-    proof = bool(copied) and (given or bool(clean_proof(
+    proof = clean != "fresh" and bool(spared(("given", "", None) if given else clean_proof(
         name, logs, box, fingerprint(man, name, root, visible_files(root, man, logs)), suite_hash(man, name, root, logs),
-        adapter_of(man), None if s.get("paths") else tree_id(root, man, logs), cases=None if None in need else need)))
+        adapter_of(man), None if s.get("paths") else tree_id(root, man, logs), cases=None if None in need else need), copied))
     if clean == "record" and copied and not proof:
         return dict(out, line=f"{name} · 0 arm(s) to run: no pass of the scope on these bytes stands for the clean copy",
                     nogo=f"no pass of `{name}` on these bytes to stand for the clean copy - run it first: "
@@ -5599,7 +5984,7 @@ def campaign_eta(man, name, root, jobs, box, logs, clean, given=False, all_plant
     n = len(armed) + (0 if proof else 1) + len(nar)
     workers = arm_workers(s, jobs, n)
     price = campaign_price(logs, box, name, jobs, workers, not proof, [a["id"] for a in armed], s, narrow=nar)
-    return dict(out, run=n + out["run"], secs=price["secs"] + out["secs"], ests=out["ests"] + list(price["ests"].values()),
+    return dict(out, workers=workers, run=n + out["run"], secs=price["secs"] + out["secs"], ests=out["ests"] + list(price["ests"].values()),
                 line=f"{name} · {lnote}{n} arm(s) to run ({'' if proof else 'the clean copy + '}"
                      f"{f'{len(nar)} narrowed clean(s) + ' if nar else ''}{len(armed)} plant(s), {workers} at "
                      f"a time, {eta_phrase(price['secs'], price['ests'].values(), box)})"
@@ -5693,7 +6078,7 @@ def redarm_eta(man, a, root, task, jobs, box=None):
     box, logs = box or this_box(), logs_of(man, root)
     if a.moved:
         plan = sweep_plan(man, root, box, logs)
-        lines, fails, n = [], [], {"run": 0, "read": 0, "secs": 0.0, "ests": []}
+        lines, fails, n, price = [], [], {"run": 0, "read": 0, "secs": 0.0, "ests": []}, {}
         for p in plan:
             if not p["moved"]:
                 lines.append(p["line"])
@@ -5703,8 +6088,10 @@ def redarm_eta(man, a, root, task, jobs, box=None):
             c = campaign_eta(man, p["name"], root, jobs, box, logs, "auto", force=set(p["owed"]) - p["unlanded"],
                              landing=True)
             lines.append(c["line"])
+            price[p["name"]] = c
             for k in n:
                 n[k] += c[k]
+        n["secs"] = sweep_seconds(man, price, jobs)           # M1-D16: side by side where the sweep runs them so
         lines += [owed_price(man, logs, box, {p["name"]: p["owed"] for p in plan if p["owed"]})] * any(p["owed"] for p in plan)
         return result(eta_line(n["run"], n["read"], n["secs"], n["ests"], box, "redarm --moved", jobs),
                       failures=fails, lines=lines, eta=eta_data(n["run"], n["read"], n["secs"], n["ests"], box))
@@ -6360,6 +6747,7 @@ def cmd_report(man, root, since=None, budget=None):
     `foreign`: counted apart, the rest read - never a traceback, never a number read from a shape it cannot trust."""
     path, recs, foreign = read_records(man, root)
     recs = [r for r in recs if not since or r["ts"][:10] >= since]
+    n_carry, recs = sum(r["mode"] == "carry" for r in recs), [r for r in recs if r["mode"] != "carry"]    # no run: it ran nothing
     if not recs:
         return result(f"report: 0 runs · {foreign} foreign", lines=manifest_lines(man),
                       nogo=f"no record of this runner's in {rel(path, root)}" + (f" since {since}" if since else "")
@@ -6483,7 +6871,8 @@ def cmd_report(man, root, since=None, budget=None):
     n_loop = sum(r.get("mode") in ("all", "changed") for r in recs)
     n_read = sum(1 for r in loops if read_of(r)[0])
     tline, tiers = tier_line(recs)
-    lines += [tline, aline]
+    lines += [tline, aline] + ([f"carry: {n_carry} record(s) - passes and red arms kept past a harness edit, nothing run, "
+                               "in no count above"] if n_carry else [])
     counts = (f"report: {len(recs)} runs · {foreign} foreign · {len(loops)} complete loops · "
               f"{sum(r.get('mode') == 'changed' for r in recs)} changed · {len(by_task)} task label(s) · loops per "
               f"task {n_loop / (sum(1 for t in looped if any(r.get('mode') in ('all', 'changed') for r in by_task[t])) or 1):.2f} · redundant {len(redundant)} · first-try "
@@ -9268,6 +9657,7 @@ def selftest(progress=None):
             # -- the red arm runs the plants only: its clean copy is the scope's own pass (M1-T36, from M1-D1)
             # shard: joins F3 ·
             first = "make it first: python3 tools/pb/verify.py zp --task ZR"
+            zrun("--redarm", "zp", "--with-clean", task="ZR0")               # a copy record: only then does no pass mean no arm
             (zroot / "p/z.txt").write_text("z0\n", encoding="utf-8")
             zforget = lambda: forget(zlogs / "loop_times.jsonl")          # noqa: E731 - a plant to arm: no proof stands
             zforget()
@@ -10796,6 +11186,73 @@ def selftest(progress=None):
                   not lf and any("mm · manual (lab): its plants are armed by name" in ln for ln in ll), (ll, lf))
             plant_("`manual` read as nothing by the loop: its plants armed - red",
                    not any("mm · manual (lab)" in ln for ln in llm), llm)
+            # the sweep's campaigns side by side within one limit (M1-D16): sa and sb share (2 arms fill the machine), al, which declares nothing, never
+            (qroot / "timed.py").write_text(                 # its trace line names the file it read: whose arm it was
+                "import os, sys, time\nt0 = time.time(); time.sleep(0.3); bad = 'BUG' in open(sys.argv[1]).read()\n"
+                "open(os.environ['PB_TRACE'], 'a').write('%s %f %f\\n' % (sys.argv[1], t0, time.time()))\n"
+                "print('=== NO-GO: x ===' if bad else '=== GO ==='); sys.exit(1 if bad else 0)\n", encoding="utf-8")
+            sm = {"logs_dir": "logs", "vars": {"timed": ["timed.py"]}, "scopes": {
+                i: dict({"cmd": f"{{python}} timed.py {f}.txt", "paths": [f"{f}.txt"], "plants": [
+                    {"id": f"{i}{j}", "patch": f"plants/{f}.patch"} for j in (1, 2)]}, **k)
+                for i, f, k in (("sa", "a", {"arms_at_once": 2}), ("al", "x", {}), ("sb", "b", {"arms_at_once": 2}))}}
+            at_once = lambda sp: max((sum(b[1] <= a[1] < b[2] for b in sp) for a in sp), default=0)   # noqa: E731
+
+            def swept(task):
+                trace.write_text("", encoding="utf-8")
+                for f in ("a", "b", "x"):                    # bytes no arm has stood on: every plant armed again
+                    (qroot / f"{f}.txt").write_text("ok\n", encoding="utf-8")
+                with contextlib.suppress(OSError):
+                    qrecs.rename(qrecs.with_suffix(".aside"))
+                try:
+                    return moved_sweep(sm, qroot, task, 4, box="SELFBOX", tool=qtool), spans()
+                finally:
+                    with contextlib.suppress(OSError):
+                        qrecs.unlink()
+                    with contextlib.suppress(OSError):
+                        qrecs.with_suffix(".aside").rename(qrecs)
+            names_ = lambda sp, f: [x for x in sp if f in x[0]]  # noqa: E731
+            r, sp = swept("QS1")
+            check("the sweep's groups side by side: arms of two groups overlap, never more at once than the limit holds; the "
+                  "group that declares no `arms_at_once` alone, the lines in manifest order, every plant RED",
+                  not r["failures"] and r["data"]["red"] == 6 and len(sp) == 9 and at_once(sp) == 2 and r["data"]["slots"] == 4
+                  and any(overlap([a, b]) for a in names_(sp, "a.txt") for b in names_(sp, "b.txt"))
+                  and not any(overlap([a, b]) for a in names_(sp, "x.txt") for b in sp if a[0] != b[0])
+                  and [x.split(" · ")[0] for x in r["lines"] if " · clean · GO" in x] == ["sa", "al", "sb"], (r["lines"], sp))
+
+            @contextlib.contextmanager
+            def no_limit(_self, _n, off=lambda: False):
+                yield True
+            real_held, Slots.held = Slots.held, no_limit
+            try:
+                _r, msp = swept("QS1m")
+            finally:
+                Slots.held = real_held
+            plant_("the sweep's machine-wide limit ignored: more arms at once than it holds - red", at_once(msp) > 2, msp)
+            _r, msp = swap("sweep_shares", lambda s: True, lambda: swept("QS1n"))
+            plant_("a scope that declares no `arms_at_once` swept beside the others: red - its arms overlap theirs",
+                   any(overlap([a, b]) for a in names_(msp, "x.txt") for b in msp if a[0] != b[0]), msp)
+            check("arm_slots and sweep_shares: k arms of a scope fill the machine, each case its share; never above the jobs; "
+                  "none declared, 1, `exclusive`, a port or an outside resource - swept alone",
+                  [arm_slots({"arms_at_once": 4}, 8), arm_slots({"arms_at_once": 4}, 8, 3), arm_slots({"arms_at_once": 4}, 8, 8),
+                   arm_slots({"arms_at_once": 16}, 8), arm_slots({"arms_at_once": 1}, 8), arm_slots({}, 8)] == [2, 6, 8, 1, 8, 1]
+                  and [sweep_shares(x) for x in ({"arms_at_once": 2}, {}, {"arms_at_once": 1}, {"arms_at_once": 2, "exclusive": True},
+                                                 {"arms_at_once": 2, "free_ports": [9]}, {"arms_at_once": 2, "holds": "rig"})]
+                  == [True] + [False] * 5)
+            so_ = json.loads(json.dumps(sm["scopes"]))
+            so_["sa"]["arms_at_once"], so_["sb"]["cmd"] = 1, "other"
+            sc_ = scope_changes(sm, so_)
+            plant_("the claim's plant check: a scope whose `arms_at_once` alone moved is not changed, one whose command moved "
+                   "is - the schedule keys read as part of the check: red", sc_ == {"sb": "changed"}
+                   and swap("SCHEDULE_KEYS", (), lambda: set(scope_changes(sm, so_))) == {"sa", "sb"}, sc_)
+            sl_ = Slots(4)
+            with sl_.held(4) as g1, sl_.held(1, lambda: True) as g2:
+                check("Slots: an arm whose campaign has ended waits for nothing and holds nothing", g1 and not g2
+                      and sl_.free == 0 and not sl_.line, (g1, g2, sl_.free))
+            pr_ = {"sa": {"secs": 100.0, "workers": 2}, "sb": {"secs": 60.0, "workers": 1}, "al": {"secs": 5.0, "workers": 1}}
+            ps_ = dict(pr_, sa={"secs": 10.0, "workers": 1})
+            es_ = [sweep_seconds(sm, pr_, 4), sweep_seconds(sm, ps_, 4), sweep_seconds(sm, pr_, 1)]
+            check("sweep_seconds: the sharing campaigns at their slots over the jobs, or the longest where that is more, the "
+                  "others summed; one job: the plain sum", es_ == [135.0, 65.0, 165.0], es_)
             r, _sp = qarm("mm", "QF6", m=mq)
             check("--redarm <manual scope>: named, its plants armed - RED", not r["failures"] and r["data"]["red"] == 1,
                   (r["lines"], r["failures"]))
@@ -10947,7 +11404,7 @@ def selftest(progress=None):
             check("a manifest with no `args`, read as before: no narrowed clean, the clean and the plant alone",
                   not r["failures"] and r["data"]["narrowed"] == {} and "clean (case" not in nlog
                   and [x.split(" · ")[1] for x in r["lines"]] == ["clean", "plant whole (case w)"], r["lines"])
-            # -- G3 · the copy record (M1-D8, the lead at M1-V6: « One clean copy, once »): a check's first red arm runs
+            # -- G3 · the copy record (M1-D8, the lead at M1-V6: « One clean copy, once »): a check with no pass runs
             # shard: joins G2 · a faster
             # one clean copy and records it; a later one the plants only, until the entry or the copy rules change
             droot = tmp / "copyrec"
@@ -10976,9 +11433,44 @@ def selftest(progress=None):
                   and rec1.get("copy") == {"entry": copy_key(dman["scopes"]["dc"]), "rules": copy_rules(), "case": None}
                   and r2["data"]["clean"] == "PROVEN" and "a copy passed for D1 " in r2["lines"][0]
                   and r2["data"]["red"] == 1 and not r2["failures"], (r1["lines"], rec1, r2["lines"]))
-            rm = swap("copy_proof", lambda *_a, **_k: None, lambda: darm("dc", "D2m", record=False))
-            plant_("a reader that never finds the copy record: red - the second campaign runs its clean copy again",
-                   rm["data"]["clean"] == "GO" and darm("dc", "D2b", record=False)["data"]["clean"] == "PROVEN", rm["lines"])
+            # M1-D14: a whole pass on these bytes spares the clean copy with no copy record; each arm's copy is compared
+            bare = lambda task, m=None: swap("copy_proof", lambda *_a, **_k: None, lambda: darm("dc", task, m=m, record=False))   # noqa: E731
+            rm = bare("D2m")
+            check("a whole pass and no copy record: the plant only, its copy compared, its red asked for its failing check",
+                  rm["data"]["clean"] == "PROVEN" and rm["data"]["red"] == 1 and not rm["failures"]
+                  and "1 keyed file(s) compared in each arm's copy, no clean copy run · no copy record" in rm["lines"][0]
+                  and "its failing check must be the plant's own" in rm["lines"][1], rm["lines"])
+            ce = lambda: swap("copy_proof", lambda *_a, **_k: None, lambda: campaign_eta(     # noqa: E731
+                dman, "dc", droot, 2, "SELFBOX", droot / "logs", "record", all_plants=True))
+            ce1 = swap("fingerprint", lambda m, n, r, v, t_=None, was=None, real=fingerprint: real(m, n, r, v, t_ or dtool, was), ce)
+            check("... and --eta reads it the same: one arm, no clean copy", ce1["run"] == 1 and "the clean copy" not in ce1["line"],
+                  ce1["line"])
+            rm = swap("spared", lambda proof, copied: proof if copied else None, lambda: bare("D2o"))
+            plant_("the rule before M1-D14, a pass that counts beside a copy record alone: red - the clean copy runs again",
+                   rm["lines"][0] == "dc · clean · GO", rm["lines"])
+            check("the plants' cases green, not the whole scope: spared beside a copy record alone, as before M1-D14",
+                  spared(("T", "t", ["x"]), None) is None and spared(("T", "t", ["x"]), ("D1", "t")) == ("T", "t", ["x"])
+                  and spared(None, ("D1", "t")) is None)
+            real_sc = scratch_copy
+
+            def off_copy(edit):                          # a copy that is not the tree: `edit` on the one file the pass is keyed on
+                def go(src, dest, *a_, **k_):
+                    how_ = real_sc(src, dest, *a_, **k_)
+                    edit(Path(dest) / "ok.txt")
+                    return how_
+                return swap("scratch_copy", go, lambda: darm("dc", "D2x", record=False))
+            for nm, edit_, want in (("lacks a keyed file", lambda f: f.unlink(), "its copy lacks ok.txt"),
+                                    ("holds other bytes of one, a line end", lambda f: f.write_bytes(b"ok\r\n"),
+                                     "its copy holds other bytes of ok.txt")):
+                rm = off_copy(edit_)
+                plant_(f"a copy that {nm}: NO-GO naming it, no clean copy run in its place",
+                       any(want in f for f in rm["failures"]) and rm["data"]["red"] == 0 and rm["data"]["errors"] == 1
+                       and rm["data"]["clean"] == "PROVEN", (rm["failures"], rm["lines"]))
+            check("failing_checks: libtest's failures and unittest's, each once; none named reads none", failing_checks(
+                "failures:\n\nfailures:\n    age::a_b\n    age::a_b\n\nFAIL: test_x (m.T)\n") == ["age::a_b", "test_x (m.T)"]
+                and failing_checks("nothing\n    plain words\n") == [])
+            lone = lambda call: swap("clean_proof", lambda *_a, **_k: None, call)     # noqa: E731 - no pass stands: the copy record's
+            stood_ = lambda r: str(r["nogo"]).startswith("no pass of")                 # noqa: E731   own case - found, nothing runs
             dn = qcopy(dman)
             dn["scopes"]["dc"]["note"] = "a note is no new check"
             check("... a note's wording is no new check: still the plants only", darm("dc", "D2n", m=dn, record=False)["data"]["clean"]
@@ -10987,22 +11479,21 @@ def selftest(progress=None):
             de["scopes"]["dc"]["timeout_s"] = 77
             plant_("the check's definition edited: the copy record of the entry before stands aside, one clean copy runs",
                    darm("dc", "D2e", m=de, record=False)["lines"][0] == "dc · clean · GO")
-            rm = swap("copy_rules", lambda keep=(): "0" * 16, lambda: darm("dc", "D2r", record=False))
-            plant_("the copy rules changed: every copy record stands aside, one clean copy runs", rm["lines"][0] == "dc · clean · GO",
-                   rm["lines"])
+            rm = swap("copy_rules", lambda keep=(): "0" * 16, lambda: lone(lambda: darm("dc", "D2r", record=False)))
+            plant_("the copy rules changed, no pass standing: every copy record stands aside, one clean copy runs",
+                   rm["lines"][0] == "dc · clean · GO" and stood_(lone(lambda: darm("dc", "D2q", record=False))), rm["lines"])
             # cause 2 · the copy record keyed on what a clean copy runs: a plant added, `paths` or `expected` moved
             # keep it; a command, a case or the copy rules changed lose it (the last is the plant above)
             real_ck = copy_key
 
-            def recut(edit, task, key=None):             # a campaign of the edited entry, its pass on these bytes first;
+            def recut(edit, task, key=None):             # a campaign of the edited entry, no pass on these bytes (M1-D14);
                 dv, saved_v = json.loads(json.dumps(dman)), drecs.read_bytes()   # under `key`, the record it stands on is seeded by that key
                 edit(dv["scopes"]["dc"])
                 try:
                     def go():
                         if key:
-                            darm("dc", task + "s")
-                        run_scopes(dv, ["dc"], droot, task + "p", 1, box="SELFBOX", anchor=False, tool=dtool)
-                        return darm("dc", task, m=dv, record=False)
+                            darm("dc", task + "s", how="fresh")   # a clean copy run and recorded
+                        return lone(lambda: darm("dc", task, m=dv, record=False))
                     return swap("copy_key", key, go) if key else go()
                 finally:
                     drecs.write_bytes(saved_v)
@@ -11011,9 +11502,8 @@ def selftest(progress=None):
                 sc["plants"] = sc["plants"] + [{"id": "bug2", "patch": "plants/ok.patch"}]
                 sc["paths"], sc["expected"] = sc["paths"] + ["emit.py"], 1
             rk = recut(grown, "D2k")
-            check("the copy key (cause 2): a plant added, a path given and `expected` stated keep the copy record - the "
-                  "plants only, both red", rk["data"]["clean"] == "PROVEN" and rk["data"]["red"] == 2 and not rk["failures"],
-                  rk["lines"])
+            check("the copy key (cause 2): a plant added, a path given and `expected` stated keep the copy record - no "
+                  "clean copy runs, the scope's own pass asked for", stood_(rk), rk["lines"])
             rm = recut(grown, "D2km", key=entry_key)
             plant_("a copy record keyed on the whole entry (`entry_key`): a plant added loses it, one clean copy runs again",
                    rm["lines"][0] == "dc · clean · GO", rm["lines"])
@@ -11023,7 +11513,7 @@ def selftest(progress=None):
             rm = recut(lambda sc: sc.update(cmd=sc["cmd"] + " 0"), "D2cm",
                        key=lambda s: real_ck({k: v for k, v in s.items() if k not in ("cmd", "case_cmd", "cases_cmd")}))
             plant_("a copy key that drops the commands: a command changed reads the copy record of another check",
-                   rm["data"]["clean"] == "PROVEN", rm["lines"])
+                   stood_(rm), rm["lines"])
             ks = {"cmd": "c", "cases": ["x"], "case_cmd": "c {case}", "scratch_include": ["a"], "seed": ["b"], "cwd": ".",
                   "timeout_s": 9, "plants": [{"id": "p"}], "paths": ["p"], "expected": 1, "note": "n", "arms_at_once": 1}
             moved = [k for k in ks if k not in COPY_ASIDE + ("note", "arms_at_once")]
@@ -11042,26 +11532,28 @@ def selftest(progress=None):
                    not keys_hold(lambda s: real_ck({k: v for k, v in s.items() if k != "scratch_include"})))
             # F-1 of M1-V6: a scope GO on the tree and red in a copy - its no-op plant must never read RED
             t0_ = run_scopes(dman, ["blind"], droot, "D3", 1, box="SELFBOX", anchor=False, tool=dtool)
-            rm = swap("copy_proof", lambda *_a, **_k: ("MUTANT", "0"), lambda: darm("blind", "D4m", record=False))
-            bl1, bl2 = darm("blind", "D4"), darm("blind", "D5", how="auto")      # D4's clean NO-GO voids D3's pass
-            plant_("a reader that takes the tree's pass with no copy record: red - the no-op plant reads RED by the copy alone",
+            rm = swap("copy_lacks", lambda *_a, **_k: None, lambda: darm("blind", "D4m", record=False))
+            blc = darm("blind", "D4c", how="fresh", record=False)
+            bl1, bl2 = darm("blind", "D4"), darm("blind", "D5", how="auto")
+            plant_("an arm whose copy is not compared: red - the no-op plant reads RED by the copy alone",
                    rm["data"]["red"] == 1 and not rm["failures"] and bl1["data"]["red"] == 0, rm["lines"])
+            check("... a fresh clean copy of it (--with-clean): NO-GO, the copy alone named red", blc["data"]["clean"] == "NO-GO"
+                  and blc["data"]["red"] == 0 and any("the copy alone is red" in f for f in blc["failures"]), blc["failures"])
             bfp = fingerprint(dman, "blind", droot, visible_files(droot, dman, droot / "logs"), dtool)
             bls, blf = loop_checks(dman, droot, "D6", 1, "SELFBOX", droot / "verify.json", block=None, changed=[],
                                    mchanges={"blind": "changed"}, fresh={"blind": ("D3", "t", bfp)}, tool=dtool)
             bsw = moved_sweep(dman, droot, "D6s", 1, box="SELFBOX", tool=dtool)
             check("a scope GO on the tree and red in a copy: `--redarm`, the sweep's mode, the claim's plant check and the "
-                  "sweep each end NO-GO on the clean copy, the no-op plant not counted - at the first campaign and the next",
-                  not t0_["failures"] and all(b["data"]["red"] == 0 and b["data"]["clean"] == "NO-GO" and any(
-                      f.startswith("clean:") for f in b["failures"]) for b in (bl1, bl2))
-                  and any("the copy alone is red" in f for f in bl1["failures"])
-                  and any(x.startswith("redarm blind: clean:") for x in blf) and not any("plant noop · RED" in x for x in bls)
+                  "sweep each end NO-GO on the file the copy lacks, the no-op plant not counted - at the first campaign and the next",
+                  not t0_["failures"] and all(b["data"]["red"] == 0 and b["data"]["errors"] == 1 and any(
+                      "its copy lacks data/x.txt" in f for f in b["failures"]) for b in (bl1, bl2))
+                  and any(x.startswith("redarm blind: ") and "lacks data/x.txt" in x for x in blf)
+                  and not any("plant noop · RED" in x for x in bls)
                   and bool(bsw["failures"]) and "plants RED 0" in bsw["counts"],
                   (t0_["failures"], bl1["failures"], bl2["failures"], blf, bsw["counts"]))
             # the copy record keyed too wide: each planted record must leave the clean copy to run
             dk = qcopy(dman)
             dk["scopes"]["dk"] = dict(dman["scopes"]["dc"])
-            run_scopes(dk, ["dk"], droot, "D7", 1, box="SELFBOX", anchor=False, tool=dtool)      # a pass of the tree to stand on
             ek, saved_d = copy_key(dk["scopes"]["dk"]), drecs.read_bytes()
 
             def wide(box_, ent, case_, rules_, clean_="GO"):
@@ -11070,12 +11562,11 @@ def selftest(progress=None):
                         "dk": {"plants": {"bug": "RED"}, "verdict": "GO", "clean": clean_,
                                "copy": {"entry": ent, "rules": rules_, "case": case_}}}}) + "\n")
                 try:
-                    return darm("dk", "D8w", m=dk, record=False)
+                    return lone(lambda: darm("dk", "D8w", m=dk, record=False))
                 finally:
                     drecs.write_bytes(saved_d)
 
-            check("... a copy record keyed right stands: the plants only", wide("SELFBOX", ek, None, copy_rules())["data"]["clean"]
-                  == "PROVEN")
+            check("... a copy record keyed right stands: no clean copy runs", stood_(wide("SELFBOX", ek, None, copy_rules())))
             for nm, args_ in (("another box's", ("OTHERBOX", ek, None, copy_rules())),
                               ("the entry's before an edit", ("SELFBOX", "0" * 16, None, copy_rules())),
                               ("a `--case` clean arm's, read as the whole scope's", ("SELFBOX", ek, "x", copy_rules())),
@@ -11088,7 +11579,7 @@ def selftest(progress=None):
             plant_("the newest copy NO-GO voids an older GO: the clean copy runs", r["lines"][0] == "dk · clean · GO", r["lines"])
             old_k = entry_key(dk["scopes"]["dk"])          # a record written before cause 2: keyed on the whole entry
             check("... a copy record written under the older key (`entry_key`, the entry as it reads now) reads as before: "
-                  "the plants only", old_k != ek and wide("SELFBOX", old_k, None, copy_rules())["data"]["clean"] == "PROVEN")
+                  "no clean copy runs", old_k != ek and stood_(wide("SELFBOX", old_k, None, copy_rules())))
             r = swap("copy_keys", lambda s: (copy_key(s),), lambda: wide("SELFBOX", old_k, None, copy_rules()))
             plant_("a reader of the new key alone: a copy record written under the older key is lost, one clean copy runs again",
                    r["lines"][0] == "dk · clean · GO", r["lines"])
@@ -13272,6 +13763,116 @@ def selftest(progress=None):
             rc, out = cp_call(cpr, "--all")
             check("`copies` takes no scope and no run flag: a wrong call prints the right one", rc == 1
                   and "the calls:" in out and f"{PROG} copies" in out, out[-300:])
+            # -- CY · carry (M1-D13): the passes and red arms kept past an edit to the harness alone --------------------
+            cy = tmp / "carry"
+            cy_files = {"game.py": "V = 1\n", "run.py": "import runpy, sys\nrunpy.run_path(sys.argv[1])\n", "p.patch":
+                        "--- a/game.py\n+++ b/game.py\n@@ -1 +1 @@\n-V = 1\n+V = 2\n", "t.py":
+                        "g = {}\nexec(open('game.py').read(), g)\nok = g['V'] == 1\n"
+                        "print('%d passed, %d failed, 0 skipped' % (ok, not ok))\nprint('=== GO ===' if ok else '=== NO-GO: V ===')\n"
+                        "raise SystemExit(0 if ok else 1)\n"}
+            cy_cmd = "{python} -S run.py t.py"
+            cy_man = {"logs_dir": "logs", "harness": ["run.py"], "scopes": {
+                "game": {"cmd": cy_cmd, "expected": 1, "paths": ["game.py", "run.py"], "plants": [
+                    {"id": "whole", "patch": "p.patch"}, {"id": "short", "patch": "p.patch", "cmd": cy_cmd + " short", "expected": 1}]},
+                "own": {"cmd": cy_cmd, "expected": 1, "paths": ["tools/pb/*.py"]}}}
+            (cy / "tools" / "pb").mkdir(parents=True)
+            (cy / "tools" / "pb" / "verify.py").write_text("# the runner's place in this tree\n", encoding="utf-8")
+            for n_, b_ in cy_files.items():
+                (cy / n_).write_text(b_, encoding="utf-8")
+            (cy / "verify.json").write_text(json.dumps(cy_man), encoding="utf-8")
+            real_fs, cy_n = file_sha256, [0]
+            cy_old = lambda p: "0" * 64 if Path(p).name == "verify.py" else real_fs(p)      # noqa: E731 - the runner before its edit
+
+            def cy_call(r_, *args):
+                out_ = io.StringIO()
+                with contextlib.redirect_stdout(out_), contextlib.redirect_stderr(io.StringIO()):
+                    rc_ = main(["--root", str(r_), "--manifest", str(r_ / "verify.json"), "--no-progress", "--task", "Y-1", *args])
+                return rc_, out_.getvalue()
+
+            def cy_then():                                    # both scopes GO, both plants RED, the passes file - under the old runner
+                got_ = [cy_call(cy, "game", "own"), cy_call(cy, "--redarm", "game")]
+                m_ = load_manifest(cy / "verify.json")
+                write_passes(m_, cy, visible_files(cy, m_, cy / "logs"), cy / "logs", "SELFBOX", {}, cy / "logs" / "then.json", "t")
+                return got_
+            cy_got = swap_("file_sha256", cy_old, cy_then)
+            check("carry's fixture: two scopes GO, two plants RED, under the runner before its edit",
+                  [rc_ for rc_, _o in cy_got] == [0, 0], [o_[-300:] for _r, o_ in cy_got])
+
+            def cy_root(edits=(), man_=None):                 # a copy of that tree, the harness edited: this runner and run.py
+                cy_n[0] += 1
+                r_ = tmp / f"carry{cy_n[0]}"
+                shutil.copytree(cy, r_)
+                for n_ in ("run.py",) + tuple(edits):
+                    (r_ / n_).write_text(cy_files[n_] + "# edited\n", encoding="utf-8")
+                if man_:
+                    (r_ / "verify.json").write_text(json.dumps(man_), encoding="utf-8")
+                return r_
+            cy_go = lambda r_, *a_: cy_call(r_, *(a_ or ("carry", "--from", str(r_ / "logs" / "then.json"))))     # noqa: E731
+            cy_rows = lambda r_: [json.loads(x_) for x_ in (r_ / "logs" / "loop_times.jsonl").read_text(encoding="utf-8").splitlines()]    # noqa: E731
+
+            def cy_kept():
+                """the harness alone edited: the pass and both red arms read, none run; a second carry adds no record"""
+                r_ = cy_root()
+                before_ = cy_go(r_, "game", "--eta")[1] + cy_go(r_, "--redarm", "game", "--eta")[1]
+                rc_, out_ = cy_go(r_)
+                run_, arm_ = cy_go(r_, "game", "--eta")[1], cy_go(r_, "--redarm", "game", "--eta")[1]
+                n_, last_ = len(cy_rows(r_)), cy_rows(r_)[-1]
+                rc2, out2 = cy_go(r_)
+                bad = [w for w, ok_ in (
+                    ("the edit voided nothing", "1 unit(s) to run" in before_ and "the clean copy + 2 plant(s)" in before_),
+                    ("the carry", rc_ == 0 and "carry: 1 pass(es) and 2 red arm(s) carried · 1 pass(es) not carried · 2 harness" in out_),
+                    ("the scope that grades the runner", "own · pass not carried: it grades tools/pb/verify.py" in out_),
+                    ("the pass", "eta: 0 unit(s) to run, 1 read" in run_ and "by Y-1, carried by Y-1" in run_),
+                    ("the red arms", "0 arm(s) to run · 2 plant(s) read" in arm_),
+                    ("the record", last_["mode"] == "carry" and last_["from"] == "logs/then.json" and set(last_["harness"]) == {
+                        RUNNER, "run.py"} and "seconds" not in last_["scopes"]["game"]),
+                    ("the second carry", rc2 == 0 and len(cy_rows(r_)) == n_),
+                    ("the report", "carry: 1 record(s)" in cy_go(r_, "report")[1])) if not ok_]
+                return not bad, "; ".join(bad) + " | " + "\n".join((before_, out_, run_, arm_, out2))[-1500:]
+
+            def cy_moved():
+                """a test file, the graded code or the entry moved too: nothing carried, what moved named"""
+                bad, flag = [], json.loads(json.dumps(cy_man))
+                flag["scopes"]["game"]["cmd"] += " --quick"
+                for what_, edits, man_, said_ in (("t.py", ("t.py",), None, "t.py moved"), ("game.py", ("game.py",), None, "game.py moved"),
+                                                  ("the entry", (), flag, "its manifest entry moved: `cmd`")):
+                    r_ = cy_root(edits, man_)
+                    rc_, out_ = cy_go(r_)
+                    if not (rc_ == 1 and f"game · pass not carried: {said_}" in out_ and "carry: 0 pass(es) and 0 red arm(s)" in out_
+                            and all(x_["mode"] != "carry" for x_ in cy_rows(r_)) and "1 unit(s) to run" in cy_go(r_, "game", "--eta")[1]):
+                        bad.append(f"{what_}: {out_[-500:]}")
+                return not bad, " | ".join(bad)
+
+            def cy_red():
+                """a red written on today's bytes after the harness edit: never covered by the older pass"""
+                r_ = cy_root()
+                m_ = load_manifest(r_ / "verify.json")
+                vis_ = visible_files(r_, m_, r_ / "logs")
+                ent_ = {"verdict": "NO-GO", "passed": 0, "failed": 1, "skipped": 0, "fingerprint": fingerprint(m_, "game", r_, vis_),
+                        "suite": suite_hash(m_, "game", r_, r_ / "logs")}
+                with open(r_ / "logs" / "loop_times.jsonl", "a", encoding="utf-8") as fh_:
+                    fh_.write(json.dumps({"ts": stamp(), "task": "Y-2", "mode": "scope", "seconds": 1.0, "verdict": "NO-GO", "tree": None,
+                                          "box": "SELFBOX", "scopes": {"game": ent_}}) + "\n")
+                _rc, out_ = cy_go(r_)
+                return "game · pass not carried: red on today's bytes since" in out_ and "carry: 0 pass(es)" in out_, out_[-500:]
+            ok, why = cy_kept()
+            check("carry: this runner and a `harness` script edited - the pass and both red arms (one through its own `cmd`) kept, "
+                  "nothing run, each naming its run; the scope that grades the runner not; a second carry writes nothing", ok, why)
+            ok, why = cy_moved()
+            check("carry: a test file, the graded code or the manifest entry moved too - not carried, what moved named, the scope runs",
+                  ok, why)
+            ok, why = cy_red()
+            check("carry: a red on today's bytes stays the newest word, never covered by the pass from before", ok, why)
+            plant_("`carry_moved_test`: any file read as the passes file has it - red, a pass kept past a moved test file",
+                   not swap_("harness_files", lambda man: (RUNNER, "run.py", "t.py"), cy_moved)[0])
+            plant_("`carry_graded_unread`: a scope that grades the runner carried like any - red",
+                   not swap_("carry_graded", lambda s, root, moved: [], cy_kept)[0])
+            real_gs = green_state
+            plant_("`carry_over_red`: today's red read as no word - red, the older pass laid over it",
+                   not swap_("green_state", lambda *a_, **k_: (lambda st_: None if st_ and st_[0] == "NO-GO" else st_)(real_gs(*a_, **k_)),
+                             cy_red)[0])
+            rc, out = cy_call(cy, "carry")
+            check("`carry` with no --from: a wrong call prints the right one", rc == 1 and "carry --from <passes.json>" in out, out[-300:])
             # -- P · the pool (v13.1, MV-28, M1-T114): the sections as jobs side by side, merged in the serial order ----
             units_p, named_p = selftest_plan()
             order_p, reads_p = [nm_ for nm_, _i, _r in named_p], {nm_: r_ for nm_, _i, r_ in named_p}
@@ -13392,7 +13993,7 @@ class Parser(argparse.ArgumentParser):
 def build_parser():
     ap = Parser(prog="verify.py", description="PLAYBOOK annex §A.2 - the one runner. The calls: "
                 + " · ".join(CALLS) + ". Guide: docs/agent/testing.md")
-    ap.add_argument("scopes", nargs="*", metavar="scope", help="scope name(s), or one of: anchor, copies, list, report, selftest, start, touched")
+    ap.add_argument("scopes", nargs="*", metavar="scope", help="scope name(s), or one of: anchor, carry, copies, list, report, selftest, start, touched")
     ap.add_argument("--all", action="store_true", help="the complete loop: every scope, then the smoke")
     ap.add_argument("--case", help="one case of the one scope named, through its `case_cmd` or `cases` entry")
     ap.add_argument("--changed", action="store_true", help="every scope a changed path touches, from the coverage anchor")
@@ -13407,6 +14008,8 @@ def build_parser():
                     "re-run - every scope and case named runs (as --force), the record marked `kind: measure`, never "
                     "a redundant loop in `report` (N-18)")
     ap.add_argument("--fresh", action="store_true", help="start: write the task's baseline again (default: keep the first)")
+    ap.add_argument("--from", dest="from_", metavar="FILE", help="carry: the passes file (`carry` writes <logs_dir>/<TASK>.passes.json) "
+                    "that names the harness files' hashes the passes were earned under")
     ap.add_argument("--path", help="touched: the paths matching this glob, each with every task that touched it")
     ap.add_argument("--redarm", metavar="SCOPE", nargs="?", const=True,
                     help="the scope's plants, one scratch copy each, side by side once the clean copy is GO, each NO-GO - "
@@ -13480,6 +14083,8 @@ def check_call(a):
         raise CallError("--fresh goes with `start`")
     if a.path is not None and cmd != "touched":
         raise CallError("--path goes with `touched`")
+    if (a.from_ is not None) != (cmd == "carry"):
+        raise CallError("`carry` takes the passes file it keeps from: carry --from <passes.json> --task <ID>")
     if cmd == "start" and (len(a.scopes) > 1 or a.base):
         raise CallError("`start` takes --task <ID> and --fresh, nothing else")
     if a.all and (a.scopes or a.case is not None or a.changed or a.redarm):
@@ -13556,6 +14161,7 @@ def run_main(a, cmd, what):
             man = load_manifest(manifest)
             res = (with_stale(cmd_list(man, root), man, root, list(man["scopes"])) if cmd == "list" else cmd_report(man, root, a.since, a.budget) if cmd == "report"
                    else cmd_anchor(man, root) if cmd == "anchor"
+                   else cmd_carry(man, root, task_of(a), a.from_) if cmd == "carry"
                    else cmd_start(man, a, root, manifest) if cmd == "start"
                    else cmd_touched(man, root, a.task, a.path) if cmd == "touched" else cmd_run(man, a, root, manifest))
     except CallError as exc:

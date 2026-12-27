@@ -1,0 +1,9 @@
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-CAPTURE start start.png 1760x940
+SR-CAPTURE-STATUS start NVIDIA GeForce RTX 5090 · 6 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE late1-world late1-world.png 1760x940
+SR-CAPTURE-STATUS late1-world NVIDIA GeForce RTX 5090 · 11 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE late2-world late2-world.png 1760x940
+SR-CAPTURE-STATUS late2-world NVIDIA GeForce RTX 5090 · 12 fps · 8 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 3 build/m1-d25/ns
+rc=0

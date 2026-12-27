@@ -1,0 +1,130 @@
+==== 2026-12-25T14:37:18-05:00 jeans · clean · a fresh scratch copy of the tree
+== 2026-12-25T14:37:20-05:00 jeans · task M1-V1 · box laserax-ai :: bash tests/gpu.sh jeans physics
+-- jeans · exit=0 · 22.78 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-ems17itg/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-ems17itg/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 13.52s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 6 tests
+test jeans::at_a_hundred_times_the_sigma_there_is_one_object_and_no_secondary_peak ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-JEANS end: step 173, t = 3.1701, Σ_max 113.466: 1 object(s) of mass 3351.4 (at most 1 in any summary); largest secondary peak 0.0000 of Σ_max at the end, 1.0000 in any summary
+ok
+test jeans::the_collapse_reaches_a_hundred_times_the_central_sigma ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-JEANS step     0 t   0.0000: Σmax    1.014, J 0.1286 at (63, 63), 0 object(s) of mass -0.0, secondary peak 0.9987 of Σmax
+SR-JEANS step    73 t   1.9935: Σmax    2.032, J 0.1278 at (62, 62), 1 object(s) of mass 3351.6, secondary peak 0.9688 of Σmax
+SR-JEANS step   153 t   3.0417: Σmax   23.904, J 0.1202 at (63, 64), 1 object(s) of mass 3351.5, secondary peak 1.0000 of Σmax
+SR-JEANS step   173 t   3.1701: Σmax  113.466, J 0.1222 at (70, 64), 1 object(s) of mass 3351.4, secondary peak 0.0000 of Σmax
+SR-JEANS reach: Σ_max 113.466 at the end (largest 113.466) after 173 steps, t = 3.1701 (start 0.9998, target 100.0); 28 summaries
+ok
+test jeans::the_jeans_number_never_rises_a_hundredth_above_its_start ... SR-JEANS adiabat: J at the start 0.1286, worst 0.1286 (×1.0000, bound ×1.01) at step 1, cell (63, 63), Σ_max then 1.013
+ok
+test jeans::the_jeans_number_stays_within_a_quarter_everywhere_in_every_summary ... SR-JEANS J: worst 0.1286 (bound 0.25) at step 1, t = 0.0712, cell (63, 63), Σ_max then 1.013; over 28 summaries
+ok
+test jeans::the_jeans_number_the_peak_finder_and_the_object_count_see_what_they_must ... SR-JEANS checks: J(1, 2) = 0.25, peaks and objects counted on synthetic planes (NOT PROVEN on the star)
+ok
+test jeans::the_scene_is_the_disk_cloud_at_five_hundredths_of_w_with_a_deterministic_one_percent_ripple ... SR-JEANS scene: central Σ 0.9998, W -264177.50, U_th 13208.96, U_th/|W| 0.050000
+SR-JEANS ripple: worst |Σ'/Σ − (1 + 0.01(cos 3θ + cos 5θ))| = 5.77e-8, mass 3351.648 → 3351.648
+ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 616 filtered out; finished in 3.87s
+
+
+==== 2026-12-25T14:38:48-05:00 jeans · plant no-pressure-flux · a fresh scratch copy of the tree
+planted no-pressure-flux: tests/plants/no-pressure-flux.patch -> crates/sr-engine/shaders/hydro.wgsl
+== 2026-12-25T14:38:49-05:00 jeans · task M1-V1 · box laserax-ai :: bash tests/gpu.sh jeans physics
+-- jeans · exit=101 · 32.48 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-ems17itg/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-ems17itg/arm1/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 15.31s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 6 tests
+test jeans::at_a_hundred_times_the_sigma_there_is_one_object_and_no_secondary_peak ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-JEANS end: step 123, t = 2.9416, Σ_max 101.719: 1 object(s) of mass 3351.6 (at most 1 in any summary); largest secondary peak 0.7907 of Σ_max at the end, 1.0000 in any summary
+
+thread 'jeans::at_a_hundred_times_the_sigma_there_is_one_object_and_no_secondary_peak' (1020711) panicked at crates/sr-engine/tests/gpu/jeans.rs:463:5:
+a secondary peak at 0.7907 of the central Σ (> 0.1) at step 123
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test jeans::the_collapse_reaches_a_hundred_times_the_central_sigma ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-JEANS step     0 t   0.0000: Σmax    1.014, J 0.1286 at (63, 63), 0 object(s) of mass -0.0, secondary peak 0.9987 of Σmax
+SR-JEANS step    73 t   2.2963: Σmax    7.132, J 6.3546 at (86, 64), 1 object(s) of mass 3351.6, secondary peak 1.0000 of Σmax
+SR-JEANS step   117 t   2.8932: Σmax   72.591, J 53.1834 at (73, 64), 1 object(s) of mass 3351.6, secondary peak 0.8499 of Σmax
+SR-JEANS step   123 t   2.9416: Σmax  101.719, J 67.8111 at (61, 68), 1 object(s) of mass 3351.6, secondary peak 0.7907 of Σmax
+SR-JEANS reach: Σ_max 101.719 at the end (largest 101.719) after 123 steps, t = 2.9416 (start 0.9998, target 100.0); 24 summaries
+ok
+test jeans::the_jeans_number_never_rises_a_hundredth_above_its_start ... SR-JEANS adiabat: J at the start 0.1286, worst 67.8111 (×527.1204, bound ×1.01) at step 123, cell (61, 68), Σ_max then 101.719
+
+thread 'jeans::the_jeans_number_never_rises_a_hundredth_above_its_start' (1021999) panicked at crates/sr-engine/tests/gpu/jeans.rs:487:5:
+J = 67.8111 = ×527.120 its start 0.1286 at step 123 (t = 2.9416) in cell (61, 68): the collapse lost entropy
+FAILED
+test jeans::the_jeans_number_stays_within_a_quarter_everywhere_in_every_summary ... SR-JEANS J: worst 67.8111 (bound 0.25) at step 123, t = 2.9416, cell (61, 68), Σ_max then 101.719; over 24 summaries
+
+thread 'jeans::the_jeans_number_stays_within_a_quarter_everywhere_in_every_summary' (1022000) panicked at crates/sr-engine/tests/gpu/jeans.rs:438:5:
+J = 67.8111 > 0.25 at step 123 (t = 2.9416) in cell (61, 68), Σ_max 101.719
+FAILED
+test jeans::the_jeans_number_the_peak_finder_and_the_object_count_see_what_they_must ... SR-JEANS checks: J(1, 2) = 0.25, peaks and objects counted on synthetic planes (NOT PROVEN on the star)
+ok
+test jeans::the_scene_is_the_disk_cloud_at_five_hundredths_of_w_with_a_deterministic_one_percent_ripple ... SR-JEANS scene: central Σ 0.9998, W -264177.50, U_th 13208.96, U_th/|W| 0.050000
+SR-JEANS ripple: worst |Σ'/Σ − (1 + 0.01(cos 3θ + cos 5θ))| = 5.77e-8, mass 3351.648 → 3351.648
+ok
+
+failures:
+
+failures:
+    jeans::at_a_hundred_times_the_sigma_there_is_one_object_and_no_secondary_peak
+    jeans::the_jeans_number_never_rises_a_hundredth_above_its_start
+    jeans::the_jeans_number_stays_within_a_quarter_everywhere_in_every_summary
+
+test result: FAILED. 3 passed; 3 failed; 0 ignored; 0 measured; 616 filtered out; finished in 6.44s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-25T14:39:00-05:00 jeans · plant face-work-heat-pays · a fresh scratch copy of the tree
+planted face-work-heat-pays: tests/plants/face-work-heat-pays.patch -> crates/sr-engine/shaders/hydro.wgsl
+== 2026-12-25T14:39:01-05:00 jeans · task M1-V1 · box laserax-ai :: bash tests/gpu.sh jeans physics
+-- jeans · exit=101 · 42.19 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-ems17itg/arm2/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-ems17itg/arm2/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 23.59s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 6 tests
+test jeans::at_a_hundred_times_the_sigma_there_is_one_object_and_no_secondary_peak ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-JEANS end: step 175, t = 3.1679, Σ_max 105.622: 1 object(s) of mass 3351.2 (at most 1 in any summary); largest secondary peak 0.0000 of Σ_max at the end, 1.0000 in any summary
+ok
+test jeans::the_collapse_reaches_a_hundred_times_the_central_sigma ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-JEANS step     0 t   0.0000: Σmax    1.014, J 0.1286 at (63, 63), 0 object(s) of mass -0.0, secondary peak 0.9987 of Σmax
+SR-JEANS step    73 t   1.9365: Σmax    1.928, J 0.1959 at (27, 68), 1 object(s) of mass 3351.5, secondary peak 0.9720 of Σmax
+SR-JEANS step   153 t   3.0183: Σmax   20.508, J 0.5551 at (87, 64), 1 object(s) of mass 3351.2, secondary peak 1.0000 of Σmax
+SR-JEANS step   175 t   3.1679: Σmax  105.622, J 0.8402 at (83, 65), 1 object(s) of mass 3351.2, secondary peak 0.0000 of Σmax
+SR-JEANS reach: Σ_max 105.622 at the end (largest 105.622) after 175 steps, t = 3.1679 (start 0.9998, target 100.0); 29 summaries
+ok
+test jeans::the_jeans_number_never_rises_a_hundredth_above_its_start ... SR-JEANS adiabat: J at the start 0.1286, worst 0.8494 (×6.6028, bound ×1.01) at step 173, cell (83, 64), Σ_max then 90.296
+
+thread 'jeans::the_jeans_number_never_rises_a_hundredth_above_its_start' (1026730) panicked at crates/sr-engine/tests/gpu/jeans.rs:487:5:
+J = 0.8494 = ×6.603 its start 0.1286 at step 173 (t = 3.1568) in cell (83, 64): the collapse lost entropy
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test jeans::the_jeans_number_stays_within_a_quarter_everywhere_in_every_summary ... SR-JEANS J: worst 0.8494 (bound 0.25) at step 173, t = 3.1568, cell (83, 64), Σ_max then 90.296; over 29 summaries
+
+thread 'jeans::the_jeans_number_stays_within_a_quarter_everywhere_in_every_summary' (1026731) panicked at crates/sr-engine/tests/gpu/jeans.rs:438:5:
+J = 0.8494 > 0.25 at step 173 (t = 3.1568) in cell (83, 64), Σ_max 90.296
+FAILED
+test jeans::the_jeans_number_the_peak_finder_and_the_object_count_see_what_they_must ... SR-JEANS checks: J(1, 2) = 0.25, peaks and objects counted on synthetic planes (NOT PROVEN on the star)
+ok
+test jeans::the_scene_is_the_disk_cloud_at_five_hundredths_of_w_with_a_deterministic_one_percent_ripple ... SR-JEANS scene: central Σ 0.9998, W -264177.50, U_th 13208.96, U_th/|W| 0.050000
+SR-JEANS ripple: worst |Σ'/Σ − (1 + 0.01(cos 3θ + cos 5θ))| = 5.77e-8, mass 3351.648 → 3351.648
+ok
+
+failures:
+
+failures:
+    jeans::the_jeans_number_never_rises_a_hundredth_above_its_start
+    jeans::the_jeans_number_stays_within_a_quarter_everywhere_in_every_summary
+
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 616 filtered out; finished in 4.52s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

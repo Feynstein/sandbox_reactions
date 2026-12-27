@@ -1,0 +1,36 @@
+== 2026-12-25T22:10:16-05:00 touch · task M1-V1 · box laserax-ai :: bash tests/gpu.sh touch physics
+-- touch · exit=0 · 11917.77 s
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+    Finished `release` profile [optimized] target(s) in 0.31s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 2 tests
+erase massive preset of 9643.935 sb under touch_erase.json — the edit aims at 3126.2 sb (m_up 6252.3), the fate leaving Supernova for one of [WhiteDwarf]
+paint sun preset of 3136.718 sb under touch_paint.json — the edit aims at 7815.4 sb (m_up 6252.3), the fate leaving WhiteDwarf for one of [Supernova, BlackHole]
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+erase the drop: step=16 M=9643.925 sb
+paint the drop: step=16 M=3136.699 sb
+test touch::hydrogen_painted_onto_the_sun_like_star_ends_it_a_neutron_star_or_a_black_hole_as_its_new_prediction_says has been running for over 60 seconds
+test touch::the_massive_star_erased_from_outside_in_ends_a_white_dwarf_as_its_new_prediction_says has been running for over 60 seconds
+erase an edit landed: step=7056 M 9117.662 -> 7900.100 sb, x_h_c 0.500
+erase after the edit: step=7124 M=2983.302 sb, stage main_sequence
+erase step=64004 t=670.51 stage=main_sequence M=2589.6
+paint an edit landed: step=58944 M 3122.936 -> 6939.172 sb, x_h_c 0.530
+paint after the edit: step=59008 M=7416.186 sb, stage main_sequence
+paint step=64000 t=705.28 stage=he_core M=7415.3
+erase step=128004 t=1239.93 stage=iron_core M=2567.5
+SR-HEADLESS DONE steps=131348 sim_time=1262.809520 until=met
+erase the readout at the drop (M 9643.925): Some(Sure(Supernova)); after the edit Some((7056, 2983.3021850422956)): Some(Sure(WhiteDwarf)); 131348 steps, exit 0, summary ending [{"age_years":7285169869.402649,"at_x_h":{"luminosity":3573.431412687269,"radius":11.046113515046146,"sim_time":502.13033913308755,"t_c":45.37961196899414,"x_h_c":0.35},"ending":"white_dwarf","id":1,"mass_sb":2567.6050802550744,"mass_suns":0.05450772360286544,"predicted_ending":["failed_star","white_dwarf"],"stage":"white_dwarf","stages":[{"from_step":3,"sim_time":0.04056953825056553,"stage":"protostar"},{"from_step":671,"sim_time":3.95591132203117,"stage":"main_sequence"},{"from_step":109348,"sim_time":1102.2656927178614,"stage":"he_core"},{"from_step":113700,"sim_time":1139.905914134346,"stage":"o_burn"},{"from_step":115812,"sim_time":1156.943697352428,"stage":"si_burn"},{"from_step":119156,"sim_time":1181.1007019313984,"stage":"he_shell"},{"from_step":119732,"sim_time":1184.981913143769,"stage":"iron_core"},{"from_step":129876,"sim_time":1252.725442132447,"stage":"white_dwarf"}]}]
+test touch::the_massive_star_erased_from_outside_in_ends_a_white_dwarf_as_its_new_prediction_says ... ok
+SR-HEADLESS DONE steps=114033 sim_time=1141.496288 until=met
+paint the readout at the drop (M 3136.699): Some(Sure(WhiteDwarf)); after the edit Some((58944, 7416.185509973206)): Some(Sure(Supernova)); 114033 steps, exit 0, summary ending [{"age_years":4313827338.129358,"at_x_h":{"luminosity":27780.023523084514,"radius":148.25156781806103,"sim_time":845.1918326867744,"t_c":68.11674499511719,"x_h_c":0.35},"ending":"neutron_star","id":1,"mass_sb":7415.310378905386,"mass_suns":10.246001008044232,"predicted_ending":["supernova"],"stage":"neutron_star","stages":[{"from_step":3,"sim_time":0.08921272121369839,"stage":"cloud"},{"from_step":26,"sim_time":0.6309549286961555,"stage":"collapsing"},{"from_step":279,"sim_time":4.305251948535442,"stage":"protostar"},{"from_step":577,"sim_time":7.554949292913079,"stage":"failed_star"},{"from_step":665,"sim_time":8.737726195715368,"stage":"main_sequence"},{"from_step":59136,"sim_time":664.7405394818634,"stage":"he_core"},{"from_step":95584,"sim_time":1027.1654540225863,"stage":"o_burn"},{"from_step":98672,"sim_time":1051.3361658570357,"stage":"si_burn"},{"from_step":103584,"sim_time":1085.3887682859786,"stage":"iron_core"},{"from_step":108016,"sim_time":1111.2755177104846,"stage":"core_collapse"},{"from_step":108017,"sim_time":1111.2804839964956,"stage":"supernova"},{"from_step":111953,"sim_time":1131.4668897436932,"stage":"neutron_star"}]}]
+test touch::hydrogen_painted_onto_the_sun_like_star_ends_it_a_neutron_star_or_a_black_hole_as_its_new_prediction_says ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 620 filtered out; finished in 11917.30s
+
+

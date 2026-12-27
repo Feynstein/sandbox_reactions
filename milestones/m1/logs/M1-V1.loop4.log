@@ -1,0 +1,173 @@
+loop start 2026-12-26T15:46:28-05:00
+plan_lint         GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 4cfad9be4310 — not re-run)
+tools_selftest    GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 7f68dea8ffc8 — not re-run)
+toolchain         GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 4e56b02fd99b — not re-run)
+build             GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 7f21f11666b2 — not re-run)
+registry          GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 5f4afd4a654b — not re-run)
+eos               GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 345fc987c22c — not re-run)
+rates             GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint f2f3e8479135 — not re-run)
+burn_cell         GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 8275b869d266 — not re-run)
+burn_order        GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 5425380166ac — not re-run)
+neutrino          GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 4d71135dba8d — not re-run)
+sink              GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint f2e4e5d26700 — not re-run)
+nu_heat           GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint e33b8655eb1c — not re-run)
+summary           GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 72cdf3438f7b — not re-run)
+ledger            GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 5dbc6a770542 — not re-run)
+preset_cloud      GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 2c75c7e43a44 — not re-run)
+observe_run       GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint d2a64bb31f2a — not re-run)
+objects           GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 90db375bb880 — not re-run)
+classify          GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 41187190d0a3 — not re-run)
+stage_order       GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 55cca8e61606 — not re-run)
+stages            GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 0e8099cc2b6f — not re-run)
+endings           GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 745df283f1cb — not re-run)
+touch             GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint e92b1753aa9f — not re-run)
+conservation      GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint f896c0689516 — not re-run)
+age               GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 873a0d7e87a5 — not re-run)
+squeeze           GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint c6cd995ac3c8 — not re-run)
+fit               GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 92fca4deba72 — not re-run)
+fps               GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 89f8d751a542 — not re-run)
+top_speed         GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint cbcb200a9389 — not re-run)
+virial            GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint e88ecae8a051 — not re-run)
+thermostat        GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 721e344560ed — not re-run)
+ending            GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint cdde806e766f — not re-run)
+age_clock         GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint a9971f538764 — not re-run)
+multi             GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 14530f9e74a6 — not re-run)
+edits             GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 97a364e12554 — not re-run)
+edits_file        GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint f6d8d393e47a — not re-run)
+fft_twin          GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 00bc77aecf00 — not re-run)
+riemann           GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 72e1717a84f3 — not re-run)
+face_work         GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 4063863084b8 — not re-run)
+sheet             GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint 2ec21f3d666f — not re-run)
+sod               GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint ff57398504e6 — not re-run)
+edges             GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 42b73b99a63a — not re-run)
+collapse          GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 98a37fd5a21b — not re-run)
+jeans             GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 67040681c7b4 — not re-run)
+sun_burn          GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint aef592aea8f4 — not re-run)
+twin              GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 342df2d1c11e — not re-run)
+cpu_gpu           GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 69a1b2ed8d7b — not re-run)
+heat_gauss        GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 10b29192c4df — not re-run)
+heat_implicit     GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 239e821ce420 — not re-run)
+heat_limiter      GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 032daaab596f — not re-run)
+heat_stiff        GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 71fd7c44a36f — not re-run)
+heat_multigrid    GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 9dd7b2c38f5a — not re-run)
+radiation_force   GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 98048f173a2c — not re-run)
+grav_force        GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 788665ef9846 — not re-run)
+grav_selfforce    GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 8b3801c77524 — not re-run)
+fft               GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint a44c35c6c732 — not re-run)
+time_control      GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint ebfc19c946f6 — not re-run)
+strings           GO (already GO on these bytes at 2026-12-26T13:04:21-05:00 by M1-T9, fingerprint faf2e7345c24 — not re-run)
+formats           GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint f38075a566f8 — not re-run)
+blackbody         GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint f4fe93a89c09 — not re-run)
+adapter           GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 05126d417b27 — not re-run)
+state             GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint f8f5e49a5450 — not re-run)
+booking           GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint be09dba5f4a0 — not re-run)
+floors            GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint a87c1468db1e — not re-run)
+dt                GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 24f47642cd4a — not re-run)
+box               GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint fd38de389f9e — not re-run)
+latch             GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 1f1d441f0e14 — not re-run)
+bench             GO (already GO on these bytes at 2026-12-26T15:45:57-05:00 by M1-V1, fingerprint 57de5ed644e3 — not re-run)
+warp              GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint f5a720780079 — not re-run)
+timing            GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 5785a39a2784 — not re-run)
+scene             GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint d4b3ecf07698 — not re-run)
+dump              GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 90e61b339fd6 — not re-run)
+boot              GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint e1aba989077d — not re-run)
+desktop           GO (already GO on these bytes at 2026-12-26T13:53:07-05:00 by M1-V1, fingerprint 00f59959af1d — not re-run)
+web               GO (already GO on these bytes at 2026-12-26T13:07:10-05:00 by M1-T9, fingerprint 398511a548af — not re-run)
+capture           GO (already GO on these bytes at 2026-12-26T13:53:07-05:00 by M1-V1, fingerprint 4e6df2e114f3 — not re-run)
+measure_ui        GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint c209afa867ea — not re-run)
+licences          GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint f274d54fdb34 — not re-run)
+watch_only        GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint fb66592fffa8 — not re-run)
+calibration       GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 94a07307b98f — not re-run)
+calibrate_cold    GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 461fe90461e1 — not re-run)
+cold_core         GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 566f1bd82d18 — not re-run)
+held_core         GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint e4e9dbef277d — not re-run)
+calibrate_status  GO (already GO on these bytes at 2026-12-26T01:47:05-05:00 by M1-V1, fingerprint eea8ba22046a — not re-run)
+calibrate_bisect  GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint caa668468e91 — not re-run)
+calibrate_order   GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 71d609a620d0 — not re-run)
+readouts          GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 44477bb2713e — not re-run)
+views             GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint a465184f2ef6 — not re-run)
+extents           GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint bc2ae7b3cf52 — not re-run)
+glow              GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 2ca6293baf48 — not re-run)
+frames            GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 046dc3e6d082 — not re-run)
+ui_topbar         GO (already GO on these bytes at 2026-12-26T13:09:52-05:00 by M1-T9, fingerprint 0ac8b3af9670 — not re-run)
+ui_banner         GO (already GO on these bytes at 2026-12-26T13:09:40-05:00 by M1-T9, fingerprint 0b744a86ff92 — not re-run)
+ui_theme          GO (already GO on these bytes at 2026-12-26T13:09:40-05:00 by M1-T9, fingerprint f090b20b6d32 — not re-run)
+ui_world          GO (already GO on these bytes at 2026-12-26T13:04:21-05:00 by M1-T9, fingerprint f4f5962df461 — not re-run)
+ui_tools          GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 99a6e9b785c9 — not re-run)
+ui_presets        GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint b4bf73f45cd7 — not re-run)
+ui_display        GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 40aa50faebfe — not re-run)
+ui_star           GO (already GO on these bytes at 2026-12-26T13:09:40-05:00 by M1-T9, fingerprint 2c33c26a6d37 — not re-run)
+ui_legend         GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 2758cc32e5b6 — not re-run)
+ui_zoom           GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 14034bd59c48 — not re-run)
+ui_remnant        GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint e7aebac29a2e — not re-run)
+ui_inspect        GO (already GO on these bytes at 2026-12-26T14:58:52-05:00 by M1-V1, fingerprint 6d4781dba9df — not re-run)
+age · red-arm proven by M1-TR1a 2026-12-23T20:02:16-05:00 (age-burn-unbounded, phi-unclamped); M1-V1 2026-12-26T15:00:46-05:00 (age-jump-never-visible, age-pause-cuts-visit, burn-clock-skips-all) - not re-run
+squeeze · red-arm proven by M1-TR1b 2026-12-24T17:37:07-05:00 (q-h-tiny); M1-V1 2026-12-26T15:09:01-05:00 (squeeze-label-sum, squeeze-label-tick) - not re-run
+ui_topbar · red-arm proven by M1-T9 2026-12-26T13:09:26-05:00 (topbar-above-top, topbar-home-on-desktop, topbar-pause-width, topbar-paused-unmarked) - not re-run
+watch_only · red-arm proven by M1-D28 2026-12-25T16:21:11-05:00 (calibration-in-step, calibration-key-in-step, stage-in-step) - not re-run
+web · red-arm proven by M1-T5a 2026-12-22T20:32:08-05:00 (web-autoload, web-no-port-range, web-port-ignored, web-port-literal, web-stop-lost); M1-T9 2026-12-26T13:17:51-05:00 (never-ready, web-calibration-as-adapter, web-home-relative, web-no-gpu-check, web-preset-not-dropped, web-stage-unreported); M1-V1 2026-12-26T13:51:42-05:00 (smoke-no-sandbox) - not re-run
+FLAG type: crates/sr-app/src/desktop.rs changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: crates/sr-app/src/strings.rs changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: crates/sr-app/src/ui/banner.rs changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: crates/sr-app/src/ui/topbar.rs changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: crates/sr-app/src/web.rs changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: crates/sr-engine/tests/gpu/age.rs changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: crates/sr-engine/tests/gpu/age.rs changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: crates/sr-engine/tests/gpu/squeeze.rs changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: crates/sr-engine/tests/gpu/squeeze.rs changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: crates/sr-engine/tests/gpu/sunburn.rs changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: crates/sr-engine/tests/gpu/sunburn.rs changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: milestones/m1/tasks/M1-D30_probe/burnt.sh changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: milestones/m1/tasks/M1-D30_probe/hash.rs changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: milestones/m1/tasks/M1-D30_probe/sweep.py changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: milestones/m1/tasks/M1-D31_probe/split.py changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: milestones/m1/tasks/M1-D32_probe/opts.py changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: milestones/m1/tasks/M1-D32_probe/visits.py changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: milestones/m1/tasks/M1-V1_probe/age_visits.py changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: milestones/m1/tasks/M1-V1_probe/home_look.mjs changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: milestones/m1/tasks/M1-V1_probe/reasons.py changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: milestones/m1/tasks/M1-V1_probe/rows.py changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: milestones/m1/tasks/M1-V1_probe/stage_durations.py changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: milestones/m1/tasks/M1-V1_probe/v1_held.rs changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: tests/plants/age-jump-never-visible.patch changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: tests/plants/age-jump-never-visible.patch changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: tests/plants/burn-clock-skips-all.patch changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: tests/plants/burn-clock-skips-all.patch changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: tests/plants/burn-runaway.patch changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: tests/plants/burn-runaway.patch changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: tests/plants/smoke-no-sandbox.patch changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: tests/plants/smoke-no-sandbox.patch changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: tests/plants/squeeze-label-sum.patch changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: tests/plants/squeeze-label-sum.patch changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: tests/plants/squeeze-label-tick.patch changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: tests/plants/squeeze-label-tick.patch changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: tests/plants/stall-constants.patch changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: tests/plants/stall-constants.patch changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: tests/plants/star-paused-edit-unread.patch changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: tests/plants/star-paused-edit-unread.patch changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: tests/plants/topbar-home-on-desktop.patch changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: tests/plants/topbar-home-on-desktop.patch changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: tests/plants/topbar-pause-width.patch changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: tests/plants/topbar-pause-width.patch changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: tests/plants/web-home-relative.patch changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: tests/plants/web-home-relative.patch changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: tests/watch/check.py changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: tests/watch/check.py changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: tools/pb/proposals.md changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: tools/pb/verify.json changed since M1-V1's start - a test, case or check M1-V1's Deliver: does not name
+FLAG type: tools/pb/verify.json changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: web/index.html changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG type: web/smoke.mjs changed since M1-V1's start - a CHECK block writes no product code and no tool (PLAYBOOK §0)
+FLAG oracle: scope `age` changed in tools/pb/verify.json - M1-V1's Deliver: names neither it nor the manifest
+FLAG oracle: scope `squeeze` changed in tools/pb/verify.json - M1-V1's Deliver: names neither it nor the manifest
+FLAG oracle: scope `ui_topbar` changed in tools/pb/verify.json - M1-V1's Deliver: names neither it nor the manifest
+FLAG oracle: scope `watch_only` changed in tools/pb/verify.json - M1-V1's Deliver: names neither it nor the manifest
+FLAG oracle: scope `web` changed in tools/pb/verify.json - M1-V1's Deliver: names neither it nor the manifest
+phase: 46 task(s) from M1-TE1's start 2026-12-22T10:26:41-05:00 to M1-V1's start 2026-12-25T10:46:48-05:00 · 19883 path(s) moved, read from the tasks' starts - M1-TE1 19637, M1-D4 4, M1-TP 5, M1-D5 3, M1-TC 3, M1-TB 5, M1-R1a 12, M1-D7 13, M1-R1b 8, M1-R2 13, M1-R3 11, M1-TJ1 4, M1-T1 9, M1-T3 12, M1-T2 18, M1-D8 4, M1-T8 6, M1-D1 15, M1-D2 18, M1-D3 9, M1-T4 7, M1-T5a 12, M1-D9 15, M1-T5b 4, M1-T6 4, M1-D10 7, M1-D6 5, M1-TR1a 9, M1-D11 3, M1-D12 7, M1-TR1b 7, M1-D13 8, M1-D14 8, M1-D15 4, M1-D16 10, M1-D19 9, M1-D20 5, M1-D17 6, M1-D18 5, M1-TV1 17, M1-D22 12, M1-D23 15, M1-D24 5, M1-D25 26, M1-D26 3, M1-D21 10
+logs: milestones/m1/logs/M1-V1.<scope>.log · record: loop_times.jsonl · tree e2a000209bc8+1919d106809b
+anchor: 0 path×scope entries moved by this run
+anchor: 594 paths checked · 20421 skipped (4 classes) · 0 never checked · 0 stale · 0 unclassified · 0 owed · 594 covered of 21015 visible
+uncommitted: 217 path(s) not committed (66 changed, 151 untracked)
+verify: 1296 passed, 0 failed, 0 skipped · 102/102 scopes GO · 0 skipped · 0 owed · 0 arms owed · 102 not re-run · 0 NOT RUN · 0 not impacted · 0.13 s + loop 12 s · mode all · jobs 8 · box laserax-ai · python 3.12.3 · load 10.47->10.47 · base: M1-V1's start 2026-12-25T10:46:48-05:00 · phase 46 task(s) from M1-TE1's start 2026-12-22T10:26:41-05:00
+=== GO ===
+loop exit 0 2026-12-26T15:46:46-05:00

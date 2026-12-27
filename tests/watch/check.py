@@ -10,7 +10,8 @@ comments and strings included: the step reads state, never a label and never a m
 The calibration keys are read from the contract's §2.11 "Schema:" line, never listed here: the top-level keys of its
 JSON, less the provenance keys (`version`, `measured`, which carry no value) and `physics_hash`, the one key the
 engine may know (G-CAL). EXEMPT keys are the step's own physics by a §0.5 line (`m_tov_sb`: P3's mass test computes
-the neutron sheet's ceiling for the run's physics, §0.5 [M0-R6], [M0-D90]); the exemption holds because the step may
+the neutron sheet's ceiling for the run's physics, §0.5 [M0-R6], [M0-D90]; `m_ch_sb`: the iron hold's gate, computed by
+`floors::m_ch_sb` from the same physics, §0.5 [M0-D273], m1_contrat.md [M1-D28]); the exemption holds because the step may
 not name `calibration` either (any case), so it cannot read the measured file. A scan that finds fewer than MIN_FILES files, or fewer than MIN_KEYS keys, is NO-GO — an empty
 folder or an unreadable schema would be green for nothing. Ends in `=== GO ===` or `=== NO-GO: … ===`.
 """
@@ -24,7 +25,8 @@ FOLDERS = ("crates/sr-engine/src/step", "crates/sr-engine/shaders")
 LABELS = ("observe", "Stage", "Tracker")
 PROVENANCE = {"version", "measured"}  # §2.11's bookkeeping keys: no calibration value behind them
 ALLOWED_KEY = "physics_hash"
-EXEMPT = {"m_tov_sb": "§0.5 [M0-D90]"}  # computed by the step from its own sheet, never read (the lead, 2026-10-23)
+# Computed by the step for the run's physics, never read (the lead's ground for m_tov_sb, 2026-10-23).
+EXEMPT = {"m_tov_sb": "§0.5 [M0-D90]", "m_ch_sb": "§0.5 [M0-D273]"}
 READ_WORD = "calibration"  # the measured file's module, type and path: the step never names it
 MIN_FILES = 2  # step/mod.rs and shaders/floors.wgsl today
 MIN_KEYS = 10  # §2.11's schema names 13 value keys today; far fewer means the line was not read

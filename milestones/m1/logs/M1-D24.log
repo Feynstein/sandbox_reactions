@@ -1,0 +1,1097 @@
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=5000 sim_time=58.705652 until=none
+
+real	0m44.640s
+user	0m42.054s
+sys	0m2.114s
+
+# linux-pc, RTX 5090, 2026-12-25T09:07:27-05:00. Frames of 30 steps from a Sun-like at step 5,000; K = the panel's «Surface»; ring r: the solved heat flux through a circle of r cells
+## one
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+f 0 step 5030 run 30 dt 0.3358 box_L 1.8070e3 carried false
+   id 1 M 3124 c 400,400 R 14.35 L 1.8070e3 own 0.0000e0 credited 1.8070e3 L_nuc 1.4781e3 K 4838
+   ring star1 16:1670 20:1773 24:1766 30:1807 40:1827 60:1669 90:1684 110:1938
+   ring star2 16:-3 20:-6 24:-9 30:-15 40:-28 60:-64 90:-88 110:-112
+f 1 step 5060 run 30 dt 0.3357 box_L 1.8020e3 carried false
+   id 1 M 3124 c 400,400 R 14.35 L 1.8020e3 own 0.0000e0 credited 1.8020e3 L_nuc 1.4831e3 K 4835
+   ring star1 16:1670 20:1760 24:1736 30:1784 40:1794 60:1633 90:1592 110:1677
+   ring star2 16:1 20:2 24:3 30:5 40:8 60:16 90:28 110:33
+f 2 step 5090 run 30 dt 0.3357 box_L 1.7804e3 carried false
+   id 1 M 3125 c 400,400 R 14.35 L 1.7804e3 own 0.0000e0 credited 1.7804e3 L_nuc 1.4856e3 K 4820
+   ring star1 16:1667 20:1746 24:1719 30:1772 40:1798 60:1646 90:1655 110:1672
+   ring star2 16:2 20:-1 24:-4 30:-7 40:4 60:40 90:26 110:53
+f 3 step 5120 run 30 dt 0.3356 box_L 1.7718e3 carried false
+   id 1 M 3125 c 400,400 R 14.35 L 1.7718e3 own 0.0000e0 credited 1.7718e3 L_nuc 1.4862e3 K 4815
+   ring star1 16:1662 20:1729 24:1685 30:1734 40:1794 60:1485 90:1448 110:1438
+   ring star2 16:24 20:43 24:60 30:88 40:126 60:150 90:52 110:-52
+f 4 step 5150 run 30 dt 0.3356 box_L 1.7453e3 carried false
+   id 1 M 3125 c 400,400 R 14.35 L 1.7453e3 own 0.0000e0 credited 1.7453e3 L_nuc 1.4855e3 K 4797
+   ring star1 16:1655 20:1714 24:1671 30:1712 40:1735 60:1606 90:1592 110:1591
+   ring star2 16:0 20:-0 24:-1 30:-2 40:-5 60:-4 90:5 110:26
+f 5 step 5180 run 30 dt 0.3357 box_L 1.7151e3 carried false
+   id 1 M 3125 c 400,400 R 14.35 L 1.7151e3 own 0.0000e0 credited 1.7151e3 L_nuc 1.4843e3 K 4776
+   ring star1 16:1646 20:1692 24:1655 30:1692 40:1711 60:1682 90:1556 110:1542
+   ring star2 16:1 20:2 24:3 30:4 40:5 60:12 90:21 110:30
+f 6 step 5210 run 30 dt 0.3357 box_L 1.6838e3 carried false
+   id 1 M 3125 c 400,400 R 14.35 L 1.6838e3 own 0.0000e0 credited 1.6838e3 L_nuc 1.4834e3 K 4754
+   ring star1 16:1637 20:1676 24:1642 30:1667 40:1688 60:1792 90:1582 110:1569
+   ring star2 16:-1 20:-2 24:-2 30:-3 40:-6 60:-13 90:29 110:38
+f 7 step 5240 run 30 dt 0.3357 box_L 1.6591e3 carried false
+   id 1 M 3125 c 400,400 R 14.35 L 1.6591e3 own 0.0000e0 credited 1.6591e3 L_nuc 1.4833e3 K 4736
+   ring star1 16:1632 20:1666 24:1620 30:1657 40:1701 60:1735 90:1734 110:1718
+   ring star2 16:1 20:1 24:2 30:2 40:3 60:4 90:-1 110:-7
+f 8 step 5270 run 30 dt 0.3356 box_L 1.6276e3 carried false
+   id 1 M 3125 c 400,400 R 14.35 L 1.6276e3 own 0.0000e0 credited 1.6276e3 L_nuc 1.4846e3 K 4714
+   ring star1 16:1626 20:1662 24:1623 30:1655 40:1608 60:1607 90:1846 110:1750
+   ring star2 16:-1 20:-1 24:-2 30:-2 40:-4 60:-7 90:-13 110:-26
+f 9 step 5300 run 30 dt 0.3356 box_L 1.6204e3 carried false
+   id 1 M 3125 c 400,400 R 14.35 L 1.6204e3 own 0.0000e0 credited 1.6204e3 L_nuc 1.4871e3 K 4708
+   ring star1 16:1622 20:1651 24:1600 30:1639 40:1634 60:1539 90:1782 110:1803
+   ring star2 16:0 20:0 24:0 30:0 40:0 60:-0 90:-5 110:-17
+f 10 step 5330 run 30 dt 0.3355 box_L 1.6186e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6186e3 own 0.0000e0 credited 1.6186e3 L_nuc 1.4908e3 K 4707
+f 11 step 5360 run 30 dt 0.3354 box_L 1.5249e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.5249e3 own 0.0000e0 credited 1.5249e3 L_nuc 1.4948e3 K 4638
+f 12 step 5390 run 30 dt 0.3354 box_L 1.5410e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.5410e3 own 0.0000e0 credited 1.5410e3 L_nuc 1.4978e3 K 4650
+f 13 step 5420 run 30 dt 0.3354 box_L 1.5677e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.5677e3 own 0.0000e0 credited 1.5677e3 L_nuc 1.4992e3 K 4670
+f 14 step 5450 run 30 dt 0.3354 box_L 1.5966e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.5966e3 own 0.0000e0 credited 1.5966e3 L_nuc 1.4990e3 K 4691
+   ring star1 16:1601 20:1647 24:1631 30:1648 40:1627 60:1530 90:1969 110:1914
+   ring star2 16:0 20:0 24:0 30:0 40:0 60:0 90:-3 110:-16
+f 15 step 5480 run 30 dt 0.3354 box_L 1.6045e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6045e3 own 0.0000e0 credited 1.6045e3 L_nuc 1.4986e3 K 4697
+f 16 step 5510 run 30 dt 0.3354 box_L 1.6155e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6155e3 own 0.0000e0 credited 1.6155e3 L_nuc 1.4981e3 K 4705
+f 17 step 5540 run 30 dt 0.3354 box_L 1.6269e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6269e3 own 0.0000e0 credited 1.6269e3 L_nuc 1.4954e3 K 4713
+f 18 step 5570 run 30 dt 0.3355 box_L 1.6365e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6365e3 own 0.0000e0 credited 1.6365e3 L_nuc 1.4902e3 K 4720
+f 19 step 5600 run 30 dt 0.3356 box_L 1.6494e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6494e3 own 0.0000e0 credited 1.6494e3 L_nuc 1.4848e3 K 4729
+   ring star1 16:1592 20:1664 24:1651 30:1659 40:1698 60:1815 90:1821 110:1776
+   ring star2 16:0 20:0 24:0 30:0 40:1 60:1 90:-3 110:-9
+f 20 step 5630 run 30 dt 0.3356 box_L 1.6691e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6691e3 own 0.0000e0 credited 1.6691e3 L_nuc 1.4821e3 K 4744
+f 21 step 5660 run 30 dt 0.3356 box_L 1.6759e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6759e3 own 0.0000e0 credited 1.6759e3 L_nuc 1.4835e3 K 4748
+f 22 step 5690 run 30 dt 0.3355 box_L 1.6915e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6915e3 own 0.0000e0 credited 1.6915e3 L_nuc 1.4888e3 K 4759
+f 23 step 5720 run 30 dt 0.3354 box_L 1.6939e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6939e3 own 0.0000e0 credited 1.6939e3 L_nuc 1.4962e3 K 4761
+f 24 step 5750 run 30 dt 0.3352 box_L 1.6973e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6973e3 own 0.0000e0 credited 1.6973e3 L_nuc 1.5040e3 K 4764
+   ring star1 16:1610 20:1701 24:1701 30:1744 40:1746 60:1648 90:1894 110:2004
+   ring star2 16:14 20:29 24:44 30:73 40:131 60:239 90:313 110:293
+f 25 step 5780 run 30 dt 0.3351 box_L 1.7012e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.7012e3 own 0.0000e0 credited 1.7012e3 L_nuc 1.5106e3 K 4766
+f 26 step 5810 run 30 dt 0.3351 box_L 1.7194e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.7194e3 own 0.0000e0 credited 1.7194e3 L_nuc 1.5154e3 K 4779
+f 27 step 5840 run 30 dt 0.3350 box_L 1.7446e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.7446e3 own 0.0000e0 credited 1.7446e3 L_nuc 1.5185e3 K 4796
+f 28 step 5870 run 30 dt 0.3350 box_L 1.7433e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.7433e3 own 0.0000e0 credited 1.7433e3 L_nuc 1.5204e3 K 4796
+f 29 step 5900 run 30 dt 0.3350 box_L 1.7318e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.7318e3 own 0.0000e0 credited 1.7318e3 L_nuc 1.5215e3 K 4788
+   ring star1 16:1621 20:1713 24:1712 30:1753 40:1766 60:1715 90:1907 110:1863
+   ring star2 16:-0 20:-0 24:-0 30:-0 40:-0 60:1 90:-5 110:-11
+f 30 step 5930 run 30 dt 0.3350 box_L 1.7221e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.7221e3 own 0.0000e0 credited 1.7221e3 L_nuc 1.5224e3 K 4781
+f 31 step 5960 run 30 dt 0.3350 box_L 1.7049e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.7049e3 own 0.0000e0 credited 1.7049e3 L_nuc 1.5232e3 K 4769
+f 32 step 5990 run 30 dt 0.3349 box_L 1.6992e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6992e3 own 0.0000e0 credited 1.6992e3 L_nuc 1.5240e3 K 4765
+f 33 step 6020 run 30 dt 0.3349 box_L 1.6698e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6698e3 own 0.0000e0 credited 1.6698e3 L_nuc 1.5252e3 K 4744
+f 34 step 6050 run 30 dt 0.3349 box_L 1.6428e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6428e3 own 0.0000e0 credited 1.6428e3 L_nuc 1.5267e3 K 4725
+   ring star1 16:1606 20:1655 24:1628 30:1665 40:1673 60:1712 90:1755 110:1735
+   ring star2 16:0 20:1 24:1 30:2 40:3 60:4 90:3 110:-4
+f 35 step 6080 run 30 dt 0.3349 box_L 1.6227e3 carried false
+   id 1 M 3126 c 400,400 R 14.34 L 1.6227e3 own 0.0000e0 credited 1.6227e3 L_nuc 1.5287e3 K 4711
+f 36 step 6110 run 30 dt 0.3348 box_L 1.5925e3 carried false
+   id 1 M 3126 c 400,400 R 14.34 L 1.5925e3 own 0.0000e0 credited 1.5925e3 L_nuc 1.5312e3 K 4689
+f 37 step 6140 run 30 dt 0.3348 box_L 1.5946e3 carried false
+   id 1 M 3126 c 400,400 R 14.33 L 1.5946e3 own 0.0000e0 credited 1.5946e3 L_nuc 1.5338e3 K 4691
+f 38 step 6170 run 30 dt 0.3348 box_L 1.5796e3 carried false
+   id 1 M 3126 c 400,400 R 14.33 L 1.5796e3 own 0.0000e0 credited 1.5796e3 L_nuc 1.5366e3 K 4680
+f 39 step 6200 run 30 dt 0.3347 box_L 1.5775e3 carried false
+   id 1 M 3126 c 400,400 R 14.33 L 1.5775e3 own 0.0000e0 credited 1.5775e3 L_nuc 1.5389e3 K 4678
+   ring star1 16:1590 20:1611 24:1560 30:1587 40:1639 60:1621 90:1704 110:1719
+   ring star2 16:-0 20:-0 24:-0 30:0 40:0 60:-1 90:-4 110:-15
+f 40 step 6230 run 30 dt 0.3347 box_L 1.5320e3 carried false
+   id 1 M 3126 c 400,400 R 14.33 L 1.5320e3 own 0.0000e0 credited 1.5320e3 L_nuc 1.5404e3 K 4644
+f 41 step 6260 run 30 dt 0.3347 box_L 1.5024e3 carried false
+   id 1 M 3126 c 400,400 R 14.33 L 1.5024e3 own 0.0000e0 credited 1.5024e3 L_nuc 1.5404e3 K 4621
+f 42 step 6290 run 30 dt 0.3347 box_L 1.5458e3 carried false
+   id 1 M 3126 c 400,400 R 14.33 L 1.5458e3 own 0.0000e0 credited 1.5458e3 L_nuc 1.5385e3 K 4654
+f 43 step 6320 run 30 dt 0.3348 box_L 1.5580e3 carried false
+   id 1 M 3126 c 400,400 R 14.34 L 1.5580e3 own 0.0000e0 credited 1.5580e3 L_nuc 1.5350e3 K 4663
+f 44 step 6350 run 30 dt 0.3348 box_L 1.5820e3 carried false
+   id 1 M 3126 c 400,400 R 14.34 L 1.5820e3 own 0.0000e0 credited 1.5820e3 L_nuc 1.5316e3 K 4681
+   ring star1 16:1568 20:1591 24:1541 30:1552 40:1577 60:1446 90:1391 110:1545
+   ring star2 16:0 20:0 24:0 30:0 40:1 60:0 90:-6 110:-25
+f 45 step 6380 run 30 dt 0.3349 box_L 1.5893e3 carried false
+   id 1 M 3126 c 400,400 R 14.34 L 1.5893e3 own 0.0000e0 credited 1.5893e3 L_nuc 1.5296e3 K 4686
+f 46 step 6410 run 30 dt 0.3349 box_L 1.5968e3 carried false
+   id 1 M 3126 c 400,400 R 14.34 L 1.5968e3 own 0.0000e0 credited 1.5968e3 L_nuc 1.5280e3 K 4692
+f 47 step 6440 run 30 dt 0.3349 box_L 1.6104e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6104e3 own 0.0000e0 credited 1.6104e3 L_nuc 1.5255e3 K 4702
+f 48 step 6470 run 30 dt 0.3350 box_L 1.6250e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6250e3 own 0.0000e0 credited 1.6250e3 L_nuc 1.5229e3 K 4712
+f 49 step 6500 run 30 dt 0.3350 box_L 1.6429e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6429e3 own 0.0000e0 credited 1.6429e3 L_nuc 1.5221e3 K 4725
+   ring star1 16:1576 20:1655 24:1645 30:1671 40:1697 60:1626 90:1864 110:1832
+   ring star2 16:0 20:0 24:0 30:0 40:0 60:0 90:-4 110:-15
+f 50 step 6530 run 30 dt 0.3349 box_L 1.6545e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6545e3 own 0.0000e0 credited 1.6545e3 L_nuc 1.5242e3 K 4734
+f 51 step 6560 run 30 dt 0.3349 box_L 1.6725e3 carried false
+   id 1 M 3125 c 400,400 R 14.33 L 1.6725e3 own 0.0000e0 credited 1.6725e3 L_nuc 1.5292e3 K 4747
+f 52 step 6590 run 30 dt 0.3348 box_L 1.6861e3 carried false
+   id 1 M 3125 c 400,400 R 14.33 L 1.6861e3 own 0.0000e0 credited 1.6861e3 L_nuc 1.5359e3 K 4757
+f 53 step 6620 run 30 dt 0.3347 box_L 1.6806e3 carried false
+   id 1 M 3125 c 400,400 R 14.32 L 1.6806e3 own 0.0000e0 credited 1.6806e3 L_nuc 1.5428e3 K 4753
+f 54 step 6650 run 30 dt 0.3346 box_L 1.6839e3 carried false
+   id 1 M 3125 c 400,400 R 14.32 L 1.6839e3 own 0.0000e0 credited 1.6839e3 L_nuc 1.5488e3 K 4756
+   ring star1 16:1600 20:1683 24:1684 30:1726 40:1736 60:1602 90:1974 110:1925
+   ring star2 16:-1 20:-1 24:-1 30:-2 40:-2 60:-6 90:-13 110:-29
+f 55 step 6680 run 30 dt 0.3345 box_L 1.6895e3 carried false
+   id 1 M 3125 c 400,400 R 14.31 L 1.6895e3 own 0.0000e0 credited 1.6895e3 L_nuc 1.5531e3 K 4760
+f 56 step 6710 run 30 dt 0.3345 box_L 1.7001e3 carried false
+   id 1 M 3125 c 400,400 R 14.31 L 1.7001e3 own 0.0000e0 credited 1.7001e3 L_nuc 1.5556e3 K 4768
+f 57 step 6740 run 30 dt 0.3345 box_L 1.6992e3 carried false
+   id 1 M 3125 c 400,400 R 14.31 L 1.6992e3 own 0.0000e0 credited 1.6992e3 L_nuc 1.5562e3 K 4767
+f 58 step 6770 run 30 dt 0.3345 box_L 1.6823e3 carried false
+   id 1 M 3125 c 400,400 R 14.31 L 1.6823e3 own 0.0000e0 credited 1.6823e3 L_nuc 1.5555e3 K 4755
+f 59 step 6800 run 30 dt 0.3345 box_L 1.6814e3 carried false
+   id 1 M 3126 c 400,400 R 14.31 L 1.6814e3 own 0.0000e0 credited 1.6814e3 L_nuc 1.5542e3 K 4755
+   ring star1 16:1598 20:1657 24:1640 30:1683 40:1678 60:1657 90:1563 110:1595
+   ring star2 16:-6 20:-10 24:-14 30:-21 40:-33 60:-58 90:-54 110:-22
+## two
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+f 0 step 5030 run 30 dt 0.3357 box_L 1.9667e3 carried false
+   id 1 M 3137 c 170,400 R 34.06 L 8.7549e2 own 0.0000e0 credited 8.7549e2 L_nuc -0.0000e0 K 3252
+   id 2 M 3124 c 400,400 R 14.35 L 1.0913e3 own 0.0000e0 credited 1.0913e3 L_nuc 1.4777e3 K 4265
+   ring star1 16:1669 20:1761 24:1742 30:1783 40:1801 60:1754 90:1710 110:1720
+   ring star2 16:0 20:0 24:0 30:1 40:-12 60:-76 90:-60 110:-23
+f 1 step 5060 run 30 dt 0.3354 box_L 1.7072e3 carried false
+   id 1 M 3137 c 170,400 R 33.61 L 7.5681e2 own 0.0000e0 credited 7.5681e2 L_nuc -0.0000e0 K 3146
+   id 2 M 3124 c 400,400 R 14.35 L 9.5042e2 own 0.0000e0 credited 9.5042e2 L_nuc 1.4824e3 K 4120
+   ring star1 16:1669 20:1750 24:1725 30:1769 40:1789 60:1701 90:1613 110:1615
+   ring star2 16:0 20:0 24:1 30:8 40:-54 60:-135 90:-88 110:-6
+f 2 step 5090 run 30 dt 0.3352 box_L 1.6341e3 carried false
+   id 1 M 3137 c 170,400 R 33.13 L 7.2721e2 own 0.0000e0 credited 7.2721e2 L_nuc -0.0000e0 K 3126
+   id 2 M 3125 c 400,400 R 14.35 L 9.0689e2 own 0.0000e0 credited 9.0689e2 L_nuc 1.4849e3 K 4072
+   ring star1 16:1666 20:1745 24:1731 30:1779 40:1803 60:1750 90:1684 110:1691
+   ring star2 16:1 20:1 24:4 30:30 40:-28 60:-72 90:-1 110:39
+f 3 step 5120 run 30 dt 0.3351 box_L 1.5454e3 carried false
+   id 1 M 3137 c 170,400 R 32.69 L 6.9310e2 own 0.0000e0 credited 6.9310e2 L_nuc -0.0000e0 K 3099
+   id 2 M 3125 c 400,400 R 14.35 L 8.5225e2 own 0.0000e0 credited 8.5225e2 L_nuc 1.4862e3 K 4010
+   ring star1 16:1663 20:1736 24:1719 30:1765 40:1772 60:1817 90:1642 110:1623
+   ring star2 16:2 20:4 24:11 30:46 40:-15 60:-172 90:-164 110:-70
+f 4 step 5150 run 30 dt 0.3349 box_L 1.4931e3 carried false
+   id 1 M 3137 c 170,400 R 31.91 L 6.7425e2 own 0.0000e0 credited 6.7425e2 L_nuc -0.0000e0 K 3097
+   id 2 M 3125 c 400,400 R 14.34 L 8.1882e2 own 0.0000e0 credited 8.1882e2 L_nuc 1.4867e3 K 3970
+   ring star1 16:1658 20:1724 24:1703 30:1750 40:1777 60:1834 90:1812 110:1768
+   ring star2 16:5 20:13 24:34 30:41 40:-12 60:-105 90:-91 110:-73
+f 5 step 5180 run 30 dt 0.3349 box_L 1.5048e3 carried false
+   id 1 M 3137 c 170,400 R 30.94 L 6.8288e2 own 0.0000e0 credited 6.8288e2 L_nuc -0.0000e0 K 3130
+   id 2 M 3125 c 400,400 R 14.34 L 8.2195e2 own 0.0000e0 credited 8.2195e2 L_nuc 1.4856e3 K 3974
+   ring star1 16:1650 20:1706 24:1674 30:1714 40:1725 60:1857 90:1645 110:1543
+   ring star2 16:18 20:43 24:55 30:31 40:-12 60:-94 90:-98 110:-107
+f 6 step 5210 run 30 dt 0.3348 box_L 1.5415e3 carried false
+   id 1 M 3136 c 170,400 R 29.75 L 7.0216e2 own 0.0000e0 credited 7.0216e2 L_nuc -0.0000e0 K 3183
+   id 2 M 3125 c 400,400 R 14.34 L 8.3934e2 own 0.0000e0 credited 8.3934e2 L_nuc 1.4820e3 K 3995
+   ring star1 16:1641 20:1689 24:1654 30:1687 40:1702 60:1675 90:1845 110:1862
+   ring star2 16:70 20:81 24:55 30:21 40:-15 60:-108 90:-91 110:-73
+f 7 step 5240 run 30 dt 0.3348 box_L 1.5118e3 carried false
+   id 1 M 3136 c 170,400 R 28.31 L 6.9176e2 own 0.0000e0 credited 6.9176e2 L_nuc -0.0000e0 K 3211
+   id 2 M 3125 c 400,400 R 14.34 L 8.2006e2 own 0.0000e0 credited 8.2006e2 L_nuc 1.4782e3 K 3972
+   ring star1 16:1634 20:1667 24:1607 30:1639 40:1677 60:1737 90:1742 110:1846
+   ring star2 16:146 20:91 24:46 30:14 40:-24 60:-119 90:-135 110:-156
+f 8 step 5270 run 30 dt 0.3346 box_L 1.4621e3 carried false
+   id 1 M 3136 c 170,400 R 26.70 L 6.6793e2 own 0.0000e0 credited 6.6793e2 L_nuc -0.0000e0 K 3230
+   id 2 M 3125 c 400,400 R 14.34 L 7.9417e2 own 0.0000e0 credited 7.9417e2 L_nuc 1.4749e3 K 3940
+   ring star1 16:1625 20:1649 24:1587 30:1605 40:1645 60:1592 90:1753 110:1838
+   ring star2 16:189 20:83 24:33 30:8 40:-39 60:-126 90:-29 110:-60
+f 9 step 5300 run 30 dt 0.3337 box_L 1.4592e3 carried false
+   id 1 M 3135 c 170,400 R 24.37 L 6.6940e2 own 0.0000e0 credited 6.6940e2 L_nuc 3.8066e2 K 3307
+   id 2 M 3125 c 400,400 R 14.34 L 7.8976e2 own 0.0000e0 credited 7.8976e2 L_nuc 1.4780e3 K 3935
+   ring star1 16:1620 20:1639 24:1576 30:1621 40:1540 60:1425 90:1592 110:1852
+   ring star2 16:184 20:60 24:19 30:4 40:-58 60:-121 90:-70 110:-99
+f 10 step 5330 run 30 dt 0.3146 box_L 1.4223e3 carried false
+   id 1 M 3135 c 170,400 R 21.79 L 6.4437e2 own 0.0000e0 credited 6.4437e2 L_nuc 4.2663e3 K 3368
+   id 2 M 3125 c 400,400 R 14.33 L 7.7796e2 own 0.0000e0 credited 7.7796e2 L_nuc 1.4882e3 K 3920
+f 11 step 5360 run 30 dt 0.2955 box_L 1.3108e3 carried false
+   id 1 M 3135 c 170,400 R 19.01 L 5.9316e2 own 0.0000e0 credited 5.9316e2 L_nuc 1.3623e4 K 3414
+   id 2 M 3125 c 400,400 R 14.33 L 7.1763e2 own 0.0000e0 credited 7.1763e2 L_nuc 1.4929e3 K 3842
+f 12 step 5376 run 15 dt 0.1435 box_L 1.3712e3 carried true
+   id 1 M 3135 c 172,400 R 17.45 L 6.1235e2 own 0.0000e0 credited 6.1235e2 L_nuc 2.2132e4 K 3515
+   id 2 M 3125 c 400,400 R 14.33 L 7.5885e2 own 0.0000e0 credited 7.5885e2 L_nuc 1.4965e3 K 3896
+f 13 step 5382 run 6 dt 0.0571 box_L 1.4347e3 carried true
+   id 1 M 3134 c 172,400 R 17.16 L 6.4537e2 own 0.0000e0 credited 6.4537e2 L_nuc 2.5054e4 K 3577
+   id 2 M 3125 c 400,400 R 14.33 L 7.8931e2 own 0.0000e0 credited 7.8931e2 L_nuc 1.4969e3 K 3935
+f 14 step 5390 run 8 dt 0.0760 box_L 1.5722e3 carried true
+   id 1 M 3134 c 172,400 R 15.70 L 7.1338e2 own 0.0000e0 credited 7.1338e2 L_nuc 2.5982e4 K 3750
+   id 2 M 3125 c 400,400 R 14.33 L 8.5886e2 own 0.0000e0 credited 8.5886e2 L_nuc 1.4972e3 K 4019
+
+thread 'main' (288992) panicked at /home/ybelanger/private/sandbox_reactions/crates/sr-engine/src/step/latch.rs:471:9:
+assertion `left == right` failed: a dump at a step's end only: a step's P5 is carried over (§0.5 [M0-TJ4] (6))
+  left: 1
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+## massive
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+f 0 step 5001 run 0 dt 0.0000 box_L NaN carried true
+   id 1 M 9644 c 170,400 R 60.09 L 0.0000e0 own 0.0000e0 credited 0.0000e0 L_nuc -0.0000e0 K 10
+   id 2 M 3124 c 400,400 R 14.35 L 0.0000e0 own 0.0000e0 credited 0.0000e0 L_nuc -0.0000e0 K 10
+f 1 step 5030 run 30 dt 0.2767 box_L 2.3377e5 carried false
+   id 1 M 9644 c 170,400 R 60.16 L 1.2251e5 own 0.0000e0 credited 1.2251e5 L_nuc 3.6403e3 K 9702
+   id 2 M 3124 c 400,400 R 14.35 L 1.1127e5 own 0.0000e0 credited 1.1127e5 L_nuc 1.5379e3 K 13553
+f 2 step 5060 run 30 dt 0.2299 box_L 8.3104e4 carried false
+   id 1 M 9644 c 170,400 R 60.34 L 4.4971e4 own 0.0000e0 credited 4.4971e4 L_nuc 2.9552e3 K 7546
+   id 2 M 3124 c 400,400 R 14.34 L 3.8133e4 own 0.0000e0 credited 3.8133e4 L_nuc 1.4807e3 K 10371
+f 3 step 5090 run 30 dt 0.2121 box_L 5.7239e4 carried false
+   id 1 M 9644 c 170,400 R 60.43 L 3.1409e4 own 0.0000e0 credited 3.1409e4 L_nuc 2.6917e3 K 6896
+   id 2 M 3124 c 400,400 R 14.34 L 2.5830e4 own 0.0000e0 credited 2.5830e4 L_nuc 1.4833e3 K 9410
+f 4 step 5120 run 30 dt 0.2071 box_L 4.4871e4 carried false
+   id 1 M 9644 c 170,400 R 60.64 L 2.4778e4 own 0.0000e0 credited 2.4778e4 L_nuc 2.5287e3 K 6494
+   id 2 M 3124 c 400,400 R 14.34 L 2.0093e4 own 0.0000e0 credited 2.0093e4 L_nuc 1.4883e3 K 8837
+f 5 step 5150 run 30 dt 0.2068 box_L 3.7018e4 carried false
+   id 1 M 9643 c 170,400 R 60.79 L 2.0614e4 own 0.0000e0 credited 2.0614e4 L_nuc 2.4278e3 K 6198
+   id 2 M 3125 c 400,400 R 14.34 L 1.6405e4 own 0.0000e0 credited 1.6405e4 L_nuc 1.5029e3 K 8400
+f 6 step 5180 run 30 dt 0.2085 box_L 3.1352e4 carried false
+   id 1 M 9642 c 170,400 R 61.10 L 1.7417e4 own 0.0000e0 credited 1.7417e4 L_nuc 2.3761e3 K 5935
+   id 2 M 3125 c 400,400 R 14.34 L 1.3935e4 own 0.0000e0 credited 1.3935e4 L_nuc 1.5325e3 K 8064
+f 7 step 5210 run 30 dt 0.2113 box_L 2.7225e4 carried false
+   id 1 M 9642 c 170,400 R 61.40 L 1.5194e4 own 0.0000e0 credited 1.5194e4 L_nuc 2.3685e3 K 5728
+   id 2 M 3125 c 400,400 R 14.34 L 1.2031e4 own 0.0000e0 credited 1.2031e4 L_nuc 1.5500e3 K 7773
+f 8 step 5240 run 30 dt 0.2144 box_L 2.4073e4 carried false
+   id 1 M 9641 c 170,400 R 61.87 L 1.3518e4 own 0.0000e0 credited 1.3518e4 L_nuc 2.4058e3 K 5553
+   id 2 M 3125 c 400,400 R 14.34 L 1.0555e4 own 0.0000e0 credited 1.0555e4 L_nuc 1.5441e3 K 7523
+f 9 step 5270 run 30 dt 0.2175 box_L 2.1723e4 carried false
+   id 1 M 9640 c 170,400 R 62.39 L 1.2303e4 own 0.0000e0 credited 1.2303e4 L_nuc 2.4906e3 K 5412
+   id 2 M 3125 c 400,400 R 14.34 L 9.4202e3 own 0.0000e0 credited 9.4202e3 L_nuc 1.5099e3 K 7312
+   ring star1 24:1635 30:1640 40:1672
+   ring star2 24:18307 30:25729 40:34694
+f 10 step 5300 run 30 dt 0.2204 box_L 1.9954e4 carried false
+   id 1 M 9639 c 170,400 R 62.88 L 1.1346e4 own 0.0000e0 credited 1.1346e4 L_nuc 2.6290e3 K 5293
+   id 2 M 3125 c 400,400 R 14.34 L 8.6076e3 own 0.0000e0 credited 8.6076e3 L_nuc 1.4681e3 K 7149
+f 11 step 5330 run 30 dt 0.2227 box_L 1.8681e4 carried false
+   id 1 M 9638 c 170,400 R 63.45 L 1.0710e4 own 0.0000e0 credited 1.0710e4 L_nuc 2.8304e3 K 5206
+   id 2 M 3125 c 400,400 R 14.34 L 7.9713e3 own 0.0000e0 credited 7.9713e3 L_nuc 1.4202e3 K 7013
+f 12 step 5360 run 30 dt 0.2248 box_L 1.7693e4 carried false
+   id 1 M 9637 c 170,400 R 63.77 L 1.0142e4 own 0.0000e0 credited 1.0142e4 L_nuc 3.1081e3 K 5129
+   id 2 M 3125 c 400,400 R 14.34 L 7.5516e3 own 0.0000e0 credited 7.5516e3 L_nuc 1.3838e3 K 6919
+f 13 step 5390 run 30 dt 0.2267 box_L 1.7013e4 carried false
+   id 1 M 9636 c 170,400 R 64.42 L 9.8469e3 own 0.0000e0 credited 9.8469e3 L_nuc 3.4816e3 K 5078
+   id 2 M 3125 c 400,400 R 14.34 L 7.1661e3 own 0.0000e0 credited 7.1661e3 L_nuc 1.3552e3 K 6829
+f 14 step 5420 run 30 dt 0.2283 box_L 1.6529e4 carried false
+   id 1 M 9635 c 170,400 R 64.74 L 9.6505e3 own 0.0000e0 credited 9.6505e3 L_nuc 3.9764e3 K 5047
+   id 2 M 3125 c 400,400 R 14.34 L 6.8783e3 own 0.0000e0 credited 6.8783e3 L_nuc 1.3544e3 K 6759
+f 15 step 5450 run 30 dt 0.2298 box_L 1.6537e4 carried false
+   id 1 M 9634 c 170,400 R 65.50 L 9.7891e3 own 0.0000e0 credited 9.7891e3 L_nuc 4.6275e3 K 5050
+   id 2 M 3125 c 398,400 R 14.62 L 6.7482e3 own 0.0000e0 credited 6.7482e3 L_nuc 1.3740e3 K 6694
+f 16 step 5480 run 30 dt 0.2310 box_L 1.6578e4 carried false
+   id 1 M 9633 c 170,400 R 65.96 L 9.9499e3 own 0.0000e0 credited 9.9499e3 L_nuc 5.4814e3 K 5061
+   id 2 M 3125 c 398,400 R 14.58 L 6.6286e3 own 0.0000e0 credited 6.6286e3 L_nuc 1.3885e3 K 6669
+f 17 step 5510 run 30 dt 0.2324 box_L 1.6961e4 carried false
+   id 1 M 9632 c 170,400 R 66.42 L 1.0690e4 own 0.0000e0 credited 1.0690e4 L_nuc 6.6009e3 K 5144
+   id 2 M 3125 c 398,400 R 14.54 L 6.2708e3 own 0.0000e0 credited 6.2708e3 L_nuc 1.3996e3 K 6582
+f 18 step 5540 run 30 dt 0.2337 box_L 1.7535e4 carried false
+   id 1 M 9630 c 170,400 R 66.84 L 1.1449e4 own 0.0000e0 credited 1.1449e4 L_nuc 8.0664e3 K 5225
+   id 2 M 3125 c 398,400 R 14.53 L 6.0867e3 own 0.0000e0 credited 6.0867e3 L_nuc 1.4406e3 K 6534
+f 19 step 5570 run 30 dt 0.2345 box_L 1.8924e4 carried false
+   id 1 M 9629 c 172,400 R 67.15 L 1.2641e4 own 0.0000e0 credited 1.2641e4 L_nuc 9.9624e3 K 5350
+   id 2 M 3125 c 398,400 R 14.52 L 6.2827e3 own 0.0000e0 credited 6.2827e3 L_nuc 1.4592e3 K 6587
+   ring star1 24:1591 30:1622 40:1596
+   ring star2 24:48841 30:52312 40:46236
+f 20 step 5600 run 30 dt 0.2351 box_L 2.0679e4 carried false
+   id 1 M 9628 c 172,400 R 67.72 L 1.4029e4 own 0.0000e0 credited 1.4029e4 L_nuc 1.2382e4 K 5479
+   id 2 M 3124 c 398,400 R 14.51 L 6.6493e3 own 0.0000e0 credited 6.6493e3 L_nuc 1.4727e3 K 6682
+f 21 step 5612 run 11 dt 0.0863 box_L 2.2132e4 carried true
+   id 1 M 9627 c 172,400 R 67.82 L 1.5199e4 own 0.0000e0 credited 1.5199e4 L_nuc 1.4357e4 K 5588
+   id 2 M 3124 c 398,400 R 14.50 L 6.9335e3 own 0.0000e0 credited 6.9335e3 L_nuc 1.4866e3 K 6753
+f 22 step 5641 run 30 dt 0.2277 box_L 2.5110e4 carried false
+   id 1 M 9626 c 172,400 R 68.06 L 1.7350e4 own 0.0000e0 credited 1.7350e4 L_nuc 1.7260e4 K 5771
+   id 2 M 3125 c 398,400 R 14.50 L 7.7608e3 own 0.0000e0 credited 7.7608e3 L_nuc 1.5537e3 K 6946
+f 23 step 5671 run 30 dt 0.2355 box_L 2.8154e4 carried false
+   id 1 M 9624 c 172,400 R 68.58 L 1.9870e4 own 0.0000e0 credited 1.9870e4 L_nuc 2.0612e4 K 5959
+   id 2 M 3125 c 398,400 R 14.51 L 8.2842e3 own 0.0000e0 credited 8.2842e3 L_nuc 1.5352e3 K 7060
+f 24 step 5701 run 30 dt 0.2352 box_L 3.3497e4 carried false
+   id 1 M 9623 c 172,400 R 69.05 L 2.3900e4 own 0.0000e0 credited 2.3900e4 L_nuc 2.5145e4 K 6230
+   id 2 M 3125 c 398,400 R 14.51 L 9.5966e3 own 0.0000e0 credited 9.5966e3 L_nuc 1.5583e3 K 7324
+f 25 step 5731 run 30 dt 0.2349 box_L 4.0342e4 carried false
+   id 1 M 9621 c 172,400 R 69.46 L 2.9055e4 own 0.0000e0 credited 2.9055e4 L_nuc 3.0150e4 K 6532
+   id 2 M 3125 c 398,400 R 14.52 L 1.1286e4 own 0.0000e0 credited 1.1286e4 L_nuc 1.5508e3 K 7626
+f 26 step 5761 run 30 dt 0.2344 box_L 4.8659e4 carried false
+   id 1 M 9620 c 172,400 R 69.83 L 3.5336e4 own 0.0000e0 credited 3.5336e4 L_nuc 3.5398e4 K 6850
+   id 2 M 3125 c 396,400 R 14.29 L 1.3322e4 own 0.0000e0 credited 1.3322e4 L_nuc 1.5367e3 K 7981
+f 27 step 5791 run 30 dt 0.2338 box_L 5.8623e4 carried false
+   id 1 M 9618 c 172,400 R 70.15 L 4.2885e4 own 0.0000e0 credited 4.2885e4 L_nuc 4.0588e4 K 7182
+   id 2 M 3126 c 396,400 R 14.30 L 1.5738e4 own 0.0000e0 credited 1.5738e4 L_nuc 1.5498e3 K 8318
+f 28 step 5821 run 30 dt 0.2333 box_L 6.9482e4 carried false
+   id 1 M 9617 c 172,400 R 70.46 L 5.0566e4 own 5.5880e2 credited 5.0007e4 L_nuc 4.5373e4 K 7475
+   id 2 M 3126 c 396,400 R 14.32 L 1.8917e4 own 0.0000e0 credited 1.8917e4 L_nuc 1.5491e3 K 8707
+f 29 step 5851 run 30 dt 0.2329 box_L 7.8293e4 carried false
+   id 1 M 9615 c 172,400 R 70.74 L 5.7922e4 own 5.3626e3 credited 5.2560e4 L_nuc 4.9479e4 K 7726
+   id 2 M 3126 c 396,400 R 14.33 L 2.0371e4 own 0.0000e0 credited 2.0371e4 L_nuc 1.5233e3 K 8868
+   ring star1 24:493 30:499 40:737
+   ring star2 24:93507 30:107912 40:109970
+f 30 step 5881 run 30 dt 0.2326 box_L 8.7822e4 carried false
+   id 1 M 9613 c 172,400 R 70.89 L 6.5807e4 own 7.6810e3 credited 5.8126e4 L_nuc 5.2702e4 K 7972
+   id 2 M 3126 c 396,400 R 14.33 L 2.2015e4 own 0.0000e0 credited 2.2015e4 L_nuc 1.5117e3 K 9042
+f 31 step 5911 run 30 dt 0.2278 box_L 9.5981e4 carried false
+   id 1 M 9611 c 172,400 R 71.22 L 7.2253e4 own 9.6317e3 credited 6.2621e4 L_nuc 5.4768e4 K 8151
+   id 2 M 3127 c 396,400 R 14.32 L 2.3729e4 own 0.0000e0 credited 2.3729e4 L_nuc 1.5185e3 K 9214
+f 32 step 5941 run 30 dt 0.2115 box_L 1.0112e5 carried false
+   id 1 M 9609 c 172,400 R 71.58 L 7.5605e4 own 1.1379e4 credited 6.4226e4 L_nuc 5.5659e4 K 8233
+   id 2 M 3127 c 396,400 R 14.32 L 2.5512e4 own 0.0000e0 credited 2.5512e4 L_nuc 1.5048e3 K 9384
+f 33 step 5971 run 30 dt 0.2018 box_L 1.0441e5 carried false
+   id 1 M 9607 c 172,400 R 71.78 L 7.8146e4 own 1.2535e4 credited 6.5611e4 L_nuc 5.5571e4 K 8296
+   id 2 M 3127 c 394,400 R 14.59 L 2.6262e4 own 0.0000e0 credited 2.6262e4 L_nuc 1.4810e3 K 9407
+f 34 step 6001 run 30 dt 0.1955 box_L 1.0710e5 carried false
+   id 1 M 9606 c 172,400 R 72.18 L 7.9499e4 own 1.3482e4 credited 6.6016e4 L_nuc 5.4668e4 K 8320
+   id 2 M 3127 c 394,400 R 14.61 L 2.7598e4 own 0.0000e0 credited 2.7598e4 L_nuc 1.4716e3 K 9522
+f 35 step 6031 run 30 dt 0.1908 box_L 1.0619e5 carried false
+   id 1 M 12731 c 394,400 R 249.23 L 1.0619e5 own 1.4242e4 credited 9.1951e4 L_nuc 5.4677e4 K 6562
+f 36 step 6061 run 30 dt 0.1879 box_L 1.0417e5 carried false
+   id 1 M 12729 c 394,400 R 249.01 L 1.0417e5 own 1.4780e4 credited 8.9385e4 L_nuc 5.2852e4 K 6532
+f 37 step 6091 run 30 dt 0.1853 box_L 1.0120e5 carried false
+   id 1 M 12728 c 394,400 R 247.98 L 1.0120e5 own 1.4863e4 credited 8.6341e4 L_nuc 5.0849e4 K 6491
+f 38 step 6121 run 30 dt 0.1833 box_L 9.8147e4 carried false
+   id 1 M 12726 c 394,400 R 247.80 L 9.8147e4 own 1.4863e4 credited 8.3285e4 L_nuc 4.8753e4 K 6443
+f 39 step 6151 run 30 dt 0.1814 box_L 9.4405e4 carried false
+   id 1 M 12724 c 394,400 R 247.77 L 9.4405e4 own 1.4774e4 credited 7.9631e4 L_nuc 4.6678e4 K 6381
+   ring star1 24:926 30:831 40:1258
+   ring star2 24:66241 30:76471 40:92514
+f 40 step 6181 run 30 dt 0.1804 box_L 9.0409e4 carried false
+   id 1 M 12722 c 392,400 R 246.76 L 9.0409e4 own 1.4612e4 credited 7.5798e4 L_nuc 4.4677e4 K 6319
+f 41 step 6211 run 30 dt 0.1801 box_L 8.6285e4 carried false
+   id 1 M 12720 c 392,400 R 246.76 L 8.6285e4 own 1.4410e4 credited 7.1875e4 L_nuc 4.2818e4 K 6245
+f 42 step 6241 run 30 dt 0.1805 box_L 8.2204e4 carried false
+   id 1 M 12718 c 392,400 R 246.61 L 8.2204e4 own 1.3933e4 credited 6.8270e4 L_nuc 4.1120e4 K 6171
+f 43 step 6271 run 30 dt 0.1810 box_L 7.8812e4 carried false
+   id 1 M 12716 c 392,400 R 245.61 L 7.8812e4 own 1.3467e4 credited 6.5345e4 L_nuc 3.9616e4 K 6113
+f 44 step 6301 run 30 dt 0.1823 box_L 7.4703e4 carried false
+   id 1 M 12714 c 392,400 R 245.58 L 7.4703e4 own 1.3211e4 credited 6.1493e4 L_nuc 3.8312e4 K 6032
+f 45 step 6331 run 30 dt 0.1836 box_L 7.1053e4 carried false
+   id 1 M 12712 c 392,400 R 245.57 L 7.1053e4 own 1.2963e4 credited 5.8090e4 L_nuc 3.7228e4 K 5957
+f 46 step 6361 run 30 dt 0.1854 box_L 6.7694e4 carried false
+   id 1 M 12709 c 390,400 R 244.48 L 6.7694e4 own 1.2529e4 credited 5.5164e4 L_nuc 3.6393e4 K 5891
+f 47 step 6391 run 30 dt 0.1869 box_L 6.4805e4 carried false
+   id 1 M 12707 c 390,400 R 244.47 L 6.4805e4 own 1.2143e4 credited 5.2663e4 L_nuc 3.5782e4 K 5828
+f 48 step 6421 run 30 dt 0.1886 box_L 6.2403e4 carried false
+   id 1 M 12705 c 390,400 R 244.45 L 6.2403e4 own 1.1943e4 credited 5.0460e4 L_nuc 3.5403e4 K 5773
+f 49 step 6451 run 30 dt 0.1896 box_L 5.9709e4 carried false
+   id 1 M 12702 c 390,400 R 243.41 L 5.9709e4 own 1.1791e4 credited 4.7919e4 L_nuc 3.5281e4 K 5716
+   ring star1 24:1409 30:1640 40:2132
+   ring star2 24:49306 30:53144 40:55647
+f 50 step 6481 run 30 dt 0.1902 box_L 5.7538e4 carried false
+   id 1 M 12700 c 390,400 R 243.40 L 5.7538e4 own 1.1506e4 credited 4.6032e4 L_nuc 3.5419e4 K 5663
+f 51 step 6511 run 30 dt 0.1912 box_L 5.5619e4 carried false
+   id 1 M 12697 c 390,400 R 243.39 L 5.5619e4 own 1.1289e4 credited 4.4329e4 L_nuc 3.5829e4 K 5615
+f 52 step 6541 run 30 dt 0.1920 box_L 5.4311e4 carried false
+   id 1 M 12695 c 388,400 R 242.17 L 5.4311e4 own 1.1261e4 credited 4.3050e4 L_nuc 3.6496e4 K 5589
+f 53 step 6571 run 30 dt 0.1930 box_L 5.3607e4 carried false
+   id 1 M 12692 c 388,400 R 241.34 L 5.3607e4 own 1.1140e4 credited 4.2467e4 L_nuc 3.7424e4 K 5576
+f 54 step 6601 run 30 dt 0.1939 box_L 5.2207e4 carried false
+   id 1 M 12689 c 388,400 R 239.71 L 5.2207e4 own 1.1098e4 credited 4.1108e4 L_nuc 3.8643e4 K 5548
+f 55 step 6631 run 30 dt 0.1954 box_L 5.2184e4 carried false
+   id 1 M 12686 c 388,400 R 238.89 L 5.2184e4 own 1.1267e4 credited 4.0916e4 L_nuc 4.0154e4 K 5552
+f 56 step 6661 run 30 dt 0.1967 box_L 5.1405e4 carried false
+   id 1 M 12684 c 386,400 R 237.60 L 5.1405e4 own 1.1381e4 credited 4.0024e4 L_nuc 4.1960e4 K 5539
+f 57 step 6691 run 30 dt 0.1983 box_L 5.2541e4 carried false
+   id 1 M 12681 c 386,400 R 237.38 L 5.2541e4 own 1.1583e4 credited 4.0958e4 L_nuc 4.4078e4 K 5571
+f 58 step 6721 run 30 dt 0.1996 box_L 5.2733e4 carried false
+   id 1 M 12678 c 386,400 R 236.04 L 5.2733e4 own 1.1970e4 credited 4.0762e4 L_nuc 4.6471e4 K 5584
+f 59 step 6751 run 30 dt 0.2003 box_L 5.4026e4 carried false
+   id 1 M 12675 c 386,400 R 235.82 L 5.4026e4 own 1.2361e4 credited 4.1665e4 L_nuc 4.9146e4 K 5619
+   ring star1 24:1784 30:2034 40:2622
+   ring star2 24:57711 30:60739 40:59897
+f 60 step 6781 run 30 dt 0.2010 box_L 5.4920e4 carried false
+   id 1 M 12672 c 384,400 R 234.75 L 5.4920e4 own 1.2834e4 credited 4.2086e4 L_nuc 5.2077e4 K 5648
+f 61 step 6811 run 30 dt 0.2017 box_L 5.7600e4 carried false
+   id 1 M 12669 c 384,400 R 234.57 L 5.7600e4 own 1.3428e4 credited 4.4173e4 L_nuc 5.5232e4 K 5717
+f 62 step 6841 run 30 dt 0.2025 box_L 6.1433e4 carried false
+   id 1 M 12666 c 384,400 R 233.47 L 6.1433e4 own 1.4101e4 credited 4.7332e4 L_nuc 5.8438e4 K 5817
+f 63 step 6871 run 30 dt 0.2058 box_L 6.4796e4 carried false
+   id 1 M 12663 c 384,400 R 233.40 L 6.4796e4 own 1.4960e4 credited 4.9836e4 L_nuc 6.1691e4 K 5895
+f 64 step 6901 run 30 dt 0.2194 box_L 6.7570e4 carried false
+   id 1 M 12659 c 382,400 R 232.38 L 6.7570e4 own 1.5678e4 credited 5.1892e4 L_nuc 6.5004e4 K 5964
+f 65 step 6931 run 30 dt 0.2271 box_L 7.0943e4 carried false
+   id 1 M 12656 c 382,400 R 231.66 L 7.0943e4 own 1.6747e4 credited 5.4196e4 L_nuc 6.8362e4 K 6042
+f 66 step 6961 run 30 dt 0.2348 box_L 7.5288e4 carried false
+   id 1 M 12652 c 382,400 R 229.35 L 7.5288e4 own 1.7689e4 credited 5.7599e4 L_nuc 7.1503e4 K 6148
+f 67 step 6991 run 30 dt 0.2427 box_L 7.8722e4 carried false
+   id 1 M 12648 c 380,400 R 227.83 L 7.8722e4 own 1.8636e4 credited 6.0086e4 L_nuc 7.4260e4 K 6227
+f 68 step 7021 run 30 dt 0.2503 box_L 7.8326e4 carried false
+   id 1 M 12644 c 380,400 R 227.14 L 7.8326e4 own 1.9847e4 credited 5.8479e4 L_nuc 7.6657e4 K 6224
+f 69 step 7051 run 30 dt 0.2574 box_L 8.1483e4 carried false
+   id 1 M 12641 c 380,400 R 226.06 L 8.1483e4 own 2.0610e4 credited 6.0872e4 L_nuc 7.8563e4 K 6293
+   ring star1 24:1311 30:1527 40:1331
+   ring star2 24:75436 30:81916 40:86790
+f 70 step 7081 run 30 dt 0.2642 box_L 8.3962e4 carried false
+   id 1 M 12636 c 378,400 R 224.78 L 8.3962e4 own 2.1591e4 credited 6.2372e4 L_nuc 7.9636e4 K 6349
+f 71 step 7107 run 25 dt 0.2242 box_L 8.5249e4 carried true
+   id 1 M 12633 c 378,400 R 223.62 L 8.5249e4 own 2.2166e4 credited 6.3083e4 L_nuc 7.9832e4 K 6382
+f 72 step 7136 run 30 dt 0.2615 box_L 8.9097e4 carried false
+   id 1 M 12628 c 378,400 R 223.57 L 8.9097e4 own 2.3257e4 credited 6.5839e4 L_nuc 8.1963e4 K 6453
+f 73 step 7166 run 30 dt 0.2714 box_L 8.5263e4 carried false
+   id 1 M 12624 c 376,400 R 222.47 L 8.5263e4 own 2.2650e4 credited 6.2614e4 L_nuc 7.7892e4 K 6390
+f 74 step 7196 run 30 dt 0.2722 box_L 8.5019e4 carried false
+   id 1 M 12620 c 376,400 R 221.45 L 8.5019e4 own 2.2600e4 credited 6.2418e4 L_nuc 7.6017e4 K 6393
+f 75 step 7226 run 30 dt 0.2728 box_L 8.5521e4 carried false
+   id 1 M 12616 c 374,400 R 220.39 L 8.5521e4 own 2.2506e4 credited 6.3015e4 L_nuc 7.3532e4 K 6410
+f 76 step 7256 run 30 dt 0.2735 box_L 8.4140e4 carried false
+   id 1 M 12611 c 374,400 R 219.39 L 8.4140e4 own 2.1853e4 credited 6.2286e4 L_nuc 7.0730e4 K 6391
+f 77 step 7286 run 30 dt 0.2744 box_L 8.2127e4 carried false
+   id 1 M 12607 c 372,400 R 218.39 L 8.2127e4 own 2.1339e4 credited 6.0788e4 L_nuc 6.7939e4 K 6360
+f 78 step 7316 run 30 dt 0.2752 box_L 7.9265e4 carried false
+   id 1 M 12602 c 372,400 R 216.02 L 7.9265e4 own 2.0528e4 credited 5.8737e4 L_nuc 6.5380e4 K 6321
+f 79 step 7346 run 30 dt 0.2760 box_L 7.5674e4 carried false
+   id 1 M 12598 c 370,400 R 214.44 L 7.5674e4 own 2.0027e4 credited 5.5647e4 L_nuc 6.3222e4 K 6260
+   ring star1 24:107 30:825 40:1532
+   ring star2 24:61499 30:66346 40:69304
+f 80 step 7376 run 30 dt 0.2768 box_L 7.2246e4 carried false
+   id 1 M 12593 c 370,400 R 212.89 L 7.2246e4 own 1.9450e4 credited 5.2796e4 L_nuc 6.1602e4 K 6199
+f 81 step 7406 run 30 dt 0.2776 box_L 6.9713e4 carried false
+   id 1 M 12589 c 368,400 R 211.49 L 6.9713e4 own 1.8905e4 credited 5.0808e4 L_nuc 6.0537e4 K 6154
+f 82 step 7436 run 30 dt 0.2784 box_L 6.7571e4 carried false
+   id 1 M 12585 c 368,400 R 210.12 L 6.7571e4 own 1.8335e4 credited 4.9236e4 L_nuc 6.0000e4 K 6116
+f 83 step 7466 run 30 dt 0.2791 box_L 6.6023e4 carried false
+   id 1 M 12580 c 366,400 R 208.89 L 6.6023e4 own 1.8112e4 credited 4.7910e4 L_nuc 5.9990e4 K 6090
+f 84 step 7496 run 30 dt 0.2796 box_L 6.4982e4 carried false
+   id 1 M 12576 c 366,400 R 207.65 L 6.4982e4 own 1.7815e4 credited 4.7167e4 L_nuc 6.0479e4 K 6075
+f 85 step 7526 run 30 dt 0.2802 box_L 6.4678e4 carried false
+   id 1 M 12571 c 364,400 R 206.59 L 6.4678e4 own 1.7734e4 credited 4.6944e4 L_nuc 6.1434e4 K 6075
+f 86 step 7556 run 30 dt 0.2807 box_L 6.4467e4 carried false
+   id 1 M 12567 c 364,400 R 205.46 L 6.4467e4 own 1.7843e4 credited 4.6624e4 L_nuc 6.2825e4 K 6079
+f 87 step 7586 run 30 dt 0.2811 box_L 6.4804e4 carried false
+   id 1 M 12562 c 362,400 R 204.39 L 6.4804e4 own 1.7969e4 credited 4.6835e4 L_nuc 6.4608e4 K 6094
+f 88 step 7616 run 30 dt 0.2814 box_L 6.5689e4 carried false
+   id 1 M 12558 c 360,400 R 201.94 L 6.5689e4 own 1.8331e4 credited 4.7358e4 L_nuc 6.6728e4 K 6134
+f 89 step 7646 run 30 dt 0.2817 box_L 6.7348e4 carried false
+   id 1 M 12553 c 360,400 R 199.18 L 6.7348e4 own 1.8831e4 credited 4.8517e4 L_nuc 6.9058e4 K 6193
+   ring star1 24:79 30:155 40:840
+   ring star2 24:60933 30:67989 40:69224
+f 90 step 7676 run 30 dt 0.2819 box_L 6.9103e4 carried false
+   id 1 M 12549 c 358,400 R 197.56 L 6.9103e4 own 1.9307e4 credited 4.9796e4 L_nuc 7.1478e4 K 6246
+f 91 step 7706 run 30 dt 0.2821 box_L 6.9939e4 carried false
+   id 1 M 12544 c 358,400 R 196.15 L 6.9939e4 own 2.0022e4 credited 4.9918e4 L_nuc 7.3954e4 K 6276
+f 92 step 7736 run 30 dt 0.2821 box_L 7.2745e4 carried false
+   id 1 M 12540 c 356,400 R 194.82 L 7.2745e4 own 2.0779e4 credited 5.1966e4 L_nuc 7.6357e4 K 6349
+f 93 step 7766 run 30 dt 0.2823 box_L 7.4717e4 carried false
+   id 1 M 12535 c 354,400 R 192.62 L 7.4717e4 own 2.1388e4 credited 5.3329e4 L_nuc 7.8402e4 K 6410
+f 94 step 7796 run 30 dt 0.2823 box_L 7.7149e4 carried false
+   id 1 M 12531 c 354,400 R 191.45 L 7.7149e4 own 2.2104e4 credited 5.5045e4 L_nuc 8.0056e4 K 6471
+f 95 step 7826 run 30 dt 0.2826 box_L 7.8920e4 carried false
+   id 1 M 12526 c 352,400 R 190.39 L 7.8920e4 own 2.2771e4 credited 5.6149e4 L_nuc 8.1184e4 K 6517
+f 96 step 7856 run 30 dt 0.2826 box_L 8.0724e4 carried false
+   id 1 M 12522 c 350,400 R 187.71 L 8.0724e4 own 2.3188e4 credited 5.7536e4 L_nuc 8.1700e4 K 6577
+f 97 step 7886 run 30 dt 0.2713 box_L 8.1530e4 carried false
+   id 1 M 12518 c 350,400 R 185.28 L 8.1530e4 own 2.3403e4 credited 5.8127e4 L_nuc 8.1659e4 K 6615
+f 98 step 7916 run 30 dt 0.2525 box_L 8.2042e4 carried false
+   id 1 M 12514 c 348,400 R 183.66 L 8.2042e4 own 2.3648e4 credited 5.8394e4 L_nuc 8.1156e4 K 6640
+f 99 step 7946 run 30 dt 0.2403 box_L 8.2060e4 carried false
+   id 1 M 12510 c 346,400 R 181.24 L 8.2060e4 own 2.3730e4 credited 5.8330e4 L_nuc 8.0287e4 K 6662
+   ring star1 24:75 30:113 40:135
+   ring star2 24:58656 30:74136 40:81131
+f 100 step 7976 run 30 dt 0.2322 box_L 8.1681e4 carried false
+   id 1 M 12506 c 346,400 R 179.97 L 8.1681e4 own 2.3609e4 credited 5.8072e4 L_nuc 7.9229e4 K 6666
+f 101 step 8006 run 30 dt 0.2263 box_L 8.1111e4 carried false
+   id 1 M 12503 c 344,400 R 178.70 L 8.1111e4 own 2.3401e4 credited 5.7710e4 L_nuc 7.7991e4 K 6666
+f 102 step 8036 run 30 dt 0.2214 box_L 7.9965e4 carried false
+   id 1 M 12500 c 344,400 R 177.64 L 7.9965e4 own 2.3107e4 credited 5.6858e4 L_nuc 7.6706e4 K 6653
+f 103 step 8066 run 30 dt 0.2174 box_L 7.9704e4 carried false
+   id 1 M 12496 c 342,400 R 176.50 L 7.9704e4 own 2.2791e4 credited 5.6913e4 L_nuc 7.5408e4 K 6658
+f 104 step 8096 run 30 dt 0.2143 box_L 7.8456e4 carried false
+   id 1 M 12493 c 342,400 R 175.47 L 7.8456e4 own 2.2550e4 credited 5.5906e4 L_nuc 7.4131e4 K 6641
+f 105 step 8126 run 30 dt 0.2113 box_L 7.7608e4 carried false
+   id 1 M 12490 c 340,400 R 173.39 L 7.7608e4 own 2.2173e4 credited 5.5435e4 L_nuc 7.2924e4 K 6643
+f 106 step 8156 run 30 dt 0.2097 box_L 7.6963e4 carried false
+   id 1 M 12487 c 338,400 R 172.10 L 7.6963e4 own 2.1765e4 credited 5.5198e4 L_nuc 7.1814e4 K 6642
+f 107 step 8186 run 30 dt 0.2094 box_L 7.5629e4 carried false
+   id 1 M 12483 c 338,400 R 169.95 L 7.5629e4 own 2.1372e4 credited 5.4256e4 L_nuc 7.0817e4 K 6633
+f 108 step 8216 run 30 dt 0.2096 box_L 7.4173e4 carried false
+   id 1 M 12480 c 336,400 R 167.91 L 7.4173e4 own 2.1125e4 credited 5.3047e4 L_nuc 6.9992e4 K 6621
+f 109 step 8246 run 30 dt 0.2103 box_L 7.3273e4 carried false
+   id 1 M 12477 c 334,400 R 165.59 L 7.3273e4 own 2.0777e4 credited 5.2497e4 L_nuc 6.9346e4 K 6624
+   ring star1 24:57 30:75 40:91
+   ring star2 24:39389 30:59255 40:71300
+f 110 step 8276 run 30 dt 0.2111 box_L 7.2446e4 carried false
+   id 1 M 12474 c 334,400 R 164.33 L 7.2446e4 own 2.0444e4 credited 5.2002e4 L_nuc 6.8874e4 K 6618
+f 111 step 8306 run 30 dt 0.2121 box_L 7.1840e4 carried false
+   id 1 M 12470 c 332,400 R 162.94 L 7.1840e4 own 2.0171e4 credited 5.1669e4 L_nuc 6.8576e4 K 6618
+f 112 step 8336 run 30 dt 0.2130 box_L 7.1527e4 carried false
+   id 1 M 12467 c 332,400 R 161.68 L 7.1527e4 own 1.9832e4 credited 5.1695e4 L_nuc 6.8443e4 K 6624
+f 113 step 8366 run 30 dt 0.2136 box_L 7.1321e4 carried false
+   id 1 M 12464 c 330,400 R 159.51 L 7.1321e4 own 1.9613e4 credited 5.1708e4 L_nuc 6.8469e4 K 6641
+f 114 step 8396 run 30 dt 0.2149 box_L 6.9958e4 carried false
+   id 1 M 12460 c 328,400 R 158.47 L 6.9958e4 own 1.9421e4 credited 5.0537e4 L_nuc 6.8716e4 K 6620
+f 115 step 8426 run 30 dt 0.2158 box_L 6.9510e4 carried false
+   id 1 M 12457 c 326,400 R 156.37 L 6.9510e4 own 1.9281e4 credited 5.0228e4 L_nuc 6.9183e4 K 6632
+f 116 step 8456 run 30 dt 0.2167 box_L 6.9207e4 carried false
+   id 1 M 12453 c 326,400 R 154.28 L 6.9207e4 own 1.9234e4 credited 4.9973e4 L_nuc 6.9821e4 K 6647
+f 117 step 8486 run 30 dt 0.2173 box_L 6.9666e4 carried false
+   id 1 M 12450 c 324,400 R 152.07 L 6.9666e4 own 1.9319e4 credited 5.0347e4 L_nuc 7.0594e4 K 6682
+f 118 step 8516 run 30 dt 0.2180 box_L 7.0298e4 carried false
+   id 1 M 12446 c 322,400 R 149.54 L 7.0298e4 own 1.9287e4 credited 5.1011e4 L_nuc 7.1433e4 K 6725
+f 119 step 8546 run 30 dt 0.2185 box_L 7.0622e4 carried false
+   id 1 M 12443 c 320,400 R 147.10 L 7.0622e4 own 1.9364e4 credited 5.1258e4 L_nuc 7.2349e4 K 6760
+   ring star1 24:9 30:21 40:31
+   ring star2 24:22942 30:46167 40:69529
+## one, two over 3,300 steps
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+f 0 step 5030 run 30 dt 0.3358 box_L 1.8070e3 carried false
+   id 1 M 3124 c 400,400 R 14.35 L 1.8070e3 own 0.0000e0 credited 1.8070e3 L_nuc 1.4781e3 K 4838
+f 1 step 5060 run 30 dt 0.3357 box_L 1.8020e3 carried false
+   id 1 M 3124 c 400,400 R 14.35 L 1.8020e3 own 0.0000e0 credited 1.8020e3 L_nuc 1.4831e3 K 4835
+f 2 step 5090 run 30 dt 0.3357 box_L 1.7804e3 carried false
+   id 1 M 3125 c 400,400 R 14.35 L 1.7804e3 own 0.0000e0 credited 1.7804e3 L_nuc 1.4856e3 K 4820
+f 3 step 5120 run 30 dt 0.3356 box_L 1.7718e3 carried false
+   id 1 M 3125 c 400,400 R 14.35 L 1.7718e3 own 0.0000e0 credited 1.7718e3 L_nuc 1.4862e3 K 4815
+f 4 step 5150 run 30 dt 0.3356 box_L 1.7453e3 carried false
+   id 1 M 3125 c 400,400 R 14.35 L 1.7453e3 own 0.0000e0 credited 1.7453e3 L_nuc 1.4855e3 K 4797
+f 5 step 5180 run 30 dt 0.3357 box_L 1.7151e3 carried false
+   id 1 M 3125 c 400,400 R 14.35 L 1.7151e3 own 0.0000e0 credited 1.7151e3 L_nuc 1.4843e3 K 4776
+f 6 step 5210 run 30 dt 0.3357 box_L 1.6838e3 carried false
+   id 1 M 3125 c 400,400 R 14.35 L 1.6838e3 own 0.0000e0 credited 1.6838e3 L_nuc 1.4834e3 K 4754
+f 7 step 5240 run 30 dt 0.3357 box_L 1.6591e3 carried false
+   id 1 M 3125 c 400,400 R 14.35 L 1.6591e3 own 0.0000e0 credited 1.6591e3 L_nuc 1.4833e3 K 4736
+f 8 step 5270 run 30 dt 0.3356 box_L 1.6276e3 carried false
+   id 1 M 3125 c 400,400 R 14.35 L 1.6276e3 own 0.0000e0 credited 1.6276e3 L_nuc 1.4846e3 K 4714
+f 9 step 5300 run 30 dt 0.3356 box_L 1.6204e3 carried false
+   id 1 M 3125 c 400,400 R 14.35 L 1.6204e3 own 0.0000e0 credited 1.6204e3 L_nuc 1.4871e3 K 4708
+f 10 step 5330 run 30 dt 0.3355 box_L 1.6186e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6186e3 own 0.0000e0 credited 1.6186e3 L_nuc 1.4908e3 K 4707
+f 11 step 5360 run 30 dt 0.3354 box_L 1.5249e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.5249e3 own 0.0000e0 credited 1.5249e3 L_nuc 1.4948e3 K 4638
+f 12 step 5390 run 30 dt 0.3354 box_L 1.5410e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.5410e3 own 0.0000e0 credited 1.5410e3 L_nuc 1.4978e3 K 4650
+f 13 step 5420 run 30 dt 0.3354 box_L 1.5677e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.5677e3 own 0.0000e0 credited 1.5677e3 L_nuc 1.4992e3 K 4670
+f 14 step 5450 run 30 dt 0.3354 box_L 1.5966e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.5966e3 own 0.0000e0 credited 1.5966e3 L_nuc 1.4990e3 K 4691
+f 15 step 5480 run 30 dt 0.3354 box_L 1.6045e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6045e3 own 0.0000e0 credited 1.6045e3 L_nuc 1.4986e3 K 4697
+f 16 step 5510 run 30 dt 0.3354 box_L 1.6155e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6155e3 own 0.0000e0 credited 1.6155e3 L_nuc 1.4981e3 K 4705
+f 17 step 5540 run 30 dt 0.3354 box_L 1.6269e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6269e3 own 0.0000e0 credited 1.6269e3 L_nuc 1.4954e3 K 4713
+f 18 step 5570 run 30 dt 0.3355 box_L 1.6365e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6365e3 own 0.0000e0 credited 1.6365e3 L_nuc 1.4902e3 K 4720
+f 19 step 5600 run 30 dt 0.3356 box_L 1.6494e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6494e3 own 0.0000e0 credited 1.6494e3 L_nuc 1.4848e3 K 4729
+f 20 step 5630 run 30 dt 0.3356 box_L 1.6691e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6691e3 own 0.0000e0 credited 1.6691e3 L_nuc 1.4821e3 K 4744
+f 21 step 5660 run 30 dt 0.3356 box_L 1.6759e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6759e3 own 0.0000e0 credited 1.6759e3 L_nuc 1.4835e3 K 4748
+f 22 step 5690 run 30 dt 0.3355 box_L 1.6915e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6915e3 own 0.0000e0 credited 1.6915e3 L_nuc 1.4888e3 K 4759
+f 23 step 5720 run 30 dt 0.3354 box_L 1.6939e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6939e3 own 0.0000e0 credited 1.6939e3 L_nuc 1.4962e3 K 4761
+f 24 step 5750 run 30 dt 0.3352 box_L 1.6973e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6973e3 own 0.0000e0 credited 1.6973e3 L_nuc 1.5040e3 K 4764
+f 25 step 5780 run 30 dt 0.3351 box_L 1.7012e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.7012e3 own 0.0000e0 credited 1.7012e3 L_nuc 1.5106e3 K 4766
+f 26 step 5810 run 30 dt 0.3351 box_L 1.7194e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.7194e3 own 0.0000e0 credited 1.7194e3 L_nuc 1.5154e3 K 4779
+f 27 step 5840 run 30 dt 0.3350 box_L 1.7446e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.7446e3 own 0.0000e0 credited 1.7446e3 L_nuc 1.5185e3 K 4796
+f 28 step 5870 run 30 dt 0.3350 box_L 1.7433e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.7433e3 own 0.0000e0 credited 1.7433e3 L_nuc 1.5204e3 K 4796
+f 29 step 5900 run 30 dt 0.3350 box_L 1.7318e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.7318e3 own 0.0000e0 credited 1.7318e3 L_nuc 1.5215e3 K 4788
+f 30 step 5930 run 30 dt 0.3350 box_L 1.7221e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.7221e3 own 0.0000e0 credited 1.7221e3 L_nuc 1.5224e3 K 4781
+f 31 step 5960 run 30 dt 0.3350 box_L 1.7049e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.7049e3 own 0.0000e0 credited 1.7049e3 L_nuc 1.5232e3 K 4769
+f 32 step 5990 run 30 dt 0.3349 box_L 1.6992e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6992e3 own 0.0000e0 credited 1.6992e3 L_nuc 1.5240e3 K 4765
+f 33 step 6020 run 30 dt 0.3349 box_L 1.6698e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6698e3 own 0.0000e0 credited 1.6698e3 L_nuc 1.5252e3 K 4744
+f 34 step 6050 run 30 dt 0.3349 box_L 1.6428e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6428e3 own 0.0000e0 credited 1.6428e3 L_nuc 1.5267e3 K 4725
+f 35 step 6080 run 30 dt 0.3349 box_L 1.6227e3 carried false
+   id 1 M 3126 c 400,400 R 14.34 L 1.6227e3 own 0.0000e0 credited 1.6227e3 L_nuc 1.5287e3 K 4711
+f 36 step 6110 run 30 dt 0.3348 box_L 1.5925e3 carried false
+   id 1 M 3126 c 400,400 R 14.34 L 1.5925e3 own 0.0000e0 credited 1.5925e3 L_nuc 1.5312e3 K 4689
+f 37 step 6140 run 30 dt 0.3348 box_L 1.5946e3 carried false
+   id 1 M 3126 c 400,400 R 14.33 L 1.5946e3 own 0.0000e0 credited 1.5946e3 L_nuc 1.5338e3 K 4691
+f 38 step 6170 run 30 dt 0.3348 box_L 1.5796e3 carried false
+   id 1 M 3126 c 400,400 R 14.33 L 1.5796e3 own 0.0000e0 credited 1.5796e3 L_nuc 1.5366e3 K 4680
+f 39 step 6200 run 30 dt 0.3347 box_L 1.5775e3 carried false
+   id 1 M 3126 c 400,400 R 14.33 L 1.5775e3 own 0.0000e0 credited 1.5775e3 L_nuc 1.5389e3 K 4678
+f 40 step 6230 run 30 dt 0.3347 box_L 1.5320e3 carried false
+   id 1 M 3126 c 400,400 R 14.33 L 1.5320e3 own 0.0000e0 credited 1.5320e3 L_nuc 1.5404e3 K 4644
+f 41 step 6260 run 30 dt 0.3347 box_L 1.5024e3 carried false
+   id 1 M 3126 c 400,400 R 14.33 L 1.5024e3 own 0.0000e0 credited 1.5024e3 L_nuc 1.5404e3 K 4621
+f 42 step 6290 run 30 dt 0.3347 box_L 1.5458e3 carried false
+   id 1 M 3126 c 400,400 R 14.33 L 1.5458e3 own 0.0000e0 credited 1.5458e3 L_nuc 1.5385e3 K 4654
+f 43 step 6320 run 30 dt 0.3348 box_L 1.5580e3 carried false
+   id 1 M 3126 c 400,400 R 14.34 L 1.5580e3 own 0.0000e0 credited 1.5580e3 L_nuc 1.5350e3 K 4663
+f 44 step 6350 run 30 dt 0.3348 box_L 1.5820e3 carried false
+   id 1 M 3126 c 400,400 R 14.34 L 1.5820e3 own 0.0000e0 credited 1.5820e3 L_nuc 1.5316e3 K 4681
+f 45 step 6380 run 30 dt 0.3349 box_L 1.5893e3 carried false
+   id 1 M 3126 c 400,400 R 14.34 L 1.5893e3 own 0.0000e0 credited 1.5893e3 L_nuc 1.5296e3 K 4686
+f 46 step 6410 run 30 dt 0.3349 box_L 1.5968e3 carried false
+   id 1 M 3126 c 400,400 R 14.34 L 1.5968e3 own 0.0000e0 credited 1.5968e3 L_nuc 1.5280e3 K 4692
+f 47 step 6440 run 30 dt 0.3349 box_L 1.6104e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6104e3 own 0.0000e0 credited 1.6104e3 L_nuc 1.5255e3 K 4702
+f 48 step 6470 run 30 dt 0.3350 box_L 1.6250e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6250e3 own 0.0000e0 credited 1.6250e3 L_nuc 1.5229e3 K 4712
+f 49 step 6500 run 30 dt 0.3350 box_L 1.6429e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6429e3 own 0.0000e0 credited 1.6429e3 L_nuc 1.5221e3 K 4725
+f 50 step 6530 run 30 dt 0.3349 box_L 1.6545e3 carried false
+   id 1 M 3125 c 400,400 R 14.34 L 1.6545e3 own 0.0000e0 credited 1.6545e3 L_nuc 1.5242e3 K 4734
+f 51 step 6560 run 30 dt 0.3349 box_L 1.6725e3 carried false
+   id 1 M 3125 c 400,400 R 14.33 L 1.6725e3 own 0.0000e0 credited 1.6725e3 L_nuc 1.5292e3 K 4747
+f 52 step 6590 run 30 dt 0.3348 box_L 1.6861e3 carried false
+   id 1 M 3125 c 400,400 R 14.33 L 1.6861e3 own 0.0000e0 credited 1.6861e3 L_nuc 1.5359e3 K 4757
+f 53 step 6620 run 30 dt 0.3347 box_L 1.6806e3 carried false
+   id 1 M 3125 c 400,400 R 14.32 L 1.6806e3 own 0.0000e0 credited 1.6806e3 L_nuc 1.5428e3 K 4753
+f 54 step 6650 run 30 dt 0.3346 box_L 1.6839e3 carried false
+   id 1 M 3125 c 400,400 R 14.32 L 1.6839e3 own 0.0000e0 credited 1.6839e3 L_nuc 1.5488e3 K 4756
+f 55 step 6680 run 30 dt 0.3345 box_L 1.6895e3 carried false
+   id 1 M 3125 c 400,400 R 14.31 L 1.6895e3 own 0.0000e0 credited 1.6895e3 L_nuc 1.5531e3 K 4760
+f 56 step 6710 run 30 dt 0.3345 box_L 1.7001e3 carried false
+   id 1 M 3125 c 400,400 R 14.31 L 1.7001e3 own 0.0000e0 credited 1.7001e3 L_nuc 1.5556e3 K 4768
+f 57 step 6740 run 30 dt 0.3345 box_L 1.6992e3 carried false
+   id 1 M 3125 c 400,400 R 14.31 L 1.6992e3 own 0.0000e0 credited 1.6992e3 L_nuc 1.5562e3 K 4767
+f 58 step 6770 run 30 dt 0.3345 box_L 1.6823e3 carried false
+   id 1 M 3125 c 400,400 R 14.31 L 1.6823e3 own 0.0000e0 credited 1.6823e3 L_nuc 1.5555e3 K 4755
+f 59 step 6800 run 30 dt 0.3345 box_L 1.6814e3 carried false
+   id 1 M 3126 c 400,400 R 14.31 L 1.6814e3 own 0.0000e0 credited 1.6814e3 L_nuc 1.5542e3 K 4755
+f 60 step 6830 run 30 dt 0.3346 box_L 1.6754e3 carried false
+   id 1 M 3126 c 400,400 R 14.31 L 1.6754e3 own 0.0000e0 credited 1.6754e3 L_nuc 1.5529e3 K 4750
+f 61 step 6860 run 30 dt 0.3346 box_L 1.6585e3 carried false
+   id 1 M 3126 c 400,400 R 14.31 L 1.6585e3 own 0.0000e0 credited 1.6585e3 L_nuc 1.5523e3 K 4738
+f 62 step 6890 run 30 dt 0.3346 box_L 1.6427e3 carried false
+   id 1 M 3126 c 400,400 R 14.31 L 1.6427e3 own 0.0000e0 credited 1.6427e3 L_nuc 1.5528e3 K 4727
+f 63 step 6920 run 30 dt 0.3346 box_L 1.6293e3 carried false
+   id 1 M 3126 c 400,400 R 14.31 L 1.6293e3 own 0.0000e0 credited 1.6293e3 L_nuc 1.5542e3 K 4718
+f 64 step 6950 run 30 dt 0.3345 box_L 1.6051e3 carried false
+   id 1 M 3126 c 400,400 R 14.31 L 1.6051e3 own 0.0000e0 credited 1.6051e3 L_nuc 1.5564e3 K 4700
+f 65 step 6980 run 30 dt 0.3345 box_L 1.5930e3 carried false
+   id 1 M 3126 c 400,400 R 14.31 L 1.5930e3 own 0.0000e0 credited 1.5930e3 L_nuc 1.5593e3 K 4691
+f 66 step 7010 run 30 dt 0.3345 box_L 1.5824e3 carried false
+   id 1 M 3126 c 400,400 R 14.31 L 1.5824e3 own 0.0000e0 credited 1.5824e3 L_nuc 1.5625e3 K 4684
+f 67 step 7040 run 30 dt 0.3344 box_L 1.5831e3 carried false
+   id 1 M 3126 c 400,400 R 14.30 L 1.5831e3 own 0.0000e0 credited 1.5831e3 L_nuc 1.5656e3 K 4684
+f 68 step 7070 run 30 dt 0.3344 box_L 1.5773e3 carried false
+   id 1 M 3126 c 400,400 R 14.30 L 1.5773e3 own 0.0000e0 credited 1.5773e3 L_nuc 1.5681e3 K 4680
+f 69 step 7100 run 30 dt 0.3344 box_L 1.5718e3 carried false
+   id 1 M 3126 c 400,400 R 14.30 L 1.5718e3 own 0.0000e0 credited 1.5718e3 L_nuc 1.5697e3 K 4676
+f 70 step 7130 run 30 dt 0.3344 box_L 1.5700e3 carried false
+   id 1 M 3126 c 400,400 R 14.31 L 1.5700e3 own 0.0000e0 credited 1.5700e3 L_nuc 1.5699e3 K 4675
+f 71 step 7160 run 30 dt 0.3344 box_L 1.5065e3 carried false
+   id 1 M 3126 c 400,400 R 14.31 L 1.5065e3 own 0.0000e0 credited 1.5065e3 L_nuc 1.5685e3 K 4626
+f 72 step 7190 run 30 dt 0.3344 box_L 1.5414e3 carried false
+   id 1 M 3126 c 400,400 R 14.31 L 1.5414e3 own 0.0000e0 credited 1.5414e3 L_nuc 1.5654e3 K 4653
+f 73 step 7220 run 30 dt 0.3345 box_L 1.5488e3 carried false
+   id 1 M 3126 c 400,400 R 14.31 L 1.5488e3 own 0.0000e0 credited 1.5488e3 L_nuc 1.5612e3 K 4658
+f 74 step 7250 run 30 dt 0.3346 box_L 1.5695e3 carried false
+   id 1 M 3126 c 400,400 R 14.31 L 1.5695e3 own 0.0000e0 credited 1.5695e3 L_nuc 1.5575e3 K 4674
+f 75 step 7280 run 30 dt 0.3346 box_L 1.5705e3 carried false
+   id 1 M 3126 c 400,400 R 14.32 L 1.5705e3 own 0.0000e0 credited 1.5705e3 L_nuc 1.5563e3 K 4674
+f 76 step 7310 run 30 dt 0.3346 box_L 1.5844e3 carried false
+   id 1 M 3126 c 400,400 R 14.32 L 1.5844e3 own 0.0000e0 credited 1.5844e3 L_nuc 1.5573e3 K 4684
+f 77 step 7340 run 30 dt 0.3346 box_L 1.6043e3 carried false
+   id 1 M 3126 c 400,400 R 14.32 L 1.6043e3 own 0.0000e0 credited 1.6043e3 L_nuc 1.5577e3 K 4699
+f 78 step 7370 run 30 dt 0.3346 box_L 1.6125e3 carried false
+   id 1 M 3126 c 400,400 R 14.32 L 1.6125e3 own 0.0000e0 credited 1.6125e3 L_nuc 1.5564e3 K 4705
+f 79 step 7400 run 30 dt 0.3346 box_L 1.6118e3 carried false
+   id 1 M 3126 c 400,400 R 14.32 L 1.6118e3 own 0.0000e0 credited 1.6118e3 L_nuc 1.5548e3 K 4705
+f 80 step 7430 run 30 dt 0.3346 box_L 1.6495e3 carried false
+   id 1 M 3126 c 400,400 R 14.31 L 1.6495e3 own 0.0000e0 credited 1.6495e3 L_nuc 1.5550e3 K 4732
+f 81 step 7446 run 15 dt 0.1673 box_L 1.6465e3 carried true
+   id 1 M 3126 c 400,400 R 14.31 L 1.6465e3 own 0.0000e0 credited 1.6465e3 L_nuc 1.5567e3 K 4730
+f 82 step 7475 run 30 dt 0.3234 box_L 1.7092e3 carried false
+   id 1 M 3126 c 400,400 R 14.31 L 1.7092e3 own 0.0000e0 credited 1.7092e3 L_nuc 1.6135e3 K 4775
+f 83 step 7505 run 30 dt 0.3345 box_L 1.6717e3 carried false
+   id 1 M 3126 c 400,400 R 14.31 L 1.6717e3 own 0.0000e0 credited 1.6717e3 L_nuc 1.5648e3 K 4749
+f 84 step 7535 run 30 dt 0.3344 box_L 1.6611e3 carried false
+   id 1 M 3126 c 400,400 R 14.30 L 1.6611e3 own 0.0000e0 credited 1.6611e3 L_nuc 1.5700e3 K 4741
+f 85 step 7565 run 30 dt 0.3344 box_L 1.6623e3 carried false
+   id 1 M 3126 c 400,400 R 14.30 L 1.6623e3 own 0.0000e0 credited 1.6623e3 L_nuc 1.5743e3 K 4742
+f 86 step 7595 run 30 dt 0.3343 box_L 1.6683e3 carried false
+   id 1 M 3126 c 400,400 R 14.30 L 1.6683e3 own 0.0000e0 credited 1.6683e3 L_nuc 1.5774e3 K 4747
+f 87 step 7625 run 30 dt 0.3343 box_L 1.6625e3 carried false
+   id 1 M 3126 c 400,400 R 14.30 L 1.6625e3 own 0.0000e0 credited 1.6625e3 L_nuc 1.5787e3 K 4743
+f 88 step 7655 run 30 dt 0.3343 box_L 1.6785e3 carried false
+   id 1 M 3126 c 400,400 R 14.30 L 1.6785e3 own 0.0000e0 credited 1.6785e3 L_nuc 1.5786e3 K 4754
+f 89 step 7685 run 30 dt 0.3343 box_L 1.6761e3 carried false
+   id 1 M 3126 c 400,400 R 14.30 L 1.6761e3 own 0.0000e0 credited 1.6761e3 L_nuc 1.5776e3 K 4752
+f 90 step 7715 run 30 dt 0.3344 box_L 1.6646e3 carried false
+   id 1 M 3126 c 400,400 R 14.30 L 1.6646e3 own 0.0000e0 credited 1.6646e3 L_nuc 1.5760e3 K 4744
+f 91 step 7745 run 30 dt 0.3344 box_L 1.6536e3 carried false
+   id 1 M 3126 c 400,400 R 14.30 L 1.6536e3 own 0.0000e0 credited 1.6536e3 L_nuc 1.5748e3 K 4736
+f 92 step 7775 run 30 dt 0.3344 box_L 1.6537e3 carried false
+   id 1 M 3126 c 400,400 R 14.30 L 1.6537e3 own 0.0000e0 credited 1.6537e3 L_nuc 1.5744e3 K 4736
+f 93 step 7805 run 30 dt 0.3344 box_L 1.6483e3 carried false
+   id 1 M 3126 c 400,400 R 14.30 L 1.6483e3 own 0.0000e0 credited 1.6483e3 L_nuc 1.5751e3 K 4732
+f 94 step 7835 run 30 dt 0.3344 box_L 1.6311e3 carried false
+   id 1 M 3126 c 400,400 R 14.30 L 1.6311e3 own 0.0000e0 credited 1.6311e3 L_nuc 1.5770e3 K 4720
+f 95 step 7865 run 30 dt 0.3343 box_L 1.6174e3 carried false
+   id 1 M 3126 c 400,400 R 14.30 L 1.6174e3 own 0.0000e0 credited 1.6174e3 L_nuc 1.5796e3 K 4710
+f 96 step 7895 run 30 dt 0.3343 box_L 1.6083e3 carried false
+   id 1 M 3126 c 400,400 R 14.29 L 1.6083e3 own 0.0000e0 credited 1.6083e3 L_nuc 1.5827e3 K 4704
+f 97 step 7925 run 30 dt 0.3343 box_L 1.5981e3 carried false
+   id 1 M 3126 c 400,400 R 14.29 L 1.5981e3 own 0.0000e0 credited 1.5981e3 L_nuc 1.5857e3 K 4696
+f 98 step 7955 run 30 dt 0.3342 box_L 1.5910e3 carried false
+   id 1 M 3126 c 400,400 R 14.29 L 1.5910e3 own 0.0000e0 credited 1.5910e3 L_nuc 1.5883e3 K 4691
+f 99 step 7985 run 30 dt 0.3342 box_L 1.5689e3 carried false
+   id 1 M 3126 c 400,400 R 14.29 L 1.5689e3 own 0.0000e0 credited 1.5689e3 L_nuc 1.5901e3 K 4675
+f 100 step 8015 run 30 dt 0.3342 box_L 1.5861e3 carried false
+   id 1 M 3126 c 400,400 R 14.29 L 1.5861e3 own 0.0000e0 credited 1.5861e3 L_nuc 1.5912e3 K 4688
+f 101 step 8045 run 30 dt 0.3342 box_L 1.5773e3 carried false
+   id 1 M 3126 c 400,400 R 14.29 L 1.5773e3 own 0.0000e0 credited 1.5773e3 L_nuc 1.5916e3 K 4681
+f 102 step 8075 run 30 dt 0.3342 box_L 1.5324e3 carried false
+   id 1 M 3126 c 400,400 R 14.29 L 1.5324e3 own 0.0000e0 credited 1.5324e3 L_nuc 1.5909e3 K 4647
+f 103 step 8101 run 25 dt 0.2786 box_L 1.5459e3 carried true
+   id 1 M 3126 c 400,400 R 14.30 L 1.5459e3 own 0.0000e0 credited 1.5459e3 L_nuc 1.5891e3 K 4657
+f 104 step 8130 run 30 dt 0.3232 box_L 1.5658e3 carried false
+   id 1 M 3126 c 400,400 R 14.30 L 1.5658e3 own 0.0000e0 credited 1.5658e3 L_nuc 1.6409e3 K 4672
+f 105 step 8160 run 30 dt 0.3344 box_L 1.5315e3 carried false
+   id 1 M 3126 c 400,400 R 14.30 L 1.5315e3 own 0.0000e0 credited 1.5315e3 L_nuc 1.5826e3 K 4646
+f 106 step 8190 run 30 dt 0.3344 box_L 1.5705e3 carried false
+   id 1 M 3126 c 400,400 R 14.30 L 1.5705e3 own 0.0000e0 credited 1.5705e3 L_nuc 1.5796e3 K 4675
+f 107 step 8220 run 30 dt 0.3344 box_L 1.5697e3 carried false
+   id 1 M 3126 c 400,400 R 14.31 L 1.5697e3 own 0.0000e0 credited 1.5697e3 L_nuc 1.5784e3 K 4674
+f 108 step 8250 run 30 dt 0.3344 box_L 1.5776e3 carried false
+   id 1 M 3126 c 400,400 R 14.31 L 1.5776e3 own 0.0000e0 credited 1.5776e3 L_nuc 1.5787e3 K 4680
+f 109 step 8280 run 30 dt 0.3344 box_L 1.5948e3 carried false
+   id 1 M 3126 c 400,400 R 14.31 L 1.5948e3 own 0.0000e0 credited 1.5948e3 L_nuc 1.5789e3 K 4693
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+f 0 step 5030 run 30 dt 0.3357 box_L 1.9667e3 carried false
+   id 1 M 3137 c 170,400 R 34.06 L 8.7549e2 own 0.0000e0 credited 8.7549e2 L_nuc -0.0000e0 K 3252
+   id 2 M 3124 c 400,400 R 14.35 L 1.0913e3 own 0.0000e0 credited 1.0913e3 L_nuc 1.4777e3 K 4265
+f 1 step 5060 run 30 dt 0.3354 box_L 1.7072e3 carried false
+   id 1 M 3137 c 170,400 R 33.61 L 7.5681e2 own 0.0000e0 credited 7.5681e2 L_nuc -0.0000e0 K 3146
+   id 2 M 3124 c 400,400 R 14.35 L 9.5042e2 own 0.0000e0 credited 9.5042e2 L_nuc 1.4824e3 K 4120
+f 2 step 5090 run 30 dt 0.3352 box_L 1.6341e3 carried false
+   id 1 M 3137 c 170,400 R 33.13 L 7.2721e2 own 0.0000e0 credited 7.2721e2 L_nuc -0.0000e0 K 3126
+   id 2 M 3125 c 400,400 R 14.35 L 9.0689e2 own 0.0000e0 credited 9.0689e2 L_nuc 1.4849e3 K 4072
+f 3 step 5120 run 30 dt 0.3351 box_L 1.5454e3 carried false
+   id 1 M 3137 c 170,400 R 32.69 L 6.9310e2 own 0.0000e0 credited 6.9310e2 L_nuc -0.0000e0 K 3099
+   id 2 M 3125 c 400,400 R 14.35 L 8.5225e2 own 0.0000e0 credited 8.5225e2 L_nuc 1.4862e3 K 4010
+f 4 step 5150 run 30 dt 0.3349 box_L 1.4931e3 carried false
+   id 1 M 3137 c 170,400 R 31.91 L 6.7425e2 own 0.0000e0 credited 6.7425e2 L_nuc -0.0000e0 K 3097
+   id 2 M 3125 c 400,400 R 14.34 L 8.1882e2 own 0.0000e0 credited 8.1882e2 L_nuc 1.4867e3 K 3970
+f 5 step 5180 run 30 dt 0.3349 box_L 1.5048e3 carried false
+   id 1 M 3137 c 170,400 R 30.94 L 6.8288e2 own 0.0000e0 credited 6.8288e2 L_nuc -0.0000e0 K 3130
+   id 2 M 3125 c 400,400 R 14.34 L 8.2195e2 own 0.0000e0 credited 8.2195e2 L_nuc 1.4856e3 K 3974
+f 6 step 5210 run 30 dt 0.3348 box_L 1.5415e3 carried false
+   id 1 M 3136 c 170,400 R 29.75 L 7.0216e2 own 0.0000e0 credited 7.0216e2 L_nuc -0.0000e0 K 3183
+   id 2 M 3125 c 400,400 R 14.34 L 8.3934e2 own 0.0000e0 credited 8.3934e2 L_nuc 1.4820e3 K 3995
+f 7 step 5240 run 30 dt 0.3348 box_L 1.5118e3 carried false
+   id 1 M 3136 c 170,400 R 28.31 L 6.9176e2 own 0.0000e0 credited 6.9176e2 L_nuc -0.0000e0 K 3211
+   id 2 M 3125 c 400,400 R 14.34 L 8.2006e2 own 0.0000e0 credited 8.2006e2 L_nuc 1.4782e3 K 3972
+f 8 step 5270 run 30 dt 0.3346 box_L 1.4621e3 carried false
+   id 1 M 3136 c 170,400 R 26.70 L 6.6793e2 own 0.0000e0 credited 6.6793e2 L_nuc -0.0000e0 K 3230
+   id 2 M 3125 c 400,400 R 14.34 L 7.9417e2 own 0.0000e0 credited 7.9417e2 L_nuc 1.4749e3 K 3940
+f 9 step 5300 run 30 dt 0.3337 box_L 1.4592e3 carried false
+   id 1 M 3135 c 170,400 R 24.37 L 6.6940e2 own 0.0000e0 credited 6.6940e2 L_nuc 3.8066e2 K 3307
+   id 2 M 3125 c 400,400 R 14.34 L 7.8976e2 own 0.0000e0 credited 7.8976e2 L_nuc 1.4780e3 K 3935
+f 10 step 5330 run 30 dt 0.3146 box_L 1.4223e3 carried false
+   id 1 M 3135 c 170,400 R 21.79 L 6.4437e2 own 0.0000e0 credited 6.4437e2 L_nuc 4.2663e3 K 3368
+   id 2 M 3125 c 400,400 R 14.33 L 7.7796e2 own 0.0000e0 credited 7.7796e2 L_nuc 1.4882e3 K 3920
+f 11 step 5360 run 30 dt 0.2955 box_L 1.3108e3 carried false
+   id 1 M 3135 c 170,400 R 19.01 L 5.9316e2 own 0.0000e0 credited 5.9316e2 L_nuc 1.3623e4 K 3414
+   id 2 M 3125 c 400,400 R 14.33 L 7.1763e2 own 0.0000e0 credited 7.1763e2 L_nuc 1.4929e3 K 3842
+f 12 step 5376 run 15 dt 0.1435 box_L 1.3712e3 carried true
+   id 1 M 3135 c 172,400 R 17.45 L 6.1235e2 own 0.0000e0 credited 6.1235e2 L_nuc 2.2132e4 K 3515
+   id 2 M 3125 c 400,400 R 14.33 L 7.5885e2 own 0.0000e0 credited 7.5885e2 L_nuc 1.4965e3 K 3896
+f 13 step 5382 run 6 dt 0.0571 box_L 1.4347e3 carried true
+   id 1 M 3134 c 172,400 R 17.16 L 6.4537e2 own 0.0000e0 credited 6.4537e2 L_nuc 2.5054e4 K 3577
+   id 2 M 3125 c 400,400 R 14.33 L 7.8931e2 own 0.0000e0 credited 7.8931e2 L_nuc 1.4969e3 K 3935
+f 14 step 5390 run 8 dt 0.0760 box_L 1.5722e3 carried true
+   id 1 M 3134 c 172,400 R 15.70 L 7.1338e2 own 0.0000e0 credited 7.1338e2 L_nuc 2.5982e4 K 3750
+   id 2 M 3125 c 400,400 R 14.33 L 8.5886e2 own 0.0000e0 credited 8.5886e2 L_nuc 1.4972e3 K 4019
+f 15 step 5419 run 30 dt 0.2781 box_L 9.4416e4 carried false
+   id 1 M 3134 c 172,400 R 13.71 L 4.8844e4 own 0.0000e0 credited 4.8844e4 L_nuc 2.4119e4 K 11158
+   id 2 M 3125 c 400,400 R 14.32 L 4.5571e4 own 0.0000e0 credited 4.5571e4 L_nuc 1.5452e3 K 10847
+f 16 step 5449 run 30 dt 0.3028 box_L 6.9284e4 carried false
+   id 1 M 3134 c 172,400 R 14.19 L 3.6190e4 own 0.0000e0 credited 3.6190e4 L_nuc 1.2066e4 K 10264
+   id 2 M 3125 c 400,400 R 14.31 L 3.3095e4 own 0.0000e0 credited 3.3095e4 L_nuc 1.4932e3 K 10015
+f 17 step 5479 run 30 dt 0.3276 box_L 4.1545e4 carried false
+   id 1 M 3133 c 172,400 R 16.15 L 2.1581e4 own 0.0000e0 credited 2.1581e4 L_nuc 3.7332e3 K 8732
+   id 2 M 3125 c 400,400 R 14.31 L 1.9963e4 own 0.0000e0 credited 1.9963e4 L_nuc 1.4874e3 K 8827
+f 18 step 5509 run 30 dt 0.3326 box_L 2.2757e4 carried false
+   id 1 M 3133 c 172,400 R 18.07 L 1.1643e4 own 0.0000e0 credited 1.1643e4 L_nuc 7.5433e2 K 7277
+   id 2 M 3125 c 400,400 R 14.31 L 1.1114e4 own 0.0000e0 credited 1.1114e4 L_nuc 1.4948e3 K 7625
+f 19 step 5539 run 30 dt 0.3320 box_L 1.1538e4 carried false
+   id 1 M 3132 c 172,400 R 19.56 L 5.8029e3 own 0.0000e0 credited 5.8029e3 L_nuc 3.7795e1 K 5994
+   id 2 M 3125 c 398,400 R 14.53 L 5.7346e3 own 0.0000e0 credited 5.7346e3 L_nuc 1.5134e3 K 6437
+f 20 step 5569 run 30 dt 0.3317 box_L 6.4727e3 carried false
+   id 1 M 3132 c 172,400 R 21.44 L 3.1586e3 own 0.0000e0 credited 3.1586e3 L_nuc -0.0000e0 K 5032
+   id 2 M 3125 c 398,400 R 14.53 L 3.3141e3 own 0.0000e0 credited 3.3141e3 L_nuc 1.5228e3 K 5612
+f 21 step 5599 run 30 dt 0.3323 box_L 4.1580e3 carried false
+   id 1 M 3131 c 172,400 R 22.51 L 1.9860e3 own 0.0000e0 credited 1.9860e3 L_nuc -0.0000e0 K 4427
+   id 2 M 3125 c 398,400 R 14.53 L 2.1720e3 own 0.0000e0 credited 2.1720e3 L_nuc 1.4874e3 K 5050
+f 22 step 5629 run 30 dt 0.3328 box_L 3.0548e3 carried false
+   id 1 M 3130 c 172,400 R 23.30 L 1.4289e3 own 0.0000e0 credited 1.4289e3 L_nuc -0.0000e0 K 4042
+   id 2 M 3125 c 398,400 R 14.53 L 1.6258e3 own 0.0000e0 credited 1.6258e3 L_nuc 1.4297e3 K 4697
+f 23 step 5659 run 30 dt 0.3331 box_L 2.5167e3 carried false
+   id 1 M 3130 c 172,400 R 24.64 L 1.1562e3 own 0.0000e0 credited 1.1562e3 L_nuc -0.0000e0 K 3780
+   id 2 M 3125 c 398,400 R 14.53 L 1.3605e3 own 0.0000e0 credited 1.3605e3 L_nuc 1.3992e3 K 4493
+f 24 step 5689 run 30 dt 0.3330 box_L 2.2284e3 carried false
+   id 1 M 3129 c 172,400 R 25.36 L 1.0180e3 own 0.0000e0 credited 1.0180e3 L_nuc -0.0000e0 K 3635
+   id 2 M 3125 c 398,400 R 14.53 L 1.2103e3 own 0.0000e0 credited 1.2103e3 L_nuc 1.3825e3 K 4363
+f 25 step 5719 run 30 dt 0.3324 box_L 2.0299e3 carried false
+   id 1 M 3129 c 172,400 R 25.43 L 9.2466e2 own 0.0000e0 credited 9.2466e2 L_nuc -0.0000e0 K 3547
+   id 2 M 3125 c 398,400 R 14.53 L 1.1053e3 own 0.0000e0 credited 1.1053e3 L_nuc 1.3892e3 K 4266
+f 26 step 5749 run 30 dt 0.3317 box_L 1.8770e3 carried false
+   id 1 M 3128 c 172,400 R 25.36 L 8.4841e2 own 0.0000e0 credited 8.4841e2 L_nuc -0.0000e0 K 3473
+   id 2 M 3124 c 398,400 R 14.52 L 1.0286e3 own 0.0000e0 credited 1.0286e3 L_nuc 1.4299e3 K 4190
+f 27 step 5779 run 30 dt 0.3311 box_L 1.7706e3 carried false
+   id 1 M 3128 c 172,400 R 24.65 L 7.9873e2 own 0.0000e0 credited 7.9873e2 L_nuc -0.0000e0 K 3446
+   id 2 M 3124 c 398,400 R 14.51 L 9.7192e2 own 0.0000e0 credited 9.7192e2 L_nuc 1.4694e3 K 4132
+f 28 step 5809 run 30 dt 0.3307 box_L 1.7129e3 carried false
+   id 1 M 3127 c 172,400 R 23.31 L 7.7341e2 own 0.0000e0 credited 7.7341e2 L_nuc 1.0403e1 K 3466
+   id 2 M 3124 c 398,400 R 14.51 L 9.3946e2 own 0.0000e0 credited 9.3946e2 L_nuc 1.4971e3 K 4097
+f 29 step 5839 run 30 dt 0.3301 box_L 1.7039e3 carried false
+   id 1 M 3126 c 174,400 R 22.46 L 7.6342e2 own 0.0000e0 credited 7.6342e2 L_nuc 2.0205e2 K 3487
+   id 2 M 3124 c 398,400 R 14.51 L 9.4050e2 own 0.0000e0 credited 9.4050e2 L_nuc 1.5364e3 K 4098
+f 30 step 5869 run 30 dt 0.3297 box_L 1.7314e3 carried false
+   id 1 M 3126 c 174,400 R 21.00 L 7.8185e2 own 0.0000e0 credited 7.8185e2 L_nuc 5.6413e2 K 3568
+   id 2 M 3124 c 398,400 R 14.51 L 9.4957e2 own 0.0000e0 credited 9.4957e2 L_nuc 1.5492e3 K 4108
+f 31 step 5899 run 30 dt 0.3293 box_L 1.6942e3 carried false
+   id 1 M 3127 c 174,400 R 19.04 L 7.6809e2 own 0.0000e0 credited 7.6809e2 L_nuc 1.0703e3 K 3640
+   id 2 M 3124 c 398,400 R 14.52 L 9.2608e2 own 0.0000e0 credited 9.2608e2 L_nuc 1.5470e3 K 4082
+f 32 step 5929 run 30 dt 0.3291 box_L 1.8201e3 carried false
+   id 1 M 3127 c 174,400 R 17.66 L 8.2874e2 own 0.0000e0 credited 8.2874e2 L_nuc 1.6501e3 K 3780
+   id 2 M 3124 c 396,400 R 14.26 L 9.9133e2 own 0.0000e0 credited 9.9133e2 L_nuc 1.5385e3 K 4170
+f 33 step 5959 run 30 dt 0.3292 box_L 8.3232e3 carried false
+   id 1 M 3128 c 174,400 R 16.97 L 4.1922e3 own 0.0000e0 credited 4.1922e3 L_nuc 2.1198e3 K 5726
+   id 2 M 3124 c 396,400 R 14.28 L 4.1310e3 own 0.0000e0 credited 4.1310e3 L_nuc 1.5413e3 K 5957
+f 34 step 5989 run 30 dt 0.3290 box_L 1.1911e4 carried false
+   id 1 M 3128 c 174,400 R 16.47 L 6.0971e3 own 0.0000e0 credited 6.0971e3 L_nuc 2.2753e3 K 6336
+   id 2 M 3124 c 396,400 R 14.30 L 5.8136e3 own 0.0000e0 credited 5.8136e3 L_nuc 1.5425e3 K 6486
+f 35 step 6019 run 30 dt 0.3291 box_L 1.2179e4 carried false
+   id 1 M 3129 c 174,400 R 16.73 L 6.3349e3 own 0.0000e0 credited 6.3349e3 L_nuc 2.0331e3 K 6371
+   id 2 M 3124 c 396,400 R 14.32 L 5.8441e3 own 0.0000e0 credited 5.8441e3 L_nuc 1.5214e3 K 6491
+f 36 step 6049 run 30 dt 0.3290 box_L 1.0960e4 carried false
+   id 1 M 3129 c 174,400 R 17.27 L 5.7181e3 own 0.0000e0 credited 5.7181e3 L_nuc 1.5636e3 K 6161
+   id 2 M 3125 c 396,400 R 14.34 L 5.2423e3 own 0.0000e0 credited 5.2423e3 L_nuc 1.4931e3 K 6315
+f 37 step 6079 run 30 dt 0.3290 box_L 9.2818e3 carried false
+   id 1 M 3130 c 174,400 R 17.63 L 4.8704e3 own 0.0000e0 credited 4.8704e3 L_nuc 1.0690e3 K 5888
+   id 2 M 3125 c 396,400 R 14.34 L 4.4114e3 own 0.0000e0 credited 4.4114e3 L_nuc 1.4839e3 K 6049
+f 38 step 6109 run 30 dt 0.3290 box_L 7.7117e3 carried false
+   id 1 M 3130 c 174,400 R 18.18 L 4.0877e3 own 0.0000e0 credited 4.0877e3 L_nuc 6.8109e2 K 5593
+   id 2 M 3125 c 396,400 R 14.33 L 3.6240e3 own 0.0000e0 credited 3.6240e3 L_nuc 1.4786e3 K 5760
+f 39 step 6139 run 30 dt 0.3286 box_L 6.4121e3 carried false
+   id 1 M 3130 c 176,400 R 18.36 L 3.4234e3 own 0.0000e0 credited 3.4234e3 L_nuc 4.3165e2 K 5337
+   id 2 M 3125 c 396,400 R 14.31 L 2.9887e3 own 0.0000e0 credited 2.9887e3 L_nuc 1.4889e3 K 5491
+f 40 step 6169 run 30 dt 0.3283 box_L 5.3888e3 carried false
+   id 1 M 3131 c 176,400 R 18.63 L 2.8839e3 own 0.0000e0 credited 2.8839e3 L_nuc 2.8343e2 K 5094
+   id 2 M 3125 c 396,400 R 14.29 L 2.5049e3 own 0.0000e0 credited 2.5049e3 L_nuc 1.4792e3 K 5255
+f 41 step 6199 run 30 dt 0.3281 box_L 4.6034e3 carried false
+   id 1 M 3131 c 176,400 R 19.00 L 2.4502e3 own 0.0000e0 credited 2.4502e3 L_nuc 1.9662e2 K 4867
+   id 2 M 3125 c 394,400 R 14.52 L 2.1532e3 own 0.0000e0 credited 2.1532e3 L_nuc 1.4885e3 K 5040
+f 42 step 6229 run 30 dt 0.3279 box_L 4.0426e3 carried false
+   id 1 M 3131 c 176,400 R 19.07 L 2.1526e3 own 0.0000e0 credited 2.1526e3 L_nuc 1.7544e2 K 4708
+   id 2 M 3125 c 394,400 R 14.51 L 1.8900e3 own 0.0000e0 credited 1.8900e3 L_nuc 1.4976e3 K 4879
+f 43 step 6259 run 30 dt 0.3275 box_L 3.6504e3 carried false
+   id 1 M 3131 c 176,400 R 19.00 L 1.9471e3 own 0.0000e0 credited 1.9471e3 L_nuc 1.8259e2 K 4595
+   id 2 M 3125 c 394,400 R 14.50 L 1.7033e3 own 0.0000e0 credited 1.7033e3 L_nuc 1.5122e3 K 4755
+f 44 step 6289 run 30 dt 0.3271 box_L 3.4341e3 carried false
+   id 1 M 3131 c 176,400 R 18.83 L 1.8361e3 own 0.0000e0 credited 1.8361e3 L_nuc 2.2960e2 K 4539
+   id 2 M 3125 c 394,400 R 14.49 L 1.5980e3 own 0.0000e0 credited 1.5980e3 L_nuc 1.5072e3 K 4681
+f 45 step 6319 run 30 dt 0.3270 box_L 3.3812e3 carried false
+   id 1 M 3129 c 176,400 R 18.34 L 1.8041e3 own 0.0000e0 credited 1.8041e3 L_nuc 3.2975e2 K 4548
+   id 2 M 3125 c 394,400 R 14.50 L 1.5771e3 own 0.0000e0 credited 1.5771e3 L_nuc 1.5146e3 K 4664
+f 46 step 6349 run 30 dt 0.3267 box_L 3.5420e3 carried false
+   id 1 M 3128 c 178,400 R 18.17 L 1.8819e3 own 0.0000e0 credited 1.8819e3 L_nuc 4.5356e2 K 4607
+   id 2 M 3125 c 394,400 R 14.51 L 1.6601e3 own 0.0000e0 credited 1.6601e3 L_nuc 1.5312e3 K 4724
+f 47 step 6379 run 30 dt 0.3264 box_L 3.8659e3 carried false
+   id 1 M 3126 c 178,400 R 17.78 L 2.0600e3 own 0.0000e0 credited 2.0600e3 L_nuc 6.2168e2 K 4738
+   id 2 M 3125 c 394,400 R 14.52 L 1.8059e3 own 0.0000e0 credited 1.8059e3 L_nuc 1.5227e3 K 4823
+f 48 step 6409 run 30 dt 0.3263 box_L 4.4665e3 carried false
+   id 1 M 3125 c 178,400 R 17.37 L 2.3952e3 own 0.0000e0 credited 2.3952e3 L_nuc 8.2165e2 K 4949
+   id 2 M 3125 c 392,400 R 14.27 L 2.0713e3 own 0.0000e0 credited 2.0713e3 L_nuc 1.5161e3 K 5013
+f 49 step 6439 run 30 dt 0.3261 box_L 5.2197e3 carried false
+   id 1 M 3123 c 178,400 R 16.95 L 2.8335e3 own 0.0000e0 credited 2.8335e3 L_nuc 1.0217e3 K 5193
+   id 2 M 3125 c 392,400 R 14.29 L 2.3862e3 own 0.0000e0 credited 2.3862e3 L_nuc 1.5255e3 K 5192
+f 50 step 6469 run 30 dt 0.3259 box_L 5.9398e3 carried false
+   id 1 M 3122 c 178,400 R 16.44 L 3.2818e3 own 0.0000e0 credited 3.2818e3 L_nuc 1.1932e3 K 5428
+   id 2 M 3125 c 392,400 R 14.32 L 2.6580e3 own 0.0000e0 credited 2.6580e3 L_nuc 1.5194e3 K 5331
+f 51 step 6499 run 30 dt 0.3257 box_L 6.4197e3 carried false
+   id 1 M 3120 c 178,400 R 16.30 L 3.5596e3 own 0.0000e0 credited 3.5596e3 L_nuc 1.3093e3 K 5552
+   id 2 M 3126 c 392,400 R 14.31 L 2.8602e3 own 0.0000e0 credited 2.8602e3 L_nuc 1.5105e3 K 5430
+f 52 step 6529 run 30 dt 0.3256 box_L 6.5517e3 carried false
+   id 1 M 3119 c 178,400 R 16.24 L 3.6291e3 own 0.0000e0 credited 3.6291e3 L_nuc 1.3163e3 K 5584
+   id 2 M 3126 c 392,400 R 14.28 L 2.9226e3 own 0.0000e0 credited 2.9226e3 L_nuc 1.5191e3 K 5463
+f 53 step 6559 run 30 dt 0.3253 box_L 6.4063e3 carried false
+   id 1 M 3117 c 180,400 R 16.74 L 3.5276e3 own 0.0000e0 credited 3.5276e3 L_nuc 1.2594e3 K 5503
+   id 2 M 3126 c 392,400 R 14.26 L 2.8787e3 own 0.0000e0 credited 2.8787e3 L_nuc 1.5182e3 K 5444
+f 54 step 6589 run 30 dt 0.3251 box_L 6.0089e3 carried false
+   id 1 M 3116 c 180,400 R 16.75 L 3.2815e3 own 0.0000e0 credited 3.2815e3 L_nuc 1.1352e3 K 5403
+   id 2 M 3126 c 390,400 R 14.51 L 2.7274e3 own 0.0000e0 credited 2.7274e3 L_nuc 1.5135e3 K 5348
+f 55 step 6619 run 30 dt 0.3248 box_L 5.4282e3 carried false
+   id 1 M 3115 c 180,400 R 16.85 L 2.9525e3 own 0.0000e0 credited 2.9525e3 L_nuc 1.0134e3 K 5255
+   id 2 M 3126 c 390,400 R 14.47 L 2.4757e3 own 0.0000e0 credited 2.4757e3 L_nuc 1.5289e3 K 5223
+f 56 step 6633 run 13 dt 0.1407 box_L 4.8768e3 carried true
+   id 1 M 3114 c 180,400 R 16.92 L 2.6623e3 own 0.0000e0 credited 2.6623e3 L_nuc 9.2566e2 K 5116
+   id 2 M 3126 c 390,400 R 14.45 L 2.2145e3 own 0.0000e0 credited 2.2145e3 L_nuc 1.5306e3 K 5081
+f 57 step 6648 run 15 dt 0.1622 box_L 4.5267e3 carried true
+   id 1 M 3113 c 180,400 R 16.99 L 2.5037e3 own 0.0000e0 credited 2.5037e3 L_nuc 8.7652e2 K 5032
+   id 2 M 3126 c 390,400 R 14.45 L 2.0230e3 own 0.0000e0 credited 2.0230e3 L_nuc 1.5257e3 K 4968
+f 58 step 6677 run 30 dt 0.3135 box_L 4.2814e3 carried false
+   id 1 M 3112 c 180,400 R 17.00 L 2.4090e3 own 0.0000e0 credited 2.4090e3 L_nuc 8.2502e2 K 4983
+   id 2 M 3126 c 390,400 R 14.44 L 1.8724e3 own 0.0000e0 credited 1.8724e3 L_nuc 1.5839e3 K 4874
+f 59 step 6707 run 30 dt 0.3240 box_L 3.7101e3 carried false
+   id 1 M 3111 c 182,400 R 16.49 L 2.0856e3 own 0.0000e0 credited 2.0856e3 L_nuc 7.1799e2 K 4844
+   id 2 M 3126 c 390,400 R 14.48 L 1.6245e3 own 0.0000e0 credited 1.6245e3 L_nuc 1.5536e3 K 4700
+f 60 step 6737 run 30 dt 0.3237 box_L 3.1959e3 carried false
+   id 1 M 3110 c 182,400 R 16.53 L 1.8706e3 own 0.0000e0 credited 1.8706e3 L_nuc 6.8199e2 K 4711
+   id 2 M 3126 c 388,400 R 14.24 L 1.3253e3 own 0.0000e0 credited 1.3253e3 L_nuc 1.5469e3 K 4486
+f 61 step 6767 run 30 dt 0.3236 box_L 3.1159e3 carried false
+   id 1 M 3109 c 182,400 R 16.50 L 1.7596e3 own 0.0000e0 credited 1.7596e3 L_nuc 6.7618e2 K 4641
+   id 2 M 3126 c 388,400 R 14.26 L 1.3563e3 own 0.0000e0 credited 1.3563e3 L_nuc 1.5618e3 K 4510
+f 62 step 6797 run 30 dt 0.3234 box_L 3.1497e3 carried false
+   id 1 M 3108 c 182,400 R 16.47 L 1.7184e3 own 0.0000e0 credited 1.7184e3 L_nuc 6.9584e2 K 4616
+   id 2 M 3126 c 388,400 R 14.31 L 1.4312e3 own 0.0000e0 credited 1.4312e3 L_nuc 1.5687e3 K 4568
+f 63 step 6827 run 30 dt 0.3233 box_L 3.3063e3 carried false
+   id 1 M 3107 c 182,400 R 16.46 L 1.6984e3 own 0.0000e0 credited 1.6984e3 L_nuc 7.3102e2 K 4603
+   id 2 M 3126 c 388,400 R 14.29 L 1.6079e3 own 0.0000e0 credited 1.6079e3 L_nuc 1.5475e3 K 4704
+f 64 step 6857 run 30 dt 0.3231 box_L 3.3830e3 carried false
+   id 1 M 3106 c 184,400 R 16.77 L 1.7495e3 own 0.0000e0 credited 1.7495e3 L_nuc 7.8112e2 K 4616
+   id 2 M 3126 c 388,400 R 14.27 L 1.6335e3 own 0.0000e0 credited 1.6335e3 L_nuc 1.5544e3 K 4724
+f 65 step 6887 run 30 dt 0.3231 box_L 3.4535e3 carried false
+   id 1 M 3106 c 184,400 R 16.74 L 1.7891e3 own 0.0000e0 credited 1.7891e3 L_nuc 8.5905e2 K 4644
+   id 2 M 3126 c 386,400 R 14.52 L 1.6644e3 own 0.0000e0 credited 1.6644e3 L_nuc 1.5278e3 K 4726
+f 66 step 6917 run 30 dt 0.3231 box_L 3.5965e3 carried false
+   id 1 M 3106 c 184,400 R 16.38 L 1.8590e3 own 0.0000e0 credited 1.8590e3 L_nuc 9.3633e2 K 4714
+   id 2 M 3126 c 386,400 R 14.50 L 1.7375e3 own 0.0000e0 credited 1.7375e3 L_nuc 1.5221e3 K 4778
+f 67 step 6947 run 30 dt 0.3229 box_L 3.8588e3 carried false
+   id 1 M 3107 c 184,400 R 16.15 L 2.0169e3 own 0.0000e0 credited 2.0169e3 L_nuc 1.0034e3 K 4828
+   id 2 M 3126 c 386,400 R 14.49 L 1.8419e3 own 0.0000e0 credited 1.8419e3 L_nuc 1.5067e3 K 4849
+f 68 step 6977 run 30 dt 0.3229 box_L 4.0147e3 carried false
+   id 1 M 3107 c 184,400 R 16.16 L 2.1177e3 own 0.0000e0 credited 2.1177e3 L_nuc 1.0577e3 K 4887
+   id 2 M 3126 c 386,400 R 14.51 L 1.8971e3 own 0.0000e0 credited 1.8971e3 L_nuc 1.4953e3 K 4884
+f 69 step 7007 run 30 dt 0.3226 box_L 4.1417e3 carried false
+   id 1 M 3108 c 186,400 R 16.00 L 2.1883e3 own 0.0000e0 credited 2.1883e3 L_nuc 1.0759e3 K 4939
+   id 2 M 3126 c 386,400 R 14.52 L 1.9534e3 own 0.0000e0 credited 1.9534e3 L_nuc 1.4973e3 K 4918
+f 70 step 7037 run 30 dt 0.3225 box_L 4.2975e3 carried false
+   id 1 M 3108 c 186,400 R 16.01 L 2.2518e3 own 0.0000e0 credited 2.2518e3 L_nuc 1.0829e3 K 4974
+   id 2 M 3126 c 384,400 R 14.31 L 2.0457e3 own 0.0000e0 credited 2.0457e3 L_nuc 1.4901e3 K 4994
+f 71 step 7067 run 30 dt 0.3221 box_L 4.3866e3 carried false
+   id 1 M 3108 c 186,400 R 16.00 L 2.2808e3 own 0.0000e0 credited 2.2808e3 L_nuc 1.0505e3 K 4991
+   id 2 M 3126 c 384,400 R 14.34 L 2.1057e3 own 0.0000e0 credited 2.1057e3 L_nuc 1.5025e3 K 5028
+f 72 step 7097 run 30 dt 0.3219 box_L 4.4361e3 carried false
+   id 1 M 3109 c 186,400 R 15.99 L 2.3126e3 own 0.0000e0 credited 2.3126e3 L_nuc 1.0258e3 K 5009
+   id 2 M 3126 c 384,400 R 14.32 L 2.1235e3 own 0.0000e0 credited 2.1235e3 L_nuc 1.4998e3 K 5040
+f 73 step 7127 run 30 dt 0.3215 box_L 4.4089e3 carried false
+   id 1 M 3109 c 188,400 R 16.11 L 2.3038e3 own 0.0000e0 credited 2.3038e3 L_nuc 9.8773e2 K 4994
+   id 2 M 3126 c 384,400 R 14.28 L 2.1051e3 own 0.0000e0 credited 2.1051e3 L_nuc 1.5206e3 K 5033
+f 74 step 7157 run 30 dt 0.3212 box_L 4.3215e3 carried false
+   id 1 M 3109 c 188,400 R 16.06 L 2.2681e3 own 0.0000e0 credited 2.2681e3 L_nuc 9.5189e2 K 4979
+   id 2 M 3126 c 382,400 R 14.51 L 2.0534e3 own 0.0000e0 credited 2.0534e3 L_nuc 1.5197e3 K 4981
+f 75 step 7187 run 30 dt 0.3207 box_L 4.2712e3 carried false
+   id 1 M 3110 c 188,400 R 16.05 L 2.2421e3 own 0.0000e0 credited 2.2421e3 L_nuc 9.3392e2 K 4965
+   id 2 M 3126 c 382,400 R 14.48 L 2.0292e3 own 0.0000e0 credited 2.0292e3 L_nuc 1.5433e3 K 4969
+f 76 step 7217 run 30 dt 0.3205 box_L 4.1166e3 carried false
+   id 1 M 3110 c 188,400 R 16.10 L 2.1639e3 own 0.0000e0 credited 2.1639e3 L_nuc 9.2266e2 K 4918
+   id 2 M 3127 c 382,400 R 14.47 L 1.9527e3 own 0.0000e0 credited 1.9527e3 L_nuc 1.5388e3 K 4922
+f 77 step 7232 run 14 dt 0.1494 box_L 3.6972e3 carried true
+   id 1 M 3110 c 190,400 R 15.99 L 2.0169e3 own 0.0000e0 credited 2.0169e3 L_nuc 9.2420e2 K 4840
+   id 2 M 3127 c 382,400 R 14.50 L 1.6804e3 own 0.0000e0 credited 1.6804e3 L_nuc 1.5611e3 K 4739
+f 78 step 7261 run 30 dt 0.3093 box_L 3.6557e3 carried false
+   id 1 M 3110 c 190,400 R 15.97 L 2.2294e3 own 0.0000e0 credited 2.2294e3 L_nuc 9.6714e2 K 4964
+   id 2 M 3127 c 380,400 R 14.25 L 1.4263e3 own 0.0000e0 credited 1.4263e3 L_nuc 1.6094e3 K 4568
+f 79 step 7291 run 30 dt 0.3197 box_L 3.5453e3 carried false
+   id 1 M 3110 c 190,400 R 15.97 L 2.1252e3 own 0.0000e0 credited 2.1252e3 L_nuc 9.5792e2 K 4905
+   id 2 M 3127 c 380,400 R 14.28 L 1.4201e3 own 0.0000e0 credited 1.4201e3 L_nuc 1.5701e3 K 4561
+f 80 step 7321 run 30 dt 0.3195 box_L 3.5516e3 carried false
+   id 1 M 3111 c 190,400 R 15.96 L 2.1783e3 own 0.0000e0 credited 2.1783e3 L_nuc 9.8638e2 K 4936
+   id 2 M 3127 c 380,400 R 14.29 L 1.3733e3 own 0.0000e0 credited 1.3733e3 L_nuc 1.5622e3 K 4522
+f 81 step 7351 run 30 dt 0.3193 box_L 3.5564e3 carried false
+   id 1 M 3111 c 192,400 R 15.53 L 2.1830e3 own 0.0000e0 credited 2.1830e3 L_nuc 1.0256e3 K 4973
+   id 2 M 3127 c 380,400 R 14.26 L 1.3735e3 own 0.0000e0 credited 1.3735e3 L_nuc 1.5776e3 K 4525
+f 82 step 7381 run 30 dt 0.3192 box_L 3.5296e3 carried false
+   id 1 M 3111 c 192,400 R 15.54 L 2.0936e3 own 0.0000e0 credited 2.0936e3 L_nuc 1.0589e3 K 4921
+   id 2 M 3127 c 378,400 R 14.51 L 1.4360e3 own 0.0000e0 credited 1.4360e3 L_nuc 1.5631e3 K 4555
+f 83 step 7411 run 30 dt 0.3190 box_L 3.5240e3 carried false
+   id 1 M 3111 c 192,400 R 15.43 L 2.0862e3 own 0.0000e0 credited 2.0862e3 L_nuc 1.0899e3 K 4925
+   id 2 M 3127 c 378,400 R 14.49 L 1.4378e3 own 0.0000e0 credited 1.4378e3 L_nuc 1.5724e3 K 4558
+f 84 step 7441 run 30 dt 0.3190 box_L 3.5886e3 carried false
+   id 1 M 3112 c 192,400 R 15.38 L 2.1188e3 own 0.0000e0 credited 2.1188e3 L_nuc 1.1197e3 K 4948
+   id 2 M 3127 c 378,400 R 14.50 L 1.4698e3 own 0.0000e0 credited 1.4698e3 L_nuc 1.5473e3 K 4583
+f 85 step 7471 run 30 dt 0.3188 box_L 3.5951e3 carried false
+   id 1 M 3112 c 194,400 R 15.48 L 2.1112e3 own 0.0000e0 credited 2.1112e3 L_nuc 1.1308e3 K 4935
+   id 2 M 3127 c 376,400 R 14.29 L 1.4839e3 own 0.0000e0 credited 1.4839e3 L_nuc 1.5407e3 K 4611
+f 86 step 7501 run 30 dt 0.3188 box_L 3.5678e3 carried false
+   id 1 M 3112 c 194,400 R 15.53 L 2.0866e3 own 0.0000e0 credited 2.0866e3 L_nuc 1.1430e3 K 4917
+   id 2 M 3127 c 376,400 R 14.33 L 1.4812e3 own 0.0000e0 credited 1.4812e3 L_nuc 1.5241e3 K 4605
+f 87 step 7507 run 5 dt 0.0531 box_L 3.2291e3 carried true
+   id 1 M 3112 c 194,400 R 15.50 L 1.9195e3 own 0.0000e0 credited 1.9195e3 L_nuc 1.1351e3 K 4818
+   id 2 M 3127 c 376,400 R 14.34 L 1.3096e3 own 0.0000e0 credited 1.3096e3 L_nuc 1.5239e3 K 4465
+f 88 step 7514 run 7 dt 0.0743 box_L 3.6704e3 carried true
+   id 1 M 3112 c 194,400 R 15.48 L 2.1601e3 own 0.0000e0 credited 2.1601e3 L_nuc 1.1416e3 K 4964
+   id 2 M 3127 c 376,400 R 14.34 L 1.5103e3 own 0.0000e0 credited 1.5103e3 L_nuc 1.5191e3 K 4627
+f 89 step 7543 run 30 dt 0.3080 box_L 3.7000e3 carried false
+   id 1 M 3112 c 194,400 R 15.43 L 2.1806e3 own 0.0000e0 credited 2.1806e3 L_nuc 1.1789e3 K 4980
+   id 2 M 3127 c 376,400 R 14.32 L 1.5194e3 own 0.0000e0 credited 1.5194e3 L_nuc 1.5576e3 K 4635
+f 90 step 7573 run 30 dt 0.3183 box_L 3.5584e3 carried false
+   id 1 M 3113 c 196,400 R 15.22 L 2.0342e3 own 0.0000e0 credited 2.0342e3 L_nuc 1.1238e3 K 4911
+   id 2 M 3127 c 374,400 R 14.53 L 1.5242e3 own 0.0000e0 credited 1.5242e3 L_nuc 1.5055e3 K 4622
+f 91 step 7603 run 30 dt 0.3181 box_L 3.6136e3 carried false
+   id 1 M 3113 c 196,400 R 15.26 L 2.0183e3 own 0.0000e0 credited 2.0183e3 L_nuc 1.1086e3 K 4898
+   id 2 M 3127 c 374,400 R 14.51 L 1.5953e3 own 0.0000e0 credited 1.5953e3 L_nuc 1.5059e3 K 4677
+f 92 step 7633 run 30 dt 0.3178 box_L 3.6196e3 carried false
+   id 1 M 3113 c 196,400 R 15.28 L 2.0314e3 own 0.0000e0 credited 2.0314e3 L_nuc 1.0855e3 K 4904
+   id 2 M 3127 c 374,400 R 14.51 L 1.5882e3 own 0.0000e0 credited 1.5882e3 L_nuc 1.5002e3 K 4671
+f 93 step 7663 run 30 dt 0.3175 box_L 3.6709e3 carried false
+   id 1 M 3113 c 198,400 R 15.49 L 1.9819e3 own 0.0000e0 credited 1.9819e3 L_nuc 1.0693e3 K 4858
+   id 2 M 3127 c 372,400 R 14.30 L 1.6890e3 own 0.0000e0 credited 1.6890e3 L_nuc 1.5111e3 K 4761
+f 94 step 7693 run 30 dt 0.3172 box_L 3.6855e3 carried false
+   id 1 M 3113 c 198,400 R 15.56 L 1.9988e3 own 0.0000e0 credited 1.9988e3 L_nuc 1.0513e3 K 4863
+   id 2 M 3127 c 372,400 R 14.33 L 1.6866e3 own 0.0000e0 credited 1.6866e3 L_nuc 1.5167e3 K 4757
+f 95 step 7723 run 30 dt 0.3168 box_L 3.7341e3 carried false
+   id 1 M 3114 c 198,400 R 15.47 L 2.0017e3 own 0.0000e0 credited 2.0017e3 L_nuc 1.0420e3 K 4871
+   id 2 M 3127 c 372,400 R 14.32 L 1.7324e3 own 0.0000e0 credited 1.7324e3 L_nuc 1.5206e3 K 4790
+f 96 step 7753 run 30 dt 0.3163 box_L 3.7467e3 carried false
+   id 1 M 3114 c 200,400 R 15.22 L 2.0091e3 own 0.0000e0 credited 2.0091e3 L_nuc 1.0405e3 K 4896
+   id 2 M 3127 c 370,400 R 14.52 L 1.7375e3 own 0.0000e0 credited 1.7375e3 L_nuc 1.5383e3 K 4777
+f 97 step 7783 run 30 dt 0.3160 box_L 3.7554e3 carried false
+   id 1 M 3114 c 200,400 R 15.18 L 2.0220e3 own 0.0000e0 credited 2.0220e3 L_nuc 1.0438e3 K 4907
+   id 2 M 3128 c 370,400 R 14.50 L 1.7334e3 own 0.0000e0 credited 1.7334e3 L_nuc 1.5466e3 K 4776
+f 98 step 7813 run 30 dt 0.3156 box_L 3.7325e3 carried false
+   id 1 M 3114 c 200,400 R 15.15 L 2.0025e3 own 0.0000e0 credited 2.0025e3 L_nuc 1.0552e3 K 4897
+   id 2 M 3128 c 370,400 R 14.50 L 1.7299e3 own 0.0000e0 credited 1.7299e3 L_nuc 1.5499e3 K 4773
+f 99 step 7843 run 30 dt 0.3152 box_L 3.6626e3 carried false
+   id 1 M 3114 c 202,400 R 15.34 L 2.0047e3 own 0.0000e0 credited 2.0047e3 L_nuc 1.0775e3 K 4883
+   id 2 M 3128 c 368,400 R 14.27 L 1.6578e3 own 0.0000e0 credited 1.6578e3 L_nuc 1.5594e3 K 4742
+f 100 step 7873 run 30 dt 0.3149 box_L 3.6036e3 carried false
+   id 1 M 3114 c 202,400 R 15.34 L 2.0120e3 own 0.0000e0 credited 2.0120e3 L_nuc 1.1035e3 K 4888
+   id 2 M 3128 c 368,400 R 14.32 L 1.5916e3 own 0.0000e0 credited 1.5916e3 L_nuc 1.5664e3 K 4690
+f 101 step 7903 run 30 dt 0.3147 box_L 3.5875e3 carried false
+   id 1 M 3114 c 202,400 R 15.33 L 2.0532e3 own 0.0000e0 credited 2.0532e3 L_nuc 1.1323e3 K 4914
+   id 2 M 3128 c 368,400 R 14.28 L 1.5343e3 own 0.0000e0 credited 1.5343e3 L_nuc 1.5598e3 K 4649
+f 102 step 7933 run 30 dt 0.3144 box_L 3.6291e3 carried false
+   id 1 M 3115 c 204,400 R 15.07 L 2.0337e3 own 0.0000e0 credited 2.0337e3 L_nuc 1.1606e3 K 4923
+   id 2 M 3128 c 366,400 R 14.52 L 1.5954e3 own 0.0000e0 credited 1.5954e3 L_nuc 1.5576e3 K 4676
+f 103 step 7963 run 30 dt 0.3142 box_L 3.5996e3 carried false
+   id 1 M 3115 c 204,400 R 14.94 L 2.0079e3 own 0.0000e0 credited 2.0079e3 L_nuc 1.1836e3 K 4917
+   id 2 M 3128 c 366,400 R 14.49 L 1.5917e3 own 0.0000e0 credited 1.5917e3 L_nuc 1.5583e3 K 4676
+f 104 step 7993 run 30 dt 0.3140 box_L 3.5992e3 carried false
+   id 1 M 3115 c 206,400 R 15.28 L 2.0870e3 own 0.0000e0 credited 2.0870e3 L_nuc 1.1981e3 K 4938
+   id 2 M 3128 c 366,400 R 14.52 L 1.5122e3 own 0.0000e0 credited 1.5122e3 L_nuc 1.5504e3 K 4614
+f 105 step 8023 run 30 dt 0.3138 box_L 3.6535e3 carried false
+   id 1 M 3115 c 206,400 R 15.30 L 2.0629e3 own 0.0000e0 credited 2.0629e3 L_nuc 1.2045e3 K 4921
+   id 2 M 3128 c 364,400 R 14.31 L 1.5906e3 own 0.0000e0 credited 1.5906e3 L_nuc 1.5379e3 K 4689
+f 106 step 8053 run 30 dt 0.3135 box_L 3.6160e3 carried false
+   id 1 M 3115 c 206,400 R 15.25 L 2.0398e3 own 0.0000e0 credited 2.0398e3 L_nuc 1.2037e3 K 4911
+   id 2 M 3128 c 364,400 R 14.33 L 1.5762e3 own 0.0000e0 credited 1.5762e3 L_nuc 1.5299e3 K 4678
+f 107 step 8083 run 30 dt 0.3132 box_L 3.6491e3 carried false
+   id 1 M 3115 c 208,400 R 14.77 L 2.0517e3 own 0.0000e0 credited 2.0517e3 L_nuc 1.1970e3 K 4959
+   id 2 M 3128 c 362,400 R 14.52 L 1.5975e3 own 0.0000e0 credited 1.5975e3 L_nuc 1.5252e3 K 4677
+f 108 step 8113 run 30 dt 0.3130 box_L 3.6271e3 carried false
+   id 1 M 3115 c 208,400 R 14.78 L 1.9850e3 own 0.0000e0 credited 1.9850e3 L_nuc 1.1865e3 K 4917
+   id 2 M 3128 c 362,400 R 14.50 L 1.6421e3 own 0.0000e0 credited 1.6421e3 L_nuc 1.5212e3 K 4711
+f 109 step 8143 run 30 dt 0.3127 box_L 3.6612e3 carried false
+   id 1 M 3115 c 210,400 R 15.25 L 2.0128e3 own 0.0000e0 credited 2.0128e3 L_nuc 1.1733e3 K 4895
+   id 2 M 3128 c 362,400 R 14.52 L 1.6485e3 own 0.0000e0 credited 1.6485e3 L_nuc 1.5152e3 K 4714

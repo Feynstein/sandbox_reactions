@@ -1,0 +1,431 @@
+==== 2026-12-25T14:28:41-05:00 radiation_force · clean · a fresh scratch copy of the tree
+== 2026-12-25T14:28:43-05:00 radiation_force · task M1-V1 · box laserax-ai :: bash tests/gpu.sh radforce physics
+-- radiation_force · exit=0 · 44.09 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-xx66q7jj/arm0/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-xx66q7jj/arm0/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 24.24s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 14 tests
+test radforce::gpu_a_dense_hot_block_stays_finite_and_keeps_its_mass::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=50 sim_time=0.187391 until=none
+SR-RADFORCE gpu block: 50 steps, sim time 0.1873908033594489, mass invariant 4999.999918250 → 4999.999935823 (3.51e-9), floor_added 1841820.388791104, 0 non-finite values in the final dump
+ok
+test radforce::gpu_a_dense_hot_block_stays_finite_and_keeps_its_mass::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=50 sim_time=0.187391 until=none
+SR-RADFORCE gpu block: 50 steps, sim time 0.18739081569947305, mass invariant 4999.999918250 → 4999.999933105 (2.97e-9), floor_added 1841829.0251618112, 0 non-finite values in the final dump
+ok
+test radforce::gpu_momentum_gained_is_the_force_impulse_and_e_is_unchanged::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE gpu x, left: gained -1.655652887e-2, Σ Δt·f -1.655652966e-2, relative 4.73e-8
+SR-RADFORCE gpu x, right: gained 1.655652903e-2, Σ Δt·f 1.655652968e-2, relative 3.91e-8
+SR-RADFORCE gpu y, top: gained -7.564974851e-4, Σ Δt·f -7.564974683e-4, relative 2.22e-8
+SR-RADFORCE gpu y, bottom: gained 7.564974547e-4, Σ Δt·f 7.564974716e-4, relative 2.23e-8
+SR-RADFORCE gpu cells: worst |gained − Δt·f| 1.12e-10 of the largest Δt·f 2.94e-5; Σ, E, species 0e0 from the free step
+ok
+test radforce::gpu_momentum_gained_is_the_force_impulse_and_e_is_unchanged::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE gpu x, left: gained -1.655652887e-2, Σ Δt·f -1.655652966e-2, relative 4.73e-8
+SR-RADFORCE gpu x, right: gained 1.655652903e-2, Σ Δt·f 1.655652968e-2, relative 3.91e-8
+SR-RADFORCE gpu y, top: gained -7.564974851e-4, Σ Δt·f -7.564974683e-4, relative 2.22e-8
+SR-RADFORCE gpu y, bottom: gained 7.564974547e-4, Σ Δt·f 7.564974716e-4, relative 2.23e-8
+SR-RADFORCE gpu cells: worst |gained − Δt·f| 1.12e-10 of the largest Δt·f 2.94e-5; Σ, E, species 0e0 from the free step
+ok
+test radforce::gpu_p4_reads_the_previous_steps_flux::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE by-hand [0][0]: gained 2.069563485e-3, the hand F's 2.069563380e-3 (5.08e-8), P5's F after -2.069565790e-3 (2.00e0)
+SR-RADFORCE by-hand [0][1]: gained -2.069563485e-3, the hand F's -2.069563380e-3 (5.08e-8), P5's F after 2.069565790e-3 (2.00e0)
+SR-RADFORCE by-hand [1][0]: gained 9.456926897e-5, the hand F's 9.456927322e-5 (4.50e-8), P5's F after -9.456668291e-5 (2.00e0)
+SR-RADFORCE by-hand [1][1]: gained -9.456926897e-5, the hand F's -9.456927322e-5 (4.50e-8), P5's F after 9.456668291e-5 (2.00e0)
+ok
+test radforce::gpu_p4_reads_the_previous_steps_flux::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE by-hand [0][0]: gained 2.069563485e-3, the hand F's 2.069563380e-3 (5.08e-8), P5's F after -2.069565790e-3 (2.00e0)
+SR-RADFORCE by-hand [0][1]: gained -2.069563485e-3, the hand F's -2.069563380e-3 (5.08e-8), P5's F after 2.069565790e-3 (2.00e0)
+SR-RADFORCE by-hand [1][0]: gained 9.456926897e-5, the hand F's 9.456927322e-5 (4.50e-8), P5's F after -9.456668291e-5 (2.00e0)
+SR-RADFORCE by-hand [1][1]: gained -9.456926897e-5, the hand F's -9.456927322e-5 (4.50e-8), P5's F after 9.456668291e-5 (2.00e0)
+ok
+test radforce::gpu_the_net_push_is_taken_back::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE gpu net, pushed −x: gained -1.370263550e-3, oracle -1.370263628e-3, relative 5.68e-8
+SR-RADFORCE gpu net, pushed +x: gained 1.398599607e-3, oracle 1.398599503e-3, relative 7.43e-8
+SR-RADFORCE gpu net: N (1.034782e-3, 1.745103e-20), S 3.239442e-3; the grid's gain (1.82e-10, 0.00e0)
+ok
+test radforce::gpu_the_net_push_is_taken_back::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE gpu net, pushed −x: gained -1.370263550e-3, oracle -1.370263628e-3, relative 5.68e-8
+SR-RADFORCE gpu net, pushed +x: gained 1.398599607e-3, oracle 1.398599503e-3, relative 7.43e-8
+SR-RADFORCE gpu net: N (1.034782e-3, 1.745103e-20), S 3.239442e-3; the grid's gain (1.82e-10, 0.00e0)
+ok
+test radforce::gpu_the_push_spends_no_more_than_the_heat_above_the_floor::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE gpu cap, x left: gained -1.585399849e3, Σ s·Δt·f -1.585399825e3 (1.50e-8), uncapped Σ Δt·f -1.692e6
+SR-RADFORCE gpu cap, x right: gained 1.585399849e3, Σ s·Δt·f 1.585399825e3 (1.50e-8), uncapped Σ Δt·f 1.692e6
+SR-RADFORCE gpu cap: 408 cells capped below half the impulse; E's largest relative gap from the free step 2.03e-7
+ok
+test radforce::gpu_the_push_spends_no_more_than_the_heat_above_the_floor::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE gpu cap, x left: gained -1.585399849e3, Σ s·Δt·f -1.585399825e3 (1.50e-8), uncapped Σ Δt·f -1.692e6
+SR-RADFORCE gpu cap, x right: gained 1.585399849e3, Σ s·Δt·f 1.585399825e3 (1.50e-8), uncapped Σ Δt·f 1.692e6
+SR-RADFORCE gpu cap: 408 cells capped below half the impulse; E's largest relative gap from the free step 2.03e-7
+ok
+test radforce::twin_a_dense_hot_block_stays_finite_and_keeps_its_mass ... SR-RADFORCE twin block: 50 steps to sim time 0.18739, E 5.9163e6, floor_added 3.4377e6, mass invariant 5000.000040920 → 5000.000040941 (4.22e-12)
+ok
+test radforce::twin_momentum_gained_is_the_force_impulse_and_e_is_unchanged ... SR-RADFORCE twin x, left: gained -1.655653014e-2, Σ Δt·f -1.655653014e-2, relative 0.00e0
+SR-RADFORCE twin x, right: gained 1.655653014e-2, Σ Δt·f 1.655653014e-2, relative 0.00e0
+SR-RADFORCE twin y, top: gained -7.564978593e-4, Σ Δt·f -7.564978593e-4, relative 5.73e-16
+SR-RADFORCE twin y, bottom: gained 7.564978593e-4, Σ Δt·f 7.564978593e-4, relative 7.17e-16
+SR-RADFORCE twin cells: worst |gained − Δt·f| 1.36e-20 of the largest Δt·f 2.94e-5; Σ, E, species 0e0 from the free step
+ok
+test radforce::twin_the_net_push_is_taken_back ... SR-RADFORCE twin net, pushed −x: gained -1.366491319e-3, oracle -1.366491319e-3, relative 0.00e0
+SR-RADFORCE twin net, pushed +x: gained 1.406143466e-3, oracle 1.406143466e-3, relative 0.00e0
+SR-RADFORCE twin net: N (1.034782e-3, -7.238823e-20), S 3.239442e-3; the grid's gain (-6.30e-18, -5.82e-20)
+ok
+test radforce::twin_the_push_spends_no_more_than_the_heat_above_the_floor ... SR-RADFORCE twin cap, x left: gained -9.021301629e2, Σ s·Δt·f -9.021301629e2 (0.00e0), uncapped Σ Δt·f -1.676e6
+SR-RADFORCE twin cap, x right: gained 9.021301629e2, Σ s·Δt·f 9.021301629e2 (0.00e0), uncapped Σ Δt·f 1.676e6
+SR-RADFORCE twin cap: 284 cells capped below half the impulse; E's largest relative gap from the free step 0.00e0
+ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 608 filtered out; finished in 14.04s
+
+
+==== 2026-12-25T14:32:18-05:00 radiation_force · plant radforce-zero · a fresh scratch copy of the tree
+planted radforce-zero: tests/plants/radforce-zero.patch -> crates/sr-physics/src/reference/hydro.rs, crates/sr-engine/shaders/hydro.wgsl
+== 2026-12-25T14:32:19-05:00 radiation_force · task M1-V1 · box laserax-ai :: bash tests/gpu.sh radforce physics
+-- radiation_force · exit=101 · 76.24 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-xx66q7jj/arm1/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-xx66q7jj/arm1/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 13.86s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 14 tests
+test radforce::gpu_a_dense_hot_block_stays_finite_and_keeps_its_mass::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=50 sim_time=0.187427 until=none
+SR-RADFORCE gpu block: 50 steps, sim time 0.1874267477542162, mass invariant 4999.999918250 → 5000.000120778 (4.05e-8), floor_added 1845865.0503505263, 0 non-finite values in the final dump
+ok
+test radforce::gpu_a_dense_hot_block_stays_finite_and_keeps_its_mass::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=50 sim_time=0.187427 until=none
+SR-RADFORCE gpu block: 50 steps, sim time 0.18742680316790936, mass invariant 4999.999918250 → 5000.000103104 (3.70e-8), floor_added 1845907.4019768997, 0 non-finite values in the final dump
+ok
+test radforce::gpu_momentum_gained_is_the_force_impulse_and_e_is_unchanged::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE gpu x, left: gained 0.000000000e0, Σ Δt·f -1.655650230e-2, relative 1.00e0
+
+thread 'radforce::gpu_momentum_gained_is_the_force_impulse_and_e_is_unchanged::jacobi' (931786) panicked at crates/sr-engine/tests/gpu/radforce.rs:173:17:
+gpu x, left: gained 0e0 against Σ Δt·f -1.655650229856739e-2 (1e0 > 1e-6)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test radforce::gpu_momentum_gained_is_the_force_impulse_and_e_is_unchanged::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE gpu x, left: gained 0.000000000e0, Σ Δt·f -1.655650230e-2, relative 1.00e0
+
+thread 'radforce::gpu_momentum_gained_is_the_force_impulse_and_e_is_unchanged::multigrid' (933011) panicked at crates/sr-engine/tests/gpu/radforce.rs:173:17:
+gpu x, left: gained 0e0 against Σ Δt·f -1.655650229856739e-2 (1e0 > 1e-6)
+FAILED
+test radforce::gpu_p4_reads_the_previous_steps_flux::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE by-hand [0][0]: gained 0.000000000e0, the hand F's 2.069562787e-3 (1.00e0), P5's F after -2.069562787e-3 (1.00e0)
+
+thread 'radforce::gpu_p4_reads_the_previous_steps_flux::jacobi' (933937) panicked at crates/sr-engine/tests/gpu/radforce.rs:342:13:
+P4 must push with the F side.flux held at the step's start (1e0)
+FAILED
+test radforce::gpu_p4_reads_the_previous_steps_flux::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE by-hand [0][0]: gained 0.000000000e0, the hand F's 2.069562787e-3 (1.00e0), P5's F after -2.069562787e-3 (1.00e0)
+
+thread 'radforce::gpu_p4_reads_the_previous_steps_flux::multigrid' (934744) panicked at crates/sr-engine/tests/gpu/radforce.rs:342:13:
+P4 must push with the F side.flux held at the step's start (1e0)
+FAILED
+test radforce::gpu_the_net_push_is_taken_back::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE gpu net, pushed −x: gained 0.000000000e0, oracle -1.366491142e-3, relative 1.00e0
+
+thread 'radforce::gpu_the_net_push_is_taken_back::jacobi' (935605) panicked at crates/sr-engine/tests/gpu/radforce.rs:380:9:
+gpu pushed −x: gained 0e0 against the oracle's -1.3664911416702483e-3 (1e0 > 1e-6)
+FAILED
+test radforce::gpu_the_net_push_is_taken_back::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE gpu net, pushed −x: gained 0.000000000e0, oracle -1.366491142e-3, relative 1.00e0
+
+thread 'radforce::gpu_the_net_push_is_taken_back::multigrid' (936422) panicked at crates/sr-engine/tests/gpu/radforce.rs:380:9:
+gpu pushed −x: gained 0e0 against the oracle's -1.3664911416702483e-3 (1e0 > 1e-6)
+FAILED
+test radforce::gpu_the_push_spends_no_more_than_the_heat_above_the_floor::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE gpu cap, x left: gained 0.000000000e0, Σ s·Δt·f -1.585399825e3 (1.00e0), uncapped Σ Δt·f -1.692e6
+
+thread 'radforce::gpu_the_push_spends_no_more_than_the_heat_above_the_floor::jacobi' (936564) panicked at crates/sr-engine/tests/gpu/radforce.rs:481:9:
+gpu: the momentum gained 0 against Σ s·Δt·f -1585.3998254085936 (1e0 > 1e-5)
+FAILED
+test radforce::gpu_the_push_spends_no_more_than_the_heat_above_the_floor::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE gpu cap, x left: gained 0.000000000e0, Σ s·Δt·f -1.585399825e3 (1.00e0), uncapped Σ Δt·f -1.692e6
+
+thread 'radforce::gpu_the_push_spends_no_more_than_the_heat_above_the_floor::multigrid' (936775) panicked at crates/sr-engine/tests/gpu/radforce.rs:481:9:
+gpu: the momentum gained 0 against Σ s·Δt·f -1585.3998254085936 (1e0 > 1e-5)
+FAILED
+test radforce::twin_a_dense_hot_block_stays_finite_and_keeps_its_mass ... SR-RADFORCE twin block: 50 steps to sim time 0.18743, E 5.9155e6, floor_added 3.4418e6, mass invariant 5000.000040920 → 5000.000040941 (4.20e-12)
+ok
+test radforce::twin_momentum_gained_is_the_force_impulse_and_e_is_unchanged ... SR-RADFORCE twin x, left: gained 0.000000000e0, Σ Δt·f -1.655650442e-2, relative 1.00e0
+
+thread 'radforce::twin_momentum_gained_is_the_force_impulse_and_e_is_unchanged' (936892) panicked at crates/sr-engine/tests/gpu/radforce.rs:173:17:
+twin x, left: gained 0e0 against Σ Δt·f -1.655650442000769e-2 (1e0 > 1e-6)
+FAILED
+test radforce::twin_the_net_push_is_taken_back ... SR-RADFORCE twin net, pushed −x: gained 0.000000000e0, oracle -1.366491319e-3, relative 1.00e0
+
+thread 'radforce::twin_the_net_push_is_taken_back' (936893) panicked at crates/sr-engine/tests/gpu/radforce.rs:380:9:
+twin pushed −x: gained 0e0 against the oracle's -1.3664913194507012e-3 (1e0 > 1e-6)
+FAILED
+test radforce::twin_the_push_spends_no_more_than_the_heat_above_the_floor ... SR-RADFORCE twin cap, x left: gained 0.000000000e0, Σ s·Δt·f -9.021301629e2 (1.00e0), uncapped Σ Δt·f -1.676e6
+
+thread 'radforce::twin_the_push_spends_no_more_than_the_heat_above_the_floor' (936894) panicked at crates/sr-engine/tests/gpu/radforce.rs:481:9:
+twin: the momentum gained 0 against Σ s·Δt·f -902.1301628696168 (1e0 > 1e-9)
+FAILED
+
+failures:
+
+failures:
+    radforce::gpu_momentum_gained_is_the_force_impulse_and_e_is_unchanged::jacobi
+    radforce::gpu_momentum_gained_is_the_force_impulse_and_e_is_unchanged::multigrid
+    radforce::gpu_p4_reads_the_previous_steps_flux::jacobi
+    radforce::gpu_p4_reads_the_previous_steps_flux::multigrid
+    radforce::gpu_the_net_push_is_taken_back::jacobi
+    radforce::gpu_the_net_push_is_taken_back::multigrid
+    radforce::gpu_the_push_spends_no_more_than_the_heat_above_the_floor::jacobi
+    radforce::gpu_the_push_spends_no_more_than_the_heat_above_the_floor::multigrid
+    radforce::twin_momentum_gained_is_the_force_impulse_and_e_is_unchanged
+    radforce::twin_the_net_push_is_taken_back
+    radforce::twin_the_push_spends_no_more_than_the_heat_above_the_floor
+
+test result: FAILED. 3 passed; 11 failed; 0 ignored; 0 measured; 608 filtered out; finished in 39.85s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-25T14:32:47-05:00 radiation_force · plant push-uncapped · a fresh scratch copy of the tree
+planted push-uncapped: tests/plants/push-uncapped.patch -> crates/sr-physics/src/reference/hydro.rs, crates/sr-engine/shaders/hydro.wgsl
+== 2026-12-25T14:32:49-05:00 radiation_force · task M1-V1 · box laserax-ai :: bash tests/gpu.sh radforce physics
+-- radiation_force · exit=101 · 27.63 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-xx66q7jj/arm2/crates/sr-physics)
+warning: method `push_share` is never used
+   --> crates/sr-physics/src/reference/hydro.rs:436:8
+    |
+394 | impl Hydro {
+    | ---------- method in this implementation
+...
+436 |     fn push_share(&self, u: &[f64; COMPONENTS], d: [f64; 2]) -> f64 {
+    |        ^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-xx66q7jj/arm2/crates/sr-engine)
+warning: `sr-physics` (lib) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 13.70s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 14 tests
+test radforce::gpu_a_dense_hot_block_stays_finite_and_keeps_its_mass::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=50 sim_time=0.187450 until=none
+SR-RADFORCE gpu block: 50 steps, sim time 0.18744986155070364, mass invariant 4999.999918250 → 4999.999896473 (4.36e-9), floor_added 1840171.723000173, 0 non-finite values in the final dump
+ok
+test radforce::gpu_a_dense_hot_block_stays_finite_and_keeps_its_mass::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=50 sim_time=0.187450 until=none
+SR-RADFORCE gpu block: 50 steps, sim time 0.1874497472308576, mass invariant 4999.999918250 → 5000.000193389 (5.50e-8), floor_added 1840197.7543674689, 0 non-finite values in the final dump
+ok
+test radforce::gpu_momentum_gained_is_the_force_impulse_and_e_is_unchanged::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE gpu x, left: gained -1.655652887e-2, Σ Δt·f -1.655652966e-2, relative 4.73e-8
+SR-RADFORCE gpu x, right: gained 1.655652903e-2, Σ Δt·f 1.655652968e-2, relative 3.91e-8
+SR-RADFORCE gpu y, top: gained -7.564974851e-4, Σ Δt·f -7.564974683e-4, relative 2.22e-8
+SR-RADFORCE gpu y, bottom: gained 7.564974547e-4, Σ Δt·f 7.564974716e-4, relative 2.23e-8
+SR-RADFORCE gpu cells: worst |gained − Δt·f| 1.12e-10 of the largest Δt·f 2.94e-5; Σ, E, species 0e0 from the free step
+ok
+test radforce::gpu_momentum_gained_is_the_force_impulse_and_e_is_unchanged::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE gpu x, left: gained -1.655652887e-2, Σ Δt·f -1.655652966e-2, relative 4.73e-8
+SR-RADFORCE gpu x, right: gained 1.655652903e-2, Σ Δt·f 1.655652968e-2, relative 3.91e-8
+SR-RADFORCE gpu y, top: gained -7.564974851e-4, Σ Δt·f -7.564974683e-4, relative 2.22e-8
+SR-RADFORCE gpu y, bottom: gained 7.564974547e-4, Σ Δt·f 7.564974716e-4, relative 2.23e-8
+SR-RADFORCE gpu cells: worst |gained − Δt·f| 1.12e-10 of the largest Δt·f 2.94e-5; Σ, E, species 0e0 from the free step
+ok
+test radforce::gpu_p4_reads_the_previous_steps_flux::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE by-hand [0][0]: gained 2.069563485e-3, the hand F's 2.069563380e-3 (5.08e-8), P5's F after -2.069565790e-3 (2.00e0)
+SR-RADFORCE by-hand [0][1]: gained -2.069563485e-3, the hand F's -2.069563380e-3 (5.08e-8), P5's F after 2.069565790e-3 (2.00e0)
+SR-RADFORCE by-hand [1][0]: gained 9.456926897e-5, the hand F's 9.456927322e-5 (4.50e-8), P5's F after -9.456668291e-5 (2.00e0)
+SR-RADFORCE by-hand [1][1]: gained -9.456926897e-5, the hand F's -9.456927322e-5 (4.50e-8), P5's F after 9.456668291e-5 (2.00e0)
+ok
+test radforce::gpu_p4_reads_the_previous_steps_flux::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE by-hand [0][0]: gained 2.069563485e-3, the hand F's 2.069563380e-3 (5.08e-8), P5's F after -2.069565790e-3 (2.00e0)
+SR-RADFORCE by-hand [0][1]: gained -2.069563485e-3, the hand F's -2.069563380e-3 (5.08e-8), P5's F after 2.069565790e-3 (2.00e0)
+SR-RADFORCE by-hand [1][0]: gained 9.456926897e-5, the hand F's 9.456927322e-5 (4.50e-8), P5's F after -9.456668291e-5 (2.00e0)
+SR-RADFORCE by-hand [1][1]: gained -9.456926897e-5, the hand F's -9.456927322e-5 (4.50e-8), P5's F after 9.456668291e-5 (2.00e0)
+ok
+test radforce::gpu_the_net_push_is_taken_back::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE gpu net, pushed −x: gained -1.370263550e-3, oracle -1.370263628e-3, relative 5.68e-8
+SR-RADFORCE gpu net, pushed +x: gained 1.398599607e-3, oracle 1.398599503e-3, relative 7.43e-8
+SR-RADFORCE gpu net: N (1.034782e-3, 1.745103e-20), S 3.239442e-3; the grid's gain (1.82e-10, 0.00e0)
+ok
+test radforce::gpu_the_net_push_is_taken_back::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE gpu net, pushed −x: gained -1.370263550e-3, oracle -1.370263628e-3, relative 5.68e-8
+SR-RADFORCE gpu net, pushed +x: gained 1.398599607e-3, oracle 1.398599503e-3, relative 7.43e-8
+SR-RADFORCE gpu net: N (1.034782e-3, 1.745103e-20), S 3.239442e-3; the grid's gain (1.82e-10, 0.00e0)
+ok
+test radforce::gpu_the_push_spends_no_more_than_the_heat_above_the_floor::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE gpu cap, x left: gained -1.691647907e6, Σ s·Δt·f -1.585399825e3 (1.07e3), uncapped Σ Δt·f -1.692e6
+
+thread 'radforce::gpu_the_push_spends_no_more_than_the_heat_above_the_floor::jacobi' (934471) panicked at crates/sr-engine/tests/gpu/radforce.rs:481:9:
+gpu: the momentum gained -1691647.906769366 against Σ s·Δt·f -1585.3998254085936 (1.0660165844968412e3 > 1e-5)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test radforce::gpu_the_push_spends_no_more_than_the_heat_above_the_floor::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE gpu cap, x left: gained -1.691647907e6, Σ s·Δt·f -1.585399825e3 (1.07e3), uncapped Σ Δt·f -1.692e6
+
+thread 'radforce::gpu_the_push_spends_no_more_than_the_heat_above_the_floor::multigrid' (934478) panicked at crates/sr-engine/tests/gpu/radforce.rs:481:9:
+gpu: the momentum gained -1691647.906769366 against Σ s·Δt·f -1585.3998254085936 (1.0660165844968412e3 > 1e-5)
+FAILED
+test radforce::twin_a_dense_hot_block_stays_finite_and_keeps_its_mass ... SR-RADFORCE twin block: 50 steps to sim time 0.18745, E 5.9158e6, floor_added 3.4361e6, mass invariant 5000.000040920 → 5000.000040941 (4.21e-12)
+ok
+test radforce::twin_momentum_gained_is_the_force_impulse_and_e_is_unchanged ... SR-RADFORCE twin x, left: gained -1.655653014e-2, Σ Δt·f -1.655653014e-2, relative 0.00e0
+SR-RADFORCE twin x, right: gained 1.655653014e-2, Σ Δt·f 1.655653014e-2, relative 0.00e0
+SR-RADFORCE twin y, top: gained -7.564978593e-4, Σ Δt·f -7.564978593e-4, relative 5.73e-16
+SR-RADFORCE twin y, bottom: gained 7.564978593e-4, Σ Δt·f 7.564978593e-4, relative 7.17e-16
+SR-RADFORCE twin cells: worst |gained − Δt·f| 1.36e-20 of the largest Δt·f 2.94e-5; Σ, E, species 0e0 from the free step
+ok
+test radforce::twin_the_net_push_is_taken_back ... SR-RADFORCE twin net, pushed −x: gained -1.366491319e-3, oracle -1.366491319e-3, relative 0.00e0
+SR-RADFORCE twin net, pushed +x: gained 1.406143466e-3, oracle 1.406143466e-3, relative 0.00e0
+SR-RADFORCE twin net: N (1.034782e-3, -7.238823e-20), S 3.239442e-3; the grid's gain (-6.30e-18, -5.82e-20)
+ok
+test radforce::twin_the_push_spends_no_more_than_the_heat_above_the_floor ... SR-RADFORCE twin cap, x left: gained -1.676237303e6, Σ s·Δt·f -9.021301629e2 (1.86e3), uncapped Σ Δt·f -1.676e6
+
+thread 'radforce::twin_the_push_spends_no_more_than_the_heat_above_the_floor' (934668) panicked at crates/sr-engine/tests/gpu/radforce.rs:481:9:
+twin: the momentum gained -1676237.3028790925 against Σ s·Δt·f -902.1301628696168 (1.8570880807123128e3 > 1e-9)
+FAILED
+
+failures:
+
+failures:
+    radforce::gpu_the_push_spends_no_more_than_the_heat_above_the_floor::jacobi
+    radforce::gpu_the_push_spends_no_more_than_the_heat_above_the_floor::multigrid
+    radforce::twin_the_push_spends_no_more_than_the_heat_above_the_floor
+
+test result: FAILED. 11 passed; 3 failed; 0 ignored; 0 measured; 608 filtered out; finished in 7.03s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-25T14:33:16-05:00 radiation_force · plant push-net-kept · a fresh scratch copy of the tree
+planted push-net-kept: tests/plants/push-net-kept.patch -> crates/sr-physics/src/reference/hydro.rs, crates/sr-engine/shaders/hydro.wgsl
+== 2026-12-25T14:33:18-05:00 radiation_force · task M1-V1 · box laserax-ai :: bash tests/gpu.sh radforce physics
+-- radiation_force · exit=101 · 46.31 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-xx66q7jj/arm3/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-xx66q7jj/arm3/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 12.90s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 14 tests
+test radforce::gpu_a_dense_hot_block_stays_finite_and_keeps_its_mass::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=50 sim_time=0.187391 until=none
+SR-RADFORCE gpu block: 50 steps, sim time 0.18739083013497293, mass invariant 4999.999918250 → 5000.000181730 (5.27e-8), floor_added 1841825.749194721, 0 non-finite values in the final dump
+ok
+test radforce::gpu_a_dense_hot_block_stays_finite_and_keeps_its_mass::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=50 sim_time=0.187391 until=none
+SR-RADFORCE gpu block: 50 steps, sim time 0.1873908385168761, mass invariant 4999.999918250 → 4999.999801528 (2.33e-8), floor_added 1841836.9028214624, 0 non-finite values in the final dump
+ok
+test radforce::gpu_momentum_gained_is_the_force_impulse_and_e_is_unchanged::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE gpu x, left: gained -1.655652887e-2, Σ Δt·f -1.655652966e-2, relative 4.72e-8
+SR-RADFORCE gpu x, right: gained 1.655652903e-2, Σ Δt·f 1.655652968e-2, relative 3.93e-8
+SR-RADFORCE gpu y, top: gained -7.564974845e-4, Σ Δt·f -7.564974683e-4, relative 2.14e-8
+SR-RADFORCE gpu y, bottom: gained 7.564974554e-4, Σ Δt·f 7.564974716e-4, relative 2.14e-8
+SR-RADFORCE gpu cells: worst |gained − Δt·f| 1.12e-10 of the largest Δt·f 2.94e-5; Σ, E, species 0e0 from the free step
+ok
+test radforce::gpu_momentum_gained_is_the_force_impulse_and_e_is_unchanged::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE gpu x, left: gained -1.655652887e-2, Σ Δt·f -1.655652966e-2, relative 4.72e-8
+SR-RADFORCE gpu x, right: gained 1.655652903e-2, Σ Δt·f 1.655652968e-2, relative 3.93e-8
+SR-RADFORCE gpu y, top: gained -7.564974845e-4, Σ Δt·f -7.564974683e-4, relative 2.14e-8
+SR-RADFORCE gpu y, bottom: gained 7.564974554e-4, Σ Δt·f 7.564974716e-4, relative 2.14e-8
+SR-RADFORCE gpu cells: worst |gained − Δt·f| 1.12e-10 of the largest Δt·f 2.94e-5; Σ, E, species 0e0 from the free step
+ok
+test radforce::gpu_p4_reads_the_previous_steps_flux::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE by-hand [0][0]: gained 2.069563485e-3, the hand F's 2.069563380e-3 (5.08e-8), P5's F after -2.069565790e-3 (2.00e0)
+SR-RADFORCE by-hand [0][1]: gained -2.069563485e-3, the hand F's -2.069563380e-3 (5.08e-8), P5's F after 2.069565790e-3 (2.00e0)
+SR-RADFORCE by-hand [1][0]: gained 9.456926897e-5, the hand F's 9.456927322e-5 (4.50e-8), P5's F after -9.456668291e-5 (2.00e0)
+SR-RADFORCE by-hand [1][1]: gained -9.456926897e-5, the hand F's -9.456927322e-5 (4.50e-8), P5's F after 9.456668291e-5 (2.00e0)
+ok
+test radforce::gpu_p4_reads_the_previous_steps_flux::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE by-hand [0][0]: gained 2.069563485e-3, the hand F's 2.069563380e-3 (5.08e-8), P5's F after -2.069565790e-3 (2.00e0)
+SR-RADFORCE by-hand [0][1]: gained -2.069563485e-3, the hand F's -2.069563380e-3 (5.08e-8), P5's F after 2.069565790e-3 (2.00e0)
+SR-RADFORCE by-hand [1][0]: gained 9.456926897e-5, the hand F's 9.456927322e-5 (4.50e-8), P5's F after -9.456668291e-5 (2.00e0)
+SR-RADFORCE by-hand [1][1]: gained -9.456926897e-5, the hand F's -9.456927322e-5 (4.50e-8), P5's F after 9.456668291e-5 (2.00e0)
+ok
+test radforce::gpu_the_net_push_is_taken_back::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE gpu net, pushed −x: gained -1.034781577e-3, oracle -1.370263628e-3, relative 2.45e-1
+
+thread 'radforce::gpu_the_net_push_is_taken_back::jacobi' (938764) panicked at crates/sr-engine/tests/gpu/radforce.rs:380:9:
+gpu pushed −x: gained -1.034781576910504e-3 against the oracle's -1.370263628047481e-3 (2.4483029708306045e-1 > 1e-6)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test radforce::gpu_the_net_push_is_taken_back::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE gpu net, pushed −x: gained -1.034781577e-3, oracle -1.370263628e-3, relative 2.45e-1
+
+thread 'radforce::gpu_the_net_push_is_taken_back::multigrid' (939136) panicked at crates/sr-engine/tests/gpu/radforce.rs:380:9:
+gpu pushed −x: gained -1.034781576910504e-3 against the oracle's -1.370263628047481e-3 (2.4483029708306045e-1 > 1e-6)
+FAILED
+test radforce::gpu_the_push_spends_no_more_than_the_heat_above_the_floor::jacobi ... SR-PRECOND Jacobi
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE gpu cap, x left: gained -1.585399849e3, Σ s·Δt·f -1.585399825e3 (1.50e-8), uncapped Σ Δt·f -1.692e6
+SR-RADFORCE gpu cap, x right: gained 1.585399849e3, Σ s·Δt·f 1.585399825e3 (1.50e-8), uncapped Σ Δt·f 1.692e6
+SR-RADFORCE gpu cap: 408 cells capped below half the impulse; E's largest relative gap from the free step 2.03e-7
+ok
+test radforce::gpu_the_push_spends_no_more_than_the_heat_above_the_floor::multigrid ... SR-PRECOND Multigrid
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-RADFORCE gpu cap, x left: gained -1.585399849e3, Σ s·Δt·f -1.585399825e3 (1.50e-8), uncapped Σ Δt·f -1.692e6
+SR-RADFORCE gpu cap, x right: gained 1.585399849e3, Σ s·Δt·f 1.585399825e3 (1.50e-8), uncapped Σ Δt·f 1.692e6
+SR-RADFORCE gpu cap: 408 cells capped below half the impulse; E's largest relative gap from the free step 2.03e-7
+ok
+test radforce::twin_a_dense_hot_block_stays_finite_and_keeps_its_mass ... SR-RADFORCE twin block: 50 steps to sim time 0.18739, E 5.9163e6, floor_added 3.4377e6, mass invariant 5000.000040920 → 5000.000040941 (4.22e-12)
+ok
+test radforce::twin_momentum_gained_is_the_force_impulse_and_e_is_unchanged ... SR-RADFORCE twin x, left: gained -1.655653014e-2, Σ Δt·f -1.655653014e-2, relative 0.00e0
+SR-RADFORCE twin x, right: gained 1.655653014e-2, Σ Δt·f 1.655653014e-2, relative 0.00e0
+SR-RADFORCE twin y, top: gained -7.564978593e-4, Σ Δt·f -7.564978593e-4, relative 7.17e-16
+SR-RADFORCE twin y, bottom: gained 7.564978593e-4, Σ Δt·f 7.564978593e-4, relative 7.17e-16
+SR-RADFORCE twin cells: worst |gained − Δt·f| 1.36e-20 of the largest Δt·f 2.94e-5; Σ, E, species 0e0 from the free step
+ok
+test radforce::twin_the_net_push_is_taken_back ... SR-RADFORCE twin net, pushed −x: gained -1.034781526e-3, oracle -1.366491319e-3, relative 2.43e-1
+
+thread 'radforce::twin_the_net_push_is_taken_back' (940275) panicked at crates/sr-engine/tests/gpu/radforce.rs:380:9:
+twin pushed −x: gained -1.0347815262504864e-3 against the oracle's -1.3664913194507012e-3 (2.4274562778309833e-1 > 1e-6)
+FAILED
+test radforce::twin_the_push_spends_no_more_than_the_heat_above_the_floor ... SR-RADFORCE twin cap, x left: gained -9.021301629e2, Σ s·Δt·f -9.021301629e2 (0.00e0), uncapped Σ Δt·f -1.676e6
+SR-RADFORCE twin cap, x right: gained 9.021301629e2, Σ s·Δt·f 9.021301629e2 (0.00e0), uncapped Σ Δt·f 1.676e6
+SR-RADFORCE twin cap: 284 cells capped below half the impulse; E's largest relative gap from the free step 0.00e0
+ok
+
+failures:
+
+failures:
+    radforce::gpu_the_net_push_is_taken_back::jacobi
+    radforce::gpu_the_net_push_is_taken_back::multigrid
+    radforce::twin_the_net_push_is_taken_back
+
+test result: FAILED. 11 passed; 3 failed; 0 ignored; 0 measured; 608 filtered out; finished in 33.27s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

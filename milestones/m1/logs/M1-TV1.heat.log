@@ -1,0 +1,6 @@
+STATUS {"adapter": "NVIDIA GeForce RTX 5090", "fps": 73.0, "frame": 182, "sim_time": 3.130492001771927, "status": "ready", "step": 7}
+SHOT heat-0-before step=8 sim_time=3.577705144882202 :: two fresh blobs of hydrogen, paused; pointer on the left one
+SHOT heat-1-second step=8 sim_time=3.577705144882202 :: Heat held 1.0 s on the left blob; pointer on it
+SHOT heat-2-tap step=8 sim_time=3.577705144882202 :: one tap (0.3 s) of Heat on the right blob; pointer on it
+SHOT heat-3-heatview step=8 sim_time=3.577705144882202 :: both blobs in the Heat view (left 1 s, right tap); pointer on the right one
+SHOT heat-4-three-seconds step=8 sim_time=3.577705144882202 :: the left blob after 2 more seconds of Heat (3 s in all), Glow

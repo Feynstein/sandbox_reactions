@@ -1,0 +1,18 @@
+== 2026-12-26T01:03:49-05:00 virial · task M1-V1 · box laserax-ai :: bash tests/gpu.sh virial physics
+-- virial · exit=0 · 225.66 s
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test virial::the_sun_like_is_in_virial_equilibrium_20_tau_dyn_after_ignition ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=673 sim_time=8.840521 until=met
+SR-VIRIAL ignition at step 673, t 8.841, τ_dyn 1.9985; target t = 48.811 (ignition + 20 τ_dyn)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=4119 sim_time=48.814806 until=met
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-VIRIAL step 4119 t 48.815 (20.00 τ_dyn after ignition at step 673): K 161.3620, ∫Π dA 298904.2659, W -603209.0299 (ledger -603208.9506); 2P/|W| 0.9910 (the object's own Some(0.9909891433507356)); (2K + 2∫Π dA)/W + 1 = +0.00842 (bound 0.03)
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 621 filtered out; finished in 225.47s
+
+

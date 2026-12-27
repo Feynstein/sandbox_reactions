@@ -1,0 +1,12 @@
+--- a/crates/sr-app/src/ui/right.rs
++++ b/crates/sr-app/src/ui/right.rs
+@@ -117,7 +117,8 @@
+     /// star not yet named. None at any other stage.
+     fn name(&self, shown: Option<Stage>) -> Option<Stage> {
+         match shown? {
+-            Stage::FailedStar if self.failed => None,
++            // Planted: no wait, a failed star is named at once (M0's readout).
++            Stage::FailedStar => None,
+             Stage::Cloud | Stage::Collapsing | Stage::Protostar | Stage::FailedStar => Some(self.early.unwrap_or(Stage::Cloud)),
+             _ => None,
+         }

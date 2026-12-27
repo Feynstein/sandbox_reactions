@@ -1,0 +1,24 @@
+==== 2026-12-25T16:05:05-05:00 measure_ui · clean · a fresh scratch copy of the tree
+== 2026-12-25T16:05:06-05:00 measure_ui[run] · task M1-V1 · box laserax-ai :: bash tests/measure/check.sh {case}
+== 2026-12-25T16:05:06-05:00 measure_ui[refuse] · task M1-V1 · box laserax-ai :: bash tests/measure/check.sh {case}
+-- measure_ui[run] · exit=0 · 8.24 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-UI p95_ms=4.966 frames=20 adapter=llvmpipe (LLVM 20.1.2, 256 bits)
+SR-UI render_reserve_ms=5.466 file=/tmp/tmp.aUbFuZ8vkI/cal.json (the next build embeds it)
+measure-ui run: SR-UI p95_ms=4.966, the copy holds render_reserve_ms = p95 + 0.5, every other key and the real file unchanged
+=== GO ===
+
+-- measure_ui[refuse] · exit=0 · 9.49 s
+measure-ui refuse: a bad frame count, a missing one, --capture beside it, --calibration alone → exit 4; a file that is no calibration → exit 3, untouched; a software adapter without --calibration → exit 3, the real file untouched
+=== GO ===
+
+==== 2026-12-25T16:05:15-05:00 measure_ui · plant measure-no-write · a fresh scratch copy of the tree
+planted measure-no-write: tests/plants/measure-no-write.patch -> crates/sr-app/src/measure.rs
+== 2026-12-25T16:05:17-05:00 measure_ui[run] · task M1-V1 · box laserax-ai :: bash tests/measure/check.sh {case}
+-- measure_ui[run] · exit=1 · 8.14 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-UI p95_ms=5.604 frames=20 adapter=llvmpipe (LLVM 20.1.2, 256 bits)
+SR-UI render_reserve_ms=6.104 file=/tmp/tmp.H8YBcKVpOD/cal.json (the next build embeds it)
+render_reserve_ms 1.267, expected 5.604 + 0.5
+=== NO-GO: the copy does not hold p95 + 0.5 and nothing else new ===
+

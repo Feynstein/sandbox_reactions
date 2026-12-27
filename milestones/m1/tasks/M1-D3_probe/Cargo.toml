@@ -1,0 +1,11 @@
+# M1-D3's probe, outside the workspace: it only reads dumps. Build with CARGO_TARGET_DIR outside the repo's crates.
+[package]
+name = "m1-d3-probe"
+version = "0.0.0"
+edition = "2021"
+[dependencies]
+sr-physics = { path = "../../../../crates/sr-physics" }
+serde_json = "1.0"
+[workspace]
+[profile.release]
+opt-level = 3

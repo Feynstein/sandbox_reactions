@@ -1,0 +1,13 @@
+squeeze-label-tick (scope `squeeze`, M1-D31): a tick hands the shown label over as the stage the clock banks: the Massive's own life
+reads si_burn 12.84 t.u. against o_burn's 12.75, and the chain is red (M1-D31's symptom).
+--- a/crates/sr-engine/tests/gpu/squeeze.rs
++++ b/crates/sr-engine/tests/gpu/squeeze.rs
+@@ -272,7 +272,7 @@
+         if s.last().is_none_or(|p| p.shown != star.shown) {
+             println!("{id} step={} t={:.2} shown={} M={:.1} X_H,c={:.3}", t.step, t.sim_time, star.shown.unwrap_or("none"), star.mass, star.x_h_c);
+         }
+-        s.push(Sample { t: t.sim_time, shown: star.shown, banked: star.burning });
++        s.push(Sample { t: t.sim_time, shown: star.shown, banked: star.shown });
+         // A Sun-like cloud that fails before it has shone has no main sequence to read the clocks of: cut at once, not at the step cap.
+         let shone = s.iter().any(|p| p.shown == Some("main_sequence"));
+         if gaps && !shone && star.shown == Some("failed_star") {

@@ -16,6 +16,7 @@
   #sr-no-webgpu[hidden] { display: none; }
   #sr-no-webgpu h1 { font-size: 18px; font-weight: 600; margin: 0 0 16px; }
   #sr-no-webgpu p { margin: 0 0 16px; }
+  #sr-home { color: #E6EAF2; }
 </style>
 <!-- trunk builds sr-app for wasm32; its own auto-loader is stripped (strip-autoload.mjs): the script below loads the wasm, once WebGPU is confirmed. -->
 <link data-trunk rel="rust" href="../crates/sr-app/Cargo.toml" data-bin="sandbox-reactions" data-wasm-opt="z" />
@@ -27,6 +28,8 @@
   <h1>Sandbox Reactions needs WebGPU</h1>
   <p>Your browser does not support WebGPU yet. Sandbox Reactions uses it to run its physics on your graphics card.</p>
   <p>It runs in Google Chrome on Windows, macOS and ChromeOS (and on Linux with recent Intel or NVIDIA graphics), in Safari 26, and in Firefox on Windows and macOS.</p>
+  <!-- The way back to Tykun Games (m1_contrat.md §4.3): `/` of this address, never a path relative to the game's folder. -->
+  <a id="sr-home" href="/">All the games</a>
 </div>
 <!-- The WebGPU check (m0_contrat.md §3.5, §6.2.4): inline and ahead of the wasm, which only the last lines load. -->
 <script type="module">
@@ -43,6 +46,25 @@
     document.getElementById("sr-no-webgpu").hidden = false;
     state("no-webgpu");
   } else {
+    // The app draws on a canvas of its own and each finished frame is handed to the page's as a bitmap: on linux-pc's headless
+    // Chrome 159 every texture a WebGPU canvas gives stays in the GPU process (13 KB a frame), and each step pays for them (M1-D10).
+    // Where an off-screen canvas has no WebGPU, the page's canvas is drawn on directly.
+    const offscreen = (shown) => {
+      const own = window.OffscreenCanvas && new OffscreenCanvas(1, 1), gpu = own?.getContext("webgpu");
+      const bitmap = gpu && shown.getContext("bitmaprenderer");
+      if (!bitmap) return;
+      const texture = gpu.getCurrentTexture.bind(gpu);
+      let due = false;
+      gpu.getCurrentTexture = () => {
+        if (own.width !== shown.width || own.height !== shown.height) Object.assign(own, { width: shown.width, height: shown.height });
+        // The frame is recorded and submitted in this same task; the microtask runs right after it.
+        if (!due) queueMicrotask(() => { due = false; bitmap.transferFromImageBitmap(own.transferToImageBitmap()); });
+        due = true;
+        return texture();
+      };
+      shown.getContext = (kind, ...options) => (kind === "webgpu" ? gpu : HTMLCanvasElement.prototype.getContext.call(shown, kind, ...options));
+    };
+    offscreen(document.getElementById("sr-canvas"));
     try {
       const app = await import("./sandbox-reactions.js");
       await app.default({ module_or_path: "./sandbox-reactions_bg.wasm" });

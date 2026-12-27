@@ -1,0 +1,612 @@
+# M1-D10 2026-12-23T09:25:06-05:00 load 1.52, 2.55, 4.18
+web: ready on port 47840, 0.0s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-T6.launch.web.log)
+services: 1, ready: 1
+=== GO ===
+web life sun: /usr/bin/google-chrome (159.0.8154.58) on linux, flags --headless=new --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu, http://127.0.0.1:47840/?preset=sun&rung=0&slowdown=off
+page: console.error: Failed to load resource: the server responded with a status of 404 (File not found)
+SR-ADAPTER  (BrowserWebGpu, Other, driver )
+SR-CHROME-ADAPTER vendor=nvidia architecture=turing device= description= fallback=false
+visible yes
+life 5.1 step=115 time=2.430 fps=61 stage=collapsing ending=- visible=yes
+life 10.1 step=229 time=3.795 fps=61 stage=collapsing ending=- visible=yes
+life 15.1 step=322 time=4.667 fps=61 stage=protostar ending=- visible=yes
+life 20.1 step=415 time=5.570 fps=61 stage=protostar ending=- visible=yes
+life 25.2 step=509 time=6.606 fps=61 stage=protostar ending=- visible=yes
+life 30.2 step=595 time=7.685 fps=61 stage=protostar ending=- visible=yes
+life 35.2 step=702 time=9.104 fps=60 stage=main_sequence ending=- visible=yes
+life 40.2 step=805 time=10.310 fps=61 stage=main_sequence ending=- visible=yes
+life 45.2 step=905 time=11.466 fps=61 stage=main_sequence ending=- visible=yes
+life 50.3 step=1000 time=12.624 fps=61 stage=main_sequence ending=- visible=yes
+life 55.3 step=1098 time=13.865 fps=61 stage=main_sequence ending=- visible=yes
+life 60.3 step=1196 time=15.054 fps=61 stage=main_sequence ending=- visible=yes
+life 65.3 step=1291 time=16.149 fps=60 stage=main_sequence ending=- visible=yes
+life 70.3 step=1385 time=17.234 fps=61 stage=main_sequence ending=- visible=yes
+life 75.4 step=1479 time=18.352 fps=61 stage=main_sequence ending=- visible=yes
+life 80.4 step=1568 time=19.423 fps=61 stage=main_sequence ending=- visible=yes
+life 85.4 step=1654 time=20.446 fps=61 stage=main_sequence ending=- visible=yes
+life 90.4 step=1738 time=21.431 fps=61 stage=main_sequence ending=- visible=yes
+life 95.4 step=1824 time=22.421 fps=61 stage=main_sequence ending=- visible=yes
+life 100.4 step=1909 time=23.415 fps=61 stage=main_sequence ending=- visible=yes
+life 105.5 step=1989 time=24.342 fps=60 stage=main_sequence ending=- visible=yes
+life 110.5 step=2065 time=25.232 fps=61 stage=main_sequence ending=- visible=yes
+life 115.0 step=2139 time=26.081 fps=61 stage=main_sequence ending=- visible=yes
+life 120.0 step=2198 time=26.717 fps=60 stage=main_sequence ending=- visible=yes
+life 125.0 step=2269 time=27.479 fps=61 stage=main_sequence ending=- visible=yes
+life 130.1 step=2340 time=28.206 fps=61 stage=main_sequence ending=- visible=yes
+life 135.1 step=2411 time=28.969 fps=61 stage=main_sequence ending=- visible=yes
+life 140.1 step=2484 time=29.756 fps=60 stage=main_sequence ending=- visible=yes
+life 145.1 step=2555 time=30.553 fps=61 stage=main_sequence ending=- visible=yes
+life 150.1 step=2623 time=31.313 fps=60 stage=main_sequence ending=- visible=yes
+life 155.1 step=2688 time=32.036 fps=61 stage=main_sequence ending=- visible=yes
+life 160.2 step=2752 time=32.758 fps=61 stage=main_sequence ending=- visible=yes
+life 165.2 step=2812 time=33.433 fps=61 stage=main_sequence ending=- visible=yes
+life 170.2 step=2856 time=33.914 fps=60 stage=main_sequence ending=- visible=yes
+life 175.3 step=2862 time=33.983 fps=59 stage=main_sequence ending=- visible=yes
+life 180.3 step=2876 time=34.143 fps=48 stage=main_sequence ending=- visible=yes
+life 185.0 step=2883 time=34.223 fps=58 stage=main_sequence ending=- visible=yes
+life 190.0 step=2886 time=34.257 fps=31 stage=main_sequence ending=- visible=yes
+life 195.2 step=2894 time=34.349 fps=55 stage=main_sequence ending=- visible=yes
+life 200.4 step=2896 time=34.372 fps=21 stage=main_sequence ending=- visible=yes
+life 205.2 step=2902 time=34.429 fps=17 stage=main_sequence ending=- visible=yes
+life 210.4 step=2906 time=34.475 fps=61 stage=main_sequence ending=- visible=yes
+life 215.3 step=2910 time=34.521 fps=54 stage=main_sequence ending=- visible=yes
+life 220.4 step=2917 time=34.590 fps=59 stage=main_sequence ending=- visible=yes
+life 225.1 step=2922 time=34.635 fps=61 stage=main_sequence ending=- visible=yes
+life 230.4 step=2925 time=34.670 fps=10 stage=main_sequence ending=- visible=yes
+life 235.5 step=2929 time=34.704 fps=22 stage=main_sequence ending=- visible=yes
+life 240.3 step=2931 time=34.727 fps=31 stage=main_sequence ending=- visible=yes
+life 245.3 step=2933 time=34.750 fps=18 stage=main_sequence ending=- visible=yes
+life 251.1 step=2935 time=34.773 fps=25 stage=main_sequence ending=- visible=yes
+life 255.3 step=2936 time=34.784 fps=2 stage=main_sequence ending=- visible=yes
+life 260.2 step=2938 time=34.807 fps=26 stage=main_sequence ending=- visible=yes
+life 265.7 step=2942 time=34.842 fps=17 stage=main_sequence ending=- visible=yes
+life 270.2 step=2942 time=34.842 fps=1 stage=main_sequence ending=- visible=yes
+life 275.0 step=2945 time=34.876 fps=10 stage=main_sequence ending=- visible=yes
+life 280.4 step=2948 time=34.910 fps=52 stage=main_sequence ending=- visible=yes
+life 286.0 step=2950 time=34.933 fps=36 stage=main_sequence ending=- visible=yes
+life 290.2 step=2951 time=34.945 fps=1 stage=main_sequence ending=- visible=yes
+life 295.7 step=2954 time=34.979 fps=6 stage=main_sequence ending=- visible=yes
+life 301.7 step=2954 time=34.979 fps=1 stage=main_sequence ending=- visible=yes
+life 305.5 step=2956 time=35.002 fps=19 stage=main_sequence ending=- visible=yes
+life 310.2 step=2958 time=35.025 fps=8 stage=main_sequence ending=- visible=yes
+life 315.4 step=2958 time=35.025 fps=1 stage=main_sequence ending=- visible=yes
+life 320.2 step=2960 time=35.048 fps=50 stage=main_sequence ending=- visible=yes
+life 325.8 step=2961 time=35.059 fps=2 stage=main_sequence ending=- visible=yes
+life 330.4 step=2962 time=35.071 fps=1 stage=main_sequence ending=- visible=yes
+life 335.2 step=2963 time=35.082 fps=1 stage=main_sequence ending=- visible=yes
+life 340.1 step=2965 time=35.105 fps=28 stage=main_sequence ending=- visible=yes
+life 345.3 step=2967 time=35.128 fps=8 stage=main_sequence ending=- visible=yes
+life 350.6 step=2967 time=35.128 fps=1 stage=main_sequence ending=- visible=yes
+life 355.6 step=2968 time=35.139 fps=7 stage=main_sequence ending=- visible=yes
+life 360.4 step=2969 time=35.151 fps=20 stage=main_sequence ending=- visible=yes
+life 365.1 step=2970 time=35.162 fps=9 stage=main_sequence ending=- visible=yes
+life 371.1 step=2971 time=35.174 fps=7 stage=main_sequence ending=- visible=yes
+life 375.5 step=2972 time=35.185 fps=4 stage=main_sequence ending=- visible=yes
+life 380.3 step=2978 time=35.242 fps=61 stage=main_sequence ending=- visible=yes
+life 385.2 step=2980 time=35.265 fps=10 stage=main_sequence ending=- visible=yes
+life 390.1 step=2988 time=35.357 fps=60 stage=main_sequence ending=- visible=yes
+life 395.1 step=2990 time=35.380 fps=25 stage=main_sequence ending=- visible=yes
+life 400.2 step=2994 time=35.426 fps=12 stage=main_sequence ending=- visible=yes
+life 405.1 step=2996 time=35.448 fps=42 stage=main_sequence ending=- visible=yes
+life 410.6 step=3002 time=35.517 fps=61 stage=main_sequence ending=- visible=yes
+life 415.1 step=3004 time=35.540 fps=26 stage=main_sequence ending=- visible=yes
+life 420.8 step=3007 time=35.574 fps=17 stage=main_sequence ending=- visible=yes
+life 425.4 step=3008 time=35.586 fps=37 stage=main_sequence ending=- visible=yes
+life 430.5 step=3013 time=35.643 fps=26 stage=main_sequence ending=- visible=yes
+life 435.2 step=3017 time=35.689 fps=61 stage=main_sequence ending=- visible=yes
+life 440.2 step=3034 time=35.872 fps=60 stage=main_sequence ending=- visible=yes
+life 445.2 step=3053 time=36.089 fps=60 stage=main_sequence ending=- visible=yes
+life 450.2 step=3072 time=36.294 fps=61 stage=main_sequence ending=- visible=yes
+life 455.2 step=3111 time=36.716 fps=61 stage=main_sequence ending=- visible=yes
+life 460.3 step=3154 time=37.195 fps=61 stage=main_sequence ending=- visible=yes
+life 465.3 step=3200 time=37.695 fps=61 stage=main_sequence ending=- visible=yes
+life 470.3 step=3234 time=38.071 fps=61 stage=main_sequence ending=- visible=yes
+life 475.3 step=3275 time=38.537 fps=61 stage=main_sequence ending=- visible=yes
+life 480.3 step=3317 time=39.004 fps=61 stage=main_sequence ending=- visible=yes
+life 485.4 step=3367 time=39.573 fps=61 stage=main_sequence ending=- visible=yes
+life 490.4 step=3418 time=40.154 fps=61 stage=main_sequence ending=- visible=yes
+life 495.4 step=3467 time=40.700 fps=61 stage=main_sequence ending=- visible=yes
+life 500.4 step=3517 time=41.268 fps=61 stage=main_sequence ending=- visible=yes
+life 505.4 step=3566 time=41.824 fps=61 stage=main_sequence ending=- visible=yes
+life 510.5 step=3616 time=42.390 fps=61 stage=main_sequence ending=- visible=yes
+life 515.5 step=3663 time=42.911 fps=61 stage=main_sequence ending=- visible=yes
+life 520.5 step=3711 time=43.443 fps=61 stage=main_sequence ending=- visible=yes
+life 525.0 step=3750 time=43.884 fps=61 stage=main_sequence ending=- visible=yes
+life 530.0 step=3798 time=44.427 fps=61 stage=main_sequence ending=- visible=yes
+life 535.1 step=3846 time=44.970 fps=61 stage=main_sequence ending=- visible=yes
+life 540.1 step=3893 time=45.490 fps=60 stage=main_sequence ending=- visible=yes
+=== NO-GO: no ending in 9 min ===
+lives=1 without_ending=1
+=== NO-GO: 1 of 1 lives read no ending ===
+web: pid 2199409 stopped
+services: 1, stopped: 1
+=== GO ===
+# probe_live gc at 150,270 2026-12-23T09:34:17-05:00 load 4.96 8.44 6.66
+t=10 step=207 steps_s=20.25 fps=61 gpu-process_rss=632 gpu-process_cpu=99% renderer_rss=637 renderer_cpu=13% heap=3.8 live/made: createBuffer=119/497 createBindGroup=265/860 createView=86/654 getBindGroupLayout=113/856 createCommandEncoder=112/868 getCurrentTexture=81/639 finish=112/868 beginComputePass=279/2061
+t=20 step=397 steps_s=19.00 fps=61 gpu-process_rss=689 gpu-process_cpu=96% renderer_rss=639 renderer_cpu=11% heap=3.7 live/made: createBuffer=97/680 createBindGroup=221/1226 createView=36/1254 getBindGroupLayout=69/1222 createCommandEncoder=40/1651 getCurrentTexture=31/1239 finish=40/1651 beginComputePass=81/3708
+t=30 step=598 steps_s=20.11 fps=61 gpu-process_rss=672 gpu-process_cpu=97% renderer_rss=637 renderer_cpu=12% heap=3.2 live/made: createBuffer=103/883 createBindGroup=287/1632 createView=119/1854 getBindGroupLayout=84/1628 createCommandEncoder=156/2454 getCurrentTexture=114/1839 finish=156/2454 beginComputePass=378/5535
+t=40 step=809 steps_s=21.09 fps=61 gpu-process_rss=680 gpu-process_cpu=97% renderer_rss=641 renderer_cpu=14% heap=3.2 live/made: createBuffer=63/1090 createBindGroup=207/2046 createView=12/2454 getBindGroupLayout=4/2042 createCommandEncoder=9/3261 getCurrentTexture=7/2439 finish=9/3261 beginComputePass=18/7398
+t=50 step=1005 steps_s=19.59 fps=61 gpu-process_rss=690 gpu-process_cpu=90% renderer_rss=643 renderer_cpu=13% heap=3.6 live/made: createBuffer=90/1286 createBindGroup=261/2438 createView=92/3054 getBindGroupLayout=58/2434 createCommandEncoder=116/4057 getCurrentTexture=87/3039 finish=116/4057 beginComputePass=261/9162
+t=60 step=1202 steps_s=19.71 fps=60 gpu-process_rss=697 gpu-process_cpu=90% renderer_rss=644 renderer_cpu=12% heap=4.0 live/made: createBuffer=114/1480 createBindGroup=309/2826 createView=171/3654 getBindGroupLayout=106/2822 createCommandEncoder=219/4851 getCurrentTexture=166/3639 finish=219/4851 beginComputePass=477/10908
+t=70 step=1390 steps_s=18.79 fps=61 gpu-process_rss=707 gpu-process_cpu=90% renderer_rss=646 renderer_cpu=12% heap=3.7 live/made: createBuffer=66/1667 createBindGroup=213/3200 createView=20/4254 getBindGroupLayout=10/3196 createCommandEncoder=20/5638 getCurrentTexture=15/4239 finish=20/5638 beginComputePass=45/12591
+t=80 step=1574 steps_s=18.42 fps=61 gpu-process_rss=717 gpu-process_cpu=89% renderer_rss=649 renderer_cpu=10% heap=4.1 live/made: createBuffer=84/1848 createBindGroup=249/3562 createView=85/4854 getBindGroupLayout=46/3558 createCommandEncoder=103/6419 getCurrentTexture=80/4839 finish=103/6419 beginComputePass=207/14220
+t=90 step=1745 steps_s=17.08 fps=61 gpu-process_rss=727 gpu-process_cpu=89% renderer_rss=649 renderer_cpu=10% heap=4.4 live/made: createBuffer=98/2018 createBindGroup=277/3902 createView=134/5454 getBindGroupLayout=74/3898 createCommandEncoder=166/7189 getCurrentTexture=129/5439 finish=166/7189 beginComputePass=333/15750
+t=100 step=1915 steps_s=17.01 fps=61 gpu-process_rss=736 gpu-process_cpu=89% renderer_rss=652 renderer_cpu=10% heap=4.7 live/made: createBuffer=109/2186 createBindGroup=299/4238 createView=178/6054 getBindGroupLayout=96/4234 createCommandEncoder=221/7957 getCurrentTexture=173/6039 finish=221/7957 beginComputePass=432/17262
+t=110 step=2071 steps_s=15.60 fps=61 gpu-process_rss=747 gpu-process_cpu=89% renderer_rss=655 renderer_cpu=9% heap=4.9 live/made: createBuffer=109/2341 createBindGroup=299/4548 createView=195/6654 getBindGroupLayout=96/4544 createCommandEncoder=238/8712 getCurrentTexture=190/6639 finish=238/8712 beginComputePass=432/18657
+t=120 step=2206 steps_s=13.51 fps=61 gpu-process_rss=764 gpu-process_cpu=95% renderer_rss=658 renderer_cpu=9% heap=5.0 live/made: createBuffer=103/2488 createBindGroup=287/4842 createView=181/7254 getBindGroupLayout=84/4838 createCommandEncoder=218/9459 getCurrentTexture=176/7239 finish=218/9459 beginComputePass=378/19980
+t=130 step=2350 steps_s=14.39 fps=60 gpu-process_rss=775 gpu-process_cpu=95% renderer_rss=661 renderer_cpu=10% heap=5.1 live/made: createBuffer=99/2631 createBindGroup=279/5128 createView=161/7854 getBindGroupLayout=76/5124 createCommandEncoder=194/10202 getCurrentTexture=156/7839 finish=194/10202 beginComputePass=342/21267
+t=140 step=2496 steps_s=14.59 fps=61 gpu-process_rss=768 gpu-process_cpu=95% renderer_rss=663 renderer_cpu=10% heap=3.3 live/made: createBuffer=87/2775 createBindGroup=255/5416 createView=115/8454 getBindGroupLayout=52/5412 createCommandEncoder=136/10946 getCurrentTexture=110/8439 finish=136/10946 beginComputePass=234/22563
+t=150 forced JS garbage collection
+t=150 step=2638 steps_s=14.20 fps=60 gpu-process_rss=775 gpu-process_cpu=95% renderer_rss=636 renderer_cpu=10% heap=3.5 live/made: createBuffer=91/2915 createBindGroup=263/5696 createView=140/9054 getBindGroupLayout=60/5692 createCommandEncoder=165/11686 getCurrentTexture=135/9039 finish=165/11686 beginComputePass=270/23823
+t=160 step=2767 steps_s=12.90 fps=61 gpu-process_rss=781 gpu-process_cpu=92% renderer_rss=638 renderer_cpu=11% heap=3.7 live/made: createBuffer=94/3043 createBindGroup=269/5952 createView=168/9654 getBindGroupLayout=66/5948 createCommandEncoder=196/12414 getCurrentTexture=163/9639 finish=196/12414 beginComputePass=297/24975
+t=170 step=2892 steps_s=12.51 fps=60 gpu-process_rss=789 gpu-process_cpu=91% renderer_rss=640 renderer_cpu=11% heap=3.8 live/made: createBuffer=92/3167 createBindGroup=265/6200 createView=160/10254 getBindGroupLayout=62/6196 createCommandEncoder=186/13138 getCurrentTexture=155/10239 finish=186/13138 beginComputePass=279/26091
+t=180 step=3009 steps_s=11.69 fps=61 gpu-process_rss=795 gpu-process_cpu=91% renderer_rss=643 renderer_cpu=12% heap=3.9 live/made: createBuffer=84/3282 createBindGroup=249/6430 createView=151/10854 getBindGroupLayout=46/6426 createCommandEncoder=169/13853 getCurrentTexture=146/10839 finish=169/13853 beginComputePass=207/27126
+t=190 step=3129 steps_s=11.99 fps=60 gpu-process_rss=803 gpu-process_cpu=95% renderer_rss=645 renderer_cpu=14% heap=4.0 live/made: createBuffer=84/3401 createBindGroup=249/6668 createView=127/11454 getBindGroupLayout=46/6664 createCommandEncoder=145/14572 getCurrentTexture=122/11439 finish=145/14572 beginComputePass=207/28197
+t=200 step=3230 steps_s=10.10 fps=61 gpu-process_rss=811 gpu-process_cpu=97% renderer_rss=648 renderer_cpu=21% heap=4.1 live/made: createBuffer=75/3501 createBindGroup=231/6868 createView=87/12055 getBindGroupLayout=28/6864 createCommandEncoder=96/15273 getCurrentTexture=82/12040 finish=96/15273 beginComputePass=126/29097
+t=210 step=3331 steps_s=10.10 fps=60 gpu-process_rss=818 gpu-process_cpu=96% renderer_rss=650 renderer_cpu=23% heap=4.1 live/made: createBuffer=66/3600 createBindGroup=213/7066 createView=37/12654 getBindGroupLayout=10/7062 createCommandEncoder=37/15971 getCurrentTexture=32/12639 finish=37/15971 beginComputePass=45/29988
+t=220 step=3426 steps_s=9.50 fps=61 gpu-process_rss=826 gpu-process_cpu=97% renderer_rss=652 renderer_cpu=23% heap=4.8 live/made: createBuffer=95/3695 createBindGroup=271/7256 createView=225/13255 getBindGroupLayout=68/7252 createCommandEncoder=254/16667 getCurrentTexture=220/13240 finish=254/16667 beginComputePass=306/30843
+t=230 step=3522 steps_s=9.60 fps=61 gpu-process_rss=844 gpu-process_cpu=98% renderer_rss=655 renderer_cpu=20% heap=4.7 live/made: createBuffer=83/3790 createBindGroup=247/7446 createView=144/13855 getBindGroupLayout=44/7442 createCommandEncoder=161/17362 getCurrentTexture=139/13840 finish=161/17362 beginComputePass=198/31698
+t=240 step=3605 steps_s=8.29 fps=61 gpu-process_rss=852 gpu-process_cpu=97% renderer_rss=658 renderer_cpu=22% heap=4.7 live/made: createBuffer=72/3881 createBindGroup=225/7628 createView=82/14455 getBindGroupLayout=22/7624 createCommandEncoder=88/18053 getCurrentTexture=77/14440 finish=88/18053 beginComputePass=99/32517
+t=250 step=3697 steps_s=9.21 fps=61 gpu-process_rss=849 gpu-process_cpu=98% renderer_rss=659 renderer_cpu=23% heap=3.4 live/made: createBuffer=96/3972 createBindGroup=273/7810 createView=237/15055 getBindGroupLayout=70/7806 createCommandEncoder=267/18744 getCurrentTexture=232/15040 finish=267/18744 beginComputePass=315/33336
+t=260 step=3790 steps_s=9.27 fps=61 gpu-process_rss=854 gpu-process_cpu=99% renderer_rss=658 renderer_cpu=23% heap=3.4 live/made: createBuffer=79/4065 createBindGroup=239/7996 createView=128/15655 getBindGroupLayout=36/7992 createCommandEncoder=141/19437 getCurrentTexture=123/15640 finish=141/19437 beginComputePass=162/34173
+t=270 forced JS garbage collection
+t=270 step=3879 steps_s=8.93 fps=61 gpu-process_rss=862 gpu-process_cpu=99% renderer_rss=635 renderer_cpu=22% heap=3.2 live/made: createBuffer=72/4153 createBindGroup=225/8172 createView=71/16255 getBindGroupLayout=22/8168 createCommandEncoder=77/20125 getCurrentTexture=66/16240 finish=77/20125 beginComputePass=99/34965
+t=280 step=3968 steps_s=8.90 fps=61 gpu-process_rss=867 gpu-process_cpu=99% renderer_rss=638 renderer_cpu=22% heap=3.2 live/made: createBuffer=61/4240 createBindGroup=203/8346 createView=5/16855 getBindGroupLayout=0/8342 createCommandEncoder=0/20812 getCurrentTexture=0/16840 finish=0/20812 beginComputePass=0/35748
+t=290 step=4048 steps_s=8.00 fps=61 gpu-process_rss=876 gpu-process_cpu=101% renderer_rss=640 renderer_cpu=21% heap=3.7 live/made: createBuffer=81/4320 createBindGroup=243/8506 createView=159/17455 getBindGroupLayout=40/8502 createCommandEncoder=174/21492 getCurrentTexture=154/17440 finish=174/21492 beginComputePass=180/36468
+t=300 step=4132 steps_s=8.39 fps=61 gpu-process_rss=885 gpu-process_cpu=101% renderer_rss=642 renderer_cpu=22% heap=3.7 live/made: createBuffer=74/4403 createBindGroup=229/8672 createView=100/18055 getBindGroupLayout=26/8668 createCommandEncoder=108/22175 getCurrentTexture=95/18040 finish=108/22175 beginComputePass=117/37215
+# probe_live --seconds 120 --query ?steps=1 2026-12-23T09:39:42-05:00 load 6.51 6.20 6.06
+t=10 step=1 steps_s=0.00 fps=61 gpu-process_rss=584 gpu-process_cpu=22% renderer_rss=623 renderer_cpu=15% heap=4.0 live/made: createBuffer=185/901 createBindGroup=425/1670 createView=116/652 getBindGroupLayout=222/1666 createCommandEncoder=222/1271 getCurrentTexture=111/637 finish=222/1271 beginComputePass=555/3174
+t=20 step=1 steps_s=0.00 fps=60 gpu-process_rss=600 gpu-process_cpu=23% renderer_rss=632 renderer_cpu=13% heap=4.1 live/made: createBuffer=175/1501 createBindGroup=405/2870 createView=106/1252 getBindGroupLayout=202/2866 createCommandEncoder=202/2471 getCurrentTexture=101/1237 finish=202/2471 beginComputePass=505/6174
+t=30 step=1 steps_s=0.00 fps=61 gpu-process_rss=596 gpu-process_cpu=25% renderer_rss=629 renderer_cpu=13% heap=3.5 live/made: createBuffer=189/2101 createBindGroup=461/4070 createView=134/1852 getBindGroupLayout=258/4066 createCommandEncoder=258/3671 getCurrentTexture=129/1837 finish=258/3671 beginComputePass=645/9174
+t=40 step=1 steps_s=0.00 fps=61 gpu-process_rss=603 gpu-process_cpu=19% renderer_rss=633 renderer_cpu=9% heap=3.9 live/made: createBuffer=123/2701 createBindGroup=329/5270 createView=68/2452 getBindGroupLayout=126/5266 createCommandEncoder=126/4871 getCurrentTexture=63/2437 finish=126/4871 beginComputePass=315/12174
+t=50 step=1 steps_s=0.00 fps=61 gpu-process_rss=612 gpu-process_cpu=17% renderer_rss=637 renderer_cpu=7% heap=3.4 live/made: createBuffer=86/3301 createBindGroup=255/6470 createView=31/3052 getBindGroupLayout=52/6466 createCommandEncoder=52/6071 getCurrentTexture=26/3037 finish=52/6071 beginComputePass=130/15174
+t=60 step=1 steps_s=0.00 fps=60 gpu-process_rss=622 gpu-process_cpu=16% renderer_rss=639 renderer_cpu=6% heap=4.1 live/made: createBuffer=180/3901 createBindGroup=443/7670 createView=125/3652 getBindGroupLayout=240/7666 createCommandEncoder=240/7271 getCurrentTexture=120/3637 finish=240/7271 beginComputePass=600/18174
+t=70 step=1 steps_s=0.00 fps=61 gpu-process_rss=634 gpu-process_cpu=15% renderer_rss=643 renderer_cpu=7% heap=3.9 live/made: createBuffer=107/4501 createBindGroup=297/8870 createView=52/4252 getBindGroupLayout=94/8866 createCommandEncoder=94/8471 getCurrentTexture=47/4237 finish=94/8471 beginComputePass=235/21174
+t=80 step=1 steps_s=0.00 fps=61 gpu-process_rss=646 gpu-process_cpu=15% renderer_rss=648 renderer_cpu=7% heap=4.5 live/made: createBuffer=188/5101 createBindGroup=459/10070 createView=133/4852 getBindGroupLayout=256/10066 createCommandEncoder=256/9671 getCurrentTexture=128/4837 finish=256/9671 beginComputePass=640/24174
+t=90 step=1 steps_s=0.00 fps=61 gpu-process_rss=659 gpu-process_cpu=16% renderer_rss=650 renderer_cpu=7% heap=4.3 live/made: createBuffer=111/5701 createBindGroup=305/11270 createView=56/5452 getBindGroupLayout=102/11266 createCommandEncoder=102/10871 getCurrentTexture=51/5437 finish=102/10871 beginComputePass=255/27174
+t=100 step=1 steps_s=0.00 fps=60 gpu-process_rss=681 gpu-process_cpu=35% renderer_rss=654 renderer_cpu=12% heap=4.3 live/made: createBuffer=66/6301 createBindGroup=215/12470 createView=11/6052 getBindGroupLayout=12/12466 createCommandEncoder=12/12071 getCurrentTexture=6/6037 finish=12/12071 beginComputePass=30/30174
+t=110 step=1 steps_s=0.00 fps=61 gpu-process_rss=676 gpu-process_cpu=41% renderer_rss=655 renderer_cpu=13% heap=3.6 live/made: createBuffer=186/6901 createBindGroup=455/13670 createView=131/6652 getBindGroupLayout=252/13666 createCommandEncoder=252/13271 getCurrentTexture=126/6637 finish=252/13271 beginComputePass=630/33174
+t=120 step=1 steps_s=0.00 fps=61 gpu-process_rss=683 gpu-process_cpu=42% renderer_rss=655 renderer_cpu=13% heap=3.5 live/made: createBuffer=111/7501 createBindGroup=305/14870 createView=56/7252 getBindGroupLayout=102/14866 createCommandEncoder=102/14471 getCurrentTexture=51/7237 finish=102/14471 beginComputePass=255/36174
+# probe_live --seconds 120 --query ?preset=sun&rung=0&slowdown=off --patch layouts 2026-12-23T09:41:45-05:00 load 6.32 5.86 5.93
+t=10 step=169 steps_s=16.43 fps=61 gpu-process_rss=643 gpu-process_cpu=99% renderer_rss=637 renderer_cpu=24% heap=3.5 live/made: createBuffer=182/453 createBindGroup=209/772 createView=19/658 getBindGroupLayout=569/768 createCommandEncoder=17/828 getCurrentTexture=14/643 finish=17/828 beginComputePass=27/1665
+t=20 step=336 steps_s=16.72 fps=61 gpu-process_rss=686 gpu-process_cpu=100% renderer_rss=639 renderer_cpu=17% heap=4.0 live/made: createBuffer=209/620 createBindGroup=263/1106 createView=99/1258 getBindGroupLayout=903/1102 createCommandEncoder=124/1595 getCurrentTexture=94/1243 finish=124/1595 beginComputePass=270/3168
+t=30 step=523 steps_s=18.70 fps=61 gpu-process_rss=672 gpu-process_cpu=97% renderer_rss=637 renderer_cpu=13% heap=3.4 live/made: createBuffer=109/806 createBindGroup=299/1478 createView=150/1858 getBindGroupLayout=1275/1474 createCommandEncoder=193/2381 getCurrentTexture=145/1843 finish=193/2381 beginComputePass=432/4842
+t=40 step=747 steps_s=22.41 fps=61 gpu-process_rss=681 gpu-process_cpu=94% renderer_rss=641 renderer_cpu=9% heap=3.4 live/made: createBuffer=83/1031 createBindGroup=247/1928 createView=65/2458 getBindGroupLayout=1725/1924 createCommandEncoder=82/3206 getCurrentTexture=60/2443 finish=82/3206 beginComputePass=198/6867
+t=50 step=950 steps_s=20.29 fps=61 gpu-process_rss=689 gpu-process_cpu=89% renderer_rss=644 renderer_cpu=9% heap=3.8 live/made: createBuffer=103/1229 createBindGroup=287/2324 createView=135/3058 getBindGroupLayout=2121/2320 createCommandEncoder=172/4004 getCurrentTexture=130/3043 finish=172/4004 beginComputePass=378/8649
+t=60 step=1148 steps_s=19.80 fps=61 gpu-process_rss=698 gpu-process_cpu=91% renderer_rss=644 renderer_cpu=12% heap=3.7 live/made: createBuffer=69/1425 createBindGroup=219/2716 createView=31/3658 getBindGroupLayout=2513/2712 createCommandEncoder=34/4800 getCurrentTexture=26/3643 finish=34/4800 beginComputePass=72/10413
+t=70 step=1340 steps_s=19.21 fps=61 gpu-process_rss=706 gpu-process_cpu=90% renderer_rss=646 renderer_cpu=10% heap=4.1 live/made: createBuffer=92/1616 createBindGroup=265/3098 createView=105/4258 getBindGroupLayout=2895/3094 createCommandEncoder=131/5591 getCurrentTexture=100/4243 finish=131/5591 beginComputePass=279/12132
+t=80 step=1527 steps_s=18.69 fps=61 gpu-process_rss=717 gpu-process_cpu=90% renderer_rss=649 renderer_cpu=11% heap=4.4 live/made: createBuffer=106/1800 createBindGroup=293/3466 createView=160/4858 getBindGroupLayout=3263/3462 createCommandEncoder=200/6375 getCurrentTexture=155/4843 finish=200/6375 beginComputePass=405/13788
+t=90 step=1700 steps_s=17.30 fps=61 gpu-process_rss=727 gpu-process_cpu=89% renderer_rss=650 renderer_cpu=10% heap=4.7 live/made: createBuffer=114/1971 createBindGroup=309/3808 createView=197/5458 getBindGroupLayout=3605/3804 createCommandEncoder=245/7146 getCurrentTexture=192/5443 finish=245/7146 beginComputePass=477/15327
+t=100 step=1870 steps_s=16.99 fps=61 gpu-process_rss=736 gpu-process_cpu=90% renderer_rss=653 renderer_cpu=12% heap=4.4 live/made: createBuffer=67/2140 createBindGroup=215/4146 createView=26/6058 getBindGroupLayout=3943/4142 createCommandEncoder=27/7915 getCurrentTexture=21/6043 finish=27/7915 beginComputePass=54/16848
+t=110 step=2032 steps_s=16.21 fps=61 gpu-process_rss=746 gpu-process_cpu=88% renderer_rss=656 renderer_cpu=9% heap=4.8 live/made: createBuffer=80/2300 createBindGroup=241/4466 createView=81/6658 getBindGroupLayout=4263/4462 createCommandEncoder=95/8675 getCurrentTexture=76/6643 finish=95/8675 beginComputePass=171/18288
+t=120 step=2167 steps_s=13.51 fps=61 gpu-process_rss=765 gpu-process_cpu=93% renderer_rss=659 renderer_cpu=9% heap=5.0 live/made: createBuffer=87/2449 createBindGroup=255/4764 createView=113/7258 getBindGroupLayout=4561/4760 createCommandEncoder=134/9424 getCurrentTexture=108/7243 finish=134/9424 beginComputePass=234/19629
+# probe_live --seconds 120 --query ?preset=sun&rung=0&slowdown=off --patch groups 2026-12-23T09:43:49-05:00 load 2.69 4.95 5.61
+t=10 step=211 steps_s=20.63 fps=61 gpu-process_rss=630 gpu-process_cpu=99% renderer_rss=627 renderer_cpu=11% heap=3.8 live/made: createBuffer=309/502 createBindGroup=671/870 createView=98/654 getBindGroupLayout=74/866 createCommandEncoder=130/873 getCurrentTexture=93/639 finish=130/873 beginComputePass=333/2106
+t=20 step=396 steps_s=18.50 fps=61 gpu-process_rss=668 gpu-process_cpu=95% renderer_rss=628 renderer_cpu=13% heap=3.7 live/made: createBuffer=483/676 createBindGroup=1019/1218 createView=28/1254 getBindGroupLayout=10/1214 createCommandEncoder=28/1647 getCurrentTexture=23/1239 finish=28/1647 beginComputePass=45/3672
+t=30 step=579 steps_s=18.32 fps=61 gpu-process_rss=660 gpu-process_cpu=92% renderer_rss=626 renderer_cpu=11% heap=3.3 live/made: createBuffer=656/863 createBindGroup=1393/1592 createView=119/1854 getBindGroupLayout=68/1588 createCommandEncoder=148/2434 getCurrentTexture=114/1839 finish=148/2434 beginComputePass=306/5355
+t=40 step=784 steps_s=20.50 fps=61 gpu-process_rss=680 gpu-process_cpu=90% renderer_rss=629 renderer_cpu=11% heap=3.8 live/made: createBuffer=858/1065 createBindGroup=1797/1996 createView=169/2454 getBindGroupLayout=110/1992 createCommandEncoder=219/3236 getCurrentTexture=164/2439 finish=219/3236 beginComputePass=495/7173
+t=50 step=983 steps_s=19.90 fps=61 gpu-process_rss=688 gpu-process_cpu=88% renderer_rss=631 renderer_cpu=10% heap=3.5 live/made: createBuffer=1056/1263 createBindGroup=2193/2392 createView=29/3054 getBindGroupLayout=14/2388 createCommandEncoder=31/4034 getCurrentTexture=24/3039 finish=31/4034 beginComputePass=63/8955
+t=60 step=1184 steps_s=20.09 fps=61 gpu-process_rss=696 gpu-process_cpu=90% renderer_rss=631 renderer_cpu=10% heap=3.9 live/made: createBuffer=1256/1463 createBindGroup=2593/2792 createView=115/3654 getBindGroupLayout=72/2788 createCommandEncoder=146/4834 getCurrentTexture=110/3639 finish=146/4834 beginComputePass=324/10755
+t=70 step=1378 steps_s=19.40 fps=61 gpu-process_rss=704 gpu-process_cpu=90% renderer_rss=634 renderer_cpu=10% heap=4.3 live/made: createBuffer=1448/1655 createBindGroup=2977/3176 createView=186/4254 getBindGroupLayout=116/3172 createCommandEncoder=239/5626 getCurrentTexture=181/4239 finish=239/5626 beginComputePass=522/12483
+t=80 step=1564 steps_s=18.61 fps=60 gpu-process_rss=713 gpu-process_cpu=90% renderer_rss=636 renderer_cpu=10% heap=4.0 live/made: createBuffer=1632/1839 createBindGroup=3345/3544 createView=16/4854 getBindGroupLayout=8/3540 createCommandEncoder=15/6410 getCurrentTexture=11/4839 finish=15/6410 beginComputePass=36/14139
+t=90 step=1738 steps_s=17.41 fps=61 gpu-process_rss=723 gpu-process_cpu=88% renderer_rss=636 renderer_cpu=9% heap=4.3 live/made: createBuffer=1804/2011 createBindGroup=3689/3888 createView=71/5454 getBindGroupLayout=36/3884 createCommandEncoder=84/7182 getCurrentTexture=66/5439 finish=84/7182 beginComputePass=162/15687
+t=100 step=1912 steps_s=17.38 fps=61 gpu-process_rss=732 gpu-process_cpu=88% renderer_rss=638 renderer_cpu=9% heap=4.7 live/made: createBuffer=1976/2183 createBindGroup=4033/4232 createView=134/6054 getBindGroupLayout=74/4228 createCommandEncoder=166/7954 getCurrentTexture=129/6039 finish=166/7954 beginComputePass=333/17235
+t=110 step=2071 steps_s=15.90 fps=61 gpu-process_rss=741 gpu-process_cpu=88% renderer_rss=641 renderer_cpu=9% heap=5.0 live/made: createBuffer=2133/2340 createBindGroup=4347/4546 createView=181/6654 getBindGroupLayout=88/4542 createCommandEncoder=220/8711 getCurrentTexture=176/6639 finish=220/8711 beginComputePass=396/18648
+t=120 step=2219 steps_s=14.81 fps=61 gpu-process_rss=751 gpu-process_cpu=94% renderer_rss=643 renderer_cpu=10% heap=5.1 live/made: createBuffer=2281/2488 createBindGroup=4643/4842 createView=174/7254 getBindGroupLayout=82/4838 createCommandEncoder=210/9459 getCurrentTexture=169/7239 finish=210/9459 beginComputePass=369/19980
+# probe_live --seconds 120 --query ?preset=sun&rung=0&slowdown=off --patch destroy 2026-12-23T09:45:52-05:00 load 1.65 3.88 5.14
+t=10 step=211 steps_s=20.65 fps=61 gpu-process_rss=631 gpu-process_cpu=99% renderer_rss=625 renderer_cpu=11% heap=3.8 live/made: createBuffer=143/501 createBindGroup=283/868 createView=108/655 getBindGroupLayout=80/864 createCommandEncoder=143/873 getCurrentTexture=103/640 finish=143/873 beginComputePass=360/2097
+t=20 step=405 steps_s=19.40 fps=60 gpu-process_rss=670 gpu-process_cpu=96% renderer_rss=628 renderer_cpu=9% heap=3.8 live/made: createBuffer=116/688 createBindGroup=239/1242 createView=64/1255 getBindGroupLayout=36/1238 createCommandEncoder=77/1660 getCurrentTexture=59/1240 finish=77/1660 beginComputePass=162/3780
+t=30 step=612 steps_s=20.71 fps=61 gpu-process_rss=652 gpu-process_cpu=95% renderer_rss=626 renderer_cpu=9% heap=3.3 live/made: createBuffer=129/897 createBindGroup=293/1660 createView=124/1855 getBindGroupLayout=90/1656 createCommandEncoder=164/2469 getCurrentTexture=119/1840 finish=164/2469 beginComputePass=405/5661
+t=40 step=831 steps_s=21.89 fps=61 gpu-process_rss=669 gpu-process_cpu=91% renderer_rss=629 renderer_cpu=9% heap=3.2 live/made: createBuffer=112/1113 createBindGroup=217/2092 createView=26/2455 getBindGroupLayout=14/2088 createCommandEncoder=28/3285 getCurrentTexture=21/2440 finish=28/3285 beginComputePass=63/7605
+t=50 step=1032 steps_s=20.10 fps=61 gpu-process_rss=677 gpu-process_cpu=91% renderer_rss=632 renderer_cpu=9% heap=3.7 live/made: createBuffer=141/1311 createBindGroup=277/2488 createView=116/3055 getBindGroupLayout=74/2484 createCommandEncoder=148/4083 getCurrentTexture=111/3040 finish=148/4083 beginComputePass=333/9387
+t=60 step=1232 steps_s=20.00 fps=61 gpu-process_rss=685 gpu-process_cpu=89% renderer_rss=633 renderer_cpu=10% heap=3.5 live/made: createBuffer=104/1509 createBindGroup=205/2884 createView=9/3655 getBindGroupLayout=2/2880 createCommandEncoder=5/4881 getCurrentTexture=4/3640 finish=5/4881 beginComputePass=9/11169
+t=70 step=1423 steps_s=19.10 fps=61 gpu-process_rss=694 gpu-process_cpu=90% renderer_rss=635 renderer_cpu=9% heap=3.9 live/made: createBuffer=127/1699 createBindGroup=251/3264 createView=82/4255 getBindGroupLayout=48/3260 createCommandEncoder=101/5671 getCurrentTexture=77/4240 finish=101/5671 beginComputePass=216/12879
+t=80 step=1605 steps_s=18.21 fps=61 gpu-process_rss=703 gpu-process_cpu=88% renderer_rss=639 renderer_cpu=10% heap=4.3 live/made: createBuffer=144/1878 createBindGroup=287/3622 createView=152/4855 getBindGroupLayout=84/3618 createCommandEncoder=189/6450 getCurrentTexture=147/4840 finish=189/6450 beginComputePass=378/14490
+t=90 step=1778 steps_s=17.30 fps=60 gpu-process_rss=713 gpu-process_cpu=88% renderer_rss=639 renderer_cpu=8% heap=4.6 live/made: createBuffer=156/2050 createBindGroup=313/3966 createView=195/5455 getBindGroupLayout=110/3962 createCommandEncoder=245/7222 getCurrentTexture=190/5440 finish=245/7222 beginComputePass=495/16038
+t=100 step=1950 steps_s=17.19 fps=60 gpu-process_rss=723 gpu-process_cpu=88% renderer_rss=642 renderer_cpu=9% heap=4.3 live/made: createBuffer=106/2220 createBindGroup=213/4306 createView=26/6055 getBindGroupLayout=10/4302 createCommandEncoder=26/7992 getCurrentTexture=21/6040 finish=26/7992 beginComputePass=45/17568
+t=110 step=2104 steps_s=15.39 fps=61 gpu-process_rss=733 gpu-process_cpu=89% renderer_rss=644 renderer_cpu=9% heap=4.5 live/made: createBuffer=115/2374 createBindGroup=235/4614 createView=70/6655 getBindGroupLayout=32/4610 createCommandEncoder=81/8746 getCurrentTexture=65/6640 finish=81/8746 beginComputePass=144/18954
+t=120 step=2254 steps_s=15.01 fps=60 gpu-process_rss=750 gpu-process_cpu=95% renderer_rss=647 renderer_cpu=9% heap=4.8 live/made: createBuffer=120/2522 createBindGroup=245/4910 createView=92/7255 getBindGroupLayout=42/4906 createCommandEncoder=108/9494 getCurrentTexture=87/7240 finish=108/9494 beginComputePass=189/20286
+t=10 step=1 steps_s=0.00 fps=61 gpu-process_rss=583 gpu-process_cpu=13% renderer_rss=626 renderer_cpu=7% heap=4.0 live/made: createView:=108/647 getBindGroupLayout:=206/1656 createBindGroup:eos=15/30 createBuffer:heat.mg_step=0/50 createBindGroup:mg_coarsen=24/48 createBindGroup:mg_smooth=36/72 createBindGroup:mg_restrict=18/36 createCommandEncoder:egui_webpainter_paint_and_update_textures=103/632 getCurrentTexture:=103/632 finish:egui_webpainter_paint_and_update_textures=103/632 createCommandEncoder:frame=103/629 createBuffer:render.params=103/629 createBindGroup:render=103/629 beginComputePass:render=103/629 beginComputePass:glow.bright=103/629 beginComputePass:glow.blur_h=103/629 beginComputePass:glow.blur_v=103/629 createBindGroup:glow.composite=103/629 beginComputePass:glow.composite=103/629 finish:frame=103/629
+t=20 step=1 steps_s=0.00 fps=60 gpu-process_rss=600 gpu-process_cpu=14% renderer_rss=634 renderer_cpu=5% heap=4.1 live/made: createView:=111/1247 getBindGroupLayout:=212/2856 createBindGroup:eos=15/30 createBuffer:heat.mg_step=0/50 createBindGroup:mg_coarsen=24/48 createBindGroup:mg_smooth=36/72 createBindGroup:mg_restrict=18/36 createCommandEncoder:egui_webpainter_paint_and_update_textures=106/1232 getCurrentTexture:=106/1232 finish:egui_webpainter_paint_and_update_textures=106/1232 createCommandEncoder:frame=106/1229 createBuffer:render.params=106/1229 createBindGroup:render=106/1229 beginComputePass:render=106/1229 beginComputePass:glow.bright=106/1229 beginComputePass:glow.blur_h=106/1229 beginComputePass:glow.blur_v=106/1229 createBindGroup:glow.composite=106/1229 beginComputePass:glow.composite=106/1229 finish:frame=106/1229
+# load 0.80 2.62 4.45
+# load 0.80 2.62 4.45
+# load 0.80 2.62 4.45
+# load 0.80 2.62 4.45
+# load 0.53 2.41 4.33
+bare canvas: 15s 347MiB 14% 60fps | 30s 355MiB 15% 60fps | 45s 367MiB 15% 60fps | 60s 379MiB 15% 60fps | 75s 391MiB 17% 60fps | 90s 404MiB 17% 60fps err=none
+# load 0.25 1.83 3.95
+bare compute: 15s 333MiB 5% 60fps | 30s 333MiB 4% 60fps | 45s 333MiB 4% 60fps | 60s 334MiB 3% 60fps | 75s 335MiB 4% 60fps | 90s 336MiB 4% 60fps err=none
+# load 0.09 1.35 3.57
+bare compute+canvas: 15s 347MiB 14% 60fps | 30s 355MiB 15% 60fps | 45s 367MiB 15% 60fps | 60s 380MiB 15% 60fps | 75s 393MiB 16% 60fps | 90s 405MiB 17% 60fps err=none
+# load 0.12 1.03 3.25
+bare compute+canvas+write+mapped+done: 15s 356MiB 18% 60fps | 30s 367MiB 18% 60fps | 45s 377MiB 19% 60fps | 60s 390MiB 19% 60fps | 75s 405MiB 20% 60fps | 90s 420MiB 22% 60fps err=none
+# four at once, load 0.05 0.73 2.90
+bare canvas+noview: 15s 367MiB 33% 60fps | 30s 377MiB 47% 60fps | 45s 384MiB 37% 60fps | 60s 399MiB 60% 59fps err=none
+bare canvas+destroy: 15s 346MiB 32% 60fps | 30s 355MiB 47% 60fps | 45s 361MiB 36% 58fps | 60s 378MiB 61% 59fps err=none
+bare canvas+premul: 15s 361MiB 31% 60fps | 30s 370MiB 41% 60fps | 45s 378MiB 39% 60fps | 60s 393MiB 54% 60fps err=none
+bare canvas: 15s 362MiB 33% 60fps | 30s 371MiB 48% 60fps | 45s 379MiB 36% 58fps | 60s 395MiB 61% 59fps err=none
+bare canvas+storage: 15s 345MiB 14% 60fps | 30s 354MiB 15% 60fps | 45s 365MiB 16% 60fps | 60s 376MiB 17% 60fps err=The texture usage (TextureUsage::(TextureBinding|StorageBinding|RenderAttachment)) includes TextureUsage::StorageBinding, which is incompatible with the format (TextureFormat::BGRA8Unorm).
+    at ValidateTextureUsageConstraints (../../third_party/dawn/src/dawn/native/Texture.cpp:477)
+
+bare canvas+reconf: 15s 347MiB 21% 60fps | 30s 356MiB 23% 60fps | 45s 367MiB 24% 60fps | 60s 379MiB 25% 60fps err=none
+bare canvas+half: 15s 341MiB 14% 60fps | 30s 345MiB 15% 60fps | 45s 351MiB 16% 60fps | 60s 357MiB 17% 60fps err=none
+bare canvas+small: 15s 347MiB 19% 60fps | 30s 355MiB 21% 60fps | 45s 367MiB 23% 60fps | 60s 379MiB 23% 60fps err=none
+bare canvas [--headless=new --enable-unsafe-webgpu]: 15s 90MiB 2% 60fps | 30s 90MiB 2% 60fps | 45s 90MiB 2% 60fps | 60s 89MiB 2% 60fps err=none
+bare dom: 15s 332MiB 4% 60fps | 30s 332MiB 4% 60fps | 45s 333MiB 5% 60fps | 60s 333MiB 4% 60fps err=none
+bare canvas [--headless=new --use-angle=vulkan --enable-features=Vulkan --enable-unsafe-webgpu]: 15s 347MiB 15% 60fps | 30s 355MiB 17% 60fps | 45s 367MiB 20% 60fps | 60s 379MiB 18% 60fps err=none
+bare c2d: 15s 332MiB 2% 60fps | 30s 332MiB 2% 60fps | 45s 332MiB 2% 60fps | 60s 333MiB 2% 60fps err=none
+bare HEADED canvas [--enable-unsafe-webgpu]: 15s 162MiB 4% 60fps | 30s 162MiB 4% 60fps | 45s 162MiB 5% 60fps | 60s 161MiB 5% 60fps err=none
+bare canvas [--headless=new --use-angle=gl-egl --enable-unsafe-webgpu]: 15s 347MiB 673% 60fps | 30s 342MiB 686% 60fps | 45s 340MiB 677% 60fps | 60s 341MiB 667% 60fps err=none
+bare HEADED canvas [--use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu]: 15s 350MiB 53% 60fps | 30s 353MiB 58% 60fps | 45s 354MiB 61% 60fps | 60s 353MiB 58% 60fps err=none
+bare canvas [--headless=new --enable-unsafe-webgpu]: 15s 89MiB 3% 60fps adapter=google/swiftshader/fallback=true err=none
+bare canvas: 15s 347MiB 19% 60fps adapter=nvidia/turing/fallback=false err=none
+bare HEADED canvas [--enable-unsafe-webgpu]: 15s 162MiB 4% 60fps adapter=google/swiftshader/fallback=true err=none
+bare HEADED canvas [--use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu]: 15s 329MiB 46% 60fps adapter=nvidia/turing/fallback=false err=none
+# HEADED (xvfb) app, vulkan flags, 2026-12-23T10:01:16-05:00 load 5.20 6.15 5.16
+adapter nvidia/turing fallback=false
+t=10 step=129 steps_s=12.46 fps=28 gpu-process_rss=620 gpu-process_cpu=65% renderer_rss=628 renderer_cpu=12% heap=3.7 live/made: createBuffer=122/411 createBindGroup=271/688 createView=73/303 getBindGroupLayout=119/684 createCommandEncoder=102/431 getCurrentTexture=68/288 finish=102/431 beginComputePass=306/1287
+t=20 step=267 steps_s=13.81 fps=24 gpu-process_rss=626 gpu-process_cpu=65% renderer_rss=631 renderer_cpu=8% heap=3.9 live/made: createBuffer=141/544 createBindGroup=309/954 createView=111/569 getBindGroupLayout=157/950 createCommandEncoder=159/830 getCurrentTexture=106/554 finish=159/830 beginComputePass=477/2484
+t=30 step=383 steps_s=11.60 fps=24 gpu-process_rss=605 gpu-process_cpu=66% renderer_rss=631 renderer_cpu=8% heap=3.2 live/made: createBuffer=107/658 createBindGroup=295/1182 createView=96/797 getBindGroupLayout=92/1178 createCommandEncoder=137/1172 getCurrentTexture=91/782 finish=137/1172 beginComputePass=414/3510
+t=40 step=491 steps_s=10.80 fps=21 gpu-process_rss=609 gpu-process_cpu=67% renderer_rss=633 renderer_cpu=9% heap=3.2 live/made: createBuffer=81/762 createBindGroup=243/1390 createView=46/1005 getBindGroupLayout=40/1386 createCommandEncoder=61/1484 getCurrentTexture=41/990 finish=61/1484 beginComputePass=180/4446
+t=50 step=593 steps_s=10.20 fps=22 gpu-process_rss=605 gpu-process_cpu=68% renderer_rss=634 renderer_cpu=10% heap=3.1 live/made: createBuffer=63/872 createBindGroup=207/1610 createView=10/1225 getBindGroupLayout=4/1606 createCommandEncoder=7/1814 getCurrentTexture=5/1210 finish=7/1814 beginComputePass=18/5436
+t=60 step=711 steps_s=11.80 fps=25 gpu-process_rss=599 gpu-process_cpu=68% renderer_rss=632 renderer_cpu=10% heap=3.7 live/made: createBuffer=125/986 createBindGroup=331/1838 createView=135/1454 getBindGroupLayout=128/1834 createCommandEncoder=194/2157 getCurrentTexture=130/1439 finish=194/2157 beginComputePass=576/6462
+t=70 step=828 steps_s=11.70 fps=25 gpu-process_rss=598 gpu-process_cpu=65% renderer_rss=633 renderer_cpu=9% heap=3.5 live/made: createBuffer=97/1100 createBindGroup=275/2066 createView=79/1682 getBindGroupLayout=72/2062 createCommandEncoder=110/2499 getCurrentTexture=74/1667 finish=110/2499 beginComputePass=324/7488
+t=80 step=955 steps_s=12.71 fps=25 gpu-process_rss=601 gpu-process_cpu=61% renderer_rss=635 renderer_cpu=8% heap=3.5 live/made: createBuffer=87/1226 createBindGroup=255/2318 createView=57/1933 getBindGroupLayout=52/2314 createCommandEncoder=78/2876 getCurrentTexture=52/1918 finish=78/2876 beginComputePass=234/8622
+t=90 step=1081 steps_s=12.59 fps=25 gpu-process_rss=602 gpu-process_cpu=60% renderer_rss=635 renderer_cpu=8% heap=3.6 live/made: createBuffer=77/1349 createBindGroup=235/2564 createView=37/2179 getBindGroupLayout=32/2560 createCommandEncoder=48/3245 getCurrentTexture=32/2164 finish=48/3245 beginComputePass=144/9729
+t=100 step=1197 steps_s=11.60 fps=25 gpu-process_rss=610 gpu-process_cpu=59% renderer_rss=635 renderer_cpu=8% heap=3.6 live/made: createBuffer=69/1476 createBindGroup=219/2818 createView=23/2434 getBindGroupLayout=16/2814 createCommandEncoder=26/3627 getCurrentTexture=18/2419 finish=26/3627 beginComputePass=72/10872
+t=110 step=1326 steps_s=12.91 fps=25 gpu-process_rss=612 gpu-process_cpu=59% renderer_rss=637 renderer_cpu=8% heap=4.2 live/made: createBuffer=141/1600 createBindGroup=363/3066 createView=165/2682 getBindGroupLayout=160/3062 createCommandEncoder=240/3999 getCurrentTexture=160/2667 finish=240/3999 beginComputePass=720/11988
+t=120 step=1456 steps_s=13.00 fps=26 gpu-process_rss=613 gpu-process_cpu=58% renderer_rss=638 renderer_cpu=8% heap=4.1 live/made: createBuffer=113/1727 createBindGroup=307/3320 createView=109/2935 getBindGroupLayout=104/3316 createCommandEncoder=156/4379 getCurrentTexture=104/2920 finish=156/4379 beginComputePass=468/13131
+t=130 step=1572 steps_s=11.60 fps=26 gpu-process_rss=613 gpu-process_cpu=58% renderer_rss=640 renderer_cpu=7% heap=4.1 live/made: createBuffer=100/1850 createBindGroup=281/3566 createView=84/3182 getBindGroupLayout=78/3562 createCommandEncoder=118/4749 getCurrentTexture=79/3167 finish=118/4749 beginComputePass=351/14238
+t=140 step=1697 steps_s=12.50 fps=25 gpu-process_rss=614 gpu-process_cpu=57% renderer_rss=642 renderer_cpu=7% heap=4.0 live/made: createBuffer=88/1971 createBindGroup=257/3808 createView=59/3423 getBindGroupLayout=54/3804 createCommandEncoder=81/5111 getCurrentTexture=54/3408 finish=81/5111 beginComputePass=243/15327
+t=150 step=1820 steps_s=12.30 fps=24 gpu-process_rss=620 gpu-process_cpu=58% renderer_rss=643 renderer_cpu=8% heap=4.0 live/made: createBuffer=79/2092 createBindGroup=239/4050 createView=42/3665 getBindGroupLayout=36/4046 createCommandEncoder=55/5474 getCurrentTexture=37/3650 finish=55/5474 beginComputePass=162/16416
+t=160 step=1945 steps_s=12.51 fps=24 gpu-process_rss=626 gpu-process_cpu=57% renderer_rss=645 renderer_cpu=8% heap=4.0 live/made: createBuffer=70/2213 createBindGroup=221/4292 createView=24/3907 getBindGroupLayout=18/4288 createCommandEncoder=28/5837 getCurrentTexture=19/3892 finish=28/5837 beginComputePass=81/17505
+t=170 step=2052 steps_s=10.69 fps=23 gpu-process_rss=628 gpu-process_cpu=57% renderer_rss=646 renderer_cpu=8% heap=4.6 live/made: createBuffer=131/2328 createBindGroup=343/4522 createView=143/4136 getBindGroupLayout=140/4518 createCommandEncoder=208/6181 getCurrentTexture=138/4121 finish=208/6181 beginComputePass=630/18540
+t=180 step=2158 steps_s=10.60 fps=23 gpu-process_rss=634 gpu-process_cpu=56% renderer_rss=648 renderer_cpu=8% heap=4.3 live/made: createBuffer=87/2432 createBindGroup=255/4730 createView=58/4345 getBindGroupLayout=52/4726 createCommandEncoder=79/6494 getCurrentTexture=53/4330 finish=79/6494 beginComputePass=234/19476
+t=190 step=2268 steps_s=11.00 fps=21 gpu-process_rss=631 gpu-process_cpu=54% renderer_rss=649 renderer_cpu=7% heap=4.2 live/made: createBuffer=61/2538 createBindGroup=203/4942 createView=6/4557 getBindGroupLayout=0/4938 createCommandEncoder=1/6812 getCurrentTexture=1/4542 finish=1/6812 beginComputePass=0/20430
+t=200 step=2366 steps_s=9.81 fps=21 gpu-process_rss=637 gpu-process_cpu=53% renderer_rss=650 renderer_cpu=7% heap=4.7 live/made: createBuffer=113/2644 createBindGroup=307/5154 createView=111/4770 getBindGroupLayout=104/5150 createCommandEncoder=158/7131 getCurrentTexture=106/4755 finish=158/7131 beginComputePass=468/21384
+t=210 step=2477 steps_s=11.10 fps=21 gpu-process_rss=639 gpu-process_cpu=51% renderer_rss=652 renderer_cpu=7% heap=4.5 live/made: createBuffer=86/2752 createBindGroup=253/5370 createView=56/4986 getBindGroupLayout=50/5366 createCommandEncoder=76/7455 getCurrentTexture=51/4971 finish=76/7455 beginComputePass=225/22356
+t=220 step=2587 steps_s=10.99 fps=21 gpu-process_rss=638 gpu-process_cpu=49% renderer_rss=653 renderer_cpu=7% heap=4.4 live/made: createBuffer=63/2859 createBindGroup=207/5584 createView=9/5199 getBindGroupLayout=4/5580 createCommandEncoder=6/7775 getCurrentTexture=4/5184 finish=6/7775 beginComputePass=18/23319
+t=230 step=2683 steps_s=9.60 fps=13 gpu-process_rss=644 gpu-process_cpu=49% renderer_rss=655 renderer_cpu=7% heap=4.9 live/made: createBuffer=113/2960 createBindGroup=307/5786 createView=111/5402 getBindGroupLayout=104/5782 createCommandEncoder=158/8079 getCurrentTexture=106/5387 finish=158/8079 beginComputePass=468/24228
+t=240 step=2790 steps_s=10.70 fps=21 gpu-process_rss=624 gpu-process_cpu=48% renderer_rss=656 renderer_cpu=7% heap=3.0 live/made: createBuffer=69/3064 createBindGroup=220/5994 createView=22/5608 getBindGroupLayout=17/5990 createCommandEncoder=25/8389 getCurrentTexture=17/5593 finish=26/8389 beginComputePass=73/25164
+t=250 step=2897 steps_s=10.70 fps=21 gpu-process_rss=623 gpu-process_cpu=47% renderer_rss=655 renderer_cpu=7% heap=3.3 live/made: createBuffer=105/3166 createBindGroup=292/6198 createView=96/5814 getBindGroupLayout=89/6194 createCommandEncoder=135/8697 getCurrentTexture=91/5799 finish=136/8697 beginComputePass=397/26082
+t=260 step=2995 steps_s=9.80 fps=21 gpu-process_rss=627 gpu-process_cpu=47% renderer_rss=654 renderer_cpu=7% heap=3.1 live/made: createBuffer=75/3268 createBindGroup=232/6402 createView=35/6018 getBindGroupLayout=29/6398 createCommandEncoder=44/9003 getCurrentTexture=30/6003 finish=45/9003 beginComputePass=127/27000
+t=270 step=3096 steps_s=10.11 fps=19 gpu-process_rss=626 gpu-process_cpu=47% renderer_rss=654 renderer_cpu=7% heap=3.6 live/made: createBuffer=120/3368 createBindGroup=322/6602 createView=124/6217 getBindGroupLayout=119/6598 createCommandEncoder=178/9302 getCurrentTexture=119/6202 finish=179/9302 beginComputePass=532/27900
+t=280 step=3184 steps_s=8.79 fps=19 gpu-process_rss=626 gpu-process_cpu=46% renderer_rss=655 renderer_cpu=7% heap=3.2 live/made: createBuffer=74/3458 createBindGroup=230/6782 createView=33/6398 getBindGroupLayout=27/6778 createCommandEncoder=41/9573 getCurrentTexture=28/6383 finish=42/9573 beginComputePass=118/28710
+t=290 step=3282 steps_s=9.80 fps=20 gpu-process_rss=626 gpu-process_cpu=46% renderer_rss=655 renderer_cpu=8% heap=3.6 live/made: createBuffer=113/3552 createBindGroup=308/6970 createView=111/6586 getBindGroupLayout=105/6966 createCommandEncoder=158/9855 getCurrentTexture=106/6571 finish=159/9855 beginComputePass=469/29556
+t=300 step=3372 steps_s=9.01 fps=20 gpu-process_rss=623 gpu-process_cpu=46% renderer_rss=655 renderer_cpu=8% heap=3.4 live/made: createBuffer=73/3648 createBindGroup=228/7162 createView=29/6776 getBindGroupLayout=25/7158 createCommandEncoder=36/10141 getCurrentTexture=24/6761 finish=37/10141 beginComputePass=109/30420
+bare canvas [--headless=new --use-angle=vulkan --disable-vulkan-surface --enable-unsafe-webgpu --enable-features=Vulkan --disable-gpu-compositing]: 15s 345MiB 39% 60fps | 30s 353MiB 42% 60fps | 45s 365MiB 44% 60fps | 60s 377MiB 45% 60fps adapter=nvidia/turing/fallback=false err=none
+bare canvas [--headless=new --use-angle=vulkan --disable-vulkan-surface --enable-unsafe-webgpu --enable-features=Vulkan,SkiaGraphite]: 15s 347MiB 40% 60fps | 30s 356MiB 42% 60fps | 45s 366MiB 44% 60fps | 60s 378MiB 45% 60fps adapter=nvidia/turing/fallback=false err=none
+bare canvas+offdom: 15s 347MiB 37% 60fps | 30s 355MiB 39% 60fps | 45s 367MiB 42% 60fps | 60s 379MiB 43% 60fps adapter=nvidia/turing/fallback=false err=none
+bare canvas+bitmap: 15s 379MiB 34% 60fps | 30s 377MiB 36% 60fps | 45s 379MiB 37% 60fps | 60s 382MiB 37% 59fps adapter=nvidia/turing/fallback=false err=none
+# app nopresent 2026-12-23T10:07:43-05:00 load 2.65 3.86 4.51
+adapter nvidia/turing fallback=false
+t=10 step=205 steps_s=20.04 fps=60 gpu-process_rss=624 gpu-process_cpu=90% renderer_rss=627 renderer_cpu=13% heap=3.7 live/made: createBuffer=101/473 createBindGroup=248/812 createView=62/660 getBindGroupLayout=44/808 createCommandEncoder=79/850 getCurrentTexture=645/645 finish=79/850 beginComputePass=198/1845
+t=20 step=373 steps_s=16.80 fps=61 gpu-process_rss=650 gpu-process_cpu=89% renderer_rss=628 renderer_cpu=9% heap=3.6 live/made: createBuffer=80/660 createBindGroup=206/1186 createView=9/1260 getBindGroupLayout=2/1182 createCommandEncoder=5/1637 getCurrentTexture=1245/1245 finish=5/1637 beginComputePass=9/3528
+t=30 step=586 steps_s=21.31 fps=60 gpu-process_rss=628 gpu-process_cpu=87% renderer_rss=627 renderer_cpu=9% heap=3.4 live/made: createBuffer=110/874 createBindGroup=301/1614 createView=128/1860 getBindGroupLayout=98/1610 createCommandEncoder=172/2451 getCurrentTexture=1845/1845 finish=172/2451 beginComputePass=441/5454
+t=40 step=819 steps_s=23.30 fps=61 gpu-process_rss=630 gpu-process_cpu=85% renderer_rss=630 renderer_cpu=9% heap=3.4 live/made: createBuffer=80/1104 createBindGroup=241/2074 createView=57/2460 getBindGroupLayout=38/2070 createCommandEncoder=71/3281 getCurrentTexture=2445/2445 finish=71/3281 beginComputePass=171/7524
+t=50 step=1031 steps_s=21.19 fps=61 gpu-process_rss=625 gpu-process_cpu=81% renderer_rss=627 renderer_cpu=10% heap=3.9 live/made: createBuffer=114/1313 createBindGroup=309/2492 createView=157/3060 getBindGroupLayout=106/2488 createCommandEncoder=205/4090 getCurrentTexture=3045/3045 finish=205/4090 beginComputePass=477/9405
+t=60 step=1246 steps_s=21.50 fps=60 gpu-process_rss=627 gpu-process_cpu=79% renderer_rss=627 renderer_cpu=10% heap=3.8 live/made: createBuffer=78/1526 createBindGroup=237/2918 createView=53/3660 getBindGroupLayout=34/2914 createCommandEncoder=65/4903 getCurrentTexture=3645/3645 finish=65/4903 beginComputePass=153/11322
+t=70 step=1440 steps_s=19.40 fps=61 gpu-process_rss=632 gpu-process_cpu=79% renderer_rss=631 renderer_cpu=11% heap=4.2 live/made: createBuffer=95/1715 createBindGroup=271/3296 createView=120/4260 getBindGroupLayout=68/3292 createCommandEncoder=149/5692 getCurrentTexture=4245/4245 finish=149/5692 beginComputePass=306/13023
+t=80 step=1639 steps_s=19.90 fps=61 gpu-process_rss=636 gpu-process_cpu=85% renderer_rss=635 renderer_cpu=11% heap=4.0 live/made: createBuffer=64/1914 createBindGroup=209/3694 createView=14/4860 getBindGroupLayout=6/3690 createCommandEncoder=12/6491 getCurrentTexture=4845/4845 finish=12/6491 beginComputePass=27/14814
+t=90 step=1841 steps_s=20.19 fps=61 gpu-process_rss=636 gpu-process_cpu=89% renderer_rss=633 renderer_cpu=10% heap=4.6 live/made: createBuffer=93/2114 createBindGroup=267/4094 createView=103/5460 getBindGroupLayout=64/4090 createCommandEncoder=130/7291 getCurrentTexture=5445/5445 finish=130/7291 beginComputePass=288/16614
+t=100 step=2037 steps_s=19.61 fps=61 gpu-process_rss=640 gpu-process_cpu=84% renderer_rss=636 renderer_cpu=11% heap=4.5 live/made: createBuffer=67/2309 createBindGroup=215/4484 createView=23/6060 getBindGroupLayout=12/4480 createCommandEncoder=24/8086 getCurrentTexture=6045/6045 finish=24/8086 beginComputePass=54/18369
+t=110 step=2221 steps_s=18.39 fps=61 gpu-process_rss=652 gpu-process_cpu=85% renderer_rss=640 renderer_cpu=11% heap=4.9 live/made: createBuffer=89/2492 createBindGroup=259/4850 createView=100/6661 getBindGroupLayout=56/4846 createCommandEncoder=123/8870 getCurrentTexture=6646/6646 finish=123/8870 beginComputePass=252/20016
+t=120 step=2399 steps_s=17.81 fps=61 gpu-process_rss=656 gpu-process_cpu=83% renderer_rss=642 renderer_cpu=13% heap=5.3 live/made: createBuffer=107/2668 createBindGroup=295/5202 createView=159/7260 getBindGroupLayout=92/5198 createCommandEncoder=200/9645 getCurrentTexture=7245/7245 finish=200/9645 beginComputePass=414/21600
+t=130 step=2554 steps_s=15.50 fps=61 gpu-process_rss=659 gpu-process_cpu=79% renderer_rss=645 renderer_cpu=16% heap=5.6 live/made: createBuffer=113/2837 createBindGroup=307/5540 createView=196/7860 getBindGroupLayout=104/5536 createCommandEncoder=243/10414 getCurrentTexture=7845/7845 finish=243/10414 beginComputePass=468/23121
+t=140 step=2718 steps_s=16.41 fps=60 gpu-process_rss=643 gpu-process_cpu=78% renderer_rss=646 renderer_cpu=15% heap=3.4 live/made: createBuffer=65/2999 createBindGroup=211/5864 createView=21/8460 getBindGroupLayout=8/5860 createCommandEncoder=20/11176 getCurrentTexture=8445/8445 finish=20/11176 beginComputePass=36/24579
+t=150 step=2879 steps_s=16.10 fps=61 gpu-process_rss=643 gpu-process_cpu=76% renderer_rss=646 renderer_cpu=15% heap=3.8 live/made: createBuffer=82/3159 createBindGroup=245/6184 createView=88/9061 getBindGroupLayout=42/6180 createCommandEncoder=104/11937 getCurrentTexture=9046/9046 finish=104/11937 beginComputePass=189/26019
+t=160 step=3046 steps_s=16.71 fps=61 gpu-process_rss=644 gpu-process_cpu=77% renderer_rss=645 renderer_cpu=15% heap=4.2 live/made: createBuffer=100/3324 createBindGroup=281/6514 createView=155/9660 getBindGroupLayout=78/6510 createCommandEncoder=189/12701 getCurrentTexture=9645/9645 finish=189/12701 beginComputePass=351/27504
+t=170 step=3207 steps_s=16.10 fps=61 gpu-process_rss=645 gpu-process_cpu=75% renderer_rss=646 renderer_cpu=15% heap=4.5 live/made: createBuffer=111/3484 createBindGroup=303/6834 createView=191/10260 getBindGroupLayout=100/6830 createCommandEncoder=236/13461 getCurrentTexture=10245/10245 finish=236/13461 beginComputePass=450/28944
+t=180 step=3346 steps_s=13.90 fps=60 gpu-process_rss=647 gpu-process_cpu=70% renderer_rss=646 renderer_cpu=14% heap=4.6 live/made: createBuffer=97/3622 createBindGroup=275/7110 createView=209/10860 getBindGroupLayout=72/7106 createCommandEncoder=240/14199 getCurrentTexture=10845/10845 finish=240/14199 beginComputePass=324/30186
+t=190 step=3491 steps_s=14.50 fps=61 gpu-process_rss=653 gpu-process_cpu=71% renderer_rss=651 renderer_cpu=14% heap=4.8 live/made: createBuffer=107/3764 createBindGroup=295/7394 createView=189/11461 getBindGroupLayout=92/7390 createCommandEncoder=230/14942 getCurrentTexture=11446/11446 finish=230/14942 beginComputePass=414/31464
+t=200 step=3646 steps_s=15.50 fps=61 gpu-process_rss=654 gpu-process_cpu=72% renderer_rss=651 renderer_cpu=12% heap=4.5 live/made: createBuffer=61/3915 createBindGroup=203/7696 createView=8/12061 getBindGroupLayout=0/7692 createCommandEncoder=3/15693 getCurrentTexture=12046/12046 finish=3/15693 beginComputePass=0/32823
+t=210 step=3790 steps_s=14.40 fps=61 gpu-process_rss=657 gpu-process_cpu=71% renderer_rss=651 renderer_cpu=14% heap=4.8 live/made: createBuffer=69/4060 createBindGroup=219/7986 createView=40/12660 getBindGroupLayout=16/7982 createCommandEncoder=43/16437 getCurrentTexture=12645/12645 finish=43/16437 beginComputePass=72/34128
+t=220 step=3943 steps_s=15.29 fps=61 gpu-process_rss=653 gpu-process_cpu=73% renderer_rss=645 renderer_cpu=14% heap=5.1 live/made: createBuffer=82/4212 createBindGroup=245/8290 createView=90/13261 getBindGroupLayout=42/8286 createCommandEncoder=106/17190 getCurrentTexture=13246/13246 finish=106/17190 beginComputePass=189/35496
+t=230 step=4082 steps_s=13.90 fps=61 gpu-process_rss=655 gpu-process_cpu=73% renderer_rss=645 renderer_cpu=15% heap=5.4 live/made: createBuffer=95/4365 createBindGroup=271/8596 createView=135/13861 getBindGroupLayout=68/8592 createCommandEncoder=164/17943 getCurrentTexture=13846/13846 finish=164/17943 beginComputePass=306/36873
+t=240 step=4238 steps_s=15.60 fps=61 gpu-process_rss=657 gpu-process_cpu=72% renderer_rss=646 renderer_cpu=13% heap=5.8 live/made: createBuffer=107/4520 createBindGroup=295/8906 createView=181/14461 getBindGroupLayout=92/8902 createCommandEncoder=222/18698 getCurrentTexture=14446/14446 finish=222/18698 beginComputePass=414/38268
+t=250 step=4392 steps_s=15.40 fps=61 gpu-process_rss=659 gpu-process_cpu=72% renderer_rss=646 renderer_cpu=13% heap=5.9 live/made: createBuffer=106/4672 createBindGroup=293/9210 createView=185/15061 getBindGroupLayout=90/9206 createCommandEncoder=225/19450 getCurrentTexture=15046/15046 finish=225/19450 beginComputePass=405/39636
+t=260 step=4546 steps_s=15.39 fps=61 gpu-process_rss=647 gpu-process_cpu=72% renderer_rss=646 renderer_cpu=13% heap=3.9 live/made: createBuffer=91/4824 createBindGroup=263/9514 createView=125/15661 getBindGroupLayout=60/9510 createCommandEncoder=150/20202 getCurrentTexture=15646/15646 finish=150/20202 beginComputePass=270/41004
+t=270 step=4697 steps_s=15.09 fps=60 gpu-process_rss=645 gpu-process_cpu=73% renderer_rss=645 renderer_cpu=13% heap=4.3 live/made: createBuffer=103/4975 createBindGroup=287/9816 createView=172/16261 getBindGroupLayout=84/9812 createCommandEncoder=209/20953 getCurrentTexture=16246/16246 finish=209/20953 beginComputePass=378/42363
+t=280 step=4849 steps_s=15.20 fps=61 gpu-process_rss=645 gpu-process_cpu=73% renderer_rss=645 renderer_cpu=14% heap=4.5 live/made: createBuffer=107/5126 createBindGroup=295/10118 createView=187/16861 getBindGroupLayout=92/10114 createCommandEncoder=228/21704 getCurrentTexture=16846/16846 finish=228/21704 beginComputePass=414/43722
+t=290 step=5002 steps_s=15.30 fps=61 gpu-process_rss=646 gpu-process_cpu=73% renderer_rss=646 renderer_cpu=15% heap=4.7 live/made: createBuffer=107/5277 createBindGroup=295/10420 createView=187/17461 getBindGroupLayout=92/10416 createCommandEncoder=228/22455 getCurrentTexture=17446/17446 finish=228/22455 beginComputePass=414/45081
+t=300 step=5155 steps_s=15.30 fps=60 gpu-process_rss=647 gpu-process_cpu=73% renderer_rss=646 renderer_cpu=15% heap=4.3 live/made: createBuffer=63/5429 createBindGroup=207/10724 createView=13/18061 getBindGroupLayout=4/10720 createCommandEncoder=10/23207 getCurrentTexture=18046/18046 finish=10/23207 beginComputePass=18/46449
+2026-12-23T15:13:27.123539Z  INFO 🚀 Starting trunk 0.21.14
+2026-12-23T15:13:27.123688Z  INFO 📦 starting build
+warning: unused variable: `frame`
+   --> crates/sr-app/src/desktop.rs:303:41
+    |
+303 |     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
+    |                                         ^^^^^ help: if this is intentional, prefix it with an underscore: `_frame`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `edit` is never used
+    --> crates/sr-app/src/desktop.rs:1425:16
+     |
+1165 |     impl Sim {
+     |     -------- method in this implementation
+...
+1425 |         pub fn edit(&mut self, cell: Option<[u32; 2]>, share: f32) -> Result<(), sr_engine::step::edit::EditError> {
+     |                ^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `centre_on` is never used
+  --> crates/sr-app/src/ui/zoom.rs:78:12
+   |
+26 | impl Zoom {
+   | --------- method in this implementation
+...
+78 |     pub fn centre_on(&mut self, z: u32, cell: [u32; 2], world: WorldConfig) {
+   |            ^^^^^^^^^
+
+warning: `sr-app` (bin "sandbox-reactions") generated 3 warnings (run `cargo fix --bin "sandbox-reactions" -p sr-app` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 0.06s
+2026-12-23T15:13:27.374911Z  INFO ⏫ Found an update of trunk: 0.21.14 -> 0.22.3
+2026-12-23T15:13:31.810792Z  INFO spawned hook node command_arguments=["strip-autoload.mjs"]
+2026-12-23T15:13:31.810805Z  INFO spawning hook stage=PostBuild command=node
+2026-12-23T15:13:31.828882Z  INFO finished hook node
+2026-12-23T15:13:31.828930Z  INFO applying new distribution
+2026-12-23T15:13:31.829422Z  INFO ✅ success
+
+real	0m4.715s
+user	0m33.846s
+sys	0m6.678s
+2026-12-23T15:13:38.511010Z  INFO 🚀 Starting trunk 0.21.14
+2026-12-23T15:13:38.511230Z  INFO 📦 starting build
+2026-12-23T15:13:38.512418Z  INFO ⏫ Found an update of trunk: 0.21.14 -> 0.22.3
+warning: unused variable: `frame`
+   --> crates/sr-app/src/desktop.rs:303:41
+    |
+303 |     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
+    |                                         ^^^^^ help: if this is intentional, prefix it with an underscore: `_frame`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `edit` is never used
+    --> crates/sr-app/src/desktop.rs:1425:16
+     |
+1165 |     impl Sim {
+     |     -------- method in this implementation
+...
+1425 |         pub fn edit(&mut self, cell: Option<[u32; 2]>, share: f32) -> Result<(), sr_engine::step::edit::EditError> {
+     |                ^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `centre_on` is never used
+  --> crates/sr-app/src/ui/zoom.rs:78:12
+   |
+26 | impl Zoom {
+   | --------- method in this implementation
+...
+78 |     pub fn centre_on(&mut self, z: u32, cell: [u32; 2], world: WorldConfig) {
+   |            ^^^^^^^^^
+
+warning: `sr-app` (bin "sandbox-reactions") generated 3 warnings (run `cargo fix --bin "sandbox-reactions" -p sr-app` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 0.10s
+2026-12-23T15:13:43.064583Z  INFO spawned hook node command_arguments=["strip-autoload.mjs"]
+2026-12-23T15:13:43.064601Z  INFO spawning hook stage=PostBuild command=node
+2026-12-23T15:13:43.089513Z  INFO finished hook node
+2026-12-23T15:13:43.089555Z  INFO applying new distribution
+2026-12-23T15:13:43.090103Z  INFO ✅ success
+# app with the page's fix, headless 2026-12-23T10:13:43-05:00 load 3.82 3.19 3.93
+adapter nvidia/turing fallback=false
+t=10 step=161 steps_s=15.65 fps=24 gpu-process_rss=612 gpu-process_cpu=61% renderer_rss=634 renderer_cpu=19% heap=3.4 live/made: createBuffer=84/430 createBindGroup=221/726 createView=18/259 getBindGroupLayout=18/722 createCommandEncoder=22/406 getCurrentTexture=13/244 finish=22/406 beginComputePass=81/1458
+t=20 step=288 steps_s=12.63 fps=14 gpu-process_rss=625 gpu-process_cpu=61% renderer_rss=635 renderer_cpu=12% heap=4.1 live/made: createBuffer=159/569 createBindGroup=371/1004 createView=130/467 getBindGroupLayout=168/1000 createCommandEncoder=209/753 getCurrentTexture=125/452 finish=209/753 beginComputePass=756/2709
+t=30 step=348 steps_s=5.98 fps=5 gpu-process_rss=604 gpu-process_cpu=40% renderer_rss=638 renderer_cpu=7% heap=2.9 live/made: createBuffer=67/617 createBindGroup=215/1100 createView=14/539 getBindGroupLayout=12/1096 createCommandEncoder=15/873 getCurrentTexture=9/524 finish=15/873 beginComputePass=54/3141
+t=40 step=407 steps_s=5.93 fps=12 gpu-process_rss=602 gpu-process_cpu=59% renderer_rss=636 renderer_cpu=11% heap=3.3 live/made: createBuffer=122/679 createBindGroup=325/1224 createView=90/625 getBindGroupLayout=122/1220 createCommandEncoder=146/1021 getCurrentTexture=85/610 finish=146/1021 beginComputePass=549/3699
+t=50 step=472 steps_s=6.42 fps=6 gpu-process_rss=603 gpu-process_cpu=59% renderer_rss=637 renderer_cpu=11% heap=3.5 live/made: createBuffer=121/746 createBindGroup=323/1358 createView=89/721 getBindGroupLayout=120/1354 createCommandEncoder=144/1184 getCurrentTexture=84/706 finish=144/1184 beginComputePass=540/4302
+t=60 step=537 steps_s=6.58 fps=4 gpu-process_rss=603 gpu-process_cpu=63% renderer_rss=635 renderer_cpu=13% heap=3.6 live/made: createBuffer=128/813 createBindGroup=337/1492 createView=104/820 getBindGroupLayout=134/1488 createCommandEncoder=166/1350 getCurrentTexture=99/805 finish=166/1350 beginComputePass=603/4905
+t=70 step=616 steps_s=7.81 fps=12 gpu-process_rss=603 gpu-process_cpu=67% renderer_rss=635 renderer_cpu=17% heap=3.6 live/made: createBuffer=127/885 createBindGroup=335/1636 createView=100/925 getBindGroupLayout=132/1632 createCommandEncoder=161/1527 getCurrentTexture=95/910 finish=161/1527 beginComputePass=594/5553
+t=80 step=655 steps_s=3.93 fps=7 gpu-process_rss=602 gpu-process_cpu=59% renderer_rss=636 renderer_cpu=10% heap=3.3 live/made: createBuffer=91/930 createBindGroup=263/1726 createView=49/991 getBindGroupLayout=60/1722 createCommandEncoder=74/1638 getCurrentTexture=44/976 finish=74/1638 beginComputePass=270/5958
+t=90 step=736 steps_s=8.09 fps=15 gpu-process_rss=602 gpu-process_cpu=65% renderer_rss=637 renderer_cpu=18% heap=3.5 live/made: createBuffer=109/1007 createBindGroup=299/1880 createView=76/1106 getBindGroupLayout=96/1876 createCommandEncoder=119/1830 getCurrentTexture=71/1091 finish=119/1830 beginComputePass=432/6651
+t=100 step=811 steps_s=7.46 fps=8 gpu-process_rss=603 gpu-process_cpu=66% renderer_rss=635 renderer_cpu=16% heap=3.5 live/made: createBuffer=101/1084 createBindGroup=283/2034 createView=63/1220 getBindGroupLayout=80/2030 createCommandEncoder=98/2021 getCurrentTexture=58/1205 finish=98/2021 beginComputePass=360/7344
+t=110 step=865 steps_s=5.36 fps=6 gpu-process_rss=604 gpu-process_cpu=58% renderer_rss=639 renderer_cpu=12% heap=3.3 live/made: createBuffer=77/1135 createBindGroup=235/2136 createView=28/1295 getBindGroupLayout=32/2132 createCommandEncoder=39/2147 getCurrentTexture=23/1280 finish=39/2147 beginComputePass=144/7803
+t=120 step=917 steps_s=5.26 fps=7 gpu-process_rss=605 gpu-process_cpu=67% renderer_rss=640 renderer_cpu=15% heap=4.0 live/made: createBuffer=133/1191 createBindGroup=347/2248 createView=110/1377 getBindGroupLayout=144/2244 createCommandEncoder=177/2285 getCurrentTexture=105/1362 finish=177/2285 beginComputePass=648/8307
+t=130 step=976 steps_s=5.84 fps=12 gpu-process_rss=606 gpu-process_cpu=63% renderer_rss=637 renderer_cpu=12% heap=3.8 live/made: createBuffer=120/1249 createBindGroup=321/2364 createView=92/1463 getBindGroupLayout=118/2360 createCommandEncoder=146/2429 getCurrentTexture=87/1448 finish=146/2429 beginComputePass=531/8829
+t=140 step=1033 steps_s=5.81 fps=12 gpu-process_rss=607 gpu-process_cpu=52% renderer_rss=638 renderer_cpu=10% heap=3.6 live/made: createBuffer=97/1307 createBindGroup=275/2480 createView=59/1550 getBindGroupLayout=72/2476 createCommandEncoder=90/2574 getCurrentTexture=54/1535 finish=90/2574 beginComputePass=324/9351
+t=150 step=1163 steps_s=12.99 fps=20 gpu-process_rss=609 gpu-process_cpu=59% renderer_rss=640 renderer_cpu=12% heap=4.0 live/made: createBuffer=135/1433 createBindGroup=351/2732 createView=117/1738 getBindGroupLayout=148/2728 createCommandEncoder=186/2888 getCurrentTexture=112/1723 finish=186/2888 beginComputePass=666/10485
+t=160 step=1283 steps_s=12.03 fps=19 gpu-process_rss=611 gpu-process_cpu=57% renderer_rss=641 renderer_cpu=13% heap=3.6 live/made: createBuffer=69/1563 createBindGroup=219/2992 createView=16/1930 getBindGroupLayout=16/2988 createCommandEncoder=19/3210 getCurrentTexture=11/1915 finish=19/3210 beginComputePass=72/11655
+t=170 step=1420 steps_s=13.69 fps=20 gpu-process_rss=613 gpu-process_cpu=56% renderer_rss=643 renderer_cpu=11% heap=3.9 live/made: createBuffer=119/1694 createBindGroup=319/3254 createView=85/2120 getBindGroupLayout=116/3250 createCommandEncoder=138/3531 getCurrentTexture=80/2105 finish=138/3531 beginComputePass=522/12834
+t=180 step=1547 steps_s=12.52 fps=17 gpu-process_rss=614 gpu-process_cpu=55% renderer_rss=644 renderer_cpu=12% heap=3.7 live/made: createBuffer=66/1817 createBindGroup=213/3500 createView=12/2302 getBindGroupLayout=10/3496 createCommandEncoder=12/3836 getCurrentTexture=7/2287 finish=12/3836 beginComputePass=45/13941
+t=190 step=1665 steps_s=11.92 fps=20 gpu-process_rss=616 gpu-process_cpu=54% renderer_rss=645 renderer_cpu=12% heap=4.2 live/made: createBuffer=134/1945 createBindGroup=349/3756 createView=111/2488 getBindGroupLayout=146/3752 createCommandEncoder=179/4150 getCurrentTexture=106/2473 finish=179/4150 beginComputePass=657/15093
+t=200 step=1799 steps_s=13.43 fps=20 gpu-process_rss=618 gpu-process_cpu=53% renderer_rss=646 renderer_cpu=10% heap=3.9 live/made: createBuffer=81/2077 createBindGroup=243/4020 createView=34/2682 getBindGroupLayout=40/4016 createCommandEncoder=49/4476 getCurrentTexture=29/2667 finish=49/4476 beginComputePass=180/16281
+t=210 step=1937 steps_s=13.75 fps=21 gpu-process_rss=620 gpu-process_cpu=54% renderer_rss=648 renderer_cpu=11% heap=4.4 live/made: createBuffer=137/2210 createBindGroup=355/4286 createView=119/2881 getBindGroupLayout=152/4282 createCommandEncoder=190/4808 getCurrentTexture=114/2866 finish=190/4808 beginComputePass=684/17478
+t=220 step=2068 steps_s=13.19 fps=19 gpu-process_rss=630 gpu-process_cpu=51% renderer_rss=649 renderer_cpu=11% heap=4.1 live/made: createBuffer=88/2337 createBindGroup=257/4540 createView=45/3071 getBindGroupLayout=54/4536 createCommandEncoder=67/5125 getCurrentTexture=40/3056 finish=67/5125 beginComputePass=243/18621
+t=230 step=2182 steps_s=11.36 fps=18 gpu-process_rss=632 gpu-process_cpu=50% renderer_rss=652 renderer_cpu=10% heap=4.5 live/made: createBuffer=139/2460 createBindGroup=359/4786 createView=120/3253 getBindGroupLayout=156/4782 createCommandEncoder=193/5430 getCurrentTexture=115/3238 finish=193/5430 beginComputePass=702/19728
+t=240 step=2301 steps_s=11.85 fps=17 gpu-process_rss=633 gpu-process_cpu=50% renderer_rss=655 renderer_cpu=11% heap=4.1 live/made: createBuffer=71/2573 createBindGroup=223/5012 createView=19/3420 getBindGroupLayout=20/5008 createCommandEncoder=24/5710 getCurrentTexture=14/3405 finish=24/5710 beginComputePass=90/20745
+t=250 step=2375 steps_s=7.39 fps=5 gpu-process_rss=634 gpu-process_cpu=44% renderer_rss=656 renderer_cpu=9% heap=4.1 live/made: createBuffer=74/2647 createBindGroup=229/5160 createView=23/3527 getBindGroupLayout=26/5156 createCommandEncoder=31/5891 getCurrentTexture=18/3512 finish=31/5891 beginComputePass=117/21411
+t=260 step=2468 steps_s=9.35 fps=15 gpu-process_rss=636 gpu-process_cpu=49% renderer_rss=654 renderer_cpu=11% heap=4.3 live/made: createBuffer=89/2737 createBindGroup=259/5340 createView=46/3661 getBindGroupLayout=56/5336 createCommandEncoder=69/6115 getCurrentTexture=41/3646 finish=69/6115 beginComputePass=252/22221
+t=270 step=2562 steps_s=9.37 fps=18 gpu-process_rss=638 gpu-process_cpu=48% renderer_rss=656 renderer_cpu=11% heap=4.6 live/made: createBuffer=120/2837 createBindGroup=321/5540 createView=93/3810 getBindGroupLayout=118/5536 createCommandEncoder=147/6364 getCurrentTexture=88/3795 finish=147/6364 beginComputePass=531/23121
+t=280 step=2668 steps_s=10.64 fps=12 gpu-process_rss=639 gpu-process_cpu=45% renderer_rss=656 renderer_cpu=11% heap=4.3 live/made: createBuffer=68/2938 createBindGroup=217/5742 createView=15/3959 getBindGroupLayout=14/5738 createCommandEncoder=17/6614 getCurrentTexture=10/3944 finish=17/6614 beginComputePass=63/24030
+t=290 step=2764 steps_s=9.60 fps=16 gpu-process_rss=641 gpu-process_cpu=45% renderer_rss=657 renderer_cpu=10% heap=4.6 live/made: createBuffer=113/3043 createBindGroup=307/5952 createView=79/4110 getBindGroupLayout=104/5948 createCommandEncoder=126/6870 getCurrentTexture=74/4095 finish=126/6870 beginComputePass=468/24975
+t=300 step=2877 steps_s=11.25 fps=16 gpu-process_rss=642 gpu-process_cpu=44% renderer_rss=658 renderer_cpu=11% heap=5.0 live/made: createBuffer=152/3152 createBindGroup=385/6170 createView=139/4272 getBindGroupLayout=182/6166 createCommandEncoder=225/7141 getCurrentTexture=134/4257 finish=225/7141 beginComputePass=819/25956
+# HEADED --patch native load 5.03 8.58 6.64
+adapter nvidia/turing fallback=false
+t=10 step=137 steps_s=13.25 fps=28 gpu-process_rss=579 gpu-process_cpu=67% renderer_rss=618 renderer_cpu=13% heap=3.7 live/made: createBuffer=105/406 createBindGroup=264/678 createView=67/294 getBindGroupLayout=60/674 createCommandEncoder=92/417 getCurrentTexture=62/279 finish=92/417 beginComputePass=270/1242
+t=20 step=262 steps_s=12.50 fps=25 gpu-process_rss=584 gpu-process_cpu=66% renderer_rss=619 renderer_cpu=9% heap=4.0 live/made: createBuffer=133/538 createBindGroup=320/942 createView=123/558 getBindGroupLayout=116/938 createCommandEncoder=176/813 getCurrentTexture=118/543 finish=176/813 beginComputePass=522/2430
+t=30 step=378 steps_s=11.61 fps=24 gpu-process_rss=562 gpu-process_cpu=66% renderer_rss=619 renderer_cpu=8% heap=3.1 live/made: createBuffer=87/652 createBindGroup=255/1170 createView=56/784 getBindGroupLayout=52/1166 createCommandEncoder=77/1153 getCurrentTexture=51/769 finish=77/1153 beginComputePass=234/3456
+t=40 step=482 steps_s=10.39 fps=18 gpu-process_rss=567 gpu-process_cpu=61% renderer_rss=621 renderer_cpu=7% heap=3.6 live/made: createBuffer=127/750 createBindGroup=335/1366 createView=137/982 getBindGroupLayout=132/1362 createCommandEncoder=198/1449 getCurrentTexture=132/967 finish=198/1449 beginComputePass=594/4338
+t=50 step=582 steps_s=10.01 fps=28 gpu-process_rss=563 gpu-process_cpu=62% renderer_rss=622 renderer_cpu=8% heap=3.4 live/made: createBuffer=97/859 createBindGroup=275/1584 createView=77/1199 getBindGroupLayout=72/1580 createCommandEncoder=108/1775 getCurrentTexture=72/1184 finish=108/1775 beginComputePass=324/5319
+t=60 step=722 steps_s=14.00 fps=29 gpu-process_rss=567 gpu-process_cpu=62% renderer_rss=621 renderer_cpu=8% heap=3.5 live/made: createBuffer=105/996 createBindGroup=291/1858 createView=95/1474 getBindGroupLayout=88/1854 createCommandEncoder=134/2187 getCurrentTexture=90/1459 finish=134/2187 beginComputePass=396/6552
+t=70 step=854 steps_s=13.21 fps=27 gpu-process_rss=573 gpu-process_cpu=60% renderer_rss=623 renderer_cpu=7% heap=3.6 live/made: createBuffer=99/1126 createBindGroup=279/2118 createView=81/1734 getBindGroupLayout=76/2114 createCommandEncoder=114/2577 getCurrentTexture=76/1719 finish=114/2577 beginComputePass=342/7722
+t=80 step=982 steps_s=12.78 fps=24 gpu-process_rss=574 gpu-process_cpu=60% renderer_rss=624 renderer_cpu=7% heap=3.6 live/made: createBuffer=93/1251 createBindGroup=267/2368 createView=69/1983 getBindGroupLayout=64/2364 createCommandEncoder=96/2951 getCurrentTexture=64/1968 finish=96/2951 beginComputePass=288/8847
+t=90 step=1096 steps_s=11.41 fps=26 gpu-process_rss=577 gpu-process_cpu=61% renderer_rss=623 renderer_cpu=9% heap=3.6 live/made: createBuffer=80/1374 createBindGroup=241/2614 createView=44/2230 getBindGroupLayout=38/2610 createCommandEncoder=58/3321 getCurrentTexture=39/2215 finish=58/3321 beginComputePass=171/9954
+t=100 step=1224 steps_s=12.79 fps=25 gpu-process_rss=578 gpu-process_cpu=60% renderer_rss=625 renderer_cpu=9% heap=3.6 live/made: createBuffer=71/1500 createBindGroup=223/2866 createView=25/2480 getBindGroupLayout=20/2862 createCommandEncoder=30/3697 getCurrentTexture=20/2465 finish=30/3697 beginComputePass=90/11088
+t=110 step=1350 steps_s=12.60 fps=27 gpu-process_rss=584 gpu-process_cpu=59% renderer_rss=625 renderer_cpu=8% heap=4.2 live/made: createBuffer=141/1622 createBindGroup=363/3110 createView=165/2726 getBindGroupLayout=160/3106 createCommandEncoder=240/4065 getCurrentTexture=160/2711 finish=240/4065 beginComputePass=720/12186
+t=120 step=1480 steps_s=13.01 fps=25 gpu-process_rss=587 gpu-process_cpu=58% renderer_rss=627 renderer_cpu=8% heap=4.1 live/made: createBuffer=108/1748 createBindGroup=297/3362 createView=100/2978 getBindGroupLayout=94/3358 createCommandEncoder=142/4443 getCurrentTexture=95/2963 finish=142/4443 beginComputePass=423/13320
+# HEADED  load 2.37 6.46 6.10
+adapter nvidia/turing fallback=false
+t=10 step=141 steps_s=13.66 fps=28 gpu-process_rss=581 gpu-process_cpu=65% renderer_rss=617 renderer_cpu=12% heap=3.7 live/made: createBuffer=115/410 createBindGroup=283/686 createView=87/302 getBindGroupLayout=80/682 createCommandEncoder=122/429 getCurrentTexture=82/287 finish=122/429 beginComputePass=360/1278
+t=20 step=266 steps_s=12.50 fps=25 gpu-process_rss=580 gpu-process_cpu=65% renderer_rss=618 renderer_cpu=8% heap=4.1 live/made: createBuffer=141/544 createBindGroup=335/954 createView=135/568 getBindGroupLayout=132/950 createCommandEncoder=196/829 getCurrentTexture=130/553 finish=196/829 beginComputePass=594/2484
+t=30 step=379 steps_s=11.29 fps=21 gpu-process_rss=561 gpu-process_cpu=66% renderer_rss=618 renderer_cpu=8% heap=3.0 live/made: createBuffer=84/654 createBindGroup=249/1174 createView=51/789 getBindGroupLayout=46/1170 createCommandEncoder=69/1160 getCurrentTexture=46/774 finish=69/1160 beginComputePass=207/3474
+t=40 step=499 steps_s=12.01 fps=25 gpu-process_rss=565 gpu-process_cpu=65% renderer_rss=620 renderer_cpu=9% heap=3.1 live/made: createBuffer=76/772 createBindGroup=233/1410 createView=35/1025 getBindGroupLayout=30/1406 createCommandEncoder=45/1514 getCurrentTexture=30/1010 finish=45/1514 beginComputePass=135/4536
+t=50 step=631 steps_s=13.20 fps=28 gpu-process_rss=561 gpu-process_cpu=64% renderer_rss=621 renderer_cpu=8% heap=3.3 live/made: createBuffer=79/902 createBindGroup=239/1670 createView=42/1285 getBindGroupLayout=36/1666 createCommandEncoder=55/1904 getCurrentTexture=37/1270 finish=55/1904 beginComputePass=162/5706
+t=60 step=768 steps_s=13.70 fps=27 gpu-process_rss=566 gpu-process_cpu=62% renderer_rss=620 renderer_cpu=8% heap=3.4 live/made: createBuffer=87/1036 createBindGroup=255/1938 createView=58/1554 getBindGroupLayout=52/1934 createCommandEncoder=79/2307 getCurrentTexture=53/1539 finish=79/2307 beginComputePass=234/6912
+t=70 step=882 steps_s=11.40 fps=25 gpu-process_rss=567 gpu-process_cpu=62% renderer_rss=621 renderer_cpu=8% heap=3.5 live/made: createBuffer=80/1158 createBindGroup=241/2182 createView=44/1798 getBindGroupLayout=38/2178 createCommandEncoder=58/2673 getCurrentTexture=39/1783 finish=58/2673 beginComputePass=171/8010
+t=80 step=1004 steps_s=12.20 fps=25 gpu-process_rss=568 gpu-process_cpu=62% renderer_rss=624 renderer_cpu=9% heap=3.5 live/made: createBuffer=69/1278 createBindGroup=219/2422 createView=23/2038 getBindGroupLayout=16/2418 createCommandEncoder=26/3033 getCurrentTexture=18/2023 finish=26/3033 beginComputePass=72/9090
+t=90 step=1134 steps_s=13.00 fps=26 gpu-process_rss=566 gpu-process_cpu=60% renderer_rss=622 renderer_cpu=9% heap=3.6 live/made: createBuffer=66/1406 createBindGroup=213/2678 createView=15/2293 getBindGroupLayout=10/2674 createCommandEncoder=15/3416 getCurrentTexture=10/2278 finish=15/3416 beginComputePass=45/10242
+t=100 step=1264 steps_s=13.00 fps=25 gpu-process_rss=569 gpu-process_cpu=59% renderer_rss=624 renderer_cpu=9% heap=4.2 live/made: createBuffer=141/1532 createBindGroup=363/2930 createView=165/2546 getBindGroupLayout=160/2926 createCommandEncoder=240/3795 getCurrentTexture=160/2531 finish=240/3795 beginComputePass=720/11376
+t=110 step=1380 steps_s=11.60 fps=26 gpu-process_rss=575 gpu-process_cpu=59% renderer_rss=625 renderer_cpu=8% heap=4.1 live/made: createBuffer=113/1658 createBindGroup=307/3182 createView=110/2797 getBindGroupLayout=104/3178 createCommandEncoder=157/4172 getCurrentTexture=105/2782 finish=157/4172 beginComputePass=468/12510
+t=120 step=1508 steps_s=12.81 fps=25 gpu-process_rss=579 gpu-process_cpu=58% renderer_rss=627 renderer_cpu=8% heap=4.1 live/made: createBuffer=106/1783 createBindGroup=293/3432 createView=96/3047 getBindGroupLayout=90/3428 createCommandEncoder=136/4547 getCurrentTexture=91/3032 finish=136/4547 beginComputePass=405/13635
+# HEADED --patch native load 2.01 5.17 5.68
+adapter nvidia/turing fallback=false
+t=10 step=132 steps_s=12.76 fps=29 gpu-process_rss=582 gpu-process_cpu=65% renderer_rss=618 renderer_cpu=13% heap=3.8 live/made: createBuffer=112/414 createBindGroup=277/694 createView=79/309 getBindGroupLayout=75/690 createCommandEncoder=111/440 getCurrentTexture=74/294 finish=111/440 beginComputePass=333/1314
+t=20 step=271 steps_s=13.90 fps=22 gpu-process_rss=582 gpu-process_cpu=65% renderer_rss=619 renderer_cpu=8% heap=4.1 live/made: createBuffer=140/545 createBindGroup=333/956 createView=136/571 getBindGroupLayout=131/952 createCommandEncoder=196/833 getCurrentTexture=131/556 finish=196/833 beginComputePass=585/2493
+t=30 step=390 steps_s=11.91 fps=25 gpu-process_rss=565 gpu-process_cpu=64% renderer_rss=618 renderer_cpu=7% heap=3.1 live/made: createBuffer=86/663 createBindGroup=253/1192 createView=55/807 getBindGroupLayout=50/1188 createCommandEncoder=75/1187 getCurrentTexture=50/792 finish=75/1187 beginComputePass=225/3555
+t=40 step=516 steps_s=12.60 fps=25 gpu-process_rss=561 gpu-process_cpu=63% renderer_rss=621 renderer_cpu=8% heap=3.2 live/made: createBuffer=80/786 createBindGroup=241/1438 createView=43/1053 getBindGroupLayout=38/1434 createCommandEncoder=57/1556 getCurrentTexture=38/1038 finish=57/1556 beginComputePass=171/4662
+t=50 step=639 steps_s=12.30 fps=27 gpu-process_rss=567 gpu-process_cpu=63% renderer_rss=622 renderer_cpu=9% heap=3.3 live/made: createBuffer=85/918 createBindGroup=251/1702 createView=55/1318 getBindGroupLayout=48/1698 createCommandEncoder=74/1953 getCurrentTexture=50/1303 finish=74/1953 beginComputePass=216/5850
+t=60 step=773 steps_s=13.39 fps=25 gpu-process_rss=565 gpu-process_cpu=61% renderer_rss=620 renderer_cpu=8% heap=3.4 live/made: createBuffer=83/1048 createBindGroup=247/1962 createView=51/1578 getBindGroupLayout=44/1958 createCommandEncoder=68/2343 getCurrentTexture=46/1563 finish=68/2343 beginComputePass=198/7020
+t=70 step=898 steps_s=12.52 fps=24 gpu-process_rss=568 gpu-process_cpu=59% renderer_rss=621 renderer_cpu=7% heap=3.4 live/made: createBuffer=70/1166 createBindGroup=221/2198 createView=24/1814 getBindGroupLayout=18/2194 createCommandEncoder=28/2697 getCurrentTexture=19/1799 finish=28/2697 beginComputePass=81/8082
+t=80 step=1002 steps_s=10.40 fps=25 gpu-process_rss=566 gpu-process_cpu=58% renderer_rss=623 renderer_cpu=8% heap=3.9 live/made: createBuffer=130/1278 createBindGroup=341/2422 createView=144/2038 getBindGroupLayout=138/2418 createCommandEncoder=208/3033 getCurrentTexture=139/2023 finish=208/3033 beginComputePass=621/9090
+t=90 step=1118 steps_s=11.60 fps=25 gpu-process_rss=568 gpu-process_cpu=58% renderer_rss=623 renderer_cpu=8% heap=3.8 live/made: createBuffer=97/1394 createBindGroup=275/2654 createView=79/2270 getBindGroupLayout=72/2650 createCommandEncoder=110/3381 getCurrentTexture=74/2255 finish=110/3381 beginComputePass=324/10134
+t=100 step=1245 steps_s=12.68 fps=25 gpu-process_rss=570 gpu-process_cpu=58% renderer_rss=623 renderer_cpu=7% heap=3.8 live/made: createBuffer=89/1518 createBindGroup=259/2902 createView=61/2518 getBindGroupLayout=56/2898 createCommandEncoder=84/3753 getCurrentTexture=56/2503 finish=84/3753 beginComputePass=252/11250
+t=110 step=1363 steps_s=11.81 fps=18 gpu-process_rss=575 gpu-process_cpu=56% renderer_rss=624 renderer_cpu=7% heap=3.7 live/made: createBuffer=70/1632 createBindGroup=221/3130 createView=23/2745 getBindGroupLayout=18/3126 createCommandEncoder=27/4094 getCurrentTexture=18/2730 finish=27/4094 beginComputePass=81/12276
+t=120 step=1474 steps_s=11.10 fps=24 gpu-process_rss=578 gpu-process_cpu=57% renderer_rss=626 renderer_cpu=8% heap=4.3 live/made: createBuffer=140/1754 createBindGroup=361/3374 createView=163/2989 getBindGroupLayout=158/3370 createCommandEncoder=237/4460 getCurrentTexture=158/2974 finish=237/4460 beginComputePass=711/13374
+# HEADED  load 2.24 4.21 5.26
+adapter nvidia/turing fallback=false
+t=10 step=130 steps_s=12.55 fps=25 gpu-process_rss=582 gpu-process_cpu=65% renderer_rss=617 renderer_cpu=12% heap=3.7 live/made: createBuffer=113/410 createBindGroup=271/686 createView=72/300 getBindGroupLayout=69/682 createCommandEncoder=101/427 getCurrentTexture=67/285 finish=101/427 beginComputePass=306/1278
+t=20 step=251 steps_s=12.10 fps=23 gpu-process_rss=585 gpu-process_cpu=69% renderer_rss=619 renderer_cpu=9% heap=3.9 live/made: createBuffer=128/525 createBindGroup=301/916 createView=103/530 getBindGroupLayout=99/912 createCommandEncoder=147/772 getCurrentTexture=98/515 finish=147/772 beginComputePass=441/2313
+t=30 step=354 steps_s=10.31 fps=21 gpu-process_rss=575 gpu-process_cpu=67% renderer_rss=620 renderer_cpu=8% heap=3.0 live/made: createBuffer=83/624 createBindGroup=247/1114 createView=49/728 getBindGroupLayout=44/1110 createCommandEncoder=66/1069 getCurrentTexture=44/713 finish=66/1069 beginComputePass=198/3204
+t=40 step=451 steps_s=9.70 fps=25 gpu-process_rss=573 gpu-process_cpu=67% renderer_rss=621 renderer_cpu=8% heap=3.0 live/made: createBuffer=65/732 createBindGroup=211/1330 createView=13/944 getBindGroupLayout=8/1326 createCommandEncoder=12/1393 getCurrentTexture=8/929 finish=12/1393 beginComputePass=36/4176
+t=50 step=557 steps_s=10.61 fps=26 gpu-process_rss=574 gpu-process_cpu=67% renderer_rss=623 renderer_cpu=8% heap=3.6 live/made: createBuffer=118/835 createBindGroup=317/1536 createView=120/1151 getBindGroupLayout=114/1532 createCommandEncoder=172/1703 getCurrentTexture=115/1136 finish=172/1703 beginComputePass=513/5103
+t=60 step=681 steps_s=12.40 fps=23 gpu-process_rss=577 gpu-process_cpu=68% renderer_rss=622 renderer_cpu=9% heap=3.6 live/made: createBuffer=107/954 createBindGroup=295/1774 createView=97/1388 getBindGroupLayout=92/1770 createCommandEncoder=138/2059 getCurrentTexture=92/1373 finish=138/2059 beginComputePass=414/6174
+t=70 step=799 steps_s=11.79 fps=19 gpu-process_rss=574 gpu-process_cpu=66% renderer_rss=622 renderer_cpu=9% heap=3.5 live/made: createBuffer=92/1069 createBindGroup=265/2004 createView=67/1618 getBindGroupLayout=62/2000 createCommandEncoder=93/2404 getCurrentTexture=62/1603 finish=93/2404 beginComputePass=279/7209
+t=80 step=896 steps_s=9.70 fps=18 gpu-process_rss=577 gpu-process_cpu=66% renderer_rss=624 renderer_cpu=10% heap=3.4 live/made: createBuffer=65/1173 createBindGroup=211/2212 createView=13/1826 getBindGroupLayout=8/2208 createCommandEncoder=12/2716 getCurrentTexture=8/1811 finish=12/2716 beginComputePass=36/8145
+t=90 step=1003 steps_s=10.70 fps=21 gpu-process_rss=578 gpu-process_cpu=66% renderer_rss=623 renderer_cpu=9% heap=3.9 live/made: createBuffer=118/1278 createBindGroup=317/2422 createView=118/2036 getBindGroupLayout=114/2418 createCommandEncoder=170/3031 getCurrentTexture=113/2021 finish=170/3031 beginComputePass=513/9090
+t=100 step=1125 steps_s=12.20 fps=21 gpu-process_rss=580 gpu-process_cpu=62% renderer_rss=624 renderer_cpu=9% heap=3.9 live/made: createBuffer=102/1398 createBindGroup=285/2662 createView=87/2277 getBindGroupLayout=82/2658 createCommandEncoder=123/3392 getCurrentTexture=82/2262 finish=123/3392 beginComputePass=369/10170
+t=110 step=1240 steps_s=11.51 fps=25 gpu-process_rss=586 gpu-process_cpu=63% renderer_rss=625 renderer_cpu=10% heap=3.8 live/made: createBuffer=86/1512 createBindGroup=253/2890 createView=55/2504 getBindGroupLayout=50/2886 createCommandEncoder=75/3733 getCurrentTexture=50/2489 finish=75/3733 beginComputePass=225/11196
+t=120 step=1368 steps_s=12.80 fps=26 gpu-process_rss=588 gpu-process_cpu=58% renderer_rss=627 renderer_cpu=8% heap=3.8 live/made: createBuffer=78/1637 createBindGroup=237/3140 createView=38/2754 getBindGroupLayout=34/3136 createCommandEncoder=50/4108 getCurrentTexture=33/2739 finish=50/4108 beginComputePass=153/12321
+# Verify 1 2026-12-23T10:28:20-05:00
+web: ready on port 47840, 0.0s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-T6.launch.web.log)
+services: 1, ready: 1
+=== GO ===
+web life sun: /usr/bin/google-chrome (159.0.8154.58) on linux, flags --headless=new --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu, http://127.0.0.1:47840/?preset=sun&rung=0&slowdown=off
+page: console.error: Failed to load resource: the server responded with a status of 404 (File not found)
+SR-ADAPTER  (BrowserWebGpu, Other, driver )
+SR-CHROME-ADAPTER vendor=nvidia architecture=turing device= description= fallback=false
+visible yes
+life 5.3 step=84 time=1.885 fps=25 stage=collapsing ending=- visible=yes
+life 10.1 step=168 time=3.145 fps=25 stage=collapsing ending=- visible=yes
+life 15.3 step=252 time=4.019 fps=23 stage=collapsing ending=- visible=yes
+life 20.1 step=300 time=4.451 fps=21 stage=protostar ending=- visible=yes
+life 25.4 step=374 time=5.168 fps=20 stage=protostar ending=- visible=yes
+life 30.2 step=446 time=5.898 fps=22 stage=protostar ending=- visible=yes
+life 35.0 step=518 time=6.713 fps=21 stage=protostar ending=- visible=yes
+life 40.3 step=595 time=7.685 fps=23 stage=protostar ending=- visible=yes
+life 45.1 step=655 time=8.501 fps=24 stage=protostar ending=- visible=yes
+life 50.3 step=735 time=9.507 fps=23 stage=main_sequence ending=- visible=yes
+life 55.1 step=810 time=10.367 fps=21 stage=main_sequence ending=- visible=yes
+life 60.5 step=882 time=11.194 fps=21 stage=main_sequence ending=- visible=yes
+life 65.4 step=958 time=12.098 fps=22 stage=main_sequence ending=- visible=yes
+life 70.2 step=1031 time=13.017 fps=21 stage=main_sequence ending=- visible=yes
+life 75.1 step=1091 time=13.777 fps=22 stage=main_sequence ending=- visible=yes
+life 80.5 step=1181 time=14.874 fps=19 stage=main_sequence ending=- visible=yes
+life 85.3 step=1239 time=15.564 fps=20 stage=main_sequence ending=- visible=yes
+life 90.0 step=1310 time=16.370 fps=20 stage=main_sequence ending=- visible=yes
+life 95.3 step=1382 time=17.199 fps=19 stage=main_sequence ending=- visible=yes
+life 100.0 step=1451 time=18.017 fps=20 stage=main_sequence ending=- visible=yes
+life 105.3 step=1521 time=18.858 fps=20 stage=main_sequence ending=- visible=yes
+life 110.0 step=1575 time=19.507 fps=18 stage=main_sequence ending=- visible=yes
+life 115.3 step=1644 time=20.328 fps=20 stage=main_sequence ending=- visible=yes
+life 120.2 step=1711 time=21.116 fps=19 stage=main_sequence ending=- visible=yes
+life 125.0 step=1777 time=21.885 fps=20 stage=main_sequence ending=- visible=yes
+life 130.2 step=1845 time=22.666 fps=20 stage=main_sequence ending=- visible=yes
+life 135.0 step=1917 time=23.497 fps=20 stage=main_sequence ending=- visible=yes
+life 140.2 step=1979 time=24.225 fps=18 stage=main_sequence ending=- visible=yes
+life 145.0 step=2024 time=24.753 fps=17 stage=main_sequence ending=- visible=yes
+life 150.5 step=2081 time=25.419 fps=16 stage=main_sequence ending=- visible=yes
+life 155.3 step=2139 time=26.081 fps=16 stage=main_sequence ending=- visible=yes
+life 160.3 step=2195 time=26.682 fps=17 stage=main_sequence ending=- visible=yes
+life 165.3 step=2250 time=27.271 fps=16 stage=main_sequence ending=- visible=yes
+life 170.1 step=2293 time=27.733 fps=16 stage=main_sequence ending=- visible=yes
+life 175.4 step=2352 time=28.321 fps=18 stage=main_sequence ending=- visible=yes
+life 180.3 step=2404 time=28.876 fps=17 stage=main_sequence ending=- visible=yes
+life 185.3 step=2463 time=29.490 fps=15 stage=main_sequence ending=- visible=yes
+life 190.0 step=2511 time=30.045 fps=17 stage=main_sequence ending=- visible=yes
+life 195.5 step=2580 time=30.806 fps=17 stage=main_sequence ending=- visible=yes
+life 200.2 step=2627 time=31.325 fps=17 stage=main_sequence ending=- visible=yes
+life 205.2 step=2680 time=31.910 fps=16 stage=main_sequence ending=- visible=yes
+life 210.2 step=2735 time=32.529 fps=16 stage=main_sequence ending=- visible=yes
+life 215.2 step=2787 time=33.124 fps=14 stage=main_sequence ending=- visible=yes
+life 220.2 step=2832 time=33.616 fps=17 stage=main_sequence ending=- visible=yes
+life 225.2 step=2886 time=34.223 fps=16 stage=main_sequence ending=- visible=yes
+life 230.1 step=2942 time=34.819 fps=16 stage=main_sequence ending=- visible=yes
+life 235.2 step=2997 time=35.426 fps=15 stage=main_sequence ending=- visible=yes
+life 240.2 step=3052 time=36.043 fps=16 stage=main_sequence ending=- visible=yes
+life 245.3 step=3097 time=36.523 fps=16 stage=main_sequence ending=- visible=yes
+life 250.3 step=3150 time=37.115 fps=14 stage=main_sequence ending=- visible=yes
+life 255.4 step=3205 time=37.718 fps=15 stage=main_sequence ending=- visible=yes
+life 260.2 step=3257 time=38.298 fps=15 stage=main_sequence ending=- visible=yes
+life 265.1 step=3298 time=38.753 fps=12 stage=main_sequence ending=- visible=yes
+life 270.5 step=3347 time=39.311 fps=15 stage=main_sequence ending=- visible=yes
+life 275.4 step=3398 time=39.892 fps=14 stage=main_sequence ending=- visible=yes
+life 280.2 step=3449 time=40.461 fps=14 stage=main_sequence ending=- visible=yes
+life 285.5 step=3499 time=41.029 fps=14 stage=main_sequence ending=- visible=yes
+life 290.2 step=3540 time=41.495 fps=15 stage=main_sequence ending=- visible=yes
+life 295.4 step=3590 time=42.062 fps=14 stage=main_sequence ending=- visible=yes
+life 300.2 step=3640 time=42.617 fps=14 stage=main_sequence ending=- visible=yes
+life 305.4 step=3690 time=43.183 fps=15 stage=main_sequence ending=- visible=yes
+life 310.1 step=3740 time=43.737 fps=14 stage=main_sequence ending=- visible=yes
+life 315.3 step=3790 time=44.303 fps=15 stage=main_sequence ending=- visible=yes
+life 320.1 step=3830 time=44.755 fps=15 stage=main_sequence ending=- visible=yes
+life 325.4 step=3881 time=45.321 fps=15 stage=main_sequence ending=- visible=yes
+life 330.2 step=3931 time=45.886 fps=14 stage=main_sequence ending=- visible=yes
+life 335.4 step=3981 time=46.440 fps=14 stage=main_sequence ending=- visible=yes
+life 340.1 step=4020 time=46.869 fps=12 stage=main_sequence ending=- visible=yes
+life 345.3 step=4071 time=47.445 fps=14 stage=main_sequence ending=- visible=yes
+life 350.1 step=4120 time=47.987 fps=14 stage=main_sequence ending=- visible=yes
+life 355.3 step=4170 time=48.540 fps=13 stage=main_sequence ending=- visible=yes
+life 360.1 step=4211 time=49.002 fps=14 stage=main_sequence ending=- visible=yes
+life 365.4 step=4262 time=49.555 fps=14 stage=main_sequence ending=- visible=yes
+life 370.2 step=4311 time=50.107 fps=14 stage=main_sequence ending=- visible=yes
+life 375.1 step=4350 time=50.535 fps=13 stage=main_sequence ending=- visible=yes
+life 380.5 step=4400 time=51.098 fps=13 stage=main_sequence ending=- visible=yes
+life 385.5 step=4446 time=51.616 fps=14 stage=main_sequence ending=- visible=yes
+life 390.4 step=4495 time=52.167 fps=12 stage=main_sequence ending=- visible=yes
+life 395.3 step=4536 time=52.628 fps=14 stage=main_sequence ending=- visible=yes
+life 400.2 step=4583 time=53.157 fps=13 stage=main_sequence ending=- visible=yes
+life 405.2 step=4630 time=53.685 fps=13 stage=main_sequence ending=- visible=yes
+life 410.1 step=4667 time=54.101 fps=13 stage=main_sequence ending=- visible=yes
+life 415.0 step=4717 time=54.651 fps=14 stage=main_sequence ending=- visible=yes
+life 420.4 step=4767 time=55.201 fps=13 stage=main_sequence ending=- visible=yes
+life 425.1 step=4816 time=55.752 fps=13 stage=main_sequence ending=- visible=yes
+life 430.5 step=4866 time=56.314 fps=14 stage=main_sequence ending=- visible=yes
+life 435.3 step=4907 time=56.763 fps=14 stage=main_sequence ending=- visible=yes
+life 440.0 step=4957 time=57.325 fps=15 stage=main_sequence ending=- visible=yes
+life 445.5 step=5005 time=57.864 fps=14 stage=main_sequence ending=- visible=yes
+life 450.2 step=5044 time=58.302 fps=14 stage=main_sequence ending=- visible=yes
+life 455.4 step=5095 time=58.874 fps=14 stage=main_sequence ending=- visible=yes
+life 460.2 step=5144 time=59.423 fps=14 stage=main_sequence ending=- visible=yes
+life 465.5 step=5192 time=59.961 fps=13 stage=main_sequence ending=- visible=yes
+life 470.2 step=5243 time=60.532 fps=14 stage=main_sequence ending=- visible=yes
+life 475.0 step=5282 time=60.969 fps=14 stage=main_sequence ending=- visible=yes
+life 480.3 step=5333 time=61.541 fps=13 stage=main_sequence ending=- visible=yes
+life 485.1 step=5382 time=62.090 fps=13 stage=main_sequence ending=- visible=yes
+life 490.5 step=5432 time=62.650 fps=13 stage=main_sequence ending=- visible=yes
+life 495.3 step=5471 time=63.075 fps=11 stage=main_sequence ending=- visible=yes
+life 500.1 step=5521 time=63.635 fps=14 stage=main_sequence ending=- visible=yes
+life 505.5 step=5569 time=64.172 fps=13 stage=main_sequence ending=- visible=yes
+life 510.4 step=5609 time=64.620 fps=14 stage=main_sequence ending=- visible=yes
+life 515.2 step=5657 time=65.158 fps=14 stage=main_sequence ending=- visible=yes
+life 520.5 step=5706 time=65.707 fps=14 stage=main_sequence ending=- visible=yes
+life 525.3 step=5757 time=66.278 fps=12 stage=main_sequence ending=- visible=yes
+life 530.0 step=5796 time=66.715 fps=14 stage=main_sequence ending=- visible=yes
+life 535.4 step=5843 time=67.241 fps=14 stage=main_sequence ending=- visible=yes
+life 540.4 step=5890 time=67.766 fps=13 stage=main_sequence ending=- visible=yes
+=== NO-GO: no ending in 9 min ===
+lives=1 without_ending=1
+=== NO-GO: 1 of 1 lives read no ending ===
+web: pid 2481064 stopped
+services: 1, stopped: 1
+=== GO ===
+desktop headless, Quadro RTX 4000, preset sun:  [(500, '8.353054272'), (1000, '18.784411785')]
+500-1000: 47.9 steps/s | 1000-1500: 49.2 steps/s | 1500-2000: 45.3 steps/s | 2000-2500: 30.6 steps/s | 2500-3000: 21.6 steps/s | 3000-3500: 16.9 steps/s | 3500-4000: 14.6 steps/s | 4000-4500: 14.2 steps/s | 4500-5000: 14.0 steps/s | 5000-5500: 14.0 steps/s | 5500-6000: 14.3 steps/s
+from step 1500 wall_s 7.6 {"per_pass_ms": {"P0 edits": 0.01442254431372549, "P1 dt": 0.0064774420915032676, "P2 gravity": 0.9815292632679739, "P3 sinks": 0.5169930771241827, "P4 hydro": 11.560723704052279, "P5 heat": 6.26595070117647, "P6 reactions": 0.9317894316339866, "P7 neutrino heating": 0.03846975163398694, "P8 floors": 0.16951660130718954, "P9 reductions": 0.07172009830065358}, "source": "gpu-timestamp", "step_ms_mean": 20.702699779346396} 5.11
+from step 5000 wall_s 22.37 {"per_pass_ms": {"P0 edits": 0.0144191016993464, "P1 dt": 0.006426779607843138, "P2 gravity": 3.6989320198692797, "P3 sinks": 1.6334271393464057, "P4 hydro": 48.19005122300655, "P5 heat": 11.848299810718954, "P6 reactions": 3.69632671372549, "P7 neutrino heating": 0.07367259607843138, "P8 floors": 0.5521696481045751, "P9 reductions": 0.16315074300653595}, "source": "gpu-timestamp", "step_ms_mean": 70.02193658562089} 3.94
+from step 1500 wall_s 7.58 {"per_pass_ms": {"P0 edits": 0.014408878431372552, "P1 dt": 0.006472939084967321, "P2 gravity": 0.9810703163398693, "P3 sinks": 0.5166988611764706, "P4 hydro": 11.556866070588228, "P5 heat": 6.264342073725487, "P6 reactions": 0.9335166494117648, "P7 neutrino heating": 0.03841479111111114, "P8 floors": 0.1696190347712418, "P9 reductions": 0.07170728366013072}, "source": "gpu-timestamp", "step_ms_mean": 20.697716358692812} 3.49
+from step 5000 wall_s 22.41 {"per_pass_ms": {"P0 edits": 0.014418250457516345, "P1 dt": 0.006528920261437908, "P2 gravity": 3.699822222222221, "P3 sinks": 1.633504031372549, "P4 hydro": 48.184479956078434, "P5 heat": 11.852622374901966, "P6 reactions": 3.6955585254901946, "P7 neutrino heating": 0.07353655633986929, "P8 floors": 0.5520256062745096, "P9 reductions": 0.16317703947712411}, "source": "gpu-timestamp", "step_ms_mean": 70.02035801934646} 8.83
+memory: 1773 MiB at 61 s, 1843 MiB at 537 s, rise 70 (limit 100), slope over the second half 0.7 MiB/min
+rate: 12.70 steps/s from 60 s to 180 s, 9.36 over the last 120 s, ratio 0.74 (first bound 0.80, not graded); the 120 s before the last 9.38, ratio 1.00 (limit 0.90); last step 5890 at 540 s
+=== GO ===

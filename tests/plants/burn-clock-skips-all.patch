@@ -1,11 +1,11 @@
 --- a/crates/sr-engine/tests/gpu/age.rs
 +++ b/crates/sr-engine/tests/gpu/age.rs
-@@ -291,7 +291,7 @@
+@@ -325,7 +325,7 @@
          v.rates.push(rate);
          v.steps.push(b.step);
          v.starts.push(a.step);
 -        v.clocked.push(a.burn_clock > 1.0);
 +        v.clocked.push(true);
+         v.added.push(if b.age > 0.0 { (b.age - a.age) / b.age } else { 0.0 });
      }
      Ok((stages, visits))
- }

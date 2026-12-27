@@ -1,0 +1,26 @@
+== 2026-12-22T18:53:20-05:00 readouts · task M1-D2 · box laserax-ai :: bash tests/gpu.sh readouts
+-- readouts · exit=0 · 18.24 s
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 18.17s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 12 tests
+test readouts::a_translation_that_would_not_be_monotonic_is_refused ... ok
+test readouts::between_anchors_the_map_is_log_linear_not_linear ... ok
+test readouts::every_anchor_maps_exactly_and_the_inverse_returns_it ... ok
+test readouts::mass_increases_strictly_over_its_whole_range ... ok
+test readouts::temperature_increases_strictly_from_its_floor_up ... ok
+test readouts::the_end_segments_are_extended ... ok
+test readouts::the_presets_read_one_fifteen_and_forty_suns ... ok
+test readouts::the_readouts_cap_at_t_si ... ok
+test readouts::the_real_calibration_reads_the_presets_and_the_sun ... ok
+test readouts::the_sun_like_surface_reads_5772_kelvin ... ok
+test readouts::the_suns_centre_is_the_sun_likes_core_at_x_h_0_35 ... ok
+test readouts::the_surface_is_stefan_proportional_through_the_sun_anchor ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 602 filtered out; finished in 0.02s
+
+

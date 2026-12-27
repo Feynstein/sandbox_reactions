@@ -159,6 +159,10 @@ pub struct Object {
     pub luminosity: f64,
     /// The part of L that left the object's own member blocks.
     pub luminosity_own: f64,
+    /// The net heat flowing out through the outer sides of the member blocks at the last step measured: what the panel's
+    /// «Surface» reads, and nothing else (m1_contrat.md §1.8). A frame that ends inside a step, or in which none ended, keeps
+    /// the last one; 0 for a lone sink.
+    pub outflow: f64,
     /// L_g by group ([`GROUPS`]; L_N ≤ 0 is the neutronization's absorbed power).
     pub l_group: [f64; 7],
     /// L_nuc: the sum of the positive L_g.
@@ -287,6 +291,10 @@ impl Tracker {
         let mut previous = Vec::with_capacity(found.len());
         for (f, id) in found.iter_mut().zip(ids) {
             f.object.id = id;
+            // No F to read inside a step, whatever steps the frame ended before it, nor where none ended (m1_contrat.md §1.8).
+            if report.held || ended_dt <= 0.0 {
+                f.object.outflow = self.objects.iter().find(|o| o.id == id).map_or(0.0, |o| o.outflow);
+            }
             let sinks: Vec<SinkData> = f.sinks.iter().map(|&k| report.sinks[k].clone()).collect();
             let weight = f.weights.values().sum::<f64>() + sinks.iter().map(|s| s.m).sum::<f64>();
             previous.push(Previous { id, weight, blocks: std::mem::take(&mut f.weights), sinks });
@@ -515,6 +523,7 @@ impl Object {
         for (k, x) in o.reals() {
             m.insert(k.into(), exact(*x));
         }
+        m.insert("outflow".into(), exact(o.outflow));
         m.insert("kinetic_t".into(), exact(o.kinetic_t));
         m.insert("x_n_mean".into(), exact(o.x_n_mean));
         m.insert("q_c".into(), o.q_c.iter().map(|x| exact(*x)).collect());
@@ -550,6 +559,9 @@ impl Object {
                 *x = read_exact(s, k)?;
             }
         }
+        // One written before m1_contrat.md §1.8 has no outflow: L, the surface line's old reading, until the next frame
+        // measures it.
+        o.outflow = optional("outflow")?.unwrap_or(o.luminosity);
         // One written before §0.5 [M0-D161] has no τ_deg: none, so the hold reads τ_dyn until the next frame measures it.
         o.tau_deg = optional("tau_deg")?;
         // One written before §0.5 [M0-D169] has no q̇_c: zeros — no core burning row — until the next frame measures it.
@@ -914,6 +926,7 @@ fn measure(config: &TrackerConfig, report: &Report, ended_dt: f64, members: Vec<
         tau_dyn,
         luminosity: luminosity_own,
         luminosity_own,
+        outflow: sum(&|b| b.outflow),
         l_group,
         l_nuc,
         q_c,
@@ -960,7 +973,7 @@ mod tests {
 
     /// An empty report of `cols` × `rows` blocks over a world as wide as the box, one sim time unit.
     fn report(cols: u32, rows: u32) -> Report {
-        Report { sim_dt: 1.0, world_width: cols * 4, origin: [0, 0], columns: cols, blocks: vec![BlockData::default(); (cols * rows) as usize], sinks: vec![] }
+        Report { sim_dt: 1.0, world_width: cols * 4, origin: [0, 0], columns: cols, blocks: vec![BlockData::default(); (cols * rows) as usize], held: false, sinks: vec![] }
     }
 
     /// A block of `mass` centred in its cell range, Σ = 1 at its cell (4col + 1, 4row + 1).
@@ -1282,7 +1295,8 @@ mod tests {
     /// M1-T2 (G-SURFACE): a star whose light leaves through its halo, a second object beside it, played in frames that a step's P5 is
     /// carried across (§0.5 [M0-TJ4] (6)). Each step lasts 0.5 and gives the same light, so every frame reads the same powers: the
     /// one that began a step and ended none (nothing booked), the one that ended it alone (no sim time), and those with whole
-    /// steps on one side of the edge. A star that stops shining over an ended step still reads 0.
+    /// steps on one side of the edge. A star that stops shining over an ended step still reads 0. M1-D25: a frame that ends inside a
+    /// step (`held`) has no F to read, its blocks' outflow being P4's push, even where it ended other steps: the last one stands.
     #[test]
     fn a_step_held_across_frames_leaves_every_power_as_it_was() {
         // `ended` steps' worth of light and burning, `begun` steps' worth of sim time.
@@ -1294,6 +1308,7 @@ mod tests {
             let light = halo(&mut r, 5, 5, 3, 2.0 * ended);
             let core = &mut r.blocks[5 * 24 + 5];
             (core.nuclear[0], core.neutrino_lost) = (3.0 * ended, ended);
+            (core.outflow, r.held) = (6.0, false);
             (r, light)
         };
         let mut t = Tracker::new(cfg());
@@ -1301,14 +1316,19 @@ mod tests {
         let steady = t.update_ended(&whole, 0.5).to_vec();
         assert_eq!(steady.len(), 2, "the star and a second object");
         assert_eq!((steady[0].luminosity, steady[0].luminosity_own, steady[0].l_nuc, steady[0].l_nu), (light / 0.5, 0.0, 6.0, 2.0));
-        for (begun, ended, what) in [
-            (1.0, 0.0, "a step begun and held"),
-            (0.0, 1.0, "the held step ended alone"),
-            (3.0, 2.0, "two steps and a third held"),
-            (3.0, 4.0, "the held step and three more"),
-            (1.0, 1.0, "a whole step"),
+        assert_eq!(steady[0].outflow, 6.0);
+        for (begun, ended, held, what) in [
+            (1.0, 0.0, true, "a step begun and held"),
+            (0.0, 1.0, false, "the held step ended alone"),
+            (3.0, 2.0, true, "two steps and a third held"),
+            (3.0, 4.0, false, "the held step and three more"),
+            (1.0, 1.0, false, "a whole step"),
         ] {
-            assert_eq!(t.update_ended(&frame(begun, ended).0, 0.5 * ended), &steady[..], "{what}");
+            let (mut r, _) = frame(begun, ended);
+            if held {
+                (r.blocks[5 * 24 + 5].outflow, r.held) = (-900.0, true);
+            }
+            assert_eq!(t.update_ended(&r, 0.5 * ended), &steady[..], "{what}");
         }
         assert_eq!(t.update_ended(&frame(1.0, 0.0).0, 0.5)[0].luminosity, 0.0, "a step ended with no light: dark");
     }
@@ -1438,6 +1458,28 @@ mod tests {
         let mut old = snap;
         old.as_object_mut().unwrap().remove("kinetic_t");
         assert_eq!(Object::restore(&old), Ok(Object { kinetic_t: 0.0, ..o }), "no K_t: none until the next frame measures it");
+    }
+
+    /// M1-D25 (m1_contrat.md §1.8): the outflow is the member blocks' sum, what flows in taken off, and no other block's; an edit's
+    /// frame with no step keeps it; it round-trips, and a snapshot written before it reads L until the next frame measures it.
+    #[test]
+    fn the_outflow_is_the_member_blocks_sum_and_the_snapshot_carries_it() {
+        let mut r = report(24, 11);
+        rect(&mut r, 4..7, 4..7, 1000.0);
+        halo(&mut r, 5, 5, 3, 2.0);
+        r.blocks.iter_mut().for_each(|b| b.outflow = if b.mass >= 1000.0 { 1.5 } else { 40.0 });
+        r.blocks[5 * 24 + 5].outflow = -4.0;
+        let mut t = Tracker::new(cfg());
+        let o = t.update(&r)[0].clone();
+        assert_eq!(o.outflow, 8.0 * 1.5 - 4.0);
+        r.blocks[5 * 24 + 5].outflow = 700.0;
+        assert_eq!(t.refresh(&r)[0].outflow, o.outflow, "no step, no new flux");
+        let snap = o.snapshot();
+        assert_eq!(Object::restore(&snap), Ok(o.clone()), "round trip");
+        let mut old = snap;
+        old.as_object_mut().unwrap().remove("outflow");
+        assert!(o.luminosity > 0.0 && o.luminosity != o.outflow);
+        assert_eq!(Object::restore(&old), Ok(Object { outflow: o.luminosity, ..o }), "no outflow: L until the next frame");
     }
 
     #[test]

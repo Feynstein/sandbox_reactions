@@ -1,0 +1,88 @@
+--- /home/ybelanger/private/sandbox_reactions/crates/sr-engine/src/watch.rs	2026-12-25 09:14:35.953656331 -0500
++++ crates/sr-engine/src/watch.rs	2026-12-26 07:46:02.164485612 -0500
+@@ -91,6 +91,7 @@
+     /// k > 1 the centre burns at its sound crossings' pace, not its fuel's law, and G-AGE leaves the tick ungraded for jumps
+     /// (§0.5 [M0-D231]).
+     pub burn_clock: f64,
++    pub probe: ([f64; 7], [f64; 10], [f64; 7], u32, [f64; 2]),
+     /// Its history's `ignited` flag (§1.9.4), for stage_order's grade (§0.5 [M0-D141]).
+     pub ignited: bool,
+     /// The tracker's id and the age clock's reading (§1.10.4; `None` before a stage has held or with no calibration embedded).
+@@ -501,6 +502,7 @@
+             shown: state.and_then(|s| s.shown).map(Stage::id),
+             burning: state.and_then(|s| s.burning()).map(Stage::id),
+             burn_clock: self.tracker.burn_clock(o),
++            probe: (o.q_c, o.x_c, o.l_group, state.map_or(0, |s| s.streak), o.centre),
+             ignited: state.is_some_and(|s| s.history.ignited),
+             id: o.id,
+             age_years: self.readouts.as_ref().and_then(|r| r.ages.age(o.id)),
+--- /home/ybelanger/private/sandbox_reactions/crates/sr-engine/tests/gpu/squeeze.rs	2026-11-20 08:00:53.449521941 -0500
++++ crates/sr-engine/tests/gpu/squeeze.rs	2026-12-26 07:46:02.164485612 -0500
+@@ -239,6 +239,7 @@
+     let cal = calibration();
+     let mass = match preset {
+         "sun" => cal.preset_mass_sb.sun,
++        "massive" if id == "mup" => 7815.0,
+         "massive" => cal.preset_mass_sb.massive,
+         _ => cal.preset_mass_sb.giant,
+     };
+@@ -254,11 +255,28 @@
+         args.extend(["--adapter".to_string(), a]);
+     }
+     let samples = RefCell::new(Vec::<Sample>::new());
++    let keep = std::path::PathBuf::from(std::env::var("D31_OUT").expect("D31_OUT"));
++    std::fs::create_dir_all(&keep).unwrap();
++    let csv = RefCell::new(std::io::BufWriter::new(std::fs::File::create(keep.join(format!("{id}.csv"))).unwrap()));
++    {
++        use std::io::Write;
++        let h = |p: &str, n: &[&str]| n.iter().map(|a| format!("{p}_{a}")).collect::<Vec<_>>().join(",");
++        let g = ["H", "He", "C", "Ne", "O", "Si", "N"];
++        writeln!(csv.borrow_mut(), "step,t,shown,banked,raw,streak,frame,T_c,S_c,k,cx,cy,{},{},{}", h("q", &g),
++            h("x", &["H", "He", "C", "O", "Ne", "Mg", "Si", "S", "Fe", "n"]), h("L", &g)).unwrap();
++    }
+     let readings = RefCell::new(Vec::<Clocks>::new());
+     let last_step = RefCell::new(0u64);
+     let mut tick = |t: &Tick| {
+         *last_step.borrow_mut() = t.step;
+         let Some(star) = &t.star else { return };
++        {
++            use std::io::Write;
++            let (q, x, l, k, c) = &star.probe;
++            let j = |v: &[f64]| v.iter().map(|a| format!("{a:.6e}")).collect::<Vec<_>>().join(",");
++            writeln!(csv.borrow_mut(), "{},{:.6},{},{},{},{k},{},{:.6e},{:.6e},{:.4},{:.4},{:.4},{},{},{}", t.step, t.sim_time, star.shown.unwrap_or("none"),
++                star.burning.unwrap_or("none"), star.raw.unwrap_or("none"), t.frame, star.t_c, star.sigma_c, star.burn_clock, c[0], c[1], j(q), j(x), j(l)).unwrap();
++        }
+         let mut s = samples.borrow_mut();
+         if s.last().is_none_or(|p| p.shown != star.shown) {
+             println!("{id} step={} t={:.2} shown={} M={:.1} X_H,c={:.3}", t.step, t.sim_time, star.shown.unwrap_or("none"), star.mass, star.x_h_c);
+@@ -272,6 +290,12 @@
+         }
+     };
+     let mut saved = |step: u64, _t: f64, stage: &str| {
++        if !gaps {
++            for e in ["bin", "observers.json"] {
++                let f = format!("s_{step}.{e}");
++                std::fs::copy(out.join(CHECKPOINT_DIR).join(&f), keep.join(&f)).unwrap();
++            }
++        }
+         if !gaps || stage != "main_sequence" {
+             return;
+         }
+@@ -288,7 +312,7 @@
+             panic!("cut: gap broken: {e}");
+         }
+     };
+-    let progress = Progress { every: 16, tick: &mut tick, checkpoint_every: gaps.then_some(EVERY), saved: &mut saved };
++    let progress = Progress { every: 16, tick: &mut tick, checkpoint_every: Some(if gaps { EVERY } else { 5_000 }), saved: &mut saved };
+     let run = catch_unwind(AssertUnwindSafe(|| run_scene_captured(parse_args(&args).unwrap(), scene, Some(progress))));
+     let _ = std::fs::remove_dir_all(&out);
+     let (code, aborted) = match run {
+@@ -452,3 +476,8 @@
+     }
+     verdict("main sequences", &format!("Sun-like {s:.2} > Massive {m:.2} > Giant {g:.2} t.u."));
+ }
++
++#[test]
++fn d31_giant() { giant(); }
++#[test]
++fn d31_mup() { run_life("mup", "massive", "core_collapse", 120_000, false); }

@@ -98,6 +98,9 @@ anything irreversible is still asked every time (PLAYBOOK §13 OPT-C). Grants bu
   in its handoff which of the twelve it could have moved.
 - **The budget has two lines.** The scopes that are not ⏱: 10 min on linux-pc, M0's budget, a TR when the median of the last three
   counted loops passes it. The ⏱ scopes: reported beside it and never counted; they are the lead's runs.
-- **What the last measurements say** (linux-pc): the whole forced loop 3 h 37 min (M0-V16-r2, 2026-12-08), its wall set by the ⏱ lives;
-  the other 92 scopes 47 min summed over 8 jobs. The sweep of every plant is estimated at 41 h 52 min (`--redarm --moved --eta`,
-  2026-12-21, a thin basis), 21 h 29 min of it in `conservation` and `age`.
+- **What the last measurements say** (linux-pc): the last whole forced loop 3 h 37 min (M0-V16-r2, 2026-12-08), its wall set by the ⏱
+  lives; the other 92 scopes 47 min summed over 8 jobs. `touch`, `fit`, `squeeze`, `endings` and `stages` whole, in one call: 3 h 33 min
+  (M1-TR1b, 2026-12-24, before `touch`, `fit` and `squeeze` ran their own tests side by side, M1-D17). Their plants' short arms, same
+  day: `q-h-tiny` 42 s, `preset-wide` 3 min 17 s, `stage-hold-one` 5 min 41 s, `stage-hold-long` 5 min 31 s, `fate-swap` 15 min 16 s,
+  `edit-ignored` 21 min 40 s; `conservation`'s and `age`'s nine arms 50 min 44 s in all (M1-TR1a). The sweep of every moved plant is
+  estimated at 4 h 06 min (`--redarm --moved --eta`, 2026-12-24, a thin basis), against 41 h 52 min on 2026-12-21.

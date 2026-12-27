@@ -1,0 +1,53 @@
+--- [2026-12-22T18:43:51-05:00] M1-D2: step by step over a release, 22,850 -> 23,050, a dump every step (RTX 5090)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=22850 sim_time=185.449328 until=unmet
+
+real	0m1.037s
+user	0m0.588s
+sys	0m0.362s
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=23050 sim_time=186.349447 until=none
+
+real	0m36.326s
+user	0m14.335s
+sys	0m15.034s
+--- [2026-12-22T18:45:50-05:00] M1-D2: 23,800 -> 25,400 every 20 and 25,600 -> 27,200 every 50, side by side (RTX 5090)
+--- [2026-12-22T18:46:53-05:00] M1-D2: EXPERIMENT (scratch copy, degenerate opacity / 1000), three stretches side by side (RTX 5090)
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=25400 sim_time=197.271594 until=none
+
+real	2m2.737s
+user	1m47.450s
+sys	0m7.765s
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=27200 sim_time=206.132051 until=none
+
+real	1m52.052s
+user	1m45.293s
+sys	0m3.964s
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=20800 sim_time=175.256155 until=none
+real	0m35.494s
+user	0m19.874s
+sys	0m3.770s
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=23350 sim_time=187.684214 until=none
+real	0m51.031s
+user	0m45.152s
+sys	0m2.320s
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=24300 sim_time=192.095443 until=none
+real	0m59.861s
+user	0m55.131s
+sys	0m2.503s
+--- [2026-12-22T18:48:55-05:00] M1-D2: step cost alone on the card, no dumps, 23,800 -> 24,000: current, experiment, current, experiment (RTX 5090)
+now run 1: exit 0 9.466613106 s for 200 steps
+cond run 1: exit 0 11.155186630 s for 200 steps
+now run 2: exit 0 10.389377152 s for 200 steps
+cond run 2: exit 0 11.331312638 s for 200 steps
+--- [2026-12-22T18:51:26-05:00] M1-D2: the followed life on, 25,400 -> 27,400 every 50 (RTX 5090): does its centre settle?
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=27400 sim_time=206.877981 until=none
+real	1m20.405s
+user	1m13.632s
+sys	0m5.647s

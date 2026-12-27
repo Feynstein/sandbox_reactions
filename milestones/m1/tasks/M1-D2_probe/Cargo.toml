@@ -1,0 +1,9 @@
+# M1-D2's probe, outside the workspace: it only reads dumps. Build with CARGO_TARGET_DIR outside the repo.
+[package]
+name = "m1-d2-probe"
+version = "0.0.0"
+edition = "2024"
+[dependencies]
+sr-physics = { path = "../../../../crates/sr-physics" }
+serde_json = "1"
+[workspace]

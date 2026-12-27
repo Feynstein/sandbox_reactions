@@ -1,0 +1,39 @@
+==== 2026-12-25T14:49:07-05:00 build · clean: proven by M1-D21 2026-12-25T10:45:20-05:00 (fingerprint dfebfcddde56) · 153 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M0-V16-r2 2026-12-09T08:31:23-05:00
+==== 2026-12-25T14:48:43-05:00 build · plant build-wasm-only · a fresh scratch copy of the tree
+planted build-wasm-only: tests/plants/build-wasm-only.patch -> crates/sr-physics/src/lib.rs
+==== 2026-12-25T14:48:44-05:00 build · plant build-wasm-only · tests/cargo.sh moved since its red: the whole scope
+== 2026-12-25T14:48:44-05:00 build[native] · task M1-V1 · box laserax-ai :: bash tests/cargo.sh build {case}
+== 2026-12-25T14:48:44-05:00 build[wasm] · task M1-V1 · box laserax-ai :: bash tests/cargo.sh build {case}
+-- build[wasm] · exit=1 · 3.62 s
+--- cargo check --workspace --target wasm32-unknown-unknown --locked (check) ---
+    Checking byteorder-lite v0.1.0
+    Checking percent-encoding v2.3.2
+    Checking itertools v0.15.0
+    Checking pollster v1.0.1
+    Checking accesskit v0.24.1
+   Compiling ahash v0.8.12
+    Checking parking_lot v0.12.5
+   Compiling num-traits v0.2.19
+    Checking flate2 v1.1.10
+   Compiling document-features v0.2.12
+    Checking indexmap v2.14.2
+    Checking png v0.18.1
+   Compiling wasm-bindgen v0.2.129
+   Compiling syn v3.0.6
+    Checking euclid v0.22.14
+    Checking guillotiere v0.7.0
+    Checking moxcms v0.8.1
+error: planted: the wasm build breaks while the native build stays green
+ --> crates/sr-physics/src/lib.rs:4:1
+  |
+4 | compile_error!("planted: the wasm build breaks while the native build stays green");
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: could not compile `sr-physics` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+=== NO-GO: cargo check --target wasm32-unknown-unknown failed ===
+
+-- build[native] · exit=0 · 22.63 s
+build native: 1.99.0 in 23 s, target /home/ybelanger/.cache/sandbox-reactions/redarm-target (1.8G)
+=== GO ===
+

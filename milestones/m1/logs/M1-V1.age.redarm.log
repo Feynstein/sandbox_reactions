@@ -1,0 +1,78 @@
+==== 2026-12-26T15:00:45-05:00 age · clean: proven by M1-V1 2026-12-26T14:58:52-05:00 (fingerprint 873a0d7e87a5) · 11 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-TR1a 2026-12-23T20:02:16-05:00
+==== 2026-12-26T14:58:55-05:00 age · plant burn-clock-skips-all · a fresh scratch copy of the tree
+planted burn-clock-skips-all: tests/plants/burn-clock-skips-all.patch -> crates/sr-engine/tests/gpu/age.rs
+== 2026-12-26T14:59:05-05:00 age · task M1-V1 · box laserax-ai :: bash tests/gpu.sh age physics the_graders
+-- age · exit=101 · 98.92 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-ltiyks49/arm2/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-ltiyks49/arm2/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 32.55s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test age::the_graders_refuse_a_falling_age_a_jump_and_a_clock_off_the_suns_life ... 
+thread 'age::the_graders_refuse_a_falling_age_a_jump_and_a_clock_off_the_suns_life' (2155026) panicked at crates/sr-engine/tests/gpu/age.rs:564:34:
+called `Result::unwrap_err()` on an `Ok` value: {"main_sequence": StageAge { gained: 695.0, rates: [5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 505.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0], worst_visit: 101.0, worst_stage: 101.0, skipped: [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9), (9, 10), (10, 11), (11, 12), (12, 13), (13, 14), (14, 15), (15, 16), (16, 17), (17, 18), (18, 19), (19, 20), (20, 21), (21, 22), (22, 23), (23, 24), (24, 25), (25, 26), (26, 27), (27, 28), (28, 29), (29, 30), (30, 31), (31, 32), (32, 33), (33, 34), (34, 35), (35, 36), (36, 37), (37, 38), (38, 39), (39, 40)], skipped_over: 1, unseen: [] }}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    age::the_graders_refuse_a_falling_age_a_jump_and_a_clock_off_the_suns_life
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 621 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-26T14:58:55-05:00 age · plant age-pause-cuts-visit · a fresh scratch copy of the tree
+planted age-pause-cuts-visit: tests/plants/age-pause-cuts-visit.patch -> crates/sr-engine/tests/gpu/age.rs
+== 2026-12-26T14:59:05-05:00 age · task M1-V1 · box laserax-ai :: bash tests/gpu.sh age physics the_graders
+-- age · exit=101 · 66.24 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-ltiyks49/arm4/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-ltiyks49/arm4/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 33.28s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test age::the_graders_refuse_a_falling_age_a_jump_and_a_clock_off_the_suns_life ... 
+thread 'age::the_graders_refuse_a_falling_age_a_jump_and_a_clock_off_the_suns_life' (2143047) panicked at crates/sr-engine/tests/gpu/age.rs:719:5:
+assertion `left == right` failed: a pause cut the visit, or its intervals joined it
+  left: [("main_sequence", 19), ("he_core", 12), ("main_sequence", 40)]
+ right: [("main_sequence", 59), ("he_core", 12)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    age::the_graders_refuse_a_falling_age_a_jump_and_a_clock_off_the_suns_life
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 621 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+
+==== 2026-12-26T14:58:55-05:00 age · plant age-jump-never-visible · a fresh scratch copy of the tree
+planted age-jump-never-visible: tests/plants/age-jump-never-visible.patch -> crates/sr-engine/tests/gpu/age.rs
+== 2026-12-26T14:59:05-05:00 age · task M1-V1 · box laserax-ai :: bash tests/gpu.sh age physics the_graders
+-- age · exit=101 · 33.59 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-ltiyks49/arm5/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-ltiyks49/arm5/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 32.70s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test age::the_graders_refuse_a_falling_age_a_jump_and_a_clock_off_the_suns_life ... 
+thread 'age::the_graders_refuse_a_falling_age_a_jump_and_a_clock_off_the_suns_life' (2122363) panicked at crates/sr-engine/tests/gpu/age.rs:564:34:
+called `Result::unwrap_err()` on an `Ok` value: {"main_sequence": StageAge { gained: 695.0, rates: [5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 505.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0], worst_visit: 101.0, worst_stage: 101.0, skipped: [], skipped_over: 0, unseen: [(26, 101.0, 0.696551724137931)] }}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    age::the_graders_refuse_a_falling_age_a_jump_and_a_clock_off_the_suns_life
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 621 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

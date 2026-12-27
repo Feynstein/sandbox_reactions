@@ -1,0 +1,124 @@
+== 2026-12-26T01:34:16-05:00 cold_core · task M1-V1 · box laserax-ai :: bash tests/gpu.sh cold_core physics
+-- cold_core · exit=0 · 12.99 s
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 8 tests
+test cold_core::an_equilibrium_exists_at_095_m_ch_sb_and_none_at_11 ... SR-CORE (b) scan of 17 half decades: M from 22.78 to 3207.36; m_ch_sb 3216.42
+SR-CORE (b) 0.95 m_ch_sb = 3055.60: Σ_c 3.0781e5, R₉₀ 0.0994 cells, virial 5.0e-5
+SR-CORE (b) 1.1 m_ch_sb = 3538.06: none; the heaviest disk to Σ_c 10⁸ is 3207.36
+ok
+test cold_core::c_sheet_from_the_pure_law_is_1_4331_at_two_resolutions ... SR-CORE (a) c_sheet at 100 annuli: 1.43322
+SR-CORE (a) c_sheet at 200 annuli: 1.43307
+ok
+test cold_core::carbon_oxygen_m_ch_sb_is_c_sheet_k2_squared ... SR-CORE (a) C/O: m_ch_sb 3216.420, c_sheet K₂′²/G² 3216.861 (K₂′ 47.3762)
+SR-CORE (a) C/O: M(10⁰) 22.78 … M(10⁸) 3207.04, limit 3216.42, written 3216.42
+ok
+test cold_core::neutron_m_tov_sb_is_c_sheet_k2_squared_and_k9_holds ... SR-CORE (a) neutron: m_tov_sb 4853.170, c_sheet K₂ₙ²/G² 4854.658, m_tov/m_ch 1.5089
+SR-CORE (a) neutron: M(10⁰) 6.64 … M(10⁸) 4819.27, limit 4853.17, written 4853.17
+ok
+test cold_core::the_grid_holds_a_resolved_cold_disk_on_the_gpu_and_the_twin ... SR-CORE (d) scene file against the rebuild: σ at most 2.2e-16 apart, relative (bound 6.0e-8)
+SR-CORE (d) start: R₉₀ 18.8091 cells, M 100.0000, τ_dyn 8.1574, 10 τ_dyn = 81.574
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1128 sim_time=81.603141 until=met
+SR-CORE (d) GPU "NVIDIA GeForce RTX 5090": 1128 steps to sim time 81.603
+SR-ADAPTER name=cpu-reference backend=cpu driver=sr_physics::reference
+SR-HEADLESS DONE steps=1128 sim_time=81.603208 until=none
+SR-CORE (d) step     50: R₉₀ GPU 18.8290 (t 3.606), twin 18.8290 (t 3.606); mass 100.0000 / 100.0000
+SR-CORE (d) step    100: R₉₀ GPU 18.8484 (t 7.216), twin 18.8483 (t 7.216); mass 100.0000 / 100.0000
+SR-CORE (d) step    150: R₉₀ GPU 18.8953 (t 10.831), twin 18.8953 (t 10.831); mass 99.9998 / 99.9998
+SR-CORE (d) step    200: R₉₀ GPU 18.9250 (t 14.452), twin 18.9250 (t 14.452); mass 99.9995 / 99.9995
+SR-CORE (d) step    250: R₉₀ GPU 18.9448 (t 18.077), twin 18.9448 (t 18.077); mass 99.9989 / 99.9989
+SR-CORE (d) step    300: R₉₀ GPU 18.9481 (t 21.704), twin 18.9481 (t 21.704); mass 99.9987 / 99.9987
+SR-CORE (d) step    350: R₉₀ GPU 18.9283 (t 25.329), twin 18.9283 (t 25.329); mass 99.9986 / 99.9986
+SR-CORE (d) step    400: R₉₀ GPU 18.9085 (t 28.951), twin 18.9085 (t 28.951); mass 99.9985 / 99.9985
+SR-CORE (d) step    450: R₉₀ GPU 18.8853 (t 32.568), twin 18.8853 (t 32.568); mass 99.9985 / 99.9985
+SR-CORE (d) step    500: R₉₀ GPU 18.8688 (t 36.181), twin 18.8688 (t 36.181); mass 99.9985 / 99.9985
+SR-CORE (d) step    550: R₉₀ GPU 18.8456 (t 39.792), twin 18.8456 (t 39.792); mass 99.9985 / 99.9985
+SR-CORE (d) step    600: R₉₀ GPU 18.8456 (t 43.402), twin 18.8456 (t 43.402); mass 99.9985 / 99.9985
+SR-CORE (d) step    650: R₉₀ GPU 18.8688 (t 47.013), twin 18.8688 (t 47.013); mass 99.9985 / 99.9985
+SR-CORE (d) step    700: R₉₀ GPU 18.8853 (t 50.628), twin 18.8853 (t 50.628); mass 99.9985 / 99.9985
+SR-CORE (d) step    750: R₉₀ GPU 18.8953 (t 54.245), twin 18.8953 (t 54.245); mass 99.9984 / 99.9984
+SR-CORE (d) step    800: R₉₀ GPU 18.9184 (t 57.866), twin 18.9184 (t 57.866); mass 99.9980 / 99.9980
+SR-CORE (d) step    850: R₉₀ GPU 18.9250 (t 61.488), twin 18.9250 (t 61.488); mass 99.9974 / 99.9974
+SR-CORE (d) step    900: R₉₀ GPU 18.9184 (t 65.110), twin 18.9184 (t 65.110); mass 99.9969 / 99.9969
+SR-CORE (d) step    950: R₉₀ GPU 18.9085 (t 68.731), twin 18.9085 (t 68.731); mass 99.9965 / 99.9965
+SR-CORE (d) step   1000: R₉₀ GPU 18.8953 (t 72.350), twin 18.8953 (t 72.350); mass 99.9963 / 99.9963
+SR-CORE (d) step   1050: R₉₀ GPU 18.8853 (t 75.966), twin 18.8853 (t 75.966); mass 99.9962 / 99.9962
+SR-CORE (d) step   1100: R₉₀ GPU 18.8754 (t 79.580), twin 18.8754 (t 79.580); mass 99.9961 / 99.9962
+SR-CORE (d) step   1128: R₉₀ GPU 18.8754 (t 81.603), twin 18.8754 (t 81.603); mass 99.9961 / 99.9961
+SR-CORE (d) largest |R₉₀/R₀ − 1|: GPU 0.0074, twin 0.0074 (M0-R4: 0.0162, 0.0165; bound 0.03); final GPU/twin 1.00000
+ok
+test cold_core::the_ring_kernel_gives_the_maclaurin_disks_potential ... SR-CORE (a) Maclaurin potential: worst error 6.37e-5 of |φ_c| (bound 1e-4)
+ok
+test cold_core::the_scene_file_is_the_current_grid_disk ... SR-CORE (d) scene file: 2000 rects, planes differ in 0 of 57344 values (worst relative 0.0e0)
+ok
+test cold_core::without_the_relativistic_branch_r90_is_flat_in_mass ... SR-CORE (c) pure Σ²: R₉₀ at ¼, ½, 1 × m_ch_sb = [3.6863502976734464, 3.6863502842734857, 3.686350280796656] cells
+SR-CORE (c) full law: R₉₀ 1.884 cells at ¼ m_ch_sb, 0.099 at 0.95
+ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 614 filtered out; finished in 12.86s
+
+
+== 2026-12-26T14:06:42-05:00 cold_core · task M1-V1 · box laserax-ai :: bash tests/gpu.sh cold_core physics
+-- cold_core · exit=0 · 17.22 s
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 8 tests
+test cold_core::an_equilibrium_exists_at_095_m_ch_sb_and_none_at_11 ... SR-CORE (b) scan of 17 half decades: M from 22.78 to 3207.36; m_ch_sb 3216.42
+SR-CORE (b) 0.95 m_ch_sb = 3055.60: Σ_c 3.0781e5, R₉₀ 0.0994 cells, virial 5.0e-5
+SR-CORE (b) 1.1 m_ch_sb = 3538.06: none; the heaviest disk to Σ_c 10⁸ is 3207.36
+ok
+test cold_core::c_sheet_from_the_pure_law_is_1_4331_at_two_resolutions ... SR-CORE (a) c_sheet at 100 annuli: 1.43322
+SR-CORE (a) c_sheet at 200 annuli: 1.43307
+ok
+test cold_core::carbon_oxygen_m_ch_sb_is_c_sheet_k2_squared ... SR-CORE (a) C/O: m_ch_sb 3216.420, c_sheet K₂′²/G² 3216.861 (K₂′ 47.3762)
+SR-CORE (a) C/O: M(10⁰) 22.78 … M(10⁸) 3207.04, limit 3216.42, written 3216.42
+ok
+test cold_core::neutron_m_tov_sb_is_c_sheet_k2_squared_and_k9_holds ... SR-CORE (a) neutron: m_tov_sb 4853.170, c_sheet K₂ₙ²/G² 4854.658, m_tov/m_ch 1.5089
+SR-CORE (a) neutron: M(10⁰) 6.64 … M(10⁸) 4819.27, limit 4853.17, written 4853.17
+ok
+test cold_core::the_grid_holds_a_resolved_cold_disk_on_the_gpu_and_the_twin ... SR-CORE (d) scene file against the rebuild: σ at most 2.2e-16 apart, relative (bound 6.0e-8)
+SR-CORE (d) start: R₉₀ 18.8091 cells, M 100.0000, τ_dyn 8.1574, 10 τ_dyn = 81.574
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1128 sim_time=81.603141 until=met
+SR-CORE (d) GPU "NVIDIA GeForce RTX 5090": 1128 steps to sim time 81.603
+SR-ADAPTER name=cpu-reference backend=cpu driver=sr_physics::reference
+SR-HEADLESS DONE steps=1128 sim_time=81.603208 until=none
+SR-CORE (d) step     50: R₉₀ GPU 18.8290 (t 3.606), twin 18.8290 (t 3.606); mass 100.0000 / 100.0000
+SR-CORE (d) step    100: R₉₀ GPU 18.8484 (t 7.216), twin 18.8483 (t 7.216); mass 100.0000 / 100.0000
+SR-CORE (d) step    150: R₉₀ GPU 18.8953 (t 10.831), twin 18.8953 (t 10.831); mass 99.9998 / 99.9998
+SR-CORE (d) step    200: R₉₀ GPU 18.9250 (t 14.452), twin 18.9250 (t 14.452); mass 99.9995 / 99.9995
+SR-CORE (d) step    250: R₉₀ GPU 18.9448 (t 18.077), twin 18.9448 (t 18.077); mass 99.9989 / 99.9989
+SR-CORE (d) step    300: R₉₀ GPU 18.9481 (t 21.704), twin 18.9481 (t 21.704); mass 99.9987 / 99.9987
+SR-CORE (d) step    350: R₉₀ GPU 18.9283 (t 25.329), twin 18.9283 (t 25.329); mass 99.9986 / 99.9986
+SR-CORE (d) step    400: R₉₀ GPU 18.9085 (t 28.951), twin 18.9085 (t 28.951); mass 99.9985 / 99.9985
+SR-CORE (d) step    450: R₉₀ GPU 18.8853 (t 32.568), twin 18.8853 (t 32.568); mass 99.9985 / 99.9985
+SR-CORE (d) step    500: R₉₀ GPU 18.8688 (t 36.181), twin 18.8688 (t 36.181); mass 99.9985 / 99.9985
+SR-CORE (d) step    550: R₉₀ GPU 18.8456 (t 39.792), twin 18.8456 (t 39.792); mass 99.9985 / 99.9985
+SR-CORE (d) step    600: R₉₀ GPU 18.8456 (t 43.402), twin 18.8456 (t 43.402); mass 99.9985 / 99.9985
+SR-CORE (d) step    650: R₉₀ GPU 18.8688 (t 47.013), twin 18.8688 (t 47.013); mass 99.9985 / 99.9985
+SR-CORE (d) step    700: R₉₀ GPU 18.8853 (t 50.628), twin 18.8853 (t 50.628); mass 99.9985 / 99.9985
+SR-CORE (d) step    750: R₉₀ GPU 18.8953 (t 54.245), twin 18.8953 (t 54.245); mass 99.9984 / 99.9984
+SR-CORE (d) step    800: R₉₀ GPU 18.9184 (t 57.866), twin 18.9184 (t 57.866); mass 99.9980 / 99.9980
+SR-CORE (d) step    850: R₉₀ GPU 18.9250 (t 61.488), twin 18.9250 (t 61.488); mass 99.9974 / 99.9974
+SR-CORE (d) step    900: R₉₀ GPU 18.9184 (t 65.110), twin 18.9184 (t 65.110); mass 99.9969 / 99.9969
+SR-CORE (d) step    950: R₉₀ GPU 18.9085 (t 68.731), twin 18.9085 (t 68.731); mass 99.9965 / 99.9965
+SR-CORE (d) step   1000: R₉₀ GPU 18.8953 (t 72.350), twin 18.8953 (t 72.350); mass 99.9963 / 99.9963
+SR-CORE (d) step   1050: R₉₀ GPU 18.8853 (t 75.966), twin 18.8853 (t 75.966); mass 99.9962 / 99.9962
+SR-CORE (d) step   1100: R₉₀ GPU 18.8754 (t 79.580), twin 18.8754 (t 79.580); mass 99.9961 / 99.9962
+SR-CORE (d) step   1128: R₉₀ GPU 18.8754 (t 81.603), twin 18.8754 (t 81.603); mass 99.9961 / 99.9961
+SR-CORE (d) largest |R₉₀/R₀ − 1|: GPU 0.0074, twin 0.0074 (M0-R4: 0.0162, 0.0165; bound 0.03); final GPU/twin 1.00000
+ok
+test cold_core::the_ring_kernel_gives_the_maclaurin_disks_potential ... SR-CORE (a) Maclaurin potential: worst error 6.37e-5 of |φ_c| (bound 1e-4)
+ok
+test cold_core::the_scene_file_is_the_current_grid_disk ... SR-CORE (d) scene file: 2000 rects, planes differ in 0 of 57344 values (worst relative 0.0e0)
+ok
+test cold_core::without_the_relativistic_branch_r90_is_flat_in_mass ... SR-CORE (c) pure Σ²: R₉₀ at ¼, ½, 1 × m_ch_sb = [3.6863502976734464, 3.6863502842734857, 3.686350280796656] cells
+SR-CORE (c) full law: R₉₀ 1.884 cells at ¼ m_ch_sb, 0.099 at 0.95
+ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 614 filtered out; finished in 16.93s
+
+

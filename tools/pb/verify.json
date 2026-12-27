@@ -3,6 +3,7 @@
   "logs_dir": "milestones/m1/logs",
   "jobs_cap": 8,
   "adapter_vars": ["SR_TEST_ADAPTER"],
+  "harness": ["tests/gpu.sh", "tests/cargo.sh"],
   "scopes": {
     "plan_lint": {
       "desc": "the plan's structure: every block, Flow row, status word, budget (plan.py lint)",
@@ -80,6 +81,21 @@
           "id": "progress-step",
           "patch": "tests/plants/tools-selftest-progress.patch",
           "case": "verify"
+        },
+        {
+          "id": "carry-moved",
+          "patch": "tests/plants/tools-selftest-carry-moved.patch",
+          "case": "verify"
+        },
+        {
+          "id": "copy-lacks",
+          "patch": "tests/plants/tools-selftest-copy-lacks.patch",
+          "case": "verify"
+        },
+        {
+          "id": "sweep-limit",
+          "patch": "tests/plants/tools-selftest-sweep-limit.patch",
+          "case": "verify"
         }
       ]
     },
@@ -145,7 +161,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 29,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-physics/**",
         "assets/elements.json",
@@ -177,7 +193,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 13,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-physics/**",
         "assets/physics.json",
@@ -203,7 +219,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 8,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-physics/**",
         "assets/physics.json",
@@ -231,7 +247,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 22,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -285,7 +301,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 4,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -314,7 +330,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 18,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -351,7 +367,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 35,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -400,7 +416,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 15,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -436,7 +452,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 7,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -458,13 +474,13 @@
       ]
     },
     "ledger": {
-      "desc": "the ledger (contract §2.9, §2.12.2, §5.3's G-CONS; M0-T57): crates/sr-engine/src/ledger.rs, Step::summarise and headless's summary.json `ledger` {start, end} — the mass, energy and momentum terms in f64 from the block summary's fixed-order partials, the sinks it carries, and the booked terms read and cleared after every chunk of steps (take_booked), cumulative since the ledger started (the run's first step: the box and φ exist only after it), the three invariants in each record; `bash tests/gpu.sh ledger physics` on the physics adapter, 128 × 128, 500 steps of a disk (a = 24, Σc = 1, T 2.3 ≈ U_th 0.1|W|₀ since M0-D66, the cold pressure off through `overrides`): at rest in a bounce world — mass invariant 1e-6 of the mass, momentum (grid + sinks + escaped) 1e-6 of Σm|u| (read from the final dump), nothing escaped, the energy drift reported; drifting out of a leave world's edge with gravity on — 1.05 % of the mass escapes (0.52 % before §0.5 [M0-D68]) (asserted over 0.1 % and printed), mass 1e-6, momentum held to 7e-3 of Σm|u| since M0-D69 (source-term gravity does not conserve momentum, M0-V7 observation 1, carried to M0-T106: measured 8.1e-4 on M0-D64's first split; on §0.5 [M0-D68]'s source 8.05e-3 through the box's one-sided ring at the world edge, 1e-2 until M0-D69; with M0-D69's free-space ring 5.54e-3 on the RTX 4090, the same disk with no edge near 1.15e-2 — the lead's «7e-3», 2026-10-28) a band that leaving the escaped momentum out (off by 0.23) would break; the same disk with gravity off — mass 1e-6, momentum to 1e-6 plus what a vacuum reset removes (§2.7 [M0-T19]: `vacuum_reset` × the fastest gas, read from the run — a margin since §2.7 [M0-D199] books the reset's momentum, `vacuum_reset.mom_*`, into `momentum.escaped`); in every run the ledger's grid mass and momentum against an f64 sum of the final dump's planes (independent of the summary and of the box, whose outside the ledger fills with the floor state); the arithmetic of every term and invariant on a hand-made summary (NOT PROVEN (synthetic) past the arithmetic). The energy invariant is reported in those runs, and graded on one (M0-D64, §0.5 [M0-D64]): a hot compact remnant (disk a = 9, Σc = 8.8, T 50, He 0.9 C 0.05 O 0.05, heat on, burning off, leave), 1,000 steps — |Δ invariant| ≤ G-CONS's 1e-3 |W|₀ per τ_dyn, τ_dyn = √(R₉₀³/GM) of the end state, and it radiated over 1 % of |W|₀ (measured 6.2e-5 on linux-pc's RTX 5090, 2026-10-20; Σu·g alone 5.0e-2). ledger-no-escaped drops `escaped` from the mass sum; ledger-cell-grav-work puts P4's energy source back to Σu·g (hydro.wgsl); grav-ring-one-sided puts gravity's ring at the world edge back to one-sided (grav.wgsl, M0-D69) — since M0-D194/D212's take-back holds the momentum invariant by construction (leave drift 1.7e-8 planted, 7.8e-9 clean), graded by M0-D214 on summary.json's `ledger.taken_back`, the momentum the commit gave back, |·| summed over the leave run's steps, within 1e-4 of Σm|u| (§0.5 [M0-D214]; 1.8e-6 clean, 4.7e-3 planted, RTX 5090). M0-D71d, the momentum term `held` (§2.9 [M0-TG2], P8's held.mom_* + P4's held.spared.mom_*; summary.json's `momentum.held`, the invariant grid + sinks + escaped + held): an H disk driven at a held C/O block (16 × 64, Σ 20, T_floor, the shipped K's), gravity off, leave, 500 steps — momentum to 1e-6 + vacuum_reset × u_max of Σm|u| (6.9e-6 against 2.2e-4, RTX 4090), held over 100 × that bound (0.26 of Σm|u|); G-REST's M 900 SCF disk (calibrate::cold_disk_scene) through headless, 1,000 steps — summary.json's held the observers' snapshot's four booked terms, the invariant the four terms' sum, both drifts printed (§0.5 [M0-D71]), since M0-D174 the invariant with held graded within 1e-3 of Σm|u| (§0.5 [M0-D174], the lead: «Band 1e-3»; measured 6.3e-4 under the sticky wall, RTX 4090) — [M0-D151]'s «held at or under the drift without held» (its held was P2's f32 net force, 2.0e-3 of Σm|u|, M0-D149; with g_pull 6.6e-6 against 2.0e-5) a coin flip once the sticky wall rests the rim on the core, held swinging in sign; a snapshot from before [M0-TG2] (its booked list 37 terms, no momentum.held) restored with them 0, one from before [M0-D109] (41 terms, no energy.edit_potential) with it 0, one from before [M0-D199] (42 terms, no vacuum_reset.mom_*) with them 0, any other length refused (NOT PROVEN (synthetic)); the arithmetic case books energy.edit_potential, the energy invariant less it (§2.9 [M0-D109]). ledger-no-held leaves `held` out of the momentum invariant; held-core-gpu-whole-g (held_core's) reads P2's whole g for hydro.wgsl's held cells again (the disk's held 2.0e-3 over 2.0e-5; its invariant with held 2.6e-3 over 1e-3, M0-D174); held-wall-gpu-unbooked has hydro_commit's sticky wall stop the momentum and book none (the wall case 1.7e-2 against 2.5e-4, the disk 1.6e-3 over 1e-3, M0-D174)",
+      "desc": "the ledger (contract §2.9, §2.12.2, §5.3's G-CONS; M0-T57): crates/sr-engine/src/ledger.rs, Step::summarise and headless's summary.json `ledger` {start, end} — the mass, energy and momentum terms in f64 from the block summary's fixed-order partials, the sinks it carries, and the booked terms read and cleared after every chunk of steps (take_booked), cumulative since the ledger started (the run's first step: the box and φ exist only after it), the three invariants in each record; `bash tests/gpu.sh ledger physics` on the physics adapter, 128 × 128, 500 steps of a disk (a = 24, Σc = 1, T 2.3 ≈ U_th 0.1|W|₀ since M0-D66, the cold pressure off through `overrides`): at rest in a bounce world — mass invariant 1e-6 of the mass, momentum (grid + sinks + escaped) 1e-6 of Σm|u| (read from the final dump), nothing escaped, the energy drift reported; drifting out of a leave world's edge with gravity on — 1.05 % of the mass escapes (0.52 % before §0.5 [M0-D68]) (asserted over 0.1 % and printed), mass 1e-6, momentum held to 7e-3 of Σm|u| since M0-D69 (source-term gravity does not conserve momentum, M0-V7 observation 1, carried to M0-T106: measured 8.1e-4 on M0-D64's first split; on §0.5 [M0-D68]'s source 8.05e-3 through the box's one-sided ring at the world edge, 1e-2 until M0-D69; with M0-D69's free-space ring 5.54e-3 on the RTX 4090, the same disk with no edge near 1.15e-2 — the lead's «7e-3», 2026-10-28) a band that leaving the escaped momentum out (off by 0.23) would break; the same disk with gravity off — mass 1e-6, momentum to 1e-6 plus what a vacuum reset removes (§2.7 [M0-T19]: `vacuum_reset` × the fastest gas, read from the run — a margin since §2.7 [M0-D199] books the reset's momentum, `vacuum_reset.mom_*`, into `momentum.escaped`); in every run the ledger's grid mass and momentum against an f64 sum of the final dump's planes (independent of the summary and of the box, whose outside the ledger fills with the floor state); the arithmetic of every term and invariant on a hand-made summary (NOT PROVEN (synthetic) past the arithmetic). The energy invariant is reported in those runs, and graded on one (M0-D64, §0.5 [M0-D64]): a hot compact remnant (disk a = 9, Σc = 8.8, T 50, He 0.9 C 0.05 O 0.05, heat on, burning off, leave), 1,000 steps — |Δ invariant| ≤ G-CONS's 1e-3 |W|₀ per τ_dyn, τ_dyn = √(R₉₀³/GM) of the end state, and it radiated over 1 % of |W|₀ (measured 6.2e-5 on linux-pc's RTX 5090, 2026-10-20; Σu·g alone 5.0e-2). ledger-no-escaped drops `escaped` from the mass sum; ledger-cell-grav-work puts P4's energy source back to Σu·g (hydro.wgsl); grav-ring-one-sided puts gravity's ring at the world edge back to one-sided (grav.wgsl, M0-D69) — since M0-D194/D212's take-back holds the momentum invariant by construction (leave drift 1.7e-8 planted, 7.8e-9 clean), graded by M0-D214 on summary.json's `ledger.taken_back`, the momentum the commit gave back, |·| summed over the leave run's steps, within 1e-4 of Σm|u| (§0.5 [M0-D214]; 1.8e-6 clean, 4.7e-3 planted, RTX 5090). M0-D71d, the momentum term `held` (§2.9 [M0-TG2], P8's held.mom_* + P4's held.spared.mom_*; summary.json's `momentum.held`, the invariant grid + sinks + escaped + held): an H disk driven at a held C/O block (16 × 64, Σ 20, T_floor, the shipped K's), gravity off, leave, 500 steps — momentum to 1e-6 + vacuum_reset × u_max of Σm|u| (6.9e-6 against 2.2e-4, RTX 4090), held over 100 × that bound (0.26 of Σm|u|); G-REST's M 900 SCF disk (calibrate::cold_disk_scene) through headless, 1,000 steps — summary.json's held the observers' snapshot's four booked terms, the invariant the four terms' sum, both drifts printed (§0.5 [M0-D71]), since M0-D174 the invariant with held graded within 1e-3 of Σm|u| (§0.5 [M0-D174], the lead: «Band 1e-3»; measured 6.3e-4 under the sticky wall, RTX 4090) — [M0-D151]'s «held at or under the drift without held» (its held was P2's f32 net force, 2.0e-3 of Σm|u|, M0-D149; with g_pull 6.6e-6 against 2.0e-5) a coin flip once the sticky wall rests the rim on the core, held swinging in sign; a snapshot from before [M0-TG2] (its booked list 37 terms, no momentum.held) restored with them 0, one from before [M0-D109] (41 terms, no energy.edit_potential) with it 0, one from before [M0-D199] (42 terms, no vacuum_reset.mom_*) with them 0, any other length refused (NOT PROVEN (synthetic)); the arithmetic case books energy.edit_potential, the energy invariant less it (§2.9 [M0-D109]). ledger-no-held leaves `held` out of the momentum invariant; held-core-gpu-whole-g (held_core's) reads P2's whole g for hydro.wgsl's held cells again (the disk's held 2.0e-3 over 2.0e-5; its invariant with held 2.6e-3 over 1e-3, M0-D174); held-wall-gpu-unbooked has hydro_commit's sticky wall stop the momentum and book none (the wall case 1.7e-2 against 2.5e-4, the disk 1.6e-3 over 1e-3, M0-D174). M1-D21: take_booked copies only the booked groups a pass of the run writes (BookedReader: the tools' two and edit_potential only with P0's edits, the frame accumulators never) into one staging buffer kept from call to call, its totals book_totals' of the whole read-back bit for bit, every booked group non-zero, with and without the edits (128 \u00d7 96, the booking written by hand: NOT PROVEN (synthetic) past the read and the sum). ledger-booked-held-unread leaves booking.held, a group in use, out of the read",
       "cmd": "bash tests/gpu.sh ledger physics",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
-      "expected": 8,
+      "expected": 9,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -505,6 +521,10 @@
         {
           "id": "held-wall-gpu-unbooked",
           "patch": "tests/plants/held-wall-gpu-unbooked.patch"
+        },
+        {
+          "id": "ledger-booked-held-unread",
+          "patch": "tests/plants/ledger-booked-held-unread.patch"
         }
       ]
     },
@@ -515,7 +535,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 5,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -537,13 +557,13 @@
       ]
     },
     "observe_run": {
-      "desc": "the observers in headless runs (contract §1.9, §2.12.2, §3.3; M0-T60): crates/sr-engine/src/watch.rs and headless.rs — `--until sim_time:<t> | event:<kind> | stage:<id> | ending`, `--max-steps`, DIR/events.jsonl and summary.json's `events`, `objects` and `until` on the engine's own block summary (the tracker and the stages ran on synthetic summaries alone before); `bash tests/gpu.sh observe physics`, every run through headless::run_captured on the physics adapter, its stdout lines kept: scenes/cold_disk.json `--until stage:collapsing` met (step 49, the stop on a frame boundary — the first step, then 16 a frame —, the object showing the stage from that step, the run one frame shorter unmet); `--until sim_time:5` met at the first step past 5 (step 1355 at 5.00284; the run one step shorter at 4.99722); an unmet `--until stage:black_hole --max-steps 100` exit 2 with the DONE line reading `until=unmet`, summary.json's until met false, and a `--steps` run cut by --max-steps `unmet` as before, a complete one `none`; scenes/sink_cloud.json at T 0.5 (the case's own copy, M0-D66; T 0.05 fragments, M0-D70) with a sink the test drops into the middle of a seed run's dump (--load-dump): events.jsonl one JSON object a line with the §2.12.2 keys, the same as summary.json's events — sink_formed, then `ending` when the black hole has been displayed 10 t.u. (10.03 held), the run one frame shorter with no ending; the arguments (both --steps and --until, neither, a condition of no form, an unknown stage, `event:ending`, a negative time, --until with --cpu-reference) refused exit 4 before a device is touched. The overshoot allowed: sim_time none past the step, the rest one frame (16 steps) — untuned (headless's FRAME), asserted. A frame is 16 steps with --until, 256 without. M0-D103: objects' `mass_suns`, `predicted_ending`, `ending` and `age_years` from the embedded calibration (null with none — a Watch on no calibration, one synthetic frame), graded on the Sun-like preset at its calibrated mass to sim_time 20 with a tick every frame: the four the library's for the last frame (MassScale, Predictor, an AgeClock fed each frame's heaviest object), the age never decreasing and rising on ≥ 10 frames, no frame adding half of it; the continued life's age_years the unbroken one's (the clock in the observers' snapshot, version 3); the wisp cut 1 % of preset_mass_sb.sun — a 25 × 13 rect of Σ 0.1 (32.5) listed, 25 × 12 (30.0) not, one step in 128 × 128. age-not-carried writes the snapshot's clock null; wisp-cut-nominal puts the nominal Sun's mass back. until-never-met reads the stop condition only when the run is already at its cap. M0-D76 (§0.5 [M0-D76]): every dump of a GPU run has its observers' snapshot beside it (dumps/s_<step>.observers.json — the Watch, the Ledger, the steps done, wall time, next Δt and P5's unconverged count, every f64 an exact string), and `--load-dump FILE --continue` goes on as the cut run would have: the Sun-like preset built in code (run_scene_captured, as calibrate builds a life — it reads no calibration, O13) `--until stage:main_sequence --dump-every 256 --max-steps 1600` unbroken (ignition at step 672, cloud shown from 720, main_sequence at 1184 on the RTX 5090; since M0-D141 `--until sim_time:20`, 1,623 steps on the RTX 4090, main_sequence shown from 704 — §0.5 [M0-D141] shows it three frames after the ignition, ahead of the cut) and the same life cut at 768 by --max-steps and continued from s_768 write the same summary.json line for line but wall_s, the same events.jsonl and the final dump byte for byte; a snapshot of another step beside the dump, none beside it and --continue without --load-dump are exit 4. M0-D224: the unbroken life's dump s_512 continued writes the same three — the Sun-like dark there (L_H 0 from 464 to 640, X_H,c 0.993 of its most, lit again at 672 on the RTX 5090), so neither ignition rule re-derives the flag and only the snapshot's `ignited` carries it; asserted first: the ignition before 512, the cut's object reading neither rule (at 768 the light window reopens at 816, inside the display hold), and M0-D249's — since §0.5 [M0-D248] the restored `early` (collapsing) holds the cut's raw cloud back whatever `ignited` reads, so the display no longer tells a lost flag — s_512's snapshot writing `ignited` true and StageTracker::restore of it reading each object's flag as written. continue-ignited-left-out writes every snapshot's `ignited` false: red on that assertion (the cut's snapshot lost the ignition it fired); continue-ledger-start-lost restores the ledger without its start §0.5 [M0-D70]: the T 0.5 cloud in a 256 × 256 world with a 50 sink the test drops into the vacuum at (16.5, 16.5), outside the box — `sink_formed` at step 41 on an object of 50.0 exactly (no block's gas) and `--until stage:black_hole` met (step 73 on the RTX 4090) on that object, still 50.0, the same id, the cloud beside it. lone-sink-left-out drops the sinks no block holds §0.5 [M0-D96]: sink_cloud at T 3, a 50 sink dropped at its centre after 40 steps, eats the whole cloud and the box empties (step 1,521 on the RTX 4090); `--until ending` met (step 1,529, t 14.13), black_hole, the final dump's sink finite and in the world. dt-empty-box-unbounded freezes the clock there and throws the sink to infinity. §0.5 [M0-D95]: a life's ending is its heaviest object's — two T 0.5 clouds 324 cells apart in 448 × 96 (1,600 and 256), a 50 sink in the lighter after 40 steps, the life cut at step 240 (`--until ending --max-steps 200`: exit 2, `until` naming no object) and continued with a 50 sink in the heavier: the lighter's `ending` is logged and the run goes on, the life ends on the heavier's (step 2,720, t 12.94 on the RTX 4090; the lighter's at 2,496), `until.object` its id and the heaviest of the last frame. ending-any-object reads the life's ending from any object's first.",
+      "desc": "the observers in headless runs (contract §1.9, §2.12.2, §3.3; M0-T60): crates/sr-engine/src/watch.rs and headless.rs — `--until sim_time:<t> | event:<kind> | stage:<id> | ending`, `--max-steps`, DIR/events.jsonl and summary.json's `events`, `objects` and `until` on the engine's own block summary (the tracker and the stages ran on synthetic summaries alone before); `bash tests/gpu.sh observe physics`, every run through headless::run_captured on the physics adapter, its stdout lines kept: scenes/cold_disk.json `--until stage:collapsing` met (step 49, the stop on a frame boundary — the first step, then 16 a frame —, the object showing the stage from that step, the run one frame shorter unmet); `--until sim_time:5` met at the first step past 5 (step 1355 at 5.00284; the run one step shorter at 4.99722); an unmet `--until stage:black_hole --max-steps 100` exit 2 with the DONE line reading `until=unmet`, summary.json's until met false, and a `--steps` run cut by --max-steps `unmet` as before, a complete one `none`; scenes/sink_cloud.json at T 0.5 (the case's own copy, M0-D66; T 0.05 fragments, M0-D70) with a sink the test drops into the middle of a seed run's dump (--load-dump): events.jsonl one JSON object a line with the §2.12.2 keys, the same as summary.json's events — sink_formed, then `ending` when the black hole has been displayed 10 t.u. (10.03 held), the run one frame shorter with no ending; the arguments (both --steps and --until, neither, a condition of no form, an unknown stage, `event:ending`, a negative time, --until with --cpu-reference) refused exit 4 before a device is touched. The overshoot allowed: sim_time none past the step, the rest one frame (16 steps) — untuned (headless's FRAME), asserted. A frame is 16 steps with --until, 256 without. M0-D103: objects' `mass_suns`, `predicted_ending`, `ending` and `age_years` from the embedded calibration (null with none — a Watch on no calibration, one synthetic frame), graded on the Sun-like preset at its calibrated mass to sim_time 20 with a tick every frame: the four the library's for the last frame (MassScale, Predictor, an AgeClock fed each frame's heaviest object), the age never decreasing and rising on ≥ 10 frames, no frame adding half of it; the continued life's age_years the unbroken one's (the clock in the observers' snapshot, version 3); the wisp cut 1 % of preset_mass_sb.sun — a 25 × 13 rect of Σ 0.1 (32.5) listed, 25 × 12 (30.0) not, one step in 128 × 128. age-not-carried writes the snapshot's clock null; wisp-cut-nominal puts the nominal Sun's mass back. until-never-met reads the stop condition only when the run is already at its cap. M0-D76 (§0.5 [M0-D76]): every dump of a GPU run has its observers' snapshot beside it (dumps/s_<step>.observers.json — the Watch, the Ledger, the steps done, wall time, next Δt and P5's unconverged count, every f64 an exact string), and `--load-dump FILE --continue` goes on as the cut run would have: the Sun-like preset built in code (run_scene_captured, as calibrate builds a life — it reads no calibration, O13) `--until stage:main_sequence --dump-every 256 --max-steps 1600` unbroken (ignition at step 672, cloud shown from 720, main_sequence at 1184 on the RTX 5090; since M0-D141 `--until sim_time:20`, 1,623 steps on the RTX 4090, main_sequence shown from 704 — §0.5 [M0-D141] shows it three frames after the ignition, ahead of the cut) and the same life cut at 768 by --max-steps and continued from s_768 write the same summary.json line for line but wall_s, the same events.jsonl and the final dump byte for byte; a snapshot of another step beside the dump, none beside it and --continue without --load-dump are exit 4. M0-D224: the unbroken life's dump s_512 continued writes the same three — the Sun-like dark there (L_H 0 from 464 to 640, X_H,c 0.993 of its most, lit again at 672 on the RTX 5090), so neither ignition rule re-derives the flag and only the snapshot's `ignited` carries it; asserted first: the ignition before 512, the cut's object reading neither rule (at 768 the light window reopens at 816, inside the display hold), and M0-D249's — since §0.5 [M0-D248] the restored `early` (collapsing) holds the cut's raw cloud back whatever `ignited` reads, so the display no longer tells a lost flag — s_512's snapshot writing `ignited` true and StageTracker::restore of it reading each object's flag as written. continue-ignited-left-out writes every snapshot's `ignited` false: red on that assertion (the cut's snapshot lost the ignition it fired); continue-ledger-start-lost restores the ledger without its start §0.5 [M0-D70]: the T 0.5 cloud in a 256 × 256 world with a 50 sink the test drops into the vacuum at (16.5, 16.5), outside the box — `sink_formed` at step 41 on an object of 50.0 exactly (no block's gas) and `--until stage:black_hole` met (step 73 on the RTX 4090) on that object, still 50.0, the same id, the cloud beside it. lone-sink-left-out drops the sinks no block holds §0.5 [M0-D96]: sink_cloud at T 3, a 50 sink dropped at its centre after 40 steps, eats the whole cloud and the box empties (step 1,521 on the RTX 4090); `--until ending` met (step 1,529, t 14.13), black_hole, the final dump's sink finite and in the world. dt-empty-box-unbounded freezes the clock there and throws the sink to infinity. §0.5 [M0-D95]: a life's ending is its heaviest object's — two T 0.5 clouds 324 cells apart in 448 × 96 (1,600 and 256), a 50 sink in the lighter after 40 steps, the life cut at step 240 (`--until ending --max-steps 200`: exit 2, `until` naming no object) and continued with a 50 sink in the heavier: the lighter's `ending` is logged and the run goes on, the life ends on the heavier's (step 2,720, t 12.94 on the RTX 4090; the lighter's at 2,496), `until.object` its id and the heaviest of the last frame. ending-any-object reads the life's ending from any object's first. M1-D25 (m1_contrat.md §1.8, G-OUTFLOW): on the Sun-like life's seven dumps an object's outflow is the flux through its outer sides, summed in f64 from the dump's F, within 32 roundings of its faces' |F|; a step held across two frames (scenes/sun_disk.json, 8 rounds a submission) leaves P4's push in side.flux, the blocks' outflow summing to 1.7e-4 against 164, and the summary says `held`. Plant outflow-own-cell (each side reads its own cell alone, so shared sides do not cancel).",
       "cmd": "bash tests/gpu.sh observe physics",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
-      "expected": 15,
+      "expected": 17,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -562,12 +582,15 @@
         "tests/plants/dt-empty-box-unbounded.patch",
         "tests/plants/ending-any-object.patch",
         "tests/plants/age-not-carried.patch",
-        "tests/plants/wisp-cut-nominal.patch"
+        "tests/plants/wisp-cut-nominal.patch",
+        "tests/plants/outflow-own-cell.patch"
       ],
       "plants": [
         {
           "id": "until-never-met",
-          "patch": "tests/plants/until-never-met.patch"
+          "patch": "tests/plants/until-never-met.patch",
+          "cmd": "bash tests/gpu.sh observe physics until_a_stage",
+          "expected": 1
         },
         {
           "id": "continue-ignited-left-out",
@@ -596,17 +619,21 @@
         {
           "id": "wisp-cut-nominal",
           "patch": "tests/plants/wisp-cut-nominal.patch"
+        },
+        {
+          "id": "outflow-own-cell",
+          "patch": "tests/plants/outflow-own-cell.patch"
         }
       ]
     },
     "objects": {
-      "desc": "objects (contract §1.9.2, §2.7, §3.1; M0-T58): sr_physics::observe::Tracker::update on synthetic block summaries (no GPU) — 8-connected blocks holding a cell at Σ ≥ Σ_obj (a diagonal neighbour joins, one empty block between separates, Σ just under Σ_obj does not join), wisps under 1 % of the Sun-like mass left out, ids stable across frames for two blobs, a box whose origin moves and a blob shifted by two blocks a frame (four frames), the heavier id surviving a merge and the larger part a split (a part under 25 % of the old weight takes a fresh id, ids never reused), and each quantity on a field of known answer: R₉₀ with its interpolation and τ_dyn = √(R³/GM) (and the half-block floor), L, L_g, L_nuc (L_N ≤ 0 left out), L_ν over the frame's sim time (none at 0), U, K, P, W = ½Σmφ, M_unb, Σ_c, T_c, X_c, d_c at the centre block, v_r (outward and inward blocks, mass-weighted), a sink as centre with the sink mass and a sink-only block, the envelope outside twice R_core of the dominant burning group (none when nothing burns); L as the nearest star's (§0.5 [M0-D53]): a halo under Σ_obj radiating while the object's own blocks do not (L the box's whole light over the frame's sim time, L_own 0), its own and the halo's light added, a wisp's light to the nearest listed object, and two stars each keeping its own halo's light, a block equidistant from both to the heavier. Synthetic block summaries only: the engine's own summary runs through the tracker and the stages in `observe_run` (M0-T60). one-object plants the tracker linking blocks across one empty block; light-to-heaviest plants every outside block's light given to the heaviest object §0.5 [M0-D70] (the lead at M0-D70, «Its own object (Recommended)», «Share by sink (Recommended)»): a sink no block of the summary holds (outside the box; an empty box, M0-D66's T 3 cloud) is an object of its own — M its mass, gas 0, c the sink, R half a block, τ_dyn √(8/GM) — beside a cloud too, and under the wisp mass left out; identity shares per common block the lesser gas and per sink both frames hold the lesser mass, each previous sink carried on by its velocity over the frame to the nearest sink within max(2 cells, 2GM/c_sb²): M0-V9's F1 object (28,907 of 30,787 in its sink) keeps id 1 for six frames as its sink crosses blocks at a cell a frame; a lone sink followed at 3 cells a frame its velocity says, a new id with velocity 0 (3 cells off), the same at r_acc exactly and a new one a hair past, 4 cells at 320,000 (r_acc 4 at c_sb 400); sinks matched by place, not slot — a merge folding the later slot into the earlier keeps the heavier object's id and the third sink, moved to slot 1, its own; a new sink a fresh id; the snapshot round-trips each object's sinks (the restored tracker follows the sink across a block) and one without them is refused. lone-sink-left-out drops the sinks no block holds; identity-by-block shares the gas alone (M0-V9's F1); sink-not-carried matches a sink at its old place. §0.5 [M0-D97] (the lead at M0-D97, «Id follows the centre (Recommended)»): on a split the part holding the previous centre keeps the id whatever its share — a 20 % part holding the max-Σ cell keeps id 1, the 70 % part is new; the part holding the heaviest sink the same; m_bh_sb's life 07 in miniature: a blast's core (300, 2 % of the star's weight) keeps the star's id and its passed core collapse and reads neutron_star through the stages, the 2,400 ejecta ring new with no history. split-by-share hands the id to the largest share again §0.5 [M0-D160] (the lead, «(b) Rotation counted», «Read missing as 0»): K_t, the ordered rotation about c, Σ (p · t̂)²/2m over the member blocks — three blocks moving along and across the orbit read K_t 5 and radial momenta 0 — and the observers' snapshot carrying it, a version-3 object without it restored with K_t 0. kinetic-t-radial plants K_t read from the radial component; kinetic-t-required plants the restore refusing a snapshot without it. §0.5 [M0-D161] (the lead, «(a) Core's τ», «R₉₀ as today»): τ_deg = √(r_deg³ / G M_in), r_deg the R₉₀ about c of the blocks whose densest cell has Π_cold/Π ≥ 0.5 (0.5 within, 0.4999 not), M_in the mass within it, c's block always in, floored at half a block — a degenerate core inside a non-degenerate disk reads its own τ, none without a degenerate block; the snapshot carries it, one without it restores with none. tau-deg-every-block plants every block counted as degenerate. §0.5 [M0-D169] (the lead, «Ladder down + core labels», «Centre cell's rates»): q̇_c, each group's specific power at c itself, Σ_r q_r ω_r(Σ_c, X_c, T_c, Y_e,c) over its enabled records, 0 while T_c is under the group's ladder temperature — the Massive's centre at t 231.6 of the dn2 continuation (Σ_c 100, X_O 0.13, X_Si 0.40, X_Fe 0.30) between T_O and T_Si reads O_burn + Mg_burn by the rate laws within 10⁻¹² and silicon 0, whatever its block's shells burn; at T_Si exactly silicon by Si_burn + S_burn; T_c 0.1 nothing; the snapshot carries it, one without it restores with zeros. centre-burning-from-block plants q̇_c read from c's block's accumulators; centre-burning-unlit drops the ladder gate. §0.5 [M0-D189] (the lead, «Whole object (Recommended)»): X̄_n, the free neutrons' mass fraction over the member blocks' gas (Σ_b species_n / gas mass) — c's densest cell at X_n 0.535 among eight blocks at 0.11 reads x_c[n] 0.535 and X̄_n (8 × 11 + 53.5)/900 within 10⁻¹²; the snapshot carries it, one without it restores the centre's X_n. x-n-mean-centre-cell plants X̄_n read as the densest cell's. M1-T2 (m1_contrat.md §1.3, G-SURFACE): a step held across a frame's edge (§0.5 [M0-TJ4] (6)) leaves every power as it was - Tracker::update_ended divides a frame's sums by the Δt of the steps that ended in it and keeps the last powers where none did - on a star shining through its halo beside a second object; a star dark over an ended step reads 0. Plant star-held-step-dark: the powers over the frame's own sim time",
+      "desc": "objects (contract §1.9.2, §2.7, §3.1; M0-T58): sr_physics::observe::Tracker::update on synthetic block summaries (no GPU) — 8-connected blocks holding a cell at Σ ≥ Σ_obj (a diagonal neighbour joins, one empty block between separates, Σ just under Σ_obj does not join), wisps under 1 % of the Sun-like mass left out, ids stable across frames for two blobs, a box whose origin moves and a blob shifted by two blocks a frame (four frames), the heavier id surviving a merge and the larger part a split (a part under 25 % of the old weight takes a fresh id, ids never reused), and each quantity on a field of known answer: R₉₀ with its interpolation and τ_dyn = √(R³/GM) (and the half-block floor), L, L_g, L_nuc (L_N ≤ 0 left out), L_ν over the frame's sim time (none at 0), U, K, P, W = ½Σmφ, M_unb, Σ_c, T_c, X_c, d_c at the centre block, v_r (outward and inward blocks, mass-weighted), a sink as centre with the sink mass and a sink-only block, the envelope outside twice R_core of the dominant burning group (none when nothing burns); L as the nearest star's (§0.5 [M0-D53]): a halo under Σ_obj radiating while the object's own blocks do not (L the box's whole light over the frame's sim time, L_own 0), its own and the halo's light added, a wisp's light to the nearest listed object, and two stars each keeping its own halo's light, a block equidistant from both to the heavier. Synthetic block summaries only: the engine's own summary runs through the tracker and the stages in `observe_run` (M0-T60). one-object plants the tracker linking blocks across one empty block; light-to-heaviest plants every outside block's light given to the heaviest object §0.5 [M0-D70] (the lead at M0-D70, «Its own object (Recommended)», «Share by sink (Recommended)»): a sink no block of the summary holds (outside the box; an empty box, M0-D66's T 3 cloud) is an object of its own — M its mass, gas 0, c the sink, R half a block, τ_dyn √(8/GM) — beside a cloud too, and under the wisp mass left out; identity shares per common block the lesser gas and per sink both frames hold the lesser mass, each previous sink carried on by its velocity over the frame to the nearest sink within max(2 cells, 2GM/c_sb²): M0-V9's F1 object (28,907 of 30,787 in its sink) keeps id 1 for six frames as its sink crosses blocks at a cell a frame; a lone sink followed at 3 cells a frame its velocity says, a new id with velocity 0 (3 cells off), the same at r_acc exactly and a new one a hair past, 4 cells at 320,000 (r_acc 4 at c_sb 400); sinks matched by place, not slot — a merge folding the later slot into the earlier keeps the heavier object's id and the third sink, moved to slot 1, its own; a new sink a fresh id; the snapshot round-trips each object's sinks (the restored tracker follows the sink across a block) and one without them is refused. lone-sink-left-out drops the sinks no block holds; identity-by-block shares the gas alone (M0-V9's F1); sink-not-carried matches a sink at its old place. §0.5 [M0-D97] (the lead at M0-D97, «Id follows the centre (Recommended)»): on a split the part holding the previous centre keeps the id whatever its share — a 20 % part holding the max-Σ cell keeps id 1, the 70 % part is new; the part holding the heaviest sink the same; m_bh_sb's life 07 in miniature: a blast's core (300, 2 % of the star's weight) keeps the star's id and its passed core collapse and reads neutron_star through the stages, the 2,400 ejecta ring new with no history. split-by-share hands the id to the largest share again §0.5 [M0-D160] (the lead, «(b) Rotation counted», «Read missing as 0»): K_t, the ordered rotation about c, Σ (p · t̂)²/2m over the member blocks — three blocks moving along and across the orbit read K_t 5 and radial momenta 0 — and the observers' snapshot carrying it, a version-3 object without it restored with K_t 0. kinetic-t-radial plants K_t read from the radial component; kinetic-t-required plants the restore refusing a snapshot without it. §0.5 [M0-D161] (the lead, «(a) Core's τ», «R₉₀ as today»): τ_deg = √(r_deg³ / G M_in), r_deg the R₉₀ about c of the blocks whose densest cell has Π_cold/Π ≥ 0.5 (0.5 within, 0.4999 not), M_in the mass within it, c's block always in, floored at half a block — a degenerate core inside a non-degenerate disk reads its own τ, none without a degenerate block; the snapshot carries it, one without it restores with none. tau-deg-every-block plants every block counted as degenerate. §0.5 [M0-D169] (the lead, «Ladder down + core labels», «Centre cell's rates»): q̇_c, each group's specific power at c itself, Σ_r q_r ω_r(Σ_c, X_c, T_c, Y_e,c) over its enabled records, 0 while T_c is under the group's ladder temperature — the Massive's centre at t 231.6 of the dn2 continuation (Σ_c 100, X_O 0.13, X_Si 0.40, X_Fe 0.30) between T_O and T_Si reads O_burn + Mg_burn by the rate laws within 10⁻¹² and silicon 0, whatever its block's shells burn; at T_Si exactly silicon by Si_burn + S_burn; T_c 0.1 nothing; the snapshot carries it, one without it restores with zeros. centre-burning-from-block plants q̇_c read from c's block's accumulators; centre-burning-unlit drops the ladder gate. §0.5 [M0-D189] (the lead, «Whole object (Recommended)»): X̄_n, the free neutrons' mass fraction over the member blocks' gas (Σ_b species_n / gas mass) — c's densest cell at X_n 0.535 among eight blocks at 0.11 reads x_c[n] 0.535 and X̄_n (8 × 11 + 53.5)/900 within 10⁻¹²; the snapshot carries it, one without it restores the centre's X_n. x-n-mean-centre-cell plants X̄_n read as the densest cell's. M1-T2 (m1_contrat.md §1.3, G-SURFACE): a step held across a frame's edge (§0.5 [M0-TJ4] (6)) leaves every power as it was - Tracker::update_ended divides a frame's sums by the Δt of the steps that ended in it and keeps the last powers where none did - on a star shining through its halo beside a second object; a star dark over an ended step reads 0. Plant star-held-step-dark: the powers over the frame's own sim time. M1-D25 (m1_contrat.md §1.8): the outflow is the member blocks' sum, inflow taken off; kept by an edit's frame and by a frame that ends inside a step; in the snapshot, one without it reads L",
       "cmd": "bash tests/cpu.sh sr-physics observe::tracker",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
-      "expected": 34,
+      "expected": 35,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-physics/**",
         "assets/physics.json",
@@ -692,7 +719,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 66,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-physics/**",
         "assets/physics.json",
@@ -838,7 +865,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 3,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -878,7 +905,7 @@
       ]
     },
     "stages": {
-      "desc": "The visible life (contract §5.2's G-STAGES as §0.5 [M0-T103] reads it; M0-T103): crates/sr-engine/tests/gpu/stages.rs — each preset's whole life on the physics adapter at calibration's masses (`life:<preset>`, the run's progress hook, `--until stage:<the row's last stage>` so frames of 16 steps and not the 256-step chunk of M0-V8's flag), the heaviest object's DISPLAYED stage read every frame (the stages the app's readout shows — never the raw ones). Pass: the displayed ids hold the preset's row as a subsequence in order — sun: (cloud), (collapsing), (protostar), main_sequence, (h_shell), he_core, (he_shell), (planetary_nebula), white_dwarf; massive: (cloud), (collapsing), protostar, main_sequence, (h_shell), he_core, {(c_burn), (ne_burn), o_burn} in either order, si_burn, iron_core, core_collapse, supernova, neutron_star; giant: (cloud), (collapsing), protostar, main_sequence, he_core, core_collapse, (supernova), black_hole — every displayed stage but core_collapse and supernova had 3 identical raw results behind it (§1.9.3), the Massive's h_shell and he_core, at their first display, only at mass ≥ m_up_sb (the Supergiant labels; its later he_core flickers, after the star has lost mass, are printed, not graded), and the run met its last stage (`--max-steps` ends an unmet one, exit 2). Each case first grades the matcher on hand-made lists (a missing stage, a wrong order, the parenthesised ones left out, the unordered slot swapped; [M0-D297] the Sun-like's own list since M0-D285, without he_shell, held, and refused without he_core and without white_dwarf). Measured on the RTX 4090 before this scope (the calibration's own lives, recalibrated file 8096991d…, 16-step frames): Sun-like collapsing, main_sequence 9.3, he_core 1,508.7, o_burn, si_burn, he_shell 1,701.5, iron_core, white_dwarf 1,962.4 (never cloud, protostar, h_shell, planetary_nebula — §0.5 [M0-T103] parenthesised them); Massive protostar … neutron_star 183.3 and Giant protostar … black_hole 64.5, both from the drop (no cloud). ⏱ (R12): a life is long — the Sun-like's about 171,000 steps, over 10 minutes — so the lead's run, one visible terminal, `--changed` only on its own files. [M0-D211] Three cases, one life each, selectable with `--case sun | massive | giant` (`bash tests/gpu.sh stages physics the_sun_like | the_massive | the_giant`, the tests unchanged); `timeout_s` 54,000 (21,600 until M0-V16 raised it on 2026-12-07, the lead: «just upgrade the time if its longer on the 4090») is each case's own: the Sun-like's step cap (320,000) at the loop's measured pace (`endings` green inside the RTX 4090's `--all`, 506,520 steps in 21,462 s, 42 ms a step) is 13,600 s; alone on linux-pc's RTX 5090 the Giant took 121 s (8,562 steps) and the Massive 413 s (25,458 steps, 16.2 ms a step), so the Sun-like's ≈ 171,000 steps ≈ 2,800 s (×7.7 margin) and its cap 5,200 s. Not covered: the first 90 minutes of the 4090's `--all` (all ⏱ scopes at once, 156 ms a step) held for a whole Sun-like life (≈ 26,600 s). Plants stage-hold-one (the display hold 3 → 1: every flicker displays — the 3-results check reds, measured on the Giant, RTX 4090) and stage-hold-long (3 → 40: protostar, o_burn, si_burn and the rest vanish — the matcher reds, protostar missing, Giant, RTX 4090). §5.2's own plant no-push (P4's radiation force zeroed) moved neither the Giant's nor the Massive's displayed stages (RTX 4090, same lives) and the sun's nebula it removes is parenthesised since §0.5 [M0-T103]: retired from the scope, its patch not kept.",
+      "desc": "The visible life (contract §5.2's G-STAGES as §0.5 [M0-T103] reads it; M0-T103): crates/sr-engine/tests/gpu/stages.rs — each preset's whole life on the physics adapter at calibration's masses (`life:<preset>`, the run's progress hook, `--until stage:<the row's last stage>` so frames of 16 steps and not the 256-step chunk of M0-V8's flag), the heaviest object's DISPLAYED stage read every frame (the stages the app's readout shows — never the raw ones). Pass: the displayed ids hold the preset's row as a subsequence in order — sun: (cloud), (collapsing), (protostar), main_sequence, (h_shell), he_core, (he_shell), (planetary_nebula), white_dwarf; massive: (cloud), (collapsing), protostar, main_sequence, (h_shell), he_core, {(c_burn), (ne_burn), o_burn} in either order, si_burn, iron_core, core_collapse, supernova, neutron_star; giant: (cloud), (collapsing), protostar, main_sequence, he_core, core_collapse, (supernova), black_hole — every displayed stage but core_collapse and supernova had 3 identical raw results behind it (§1.9.3), the Massive's h_shell and he_core, at their first display, only at mass ≥ m_up_sb (the Supergiant labels; its later he_core flickers, after the star has lost mass, are printed, not graded), and the run met its last stage (`--max-steps` ends an unmet one, exit 2). Each case first grades the matcher on hand-made lists (a missing stage, a wrong order, the parenthesised ones left out, the unordered slot swapped; [M0-D297] the Sun-like's own list since M0-D285, without he_shell, held, and refused without he_core and without white_dwarf). Measured on the RTX 4090 before this scope (the calibration's own lives, recalibrated file 8096991d…, 16-step frames): Sun-like collapsing, main_sequence 9.3, he_core 1,508.7, o_burn, si_burn, he_shell 1,701.5, iron_core, white_dwarf 1,962.4 (never cloud, protostar, h_shell, planetary_nebula — §0.5 [M0-T103] parenthesised them); Massive protostar … neutron_star 183.3 and Giant protostar … black_hole 64.5, both from the drop (no cloud). ⏱ (R12): a life is long — the Sun-like's about 171,000 steps, over 10 minutes — so the lead's run, one visible terminal, `--changed` only on its own files. [M0-D211] Three cases, one life each, selectable with `--case sun | massive | giant` (`bash tests/gpu.sh stages physics the_sun_like | the_massive | the_giant`, the tests unchanged); `timeout_s` 54,000 (21,600 until M0-V16 raised it on 2026-12-07, the lead: «just upgrade the time if its longer on the 4090») is each case's own: the Sun-like's step cap (320,000) at the loop's measured pace (`endings` green inside the RTX 4090's `--all`, 506,520 steps in 21,462 s, 42 ms a step) is 13,600 s; alone on linux-pc's RTX 5090 the Giant took 121 s (8,562 steps) and the Massive 413 s (25,458 steps, 16.2 ms a step), so the Sun-like's ≈ 171,000 steps ≈ 2,800 s (×7.7 margin) and its cap 5,200 s. Not covered: the first 90 minutes of the 4090's `--all` (all ⏱ scopes at once, 156 ms a step) held for a whole Sun-like life (≈ 26,600 s). Plants stage-hold-one (the display hold 3 → 1: every flicker displays — the 3-results check reds, measured on the Giant, RTX 4090) and stage-hold-long (3 → 40: protostar, o_burn, si_burn and the rest vanish — the matcher reds, protostar missing, Giant, RTX 4090). §5.2's own plant no-push (P4's radiation force zeroed) moved neither the Giant's nor the Massive's displayed stages (RTX 4090, same lives) and the sun's nebula it removes is parenthesised since §0.5 [M0-T103]: retired from the scope, its patch not kept. [M1-TR1b] Each plant's arm runs its `case`, `giant`.",
       "cases": {
         "sun": "bash tests/gpu.sh stages physics the_sun_like",
         "massive": "bash tests/gpu.sh stages physics the_massive",
@@ -888,7 +915,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 3,
       "timeout_s": 54000,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-engine/tests/gpu/stages.rs",
         "tests/gpu.sh",
@@ -898,16 +925,18 @@
       "plants": [
         {
           "id": "stage-hold-one",
-          "patch": "tests/plants/stage-hold-one.patch"
+          "patch": "tests/plants/stage-hold-one.patch",
+          "case": "giant"
         },
         {
           "id": "stage-hold-long",
-          "patch": "tests/plants/stage-hold-long.patch"
+          "patch": "tests/plants/stage-hold-long.patch",
+          "case": "giant"
         }
       ]
     },
     "endings": {
-      "desc": "Each ending as predicted (contract §5.2's G-END; M0-T104; ⏱, R12): crates/sr-engine/tests/gpu/endings.rs — `bash tests/gpu.sh endings physics`, eight cases, one whole life each to its ending (`--until ending`, the remnant held `ending_hold`, never a stage passing through), through `run_scene_captured`'s progress hook: the three presets at calibration's `preset_mass_sb` (sun → white_dwarf, massive → neutron_star after a supernova, giant → black_hole) and a Sun-like-shaped cloud at each calibrated threshold ÷ 1.25 and × 1.25 in sandbox mass (m_ign_sb: failed_star | white_dwarf, the ÷ 1.25 side only — the × 1.25 cloud is not graded, R22, M0-D240; m_up_sb: white_dwarf | neutron_star; m_bh_sb: neutron_star | black_hole). Pass: the engine's `Predictor` read on the heaviest object's mass at the first frame is the sure fate the case's side of its threshold names (never a close call), the life met its ending, summary.json's `objects[until.object].ending` is the ending that fate leads to (a supernova leads to a neutron star) and non-null (the remnant held), and summary.json's `standins` reads {s1: false, s2: false} (§5.2: whether S1 or S2 was enabled). Each case first grades its grader on hand-made values (another ending, a close call, an ending not held, no ending met, a stand-in on, another object's ending). A life is long — the Sun-like's about 197,000 steps, over 10 minutes — so the lead's run, `timeout_s` 54,000. [M0-D221] Eight cases (nine until M0-D240 retired `ign_over`, the m_ign × 1.25 cloud — its test stays in endings.rs, not run), one life each, selectable with `--case ign_under | up_under | up_over | bh_under | bh_over | sun | massive | giant` (`bash tests/gpu.sh endings physics <a test-name prefix>`, the tests unchanged: the five clouds' names start `a_cloud_at_m_<ign|up|bh>_<over|times>_1_25` (`ign` only `_over`), the presets' `the_sun_like`, `the_massive`, `the_giant`; ids are the tests' own short names, `over` in a test's name being the ÷ 1.25 side = `_under`); `timeout_s` 54,000 (21,600 until M0-V16 raised it on 2026-12-07, the lead: «just upgrade the time if its longer on the 4090») is each case's own, not the eight's together: the largest step cap, 400,000, at the loop's measured pace (green 2026-11-23 inside the RTX 4090's `--all`, 506,520 steps in 21,462 s, 42 ms a step) is 16,800 s (×1.29), alone on linux-pc's RTX 5090 at 16.2 ms a step (M0-D211's Massive) 6,500 s; the lives' own measured walls on the 5090 alone (M0-T104): giant 197 s, massive 195 s, m_up × 1.25 205 s, m_up ÷ 1.25 321 s, m_ign ÷ 1.25 12 s, the Sun-like and m_ign × 1.25 ≈ 2,800–3,200 s by their 170,000–197,000 steps; the budgets are for the cases one after another or a few at once (`arms_at_once` 1 is the red-arm's), never nine lives together on one GPU — that is what starved the 4090's run of 2026-11-25. Plant fate-swap (§5.2: the prediction's supernova band bounded by M_up where M_BH belongs). Paths: its own test, `tests/gpu.sh` and the plant — not crates/** (R12).",
+      "desc": "Each ending as predicted (contract §5.2's G-END; M0-T104; ⏱, R12): crates/sr-engine/tests/gpu/endings.rs — `bash tests/gpu.sh endings physics`, eight cases, one whole life each to its ending (`--until ending`, the remnant held `ending_hold`, never a stage passing through), through `run_scene_captured`'s progress hook: the three presets at calibration's `preset_mass_sb` (sun → white_dwarf, massive → neutron_star after a supernova, giant → black_hole) and a Sun-like-shaped cloud at each calibrated threshold ÷ 1.25 and × 1.25 in sandbox mass (m_ign_sb: failed_star | white_dwarf, the ÷ 1.25 side only — the × 1.25 cloud is not graded, R22, M0-D240; m_up_sb: white_dwarf | neutron_star; m_bh_sb: neutron_star | black_hole). Pass: the engine's `Predictor` read on the heaviest object's mass at the first frame is the sure fate the case's side of its threshold names (never a close call), the life met its ending, summary.json's `objects[until.object].ending` is the ending that fate leads to (a supernova leads to a neutron star) and non-null (the remnant held), and summary.json's `standins` reads {s1: false, s2: false} (§5.2: whether S1 or S2 was enabled). Each case first grades its grader on hand-made values (another ending, a close call, an ending not held, no ending met, a stand-in on, another object's ending). A life is long — the Sun-like's about 197,000 steps, over 10 minutes — so the lead's run, `timeout_s` 54,000. [M0-D221] Eight cases (nine until M0-D240 retired `ign_over`, the m_ign × 1.25 cloud — its test stays in endings.rs, not run), one life each, selectable with `--case ign_under | up_under | up_over | bh_under | bh_over | sun | massive | giant` (`bash tests/gpu.sh endings physics <a test-name prefix>`, the tests unchanged: the five clouds' names start `a_cloud_at_m_<ign|up|bh>_<over|times>_1_25` (`ign` only `_over`), the presets' `the_sun_like`, `the_massive`, `the_giant`; ids are the tests' own short names, `over` in a test's name being the ÷ 1.25 side = `_under`); `timeout_s` 54,000 (21,600 until M0-V16 raised it on 2026-12-07, the lead: «just upgrade the time if its longer on the 4090») is each case's own, not the eight's together: the largest step cap, 400,000, at the loop's measured pace (green 2026-11-23 inside the RTX 4090's `--all`, 506,520 steps in 21,462 s, 42 ms a step) is 16,800 s (×1.29), alone on linux-pc's RTX 5090 at 16.2 ms a step (M0-D211's Massive) 6,500 s; the lives' own measured walls on the 5090 alone (M0-T104): giant 197 s, massive 195 s, m_up × 1.25 205 s, m_up ÷ 1.25 321 s, m_ign ÷ 1.25 12 s, the Sun-like and m_ign × 1.25 ≈ 2,800–3,200 s by their 170,000–197,000 steps; the budgets are for the cases one after another or a few at once (`arms_at_once` 1 is the red-arm's), never nine lives together on one GPU — that is what starved the 4090's run of 2026-11-25. Plant fate-swap (§5.2: the prediction's supernova band bounded by M_up where M_BH belongs). Paths: its own test, `tests/gpu.sh` and the plant — not crates/** (R12). [M1-TR1b] The plant's arm runs its `case`, `massive`.",
       "cases": {
         "ign_under": "bash tests/gpu.sh endings physics a_cloud_at_m_ign_over_1_25",
         "up_under": "bash tests/gpu.sh endings physics a_cloud_at_m_up_over_1_25",
@@ -922,7 +951,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 8,
       "timeout_s": 54000,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-engine/tests/gpu/endings.rs",
         "tests/gpu.sh",
@@ -931,20 +960,22 @@
       "plants": [
         {
           "id": "fate-swap",
-          "patch": "tests/plants/fate-swap.patch"
+          "patch": "tests/plants/fate-swap.patch",
+          "case": "massive"
         }
       ]
     },
     "touch": {
-      "desc": "Touch any time (contract §5.2's G-TOUCH; M0-T105; ⏱, R12): crates/sr-engine/tests/gpu/touch.rs — `bash tests/gpu.sh touch physics`, two cases, one whole life each to its ending (`--until ending`) under an edits file (`--edits`, §2.12.5) whose every entry fires when the heaviest object's central hydrogen first falls under 0.5: scenes/touch_paint.json paints hydrogen onto the Sun-like preset's centre (radius 40, 45 frames on the 800 × 800 calibration [M0-D270], to about 1.25 × m_up_sb) and scenes/touch_erase.json erases the Massive preset from outside in (four rings of sixteen radius-40 disks at 100, 80, 62 and 54 cells (the fourth's four diagonals at 53, M0-D210), the outer first, every cell a dx, dy from the world's centre, to about m_up_sb ÷ 2; [M0-D191]). Pass: the engine's `Predictor` at the drop reads the sure old fate (white dwarf | supernova), an edit lands (the object's mass jumps over 1 % on its frame before), the mass read 64 steps after it is within 6 % of the case's target, the `Predictor` on that mass — read after the edit, never at the drop — is a sure fate the case allows (supernova or black hole | white dwarf) and not the old one, and summary.json's `objects[until.object].ending` is the ending that new fate leads to (white_dwarf for the erase case). [M0-D180] The paint case runs with `--edge bounce` (summary.json's `world.edge` graded; under `leave` the painted star outgrows the world) and its supernova fate is graded on a `supernova` event of the ending's object, then neutron_star or black_hole (§0.5 [M0-D180]). Each case grades its grader on hand-made values first. The Sun-like's life to X_H,c 0.5 is long — the lead's run, `timeout_s` 54,000. Plant edit-ignored (M0-T76's patch, §5.2: P0 drops edits on non-vacuum cells). Paths: its own test, the two edits files, `tests/gpu.sh` and the plant — not crates/** (R12).",
+      "desc": "Touch any time (contract §5.2's G-TOUCH; M0-T105; ⏱, R12): crates/sr-engine/tests/gpu/touch.rs — `bash tests/gpu.sh touch physics`, two cases, one whole life each to its ending (`--until ending`) under an edits file (`--edits`, §2.12.5) whose every entry fires when the heaviest object's central hydrogen first falls under 0.5: scenes/touch_paint.json paints hydrogen onto the Sun-like preset's centre (radius 40, 45 frames on the 800 × 800 calibration [M0-D270], to about 1.25 × m_up_sb) and scenes/touch_erase.json erases the Massive preset from outside in (four rings of sixteen radius-40 disks at 100, 80, 62 and 54 cells (the fourth's four diagonals at 53, M0-D210), the outer first, every cell a dx, dy from the world's centre, to about m_up_sb ÷ 2; [M0-D191]). Pass: the engine's `Predictor` at the drop reads the sure old fate (white dwarf | supernova), an edit lands (the object's mass jumps over 1 % on its frame before), the mass read 64 steps after it is within 6 % of the case's target, the `Predictor` on that mass — read after the edit, never at the drop — is a sure fate the case allows (supernova or black hole | white dwarf) and not the old one, and summary.json's `objects[until.object].ending` is the ending that new fate leads to (white_dwarf for the erase case). [M0-D180] The paint case runs with `--edge bounce` (summary.json's `world.edge` graded; under `leave` the painted star outgrows the world) and its supernova fate is graded on a `supernova` event of the ending's object, then neutron_star or black_hole (§0.5 [M0-D180]). Each case grades its grader on hand-made values first. The Sun-like's life to X_H,c 0.5 is long — the lead's run, `timeout_s` 54,000. Plant edit-ignored (M0-T76's patch, §5.2: P0 drops edits on non-vacuum cells). Paths: its own test, the two edits files, `tests/gpu.sh` and the plant — not crates/** (R12). [M1-TR1b] The plant's arm runs its own `cmd`, not the two lives: `bash tests/gpu.sh touch_window physics` (touch_window.rs), the erase case cut at 9,000 steps, red when no edit lands.",
       "cmd": "bash tests/gpu.sh touch physics",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 2,
       "timeout_s": 54000,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-engine/tests/gpu/touch.rs",
+        "crates/sr-engine/tests/gpu/touch_window.rs",
         "scenes/touch_paint.json",
         "scenes/touch_erase.json",
         "tests/gpu.sh",
@@ -953,7 +984,9 @@
       "plants": [
         {
           "id": "edit-ignored",
-          "patch": "tests/plants/edit-ignored.patch"
+          "patch": "tests/plants/edit-ignored.patch",
+          "cmd": "bash tests/gpu.sh touch_window physics",
+          "expected": 1
         }
       ]
     },
@@ -964,9 +997,10 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 7,
       "timeout_s": 54000,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-engine/tests/gpu/conservation.rs",
+        "crates/sr-engine/tests/gpu/conservation_window.rs",
         "tests/gpu.sh",
         "tests/plants/no-grav-work.patch",
         "tests/plants/mid-predictor-sigma.patch",
@@ -977,86 +1011,133 @@
       "plants": [
         {
           "id": "no-grav-work",
-          "patch": "tests/plants/no-grav-work.patch"
+          "patch": "tests/plants/no-grav-work.patch",
+          "cmd": "bash tests/gpu.sh conservation_window physics energy",
+          "expected": 1
         },
         {
           "id": "mid-predictor-sigma",
-          "patch": "tests/plants/mid-predictor-sigma.patch"
+          "patch": "tests/plants/mid-predictor-sigma.patch",
+          "cmd": "bash tests/gpu.sh conservation physics the_supernova_in_a_leave_world_keeps_the_energy",
+          "expected": 1
         },
         {
           "id": "escaped-potential-unbooked",
-          "patch": "tests/plants/escaped-potential-unbooked.patch"
+          "patch": "tests/plants/escaped-potential-unbooked.patch",
+          "cmd": "bash tests/gpu.sh conservation physics the_supernova_in_a_leave_world_keeps_the_energy",
+          "expected": 1
         },
         {
           "id": "ledger-w-start-phi",
-          "patch": "tests/plants/ledger-w-start-phi.patch"
+          "patch": "tests/plants/ledger-w-start-phi.patch",
+          "cmd": "bash tests/gpu.sh conservation physics the_supernova_in_a_leave_world_keeps_the_energy",
+          "expected": 1
         },
         {
           "id": "grav-net-self-force",
-          "patch": "tests/plants/grav-net-self-force.patch"
+          "patch": "tests/plants/grav-net-self-force.patch",
+          "cmd": "bash tests/gpu.sh conservation_window physics take_back",
+          "expected": 1
         }
       ]
     },
     "age": {
-      "desc": "The age clock over a touched life (contract §5.4's G-AGE; M0-T107; ⏱, R12): crates/sr-engine/tests/gpu/age.rs — `bash tests/gpu.sh age physics`, four cases (expected 4): the graders on hand-made values (a falling age, a jump, a clock off the Sun's life, a short visit, another object's clock, the Sun-like reading either side of its factor, the paint and the erase each refused when they did not land); the Massive preset under scenes/age_touch.json (twelve radius-20 hydrogen paints of 8 frames at the core when X_H,c first falls under 0.5, then sixteen radius-40 erase disks at 100 cells and two at 80 when it first falls under 0.3, ≈ 32 % of the mass) to its ending, through `run_scene_captured`'s progress hook; the Sun-like preset to its white dwarf; and (M0-D256) the Sun-like preset under scenes/age_iron.json (twenty radius-6 iron paints of 8 frames at the core when X_H,c first falls under 0.72, early on its main sequence) for 9,000 steps. Pass: the age (`Tick::star.age_years`, the Watch's AgeClock) never decreases between two ticks of one object across the whole life; before the first core_collapse tick no increment (years per t.u. between ticks, banked to the earlier tick's stage) is over 10 × the median of its visit of its stage (the lead's reading, 2026-11-19: «Per-visit, to core collapse»; the stage-wide ratio is printed beside it, never graded; M0-D232: an increment whose earlier tick has `burn_clock` > 1, §2.5.2's burn clock at c, is not tested for a jump — still in its visit's median and share, printed as skipped); the iron landed on the main sequence and lowered X_H,c at least 0.05 within 64 ticks (the dilution reached c), and its life reads no jump (the clock counts burned fuel, §0.5 [M0-D256]); the paint raised X_H,c at least 0.02 (the clock's Δφ < 0 exercised) and the erase took at least 20 % of the mass; the Sun-like life's white dwarf reads `age_years` within a factor 1.5 of 1.21 × 10¹⁰ years in summary.json; each stage's share of the age is printed (the adversarial reading). Fail: NO-GO. The lives are long — the touched Massive's about 28,000 steps and 6 minutes, the Sun-like's about 179,000 steps and over 10 minutes, the iron's 9,000 steps — so the lead's run, `timeout_s` 54,000. Plant phi-unclamped (§5.4: Δφ < 0 not clamped in the clock — M0-D256: the fuel's rise and the gain both unclamped); plant age-burn-unbounded (M0-D256: the fall not bounded by the reactions' spending at c, the abundance clock — the iron case jumps); plant burn-clock-skips-all (M0-D232: the grader skips every increment). Paths: its own test, the edits file, `tests/gpu.sh` and the plant — not crates/** (R12).",
+      "desc": "The age clock over a touched life (contract §5.4's G-AGE; M0-T107; ⏱, R12): crates/sr-engine/tests/gpu/age.rs — `bash tests/gpu.sh age physics`, four cases (expected 4): the graders on hand-made values (a falling age, a jump, a clock off the Sun's life, a short visit, another object's clock, the Sun-like reading either side of its factor, the paint and the erase each refused when they did not land); the Massive preset under scenes/age_touch.json (twelve radius-20 hydrogen paints of 8 frames at the core when X_H,c first falls under 0.5, then sixteen radius-40 erase disks at 100 cells and two at 80 when it first falls under 0.3, ≈ 32 % of the mass) to its ending, through `run_scene_captured`'s progress hook; the Sun-like preset to its white dwarf; and (M0-D256) the Sun-like preset under scenes/age_iron.json (twenty radius-6 iron paints of 8 frames at the core when X_H,c first falls under 0.72, early on its main sequence) for 9,000 steps. Pass: the age (`Tick::star.age_years`, the Watch's AgeClock) never decreases between two ticks of one object across the whole life; before the first core_collapse tick no increment (years per t.u. between ticks, banked to the earlier tick's stage) is over 10 × the median of its visit of its stage (the lead's reading, 2026-11-19: «Per-visit, to core collapse»; the stage-wide ratio is printed beside it, never graded; M1-D11: a visit goes on across a pause \u2014 other stages banked, no age gained at all, then the same stage on the same object; any age added ends it; M0-D232: an increment whose earlier tick has `burn_clock` > 1, §2.5.2's burn clock at c, is not tested for a jump — still in its visit's median and share, printed as skipped; M1-D32: an increment over 10 \u00d7 is a jump only when its interval adds more than 0.1 % of the age, else it is printed); the iron landed on the main sequence and lowered X_H,c at least 0.05 within 64 ticks (the dilution reached c), and its life reads no jump (the clock counts burned fuel, §0.5 [M0-D256]); the paint raised X_H,c at least 0.02 (the clock's Δφ < 0 exercised) and the erase took at least 20 % of the mass; the Sun-like life's white dwarf reads `age_years` within a factor 1.5 of 1.21 × 10¹⁰ years in summary.json; each stage's share of the age is printed (the adversarial reading). Fail: NO-GO. The lives are long — the touched Massive's about 28,000 steps and 6 minutes, the Sun-like's about 179,000 steps and over 10 minutes, the iron's 9,000 steps — so the lead's run, `timeout_s` 54,000. Plant phi-unclamped (§5.4: Δφ < 0 not clamped in the clock — M0-D256: the fuel's rise and the gain both unclamped); plant age-burn-unbounded (M0-D256: the fall not bounded by the reactions' spending at c, the abundance clock — the iron case jumps); plant burn-clock-skips-all (M0-D232: the grader skips every increment); plant age-pause-cuts-visit (M1-D12: a pause ends the visit again \u2014 the graders case); plant age-jump-never-visible (M1-D32: no jump counts as visible \u2014 the graders case). Paths: its own test, the edits file, `tests/gpu.sh` and the plant — not crates/** (R12).",
       "cmd": "bash tests/gpu.sh age physics",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 4,
       "timeout_s": 54000,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-engine/tests/gpu/age.rs",
+        "crates/sr-engine/tests/gpu/age_window.rs",
         "scenes/age_touch.json",
         "tests/gpu.sh",
         "tests/plants/phi-unclamped.patch",
         "tests/plants/burn-clock-skips-all.patch",
         "scenes/age_iron.json",
-        "tests/plants/age-burn-unbounded.patch"
+        "tests/plants/age-burn-unbounded.patch",
+        "tests/plants/age-pause-cuts-visit.patch",
+        "tests/plants/age-jump-never-visible.patch"
       ],
       "plants": [
         {
           "id": "phi-unclamped",
-          "patch": "tests/plants/phi-unclamped.patch"
+          "patch": "tests/plants/phi-unclamped.patch",
+          "cmd": "bash tests/gpu.sh age_window physics the_age_never",
+          "expected": 1
         },
         {
           "id": "burn-clock-skips-all",
-          "patch": "tests/plants/burn-clock-skips-all.patch"
+          "patch": "tests/plants/burn-clock-skips-all.patch",
+          "cmd": "bash tests/gpu.sh age physics the_graders",
+          "expected": 1
         },
         {
           "id": "age-burn-unbounded",
-          "patch": "tests/plants/age-burn-unbounded.patch"
+          "patch": "tests/plants/age-burn-unbounded.patch",
+          "cmd": "bash tests/gpu.sh age physics the_age_of_a_sun_like_star_with_iron",
+          "expected": 1
+        },
+        {
+          "id": "age-pause-cuts-visit",
+          "patch": "tests/plants/age-pause-cuts-visit.patch",
+          "cmd": "bash tests/gpu.sh age physics the_graders",
+          "expected": 1
+        },
+        {
+          "id": "age-jump-never-visible",
+          "patch": "tests/plants/age-jump-never-visible.patch",
+          "cmd": "bash tests/gpu.sh age physics the_graders",
+          "expected": 1
         }
       ]
     },
     "squeeze": {
-      "desc": "The clocks' order (contract §5.2's G-SQUEEZE; M0-T98b; ⏱, R12): crates/sr-engine/tests/gpu/squeeze.rs — `bash tests/gpu.sh squeeze physics`, five cases (expected 5), the presets at calibration's masses on the physics adapter (the calibration refused when stale, G-CAL; its physics_hash and Q_H printed beside every verdict): the graders on hand-made values (the clocks of a hand-made snapshot and Σ plane, a gap just under 10 or a NaN refused, τ_nuc/τ_KH not graded under X_H,c 0.35, the stage clock banking to the first core_collapse, the chain H > He > C > {Ne, O} > Si with its parenthesised C and Ne shown and not, a tie, a missing required stage, K3's order and a tie); the Sun-like life to its first he_core with a checkpoint every 2,000 steps, at each showing main_sequence τ_dyn (the tracker's), τ_KH = |W|/2L and τ_nuc = X_H,c · M_core(8 cells) · Q_H / L read from the checkpoint's snapshot and dump — one case per ratio; the Massive's life to core_collapse (displayed stage durations); and the Giant's with both (main-sequence durations). Pass: τ_KH/τ_dyn ≥ 10 at every main-sequence checkpoint and τ_nuc/τ_KH ≥ 10 at every one with X_H,c ≥ 0.35 (§1.10.2's Sun anchor; τ_nuc goes to 0 with the fuel, so the readings under it are printed, never graded), each over at least 10 readings, the life ending in he_core (exit 0); the Massive's displayed durations (sim time shown before the first core_collapse, summed over visits, banked to the earlier tick's stage) main_sequence > he_core > c_burn > {ne_burn, o_burn} > si_burn strictly, main_sequence, he_core, o_burn and si_burn all shown, c_burn and ne_burn graded only when shown (§0.5 [M0-D169] parenthesised them); main_sequence's displayed time Sun-like > Massive > Giant, each shown. Fail: NO-GO — G-SQUEEZE is UNVERIFIED (§5.5): a red is a D or a question, never a looser number. The first broken gap, or a Sun-like cloud showing failed_star before any main_sequence, cuts the life at once (the readings so far kept). Measured on the RTX 5090, 2026-11-20 (M0-T98b): Massive main_sequence 103.5 > he_core 30.6 > o_burn 12.0 > si_burn 3.6 t.u. (c_burn and ne_burn never shown), 20,273 steps in 131 s; Giant main_sequence 42.4 t.u., 7,969 steps in 51 s; the Sun-like's first 14,000 steps (100 s): τ_KH/τ_dyn 113–214, τ_nuc/τ_KH 28–29 at t 25–158 (the whole main sequence ≈ 130,000 steps, over 10 minutes: the lead's run, `timeout_s` 54,000). Plant q-h-tiny (§5.2: Q_H ÷ 100 — physics.json's q_h 8700 → 87, with the calibration's physics_hash rewritten to the new assets' so G-CAL stays green and the red is physics': the cloud shows failed_star at step 545, no main sequence; the Sun-like cases red in 4 s, RTX 5090). Paths: its own test, `tests/gpu.sh` and the plant — not crates/** (R12).",
+      "desc": "The clocks' order (contract §5.2's G-SQUEEZE; M0-T98b; ⏱, R12): crates/sr-engine/tests/gpu/squeeze.rs — `bash tests/gpu.sh squeeze physics`, five cases (expected 5), the presets at calibration's masses on the physics adapter (the calibration refused when stale, G-CAL; its physics_hash and Q_H printed beside every verdict): the graders on hand-made values (the clocks of a hand-made snapshot and Σ plane, a gap just under 10 or a NaN refused, τ_nuc/τ_KH not graded under X_H,c 0.35, the stage clock banking to the first core_collapse and hydrogen burnt under a held si_burn label counted as main_sequence's, the chain H > He > C > {Ne, O} > Si with its parenthesised C and Ne shown and not, a tie, a missing required stage, K3's order and a tie); the Sun-like life to its first he_core with a checkpoint every 2,000 steps, at each showing main_sequence τ_dyn (the tracker's), τ_KH = |W|/2L and τ_nuc = X_H,c · M_core(8 cells) · Q_H / L read from the checkpoint's snapshot and dump — one case per ratio; the Massive's life to core_collapse (stage durations); and the Giant's with both (main-sequence durations). Pass: τ_KH/τ_dyn ≥ 10 at every main-sequence checkpoint and τ_nuc/τ_KH ≥ 10 at every one with X_H,c ≥ 0.35 (§1.10.2's Sun anchor; τ_nuc goes to 0 with the fuel, so the readings under it are printed, never graded), each over at least 10 readings, the life ending in he_core (exit 0); the Massive's durations ([M1-D31], m1_contrat.md § 0.3: sim time by the stage the age clock banks, `Star::burning`, never the shown label, before the first core_collapse shown, summed over visits, banked to the earlier tick's stage; the label's are printed, not graded) main_sequence > he_core > c_burn > {ne_burn, o_burn} > si_burn strictly, main_sequence, he_core, o_burn and si_burn all there, c_burn and ne_burn graded only when there (§0.5 [M0-D169] parenthesised them); main_sequence's time Sun-like > Massive > Giant, each shown. Fail: NO-GO — G-SQUEEZE is UNVERIFIED (§5.5): a red is a D or a question, never a looser number. The first broken gap, or a Sun-like cloud showing failed_star before any main_sequence, cuts the life at once (the readings so far kept). Measured on the RTX 5090, 2026-11-20 (M0-T98b): Massive main_sequence 103.5 > he_core 30.6 > o_burn 12.0 > si_burn 3.6 t.u. (c_burn and ne_burn never shown), 20,273 steps in 131 s; Giant main_sequence 42.4 t.u., 7,969 steps in 51 s; the Sun-like's first 14,000 steps (100 s): τ_KH/τ_dyn 113–214, τ_nuc/τ_KH 28–29 at t 25–158 (the whole main sequence ≈ 130,000 steps, over 10 minutes: the lead's run, `timeout_s` 54,000). Plant q-h-tiny (§5.2: Q_H ÷ 100 — physics.json's q_h 8700 → 87, with the calibration's physics_hash rewritten to the new assets' so G-CAL stays green and the red is physics': the cloud shows failed_star at step 545, no main sequence; the Sun-like cases red in 4 s, RTX 5090). Paths: its own test, `tests/gpu.sh` and the plant — not crates/** (R12). [M1-TR1b] The plant's arm runs its own `cmd`: the Sun-like τ_KH/τ_dyn case alone, which the planted Q_H cuts in seconds. [M1-D31] Two plants on what is timed: squeeze-label-sum (durations summed by the shown label; the graders' case, seconds) and squeeze-label-tick (each tick hands over the label; the Massive's case, 4 min).",
       "cmd": "bash tests/gpu.sh squeeze physics",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 5,
       "timeout_s": 54000,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-engine/tests/gpu/squeeze.rs",
         "tests/gpu.sh",
-        "tests/plants/q-h-tiny.patch"
+        "tests/plants/q-h-tiny.patch",
+        "tests/plants/squeeze-label-sum.patch",
+        "tests/plants/squeeze-label-tick.patch"
       ],
       "plants": [
         {
           "id": "q-h-tiny",
-          "patch": "tests/plants/q-h-tiny.patch"
+          "patch": "tests/plants/q-h-tiny.patch",
+          "cmd": "bash tests/gpu.sh squeeze physics the_sun_like_main_sequence_keeps_tau_kh",
+          "expected": 1
+        },
+        {
+          "id": "squeeze-label-sum",
+          "patch": "tests/plants/squeeze-label-sum.patch",
+          "cmd": "bash tests/gpu.sh squeeze physics the_graders",
+          "expected": 1
+        },
+        {
+          "id": "squeeze-label-tick",
+          "patch": "tests/plants/squeeze-label-tick.patch",
+          "cmd": "bash tests/gpu.sh squeeze physics the_massive_stage_durations",
+          "expected": 1
         }
       ]
     },
     "fit": {
-      "desc": "G-FIT, every life fits the world (contract §5.2, as §0.5 [M0-T99a] words it; M0-T99b; ⏱, R12): crates/sr-engine/tests/gpu/fit.rs — `bash tests/gpu.sh fit physics`, three cases (expected 3, one life each: Sun-like, Massive, Giant), the preset at calibration's mass (`Scene::preset_mass`, the calibration refused when stale, G-CAL; its physics_hash printed) run through `run_scene_captured` to `--until ending` on the physics adapter with a checkpoint every 100 steps (the Sun-like every 1,000; a checkpoint moves nothing the life computes, M0-D77), each checkpoint's dump read: φ the §1.4.2 kernel's solve over Σ by the CPU reference with the sinks' softened pull, ε_th the equation of state's own from the dump's energy, momentum and mass fractions (exact — lives.md bracketed it), a cell bound when ½|u|² + ε_th + φ < 0, its distance its centre's to the nearest world edge. Each case grades its graders on hand-made values first (a bound dense clump 5.5 cells from each edge refused, the same clump hot, fast, under the floor or 16.5 cells out accepted, a sink's pull counted, a NaN Σ and a short plane refused). Pass: at every checkpoint no bound gas at Σ ≥ 1e-2 within 16 cells of an edge (§0.5 [M0-T99a]'s floor; a fainter bound halo allowed), the life ends (exit 0), at least 10 checkpoints; each life prints its closest bound gas at Σ ≥ 1e-4, 1e-3, 1e-2, 1e-1 beside M0-T99a's table. Fail: NO-GO — G-FIT is UNVERIFIED (§5.5, a tuning target): a red is a D or a question to the lead, never a looser number. The first violation cuts the life at once (the readings so far kept); `SR_FIT_NO_CUT=1` reads a red life to its end (every reading still graded; for a D). Measured on the RTX 5090, 2026-11-20 (M0-T99b): Massive GO (23,170 steps, 222 s, closest bound gas at Σ ≥ 1e-2 17.5 cells at step 13,809, t 131.2: a margin of 1.5 cells); Giant RED (cut at step 2,913, t 20.5, 15.5 cells; read on, 76 of 167 checkpoints break it, steps 2,913–12,002 = t 20.5–77.6, bound gas up to Σ 0.033 on the edge, 0.5 cells, along the world's centre column — M0-D202); the Sun-like case NOT RUN (≈ 180,000 steps, over 10 minutes: the lead's run, `timeout_s` 54,000). Plant preset-wide (§5.2 [M0-D225]: the preset dropped at the 600 × 400 world's centre (300, 200) — scene.rs `Scene::preset_mass`: 200 cells from the top edge, the Giant case cut at step 3,601 in 65 s, 14.5 cells, RTX 5090; radii × 3 was blind on 800 × 800, M0-V15 F5). Paths: its own test, `tests/gpu.sh` and the plant — not crates/** (R12).",
+      "desc": "G-FIT, every life fits the world (contract §5.2, as §0.5 [M0-T99a] words it; M0-T99b; ⏱, R12): crates/sr-engine/tests/gpu/fit.rs — `bash tests/gpu.sh fit physics`, three cases (expected 3, one life each: Sun-like, Massive, Giant), the preset at calibration's mass (`Scene::preset_mass`, the calibration refused when stale, G-CAL; its physics_hash printed) run through `run_scene_captured` to `--until ending` on the physics adapter with a checkpoint every 100 steps (the Sun-like every 1,000; a checkpoint moves nothing the life computes, M0-D77), each checkpoint's dump read: φ the §1.4.2 kernel's solve over Σ by the CPU reference with the sinks' softened pull, ε_th the equation of state's own from the dump's energy, momentum and mass fractions (exact — lives.md bracketed it), a cell bound when ½|u|² + ε_th + φ < 0, its distance its centre's to the nearest world edge. Each case grades its graders on hand-made values first (a bound dense clump 5.5 cells from each edge refused, the same clump hot, fast, under the floor or 16.5 cells out accepted, a sink's pull counted, a NaN Σ and a short plane refused). Pass: at every checkpoint no bound gas at Σ ≥ 1e-2 within 16 cells of an edge (§0.5 [M0-T99a]'s floor; a fainter bound halo allowed), the life ends (exit 0), at least 10 checkpoints; each life prints its closest bound gas at Σ ≥ 1e-4, 1e-3, 1e-2, 1e-1 beside M0-T99a's table. Fail: NO-GO — G-FIT is UNVERIFIED (§5.5, a tuning target): a red is a D or a question to the lead, never a looser number. The first violation cuts the life at once (the readings so far kept); `SR_FIT_NO_CUT=1` reads a red life to its end (every reading still graded; for a D). Measured on the RTX 5090, 2026-11-20 (M0-T99b): Massive GO (23,170 steps, 222 s, closest bound gas at Σ ≥ 1e-2 17.5 cells at step 13,809, t 131.2: a margin of 1.5 cells); Giant RED (cut at step 2,913, t 20.5, 15.5 cells; read on, 76 of 167 checkpoints break it, steps 2,913–12,002 = t 20.5–77.6, bound gas up to Σ 0.033 on the edge, 0.5 cells, along the world's centre column — M0-D202); the Sun-like case NOT RUN (≈ 180,000 steps, over 10 minutes: the lead's run, `timeout_s` 54,000). Plant preset-wide (§5.2 [M0-D225]: the preset dropped at the 600 × 400 world's centre (300, 200) — scene.rs `Scene::preset_mass`: 200 cells from the top edge, the Giant case cut at step 3,601 in 65 s, 14.5 cells, RTX 5090; radii × 3 was blind on 800 × 800, M0-V15 F5). Paths: its own test, `tests/gpu.sh` and the plant — not crates/** (R12). [M1-TR1b] The plant's arm runs its own `cmd`: the Giant's life alone (`… fit physics the_giant_life`).",
       "cmd": "bash tests/gpu.sh fit physics",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 3,
       "timeout_s": 54000,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-engine/tests/gpu/fit.rs",
         "tests/gpu.sh",
@@ -1065,7 +1146,9 @@
       "plants": [
         {
           "id": "preset-wide",
-          "patch": "tests/plants/preset-wide.patch"
+          "patch": "tests/plants/preset-wide.patch",
+          "cmd": "bash tests/gpu.sh fit physics the_giant_life",
+          "expected": 1
         }
       ]
     },
@@ -1137,7 +1220,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 1,
       "timeout_s": 54000,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-engine/tests/gpu/virial.rs",
         "tests/gpu.sh",
@@ -1157,7 +1240,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 1,
       "timeout_s": 54000,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-engine/tests/gpu/thermostat.rs",
         "tests/gpu.sh",
@@ -1171,13 +1254,13 @@
       ]
     },
     "ending": {
-      "desc": "ending (contract §1.9.5; M0-T72): sr_physics::observe::ending on synthetic anchors (no GPU) — the four bands read from the mass in Suns (below 0.08 failed star, below 8 white dwarf, below 25 supernova then neutron star, else black hole; zero and the end segments extended; NaN refused), each of the three thresholds a close call between its two fates, both edges of every band at exactly ±10 % in sandbox mass a close call and a hair outside not (the band closed), the band taken in sandbox mass and not in Suns on a squeezed ladder (1.08 × M_up is 13 % over 8 Suns yet close), the nearer threshold naming the pair where two bands meet, a remnant stage (white_dwarf, neutron_star, black_hole, failed_star) displayed for max(10 t.u., 20 τ_dyn) — stages::ending_hold, §0.5 [M0-D78] — showing the ending instead of the prediction (9.999 t.u. not, 10 t.u. yes; τ_dyn 1 needs 20), no other stage ending it, and the strings keys. Synthetic anchors only — NOT PROVEN against assets/calibration.json's real thresholds; the readout panel wiring is the drawing lots'. Plant ending-band-swap (M_up where M_BH belongs, in the unit). §0.5 [M0-D253] (the lead, «Remnant names it (Recommended)»): the panel's line (`Predictor::shown_readout`) stops predicting from the falling mass once a remnant stage or the supernova shows — a black hole, neutron star, white dwarf or failed star names its own fate while it settles (the Giant's 33.6 → 16.3 Suns under «Black hole» no longer reads «supernova, then a neutron star», the Massive's 4.02 Suns under «Neutron star» no longer «white dwarf») and its ending after the hold; the supernova stage names the ending the mass at core collapse pointed to, frozen, a close call to a white dwarf or failed star read as the supernova; a star past the protostar never reads a failed star (the Sun-like's 0.132 Suns under «iron core»); the engine's `readout` unchanged. Plant ending-remnant-names-mass (a remnant stage reads the mass again).",
+      "desc": "ending (contract §1.9.5; M0-T72): sr_physics::observe::ending on synthetic anchors (no GPU) — the four bands read from the mass in Suns (below 0.08 failed star, below 8 white dwarf, below 25 supernova then neutron star, else black hole; zero and the end segments extended; NaN refused), each of the three thresholds a close call between its two fates, both edges of every band at exactly ±10 % in sandbox mass a close call and a hair outside not (the band closed), the band taken in sandbox mass and not in Suns on a squeezed ladder (1.08 × M_up is 13 % over 8 Suns yet close), the nearer threshold naming the pair where two bands meet, a remnant stage (white_dwarf, neutron_star, black_hole, failed_star) displayed for max(10 t.u., 20 τ_dyn) — stages::ending_hold, §0.5 [M0-D78] — showing the ending instead of the prediction (9.999 t.u. not, 10 t.u. yes; τ_dyn 1 needs 20), no other stage ending it, and the strings keys. Synthetic anchors only — NOT PROVEN against assets/calibration.json's real thresholds; the readout panel wiring is the drawing lots'. Plant ending-band-swap (M_up where M_BH belongs, in the unit). §0.5 [M0-D253] (the lead, «Remnant names it (Recommended)»): the panel's line (`Predictor::shown_readout`) stops predicting from the falling mass once a remnant stage or the supernova shows — a black hole, neutron star, white dwarf or failed star names its own fate while it settles (the Giant's 33.6 → 16.3 Suns under «Black hole» no longer reads «supernova, then a neutron star», the Massive's 4.02 Suns under «Neutron star» no longer «white dwarf») and its ending after the hold; the supernova stage names the ending the mass at core collapse pointed to, frozen, a close call to a white dwarf or failed star read as the supernova; a star past the protostar never reads a failed star (the Sun-like's 0.132 Suns under «iron core»); the engine's `readout` unchanged. Plant ending-remnant-names-mass (a remnant stage reads the mass again). M1-D23 (m1_contrat.md \u00a71.7, G-FATE, the lead: \u00abName the explosion alone\u00bb): an iron core from \u221a(M_Ch \u00b7 M_up) up names the supernova alone, in M_up's close call or under it, a lighter one its white dwarf, core collapse the supernova's ending like the supernova stage; the stages before keep the close call. Plants ending-iron-close-call (the iron core reads both fates again) and ending-collapse-names-mass (core collapse reads the mass again).",
       "cmd": "bash tests/cpu.sh sr-physics observe::ending",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
-      "expected": 15,
+      "expected": 16,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-physics/**",
         "assets/physics.json",
@@ -1188,7 +1271,9 @@
         "tests/cargo.sh",
         "tests/cpu.sh",
         "tests/plants/ending-band-swap.patch",
-        "tests/plants/ending-remnant-names-mass.patch"
+        "tests/plants/ending-remnant-names-mass.patch",
+        "tests/plants/ending-iron-close-call.patch",
+        "tests/plants/ending-collapse-names-mass.patch"
       ],
       "plants": [
         {
@@ -1198,6 +1283,14 @@
         {
           "id": "ending-remnant-names-mass",
           "patch": "tests/plants/ending-remnant-names-mass.patch"
+        },
+        {
+          "id": "ending-iron-close-call",
+          "patch": "tests/plants/ending-iron-close-call.patch"
+        },
+        {
+          "id": "ending-collapse-names-mass",
+          "patch": "tests/plants/ending-collapse-names-mass.patch"
         }
       ]
     },
@@ -1208,7 +1301,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 20,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-physics/**",
         "assets/physics.json",
@@ -1239,7 +1332,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 5,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -1270,7 +1363,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 28,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -1348,7 +1441,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 6,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -1377,7 +1470,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 10,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-physics/src/reference/**",
         "crates/sr-physics/src/lib.rs",
@@ -1404,7 +1497,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 8,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-physics/src/reference/**",
         "crates/sr-physics/src/lib.rs",
@@ -1431,7 +1524,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 6,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-physics/src/reference/**",
         "crates/sr-physics/src/lib.rs",
@@ -1473,7 +1566,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 7,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-physics/src/reference/**",
         "crates/sr-physics/src/eos.rs",
@@ -1504,7 +1597,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 21,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -1554,7 +1647,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 7,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -1583,7 +1676,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 6,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -1612,7 +1705,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 6,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -1640,13 +1733,13 @@
       ]
     },
     "sun_burn": {
-      "desc": "The Sun-like preset's main sequence on the shipped constants (contract §0.5 [M0-D50], §2.5.1, §2.7, §2.10, R8, R12; M0-D50, the lead's ruling at M0-V18): `headless --scene preset:sun` (600 × 400, leave) on the physics adapter, 3,000 steps straight (the collapse, the bounce near step 300 and its flash, the settling), then 2,000 more resumed from its end dump with a dump every 1,000; read in f64 from the window's three dumps (the EOS twin, the twin's gravity) and the second run's ledger, never from the stage label: the centre's X_H (the densest cell) falls ≥ 0.002 over the window and ≥ 0.001 in each 1,000 steps and stays ≥ 0.5; the bound gas (Σ ≥ σ_vac, ½|u|² + ε_th + φ < 0) holds ≥ 95 % of the preset's mass at each dump, no sink; 0.5 L ≤ L_nuc ≤ 2 L over the window (§0.5 [M0-D53]'s band) and every gas cell under 0.5 T_He (He_burn's and C_alpha's threshold) at each dump, so L_nuc is L_H; plus the readings' own arithmetic on hand-made planes (NOT PROVEN on a star). ≈ 2.5 min on the RTX 4080 Laptop. Paths: its own test and plants and the three registries whose balance it grades — not crates/** (its cost; the complete loop covers code changes), declared by M0-D50. stall-constants puts physics.json's ladder, T_ν and a_r back to M0-TC's (the stall of M0-V8); burn-runaway sets a_h_burn to 1e-3 (the runaway measured at M0-D50)",
+      "desc": "The Sun-like preset's main sequence on the shipped constants (contract §0.5 [M0-D50], §2.5.1, §2.7, §2.10, R8, R12; M0-D50, the lead's ruling at M0-V18): `headless --scene preset:sun` (600 × 400, leave) on the physics adapter, 3,000 steps straight (the collapse, the bounce near step 300 and its flash, the settling), then 2,000 more resumed from its end dump with a dump every 1,000; read in f64 from the window's three dumps (the EOS twin, the twin's gravity) and the second run's ledger, never from the stage label: the centre's X_H (the densest cell) falls ≥ 0.002 over the window and ≥ 0.001 in each 1,000 steps and stays ≥ 0.5; the bound gas (Σ ≥ σ_vac, ½|u|² + ε_th + φ < 0) holds ≥ 95 % of the preset's mass at each dump, no sink; 0.5 L ≤ L_nuc ≤ 2 L over the window (§0.5 [M0-D53]'s band) and every gas cell under 0.5 T_He (He_burn's and C_alpha's threshold) at each dump, so L_nuc is L_H; plus the readings' own arithmetic on hand-made planes (NOT PROVEN on a star). ≈ 2.5 min on the RTX 4080 Laptop. Paths: its own test and plants and the three registries whose balance it grades — not crates/** (its cost; the complete loop covers code changes), declared by M0-D50. stall-constants puts physics.json's ladder, T_ν and a_r back to M0-TC's (the stall of M0-V8); burn-runaway sets a_h_burn to 5e-3, ten times the shipped rate (M1-D30: the flash after the bounce throws off 18 % of the star by step 3,000); twice the rate, 1e-3, M0-D50's runaway, is a steady burn on today's tree and passes all 4 (M1-D29)",
       "cmd": "bash tests/gpu.sh sunburn physics",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 4,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 2,
       "paths": [
         "crates/sr-engine/tests/gpu/sunburn.rs",
         "assets/physics.json",
@@ -1674,7 +1767,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 6,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -1703,7 +1796,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 3,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -1718,12 +1811,17 @@
         ".cargo/**",
         "tests/cargo.sh",
         "tests/gpu.sh",
-        "tests/plants/cfl-gpu.patch"
+        "tests/plants/cfl-gpu.patch",
+        "tests/plants/share-floor-off.patch"
       ],
       "plants": [
         {
           "id": "cfl-gpu",
           "patch": "tests/plants/cfl-gpu.patch"
+        },
+        {
+          "id": "share-floor-off",
+          "patch": "tests/plants/share-floor-off.patch"
         }
       ]
     },
@@ -1734,7 +1832,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 14,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -1764,7 +1862,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 8,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -1798,7 +1896,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 8,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -1827,7 +1925,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 16,
       "timeout_s": 1800,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -1892,13 +1990,13 @@
       ]
     },
     "heat_multigrid": {
-      "desc": "P5's multigrid preconditioner (contract §0.5 [M0-D82], R8, R13; M0-D82, reports/heat_multigrid.md): shaders/heat.wgsl's last section — the levels of a pass's system by Galerkin 2 × 2 aggregation (mg_level0, mg_coarsen), a symmetric V(1,1) (mg_smooth: a 16 × 16 tile and its halo in workgroup memory, 4 red-black sweep pairs, red first down and black first up; mg_restrict; mg_coarse, one workgroup for every level of ≤ 256 cells, the coarsest by 50 symmetric pairs) behind Step::set_heat_precond (tests only, Jacobi by default; in the round machine since M0-D83 — heat_stiff (d) and the heat scopes' ::multigrid cases). On G-STIFF's scenes (heat_hot, heat_rim: 64 × 64, 5 levels, mg_coarse from level 2), the first Newton pass's system built on the physics adapter and M⁻¹ applied there in f32: (a) symmetric, |⟨Mx, y⟩ − ⟨x, My⟩| ≤ 1e-7 ‖Mx‖ ‖y‖ over the 28 pairs of 8 random vectors (normwise, the lead at M0-D82; 4.8e-9 and 4.2e-9 on the RTX 4090, ≥ 4.4e-6 with the up sweeps red first), and positive, ⟨Mx, x⟩ > 0; (b) the pass's CG run in f64 from its start to §0.5 [M0-TJ4] (4)'s two measures with M⁻¹ converges in ≤ 2 × the f64 model's rounds (heat_hot 15 ≤ 28, heat_rim 15 ≤ 34; Jacobi 112 and 131). vcycle-no-coarse drops the coarse correction going up",
+      "desc": "P5's multigrid preconditioner (contract §0.5 [M0-D82], R8, R13; M0-D82, reports/heat_multigrid.md): shaders/heat.wgsl's last section — the levels of a pass's system by Galerkin 2 × 2 aggregation (mg_level0, mg_coarsen), a symmetric V(1,1) (mg_smooth: a 16 × 16 tile and its halo in workgroup memory, 4 red-black sweep pairs, red first down and black first up; mg_restrict; mg_coarse, one workgroup for every level of ≤ 256 cells, the coarsest by 50 symmetric pairs) behind Step::set_heat_precond (tests only, Jacobi by default; in the round machine since M0-D83 — heat_stiff (d) and the heat scopes' ::multigrid cases). On G-STIFF's scenes (heat_hot, heat_rim: 64 × 64, 5 levels, mg_coarse from level 2), the first Newton pass's system built on the physics adapter and M⁻¹ applied there in f32: (a) symmetric, |⟨Mx, y⟩ − ⟨x, My⟩| ≤ 1e-7 ‖Mx‖ ‖y‖ over the 28 pairs of 8 random vectors (normwise, the lead at M0-D82; 4.8e-9 and 4.2e-9 on the RTX 4090, ≥ 4.4e-6 with the up sweeps red first), and positive, ⟨Mx, x⟩ > 0; (b) the pass's CG run in f64 from its start to §0.5 [M0-TJ4] (4)'s two measures with M⁻¹ converges in ≤ 2 × the f64 model's rounds (heat_hot 15 ≤ 28, heat_rim 15 ≤ 34; Jacobi 112 and 131). (c) M1-D9: the web's recording (set_direct_levels: the levels and the V-cycles as direct dispatches, each entry reading its own word of its slot's args buffer) is the desktop's bit for bit over four steps on both scenes, every slot in one submission and 8 slots a submission. vcycle-direct-word has every entry read mg_level0's word, so no V-cycle runs on the web's recording. vcycle-no-coarse drops the coarse correction going up",
       "cmd": "bash tests/gpu.sh heat::multigrid physics",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
-      "expected": 4,
+      "expected": 5,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -1912,12 +2010,17 @@
         "tests/gpu.sh",
         "scenes/heat_hot.json",
         "scenes/heat_rim.json",
-        "tests/plants/vcycle-no-coarse.patch"
+        "tests/plants/vcycle-no-coarse.patch",
+        "tests/plants/vcycle-direct-word.patch"
       ],
       "plants": [
         {
           "id": "vcycle-no-coarse",
           "patch": "tests/plants/vcycle-no-coarse.patch"
+        },
+        {
+          "id": "vcycle-direct-word",
+          "patch": "tests/plants/vcycle-direct-word.patch"
         }
       ]
     },
@@ -1928,7 +2031,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 14,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -1966,7 +2069,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 13,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -2006,7 +2109,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 7,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-physics/**",
         "crates/sr-engine/**",
@@ -2047,7 +2150,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 8,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-engine/**",
         "crates/sr-physics/**",
@@ -2073,7 +2176,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 27,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-physics/src/time.rs",
         "crates/sr-physics/src/lib.rs",
@@ -2113,7 +2216,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 3,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-app/src/strings.rs",
         "crates/sr-app/tests/strings.rs",
@@ -2142,7 +2245,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 23,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-app/src/format.rs",
         "crates/sr-app/src/strings.rs",
@@ -2190,7 +2293,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 12,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-engine/src/render.rs",
         "crates/sr-engine/src/lib.rs",
@@ -2217,7 +2320,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 10,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-engine/**",
         "tests/gpu.sh",
@@ -2274,7 +2377,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 4,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-engine/**",
         "tests/gpu.sh",
@@ -2299,7 +2402,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 12,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-engine/**",
         "crates/sr-physics/**",
@@ -2332,7 +2435,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 8,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-engine/**",
         "crates/sr-physics/**",
@@ -2368,7 +2471,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 8,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-engine/**",
         "crates/sr-physics/**",
@@ -2516,7 +2619,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 8,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-engine/**",
         "crates/sr-physics/**",
@@ -2545,7 +2648,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 14,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-engine/**",
         "crates/sr-physics/**",
@@ -2702,17 +2805,18 @@
       ]
     },
     "web": {
-      "desc": "G-WEB (contract §3.5, §6.2.1, §6.2.4, §5.4, §6.2.3): case build - trunk build --release writes web/dist with index.html, the .wasm and the wasm-bindgen glue; index.html keeps the canvas, the web.* texts and the inline WebGPU check ahead of the wasm, trunk's auto-loader stripped (M0-T7); cases ready and no-webgpu - web/smoke.mjs drives the box's installed Chrome (playwright-core, headless, §6.2.3's flags) against the `web` service launch.py starts over web/dist (M0-T15): `/` reaches srState \"ready\" within 30 s and srAdapter is logged; `/?no-webgpu=1` shows srState \"no-webgpu\" and the three web.no_webgpu_* texts exactly; case preset (M0-T94, M0-D144) - `/?preset=sun&steps=200` reaches \"ready\" and the 100 x 100 px at the world's centre (srWorld, the app's report) hold opaque pixels more than 2 levels off bg.space on a channel (egui-wgpu's dither moves an empty world by 1), while the world's two corners read bg.space within 1 - read from the canvas's own toDataURL, a Chrome screenshot reading none of the WebGPU canvas (the URL parameters of §3.5, crates/sr-app/src/web.rs); case calibration (M0-D207) - `/?calibration=stale` (§3.5's test hook) reaches srState \"error\" with srError exactly error.calibration (never error.no_adapter) and the engine's SR-ERROR calibration line in srErrorDetail (§4.8); all read Chrome's command line from chrome://version and refuse a run with --no-sandbox (chromiumSandbox on, M0-D17). Each case builds first when web/dist is not fresh against its inputs",
+      "desc": "G-WEB (contract §3.5, §6.2.1, §6.2.4, §5.4, §6.2.3): case build - trunk build --release writes web/dist with index.html, the .wasm and the wasm-bindgen glue; index.html keeps the canvas, the web.* texts and the inline WebGPU check ahead of the wasm, trunk's auto-loader stripped (M0-T7); cases ready and no-webgpu - web/smoke.mjs drives the box's installed Chrome (playwright-core, headless, §6.2.3's flags) against the `web` service launch.py starts over web/dist (M0-T15): `/` reaches srState \"ready\" within 30 s and srAdapter is logged; `/?no-webgpu=1` shows srState \"no-webgpu\" and the three web.no_webgpu_* texts exactly; case preset (M0-T94, M0-D144) - `/?preset=sun&steps=200` reaches \"ready\" and the 100 x 100 px at the world's centre (srWorld, the app's report) hold opaque pixels more than 2 levels off bg.space on a channel (egui-wgpu's dither moves an empty world by 1), while the world's two corners read bg.space within 1 - read from the canvas's own toDataURL, a Chrome screenshot reading none of the WebGPU canvas (the URL parameters of §3.5, crates/sr-app/src/web.rs); case calibration (M0-D207) - `/?calibration=stale` (§3.5's test hook) reaches srState \"error\" with srError exactly error.calibration (never error.no_adapter) and the engine's SR-ERROR calibration line in srErrorDetail (§4.8); case life-start (m1_contrat.md §3.1, §3.2, G-LIFE; M1-T5a) - `/?preset=sun&rung=0&slowdown=off` reaches srStage \"main_sequence\" within 120 s with srStep rising, and `/?slowdown=on` is an error naming the parameter; since M1-T9 (G-HOME, m1_contrat.md §4.3) the way back rides in preset and no-webgpu, their pages served under /sandbox-reactions/v1/: over the star the button asks, Cancel keeps it, «Leave» lands on `/`, an empty world lands there with no dialog, and so does the no-WebGPU page's link; all read Chrome's command line from chrome://version and refuse a run with --no-sandbox (chromiumSandbox on, M0-D17). Each case builds first when web/dist is not fresh against its inputs",
       "cases": [
         "build",
         "ready",
         "no-webgpu",
         "preset",
         "ready-held",
-        "calibration"
+        "calibration",
+        "life-start"
       ],
       "case_cmd": "bash tests/web/check.sh {case}",
-      "expected": 6,
+      "expected": 7,
       "timeout_s": 900,
       "paths": [
         "web/**",
@@ -2775,6 +2879,14 @@
         {
           "id": "web-calibration-as-adapter",
           "patch": "tests/plants/web-calibration-as-adapter.patch"
+        },
+        {
+          "id": "web-stage-unreported",
+          "patch": "tests/plants/web-stage-unreported.patch"
+        },
+        {
+          "id": "web-home-relative",
+          "patch": "tests/plants/web-home-relative.patch"
         }
       ]
     },
@@ -2921,6 +3033,10 @@
         {
           "id": "calibration-in-step",
           "patch": "{python} -S -c \"import pathlib;p=pathlib.Path('crates/sr-engine/src/step/sinks.rs');p.write_text(p.read_text(encoding='utf-8')+chr(10)+'use crate::calibration::Calibration;'+chr(10),encoding='utf-8')\""
+        },
+        {
+          "id": "calibration-key-in-step",
+          "patch": "{python} -S -c \"import pathlib;p=pathlib.Path('crates/sr-engine/src/step/sinks.rs');p.write_text(p.read_text(encoding='utf-8')+chr(10)+'// m_up_sb'+chr(10),encoding='utf-8')\""
         }
       ]
     },
@@ -2931,7 +3047,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 14,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-engine/**",
         "crates/sr-physics/**",
@@ -2974,7 +3090,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 9,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-engine/**",
         "crates/sr-physics/**",
@@ -3007,7 +3123,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 8,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-engine/**",
         "crates/sr-physics/**",
@@ -3045,7 +3161,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 33,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 2,
       "paths": [
         "crates/sr-engine/**",
         "crates/sr-physics/**",
@@ -3180,13 +3296,13 @@
       ]
     },
     "calibrate_bisect": {
-      "desc": "`calibrate` items 3–4, the bisection driver and the items' sides (contract §2.11 items 3–4, §3.3, §6.4; M0-T68; M0-D60; M0-D72), no GPU and no life run but the last case — every other run a stub: `calibrate::bisect` on a stubbed outcome closes on a known threshold from five masses inside a 100–20,000 bracket within BISECT_TOLERANCE (2 %: bracket width ≤ 2 %, value within 1 %, the threshold inside the final bracket, BISECT_TOLERANCE itself 0.02), asks the bracket's low then high end first, stays inside the bracket and spends exactly 2 + ⌈log₂(ln(200)/ln 1.02)⌉ runs (a bracket already within 2 % spends 2); a bracket whose ends agree (both Heavy, both Light) or run the wrong way round is refused after two runs naming `--bracket`, a bad bracket or tolerance is exit 4 with no run; a failing run stops the bisection with its own error (exit 6) and no run after it; each item's side of a life (`side_ign`: ignition over, failed_star under · `side_up`: core collapse over, white_dwarf under · `side_bh`: black_hole over, neutron_star under, anything else refused); `measure` over a stub physics finds m_ign, m_up and m_bh within 1 % and logs one `SR-CALIBRATE run` line per run with mass, side, ending, steps and wall time, an unplaced run logged with side=none and refused; `--bracket` outside one bisected item, an inverted or malformed bracket, `--max-steps 0`, a bad name in a `--only` list and a not-yet-built item are exit 4 before any GPU is touched. Plant bisect-tolerance: BISECT_TOLERANCE 0.02 → 0.2 (the driver stops at 20 %). M0-D60, two short real lives on the test adapter (the nominal cloud and 1.02 × it, ignition ends each; m_ign's bracket refused after two runs): each run line closes on `record=<dir>` under build/calibrate_runs/, where summary.json (with its ignition event) and events.jsonl stay and no dumps/ does, the two folders differ, `SR-CALIBRATE progress item= mass= step= sim_time= stage=` lines come every 50 steps before the first run line, and a third life cut at --max-steps 64 is exit 6 whose error names its kept record. Plant calibrate-record-removed: the run's whole folder removed after it is read. M0-D72, `--resume DIR` on the same short lives: resumed whole, both run lines say `replayed`, equal the unbroken ones, no progress line and the same exit 6; cut during the second life (its record gone, or half-written) the first is replayed and only the second run, in the same folder; a record of another mass (at run 1 or run 2), another adapter or another item, and a folder that is not one, are exit 4 before any life runs; items 1–2 ignore the flag. M0-D74, the failed life's `progress.json` (a finished life's goes): its item, stage and step are the terminal's last `SR-CALIBRATE progress` line's, its `heat_unconverged` count that line's, the trail of stages ends on the stage now, `started` is UTC and no `.tmp` is left, and the life's `SR-WARN heat unconverged` lines are counted into the line, never printed. Plant calibrate-resume-any-mass: a record replayed whatever its mass. And `headless::capturing(true, …)`: a life's `SR-WARN heat unconverged` lines are counted into `unconverged_steps()` and neither printed nor kept while every other line is, a run that does not count says them all. Plants calibrate-progress-wrong-stage: progress.json written with a stage the terminal did not say; calibrate-heat-warnings-printed: the lines counted and printed too. M0-D75: m_up_sb's lives stop once their side is known — `Threshold::until` is `CollapseOrEnding` for m_up_sb, `IgnitionOrEnding` for m_ign_sb and `Ending` for m_bh_sb, the condition reads `collapse|ending` and `--until` does not parse it, and `Watch::holds` is true on a `core_collapse` event and false on `ignition`, `supernova` and `sink_formed` — and, since §0.5 [M0-D95], on an `ending` event alone (the life's ending is the heaviest object's; a watch that saw no frame has none); the records `--resume` reads back side as they should whichever condition stopped them (a record of the binary before M0-D75, run to its ending, heavy; one cut at the core collapse with no `ending` event heavy; one showing a neutron star or a black hole without the event heavy; a white dwarf's ending light; a collapse-less, ending-less record refused); `--progress-every N` gives a life a progress line each frame of 16 steps at N = 16 (the default 10,000 shows none in a short life), progress.json carries `progress_every`, items 1–2 ignore it, and 0, a negative, a fraction, a word or no value is exit 4 before any GPU; one real life seeded with a black hole (the observe scope's sink cloud) stops under `CollapseOrEnding` the frame it shows `black_hole` — `until.met`, no `ending` — where `Ending` runs on to the ending. Plants calibrate-up-until-ending: m_up_sb's until left `Ending`; calibrate-progress-every-ignored: `--progress-every` parsed and not passed to the lives. M0-D77, `--checkpoint-every M` (the save interval, apart from `--progress-every N`) and `--resume` continuing a cut life, two real short lives (the nominal cloud and 1.02 × it): the unbroken invocation leaves no checkpoint; the same cut at `--max-steps 130` with progress every 16 and a checkpoint every 48 keeps one whole pair `checkpoint/s_97.bin` + `.observers.json` (saves at the first frame boundary past each multiple: 49, 97), progress lines at 17, 33 … 129 and a progress.json with `checkpoint_step` 97; `--resume` continues the first life from it — `SR-CALIBRATE continue … from step 97`, the run line says `continued from step 97`, no progress line at or before it, the run lines equal the unbroken ones' and the life's summary.json but for `wall_s` and its events.jsonl byte for byte the unbroken life's, no checkpoint or progress.json left — and runs the second fresh; a continued life cut again says `continued_from_step` 97 and its new `checkpoint_step` and carries the cut run's stage trail; a checkpoint of another mass, of another physics_hash or adapter, a snapshot of another step beside its dump, a torn dump and a dump with no snapshot are not used (`SR-WARN checkpoint not used (…)`, the life runs from step 0), a torn newer pair leaves the older whole one; `--checkpoint-every` 0, a negative, a fraction, a word or no value is exit 4 before any GPU; and a continued life whose restored state already met its `until` (the nominal cloud's ignition) ends at once, `until.met`, at the step it began. Plants calibrate-checkpoint-without-observers: the checkpoint loaded without `--continue` (the observers start over); calibrate-checkpoint-on-the-tick: the checkpoint written on the progress tick (the two flags tied); calibrate-checkpoint-step-unchecked: the pair's step check removed (a snapshot of another step used); continue-until-unchecked: a continued life's restored `until` not read. M0-D80, a life's frames under a progress hook: the trigger reads the state alone (`one_step_next`: a step at P5's ceiling in the frame just run, or the heaviest object's raw stage core_collapse; never wall time); a 16 × 16 iron block at Σ 400 (gravity on, nothing moving, 64 × 64) runs one step a frame from step 2 through its core collapse, one tick a step, the stretch's last tick the collapse over (22 one-step frames, steps 2–23, since M0-D87's closed-form N_Fe; ~60 before), then frames of 16 ticking only on the 64-step grid, the collapse steps 0.6–3 s each before M0-D87, ~all in P6; timeout_s 2,700 since M0-D80 (the red-arm's arms share one build target and queue on it, the wait inside each arm's timeout: 7 of 12 arms timed out at 900 s on laserax-ai, 2026-10-22); the same life cut at 30 with a checkpoint every 20 (its ticks and events through 30 the unbroken life's, one_step true in the snapshot) and continued from s_20, the unbroken life's ticks after 20, summary.json but wall_s and events.jsonl; and the m_ign life's progress lines end ` | raw=`, each followed by six rows (frame, star, core, centre, light, world; four named numbers, ≤ 80 columns), progress.json the same keys; calibrate::paint keeps the text once its colour codes are stripped and colours the hard physics. Plant calibrate-one-step-never: one_step_next always false (one-step frames never engage). M0-D95, a life's ending is its heaviest object's (§0.5 [M0-D95]), read back by `--resume`: m_bh_sb's heavy record whose fragment (1,700) ended neutron_star before the star (30,000) ended black_hole sides heavy, `ending=black_hole`; the same record stopped on the fragment's ending alone (the binary before M0-D95) is on no side, exit 6 — never light. [M0-D205] `--resume` replays a finished life only on the default world: a record of 600 × 400 or naming none, first or later life, is exit 4 before any life runs naming both worlds, the default's replays (records by hand, no GPU).",
+      "desc": "`calibrate` items 3–4, the bisection driver and the items' sides (contract §2.11 items 3–4, §3.3, §6.4; M0-T68; M0-D60; M0-D72), no GPU and no life run but the last case — every other run a stub: `calibrate::bisect` on a stubbed outcome closes on a known threshold from five masses inside a 100–20,000 bracket within BISECT_TOLERANCE (2 %: bracket width ≤ 2 %, value within 1 %, the threshold inside the final bracket, BISECT_TOLERANCE itself 0.02), asks the bracket's low then high end first, stays inside the bracket and spends exactly 2 + ⌈log₂(ln(200)/ln 1.02)⌉ runs (a bracket already within 2 % spends 2); a bracket whose ends agree (both Heavy, both Light) or run the wrong way round is refused after two runs naming `--bracket`, a bad bracket or tolerance is exit 4 with no run; a failing run stops the bisection with its own error (exit 6) and no run after it; each item's side of a life (`side_ign`: ignition over, failed_star under · `side_up`: core collapse over, white_dwarf under · `side_bh`: black_hole over, neutron_star under, anything else refused); `measure` over a stub physics finds m_ign, m_up and m_bh within 1 % and logs one `SR-CALIBRATE run` line per run with mass, side, ending, steps and wall time, an unplaced run logged with side=none and refused; `--bracket` outside one bisected item, an inverted or malformed bracket, `--max-steps 0`, a bad name in a `--only` list and a not-yet-built item are exit 4 before any GPU is touched. Plant bisect-tolerance: BISECT_TOLERANCE 0.02 → 0.2 (the driver stops at 20 %). M0-D60, two short real lives on the test adapter (the nominal cloud and 1.02 × it, ignition ends each; m_ign's bracket refused after two runs): each run line closes on `record=<dir>` under build/calibrate_runs/, where summary.json (with its ignition event) and events.jsonl stay and no dumps/ does, the two folders differ, `SR-CALIBRATE progress item= mass= step= sim_time= stage=` lines come every 50 steps before the first run line, and a third life cut at --max-steps 64 is exit 6 whose error names its kept record. Plant calibrate-record-removed: the run's whole folder removed after it is read. M0-D72, `--resume DIR` on the same short lives: resumed whole, both run lines say `replayed`, equal the unbroken ones, no progress line and the same exit 6; cut during the second life (its record gone, or half-written) the first is replayed and only the second run, in the same folder; a record of another mass (at run 1 or run 2), another adapter or another item, and a folder that is not one, are exit 4 before any life runs; items 1–2 ignore the flag. M0-D74, the failed life's `progress.json` (a finished life's goes): its item, stage and step are the terminal's last `SR-CALIBRATE progress` line's, its `heat_unconverged` count that line's, the trail of stages ends on the stage now, `started` is UTC and no `.tmp` is left, and the life's `SR-WARN heat unconverged` lines are counted into the line, never printed. Plant calibrate-resume-any-mass: a record replayed whatever its mass. And `headless::capturing(true, …)`: a life's `SR-WARN heat unconverged` lines are counted into `unconverged_steps()` and neither printed nor kept while every other line is, a run that does not count says them all. Plants calibrate-progress-wrong-stage: progress.json written with a stage the terminal did not say; calibrate-heat-warnings-printed: the lines counted and printed too. M0-D75: m_up_sb's lives stop once their side is known — `Threshold::until` is `CollapseOrEnding` for m_up_sb, `IgnitionOrEnding` for m_ign_sb and `Ending` for m_bh_sb, the condition reads `collapse|ending` and `--until` does not parse it, and `Watch::holds` is true on a `core_collapse` event and false on `ignition`, `supernova` and `sink_formed` — and, since §0.5 [M0-D95], on an `ending` event alone (the life's ending is the heaviest object's; a watch that saw no frame has none); the records `--resume` reads back side as they should whichever condition stopped them (a record of the binary before M0-D75, run to its ending, heavy; one cut at the core collapse with no `ending` event heavy; one showing a neutron star or a black hole without the event heavy; a white dwarf's ending light; a collapse-less, ending-less record refused); `--progress-every N` gives a life a progress line each frame of 16 steps at N = 16 (the default 10,000 shows none in a short life), progress.json carries `progress_every`, items 1–2 ignore it, and 0, a negative, a fraction, a word or no value is exit 4 before any GPU; one real life seeded with a black hole (the observe scope's sink cloud) stops under `CollapseOrEnding` the frame it shows `black_hole` — `until.met`, no `ending` — where `Ending` runs on to the ending. Plants calibrate-up-until-ending: m_up_sb's until left `Ending`; calibrate-progress-every-ignored: `--progress-every` parsed and not passed to the lives. M0-D77, `--checkpoint-every M` (the save interval, apart from `--progress-every N`) and `--resume` continuing a cut life, two real short lives (the nominal cloud and 1.02 × it): the unbroken invocation leaves no checkpoint; the same cut at `--max-steps 130` with progress every 16 and a checkpoint every 48 keeps one whole pair `checkpoint/s_97.bin` + `.observers.json` (saves at the first frame boundary past each multiple: 49, 97), progress lines at 17, 33 … 129 and a progress.json with `checkpoint_step` 97; `--resume` continues the first life from it — `SR-CALIBRATE continue … from step 97`, the run line says `continued from step 97`, no progress line at or before it, the run lines equal the unbroken ones' and the life's summary.json but for `wall_s` and its events.jsonl byte for byte the unbroken life's, no checkpoint or progress.json left — and runs the second fresh; a continued life cut again says `continued_from_step` 97 and its new `checkpoint_step` and carries the cut run's stage trail; a checkpoint of another mass, of another physics_hash or adapter, a snapshot of another step beside its dump, a torn dump and a dump with no snapshot are not used (`SR-WARN checkpoint not used (…)`, the life runs from step 0), a torn newer pair leaves the older whole one; `--checkpoint-every` 0, a negative, a fraction, a word or no value is exit 4 before any GPU; and a continued life whose restored state already met its `until` (the nominal cloud's ignition) ends at once, `until.met`, at the step it began. Plants calibrate-checkpoint-without-observers: the checkpoint loaded without `--continue` (the observers start over); calibrate-checkpoint-on-the-tick: the checkpoint written on the progress tick (the two flags tied); calibrate-checkpoint-step-unchecked: the pair's step check removed (a snapshot of another step used); continue-until-unchecked: a continued life's restored `until` not read. M0-D80, a life's frames under a progress hook: the trigger reads the state alone (`one_step_next`: a step at P5's ceiling in the frame just run, or the heaviest object's raw stage core_collapse; never wall time); a 16 × 16 iron block at Σ 400 and T 3,000 (gravity on, nothing moving, 64 × 64) runs one step a frame from step 2 through its core collapse, one tick a step, the stretch's last tick the collapse over (27 one-step frames, steps 2–28, the gate shut; hot enough to stay over the hold's band, where M0-D281's cap leaves the last step to rounding, M1-D20), then frames of 16 ticking only on the 64-step grid, the collapse steps 0.6–3 s each before M0-D87, ~all in P6; timeout_s 2,700 since M0-D80 (the red-arm's arms share one build target and queue on it, the wait inside each arm's timeout: 7 of 12 arms timed out at 900 s on laserax-ai, 2026-10-22); the same life cut at 30 with a checkpoint every 20 (its ticks and events through 30 the unbroken life's, one_step true in the snapshot) and continued from s_20, the unbroken life's ticks after 20, summary.json but wall_s and events.jsonl; and the m_ign life's progress lines end ` | raw=`, each followed by six rows (frame, star, core, centre, light, world; four named numbers, ≤ 80 columns), progress.json the same keys; calibrate::paint keeps the text once its colour codes are stripped and colours the hard physics. Plant calibrate-one-step-never: one_step_next always false (one-step frames never engage). M0-D95, a life's ending is its heaviest object's (§0.5 [M0-D95]), read back by `--resume`: m_bh_sb's heavy record whose fragment (1,700) ended neutron_star before the star (30,000) ended black_hole sides heavy, `ending=black_hole`; the same record stopped on the fragment's ending alone (the binary before M0-D95) is on no side, exit 6 — never light. [M0-D205] `--resume` replays a finished life only on the default world: a record of 600 × 400 or naming none, first or later life, is exit 4 before any life runs naming both worlds, the default's replays (records by hand, no GPU).",
       "cmd": "bash tests/gpu.sh calibrate_bisect physics",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 20,
       "timeout_s": 2700,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-engine/**",
         "crates/sr-physics/**",
@@ -3269,7 +3385,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 15,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-engine/**",
         "crates/sr-physics/**",
@@ -3312,7 +3428,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 12,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-engine/**",
         "crates/sr-physics/**",
@@ -3345,7 +3461,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 16,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-engine/**",
         "crates/sr-physics/**",
@@ -3389,7 +3505,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 7,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-engine/**",
         "crates/sr-physics/**",
@@ -3417,7 +3533,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 10,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 4,
       "paths": [
         "crates/sr-engine/**",
         "crates/sr-physics/**",
@@ -3475,13 +3591,13 @@
       ]
     },
     "ui_topbar": {
-      "desc": "the top bar's view model (contract §4.2, §4.3, §4.10, §4.12; M0-T85): crates/sr-app/src/ui/topbar.rs computed from TimeControl - Pause/Play and Step, the rung buttons (each label byte-exact, none above TOP / 1.5, Max's last), the speed readout (time.speed, time.speed_capped under the cap, time.speed_max at Max, time.paused over both), the slow-down checkbox both ways, the selected rung, each key mapped (Space, period, 1-9, 0, + or =, -) and a numbered key past the ladder never landing on Max; since M0-V12 the paused state marked for `accent` and desktop.rs's drawing of the bar keeping one width through pause, play, a rung change and the cap (the lead: «I dont like when an interaction in a bar moves the whole bar»). The bin's own unit tests, `ui::topbar::` (cpu.sh's --bin mode). The plan spells the scope `ui-topbar`; R17 makes it `ui_topbar`. Plants topbar-above-top (a rung above TOP shown), topbar-pause-width (the Pause/Play button back to its label's width), topbar-paused-unmarked (the paused readout never marked).",
+      "desc": "the top bar's view model (contract §4.2, §4.3, §4.10, §4.12; M0-T85): crates/sr-app/src/ui/topbar.rs computed from TimeControl - Pause/Play and Step, the rung buttons (each label byte-exact, none above TOP / 1.5, Max's last), the speed readout (time.speed, time.speed_capped under the cap, time.speed_max at Max, time.paused over both), the slow-down checkbox both ways, the selected rung, each key mapped (Space, period, 1-9, 0, + or =, -) and a numbered key past the ladder never landing on Max; since M0-V12 the paused state marked for `accent` and desktop.rs's drawing of the bar keeping one width through pause, play, a rung change and the cap (the lead: «I dont like when an interaction in a bar moves the whole bar»). The bin's own unit tests, `ui::topbar::` (cpu.sh's --bin mode). The plan spells the scope `ui-topbar`; R17 makes it `ui_topbar`. Since M1-T9 (G-HOME, m1_contrat.md §4.3) the web's way back: `web.all_games` on the web's bar alone, its dialog over a world that holds matter (Cancel keeps it, an empty world opens none), and the web bar whole at 1024 px in two rows. Plants topbar-above-top (a rung above TOP shown), topbar-pause-width (the Pause/Play button back to its label's width), topbar-paused-unmarked (the paused readout never marked), topbar-home-on-desktop (the button drawn in the window).",
       "cmd": "bash tests/cpu.sh sr-app --bin ui::topbar::tests",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
-      "expected": 15,
+      "expected": 18,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-app/src/ui/**",
         "crates/sr-app/src/desktop.rs",
@@ -3509,6 +3625,10 @@
         {
           "id": "topbar-paused-unmarked",
           "patch": "tests/plants/topbar-paused-unmarked.patch"
+        },
+        {
+          "id": "topbar-home-on-desktop",
+          "patch": "tests/plants/topbar-home-on-desktop.patch"
         }
       ]
     },
@@ -3519,7 +3639,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 24,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-app/src/ui/**",
         "crates/sr-app/src/strings.rs",
@@ -3574,7 +3694,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 8,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-app/src/ui/**",
         "crates/sr-app/src/desktop.rs",
@@ -3614,7 +3734,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 7,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-app/src/ui/**",
         "crates/sr-app/src/strings.rs",
@@ -3637,13 +3757,13 @@
       ]
     },
     "ui_tools": {
-      "desc": "the left panel's tools (contract §1.5, §1.12, §4.1, §4.2, §4.4, §4.10; M0-T89): crates/sr-app/src/ui/left.rs - Brush, Eraser, Heat and Cool (one selected, B E H C), the brush size slider 1-40 from 8 with [ and ] by 2 and stopping at both ends, the nine paintable elements in the registry's order with their §1.5 swatches and Hydrogen first, neutron matter never listed nor selectable, and the edit one frame of the held button queues (one per frame, with the radius and the species of that frame, each tool its own edit), the pointer mapped to a cell and the brush disk's outline following it. The bin's own unit tests, `ui::left::tools_tests` (cpu.sh's --bin mode); M0-T91 added the views' cases to it (6). The plan spells the scope `ui-tools`; R17 makes it `ui_tools`. Plant tools-lists-neutron (the element list holds every species). M0-D262 (§0.5): `Hold`, a held tool's strength per second held — a 1-s hold is 60 shares within one frame's at 30, 60, 144 and 390 fps, a 0.25-s tap the same at 60 and 390, a press's first frame one share, a stall counted at HOLD_STALL_S, a refused share owed to the next frame, a release ending the press (2 cases). Plant tools-hold-per-frame (one share per frame drawn). M0-D277 (§0.5 [M0-D277]): `Hold::stroke_from` and `Hold::landed` — each frame of a press sweeps from its last landed cell, the first frame from its own (a still disk), a refused frame's path joining the next, a release forgetting it (1 case). Plant tools-stroke-from-pointer (every frame from its own cell). M0-D293 (§0.5 [M0-D293]): `Button::of` and `Hold::stroke`, driven through a headless egui context — a press's first frame sweeps from the cell it went down on, the release frame to the cell it came up on with its own wall-clock share, a press and its release in one frame press to release, a still press as before with nothing in its release frame, the world's edge ending a press until M1-T1 (4 cases). Plants tools-stroke-head-lost (the press point dropped) and tools-stroke-tail-lost (a release after a held frame paints nothing). M0-D294: in the default window every one of the world's pixel columns and rows reads its own cell (1 case). Plant tools-cell-divide-first (the division before the product: 30 columns and 30 rows read the cell before). M1-T1 (m1_contrat.md \u00a71.1, G-EDGE): a press from the margin paints from the cell its path enters at and a stroke past the edge, held or released, up to the cell where it leaves, a zoomed view's edge the same, while a press on a side panel, a bar or Glow's colour bar still paints nothing (2 cases, and the edge case of the 4 re-cut). Plants tools-edge-in (the world's presses alone) and tools-edge-out (a frame that leaves the world paints nothing).",
+      "desc": "the left panel's tools (contract §1.5, §1.12, §4.1, §4.2, §4.4, §4.10; M0-T89): crates/sr-app/src/ui/left.rs - Brush, Eraser, Heat and Cool (one selected, B E H C), the brush size slider 1-40 from 8 with [ and ] by 2 and stopping at both ends, the nine paintable elements in the registry's order with their §1.5 swatches and Hydrogen first, neutron matter never listed nor selectable, and the edit one frame of the held button queues (one per frame, with the radius and the species of that frame, each tool its own edit), the pointer mapped to a cell and the brush disk's outline following it. The bin's own unit tests, `ui::left::tools_tests` (cpu.sh's --bin mode); M0-T91 added the views' cases to it (6). The plan spells the scope `ui-tools`; R17 makes it `ui_tools`. Plant tools-lists-neutron (the element list holds every species). M0-D262 (§0.5): `Hold`, a held tool's strength per second held — a 1-s hold is 60 shares within one frame's at 30, 60, 144 and 390 fps, a 0.25-s tap the same at 60 and 390, a press's first frame one share, a stall counted at HOLD_STALL_S, a refused share owed to the next frame, a release ending the press (2 cases). Plant tools-hold-per-frame (one share per frame drawn). M0-D277 (§0.5 [M0-D277]): `Hold::stroke_from` and `Hold::landed` — each frame of a press sweeps from its last landed cell, the first frame from its own (a still disk), a refused frame's path joining the next, a release forgetting it (1 case). Plant tools-stroke-from-pointer (every frame from its own cell). M0-D293 (§0.5 [M0-D293]): `Button::of` and `Hold::stroke`, driven through a headless egui context — a press's first frame sweeps from the cell it went down on, the release frame to the cell it came up on with its own wall-clock share, a press and its release in one frame press to release, a still press as before with nothing in its release frame, the world's edge ending a press until M1-T1 (4 cases). Plants tools-stroke-head-lost (the press point dropped) and tools-stroke-tail-lost (a release after a held frame paints nothing). M0-D294: in the default window every one of the world's pixel columns and rows reads its own cell (1 case). Plant tools-cell-divide-first (the division before the product: 30 columns and 30 rows read the cell before). M1-T1 (m1_contrat.md \u00a71.1, G-EDGE): a press from the margin paints from the cell its path enters at and a stroke past the edge, held or released, up to the cell where it leaves, a zoomed view's edge the same, while a press on a side panel, a bar or Glow's colour bar still paints nothing (2 cases, and the edge case of the 4 re-cut). Plants tools-edge-in (the world's presses alone) and tools-edge-out (a frame that leaves the world paints nothing). M1-T4 (m1_contrat.md §1.2, G-HEATCOOL): `engine_share`, what the app hands the engine — 1 s of Heat or Cool is 15.25 shares at 30, 60, 144 and 390 fps, the Brush and the Eraser uncut (in the wall-time case; that desktop.rs calls it is not graded). Plant tools-heat-full-strength (Heat and Cool uncut).",
       "cmd": "bash tests/cpu.sh sr-app --bin ui::left::tools_tests",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 28,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-app/src/ui/**",
         "crates/sr-app/src/desktop.rs",
@@ -3692,6 +3812,10 @@
         {
           "id": "tools-edge-out",
           "patch": "tests/plants/tools-edge-out.patch"
+        },
+        {
+          "id": "tools-heat-full-strength",
+          "patch": "tests/plants/tools-heat-full-strength.patch"
         }
       ]
     },
@@ -3702,7 +3826,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 7,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-app/src/ui/**",
         "crates/sr-app/src/desktop.rs",
@@ -3735,7 +3859,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 11,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-app/src/ui/**",
         "crates/sr-app/src/strings.rs",
@@ -3760,13 +3884,13 @@
       ]
     },
     "ui_star": {
-      "desc": "the right panel's star readout and the selection (contract §1.9.5, §1.9.6, §4.1, §4.2, §4.6, §4.10, §4.12; M0-T92): crates/sr-app/src/ui/right.rs - the stage label (the Supergiant rows at M >= M_up, the other rows unchanged), star.mass, star.fate or star.ending once a remnant holds (the ending replacing the fate, a close call naming both), star.age, star.rate (hidden while paused), star.surface and star.core, each line byte-exact on synthetic objects; star.none with no object and star.select_hint with several; the selection kept by the tracker's id (the heaviest by default, the object under a right click, empty space leaving it, a list that shifts under it, a new world emptying it) on synthetic block summaries through the real Tracker, stages and age clock. The bin's own unit tests, `ui::right::star_tests` (cpu.sh's --bin mode). The right click on the window and the panel drawn are `capture`'s `actions` (the select action). The plan spells the scope `ui-star`; R17 makes it `ui_star`. Plant star-rate-while-paused (the rate shown while paused). M0-D261: the paused clock's edits frame with no step through ui::banner::Frames — a drop reads its stage, mass and fate in that frame as the next step would, at age 0; frames of edits interleaved with steps leave the stage hold, the age and the powers a twin fed the steps alone has, a paint moving the mass alone; a Clear reads star.none and its edits frame keeps it, no sim time passed. Plant star-paused-edit-unread (the edits frame read by no observer). M0-D268: star.mass adds «· {share}% of its cloud», M over the most M the id has held — 100 at its peak, the share kept after a loss, a gain the new peak, a fresh id (a second object, a cloud where a gone id stood) at its own M. Plant star-share-first-mass (the share read against the id's first M). M0-D267: at Black hole, predicted or ended and through a summary's sink, no star.surface and no star.core; every other stage keeps both. Plant star-hole-surface (both lines kept for a black hole). M1-T3 (m1_contrat.md §1.4, G-STILL): a rate under 0.01 milliseconds a second reads star.rate_still; none while paused, before the clock has two instants of the object, or with no frame in the last wall second. Plant star-rate-still-as-zero (M0's zero rate drawn instead). M1-T2 (m1_contrat.md §1.3, G-SURFACE): through ui::banner::Frames a burning star with a halo and a second object reads the same star.surface in the frame a step is held at, the one that only ends it and frames of three and four steps beside them; no light over an ended step reads star.surface_dark, a dim remnant its number down to 10 K, a black hole neither. Plants star-held-step-dark (the light over the frame's own sim time) and star-dark-as-ten-kelvin (the 10-K floor for no light)",
+      "desc": "the right panel's star readout and the selection (contract §1.9.5, §1.9.6, §4.1, §4.2, §4.6, §4.10, §4.12; M0-T92): crates/sr-app/src/ui/right.rs - the stage label (the Supergiant rows at M >= M_up, the other rows unchanged), star.mass, star.fate or star.ending once a remnant holds (the ending replacing the fate, a close call naming both), star.age, star.rate (hidden while paused), star.surface and star.core, each line byte-exact on synthetic objects; star.none with no object and star.select_hint with several; the selection kept by the tracker's id (the heaviest by default, the object under a right click, empty space leaving it, a list that shifts under it, a new world emptying it) on synthetic block summaries through the real Tracker, stages and age clock. The bin's own unit tests, `ui::right::star_tests` (cpu.sh's --bin mode). The right click on the window and the panel drawn are `capture`'s `actions` (the select action). The plan spells the scope `ui-star`; R17 makes it `ui_star`. Plant star-rate-while-paused (the rate shown while paused). M0-D261: the paused clock's edits frame with no step through ui::banner::Frames — a drop reads its stage, mass and fate in that frame as the next step would, at age 0; frames of edits interleaved with steps leave the stage hold, the age and the powers a twin fed the steps alone has, a paint moving the mass alone; a Clear reads star.none and its edits frame keeps it, no sim time passed. Plant star-paused-edit-unread (the edits frame read by no observer). M0-D268: star.mass adds «· {share}% of its cloud», M over the most M the id has held — 100 at its peak, the share kept after a loss, a gain the new peak, a fresh id (a second object, a cloud where a gone id stood) at its own M. Plant star-share-first-mass (the share read against the id's first M). M0-D267: at Black hole, predicted or ended and through a summary's sink, no star.surface and no star.core; every other stage keeps both. Plant star-hole-surface (both lines kept for a black hole). M1-T3 (m1_contrat.md §1.4, G-STILL): a rate under 0.01 milliseconds a second reads star.rate_still; none while paused, before the clock has two instants of the object, or with no frame in the last wall second. Plant star-rate-still-as-zero (M0's zero rate drawn instead). M1-T2 (m1_contrat.md §1.3, G-SURFACE): through ui::banner::Frames a burning star with a halo and a second object reads the same star.surface in the frame a step is held at, the one that only ends it and frames of three and four steps beside them; no light over an ended step reads star.surface_dark, a dim remnant its number down to 10 K, a black hole neither. Plants star-held-step-dark (the light over the frame's own sim time) and star-dark-as-ten-kelvin (the 10-K floor for no light). M1-T8 (m1_contrat.md §1.5, G-NAME): gas shown as failed_star for under 10 t.u. of sim time reads the last of cloud, collapsing and protostar it showed, «Gas cloud» if none, its age that stage's (under 2 million years when first named); the fate and the ending as M0. Plant star-failed-at-once (the name with no wait). M1-D1 (m1_contrat.md §1.6, G-HELD): from the supernova on star.mass and its share leave out the escaping gas, so its split into an object of its own moves the mass by under 5 %; before a blast all of it counts; that gas, an object 3/4 or more unbound, brings no star.select_hint and can still be selected; two stars that drift apart are two at their whole masses, one of them half unbound. Plants star-escaping-counted (M read whole after the blast) and star-hint-for-escaping (every object counted). M1-D22 (m1_contrat.md §1.5, G-NAME): a stroke whose first results read protostar (a frame with no light) or failed_star by chance and that then spreads reads «Gas cloud», its age a cloud's, until it has been still for 10 t.u.; a protostar after a collapse is named. Plants star-protostar-unfallen (a protostar named with no collapse before it) and star-spreading-named (the count of the wait goes on while the gas spreads). M1-D23 (m1_contrat.md \u00a71.7, G-FATE): on the shipped thresholds and through the observers, an iron core of 6,545, 6,324 and 5,300 sb reads \u00abFate: supernova, then a neutron star\u00bb, one of 3,736 or 2,900 its white dwarf, 6,545 before the iron core its close call. Plant star-iron-close-call (the iron core reads both fates again). M1-D25 (m1_contrat.md §1.8, G-OUTFLOW): star.surface reads the object's outflow - a second object, or more light leaving at the world's border, moves its L and not that line; more flowing in than out reads star.surface_dark; a frame that ends inside a step keeps the last outflow. Plants star-surface-from-light (the line read from L again) and star-held-push-read (P4's push read as a flux)",
       "cmd": "bash tests/cpu.sh sr-app --bin ui::right::star_tests",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
-      "expected": 22,
+      "expected": 29,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-app/src/ui/**",
         "crates/sr-app/src/format.rs",
@@ -3812,6 +3936,38 @@
         {
           "id": "star-dark-as-ten-kelvin",
           "patch": "tests/plants/star-dark-as-ten-kelvin.patch"
+        },
+        {
+          "id": "star-failed-at-once",
+          "patch": "tests/plants/star-failed-at-once.patch"
+        },
+        {
+          "id": "star-escaping-counted",
+          "patch": "tests/plants/star-escaping-counted.patch"
+        },
+        {
+          "id": "star-hint-for-escaping",
+          "patch": "tests/plants/star-hint-for-escaping.patch"
+        },
+        {
+          "id": "star-protostar-unfallen",
+          "patch": "tests/plants/star-protostar-unfallen.patch"
+        },
+        {
+          "id": "star-spreading-named",
+          "patch": "tests/plants/star-spreading-named.patch"
+        },
+        {
+          "id": "star-iron-close-call",
+          "patch": "tests/plants/star-iron-close-call.patch"
+        },
+        {
+          "id": "star-surface-from-light",
+          "patch": "tests/plants/star-surface-from-light.patch"
+        },
+        {
+          "id": "star-held-push-read",
+          "patch": "tests/plants/star-held-push-read.patch"
         }
       ]
     },
@@ -3822,7 +3978,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 29,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-app/src/ui/**",
         "crates/sr-app/src/desktop.rs",
@@ -3878,7 +4034,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 13,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-app/src/ui/**",
         "crates/sr-app/src/desktop.rs",
@@ -3918,7 +4074,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 6,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-app/src/ui/**",
         "crates/sr-app/src/desktop.rs",
@@ -3949,7 +4105,7 @@
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
       "expected": 11,
       "timeout_s": 900,
-      "arms_at_once": 1,
+      "arms_at_once": 8,
       "paths": [
         "crates/sr-app/src/ui/**",
         "crates/sr-app/src/format.rs",
@@ -3987,9 +4143,11 @@
     {
       "match": [
         "tools/pb/verify.json",
-        "tools/pb/verify.anchor.json"
+        "tools/pb/verify.anchor.json",
+        "tools/pb/proposals.md",
+        "tools/pb/proposals/*"
       ],
-      "reason": "the harness's own manifest and anchor - a wrong entry shows as a red or an uncovered scope, never graded by one"
+      "reason": "the harness's own manifest and anchor, and the proposals of its changes - a wrong entry shows as a red or an uncovered scope, never graded by one"
     },
     {
       "match": [

@@ -1029,9 +1029,11 @@ fn one_step_frames_follow_the_physics() {
 }
 
 /// M0-D80: a life under a progress hook runs one step a frame through its core collapse, a progress tick each, and goes back to
-/// frames once the collapse stops. A 16 × 16 iron block at Σ 400 (Y_e Σ 186 over Σ_N 160), gravity on and nothing moving, in a
-/// 64 × 64 world: N_Fe converts it from the first step (raw core_collapse) until the gate closes some 22 steps later (§0.5 [M0-R10]'s rate, M0-D87;
-/// ~60 on the capped sub-cycles before it). The same
+/// frames once the collapse stops. A 16 × 16 iron block at Σ 400 (Y_e Σ 186 over Σ_N 160) and T 3,000, gravity on and nothing
+/// moving, in a 64 × 64 world: N_Fe converts it from the first step (raw core_collapse) until the gate closes at step 28 (§0.5
+/// [M0-R10]'s rate, M0-D87). The block is hot enough to pay N_Fe's whole cost and stay over the hold's band (T 428 at the end):
+/// a cold one sits on the band, where [M0-D281] books only what is over it, and rounding then picks the step at which L_N, and
+/// core_collapse with it, reads 0 (T 1: step 19, and back for a frame at 35; M1-D20). The same
 /// life twice is the same; one cut at a checkpoint inside the stretch and continued is the unbroken one (summary.json but for
 /// `wall_s`, events.jsonl and the ticks after the cut; the cut run is the second life, its ticks the unbroken one's). Without a hook the frames are as before: scopes `observe_run` and `dump`
 /// run every life there through plain `headless` and grade its frame boundaries. Each collapse step cost 0.6–3 s before M0-D87 (RTX 4090, ~all in
@@ -1045,7 +1047,7 @@ fn a_life_steps_one_at_a_time_through_its_core_collapse() {
     let scene_file = dir.join("iron.json");
     let scene = serde_json::json!({"version": 1, "world": {"width": 64, "height": 64, "edge": "bounce"}, "slowdown": false,
         "switches": {"gravity": true, "hydro": false, "heat": false, "reactions": true, "neutrinos": false, "sinks": false},
-        "objects": [{"kind": "rect", "x0": 24, "y0": 24, "w": 16, "h": 16, "sigma": 400.0, "t": 1.0, "composition": {"Fe": 1.0}, "v": [0, 0]}]});
+        "objects": [{"kind": "rect", "x0": 24, "y0": 24, "w": 16, "h": 16, "sigma": 400.0, "t": 3000.0, "composition": {"Fe": 1.0}, "v": [0, 0]}]});
     std::fs::write(&scene_file, scene.to_string()).unwrap();
     let adapter = std::env::var("SR_TEST_ADAPTER").ok().filter(|a| !a.trim().is_empty());
     #[derive(Debug, PartialEq)]
@@ -1098,7 +1100,7 @@ fn a_life_steps_one_at_a_time_through_its_core_collapse() {
     // the collapse over, and frames of 16 follow, ticking only on the 64-step grid.
     let (seen, summary, events, _) = life("unbroken", 160, None, None);
     let stretch = seen.iter().take_while(|s| s.frame == 1).count();
-    // 22 measured (M0-D87, RTX 4090); the cut below at 20 must fall inside it.
+    // 27 measured, steps 2–28 (M1-D20, RTX 5090); the cut below at 20 must fall inside it.
     assert!(stretch >= 20, "a stretch of one-step frames through the collapse: {seen:?}");
     assert!(seen[..stretch].iter().enumerate().all(|(i, s)| s.step == 2 + i as u64), "one tick a step from step 2: {seen:?}");
     assert!(seen[..stretch - 1].iter().all(|s| s.raw == "core_collapse"), "{seen:?}");
