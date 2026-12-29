@@ -1,0 +1,13 @@
+==== 2026-12-28T19:47:43-05:00 landing: 1 function plant(s), each in a throwaway copy, 1 at a time - 1 land, 0 cannot · 5.68 s
+==== 2026-12-28T19:47:50-05:00 plan_lint · clean: proven by M1-V3 2026-12-28T19:27:47-05:00 (fingerprint eb4283da4d53) · 3 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-V1 2026-12-25T22:08:38-05:00
+==== 2026-12-28T19:47:44-05:00 plan_lint · plant plan-bad-status · a fresh scratch copy of the tree
+planted plan-bad-status: {python} -S -c "import pathlib;p=pathlib.Path('milestones/m1/m1_implementation_plan.md');t=p.read_text(encoding='utf-8');assert '- Status: TODO' in t;p.write_text(t.replace('- Status: TODO','- Status: WIBBLE',1),encoding='utf-8')" -> exit 0
+== 2026-12-28T19:47:49-05:00 plan_lint · task M1-V3 · box laserax-ai :: {python} tools/pb/plan.py lint --plan milestones/m1/m1_implementation_plan.md
+-- plan_lint · exit=1 · 0.22 s
+lint: checks=189 failed=2 warnings=2 · blocks=82 · flow_rows=82 · verify_fences=0 · history=0 · flow=per-task · header=223/600 · pipeline=9/60 · budgets=Rules · plan=897/4000 · ladder=8 rungs
+FAIL: M1-D36: 'WIBBLE' is off §3.3's closed set - the statuses: TODO · IN PROGRESS (<stamp> | awaiting: <question>) · DONE (<date> ...) · BLOCKED (+ what unblocks it) | BLOCKED-D<n> · DEFERRED (wake: <condition>) · N/A (<reason>) (line 732)
+FAIL: Flow row M1-D36 says 'TODO', block says None
+WARN: M1-TC1: DONE outside the current phase and 8 lines long - stub it (§2.6)
+WARN: M1-T10: DONE outside the current phase and 19 lines long - stub it (§2.6)
+=== NO-GO: 2 violation(s) ===
+

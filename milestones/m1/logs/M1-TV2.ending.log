@@ -1,0 +1,13 @@
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-CAPTURE warm warm.png 1760x940
+SR-CAPTURE-STATUS warm NVIDIA GeForce RTX 5090 · 33 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spun-s22000 spun-s22000.png 1760x940
+SR-CAPTURE-STATUS spun-s22000 NVIDIA GeForce RTX 5090 · 1 fps · 256 steps per frame · 800 × 800 cells
+SR-CAPTURE spun-s24000 spun-s24000.png 1760x940
+SR-CAPTURE-STATUS spun-s24000 NVIDIA GeForce RTX 5090 · 26 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spun-s26000 spun-s26000.png 1760x940
+SR-CAPTURE-STATUS spun-s26000 NVIDIA GeForce RTX 5090 · 51 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spun-s28000 spun-s28000.png 1760x940
+SR-CAPTURE-STATUS spun-s28000 NVIDIA GeForce RTX 5090 · 49 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 5 build/m1-tv2/ending
+rc=0

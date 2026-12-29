@@ -1,0 +1,9 @@
+--- a/crates/sr-engine/src/scene.rs
++++ b/crates/sr-engine/src/scene.rs
+@@ -261,5 +261,5 @@
+                 return Err(format!("{}: must be a number from 0 to 1, got {spin}", f.path("spin")));
+             }
+-            Object::Preset { preset: name.to_string(), x: f.required("x")?, y: f.required("y")?, mass: UNIT_MASS, spin }
++            Object::Preset { preset: name.to_string(), x: f.required("x")?, y: f.required("y")?, mass: UNIT_MASS, spin: 0.0 }
+         }
+         Some("disk") => {

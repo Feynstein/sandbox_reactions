@@ -146,6 +146,7 @@ mod remnant_tests {
             mass_suns: 15.0,
             cloud_share: 100.0,
             readout,
+            spun: false,
             age_years: 1.2e7,
             rate: Some(1.0e5),
             surface_kelvin: Some(4000.0),

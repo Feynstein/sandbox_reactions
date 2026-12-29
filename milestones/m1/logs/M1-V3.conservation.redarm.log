@@ -1,0 +1,33 @@
+==== 2026-12-28T19:40:50-05:00 conservation · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint 739b181ba849) · 12 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-V1 2026-12-25T13:41:31-05:00
+==== 2026-12-28T19:32:27-05:00 conservation · plant ledger-w-start-phi · a fresh scratch copy of the tree
+planted ledger-w-start-phi: tests/plants/ledger-w-start-phi.patch -> crates/sr-engine/src/summary.rs
+== 2026-12-28T19:32:28-05:00 conservation · task M1-V3 · box laserax-ai :: bash tests/gpu.sh conservation physics the_supernova_in_a_leave_world_keeps_the_energy
+-- conservation · exit=101 · 501.51 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-e495lqlz/arm4/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/pb-redarm-e495lqlz/arm4/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 12.93s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test conservation::the_supernova_in_a_leave_world_keeps_the_energy_invariant_within_g_cons ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=25986 sim_time=200.384710 until=met
+supernova: 25986 steps, 51 checkpoints, t 0.02 → 198.13; edge "leave"; invariants at the end: mass 9.643942e3 (start 9.643941e3), momentum (+1.5176e-4, -3.6849e-2) (start (+2.0053e-7, +1.1958e-6)), energy -5.515997e5 (start -5.509015e5); |W| 8.5002e6
+supernova: energy invariant drift 1.133e-2 |W| per τ_dyn at worst, bound 1e-3
+supernova: 11 of 51 windows over the bound; the five worst — 24514..25010: 1.13e-2 · 22514..23010: 9.69e-3 · 22002..22514: 9.51e-3 · 20514..21010: 8.39e-3 · 25010..25506: 6.36e-3
+supernova: the worst window — steps 24514..25010, Δinvariant -2.7312e3: radiated +2.5194e5 · nuclear_released -1.3616e5 · floor_added -8.1005e4 · potential -3.2035e4 · thermal -1.2466e4 · escaped +5.4394e3 · cold +5.2981e3 · kinetic -3.7868e3 · neutrino_lost +4.4664e1 · neutrino_deposited -6.1014e-1 · swallowed +0.0000e0 · tools +0.0000e0 · edit_potential +0.0000e0
+supernova: the whole life — steps 1..25506, Δinvariant -6.9821e2: radiated +3.7458e7 · nuclear_released -3.0524e7 · potential -7.2099e6 · cold +1.9197e6 · floor_added -1.8086e6 · escaped +3.9251e5 · thermal -3.8402e5 · neutrino_lost +1.2312e5 · kinetic +3.3591e4 · neutrino_deposited -7.0127e2 · swallowed +0.0000e0 · tools +0.0000e0 · edit_potential +0.0000e0
+
+thread 'conservation::the_supernova_in_a_leave_world_keeps_the_energy_invariant_within_g_cons' (904250) panicked at crates/sr-engine/tests/gpu/conservation.rs:547:5:
+supernova: energy invariant drift 1.133e-2 |W| per τ_dyn, steps 24514..25010, over 1e-3 (UNVERIFIED: a D for a conservative gravity, §0.4)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    conservation::the_supernova_in_a_leave_world_keeps_the_energy_invariant_within_g_cons
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 632 filtered out; finished in 488.40s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+

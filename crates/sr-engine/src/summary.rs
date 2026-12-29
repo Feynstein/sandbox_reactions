@@ -5,7 +5,8 @@
 //! thermal and cold energy, ∫Π dA, the ten species masses, Σm·φ (φ at the step's end, 2φ_mid − φⁿ, when the step runs P2 and
 //! P4's half step, M0-D193; else P2's φⁿ), the max-Σ cell (its index, Σ, T, X, Π_cold / Π), the
 //! frame accumulators summed (state.rs's `TERMS` marked `accumulator`, M0-T18), the unbound mass, the sinks inside and the
-//! net heat outflow through its sides from P5's F (m1_contrat.md §1.8, M1-D25).
+//! net heat outflow through its sides from P5's F (m1_contrat.md §1.8, M1-D25), its turning about its own centre
+//! (m1_contrat.md §2.1, M1-T11b).
 //! Every value is an f32 sum of the block's 16 cells in row-major order, so the same state gives the same bits (§1.3.4);
 //! the summary feeds observers only.
 //!
@@ -29,7 +30,7 @@ use crate::step::{compute_pipeline, init_buffer, with_eos, Dispatch, EosGpu, Pas
 
 /// A block's edge in cells (§2.7's `block`).
 pub const BLOCK: u32 = 4;
-/// Words per block (summary.wgsl `FIELDS`): the 47 of [`Block`] and a pad word.
+/// Words per block (summary.wgsl `FIELDS`): the 48 of [`Block`].
 pub const FIELDS: usize = 48;
 /// The nuclear groups' accumulators, in [`TERMS`]' order: H, He, C, Ne, O, Si, N (§1.9.1).
 pub const NUCLEAR: [&str; 7] = ["nuclear.H", "nuclear.He", "nuclear.C", "nuclear.Ne", "nuclear.O", "nuclear.Si", "nuclear.N"];
@@ -75,6 +76,8 @@ pub struct Block {
     pub sinks: u32,
     /// The net heat flowing out through the block's four sides, F the last step's (energy per time; 0 in a step with no P5).
     pub outflow: f32,
+    /// Σ (x·p_y − y·p_x), x and y a cell's centre from the block's centre: positive clockwise on the screen (y runs down).
+    pub turning: f32,
 }
 
 impl Block {
@@ -104,6 +107,7 @@ impl Block {
             unbound: f(44),
             sinks: w[45],
             outflow: f(46),
+            turning: f(47),
         }
     }
 }

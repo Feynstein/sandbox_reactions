@@ -153,6 +153,11 @@ pub struct Frames {
     world_width: u32,
     /// Per submitted frame not yet read back: the world it ran in (`world` when it was submitted), and what sent it.
     in_flight: VecDeque<(u64, Sent)>,
+    /// The drops with a spin still to land (m1_contrat.md §1.10): the frames unread when each was queued, none of which
+    /// holds it, its cell and its cloud's radius.
+    spun: Vec<(usize, [u32; 2], f64)>,
+    /// Steps begun, as the last frame read back counts them.
+    begun: u64,
     /// The world the frames submitted now run in: each Clear starts the next.
     world: u64,
     /// The world `watch` and `events` observe.
@@ -183,6 +188,8 @@ impl Frames {
             physics: physics.clone(),
             world_width,
             in_flight: VecDeque::new(),
+            spun: Vec::new(),
+            begun: 0,
             world: 0,
             watched: 0,
             sim_time: 0.0,
@@ -230,11 +237,18 @@ impl Frames {
         self.in_flight.push_back((self.world, Sent::Edits));
     }
 
+    /// A drop with a spin queued for a coming P0: its cloud, `radius` cells round `cell`, is marked in the first frame
+    /// read back that holds it.
+    pub fn spun_drop(&mut self, cell: [u32; 2], radius: f64) {
+        self.spun.push((self.in_flight.len(), cell, radius));
+    }
+
     /// A Clear queued for the next frame's P0: the frames submitted from now run in a new world, which new observers watch
     /// from its first frame on. The star readout empties at once, and the old world's ignition notice with it.
     pub fn clear(&mut self) {
         self.world += 1;
         self.matter = false;
+        self.spun.clear();
         self.stars.restart(self.sim_time);
         self.events = Feed::new();
         self.ring = None;
@@ -273,6 +287,20 @@ impl Frames {
         // step is held across one of its edges — begun in one frame, its P5 to P9 in the next — the latch's own sum.
         let held = std::mem::replace(&mut self.held, r.carried);
         let ended_dt = if held || r.carried { f64::from(r.advanced) } else { r.sim_time - start };
+        // A queued edit lands in a frame of edits, or with the first step begun after it: a frame that only ends a carried
+        // step begins none.
+        let lands = sent == Sent::Edits || r.steps > self.begun;
+        self.begun = r.steps;
+        let mut landed = Vec::new();
+        self.spun.retain_mut(|(unread, cell, radius)| {
+            if *unread > 0 {
+                *unread -= 1;
+            } else if lands {
+                landed.push((*cell, *radius));
+                return false;
+            }
+            true
+        });
         if world != self.world {
             return;
         }
@@ -282,6 +310,9 @@ impl Frames {
             self.events = Feed::new();
             self.stars.restart(start);
             self.watched = world;
+        }
+        for (cell, radius) in landed {
+            self.stars.spun_landed(cell, radius);
         }
         let summary = &frame.summary;
         self.matter = !summary.sinks.is_empty() || summary.blocks.iter().any(|b| b.max_sigma >= self.sigma_vac);
@@ -595,6 +626,7 @@ mod tests {
             unbound: 0.0,
             sinks: 0,
             outflow: 1.0,
+            turning: 0.0,
         };
         // The box's other three blocks are empty: the floor's mass is nothing beside the star's.
         let empty = Block { mass: 0.0, mx: 0.0, my: 0.0, species: [0.0; 10], phi_m: 0.0, max_sigma: 0.0, radiated: 0.0, nuclear: [0.0; 7], outflow: 0.0, ..block.clone() };

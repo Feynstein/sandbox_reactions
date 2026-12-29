@@ -32,6 +32,9 @@ in §0.3's first column, which is M0's throughout.
 | [M1-T9] Q16, the same session | What does a click on it do while a star is in the world? | «2. Yes it asks first» | §4.3 |
 | [M1-T9] Q17, asked by M1-T9 on 2026-12-26 | The bar is 1373 px without the new button and 1487 with it, and T9 wants it whole at 1024 px. What should it do? | «Wrap to two rows (Recommended)», shown as «Only when the window is narrower than the bar, it takes a second row, so every control stays reachable down to 1024 px and T9's check passes as written. The world gets about 30 px less height in those windows. Wide windows look as planned.» | §4.3 |
 | [M1-D32] Q14, asked by M1-D32 on 2026-12-26 | One reading of the touched Massive's age is 10.05 times its visit's typical pace (limit 10): leaked hydrogen burning out, 9,904 years on 15.8 million, the clock right. What should change? | «(a) A jump must be visible (Recommended)», shown as «The limit stays at 10 times, but a reading over it fails only if it also adds more than 0.1 % of the star's age, which is at most one step of the last digit shown. The screen and physics do not change. Cost: a real leap smaller than that would only be printed, not fail.» | §5, G-AGE |
+| [M1-TG1] Q18, asked by M1-TG1 on 2026-12-27 | How should a player give a star its spin? | «One tick box (Recommended)», shown as ««Make it spin» above the three stars. Ticked, the next star you drop turns slowly, at the 1 % that was measured. The least to build and check before the picture. More strengths can come later with the Stir tool.» | §1.9 |
+| [M1-TG1] Q19, the same call | The «Fate» line reads the mass alone, so for a spinning star it can be wrong. What should the panel say? | «Add a warning line (Recommended)», shown as «Under «Fate», a star dropped with the spin on also shows «Spinning: the ending may differ». Stars dropped without spin show nothing new. One small task.» | §1.10 |
+| [M1-TG1] Q20, the same call | When should the neutron star's two flaws be fixed (its «Core» that jumps, and the dark cell)? | «After the picture (Recommended)», shown as «The black hole's picture first, then this, still in M1. The ten days (to 6 January) go to the picture alone […].» | the plan's order: M1-D33 and M1-D3, in Phase 3 |
 
 - **0.3 Passages of M0's contract replaced** (PLAYBOOK §9 — passage · what replaces it · why · built by):
 
@@ -54,6 +57,11 @@ in §0.3's first column, which is M0's throughout.
 | [M1-D31] §5.2 G-SQUEEZE «the Massive preset's stage durations H > He > C > {Ne, O} > Si; main-sequence durations Sun-like > Massive > Giant», read since M0-T98b off the displayed stage | the durations are the sim time by the stage the age clock banks (§0.5 [M0-D228], `ObjectStage::burning`), up to the first core_collapse shown; both orders stay exact, and the display, the ladder ([M0-D227]) and `stage_durations_sb` stay as they are; plants `squeeze-label-sum`, `squeeze-label-tick` | Q13 | M1-D31 |
 | [M1-D32] §5.4 G-AGE «no summary adds more than 10 × its stage's median increment» | §5, G-AGE: over 10 × is a jump only when that summary's interval adds more than 0.1 % of the age; the 10 ×, the median, the visits and [M0-D231]'s skip stay; plant `age-jump-never-visible` | Q14 | M1-D32 |
 | [M1-T9] §4.2 «**Top bar** (44 px), left to right: Pause/Play · …», for the web page alone (a new first button; two rows in a narrow window), and §4.9 «Without WebGPU (Q4): …», which gains a link | §4.3 | the lead, 2026-12-26: «we can add a button to go back to the main tykungames page» | M1-T9 |
+| [M1-TG1] §2.10 «at rest», for a preset's cloud given a spin | §1.9 | Q18 | M1-T13, M1-T14 |
+| [M1-TG1] §2.9's terms and invariants, with them §2.12.2's ledger records (added, none removed) | §2.1 | a spin nobody counts cannot be checked | M1-T11b, M1-T12a, M1-T12b |
+| [M1-TG1] §2.12.1's keys of a `preset` object, §2.12.2's keys, §3.3's headless flags and capture actions (added, none removed) | §3.4 | the same spin, in a run without a window | M1-T13, M1-T15b (the capture action) |
+| [M1-TG1] §4.2's «`presets.heading` — three buttons, each with its note» and §4.6's star lines (one control and one line added) | §1.9, §1.10 | Q18, Q19 | M1-T15a, M1-T16 |
+| [M1-D34] §3.6 `game-offscreen` «the same as `game` plus `--offscreen-window`», on Linux alone | on Linux it is `game` under launch.py's private Xvfb, without the flag; on Windows §3.6 stands | X11 calls a window outside the screen covered, egui then draws no frame, so /status stayed « booting »; the Xvfb already hides the window | M1-D34 |
 
 - **0.4 Corrections to M0's text** — read these where M0's file says otherwise; nothing in the code changes:
   - M0 §5.1 **G-HEAT2** still names the scope `heat-rkl2` and the plant `rkl2-s-minus-one`. In force since [M0-TJ4]: scope
@@ -68,11 +76,14 @@ in §0.3's first column, which is M0's throughout.
   the stage shown during §1.5's wait when the gas already had one · `srEnding` and `slowdown=off` in §3, which the plan's list of
   attributes did not name · that headless runs keep M0's readout (§1.5) · [M1-D1] §1.6's three quarters, and that «exploded» is the stage Supernova having been shown ·
   [M1-D23] §1.7's cut, and that the close call between a supernova and a black hole stays at the iron core: the question named the 8-Sun limit alone ·
-  [M1-T9] §4.3's «an empty world leaves at once», the leave dialog's words, and that empty means no cell at or over Σ_vac and no sink.
+  [M1-T9] §4.3's «an empty world leaves at once», the leave dialog's words, and that empty means no cell at or over Σ_vac and no sink. ·
+  [M1-TG1] §1.9's sense of turning, and that the box stays as the player leaves it, a drop included · §1.10's mark, given at the drop and not read
+  from the gas (after a collapse an unspun star's own count is as large as a spun one's, M0-R14) · §2.1's count about the world's centre, and
+  that the tools' share waits for the Stir tool · §3.4's `--spin` with no value.
 
 ## §1 Architecture & registries — what the tools do and what the readout says
 Source layout, dependencies, passes, gravity and registries: M0 §1.1 to §1.8, unchanged. No clause of this section changes the
-physics, a file in `assets/`, or a headless run.
+physics, a file in `assets/`, or a headless run. [M1-TG1] §1.9 alone reaches the engine, and only where a spin was asked for.
 
 ### 1.1 Painting across the world's edge (M1-T1)
 - **The path is cut at the edge.** While the left button is held, each frame's tool covers the part of the pointer's path that lies
@@ -193,11 +204,58 @@ With r the rate of M0 §1.10.4 («1 s ≈ …»), in years per wall second:
 - **Why:** a settled star's thin halo fills the world, so its light leaves at the world's border, 400 cells away, where nothing tells whose it is.
 - **Unchanged:** the object's L, its shares ([M0-D53]) and all that reads them: the stages, ignition, the age, `summary.json`, the calibration.
 
+### 1.9 Spin given at the drop (M1-T13 the cloud, M1-T14 the drop in a running game, M1-T15a the box)
+- **What it is.** The preset's cloud turns as one piece about its own centre, at Ω = √(β π² G Σc / (2a)), Σc and a the cloud's (M0 §2.10). β is the
+  share of gravity's pull the turning holds up, the same at every radius (SM-E6's disk). A cell gets the momentum Σ Ω × r, r from the cloud's
+  centre to the cell's, and its energy gains ½ Σ Ω² r². Mass, heat and composition are the still cloud's.
+- **One strength:** β = 0.01, the constant `SPIN_SHARE` of crates/sr-engine/src/scene.rs. Never a key of assets/physics.json: a new key there changes
+  the physics hash, the engine then refuses to start, and recalibrating takes hours.
+- **Sense:** clockwise on the screen, as in the picture the lead chose (reports/hole_look.md, look C).
+- **Without a spin, M0 bit for bit:** the loaded cloud, the dropped cloud, `calibrate`, `bench` and every file of scenes/.
+- **The drop in a running game.** The gas lands with its own velocity: a cell's mass, momentum and energy are sums, as `Scene::planes` adds objects that
+  overlap. `energy.tools.preset` books all the energy the drop brought, the turning's included. `Edit::drop_preset` stays as it is, without a
+  spin; `Edit::drop_preset_spinning` takes β.
+- **The box.** Between `presets.heading` and the three buttons, a tick box «Make it spin» (key `presets.spin`), and under it, in the notes' size and colour,
+  «Turns slowly · its ending may change» (key `presets.spin_note`). Off when the game starts. A drop, Esc and Clear leave it as it is. It is read
+  at the click that drops the star; the outline under the cursor does not change.
+- **What came of it so far:** the Giant ends as a black hole with gas turning round it, the Massive had no neutron star when its run was cut
+  (reports/spin_disk.md, milestones/m0/reports/rotation_jets.md). No ending is promised for a spun star.
+
+### 1.10 The «Fate» of a star dropped with a spin (M1-T16)
+- Right under `star.fate`, a marked star reads «Spinning: the ending may differ» (key `star.spin`). Never under `star.ending`, never for a star
+  without the mark. `star.fate` itself is M0's.
+- **The mark.** In the first frame read after a drop with a spin lands, every object whose centre lies within the cloud's radius of the drop's cell is
+  marked. The mark goes with the object's id, which the piece holding the centre keeps (M0 §0.5 [M0-D97]); a piece that leaves with a
+  new id has none. Clear forgets every mark.
+- **Where.** In the app's readout alone (crates/sr-app/src/ui/right.rs): no observer and no `summary.json` reads it, so no ⏱ scope can move.
+
 ## §2 Data model
 - Phase 1 changes nothing in M0 §2: no channel, constant, preset, file format or saved data. [M1-R3] One key is added under `assets/`: `calibration.json`'s `render_reserve_ms` (1.267), a measured time and no physics, outside the physics hash; `git diff 5cd09d97 HEAD -- assets/` shows that key alone.
+- [M1-TG1] Phase 2 adds §2.1's count to the ledger and nothing else: no channel, no file under `assets/`, no saved data.
 - **The physics hash** (M0 §2.11), stated because M0 does not say it: the hash is taken over numbers as Rust's serde_json reads
   them, and it reads `He_burn`'s `q_ratio` one unit in the last place high. A hash computed outside Rust must read them the same
   way or it will not match a correct file (M0-V17's O3).
+
+### 2.1 The count of turning motion (M1-T11b, M1-T12a, M1-T12b)
+- **The quantity:** L = Σ m (x·v_y − y·v_x), x and y measured from the world's centre (W / 2, H / 2), x to the right and y down, so a positive L turns
+  clockwise on the screen. In f64 on the CPU, cumulative since the ledger started, as M0 §2.9's terms.
+
+| Term | What it holds | Read from | Block |
+|---|---|---|---|
+| `grid` | the gas | each summary block's own turning about its centre, a new f32 in the block's pad word (word 47 of 48), plus the block's centre × its momentum, in f64 | M1-T11b |
+| `sinks` | the holes on their paths, Σ r × M v | the summary's sinks | M1-T11b |
+| `escaped` | what crossed the world's edge, bounce's walls' push, and what the vacuum reset removed | `escaped.mom_*` at its boundary face's centre, `vacuum_reset.mom_*` at its cell's | M1-T11b |
+| `held` | what the hold took | `held.mom_*` and `held.spared.mom_*` at their cell's centre | M1-T11b |
+| `swallowed` | what a hole took and its path does not show: (cell − hole) × the momentum taken, when it forms and when it feeds; and what is lost when two holes become one | a new booked term, `angular.swallowed`, one slot a cell, written by P3 alone and appended last to `TERMS` | M1-T12a (the twin), M1-T12b (the GPU, `TERMS`) |
+
+- **Invariant:** grid + sinks + escaped + held + swallowed. `summary.json`'s ledger records carry the terms and the invariant as `angular`, beside
+  `momentum`. A record or a snapshot written before reads 0 for each term it lacks.
+- [M1-TB2] **Until M1-T12b**, in Phase 3, `swallowed` reads 0: the invariant holds in a world without a hole, and jumps when one forms, feeds or merges.
+- **It is not constant by construction.** The flow keeps momentum exactly, turning only as well as the grid allows (M0-R14's S6): what the
+  invariant moves by is the scheme's own torque. §5's G-TURN bounds it.
+- **Not counted yet:** the turning the tools bring or take (a drop with a spin in a running game, the Eraser, Clear). The Stir tool's block books it. M0's
+  ledger leaves out the Eraser's momentum too. A headless preset spins before its ledger starts, so its count is whole.
+- **Cost:** nothing in a step without a hole. The block's sum is made once a frame, outside `step_ms_mean`.
 
 ## §3 The engine's interfaces — the web page
 ### 3.1 Page attributes (M1-T5a)
@@ -223,6 +281,7 @@ On `document.body.dataset`, beside M0 §3.5's `srState`, `srAdapter`, `srWorld`,
   error naming the parameter, as M0's are. Without it the page keeps M0's default, on.
 - Why: the slow-down is on by default and leaves the speed at ×1 or ×0.1 after each event until a player presses +, so a life
   nobody watches would crawl from its first light on.
+- [M1-TG1] `spin=on` (built by M1-T15c) ticks §1.9's box before `preset` drops anything. Any other value is an error naming the parameter.
 
 ### 3.3 `web/life.mjs` (M1-T5b)
 - **Call:** `node web/life.mjs --preset <sun|massive|giant> [--minutes <n>, default 60] [--base <url>, default
@@ -236,16 +295,26 @@ On `document.body.dataset`, beside M0 §3.5's `srState`, `srAdapter`, `srWorld`,
 - **Verdict:** `ending <id> after <wall time>` then `=== GO ===` only when an ending was read; else `=== NO-GO: <reason> ===`, one
   of `no ending in <n> min`, `the step stands at <n>`, or the page's error.
 
+### 3.4 Spin in scene files, headless runs and captures (M1-T13; the capture action M1-T15b)
+- **Scene file:** a `preset` object takes `"spin": β`, a number from 0 to 1, 0 when absent. Anything else is refused by its path (exit 4).
+- **`headless --spin`**, with no value: `--scene preset:<name>`'s cloud gets `SPIN_SHARE`. With a scene file, or with `--load-dump`, it is refused (exit 4):
+  the file has its own key, the dump its own motion.
+- **`summary.json`** carries `"spin": <β>` beside `scene` when β is above 0, and no such key otherwise.
+- **Capture action** `{"spin": true|false}` sets the box, as a click does.
+
 ## §4 UI — exact English strings
 ### 4.1 The string table, M1's rows
 The app's table is M0 §4.1's block plus this one. A key in both blocks takes this block's text; there is none today. Characters as
 M0 §4.1 lists them.
 ```strings
+star.spin = "Spinning: the ending may differ"
 star.surface_dark = "Surface: no light"
 star.rate_still = "Age stands still until the next stage"
 web.all_games = "All the games"
 home.confirm = "Leave the game? Everything in the world will be lost."
 home.yes = "Leave"
+presets.spin = "Make it spin"
+presets.spin_note = "Turns slowly · its ending may change"
 ```
 ### 4.2 The Star panel's lines
 Order and layout as M0 §4.6. `star.surface_dark` takes `star.surface`'s place and `star.rate_still` takes `star.rate`'s, so no line
@@ -282,3 +351,7 @@ row is frozen once its plant has been seen red.
 | G-LIFE | `/?preset=sun&rung=0&slowdown=off` reaches `srStage` `main_sequence` within 120 s with `srStep` rising (§3.1, §3.2) | `web`, case `life-start` | `web-stage-unreported` | M1-T5a |
 | G-HOME | [M1-T9] The web bar opens with «All the games», whole at 1024 px; a click over a star asks, Cancel keeps the star, «Leave» lands on `/` from a page served under /sandbox-reactions/v1/; an empty world leaves at once; the no-WebGPU link lands there too; the window's bar is unchanged (§4.3) | `ui_topbar`, `web` | `topbar-home-on-desktop`, `web-home-relative` | M1-T9 |
 | G-AGE (adds to M0's) | [M1-D11] A visit of a stage goes on across a pause: the clock banks other stages, the age does not grow at all, and the clock comes back to that stage on the same object. An interval that adds any age ends the visit, as before. The 10 ×, the ticks graded and [M0-D231]'s skip are M0's. [M1-D32] A summary over 10 × is a jump only when its interval adds more than 0.1 % of the age at its end; one that adds less is printed with its step, ratio and share | `age` | `age-pause-cuts-visit`, `age-jump-never-visible` | M1-D12, M1-D32 |
+| G-TURN | [M1-TG1] A cloud turning at β 0.2, with no collapse, keeps §2.1's invariant within 0.5 % of the turning it started with over 500 steps, in a world it stays inside and in one whose edge it leaves by; P3 alone keeps it to 10⁻⁶ of the turning it took, on the twin and on the GPU, when a hole feeds, forms and merges. 0.5 %: *UNVERIFIED*, from M0-R14's 0.4 % over 2,633 steps at β 0.2; a tree that misses it is a question to the lead, never a wider number (R13) | `ledger`, `sink` | `ledger-turn-no-escaped`, `sink-turn-twin-unbooked`, `sink-turn-unbooked` | M1-T11b, M1-T12a, M1-T12b |
+| G-SPIN | [M1-TG1] The turning given is (2/5) M a² Ω within 0.5 % (the exact disk's, SM-E6); at β 1, Ω² r balances the grid's own gravity within 2 % from r = 5 cells to a − 5 (G-GRAV1's band); the cloud dropped in a running game is the loaded one; without a spin both are M0's bit for bit (§1.9) | `preset_cloud`, `scene`, `edits` | `preset-spin-double`, `scene-spin-ignored`, `edit-spin-lost` | M1-T13, M1-T14 |
+| G-TICK | [M1-TG1] The box is off when the game starts and stays as left through a drop, Esc and Clear; a star dropped with it off is M0's (§1.9); a capture's `spin` sets it; the page's `spin=on` ticks it, and `spin=yes` is refused by name (§3.2, §3.4) | `ui_presets`, `capture`, `web` | `preset-spin-on-at-start`, `capture-spin-ignored`, `web-spin-ignored` | M1-T15a, M1-T15b, M1-T15c |
+| G-WARN | [M1-TG1] A marked star reads the warning right under «Fate» and not under «Ending»; an unmarked star, a piece that split off and a star dropped after Clear never do (§1.10) | `ui_star` | `star-spin-on-all`, `star-spin-kept-at-clear` | M1-T16 |

@@ -1,0 +1,89 @@
+diff --git a/tools/pb/launch.py b/tools/pb/launch.py
+index 8db30983..ffd8bdec 100755
+--- a/tools/pb/launch.py
++++ b/tools/pb/launch.py
+@@ -150,7 +150,10 @@ def start_time(pid):
+     try:  # /proc/<pid>/stat, read past the comm field's own parentheses: state is 3, starttime 22
+         raw = Path('/proc/%d/stat' % pid).read_text(encoding='utf-8', errors='replace')
+         fields = raw[raw.rindex(')') + 2:].split()
+-        return None if fields[0] == 'Z' else fields[19]  # a reaped-but-not-waited zombie is gone
++        # An exited-but-not-waited zombie is gone — unless other threads of it still run (num_threads, 20):
++        # its files and its port close with its LAST thread, not its main one [measured on a Linux box: a
++        # stopped game's port still answered ~30 ms after « stopped », and the next service on it was refused].
++        return None if fields[0] == 'Z' and int(fields[17]) < 2 else fields[19]
+     except (OSError, ValueError, IndexError):
+         if PROC:  # a box with /proc answers from it alone: one format, never compared against ps's
+             return None
+@@ -949,6 +952,28 @@ def ends(how, lasts=60):
+     return {"still": still, "hard": hard, "took": took, "calls": calls, "signalled": sum(spent)}
+ print(json.dumps({how: ends(how, 0.5 if how == "delivered" else 60) for how in ("real", "delivered", "refused", "gone")}))
+ '''
++# A server whose main thread ends at once on SIGTERM while its last thread keeps the port 0.7 s more: the
++# teardown of a many-threaded program (a GPU driver's), its beat made long and certain. argv: <port> <the
++# number of Linux's exit(2), which ends the calling thread alone>.
++LINGER_EXIT = {'x86_64': 60, 'aarch64': 93}.get(os.uname().machine) if sys.platform.startswith('linux') else None
++LINGER = '''import ctypes, os, signal, socket, sys, threading, time
++s = socket.socket()
++s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
++s.bind(("127.0.0.1", int(sys.argv[1])))
++s.listen(50)
++ending = threading.Event()
++def last():
++    ending.wait()
++    time.sleep(0.7)
++    os._exit(0)
++threading.Thread(target=last).start()
++def stop(*_):
++    ending.set()
++    ctypes.CDLL(None).syscall(ctypes.c_long(int(sys.argv[2])), ctypes.c_long(0))
++signal.signal(signal.SIGTERM, stop)
++while True:
++    time.sleep(60)
++'''
+ 
+ 
+ def selftest(args):
+@@ -1375,6 +1400,23 @@ def selftest(args):
+                     ('PLANT a soft stop refused and the pid gone in between: end() never kills it, never waits',
+                      not gone['still'] and not gone['hard'] and gone['took'] < 1.5 and gone['calls'] == [False])]
+ 
++        def probe_linger(tool, root):
++            """A stopped service is gone with its LAST thread: « stopped » is said once its port is free, so
++            the next service on that port is never refused for the one just stopped."""
++            port = reserve()
++            lingers = {'web': {'cmd': [sys.executable, '-c', LINGER, str(port), str(LINGER_EXIT)],
++                               'port': port, 'deadline_s': 20}}
++            code, out = run(lingers, 'start', tool=tool, root=root)
++            web = read_pids(root / pid_file).get('web')
++            up = code == 0 and is_ours(web)
++            code, out = run(lingers, 'stop', tool=tool, root=root)
++            free = not port_busy(port)  # read first: the beat is short
++            result = [('PLANT the main thread gone, the last one still holding the port: stop waits for it, no kill',
++                       up and code == 0 and free and ended(web['pid']) and read_pids(root / pid_file) == {})]
++            code, out = run({'web': served(port, root)}, 'smoke', tool=tool, root=root)
++            return result + [('CONTROL the next service on that port, straight behind: GO',
++                              code == 0 and counts(out) == {'services': 1, 'ready': 1, 'failures': 0})]
++
+         # The SOURCE PLANTS: one line of the tool above its selftest, changed in a copy the probe then runs.
+         # The copy must still run (`list` GO), and its anchor must sit there exactly once, else the plant is
+         # stale — a red check either way, never a plant that silently arms nothing.
+@@ -1392,6 +1434,10 @@ def selftest(args):
+             ('lock_name_moved', "path.with_name(path.name + '.lock')", "path.with_name(path.name + '.lck')", probe_lock),
+             ('same_run_ignored', "if args.same_run and entry and entry.get('run') != run:", 'if False:', probe_same_run),
+         )
++        if LINGER_EXIT:
++            plants += (('last_thread_unread', "fields[0] == 'Z' and int(fields[17]) < 2", "fields[0] == 'Z'", probe_linger),)
++        else:
++            skips.append('a service whose last thread outlives its main one: Linux on x86_64 or aarch64 only - NOT RUN')
+         source = Path(__file__).read_text(encoding='utf-8')
+         cut = re.search(r'^# -+ selftest$', source, re.M)
+         head = source[:cut.start()] if cut else ''
+@@ -1415,7 +1461,7 @@ def selftest(args):
+ 
+         lone = {'lone': dict(echoed, cmd=say('lone ran'))}
+         probes = (probe_crowd, probe_stop, probe_same_run, probe_logs, probe_bound, probe_forbid, probe_next,
+-                  probe_lock)  # the longest first
++                  probe_lock) + ((probe_linger,) if LINGER_EXIT else ())  # the longest first
+         pool = concurrent.futures.ThreadPoolExecutor(len(probes) + len(plants))  # shut down in the `finally`
+         clean = [pool.submit(probed, p) for p in probes]
+         armed = [(name, pool.submit(probed, probe, name, old, new)) for name, old, new, probe in plants]

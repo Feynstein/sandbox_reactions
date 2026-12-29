@@ -1,0 +1,173 @@
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-CAPTURE glow glow.png 1760x940
+SR-CAPTURE-STATUS glow llvmpipe (LLVM 20.1.2, 256 bits) · 6 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE density density.png 1760x940
+SR-CAPTURE-STATUS density llvmpipe (LLVM 20.1.2, 256 bits) · 11 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE heat heat.png 1760x940
+SR-CAPTURE-STATUS heat llvmpipe (LLVM 20.1.2, 256 bits) · 16 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 3 /tmp/claude-1000/s/231408352275/scratchpad/shots-before
+progress: scope ui_tools NO-GO 1.97 s wall · 1/1 scopes · elapsed 4.49 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+ui_tools  0/0/0        1.97 s  NO-GO
+logs: milestones/m1/logs/M1-D35.<scope>.log · record: loop_times.jsonl · tree f08cbb0d7c67+c47ae5df69a6
+anchor: 166 path×scope entries moved by this run
+anchor: 429 paths checked · 20454 skipped (4 classes) · 169 never checked · 5 stale · 0 unclassified · 0 owed · 603 covered of 21057 visible
+FAILED:
+  ui_tools: `regex` matched nothing; 0 case(s) < expected 28 · log milestones/m1/logs/M1-D35.ui_tools.log
+verify: 0 passed, 0 failed, 0 skipped · 0/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 2.30 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 81.2->80.47
+=== NO-GO: ui_tools: `regex` matched nothing; 0 case(s) < expected 28 · log milestones/m1/logs/M1-D35.ui_tools.log ===
+progress: scope ui_tools NO-GO 1.83 s wall · 1/1 scopes · elapsed 4.28 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+ui_tools  0/0/0        1.82 s  NO-GO
+logs: milestones/m1/logs/M1-D35.<scope>.log · record: loop_times.jsonl · tree f08cbb0d7c67+8541488bd745
+anchor: 0 path×scope entries moved by this run
+anchor: 429 paths checked · 20454 skipped (4 classes) · 169 never checked · 5 stale · 0 unclassified · 0 owed · 603 covered of 21057 visible
+FAILED:
+  ui_tools: `regex` matched nothing; 0 case(s) < expected 28 · log milestones/m1/logs/M1-D35.ui_tools.log
+verify: 0 passed, 0 failed, 0 skipped · 0/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 2.02 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 76.5->71.9
+=== NO-GO: ui_tools: `regex` matched nothing; 0 case(s) < expected 28 · log milestones/m1/logs/M1-D35.ui_tools.log ===
+ui_tools · clean: no pass of the whole scope on these bytes on laserax-ai (a path, a plant or the runner edited since) - no arm run
+redarm: 10 plants · 0 run · scope ui_tools · box laserax-ai
+=== NO-GO: no pass of `ui_tools` on these bytes to stand for the clean copy - make it first: python3 tools/pb/verify.py ui_tools --task M1-D35 (or --with-clean for a fresh campaign) ===
+progress: still running redarm ui_tools: plant tools-lists-neutron +7 · elapsed 30 s · ETA ~30 s — thin basis: as long again as the time so far for the 8 unit(s) running past their estimate
+progress: still running redarm ui_tools: plant tools-lists-neutron +7 · elapsed 1 min · ETA ~1 min — thin basis: as long again as the time so far for the 8 unit(s) running past their estimate
+progress: still running redarm ui_tools: plant tools-lists-neutron +7 · elapsed 2 min · ETA ~1 min — thin basis: as long again as the time so far for the 8 unit(s) running past their estimate
+progress: still running redarm ui_tools: plant tools-lists-neutron +4 · elapsed 2 min · ETA ~1 min — thin basis: as long again as the time so far for the 5 unit(s) running past their estimate
+progress: still running redarm ui_tools: plant tools-no-scroll · elapsed 3 min · ETA ~1 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: campaign ui_tools 10/10 plants · RED 10 · GREEN 0 · ERROR 0 · 3 min
+ui_tools · clean: proven by M1-D35 2026-12-28T12:55:45-05:00 (fingerprint 42a86dedb97c) · 168 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M0-D262 2026-12-14T00:18:49-05:00
+ui_tools · plant tools-lists-neutron · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-hold-per-frame · RED (proven: 6 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-stroke-from-pointer · RED (proven: 5 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-stroke-head-lost · RED (proven: 4 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-stroke-tail-lost · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-cell-divide-first · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-edge-in · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-edge-out · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-heat-full-strength · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-no-scroll · RED (proven: 1 failed) · re-armed: (a) no red proof yet
+redarm: 10 plants · 10 red · 0 vouched · 0 green · 0 errors · scope ui_tools · 3 min · 8 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-D35.ui_tools.redarm.log
+=== GO ===
+SR-CAPTURE-STATUS star-zoom llvmpipe (LLVM 20.1.2, 256 bits) · 34 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-at drop-at.png 1760x940
+SR-CAPTURE-STATUS drop-at llvmpipe (LLVM 20.1.2, 256 bits) · 39 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-no-room drop-no-room.png 1760x940
+SR-CAPTURE-STATUS drop-no-room llvmpipe (LLVM 20.1.2, 256 bits) · 44 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spin spin.png 1760x940
+SR-CAPTURE-STATUS spin llvmpipe (LLVM 20.1.2, 256 bits) · 49 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 25 /tmp/tmp.tp8Apq0FdH/out
+25 PNGs of (1760, 940); the bar changed after each action; accent at x = 219 (x1), 288 (x10), 413 (Max); the left panel's accent at y = 331 (Brush), 340 (Heat), 379 (Iron); 490 pixels painted; the right panel 5031 lit pixels without a star, 7041 with one, 7428 with the pointer off the world; Glow toned down differs, its Reset matches the default, Heat fitted differs; the world 800 x 800 at s = 1 from (440, 44); zoom 8 about (400, 400) matches the whole world on 6 probed cells (6 colours), 8 px a cell; the preset dropped at (80, 80) spans x 482..558 px about (520, 124), the one at (10, 10) refused (402 red pixels, preset armed, world as it was); the box «Make it spin» ticked
+capture actions: ok
+=== GO ===
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-CAPTURE glow glow.png 1760x940
+SR-CAPTURE-STATUS glow llvmpipe (LLVM 20.1.2, 256 bits) · 6 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE density density.png 1760x940
+SR-CAPTURE-STATUS density llvmpipe (LLVM 20.1.2, 256 bits) · 11 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE heat heat.png 1760x940
+SR-CAPTURE-STATUS heat llvmpipe (LLVM 20.1.2, 256 bits) · 16 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 3 /tmp/claude-1000/s/231408352275/scratchpad/shots-after
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Checking sr-physics v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-physics)
+    Checking sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+    Checking sr-app v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-app)
+warning: unused variable: `frame`
+   --> crates/sr-app/src/desktop.rs:305:41
+    |
+305 |     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
+    |                                         ^^^^^ help: if this is intentional, prefix it with an underscore: `_frame`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `edit` is never used
+    --> crates/sr-app/src/desktop.rs:1511:16
+     |
+1245 |     impl Sim {
+     |     -------- method in this implementation
+...
+1511 |         pub fn edit(&mut self, cell: Option<[u32; 2]>, share: f32) -> Result<(), sr_engine::step::edit::EditError> {
+     |                ^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `centre_on` is never used
+  --> crates/sr-app/src/ui/zoom.rs:78:12
+   |
+26 | impl Zoom {
+   | --------- method in this implementation
+...
+78 |     pub fn centre_on(&mut self, z: u32, cell: [u32; 2], world: WorldConfig) {
+   |            ^^^^^^^^^
+
+warning: `sr-app` (bin "sandbox-reactions") generated 3 warnings (run `cargo fix --bin "sandbox-reactions" -p sr-app` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 2.36s
+progress: still running redarm ui_tools: plant tools-lists-neutron +7 · elapsed 30 s · ETA ~30 s — thin basis: as long again as the time so far for the 8 unit(s) running past their estimate
+progress: still running redarm ui_tools: plant tools-lists-neutron +5 · elapsed 1 min · ETA ~48 s — thin basis: as long again as the time so far for the 6 unit(s) running past their estimate
+progress: still running redarm ui_tools: plant tools-no-scroll · elapsed 2 min · ETA ~51 s — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: campaign ui_tools 10/10 plants · RED 10 · GREEN 0 · ERROR 0 · 2 min
+ui_tools · clean: proven by M1-D35 2026-12-28T13:00:02-05:00 (fingerprint 2b5a80d60fd7) · 168 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M0-D262 2026-12-14T00:18:49-05:00
+ui_tools · plant tools-lists-neutron · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-hold-per-frame · RED (proven: 6 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-stroke-from-pointer · RED (proven: 5 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-stroke-head-lost · RED (proven: 4 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-stroke-tail-lost · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-cell-divide-first · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-edge-in · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-edge-out · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-heat-full-strength · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_tools · plant tools-no-scroll · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/desktop.rs moved since its red
+redarm: 10 plants · 10 red · 0 vouched · 0 green · 0 errors · scope ui_tools · 2 min · 8 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-D35.ui_tools.redarm.log
+=== GO ===
+SR-CAPTURE-STATUS star-zoom llvmpipe (LLVM 20.1.2, 256 bits) · 34 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-at drop-at.png 1760x940
+SR-CAPTURE-STATUS drop-at llvmpipe (LLVM 20.1.2, 256 bits) · 39 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-no-room drop-no-room.png 1760x940
+SR-CAPTURE-STATUS drop-no-room llvmpipe (LLVM 20.1.2, 256 bits) · 44 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spin spin.png 1760x940
+SR-CAPTURE-STATUS spin llvmpipe (LLVM 20.1.2, 256 bits) · 49 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 25 /tmp/tmp.8n0t4nZug3/out
+25 PNGs of (1760, 940); the bar changed after each action; accent at x = 219 (x1), 288 (x10), 413 (Max); the left panel's accent at y = 331 (Brush), 340 (Heat), 379 (Iron); 490 pixels painted; the right panel 5031 lit pixels without a star, 7041 with one, 7428 with the pointer off the world; Glow toned down differs, its Reset matches the default, Heat fitted differs; the world 800 x 800 at s = 1 from (440, 44); zoom 8 about (400, 400) matches the whole world on 6 probed cells (6 colours), 8 px a cell; the preset dropped at (80, 80) spans x 482..558 px about (520, 124), the one at (10, 10) refused (402 red pixels, preset armed, world as it was); the box «Make it spin» ticked
+capture actions: ok
+=== GO ===
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-CAPTURE glow glow.png 1760x940
+SR-CAPTURE-STATUS glow llvmpipe (LLVM 20.1.2, 256 bits) · 6 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE density density.png 1760x940
+SR-CAPTURE-STATUS density llvmpipe (LLVM 20.1.2, 256 bits) · 11 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE heat heat.png 1760x940
+SR-CAPTURE-STATUS heat llvmpipe (LLVM 20.1.2, 256 bits) · 16 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 3 /tmp/claude-1000/s/231408352275/scratchpad/shots-after
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Checking sr-app v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-app)
+warning: unused variable: `frame`
+   --> crates/sr-app/src/desktop.rs:305:41
+    |
+305 |     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
+    |                                         ^^^^^ help: if this is intentional, prefix it with an underscore: `_frame`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `edit` is never used
+    --> crates/sr-app/src/desktop.rs:1516:16
+     |
+1250 |     impl Sim {
+     |     -------- method in this implementation
+...
+1516 |         pub fn edit(&mut self, cell: Option<[u32; 2]>, share: f32) -> Result<(), sr_engine::step::edit::EditError> {
+     |                ^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `centre_on` is never used
+  --> crates/sr-app/src/ui/zoom.rs:78:12
+   |
+26 | impl Zoom {
+   | --------- method in this implementation
+...
+78 |     pub fn centre_on(&mut self, z: u32, cell: [u32; 2], world: WorldConfig) {
+   |            ^^^^^^^^^
+
+warning: `sr-app` (bin "sandbox-reactions") generated 3 warnings (run `cargo fix --bin "sandbox-reactions" -p sr-app` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 0.37s

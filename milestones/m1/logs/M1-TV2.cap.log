@@ -1,0 +1,34 @@
+== panel
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-CAPTURE box-off box-off.png 1760x940
+SR-CAPTURE-STATUS box-off NVIDIA GeForce RTX 5090 · 63 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE box-on box-on.png 1760x940
+SR-CAPTURE-STATUS box-on NVIDIA GeForce RTX 5090 · 94 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE box-on-after-drop box-on-after-drop.png 1760x940
+SR-CAPTURE-STATUS box-on-after-drop NVIDIA GeForce RTX 5090 · 89 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 3 build/m1-tv2/panel
+rc=0
+== small 1024 768
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-CAPTURE warm warm.png 1024x768
+SR-CAPTURE-STATUS warm NVIDIA GeForce RTX 5090 · 214 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE small small.png 1024x768
+SR-CAPTURE-STATUS small NVIDIA GeForce RTX 5090 · 119 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 2 build/m1-tv2/small-1024x768
+rc=0
+== small 1024 640
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-CAPTURE warm warm.png 1024x640
+SR-CAPTURE-STATUS warm NVIDIA GeForce RTX 5090 · 430 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE small small.png 1024x640
+SR-CAPTURE-STATUS small NVIDIA GeForce RTX 5090 · 219 fps · 30 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 2 build/m1-tv2/small-1024x640
+rc=0
+== small 800 600
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-CAPTURE warm warm.png 800x600
+SR-CAPTURE-STATUS warm NVIDIA GeForce RTX 5090 · 776 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE small small.png 800x600
+SR-CAPTURE-STATUS small NVIDIA GeForce RTX 5090 · 544 fps · 30 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 2 build/m1-tv2/small-800x600
+rc=0

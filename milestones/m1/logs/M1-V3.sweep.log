@@ -1,0 +1,324 @@
+=== M1-V3 the sweep 2026-12-28T19:27:56-05:00 ===
+progress: still running redarm · elapsed 30 s · ETA ~30 s — thin basis: as long again as the time so far (no unit is open yet)
+progress: still running redarm --moved: touch +7 · elapsed 1 min · ETA ~1 h 06 min — thin basis: as long again as the time so far for the 2 unit(s) running past their estimate
+progress: still running redarm --moved: touch +7 · elapsed 2 min · ETA ~1 h 05 min — thin basis: as long again as the time so far for the 2 unit(s) running past their estimate
+progress: still running redarm --moved: touch +7 · elapsed 2 min · ETA ~1 h 05 min — thin basis: as long again as the time so far for the 2 unit(s) running past their estimate
+progress: campaign fit 1/1 plants · RED 1 · GREEN 0 · ERROR 0 · 1 min
+progress: campaign dump 1/8 plants · RED 1 · GREEN 0 · ERROR 0 · 2 min
+progress: campaign edits_file 1/1 plants · RED 1 · GREEN 0 · ERROR 0 · 2 min
+progress: campaign observe_run 3/9 plants · RED 3 · GREEN 0 · ERROR 0 · 2 min
+progress: campaign scene 2/2 plants · RED 2 · GREEN 0 · ERROR 0 · 2 min
+progress: still running redarm --moved: touch +7 · elapsed 3 min · ETA ~48 min — thin basis: as long again as the time so far for the 5 unit(s) running past their estimate
+progress: still running redarm --moved: touch +7 · elapsed 4 min · ETA ~48 min — thin basis: as long again as the time so far for the 5 unit(s) running past their estimate
+progress: still running redarm --moved: touch +7 · elapsed 4 min · ETA ~48 min — thin basis: as long again as the time so far for the 5 unit(s) running past their estimate
+progress: still running redarm --moved: touch +7 · elapsed 5 min · ETA ~48 min — thin basis: as long again as the time so far for the 5 unit(s) running past their estimate
+progress: campaign dt 1/3 plants · RED 1 · GREEN 0 · ERROR 0 · 3 min
+progress: campaign preset_cloud 2/2 plants · RED 2 · GREEN 0 · ERROR 0 · 3 min
+progress: campaign calibrate_cold 2/2 plants · RED 2 · GREEN 0 · ERROR 0 · 3 min
+progress: campaign ui_presets 2/2 plants · RED 2 · GREEN 0 · ERROR 0 · 3 min
+progress: still running redarm --moved: touch +7 · elapsed 7 min · ETA ~47 min — thin basis: as long again as the time so far for the 5 unit(s) running past their estimate
+progress: campaign calibrate_order 3/4 plants · RED 3 · GREEN 0 · ERROR 0 · 4 min
+progress: still running redarm --moved: touch +7 · elapsed 7 min · ETA ~47 min — thin basis: as long again as the time so far for the 5 unit(s) running past their estimate
+progress: still running redarm --moved: touch +7 · elapsed 8 min · ETA ~47 min — thin basis: as long again as the time so far for the 5 unit(s) running past their estimate
+progress: still running redarm --moved: touch +7 · elapsed 8 min · ETA ~47 min — thin basis: as long again as the time so far for the 5 unit(s) running past their estimate
+progress: still running redarm --moved: touch +7 · elapsed 9 min · ETA ~47 min — thin basis: as long again as the time so far for the 5 unit(s) running past their estimate
+progress: still running redarm --moved: touch +7 · elapsed 9 min · ETA ~47 min — thin basis: as long again as the time so far for the 5 unit(s) running past their estimate
+progress: still running redarm --moved: touch +7 · elapsed 10 min · ETA ~47 min — thin basis: as long again as the time so far for the 5 unit(s) running past their estimate
+progress: campaign touch 1/1 plants · RED 1 · GREEN 0 · ERROR 0 · 9 min
+progress: still running redarm --moved: conservation +7 · elapsed 10 min · ETA ~25 min — thin basis: as long again as the time so far for the 7 unit(s) running past their estimate
+progress: still running redarm --moved: conservation +7 · elapsed 11 min · ETA ~25 min — thin basis: as long again as the time so far for the 7 unit(s) running past their estimate
+progress: still running redarm --moved: conservation +7 · elapsed 11 min · ETA ~25 min — thin basis: as long again as the time so far for the 7 unit(s) running past their estimate
+progress: campaign ui_banner 7/7 plants · RED 7 · GREEN 0 · ERROR 0 · 7 min
+progress: campaign ui_zoom 1/3 plants · RED 1 · GREEN 0 · ERROR 0 · 6 min
+progress: campaign ui_inspect 3/3 plants · RED 3 · GREEN 0 · ERROR 0 · 6 min
+progress: campaign strings 1/1 plants · RED 1 · GREEN 0 · ERROR 0 · 6 min
+progress: campaign ui_topbar 1/4 plants · RED 1 · GREEN 0 · ERROR 0 · 6 min
+progress: campaign ui_theme 1/4 plants · RED 1 · GREEN 0 · ERROR 0 · 3 min
+progress: still running redarm --moved: conservation +2 · elapsed 13 min · ETA ~22 min — thin basis: as long again as the time so far for the 2 unit(s) running past their estimate
+progress: campaign conservation 1/5 plants · RED 1 · GREEN 0 · ERROR 0 · 12 min
+progress: campaign ui_remnant 1/1 plants · RED 1 · GREEN 0 · ERROR 0 · 1 min
+progress: still running redarm --moved: calibrate_bisect · elapsed 14 min · ETA ~3 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm --moved: calibrate_bisect · elapsed 14 min · ETA ~3 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm --moved: calibrate_bisect · elapsed 15 min · ETA ~3 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm --moved: calibrate_bisect · elapsed 15 min · ETA ~3 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm --moved: calibrate_bisect · elapsed 16 min · ETA ~3 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm --moved: calibrate_bisect · elapsed 16 min · ETA ~3 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm --moved: calibrate_bisect · elapsed 17 min · ETA ~3 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm --moved: calibrate_bisect · elapsed 17 min · ETA ~3 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm --moved: calibrate_bisect · elapsed 18 min · ETA ~3 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm --moved: calibrate_bisect · elapsed 18 min · ETA ~3 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm --moved: calibrate_bisect · elapsed 19 min · ETA ~3 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm --moved: calibrate_bisect · elapsed 19 min · ETA ~3 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm --moved: calibrate_bisect · elapsed 20 min · ETA ~3 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: campaign calibrate_bisect 12/12 plants · RED 12 · GREEN 0 · ERROR 0 · 19 min
+progress: campaign plan_lint 1/1 plants · RED 1 · GREEN 0 · ERROR 0 · 14 s
+progress: still running redarm --moved: timing · elapsed 20 min · ETA ~1 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm --moved: timing · elapsed 21 min · ETA ~1 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: campaign timing 1/1 plants · RED 1 · GREEN 0 · ERROR 0 · 1 min
+progress: still running redarm --moved: boot · elapsed 22 min · ETA ~1 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: campaign boot 2/2 plants · RED 2 · GREEN 0 · ERROR 0 · 55 s
+progress: still running redarm --moved: desktop · elapsed 23 min · ETA ~2 min — basis: each unit's last recorded seconds on laserax-ai
+progress: still running redarm --moved: desktop · elapsed 23 min · ETA ~1 min — basis: each unit's last recorded seconds on laserax-ai
+progress: still running redarm --moved: desktop · elapsed 24 min · ETA ~1 min — basis: each unit's last recorded seconds on laserax-ai
+progress: still running redarm --moved: desktop · elapsed 24 min · ETA ~1 min — basis: each unit's last recorded seconds on laserax-ai
+progress: still running redarm --moved: desktop · elapsed 25 min · ETA ~1 min — basis: each unit's last recorded seconds on laserax-ai
+progress: still running redarm --moved: desktop · elapsed 25 min · ETA ~54 s — basis: each unit's last recorded seconds on laserax-ai
+progress: still running redarm --moved: desktop · elapsed 26 min · ETA ~2 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: campaign desktop 2/8 plants · RED 2 · GREEN 0 · ERROR 0 · 4 min
+progress: still running redarm --moved: web · elapsed 27 min · ETA ~1 min — basis: each unit's last recorded seconds on laserax-ai
+progress: still running redarm --moved: web · elapsed 27 min · ETA ~50 s — basis: each unit's last recorded seconds on laserax-ai
+progress: still running redarm --moved: web · elapsed 28 min · ETA ~1 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm --moved: web · elapsed 28 min · ETA ~1 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm --moved: web · elapsed 29 min · ETA ~2 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: still running redarm --moved: web · elapsed 29 min · ETA ~2 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: campaign web 3/12 plants · RED 3 · GREEN 0 · ERROR 0 · 3 min
+progress: still running redarm --moved: capture · elapsed 30 min · ETA ~57 s — basis: each unit's last recorded seconds on laserax-ai
+progress: still running redarm --moved: capture · elapsed 30 min · ETA ~42 s — basis: each unit's last recorded seconds on laserax-ai
+progress: still running redarm --moved: capture · elapsed 31 min · ETA ~27 s — basis: each unit's last recorded seconds on laserax-ai
+progress: still running redarm --moved: capture · elapsed 31 min · ETA ~12 s — basis: each unit's last recorded seconds on laserax-ai
+progress: still running redarm --moved: capture · elapsed 32 min · ETA ~1 min — thin basis: as long again as the time so far for the 1 unit(s) running past their estimate
+progress: campaign capture 9/10 plants · RED 9 · GREEN 0 · ERROR 0 · 3 min
+progress: campaign frames 1/1 plants · RED 1 · GREEN 0 · ERROR 0 · 21 s
+plan_lint · clean: proven by M1-V3 2026-12-28T19:27:47-05:00 (fingerprint eb4283da4d53) · 3 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-V1 2026-12-25T22:08:38-05:00
+plan_lint · plant plan-bad-status · RED (proven: 2 failed; its own verdict NO-GO: 2 violation(s)) · re-armed: (b) milestones/m1/m1_implementation_plan.md moved since its red · reach recorded, not declared: milestones/m1/m1_implementation_plan.md
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope plan_lint · 14 s · 1 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.plan_lint.redarm.log
+tools_selftest · proven by M1-D34 2026-12-28T00:13:48-05:00 (carry-moved, copy-lacks, progress-step, redarm-runs-clean, redarm-stale-record, sweep-limit, tools-selftest-arms-at-once, tools-selftest-launch-last-thread, tools-selftest-launch-records, tools-selftest-scratch, tools-selftest-sigint) - not moved
+toolchain · proven by M1-V1 2026-12-25T14:48:42-05:00 (toolchain-compiler, toolchain-trunk, toolchain-web-target) - not moved
+build · proven by M1-V1 2026-12-25T14:49:08-05:00 (build-wasm-only) - not moved
+registry · proven by M1-V1 2026-12-25T14:38:42-05:00 (registry-order-unchecked, registry-shares-unchecked) - not moved
+eos · proven by M1-D16 2026-12-24T15:54:29-05:00 (eos-exponent) - not moved
+rates · proven by M1-D16 2026-12-24T15:54:31-05:00 (rates-table-shift) - not moved
+burn_cell · proven by M0-D281 2026-12-20T18:46:12-05:00 (burn-clip-ln-f, burn-clock-off, nfe-draws-past-band, nfe-gpu-sub-cycled, nfe-sub-cycled, q-double) - not moved
+burn_order · proven by M1-D16 2026-12-24T15:59:45-05:00 (swap-he-c) - not moved
+neutrino · proven by M0-D281 2026-12-20T18:47:19-05:00 (nfe-gate-off, nfe-gate-sigma, nfe-latch-last) - not moved
+sink · proven by M1-V1 2026-12-25T14:21:01-05:00 (sink-latch-off, sink-momentum, sink-phi-skip, sink-pull-grid, sink-ye-filter-off, sink-ye-gate-035) - not moved
+nu_heat · proven by M1-V1 2026-12-25T14:34:24-05:00 (nuheat-gpu-always-dispatch, nuheat-gpu-no-cap, nuheat-no-cap) - not moved
+summary · proven by M1-T11b 2026-12-27T18:06:44-05:00 (summary-skip-row) - not moved
+ledger · proven by M0-D286 2026-12-21T02:35:54-05:00 (grav-ring-one-sided); M1-D21 2026-12-25T10:44:21-05:00 (held-core-gpu-whole-g, held-wall-gpu-unbooked, ledger-cell-grav-work); M1-T11b 2026-12-27T17:39:41-05:00 (ledger-booked-held-unread, ledger-no-escaped, ledger-no-held, ledger-turn-no-escaped) - not moved
+preset_cloud · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint 9c4b6e047a50) · 140 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-V1 2026-12-25T14:04:43-05:00
+preset_cloud · plant preset-uth-half · RED (proven: 2 failed) · re-armed: (b) crates/sr-engine/src/scene.rs moved since its red
+preset_cloud · plant preset-spin-double · RED (proven: 2 failed) · re-armed: (b) crates/sr-engine/src/scene.rs moved since its red
+redarm: 2 plants · 2 red · 0 vouched · 0 green · 0 errors · scope preset_cloud · 3 min · 2 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.preset_cloud.redarm.log
+observe_run · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint e5fc4c48e187) · 181 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-V1 2026-12-25T13:39:34-05:00
+observe_run · plant until-never-met · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/src/headless.rs moved since its red
+observe_run · plant continue-ignited-left-out · vouched (red at M1-D25 2026-12-25T09:49:15-05:00)
+observe_run · plant continue-ledger-start-lost · RED (proven: 3 failed) · re-armed: (b) crates/sr-engine/src/ledger.rs moved since its red
+observe_run · plant lone-sink-left-out · vouched (red at M1-D25 2026-12-25T09:49:15-05:00)
+observe_run · plant dt-empty-box-unbounded · vouched (red at M1-D25 2026-12-25T10:07:39-05:00)
+observe_run · plant ending-any-object · vouched (red at M1-D25 2026-12-25T09:49:15-05:00)
+observe_run · plant age-not-carried · vouched (red at M1-D25 2026-12-25T09:49:15-05:00)
+observe_run · plant wisp-cut-nominal · vouched (red at M1-D25 2026-12-25T10:07:39-05:00)
+observe_run · plant outflow-own-cell · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/shaders/summary.wgsl moved since its red
+redarm: 9 plants · 3 red · 6 vouched · 0 green · 0 errors · scope observe_run · 2 min · 3 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.observe_run.redarm.log
+objects · proven by M1-D25 2026-12-25T09:52:17-05:00 (centre-burning-from-block, centre-burning-unlit, identity-by-block, kinetic-t-radial, kinetic-t-required, light-to-heaviest, lone-sink-left-out, one-object, sink-not-carried, split-by-share, star-held-step-dark, tau-deg-every-block, x-n-mean-centre-cell) - not moved
+classify · proven by M1-V1 2026-12-25T14:48:16-05:00 (burn-rows-whole-object, burning-ladder-steps-down, classify-order, clock-follows-shown, core-collapse-any-mass, core-collapse-mass-only, core-collapse-x-n-rearmed, ending-hold-ten-tu, failed-star-unsettled, hold-tau-dyn, ignite-light-only, ignite-on-a-flash, iron-core-steps-back, main-sequence-light-window, neutron-star-old-row, neutron-star-without-collapse, remnant-steps-back-to-iron, remnant-unsettled, settled-no-rotation, snapshot-x-h-max-left-out, stage-steps-back, white-dwarf-any-mass, white-dwarf-centre-x-n, white-dwarf-hydrogen-unread, white-dwarf-virial-only) - not moved
+stage_order · proven by M1-V1 2026-12-25T13:52:30-05:00 (failed-star-unsettled, main-sequence-light-window, stage-steps-back, stage-steps-back-failed-star) - not moved
+stages · proven by M1-V1 2026-12-25T13:12:46-05:00 (stage-hold-long, stage-hold-one) - not moved
+endings · proven by M1-V1 2026-12-25T13:41:37-05:00 (fate-swap) - not moved
+touch · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint b3594eb0b50c) · 7 keyed file(s) compared in each arm's copy, no clean copy run · no copy record
+touch · plant edit-ignored · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/shaders/edit.wgsl moved since its red · no copy record: its failing check must be the plant's own - touch_window::the_erase_lands_in_the_massives_first_9000_steps
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope touch · 9 min · 1 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.touch.redarm.log
+conservation · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint 739b181ba849) · 12 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-V1 2026-12-25T13:41:31-05:00
+conservation · plant no-grav-work · vouched (red at M1-V1 2026-12-25T13:41:31-05:00)
+conservation · plant mid-predictor-sigma · vouched (red at M1-V1 2026-12-25T13:41:31-05:00)
+conservation · plant escaped-potential-unbooked · vouched (red at M1-V1 2026-12-25T13:41:31-05:00)
+conservation · plant ledger-w-start-phi · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/src/summary.rs moved since its red
+conservation · plant grav-net-self-force · vouched (red at M1-TR1a 2026-12-23T14:26:08-05:00)
+redarm: 5 plants · 1 red · 4 vouched · 0 green · 0 errors · scope conservation · 12 min · 1 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.conservation.redarm.log
+age · proven by M1-TR1a 2026-12-23T20:02:16-05:00 (age-burn-unbounded, phi-unclamped); M1-V1 2026-12-26T15:00:46-05:00 (age-jump-never-visible, age-pause-cuts-visit, burn-clock-skips-all) - not moved
+squeeze · proven by M1-TR1b 2026-12-24T17:37:07-05:00 (q-h-tiny); M1-V1 2026-12-26T15:09:01-05:00 (squeeze-label-sum, squeeze-label-tick) - not moved
+fit · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint 990d8b12b23a) · 4 keyed file(s) compared in each arm's copy, no clean copy run · no copy record
+fit · plant preset-wide · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/src/scene.rs moved since its red · no copy record: its failing check must be the plant's own - fit::the_giant_life_keeps_its_bound_gas_16_cells_from_the_edge
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope fit · 1 min · 1 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.fit.redarm.log
+fps · proven by M1-V1 2026-12-25T15:40:17-05:00 (no-clamp, white-dwarf-at-the-drop) - not moved
+top_speed · proven by M1-V1 2026-12-25T15:55:08-05:00 (max-half, white-dwarf-at-the-drop) - not moved
+virial · proven by M1-V1 2026-12-25T13:13:28-05:00 (pressure-scale) - not moved
+thermostat · proven by M1-V1 2026-12-25T14:48:12-05:00 (thermo-tol-wide) - not moved
+ending · proven by M1-D23 2026-12-25T04:02:34-05:00 (ending-band-swap, ending-collapse-names-mass, ending-iron-close-call, ending-remnant-names-mass) - not moved
+age_clock · proven by M1-D16 2026-12-24T15:56:11-05:00 (age-burn-unbounded, age-unclamped-unit) - not moved
+multi · proven by M1-V1 2026-12-25T13:56:52-05:00 (one-object) - not moved
+edits · proven by M0-D261 2026-12-13T22:15:53-05:00 (edit-potential-no-self); M1-V1 2026-12-25T13:50:07-05:00 (edit-frame-waited, edit-no-refresh); M1-T14 2026-12-27T20:42:19-05:00 (edit-carried-records-stale, edit-hard-edge, edit-ignored, edit-paused-queue-kept, edit-potential-unbooked, edit-share-ignored, edit-spin-lost, edit-stroke-disk-only, edit-zero-vacuum) - not moved
+edits_file · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint 43c3897f762b) · 137 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M0-V16-r2 2026-12-09T20:44:26-05:00
+edits_file · plant edits-trigger-late · RED (proven: 3 failed) · re-armed: (b) crates/sr-engine/src/headless.rs moved since its red
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope edits_file · 2 min · 1 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.edits_file.redarm.log
+fft_twin · proven by M1-V1 2026-12-25T14:45:19-05:00 (fft-twiddle-sign) - not moved
+riemann · proven by M1-V1 2026-12-25T14:47:19-05:00 (riemann-gamma) - not moved
+face_work · proven by M1-V1 2026-12-25T14:22:16-05:00 (face-work-mass-share, near-hll-off, near-share-heat, near-share-mass) - not moved
+sheet · proven by M1-V1 2026-12-25T14:46:40-05:00 (sheet-ring-kernel) - not moved
+sod · proven by M1-V1 2026-12-25T14:16:19-05:00 (hll-empty-star-gpu, hll-empty-star-twin, hll-for-hllc, hll-hot-face-gpu, hll-hot-face-twin, hll-swap) - not moved
+edges · proven by M1-V1 2026-12-25T14:26:08-05:00 (wall-copy) - not moved
+collapse · proven by M1-V1 2026-12-25T14:42:39-05:00 (grav-half) - not moved
+jeans · proven by M1-V1 2026-12-25T14:39:45-05:00 (face-work-heat-pays, no-pressure-flux) - not moved
+sun_burn · proven by M1-D29 2026-12-25T20:37:20-05:00 (burn-runaway, stall-constants) - not moved
+twin · proven by M1-V1 2026-12-25T13:54:05-05:00 (twin-skip-floors) - not moved
+cpu_gpu · proven by M1-D19 2026-12-24T16:23:01-05:00 (cfl-gpu, share-floor-off) - not moved
+heat_gauss · proven by M1-V1 2026-12-25T14:30:09-05:00 (chi-scale) - not moved
+heat_implicit · proven by M1-V1 2026-12-25T14:36:28-05:00 (solve-two-rounds, warm-no-reset) - not moved
+heat_limiter · proven by M1-V1 2026-12-25T14:36:47-05:00 (limiter-off) - not moved
+heat_stiff · proven by M1-V1 2026-12-25T14:32:05-05:00 (bound-u-squared, carry-commit-early, ceiling-unlimited, newton-one-pass, overflow-converged, ratio-unscaled, shift-every-heat-free, vcycle-carry-restart) - not moved
+heat_multigrid · proven by M1-D9 2026-12-22T20:10:21-05:00 (vcycle-direct-word, vcycle-no-coarse) - not moved
+radiation_force · proven by M1-V1 2026-12-25T14:34:05-05:00 (push-net-kept, push-uncapped, radforce-zero) - not moved
+grav_force · proven by M1-V1 2026-12-25T14:29:05-05:00 (grav-kernel-diagonal, grav-kernel-exponent, grav-kernel-transposed, grav-vacuum-mask-off) - not moved
+grav_selfforce · proven by M1-D16 2026-12-24T15:54:27-05:00 (grav-gradient-backward, grav-kernel-shift, grav-ring-one-sided, grav-twin-ring-one-sided) - not moved
+fft · proven by M1-D16 2026-12-24T15:54:46-05:00 (fft-gpu-bitreverse) - not moved
+time_control · proven by M0-D295 2026-12-21T13:59:29-05:00 (slowdown-auto-return, slowdown-supernova-no-takeover, slowdown-unclaimed-after-star, time-max-paced) - not moved
+strings · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint d8fb5478a28d) · 12 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-T3 2026-12-22T16:36:25-05:00
+strings · plant string-typo · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/strings.rs moved since its red
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope strings · 6 min · 1 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.strings.redarm.log
+formats · proven by M0-D272 2026-12-16T09:38:49-05:00 (format-age-no-hours, format-grouping, format-legend-uncapped, format-mass-no-floor, format-steps-plural, reading-uncapped) - not moved
+blackbody · proven by M0-D290 2026-12-21T11:32:20-05:00 (blackbody-matrix-transpose) - not moved
+adapter · proven by M1-D16 2026-12-24T15:55:57-05:00 (adapter-case) - not moved
+state · proven by M1-D7 2026-12-22T13:47:43-05:00 (state-inspect-row, state-renorm-skip) - not moved
+booking · proven by M1-D16 2026-12-24T15:56:49-05:00 (booking-row-skip) - not moved
+floors · proven by M1-V1 2026-12-25T14:15:29-05:00 (floors-no-cold-energy, hold-momentum-kept) - not moved
+dt · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint c91dc423b44b) · 139 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-V1 2026-12-25T14:37:28-05:00
+dt · plant dt-cfl-one · vouched (red at M1-V1 2026-12-25T14:37:28-05:00)
+dt · plant dt-last-scan-off · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/src/headless.rs moved since its red
+dt · plant dt-empty-box-unbounded · vouched (red at M1-V1 2026-12-25T14:37:28-05:00)
+redarm: 3 plants · 1 red · 2 vouched · 0 green · 0 errors · scope dt · 3 min · 1 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.dt.redarm.log
+box · proven by M1-D16 2026-12-24T15:58:27-05:00 (margin-zero) - not moved
+latch · proven by M0-D289 2026-12-21T09:24:38-05:00 (latch-bench-carry-open, latch-off) - not moved
+bench · proven by M1-V1 2026-12-25T15:55:52-05:00 (bench-no-render) - not moved
+warp · proven by M1-V1 2026-12-25T15:58:32-05:00 (dt-from-frame) - not moved
+timing · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint c81116179a01) · 136 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-V1 2026-12-25T15:59:59-05:00
+timing · plant timing-skip-pass · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/src/headless.rs moved since its red
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope timing · 1 min · 1 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.timing.redarm.log
+scene · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint 587dbda48a1b) · 174 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-V1 2026-12-25T14:15:07-05:00
+scene · plant scene-unknown-key · RED (proven: 2 failed) · re-armed: (b) crates/sr-engine/src/scene.rs moved since its red
+scene · plant scene-spin-ignored · RED (proven: 2 failed) · re-armed: (b) crates/sr-engine/src/scene.rs moved since its red
+redarm: 2 plants · 2 red · 0 vouched · 0 green · 0 errors · scope scene · 2 min · 2 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.scene.redarm.log
+dump · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint a3643448a623) · 179 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-V1 2026-12-25T14:06:21-05:00
+dump · plant dump-channel-order · vouched (red at M1-V1 2026-12-25T14:06:21-05:00)
+dump · plant dump-sim-time-skip · vouched (red at M1-V1 2026-12-25T14:06:21-05:00)
+dump · plant dump-flux-zero · vouched (red at M1-V1 2026-12-25T14:06:21-05:00)
+dump · plant dump-sinks-drop · vouched (red at M1-V1 2026-12-25T14:06:21-05:00)
+dump · plant headless-no-sinks · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/src/headless.rs moved since its red
+dump · plant warm-rate-not-dumped · vouched (red at M1-V1 2026-12-25T14:06:21-05:00)
+dump · plant dump-held-dropped · vouched (red at M1-V1 2026-12-25T14:06:21-05:00)
+dump · plant dt-empty-box-unbounded · vouched (red at M1-V1 2026-12-25T14:06:21-05:00)
+redarm: 8 plants · 1 red · 7 vouched · 0 green · 0 errors · scope dump · 2 min · 1 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.dump.redarm.log
+boot · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint 8dd1084ffe2f) · 160 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-V1 2026-12-25T16:00:48-05:00
+boot · plant scene-refuse · RED (proven: 1 failed; its own verdict NO-GO: launch.py smoke headless-boot did not end GO) · re-armed: (b) crates/sr-engine/src/scene.rs moved since its red
+boot · plant git-dirty-mark-dropped · RED (proven: 1 failed; its own verdict NO-GO: summary.json git is "57118c5" with a source changed, expected "57118c5-dirty") · re-armed: (b) crates/sr-engine/src/headless.rs moved since its red
+redarm: 2 plants · 2 red · 0 vouched · 0 green · 0 errors · scope boot · 55 s · 2 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.boot.redarm.log
+desktop · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint 949a25d5ff12) · 170 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-V1 2026-12-25T16:03:24-05:00
+desktop · plant port-handover-early · vouched (red at M1-TE1 2026-12-22T10:59:37-05:00)
+desktop · plant status-never-ready · RED (proven: desktop[window]: 1 failed; desktop[window]: its own verdict NO-GO: launch.py smoke game-xvfb did not end GO) · re-armed: (b) crates/sr-app/src/desktop.rs moved since its red
+desktop · plant launcher-no-stop · vouched (red at M1-TE1 2026-12-22T10:59:37-05:00)
+desktop · plant launcher-stop-all · vouched (red at M1-TE1 2026-12-22T10:59:37-05:00)
+desktop · plant launcher-decoy-left · vouched (red at M1-TE1 2026-12-22T10:59:37-05:00)
+desktop · plant launcher-start-ignored · vouched (red at M1-TE1 2026-12-22T10:59:37-05:00)
+desktop · plant port-no-fallback · vouched (red at M1-TE1 2026-12-22T10:59:37-05:00)
+desktop · plant world-not-drawn · RED (proven: desktop[world]: 1 failed; desktop[world]: its own verdict NO-GO: the world is not in the window) · re-armed: (b) crates/sr-app/src/desktop.rs moved since its red
+redarm: 8 plants · 2 red · 6 vouched · 0 green · 0 errors · scope desktop · 4 min · 2 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.desktop.redarm.log
+web · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint dfdccd1c62e1) · 178 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-V1 2026-12-25T16:05:04-05:00
+web · plant web-no-gpu-check · vouched (red at M1-T9 2026-12-26T13:17:51-05:00)
+web · plant web-autoload · vouched (red at M1-T5a 2026-12-22T20:32:08-05:00)
+web · plant never-ready · vouched (red at M1-T9 2026-12-26T13:17:51-05:00)
+web · plant smoke-no-sandbox · vouched (red at M1-V1 2026-12-26T13:51:42-05:00)
+web · plant web-no-port-range · RED (proven: web[ready-held]: 1 failed; web[ready-held]: its own verdict NO-GO: launch.py start web did not end GO) · re-armed: (b) tools/pb/launch.json moved since its red
+web · plant web-port-ignored · vouched (red at M1-T5a 2026-12-22T20:32:08-05:00)
+web · plant web-port-literal · RED (proven: web[ready-held]: 1 failed; web[ready-held]: its own verdict NO-GO: launch.py start web did not end GO) · re-armed: (b) tools/pb/launch.json moved since its red
+web · plant web-stop-lost · vouched (red at M1-T5a 2026-12-22T20:32:08-05:00)
+web · plant web-preset-not-dropped · RED (proven: web[preset]: 1 failed; web[preset]: its own verdict NO-GO: preset: no pixel of the 100 x 100 at the world's centre is dr) · re-armed: (b) crates/sr-app/src/desktop.rs moved since its red
+web · plant web-calibration-as-adapter · vouched (red at M1-T9 2026-12-26T13:17:51-05:00)
+web · plant web-stage-unreported · vouched (red at M1-T9 2026-12-26T13:17:51-05:00)
+web · plant web-home-relative · vouched (red at M1-T9 2026-12-26T13:17:51-05:00)
+redarm: 12 plants · 3 red · 9 vouched · 0 green · 0 errors · scope web · 3 min · 3 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.web.redarm.log
+capture · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint e165c24cd416) · 170 keyed file(s) compared in each arm's copy, no clean copy run · no copy record
+capture · plant capture-no-captions · vouched (red at M1-T15b 2026-12-28T02:29:53-05:00)
+capture · plant capture-edge-ignored · RED (proven: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the top bar of edge-leave is the same as edge's: th) · re-armed: (b) crates/sr-app/src/desktop.rs moved since its red · no copy record: its failing check must be the plant's own - read it in the log
+capture · plant capture-paint-ignored · RED (proven: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the world's upper-left corner of paint differs from) · re-armed: (b) crates/sr-app/src/desktop.rs moved since its red · no copy record: its failing check must be the plant's own - read it in the log
+capture · plant capture-star-panel-blank · RED (proven: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the right panel of select holds 3835 lit pixels, st) · re-armed: (b) crates/sr-app/src/desktop.rs moved since its red · no copy record: its failing check must be the plant's own - read it in the log
+capture · plant capture-hover-ignored · RED (proven: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the right panel of hover is the same as select's: t) · re-armed: (b) crates/sr-app/src/desktop.rs moved since its red · no copy record: its failing check must be the plant's own - read it in the log
+capture · plant capture-hover-off-world · RED (proven: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the right panel of hover-outside holds 10511 lit pi) · re-armed: (b) crates/sr-app/src/desktop.rs moved since its red · no copy record: its failing check must be the plant's own - read it in the log
+capture · plant capture-glow-white-ignored · RED (proven: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the world of star-glow-white is the same as star-gl) · re-armed: (b) crates/sr-app/src/desktop.rs moved since its red · no copy record: its failing check must be the plant's own - read it in the log
+capture · plant capture-zoom-ignored · RED (proven: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the world of star-zoom is the same as star-heat-fit) · re-armed: (b) crates/sr-app/src/desktop.rs moved since its red · no copy record: its failing check must be the plant's own - read it in the log
+capture · plant capture-preset-at-ignored · RED (proven: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the world's upper-left of drop-at is the same as st) · re-armed: (b) crates/sr-app/src/desktop.rs moved since its red · no copy record: its failing check must be the plant's own - read it in the log
+capture · plant capture-spin-ignored · RED (proven: capture[actions]: 1 failed; capture[actions]: its own verdict NO-GO: the left panel of spin is the same as drop-no-room') · re-armed: (b) crates/sr-app/src/desktop.rs moved since its red · no copy record: its failing check must be the plant's own - read it in the log
+redarm: 10 plants · 9 red · 1 vouched · 0 green · 0 errors · scope capture · 3 min · 8 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.capture.redarm.log
+measure_ui · proven by M1-V1 2026-12-25T16:05:25-05:00 (measure-no-write) - not moved
+licences · proven by M1-V1 2026-12-25T16:05:30-05:00 (gpl-dep) - not moved
+watch_only · proven by M1-D28 2026-12-25T16:21:11-05:00 (calibration-in-step, calibration-key-in-step, stage-in-step) - not moved
+calibration · proven by M0-D260 2026-12-13T20:33:13-05:00 (calibration-lossy-parse, calibration-world-ignored, const-drift, render-reserve-required) - not moved
+calibrate_cold · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint faac92447630) · 175 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-V1 2026-12-25T14:38:14-05:00
+calibrate_cold · plant calibrate-cold-matter · RED (proven: 7 failed) · re-armed: (b) crates/sr-engine/src/calibrate.rs moved since its red
+calibrate_cold · plant calibrate-base-world-kept · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/src/calibrate.rs moved since its red
+redarm: 2 plants · 2 red · 0 vouched · 0 green · 0 errors · scope calibrate_cold · 3 min · 2 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.calibrate_cold.redarm.log
+cold_core · proven by M1-V1 2026-12-25T14:17:01-05:00 (cold-exponent, cold-gpu-pressure, cold-scene-moved) - not moved
+held_core · proven by M0-D280 2026-12-17T21:26:02-05:00 (held-core-own-pull, hold-foot-off); M1-V1 2026-12-25T14:46:52-05:00 (held-core-gpu-whole-g, held-wall-elastic, held-wall-gpu-elastic, held-wall-gpu-pressure-only, held-wall-pressure-only, held-wall-unbalanced, hold-constants-ignored, hold-iron-exact, hold-iron-gate, hold-iron-half, hold-iron-refused, hold-iron-ungated, near-hll-off, near-share-heat, neutron-hold-ungated) - not moved
+calibrate_status · proven by M1-V1 2026-12-25T16:05:46-05:00 (calibrate-status-continued-total-steps, calibrate-status-flat-stale, calibrate-status-one-short, calibrate-status-wrong-stage) - not moved
+calibrate_bisect · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint b5bed3e4df47) · 185 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-V1 2026-12-25T13:47:23-05:00
+calibrate_bisect · plant bisect-tolerance · RED (proven: 3 failed) · re-armed: (b) crates/sr-engine/src/calibrate.rs moved since its red
+calibrate_bisect · plant calibrate-record-removed · RED (proven: 4 failed) · re-armed: (b) crates/sr-engine/src/calibrate.rs moved since its red
+calibrate_bisect · plant calibrate-resume-any-mass · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/src/calibrate.rs moved since its red
+calibrate_bisect · plant calibrate-progress-wrong-stage · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/src/calibrate.rs moved since its red
+calibrate_bisect · plant calibrate-heat-warnings-printed · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/src/headless.rs moved since its red
+calibrate_bisect · plant calibrate-up-until-ending · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/src/calibrate.rs moved since its red
+calibrate_bisect · plant calibrate-progress-every-ignored · RED (proven: 2 failed) · re-armed: (b) crates/sr-engine/src/calibrate.rs moved since its red
+calibrate_bisect · plant calibrate-checkpoint-without-observers · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/src/calibrate.rs moved since its red
+calibrate_bisect · plant calibrate-checkpoint-on-the-tick · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/src/calibrate.rs moved since its red
+calibrate_bisect · plant calibrate-checkpoint-step-unchecked · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/src/calibrate.rs moved since its red
+calibrate_bisect · plant continue-until-unchecked · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/src/headless.rs moved since its red
+calibrate_bisect · plant calibrate-one-step-never · RED (proven: 2 failed) · re-armed: (b) crates/sr-engine/src/headless.rs moved since its red
+redarm: 12 plants · 12 red · 0 vouched · 0 green · 0 errors · scope calibrate_bisect · 19 min · 4 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.calibrate_bisect.redarm.log
+calibrate_order · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint b532f8e3fc6d) · 177 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M0-D257 2026-12-13T20:24:56-05:00
+calibrate_order · plant calibrate-order-skip · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/src/calibrate.rs moved since its red
+calibrate_order · plant calibrate-first-white-dwarf · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/src/calibrate.rs moved since its red
+calibrate_order · plant light-speed-200 · vouched (red at M0-D257 2026-12-13T20:24:56-05:00)
+calibrate_order · plant calibrate-base-best-effort · RED (proven: 1 failed) · re-armed: (b) crates/sr-engine/src/calibrate.rs moved since its red
+redarm: 4 plants · 3 red · 1 vouched · 0 green · 0 errors · scope calibrate_order · 4 min · 3 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.calibrate_order.redarm.log
+readouts · proven by M0-D268 2026-12-14T15:50:43-05:00 (anchor-reverse, core-anchor-t-h) - not moved
+views · proven by M1-V1 2026-12-25T14:14:41-05:00 (views-colour-shift, views-emissivity-ignored, views-glow-setting-ignored, views-heat-linear, views-vacuum-black) - not moved
+extents · proven by M1-V1 2026-12-25T14:22:43-05:00 (extents-vacuum-counted) - not moved
+glow · proven by M0-D290 2026-12-21T10:48:39-05:00 (glow-luminance, glow-ring-off, glow-threshold) - not moved
+frames · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint 5b746d8d4458) · 136 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-V1 2026-12-25T16:06:31-05:00
+frames · plant frames-off-by-one · RED (proven: 4 failed) · re-armed: (b) crates/sr-engine/src/headless.rs moved since its red
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope frames · 21 s · 1 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.frames.redarm.log
+ui_topbar · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint 78e5a3172256) · 51 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-T9 2026-12-26T13:09:26-05:00
+ui_topbar · plant topbar-above-top · vouched (red at M1-T9 2026-12-26T13:09:26-05:00)
+ui_topbar · plant topbar-pause-width · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/desktop.rs moved since its red
+ui_topbar · plant topbar-paused-unmarked · vouched (red at M1-T9 2026-12-26T13:09:26-05:00)
+ui_topbar · plant topbar-home-on-desktop · vouched (red at M1-T9 2026-12-26T13:09:26-05:00)
+redarm: 4 plants · 1 red · 3 vouched · 0 green · 0 errors · scope ui_topbar · 6 min · 1 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.ui_topbar.redarm.log
+ui_banner · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint b0c9f99ec7c4) · 154 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-V1 2026-12-25T13:55:54-05:00
+ui_banner · plant banner-wrong-event · RED (proven: 6 failed) · re-armed: (b) crates/sr-app/src/ui/banner.rs moved since its red
+ui_banner · plant banner-bar-before-poll · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/banner.rs moved since its red
+ui_banner · plant banner-clear-in-flight · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/banner.rs moved since its red
+ui_banner · plant banner-notice-tied-to-setting · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/banner.rs moved since its red
+ui_banner · plant banner-latch-says-collapse · RED (proven: 5 failed) · re-armed: (b) crates/sr-app/src/ui/banner.rs moved since its red
+ui_banner · plant banner-iron-every-cut · RED (proven: 4 failed) · re-armed: (b) crates/sr-app/src/ui/banner.rs moved since its red
+ui_banner · plant banner-ring-restamped · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/banner.rs moved since its red
+redarm: 7 plants · 7 red · 0 vouched · 0 green · 0 errors · scope ui_banner · 7 min · 7 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.ui_banner.redarm.log
+ui_theme · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint 487041a15cb4) · 23 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-V1 2026-12-25T14:41:16-05:00
+ui_theme · plant theme-default-selection · vouched (red at M1-V1 2026-12-25T14:41:16-05:00)
+ui_theme · plant theme-follows-system · vouched (red at M1-V1 2026-12-25T14:41:16-05:00)
+ui_theme · plant theme-web-not-installed · vouched (red at M1-V1 2026-12-26T13:52:14-05:00)
+ui_theme · plant theme-status-body-size · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/desktop.rs moved since its red
+redarm: 4 plants · 1 red · 3 vouched · 0 green · 0 errors · scope ui_theme · 3 min · 1 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.ui_theme.redarm.log
+ui_world · proven by M1-V1 2026-12-26T13:51:48-05:00 (clear-without-confirm) - not moved
+ui_tools · proven by M1-D35 2026-12-28T13:01:48-05:00 (tools-cell-divide-first, tools-edge-in, tools-edge-out, tools-heat-full-strength, tools-hold-per-frame, tools-lists-neutron, tools-no-scroll, tools-stroke-from-pointer, tools-stroke-head-lost, tools-stroke-tail-lost) - not moved
+ui_presets · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint 98d8385b4517) · 154 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-V1 2026-12-25T14:41:51-05:00
+ui_presets · plant preset-no-disarm · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+ui_presets · plant preset-spin-on-at-start · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+redarm: 2 plants · 2 red · 0 vouched · 0 green · 0 errors · scope ui_presets · 3 min · 2 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.ui_presets.redarm.log
+ui_display · proven by M1-V1 2026-12-25T14:44:43-05:00 (display-reset-wrong) - not moved
+ui_star · proven by M1-D23 2026-12-25T04:02:45-05:00 (star-iron-close-call); M1-D25 2026-12-25T09:31:02-05:00 (star-held-push-read, star-held-step-dark); M1-T16 2026-12-28T02:41:41-05:00 (star-dark-as-ten-kelvin, star-escaping-counted, star-failed-at-once, star-hint-for-escaping, star-hole-surface, star-paused-edit-unread, star-protostar-unfallen, star-rate-still-as-zero, star-rate-while-paused, star-share-first-mass, star-spin-kept-at-clear, star-spin-on-all, star-spreading-named, star-surface-from-light) - not moved
+ui_legend · proven by M0-D278 2026-12-21T11:53:42-05:00 (legend-cursor-in-hole, legend-label-follows-mark, legend-label-over-title, legend-notices-stack, legend-pick-linear, legend-ticks-linear, legend-title-under-triangle) - not moved
+ui_zoom · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint 93a14fcc0a79) · 151 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-V1 2026-12-25T14:45:11-05:00
+ui_zoom · plant zoom-cell-drifts · vouched (red at M0-D294 2026-12-21T17:52:52-05:00)
+ui_zoom · plant zoom-border-over-cells · vouched (red at M0-D294 2026-12-21T17:52:52-05:00)
+ui_zoom · plant zoom-cell-edge-slips · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/left.rs moved since its red
+redarm: 3 plants · 1 red · 2 vouched · 0 green · 0 errors · scope ui_zoom · 6 min · 1 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.ui_zoom.redarm.log
+ui_remnant · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint 5702268fdc81) · 150 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-V1 2026-12-25T14:41:41-05:00
+ui_remnant · plant remnant-ring-unzoomed · RED (proven: 2 failed) · re-armed: (b) crates/sr-app/src/ui/remnant.rs moved since its red
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope ui_remnant · 1 min · 1 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.ui_remnant.redarm.log
+ui_inspect · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint aa32d459de72) · 151 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-V1 2026-12-25T14:40:25-05:00
+ui_inspect · plant inspect-mix-four · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/right.rs moved since its red
+ui_inspect · plant inspect-reading-split · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/right.rs moved since its red
+ui_inspect · plant inspect-hole-unnamed · RED (proven: 1 failed) · re-armed: (b) crates/sr-app/src/ui/right.rs moved since its red
+redarm: 3 plants · 3 red · 0 vouched · 0 green · 0 errors · scope ui_inspect · 6 min · 3 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-V3.ui_inspect.redarm.log
+20 group(s) side by side within 8 slots (at most 8 held at once), then 7 alone, one after another
+moved: 27 of 102 armed scopes, plants RED 66, GREEN 0, ERROR 0 · 32 min · box laserax-ai · 0 arms owed
+=== GO ===
+=== sweep ended rc 0 2026-12-28T19:59:58-05:00 ===

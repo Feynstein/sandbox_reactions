@@ -6,7 +6,7 @@
 
 use eframe::egui;
 use sr_engine::render::View;
-use sr_engine::scene::cloud_shape;
+use sr_engine::scene::{cloud_shape, SPIN_SHARE};
 use sr_engine::state::WorldConfig;
 use sr_engine::step::edit::{Edit, RADIUS};
 use sr_physics::registry::Elements;
@@ -228,14 +228,18 @@ pub enum PresetCommand {
     Arm(Preset),
     /// Esc.
     Disarm,
+    /// The box «Make it spin», ticked or not (m1_contrat.md §1.9).
+    Spin(bool),
 }
 
-/// The presets' state: the armed one, and the refusal under the world while it lasts.
+/// The presets' state: the armed one, the refusal under the world while it lasts, and the spin box.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Presets {
     armed: Option<Preset>,
     /// The egui time (s) `presets.no_room` stops showing at.
     refused_until: Option<f64>,
+    /// The box «Make it spin»: off when the game starts, and only the box changes it (m1_contrat.md §1.9).
+    spin: bool,
 }
 
 impl Presets {
@@ -243,18 +247,34 @@ impl Presets {
         self.armed
     }
 
-    /// Does what `command` asks. Arming or disarming takes the old refusal off the screen.
+    /// β of the next drop (m1_contrat.md §1.9): the game's one strength with the box ticked, none without it. Read at the
+    /// click that drops the star, so the box may be ticked after the preset is picked.
+    pub fn spin_share(&self) -> f64 {
+        if self.spin {
+            SPIN_SHARE
+        } else {
+            0.0
+        }
+    }
+
+    /// Does what `command` asks. Arming or disarming takes the old refusal off the screen; the box leaves both as they are.
     pub fn apply(&mut self, command: PresetCommand) {
-        self.refused_until = None;
-        self.armed = match command {
+        let armed = match command {
             PresetCommand::Arm(preset) => Some(preset),
             PresetCommand::Disarm => None,
+            PresetCommand::Spin(on) => {
+                self.spin = on;
+                return;
+            }
         };
+        self.armed = armed;
+        self.refused_until = None;
     }
 
     /// The armed preset was dropped: the click is spent.
     pub fn placed(&mut self) {
-        *self = Presets::default();
+        self.armed = None;
+        self.refused_until = None;
     }
 
     /// The engine refused the drop for lack of room, at egui time `now`: the preset stays armed for another click, and
@@ -342,10 +362,19 @@ pub struct PresetButton {
     pub armed: bool,
 }
 
-/// `presets.heading` and the three buttons.
+/// `presets.spin`, its note under it, and whether it is ticked (m1_contrat.md §1.9).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct SpinBox {
+    pub label: String,
+    pub note: String,
+    pub ticked: bool,
+}
+
+/// `presets.heading`, the spin box and the three buttons.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct PresetsSection {
     pub heading: String,
+    pub spin: SpinBox,
     pub buttons: Vec<PresetButton>,
 }
 
@@ -410,6 +439,11 @@ pub fn view(tools: &Tools, presets: &Presets, views: &Views, elements: &Elements
         elements: ElementsSection { heading: strings::get("tools.element_heading").to_string(), rows },
         presets: PresetsSection {
             heading: strings::get("presets.heading").to_string(),
+            spin: SpinBox {
+                label: strings::get("presets.spin").to_string(),
+                note: strings::get("presets.spin_note").to_string(),
+                ticked: presets.spin,
+            },
             buttons: Preset::ALL
                 .iter()
                 .map(|&preset| PresetButton {
@@ -1330,7 +1364,139 @@ mod tools_tests {
         tools.apply(Command::Larger);
         assert_eq!(views.active(), View::Density);
     }
+
+    /// Every widget egui lays out left of the world, by its id: its role and its rect in window points.
+    type Laid = std::collections::HashMap<egui::accesskit::NodeId, (egui::accesskit::Role, egui::Rect)>;
+
+    /// The window's left side as `desktop.rs` lays it out in a window of `size`, in the Density view — the tallest — between
+    /// bars of the window's heights, and the world beside it taking the wheel as the window does.
+    struct Window {
+        ctx: egui::Context,
+        size: egui::Vec2,
+        time: f64,
+        zoom: crate::ui::zoom::Zoom,
+        wheel: crate::ui::zoom::Wheel,
+    }
+
+    impl Window {
+        fn open(size: [f32; 2]) -> Window {
+            let ctx = egui::Context::default();
+            crate::ui::theme::install(&ctx);
+            ctx.enable_accesskit();
+            let (world, _) = crate::ui::legend::default_view();
+            let zoom = crate::ui::zoom::Zoom::home(world);
+            Window { ctx, size: size.into(), time: 0.0, zoom, wheel: Default::default() }
+        }
+
+        /// The panel's own area: under the top bar, over the status bar.
+        fn panel_area(&self) -> egui::Rect {
+            let centre = crate::desktop::default_centre();
+            let status = crate::desktop::WINDOW_SIZE[1] - centre.bottom();
+            egui::Rect::from_min_max(egui::pos2(0.0, centre.top()), egui::pos2(centre.left(), self.size.y - status))
+        }
+
+        /// One frame fed `events`.
+        fn pass(&mut self, events: Vec<egui::Event>) -> Laid {
+            let area = self.panel_area();
+            let (world, _) = crate::ui::legend::default_view();
+            let display = sr_engine::render::Display::default();
+            let model = view(&fresh(), &Presets::default(), &Views { view: View::Density }, &elements());
+            let shown = crate::ui::display::panel(View::Density, &display);
+            self.time += 1.0 / 60.0;
+            let (zoom, wheel, size) = (&mut self.zoom, &mut self.wheel, self.size);
+            let input = egui::RawInput {
+                screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, size)),
+                time: Some(self.time),
+                events,
+                ..Default::default()
+            };
+            let output = self.ctx.run_ui(input, |ui| {
+                egui::Panel::top("top").exact_size(area.top()).show(ui, |_| {});
+                egui::Panel::bottom("status").exact_size(size.y - area.bottom()).show(ui, |_| {});
+                crate::desktop::left_panel(ui, &model, View::Density, shown.as_ref());
+                egui::CentralPanel::no_frame().show(ui, |ui| {
+                    let rect = ui.available_rect_before_wrap();
+                    let response = ui.interact(rect, egui::Id::new("world"), egui::Sense::click_and_drag());
+                    if let Some(pos) = response.hover_pos() {
+                        crate::desktop::wheel_zoom(ui, pos, rect, world, wheel, zoom);
+                    }
+                });
+            });
+            let update = output.platform_output.accesskit_update.expect("accesskit is on");
+            update
+                .nodes
+                .iter()
+                .filter_map(|(id, node)| {
+                    let b = node.bounds()?;
+                    let rect = egui::Rect::from_min_max(egui::pos2(b.x0 as f32, b.y0 as f32), egui::pos2(b.x1 as f32, b.y1 as f32));
+                    // Widgets alone, not the containers round them, whose height is the window's.
+                    use egui::accesskit::Role;
+                    let widget = matches!(node.role(), Role::Label | Role::Button | Role::CheckBox | Role::Slider | Role::SpinButton);
+                    (widget && rect.left() < area.right()).then_some((*id, (node.role(), rect)))
+                })
+                .collect()
+        }
+
+        /// The pointer put on `pos`, the wheel turned there, and the frames egui's smooth scrolling takes.
+        fn turn(&mut self, pos: egui::Pos2, unit: egui::MouseWheelUnit, y: f32) -> Laid {
+            let wheel = egui::Event::MouseWheel {
+                unit,
+                delta: egui::vec2(0.0, y),
+                phase: egui::TouchPhase::Move,
+                modifiers: Default::default(),
+            };
+            self.pass(vec![egui::Event::PointerMoved(pos)]);
+            self.pass(vec![wheel]);
+            (0..90).map(|_| self.pass(Vec::new())).last().unwrap()
+        }
+    }
+
+    /// The controls among what was laid out: what a click or a drag reaches.
+    fn controls(laid: &Laid) -> Laid {
+        use egui::accesskit::Role;
+        let control = |role| matches!(role, Role::Button | Role::CheckBox | Role::Slider | Role::SpinButton);
+        laid.iter().filter(|(_, (role, _))| control(*role)).map(|(id, at)| (*id, *at)).collect()
+    }
+
+    /// M1-D35: the panel in the default window and in one 768 px high, both too short for it in the Density view.
+    #[test]
+    fn a_short_window_scrolls_the_left_panel_to_every_control() {
+        let settled = |w: &mut Window| (0..3).map(|_| w.pass(Vec::new())).last().unwrap();
+        // A window the panel fits in whole: what every control is, and where.
+        let mut tall = Window::open([1760.0, 2000.0]);
+        let whole = settled(&mut tall);
+        let model = view(&fresh(), &Presets::default(), &Views::default(), &elements());
+        let display = crate::ui::display::panel(View::Density, &Default::default()).unwrap();
+        // Tools, elements, presets and the spin box, views; the size slider and its value; each display slider and its
+        // value; Fit and Reset.
+        let count = model.tools.buttons.len() + model.elements.rows.len() + model.presets.buttons.len() + 1
+            + model.views.buttons.len() + 2 + 2 * display.controls.len() + usize::from(display.fit.is_some()) + 1;
+        assert_eq!(controls(&whole).len(), count);
+        assert!(controls(&whole).values().all(|(_, r)| tall.panel_area().contains_rect(*r)), "the tall window holds it whole");
+        for size in [crate::desktop::WINDOW_SIZE, [1024.0, 768.0]] {
+            let mut window = Window::open(size);
+            let area = window.panel_area();
+            let top = settled(&mut window);
+            // Nothing moves and nothing narrows, the notes included: the scroll bar takes no width.
+            assert!(top == whole, "{size:?}: the panel is laid out as in the tall window");
+            let inside = |laid: &Laid, id: &egui::accesskit::NodeId| area.contains_rect(laid[id].1);
+            assert!(controls(&top).into_keys().any(|id| !inside(&top, &id)), "{size:?}: too short for the panel");
+            let bottom = window.turn(area.center(), egui::MouseWheelUnit::Point, -10_000.0);
+            for id in controls(&whole).keys() {
+                assert!(inside(&top, id) || inside(&bottom, id), "{size:?}: {:?} is out of reach", whole[id]);
+            }
+            let last = controls(&bottom).values().map(|(_, r)| r.bottom()).fold(0.0, f32::max);
+            assert_eq!(last, area.bottom() - 9.0, "{size:?}: scrolled to the end, the margin and the border are under the last control");
+            assert_eq!(window.zoom.z(), 1, "{size:?}: the wheel over the panel never zooms");
+            // Over the world the wheel zooms as before, and the panel stays where it was left.
+            let past = egui::pos2(area.right() + 200.0, area.center().y);
+            let after = window.turn(past, egui::MouseWheelUnit::Line, 1.0);
+            assert_eq!(window.zoom.z(), 2, "{size:?}: the wheel over the world zooms");
+            assert!(after == bottom, "{size:?}: the wheel over the world leaves the panel alone");
+        }
+    }
 }
+
 
 #[cfg(test)]
 mod presets_tests {
@@ -1453,6 +1619,53 @@ mod presets_tests {
         // Esc with nothing armed changes nothing.
         presets.apply(PresetCommand::Disarm);
         assert_eq!(presets, Presets::default());
+    }
+
+    /// The edit the window queues for a Sun-like drop: `Sim::place`'s call, with the box as it stands.
+    fn dropped(presets: &Presets) -> Edit {
+        let (physics, elements) = (Physics::shipped().unwrap(), elements());
+        let world = crate::ui::legend::default_view().0;
+        let cell = [world.width / 2, world.height / 2];
+        Edit::drop_preset_spinning("sun", mass_of(Preset::Sun), presets.spin_share(), cell, world, &physics, &elements).unwrap()
+    }
+
+    /// M0's edit for the same drop, which knows nothing of a spin.
+    fn still_drop() -> Edit {
+        let (physics, elements) = (Physics::shipped().unwrap(), elements());
+        let world = crate::ui::legend::default_view().0;
+        Edit::drop_preset("sun", mass_of(Preset::Sun), [world.width / 2, world.height / 2], world, &physics, &elements).unwrap()
+    }
+
+    #[test]
+    fn the_spin_box_is_off_at_the_start_and_that_drop_is_m0s() {
+        let presets = Presets::default();
+        let spin = panel(&Tools::new(&elements()), &presets).presets.spin;
+        assert_eq!((spin.label.as_str(), spin.note.as_str()), ("Make it spin", "Turns slowly \u{b7} its ending may change"));
+        assert!(!spin.ticked);
+        assert_eq!(dropped(&presets), still_drop());
+    }
+
+    /// The preset is picked first, with the box off, and the box ticked after: the drop reads it at the click.
+    #[test]
+    fn a_ticked_box_spins_the_drop_and_only_the_box_changes_it() {
+        let ticked = |presets: &Presets| panel(&Tools::new(&elements()), presets).presets.spin.ticked;
+        let mut presets = Presets::default();
+        presets.apply(PresetCommand::Arm(Preset::Sun));
+        presets.refused(0.0);
+        presets.apply(PresetCommand::Spin(true));
+        // The tick leaves the armed preset and the refusal on the screen.
+        assert_eq!((presets.armed(), presets.notices(1.0).len(), ticked(&presets)), (Some(Preset::Sun), 2, true));
+        assert_eq!(presets.spin_share(), SPIN_SHARE);
+        assert_ne!(dropped(&presets), still_drop());
+        presets.placed();
+        assert_eq!((presets.armed(), ticked(&presets)), (None, true), "a drop leaves the box");
+        presets.apply(PresetCommand::Arm(Preset::Giant));
+        presets.apply(preset_key_command(egui::Key::Escape).unwrap());
+        assert_eq!((presets.armed(), ticked(&presets)), (None, true), "Esc leaves the box");
+        // Clear is the bar's command and the engine's edit: no key of it reaches the presets.
+        assert_eq!(preset_key_command(egui::Key::Delete), None);
+        presets.apply(PresetCommand::Spin(false));
+        assert_eq!((ticked(&presets), dropped(&presets)), (false, still_drop()));
     }
 
     /// The outline and the refusal read one cloud, at the radius the engine lays it out with (§2.10: 40 cells × √(M / M₀),

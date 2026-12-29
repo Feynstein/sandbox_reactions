@@ -69,6 +69,10 @@ nothing in it. The boundary is in `docs/agent/architecture.md` § The observer b
 - **Identity.** An object inherits the id of the previous frame's object it shares the most block mass with (above the
   fraction §1.9.2 names); else a fresh id. A merge keeps the heavier id; a split gives the larger part the id and the rest
   fresh ones. **Ids are never reused.** A box that moves between frames is handled (blocks are matched in world cells).
+- **The spin mark (M1-T16, m1_contrat.md §1.10).** A drop with a spin marks, in the first frame read back that holds it, every object whose
+  centre is within the cloud's radius of the drop's cell (`Frames::spun_drop` → `Stars::spun_landed`). A marked star reads `star.spin` under its
+  «Fate». The mark goes with the id, so a merge keeps it only when the marked object's id survives, and Clear forgets it. It is what the
+  player asked for at the drop, not a reading of the gas: no observer and no `summary.json` knows it.
 - **Declared where §1.9.2 is silent** (all in `milestones/m0/tasks/M0-T58.md`, cheap to reverse): a sink's block joins its
   object even under the density threshold; R and R_core are floored at half a block; the identity weight of a block is its
   gas plus its sinks, the shared weight the per-block minimum of the two frames', matched greedily (ties: the lower id); the

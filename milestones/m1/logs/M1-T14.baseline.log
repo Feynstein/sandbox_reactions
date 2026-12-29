@@ -1,0 +1,47 @@
+== RTX 5090 ==
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 8.10s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test edit::a_still_drop_is_m0s_bit_for_bit ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+still drop fingerprint: planes 70da696f163d8ef0, booking b2c560509f9fea1d
+
+thread 'edit::a_still_drop_is_m0s_bit_for_bit' (1895541) panicked at crates/sr-engine/tests/gpu/edit.rs:1417:5:
+assertion `left == right` failed: the still drop is not M0's
+  left: (8131928003006271216, 12881808208554879517)
+ right: (0, 0)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    edit::a_still_drop_is_m0s_bit_for_bit
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 630 filtered out; finished in 0.35s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
+== Quadro RTX 4000 ==
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test edit::a_still_drop_is_m0s_bit_for_bit ... SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+still drop fingerprint: planes fa5895ae7355c709, booking c567fc001c02d30a
+
+thread 'edit::a_still_drop_is_m0s_bit_for_bit' (1895578) panicked at crates/sr-engine/tests/gpu/edit.rs:1417:5:
+assertion `left == right` failed: the still drop is not M0's
+  left: (18039332883924371209, 14224615025473147658)
+ right: (0, 0)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    edit::a_still_drop_is_m0s_bit_for_bit
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 630 filtered out; finished in 0.67s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`

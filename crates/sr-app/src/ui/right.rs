@@ -58,6 +58,8 @@ pub struct Facts {
     pub cloud_share: f64,
     /// The prediction, or the ending once a remnant has held (§1.9.5); none when the mass is not a number.
     pub readout: Option<Readout>,
+    /// Dropped with a spin (m1_contrat.md §1.10): `star.spin` under its `star.fate`.
+    pub spun: bool,
     pub age_years: f64,
     /// Years gained per wall second (`star.rate`); none before the clock has two instants of the object, or with no frame
     /// in the last wall second.
@@ -150,7 +152,7 @@ fn fate_text(prediction: Prediction) -> String {
 }
 
 /// The readout's panel for the selected star (§4.6): the stage, `star.mass`, `star.fate` — or `star.ending` once a remnant
-/// holds —, `star.remnant` while its remnant is ringed (§0.5 [M0-D138], ui::remnant), `star.age`, `star.rate` (not while
+/// holds —, `star.spin` under the fate of a star dropped with a spin (m1_contrat.md §1.10), `star.remnant` while its remnant is ringed (§0.5 [M0-D138], ui::remnant), `star.age`, `star.rate` (not while
 /// `paused`; `star.rate_still` in its place under [`STILL_RATE`]), `star.surface` (`star.surface_dark` with no
 /// light), `star.core` — neither for a black hole, which has no surface and no core to read (§0.5
 /// [M0-D267]: they were the ring's round it); `objects` is how many the world holds.
@@ -161,7 +163,12 @@ pub fn view(star: Option<&Facts>, objects: usize, paused: bool) -> StarPanel {
     };
     let mut lines = vec![strings::get(&stage_key(star.stage, star.supergiant)).to_string(), fill("star.mass", &[("mass", &format::mass(star.mass_suns)), ("share", &format::percent(star.cloud_share))])];
     match star.readout {
-        Some(Readout::Predicted(prediction)) => lines.push(fill("star.fate", &[("fate", &fate_text(prediction))])),
+        Some(Readout::Predicted(prediction)) => {
+            lines.push(fill("star.fate", &[("fate", &fate_text(prediction))]));
+            if star.spun {
+                lines.push(strings::get("star.spin").to_string());
+            }
+        }
         Some(Readout::Ended(ending)) => lines.push(fill("star.ending", &[("ending", strings::get(ending.key()))])),
         None => {}
     }
@@ -213,6 +220,10 @@ pub struct Stars {
     exploded: BTreeSet<u32>,
     /// The most M each object has held since its id was given — `star.mass`'s «of its cloud» (§0.5 [M0-D268]).
     peak_mass: BTreeMap<u32, f64>,
+    /// The objects a drop with a spin marked (m1_contrat.md §1.10): the mark goes with the id.
+    spun: BTreeSet<u32>,
+    /// The drops with a spin that land in the frame about to be read: each cloud's cell and radius.
+    landed: Vec<([u32; 2], f64)>,
     /// The last frame's sinks as the inspector names them (§0.5 [M0-D267]).
     holes: Vec<Hole>,
     /// c_sb (§2.7), of a sink's accretion radius (§2.6).
@@ -242,6 +253,8 @@ impl Stars {
             collapse_mass: BTreeMap::new(),
             exploded: BTreeSet::new(),
             peak_mass: BTreeMap::new(),
+            spun: BTreeSet::new(),
+            landed: Vec::new(),
             holes: Vec::new(),
             c_sb: physics.get("c_sb").ok_or("physics.json holds no c_sb")?,
             selected: None,
@@ -309,6 +322,7 @@ impl Stars {
             self.clocked.entry(o.id).or_insert(wall);
         }
         self.keep_peaks(&objects);
+        self.keep_marks(&objects);
         self.keep_holes(summary);
         if self.selected.is_some_and(|id| !objects.iter().any(|o| o.id == id)) {
             self.selected = None;
@@ -327,6 +341,7 @@ impl Stars {
         self.collapse_mass.retain(|id, _| objects.iter().any(|o| o.id == *id));
         self.exploded.retain(|id| objects.iter().any(|o| o.id == *id));
         self.keep_peaks(&objects);
+        self.keep_marks(&objects);
         self.keep_holes(summary);
         if self.selected.is_some_and(|id| !objects.iter().any(|o| o.id == id)) {
             self.selected = None;
@@ -340,6 +355,22 @@ impl Stars {
         for o in objects {
             let peak = self.peak_mass.entry(o.id).or_insert(o.mass);
             *peak = peak.max(o.mass);
+        }
+    }
+
+    /// A drop with a spin lands in the next frame read: `radius` cells round `cell` (ui::banner::Frames).
+    pub fn spun_landed(&mut self, cell: [u32; 2], radius: f64) {
+        self.landed.push((cell, radius));
+    }
+
+    /// A gone id's mark goes with it; in the frame a spun drop lands, every object whose centre lies within the cloud's
+    /// radius of the drop's cell is marked (m1_contrat.md §1.10).
+    fn keep_marks(&mut self, objects: &[Object]) {
+        self.spun.retain(|id| objects.iter().any(|o| o.id == *id));
+        for (cell, radius) in self.landed.drain(..) {
+            let at = [f64::from(cell[0]) + 0.5, f64::from(cell[1]) + 0.5];
+            let inside = objects.iter().filter(|o| (o.centre[0] - at[0]).hypot(o.centre[1] - at[1]) <= radius);
+            self.spun.extend(inside.map(|o| o.id));
         }
     }
 
@@ -448,6 +479,7 @@ impl Stars {
             mass_suns: self.translations.mass.to_suns(self.held_mass(o)),
             cloud_share: self.peak_mass.get(&o.id).filter(|&&peak| peak > 0.0).map_or(100.0, |&peak| 100.0 * self.held_mass(o) / peak),
             readout: self.predictor.shown_readout(o.mass, display),
+            spun: self.spun.contains(&o.id),
             age_years: self.ages.age(o.id).unwrap_or(0.0),
             rate: self.rate(o.id, wall),
             // The light flowing out of the star itself, not its share of the light at the world's border (m1_contrat.md §1.8).
@@ -633,6 +665,7 @@ mod star_tests {
             mass_suns: 1.0,
             cloud_share: 97.8,
             readout: Some(Readout::Predicted(Prediction::Sure(Fate::WhiteDwarf))),
+            spun: false,
             age_years: 4.57e9,
             rate: Some(12_300.0),
             surface_kelvin: Some(5770.0),
@@ -820,6 +853,7 @@ mod star_tests {
             unbound: 0.0,
             sinks: 0,
             outflow: 0.0,
+            turning: 0.0,
         };
         let mut blocks = vec![empty.clone(); 24];
         for &(col, row, mass) in stars {
@@ -1431,6 +1465,85 @@ mod star_tests {
         through(&mut frames, &mut time, true, (4, 0.4), &[]);
         assert_eq!(frames.stars().panel(0.0, true).note.as_deref(), none, "after its edits' frame");
         assert_eq!((frames.stars().count(), frames.stars().last_sim), (0, 0.4), "no object, no sim time passed");
+    }
+
+    // M1-T16 (m1_contrat.md §1.10, G-WARN): the line of a star dropped with a spin.
+
+    const WARNING: &str = "Spinning: the ending may differ";
+
+    /// Whether the star at block column `col` of the top row reads the warning, selected by a right click on its centre.
+    fn warns(frames: &mut Frames, col: u32) -> bool {
+        frames.stars_mut().select_at([col * 4 + 2, 2]);
+        frames.stars().panel(0.0, true).lines.iter().any(|l| l == WARNING)
+    }
+
+    #[test]
+    fn a_spun_star_reads_the_warning_under_fate_and_not_under_ending() {
+        let (mut frames, mut time) = frames();
+        let star = [(0, 0, 3000.0)];
+        // A frame in flight at the drop does not hold the cloud, and neither does one that begins no step (a carried step's end).
+        frames.submitted(false);
+        frames.spun_drop([2, 2], 5.0);
+        through(&mut frames, &mut time, false, (1, 0.1), &star);
+        assert!(!warns(&mut frames, 0), "read from a frame submitted before the drop");
+        through(&mut frames, &mut time, false, (1, 0.1), &star);
+        assert!(!warns(&mut frames, 0), "read from a frame that began no step");
+        through(&mut frames, &mut time, false, (2, 0.2), &star);
+        through(&mut frames, &mut time, false, (3, 0.3), &star);
+        let lines = frames.stars().panel(0.0, true).lines;
+        assert!(lines[2].starts_with("Fate: "), "{lines:?}");
+        assert_eq!(lines[3], WARNING, "right under the fate: {lines:?}");
+        // The paused clock's drop lands in its edits' frame, with no step.
+        let (mut paused, mut time) = self::frames();
+        paused.spun_drop([2, 2], 5.0);
+        through(&mut paused, &mut time, true, (0, 0.0), &star);
+        assert!(warns(&mut paused, 0), "the edits' frame");
+        // An ending takes the fate's place, and the warning goes with the fate.
+        let ended = Facts { spun: true, readout: Some(Readout::Ended(Ending::WhiteDwarf)), ..facts() };
+        let got = self::lines(&ended, false);
+        assert_eq!(got[2], "Ending: white dwarf");
+        assert!(got.iter().all(|l| l != WARNING), "under «Ending»: {got:?}");
+    }
+
+    #[test]
+    fn a_still_star_and_a_piece_that_split_off_read_no_warning() {
+        let (mut frames, mut time) = frames();
+        // A spun cloud round block (0, 0), and a still star six blocks away.
+        frames.spun_drop([2, 2], 4.0);
+        through(&mut frames, &mut time, false, (1, 0.1), &[(0, 0, 6000.0), (1, 0, 1000.0), (2, 0, 1000.0), (6, 0, 3000.0)]);
+        assert!(warns(&mut frames, 0), "the spun star");
+        assert!(!warns(&mut frames, 6), "the still one");
+        // The middle block empties: the piece that holds the centre keeps the id and the mark, the other is new.
+        through(&mut frames, &mut time, false, (2, 0.2), &[(0, 0, 6000.0), (2, 0, 1000.0), (6, 0, 3000.0)]);
+        assert!(warns(&mut frames, 0), "the piece that holds the centre");
+        assert!(!warns(&mut frames, 2), "the piece that split off");
+        // Joined with a still star, the heavier id survives (M0 §0.5 [M0-D97]) and the mark goes, or stays, with it.
+        for (still, marked) in [(3000.0, true), (8000.0, false)] {
+            let (mut frames, mut time) = self::frames();
+            frames.spun_drop([2, 2], 4.0);
+            through(&mut frames, &mut time, false, (1, 0.1), &[(0, 0, 6000.0), (2, 0, still)]);
+            through(&mut frames, &mut time, false, (2, 0.2), &[(0, 0, 6000.0), (1, 0, 1000.0), (2, 0, still)]);
+            assert_eq!(frames.stars().count(), 1, "joined");
+            assert_eq!(warns(&mut frames, 0), marked, "a still star of {still} joined to a spun one of 6000");
+        }
+    }
+
+    #[test]
+    fn clear_forgets_the_mark() {
+        let (mut frames, mut time) = frames();
+        let star = [(0, 0, 3000.0)];
+        frames.spun_drop([2, 2], 5.0);
+        through(&mut frames, &mut time, false, (1, 0.1), &star);
+        assert!(warns(&mut frames, 0), "marked before the Clear");
+        // Clear, then a still drop before any empty frame is read: the new world's tracker hands out the same id again.
+        frames.clear();
+        through(&mut frames, &mut time, true, (1, 0.1), &star);
+        assert!(!warns(&mut frames, 0), "a still star dropped after Clear");
+        // A spun drop still to land when Clear is asked is wiped with the world.
+        frames.spun_drop([2, 2], 5.0);
+        frames.clear();
+        through(&mut frames, &mut time, true, (1, 0.1), &star);
+        assert!(!warns(&mut frames, 0), "a spun drop cleared before it was read");
     }
 }
 

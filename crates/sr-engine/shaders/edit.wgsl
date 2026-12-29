@@ -11,13 +11,15 @@
 // walks the queued records in order and applies each to its own cell only: no atomic, the same queue gives the same bits
 // (§1.3.4). `edit_finish` empties the queue and, for a Clear, removes the sinks.
 //
-// What each kind does to a cell (m0_contrat.md §1.12; all at rest, momentum density unchanged):
+// What each kind does to a cell (m0_contrat.md §1.12; all at rest, momentum density unchanged, but a turning drop):
 // A brush record (paint, erase, heat, cool) acts on the cells within its radius of the segment from its stroke's start
 // (W_FX, W_FY: the last frame's cell of a held tool that moved, else its own cell) to its cell — a still frame's disk, a
 // moved one's capsule (§0.5 [M0-D277]); its share already spread over the swept cells (step/edit.rs `stroke_spread`).
 // - paint: inside the disk, ΔΣ = paint_sigma × share × the edge's fade (`paint_edge`, §0.5 [M0-D270]) of the species at
 //   T = paint_t, mixed by mass — the other tools act on the whole disk alike;
 // - drop: where the preset cloud's patch holds Σ_p, that mass at the cloud's temperature and composition, mixed likewise;
+//   a cloud that turns (m1_contrat.md §1.9: Ω ≠ 0) lands with v = Ω × r, r from the cloud's centre to the cell's: momentum
+//   and energy are sums, as the scene adds objects that overlap;
 // - erase, clear: the floor state — Σ_floor, u = 0, T_floor, pure hydrogen (M0-T3's default composition); a clear also
 //   empties the hold's mask (§2.7 [M0-TG2]), so the step's P4 meets no held cell — the other kinds leave it to P8;
 // - heat, cool: ε_th × heat_factor or cool_factor raised to the share, floored at T_floor, on cells that are not vacuum.
@@ -98,7 +100,7 @@ const DROP: u32 = 5u;
 const CLEAR: u32 = 6u;
 
 // Record words: kind, x, y, radius, species, then a drop's patch x0, y0, w, h and offset (in cells), its temperature and
-// its composition from word 11.
+// its composition from word 11, then a turning drop's Ω and centre (f32 bits), 0 for a still one.
 const W_KIND: u32 = 0u;
 const W_X: u32 = 1u;
 const W_Y: u32 = 2u;
@@ -116,6 +118,9 @@ const W_PH: u32 = 8u;
 const W_POFF: u32 = 9u;
 const W_T: u32 = 10u;
 const W_X0: u32 = 11u;
+const W_OMEGA: u32 = 21u;
+const W_CX: u32 = 22u;
+const W_CY: u32 = 23u;
 
 fn word(k: u32, w: u32) -> u32 {
     return queue[HEAD + k * REC + w];
@@ -248,6 +253,29 @@ fn deposit(c: ptr<function, Cell>, ds: f32, xp: array<f32, 10>, eps_p: f32) -> v
     return vec2<f32>(s1 - s0, e1 - e0);
 }
 
+// [`deposit`] of gas moving at `v` (m1_contrat.md §1.9): momentum and energy are sums — the cell's momentum gains ds v and
+// its energy ds (ε_th + ½|v|²), the cold energy following the new Σ and composition. What the two gases' difference of
+// velocity held is heat in the sum.
+fn deposit_moving(c: ptr<function, Cell>, ds: f32, xp: array<f32, 10>, eps_p: f32, v: vec2<f32>) -> vec2<f32> {
+    let s0 = (*c).sigma;
+    let e0 = (*c).energy;
+    let comp0 = composition((*c).x);
+    let u0 = select(0.0, s0 * eps_cold(s0, comp0.y_e, (*c).x[ID_N]), s0 > 0.0);
+    let s1 = s0 + ds;
+    var x1: array<f32, 10>;
+    for (var i = 0u; i < N_SPECIES; i++) {
+        x1[i] = (s0 * (*c).x[i] + ds * xp[i]) / s1;
+    }
+    let comp1 = composition(x1);
+    let u1 = s1 * eps_cold(s1, comp1.y_e, x1[ID_N]);
+    let e1 = e0 + ds * (eps_p + 0.5 * dot(v, v)) + (u1 - u0);
+    (*c).sigma = s1;
+    (*c).mom += ds * v;
+    (*c).energy = e1;
+    (*c).x = x1;
+    return vec2<f32>(s1 - s0, e1 - e0);
+}
+
 // The floor state in place of the cell. Returns (mass lost, ΔE).
 fn to_floor(c: ptr<function, Cell>) -> vec2<f32> {
     let s = eos.sigma_floor;
@@ -343,7 +371,15 @@ fn edit_cells(@builtin(global_invocation_id) id: vec3<u32>) {
                         xp[i] = bitcast<f32>(word(k, W_X0 + i));
                     }
                     let eps_p = bitcast<f32>(word(k, W_T)) * composition(xp).inv_mu;
-                    let d = deposit(&c, sp, xp, eps_p);
+                    let omega = bitcast<f32>(word(k, W_OMEGA));
+                    var d: vec2<f32>;
+                    if (omega == 0.0) {
+                        d = deposit(&c, sp, xp, eps_p);
+                    } else {
+                        let centre = vec2<f32>(bitcast<f32>(word(k, W_CX)), bitcast<f32>(word(k, W_CY)));
+                        let r_c = vec2<f32>(f32(px), f32(py)) + 0.5 - centre;
+                        d = deposit_moving(&c, sp, xp, eps_p, omega * vec2<f32>(-r_c.y, r_c.x));
+                    }
                     mass.z += d.x;
                     en[4] += d.y;
                     touched = true;

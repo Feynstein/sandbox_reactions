@@ -1,0 +1,12 @@
+--- a/crates/sr-app/src/ui/right.rs
++++ b/crates/sr-app/src/ui/right.rs
+@@ -369,7 +369,8 @@
+         self.spun.retain(|id| objects.iter().any(|o| o.id == *id));
+         for (cell, radius) in self.landed.drain(..) {
+             let at = [f64::from(cell[0]) + 0.5, f64::from(cell[1]) + 0.5];
+-            let inside = objects.iter().filter(|o| (o.centre[0] - at[0]).hypot(o.centre[1] - at[1]) <= radius);
++            // Planted: every object of the world marked, the cloud's radius ignored.
++            let inside = objects.iter().filter(|o| (o.centre[0] - at[0]).hypot(o.centre[1] - at[1]) <= radius.max(f64::INFINITY));
+             self.spun.extend(inside.map(|o| o.id));
+         }
+     }

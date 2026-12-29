@@ -1,0 +1,24 @@
+--- a/crates/sr-app/src/ui/left.rs
++++ b/crates/sr-app/src/ui/left.rs
+@@ -233,13 +233,20 @@
+ }
+ 
+ /// The presets' state: the armed one, the refusal under the world while it lasts, and the spin box.
+-#[derive(Clone, Copy, Debug, Default, PartialEq)]
++#[derive(Clone, Copy, Debug, PartialEq)]
+ pub struct Presets {
+     armed: Option<Preset>,
+     /// The egui time (s) `presets.no_room` stops showing at.
+     refused_until: Option<f64>,
+     /// The box «Make it spin»: off when the game starts, and only the box changes it (m1_contrat.md §1.9).
+     spin: bool,
++}
++
++// Planted: the box is ticked when the game starts (M1-T15a's plant).
++impl Default for Presets {
++    fn default() -> Self {
++        Presets { armed: None, refused_until: None, spin: true }
++    }
+ }
+ 
+ impl Presets {

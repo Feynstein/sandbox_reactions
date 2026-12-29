@@ -33,6 +33,8 @@ pub enum Action {
     /// and a click on cell `at` (the world's centre when there is none) drops it (the engine's DropPreset). A drop that does not fit
     /// leaves it armed with `presets.no_room` on screen, as the window does, and the capture goes on.
     Preset { name: String, at: Option<[u32; 2]> },
+    /// `{"spin": true|false}` — the panel's box «Make it spin», read at the drop: a star already dropped stays as it is.
+    Spin(bool),
     /// `{"rung": k}` — the key k of the bar (§4.10): 1…9 the numbered rungs in order, 0 Max. A key past the ladder (it is cut
     /// at TOP / 1.5, §1.8.2) does nothing, as pressing it does.
     Rung(usize),
@@ -124,6 +126,10 @@ fn parse_action(step: &str, value: &Value) -> Result<Action, String> {
             .as_bool()
             .map(Action::Pause)
             .ok_or_else(|| format!("step {step:?}: action \"pause\" takes true or false, got {arg}")),
+        "spin" => arg
+            .as_bool()
+            .map(Action::Spin)
+            .ok_or_else(|| format!("step {step:?}: action \"spin\" takes true or false, got {arg}")),
         "steps" => arg
             .as_u64()
             .map(Action::Steps)

@@ -1,0 +1,111 @@
+# M1-D34 2026-12-28T00:05:18-05:00 1: game-offscreen alone, port free
+game-offscreen: not ready within 90s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-D34.launch.game-offscreen.log)
+game-offscreen: pid 3675270 stopped; its X server :99, pid 3675267 stopped
+game-offscreen: log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-D34.launch.game-offscreen.log
+services: 1, ready: 0, failures: 1
+FAIL game-offscreen: not ready within 90s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-D34.launch.game-offscreen.log)
+=== NO-GO: 1 failure(s) ===
+# 2026-12-28T00:06:49-05:00 2: game-xvfb stopped, port polled every 2 ms
+game-xvfb: ready on http://127.0.0.1:47811/status, 2.1s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-D34.launch.game-xvfb.log)
+services: 1, ready: 1
+=== GO ===
+
+0.001 connect=0 self=False threads=(71, 'S') stop_exit=None
+0.009 connect=0 self=False threads=(71, 'R') stop_exit=None
+0.016 connect=0 self=False threads=(71, 'S') stop_exit=None
+0.042 connect=0 self=False threads=(4, 'Z') stop_exit=None
+0.044 connect=0 self=False threads=(2, 'Z') stop_exit=None
+0.068 connect=0 self=False threads=(2, 'Z') stop_exit=0
+0.099 connect=111 self=False threads=(2, 'Z') stop_exit=0
+0.131 connect=111 self=False threads=None stop_exit=0
+game-xvfb: pid 3682917 stopped; its X server :99, pid 3682916 stopped
+services: 1, stopped: 1
+=== GO ===
+
+TIME-WAIT 0      0                                   127.0.0.1:47811       127.0.0.1:38800                                            
+TIME-WAIT 0      0                                   127.0.0.1:47811       127.0.0.1:49288                                            
+TIME-WAIT 0      0                                   127.0.0.1:47811       127.0.0.1:38748                                            
+TIME-WAIT 0      0                                   127.0.0.1:47811       127.0.0.1:38876                                            
+TIME-WAIT 0      0                                   127.0.0.1:47811       127.0.0.1:49632                                            
+TIME-WAIT 0      0                                   127.0.0.1:47811       127.0.0.1:43274                                            
+TIME-WAIT 0      0                                   127.0.0.1:47811       127.0.0.1:38974                                            
+TIME-WAIT 0      0                                   127.0.0.1:47811       127.0.0.1:37492                                            
+TIME-WAIT 0      0                                   127.0.0.1:47811       127.0.0.1:49572                                            
+TIME-WAIT 0      0                                   127.0.0.1:47811       127.0.0.1:41058                                            
+TIME-WAIT 0      0                                   127.0.0.1:47811       127.0.0.1:37336                                            
+TIME-WAIT 0    
+# 2026-12-28T00:06:53-05:00 2: game-offscreen stopped, port polled every 2 ms
+game-offscreen: not ready within 90s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-D34.launch.game-offscreen.log)
+services: 1, ready: 0
+FAIL game-offscreen: not ready within 90s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-D34.launch.game-offscreen.log)
+=== NO-GO: 1 failure(s) ===
+
+0.000 connect=0 self=False threads=(8, 'S') stop_exit=None
+0.033 connect=0 self=False threads=None stop_exit=None
+0.035 connect=0 self=False threads=(2, 'Z') stop_exit=None
+0.048 connect=111 self=False threads=(2, 'Z') stop_exit=None
+0.059 connect=111 self=False threads=(2, 'Z') stop_exit=0
+0.139 connect=111 self=False threads=None stop_exit=0
+game-offscreen: pid 3683080 stopped; its X server :99, pid 3683079 stopped
+services: 1, stopped: 1
+=== GO ===
+
+TIME-WAIT  0      0                                   127.0.0.1:47811       127.0.0.1:43272                                            
+TIME-WAIT  0      0                                   127.0.0.1:47811       127.0.0.1:41120                                            
+TIME-WAIT  0      0                                   127.0.0.1:47811       127.0.0.1:40288                                            
+TIME-WAIT  0      0                                   127.0.0.1:47811       127.0.0.1:41250                                            
+TIME-WAIT  0      0                                   127.0.0.1:47811       127.0.0.1:33550                                            
+TIME-WAIT  0      0                                   127.0.0.1:47811       127.0.0.1:33428                                            
+TIME-WAIT  0      0                                   127.0.0.1:47811       127.0.0.1:43144                                            
+TIME-WAIT  0      0                                   127.0.0.1:47811       127.0.0.1:45796                                            
+TIME-WAIT  0      0                                   127.0.0.1:47811       127.0.0.1:45844                                            
+TIME-WAIT  0      0                                   127.0.0.1:47811       127.0.0.1:40238                                            
+TIME-WAIT  0      0                                   127.0.0.1:47811       127.0.0.1:45724                                            
+TIME
+# 2026-12-28T00:10:14-05:00 3: the stuck window moved on screen by xdotool
+before: {"adapter":"NVIDIA GeForce RTX 5090","fps":3.0,"frame":3,"sim_time":0.44721314311027527,"status":"booting","step":1}
+  Position: -20000,-20000 (screen: 0)
+after move to 0,0: {"adapter":"NVIDIA GeForce RTX 5090","fps":281.0,"frame":756,"sim_time":12.969181150197983,"status":"ready","step":29}
+# 2026-12-28T00:11:18-05:00 Verify 1, run 1
+headless-boot: ready - exit 0, 3.1s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-D34.launch.headless-boot.log)
+headless-boot: pid 3696172 not signalled - gone
+headless-boot: log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-D34.launch.headless-boot.log
+game-xvfb: ready on http://127.0.0.1:47811/status, 2.3s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-D34.launch.game-xvfb.log)
+game-xvfb: pid 3696397 stopped; its X server :99, pid 3696396 stopped
+game-xvfb: log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-D34.launch.game-xvfb.log
+game-offscreen: ready on http://127.0.0.1:47811/status, 0.9s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-D34.launch.game-offscreen.log)
+game-offscreen: pid 3696572 stopped; its X server :99, pid 3696571 stopped
+game-offscreen: log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-D34.launch.game-offscreen.log
+web: ready on port 47840, 0.1s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-D34.launch.web.log)
+web: pid 3696606 stopped
+web: log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-D34.launch.web.log
+services: 4, ready: 4, failures: 0
+=== GO ===
+# 2026-12-28T00:11:25-05:00 Verify 1, run 2
+headless-boot: ready - exit 0, 2.9s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-D34.launch.headless-boot.log)
+headless-boot: pid 3696614 not signalled - gone
+headless-boot: log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-D34.launch.headless-boot.log
+game-xvfb: ready on http://127.0.0.1:47811/status, 2.3s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-D34.launch.game-xvfb.log)
+game-xvfb: pid 3696696 stopped; its X server :99, pid 3696695 stopped
+game-xvfb: log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-D34.launch.game-xvfb.log
+game-offscreen: ready on http://127.0.0.1:47811/status, 0.9s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-D34.launch.game-offscreen.log)
+game-offscreen: pid 3697049 stopped; its X server :99, pid 3697048 stopped
+game-offscreen: log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-D34.launch.game-offscreen.log
+web: ready on port 47840, 0.1s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-D34.launch.web.log)
+web: pid 3697074 stopped
+web: log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-D34.launch.web.log
+services: 4, ready: 4, failures: 0
+=== GO ===
+# 2026-12-28T00:11:42-05:00 adversarial: a foreign listener on 47811
+game-xvfb: port 47811 held by a process we did not start - not reusing it, nothing started
+game-xvfb: log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-D34.launch.game-xvfb.log
+game-offscreen: port 47811 held by a process we did not start - not reusing it, nothing started
+game-offscreen: log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-D34.launch.game-offscreen.log
+services: 2, ready: 0, failures: 2
+FAIL game-xvfb: port 47811 held by a process we did not start - not reusing it, nothing started
+FAIL game-offscreen: port 47811 held by a process we did not start - not reusing it, nothing started
+=== NO-GO: 2 failure(s) ===
+the holder 3697487 still alive
+{}
+
+holder ended by itself, exit 0

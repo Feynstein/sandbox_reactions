@@ -64,8 +64,8 @@ anything irreversible is still asked every time (PLAYBOOK §13 OPT-C). Grants bu
 | Drawing the hole's look | more than +1 ms a frame | the Quadro RTX 4000 |
 | Build time | not on screen 10 days after Phase 2's first task starts | the end date below |
 
-- **End date:** not set. M1-TG1 writes it here as its first act: the day of its own `started` stamp plus 10 calendar days («At its
-  first own task (Recommended)»). Once written it never moves: not for a D, a long run, a blocked task or a day off.
+- **End date:** 2027-01-06 — written by M1-TG1 as its first act: its own `started` stamp, 2026-12-27 07:51, plus 10 calendar days («At
+  its first own task (Recommended)»). It never moves: not for a D, a long run, a blocked task or a day off.
 - **On screen** means: the glowing disk round the Giant's black hole, in the look picked at M1-TJ1, in the game's own window, in a
   capture the lead has seen.
 - **Against what.** The +10 % counts spin and friction together, once over Phases 2 and 3: both on against both off, same build, same

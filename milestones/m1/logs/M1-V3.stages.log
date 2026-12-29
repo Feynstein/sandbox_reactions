@@ -1,0 +1,71 @@
+== 2026-12-28T17:53:40-05:00 stages[sun] · task M1-V3 · box laserax-ai :: bash tests/gpu.sh stages physics the_sun_like
+== 2026-12-28T18:20:05-05:00 stages[massive] · task M1-V3 · box laserax-ai :: bash tests/gpu.sh stages physics the_massive
+== 2026-12-28T18:49:53-05:00 stages[giant] · task M1-V3 · box laserax-ai :: bash tests/gpu.sh stages physics the_giant
+-- stages[massive] · exit=0 · 2009.08 s
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test stages::the_massive_preset_shows_its_stages_down_to_neutron_star ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+massive step=33 t=0.30 shown=protostar raw=protostar M=9643.9 (m_up_sb 6252.3)
+massive step=721 t=4.25 shown=main_sequence raw=main_sequence M=9631.4 (m_up_sb 6252.3)
+massive step=10785 t=97.28 shown=he_core raw=he_core M=8989.9 (m_up_sb 6252.3)
+massive step=15457 t=141.11 shown=o_burn raw=o_burn M=8545.4 (m_up_sb 6252.3)
+massive step=17201 t=153.86 shown=si_burn raw=si_burn M=7959.8 (m_up_sb 6252.3)
+massive step=19233 t=166.70 shown=iron_core raw=iron_core M=6953.5 (m_up_sb 6252.3)
+massive step=19825 t=170.18 shown=core_collapse raw=core_collapse M=6631.6 (m_up_sb 6252.3)
+massive step=19826 t=170.19 shown=supernova raw=supernova M=6631.0 (m_up_sb 6252.3)
+massive step=23874 t=190.33 shown=neutron_star raw=neutron_star M=5097.4 (m_up_sb 6252.3)
+SR-HEADLESS DONE steps=23874 sim_time=190.332700 until=met
+massive shown (23874 steps, exit 0): [("protostar", 33), ("main_sequence", 721), ("he_core", 10785), ("o_burn", 15457), ("si_burn", 17201), ("iron_core", 19233), ("core_collapse", 19825), ("supernova", 19826), ("neutron_star", 23874)]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 632 filtered out; finished in 2008.91s
+
+
+-- stages[giant] · exit=0 · 499.54 s
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test stages::the_giant_preset_shows_its_stages_down_to_black_hole ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+giant step=33 t=0.26 shown=protostar raw=protostar M=18963.9 (m_up_sb 6252.3)
+giant step=785 t=4.04 shown=main_sequence raw=main_sequence M=18946.6 (m_up_sb 6252.3)
+giant step=1169 t=6.06 shown=he_core raw=he_core M=18933.0 (m_up_sb 6252.3)
+giant step=6993 t=53.56 shown=o_burn raw=o_burn M=17364.5 (m_up_sb 6252.3)
+giant step=7457 t=56.71 shown=si_burn raw=si_burn M=17207.6 (m_up_sb 6252.3)
+giant step=8273 t=61.04 shown=core_collapse raw=core_collapse M=16965.6 (m_up_sb 6252.3)
+giant step=8274 t=61.04 shown=supernova raw=supernova M=16965.3 (m_up_sb 6252.3)
+giant step=8354 t=61.37 shown=black_hole raw=black_hole M=16935.2 (m_up_sb 6252.3)
+SR-HEADLESS DONE steps=8354 sim_time=61.373999 until=met
+giant shown (8354 steps, exit 0): [("protostar", 33), ("main_sequence", 785), ("he_core", 1169), ("o_burn", 6993), ("si_burn", 7457), ("core_collapse", 8273), ("supernova", 8274), ("black_hole", 8354)]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 632 filtered out; finished in 499.37s
+
+
+-- stages[sun] · exit=0 · 4917.19 s
+    Finished `release` profile [optimized] target(s) in 0.09s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test stages::the_sun_like_preset_shows_its_stages_down_to_white_dwarf ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+sun step=65 t=1.54 shown=collapsing raw=collapsing M=3136.7 (m_up_sb 6252.3)
+sun step=705 t=9.24 shown=main_sequence raw=main_sequence M=3130.2 (m_up_sb 6252.3)
+sun step=32001 t=360.60 shown=main_sequence raw=main_sequence
+sun step=64001 t=719.50 shown=main_sequence raw=main_sequence
+sun step=96001 t=1072.93 shown=main_sequence raw=main_sequence
+sun step=128001 t=1403.54 shown=main_sequence raw=main_sequence
+sun step=144225 t=1550.64 shown=he_core raw=he_core M=3028.6 (m_up_sb 6252.3)
+sun step=151297 t=1611.83 shown=o_burn raw=o_burn M=2834.0 (m_up_sb 6252.3)
+sun step=153601 t=1630.28 shown=si_burn raw=si_burn M=2755.4 (m_up_sb 6252.3)
+sun step=157761 t=1659.70 shown=iron_core raw=iron_core M=2717.8 (m_up_sb 6252.3)
+sun step=160001 t=1673.97 shown=iron_core raw=iron_core
+sun step=169553 t=1734.52 shown=white_dwarf raw=white_dwarf M=2732.5 (m_up_sb 6252.3)
+SR-HEADLESS DONE steps=169553 sim_time=1734.519616 until=met
+sun shown (169553 steps, exit 0): [("collapsing", 65), ("main_sequence", 705), ("he_core", 144225), ("o_burn", 151297), ("si_burn", 153601), ("iron_core", 157761), ("white_dwarf", 169553)]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 632 filtered out; finished in 4916.97s
+
+

@@ -1,0 +1,16 @@
+late-22000 | The numbers do not fit the caption. It says step 22,000, but the panel reads 1.66 billion years and 21.9 Suns, while hole-21000-z1, a thousand steps earlier, already read 3.55 billion years and 16.3 Suns. The other three late captures do follow on from hole-21000-z1. The bottom bar says «1 fps · 256 steps per frame», so I think the shot was taken while the game was still catching up, and shows an earlier moment, around step 15,000 by my estimate. Please retake it or change its caption. I draw nothing about step 22,000 from it.
+late-22000 | Whatever the step, it says «Black hole», «Fate: black hole», «Spinning: the ending may differ». Same wrong warning as before.
+late-24000 | 4.49 billion years, a black hole for a long time, and the warning is still there. The picture is nearly empty: dark screen, orange ring, a faint grey spot inside it.
+late-26000 | 5.14 billion years and still «the ending may differ». The captures show this warning under a finished black hole from step 12,000 to step 26,000. That is not a short wait, it is most of what I watch after the collapse.
+late-28000 | Here it works as promised: «Ending: black hole» replaces «Fate», the warning is gone, and nothing is left behind. The panel is short and clear. This is what I wanted to read much earlier.
+late-28000 | Same star, still «Make it spin» ticked on the left, and no glowing disk: an orange ring on an almost black screen. The very faint edge of the haze looks slightly twisted, like a rounded square turned a little. It may be the turning, but I only noticed it by looking hard, and motion is NOT PROVEN from a still.
+
+no remark: none, all four have one
+
+What changes in my ranking:
+- Issue 1, the warning under «Black hole»: stays first and stays `fix now`, now with stronger evidence. The part I marked NOT PROVEN is settled: the warning does go away and «Ending: black hole» does appear, somewhere between steps 26,000 and 28,000. So it is not stuck and it follows the agreed text. But it stays wrong for at least 14,000 steps, from 573 million to 5.14 billion years. My request is the same: drop the line as soon as the first line names what the star became.
+- Issue 6, no glowing disk: stays `fix later`. Waiting longer does not help; at normal zoom the hole only gets darker up to step 28,000. These four are all at zoom 1 in Glow, so they say nothing about the gas close to the hole.
+- Issue 5, nothing shows the star turning: stays `fix later`. The faint twist in late-28000 is too weak to count for a player.
+- Issue 4, the lopsided gas: stays `fix later`, neither better nor worse. These captures are not zoomed in enough to judge it.
+- Issues 2, 3, 7, 8 and 9: no change. These captures add nothing about them.
+- New, not a fault of the game as far as I can tell: the late-22000 capture looks mistimed. `fix now` for the review record only, by a retake or a corrected caption. It changes none of my conclusions.

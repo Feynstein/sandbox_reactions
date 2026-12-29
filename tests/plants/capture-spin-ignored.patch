@@ -1,0 +1,12 @@
+--- a/crates/sr-app/src/desktop.rs
++++ b/crates/sr-app/src/desktop.rs
+@@ -243,7 +243,8 @@
+                 }
+             }
+             // The box's own door (ui::left::Presets::apply), as a click goes through.
+-            Action::Spin(on) => self.sim.preset_command(left::PresetCommand::Spin(*on)),
++            // Planted: the box is never reached — the spin action is parsed and then dropped (M1-T15b's capture plant).
++            Action::Spin(_) => {}
+             // The view buttons' door (ui::left::Views::apply), as a click or F1–F4 go through.
+             Action::View(view) => self.sim.view_command(left::ViewCommand::Select(*view)),
+             // The right click's door (ui::right::Stars::select_at), on the cell as the pointer would name it.

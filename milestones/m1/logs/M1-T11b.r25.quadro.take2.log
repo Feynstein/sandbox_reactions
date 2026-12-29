@@ -1,0 +1,20 @@
+r25: base f08cbb0d7c67812384948dfe08f9f78298d370ed, new f08cbb0d7c67812384948dfe08f9f78298d370ed and the tree's edits
+warm | Quadro RTX 4000 | giant | base | 1 | 100.38841008000003 ms | gpu-timestamp
+warm | Quadro RTX 4000 | giant | base | 2 | 143.44117551999997 ms | gpu-timestamp
+warm | Quadro RTX 4000 | giant | base | 3 | 104.76001104 ms | gpu-timestamp
+warm | Quadro RTX 4000 | giant | base | 4 | 105.63981631999988 ms | gpu-timestamp
+warm | Quadro RTX 4000 | giant | base | 5 | 105.75511231999997 ms | gpu-timestamp
+run | Quadro RTX 4000 | giant | base | 1 | 207.80239952000014 ms | gpu-timestamp
+run | Quadro RTX 4000 | giant | new | 1 | 274.0099041599999 ms | gpu-timestamp
+run | Quadro RTX 4000 | giant | base | 2 | 275.2539076799999 ms | gpu-timestamp
+run | Quadro RTX 4000 | giant | new | 2 | 315.89158976 ms | gpu-timestamp
+run | Quadro RTX 4000 | giant | base | 3 | 107.68549856 ms | gpu-timestamp
+run | Quadro RTX 4000 | giant | new | 3 | 106.04105728000005 ms | gpu-timestamp
+r25 | Quadro RTX 4000 | giant | base 207.802 | new 274.010 | +31.86% | NOT QUIET
+run | Quadro RTX 4000 | sun | base | 1 | 5.507488 ms | gpu-timestamp
+run | Quadro RTX 4000 | sun | new | 1 | 5.244055840000003 ms | gpu-timestamp
+run | Quadro RTX 4000 | sun | base | 2 | 5.367429599999997 ms | gpu-timestamp
+run | Quadro RTX 4000 | sun | new | 2 | 5.252159360000004 ms | gpu-timestamp
+run | Quadro RTX 4000 | sun | base | 3 | 5.243920159999999 ms | gpu-timestamp
+run | Quadro RTX 4000 | sun | new | 3 | 5.250672640000001 ms | gpu-timestamp
+r25 | Quadro RTX 4000 | sun | base 5.367 | new 5.251 | -2.18% | NOT QUIET

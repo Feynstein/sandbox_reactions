@@ -5,7 +5,7 @@
 
 use super::device;
 use sr_engine::headless::EditPlan;
-use sr_engine::scene::{sun_disk_planes, Scene, SUN_MIX};
+use sr_engine::scene::{sun_disk_planes, Object, Scene, SPIN_SHARE, SUN_MIX};
 use sr_engine::state::{State, WorldConfig, N_CHANNELS};
 use sr_physics::eos::Eos;
 use sr_physics::registry::{Elements, Physics};
@@ -302,4 +302,98 @@ fn headless_runs_a_scene_file_as_given() {
     assert_eq!(summary.unwrap()["world"], serde_json::json!({"width": 600, "height": 400, "edge": "leave"}));
     // A bad --edge is a bad argument.
     assert_eq!(headless(&["--scene", &scene, "--edge", "wrap", "--steps", "1"], &out).0, 4);
+}
+
+/// A Sun-like preset at (64, 60) of a 128 × 128 world; `spin` is spliced in as its last key.
+fn preset_scene(spin: &str) -> String {
+    format!(r#"{{"version": 1, "world": {{"width": 128, "height": 128}}, "objects": [{{"kind": "preset", "preset": "sun", "x": 64, "y": 60{spin}}}]}}"#)
+}
+
+/// m1_contrat.md §3.4: a preset's `"spin"` reaches its cloud, `headless --spin` gives `SPIN_SHARE`, and summary.json carries β
+/// beside `scene` only when it is above 0 — in a life cut and continued too.
+#[test]
+fn a_presets_spin_is_read_and_reaches_the_cloud_and_the_summary() {
+    let world = WorldConfig::new(128, 128).unwrap();
+    let still = parse(&preset_scene("")).unwrap();
+    let turning = parse(&preset_scene(r#", "spin": 0.04"#)).unwrap();
+    assert!(matches!(turning.objects[..], [Object::Preset { spin: 0.04, .. }]), "{:?}", turning.objects);
+    assert_eq!((still.spin(), turning.spin()), (0.0, 0.04));
+    let (a, b) = (planes_of(&still, world), planes_of(&turning, world));
+    let cells = world.cells();
+    assert!(a[cells..3 * cells].iter().all(|&p| p == 0.0), "absent, the cloud is at rest");
+    assert!(b == planes_of(&still.clone().with_spin(0.04).unwrap(), world), "the file's spin is the code's");
+    // Σ (x·p_y − y·p_x) about the world's centre is (2/5) M a² Ω, here 0.4 · M₀ · 40² · √(0.04 π² / 80).
+    let turned: f64 = (0..cells)
+        .map(|i| ((i % 128) as f64 - 63.5) * f64::from(b[2 * cells + i]) - ((i / 128) as f64 - 63.5) * f64::from(b[cells + i]))
+        .sum();
+    let want = 0.4 * sr_engine::scene::UNIT_MASS * 1600.0 * (0.04 * std::f64::consts::PI.powi(2) / 80.0).sqrt();
+    println!("spin 0.04: turning {turned:.5e} against {want:.5e}");
+    assert!((turned / want - 1.0).abs() <= 5e-3, "turning {turned}, not {want}");
+    assert!(planes_of(&parse(&preset_scene(r#", "spin": 0"#)).unwrap(), world) == a, "a spin of 0 is the still cloud");
+
+    let dir = std::env::temp_dir().join(format!("sr-scene-{}-spin", std::process::id()));
+    let angular = |s: &serde_json::Value| s["ledger"]["start"]["angular"]["grid"].as_f64().expect("the ledger's turning");
+    let run = |name: &str, args: &[&str]| {
+        let (code, summary) = headless(args, &dir.join(name));
+        assert_eq!(code, 0, "{args:?}");
+        summary.expect("summary.json written")
+    };
+    let file = scene_file("spin.json", &preset_scene(r#", "spin": 0.04"#)).display().to_string();
+    let from_file = run("file", &["--scene", &file, "--steps", "2"]);
+    assert_eq!(from_file["spin"], 0.04);
+    assert!(angular(&from_file) > 0.0, "{}", from_file["ledger"]["start"]["angular"]);
+    let asked = run("asked", &["--scene", "preset:sun", "--world", "256x256", "--spin", "--steps", "2"]);
+    assert_eq!(asked["spin"], SPIN_SHARE);
+    assert!(angular(&asked) > 1e4, "{}", asked["ledger"]["start"]["angular"]);
+    let not_asked = run("not_asked", &["--scene", "preset:sun", "--world", "256x256", "--steps", "2"]);
+    assert!(not_asked.get("spin").is_none(), "no such key without a spin");
+    assert!(angular(&not_asked).abs() < 1.0, "{}", not_asked["ledger"]["start"]["angular"]);
+    // The twin's summary carries it too.
+    let out = dir.join("twin");
+    let args = ["--scene", &file, "--steps", "1", "--cpu-reference", "--out", &out.display().to_string()].map(String::from);
+    assert_eq!(sr_engine::headless::run(&args), 0);
+    let summary: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(out.join("summary.json")).unwrap()).unwrap();
+    assert_eq!(summary["spin"], 0.04);
+    // A continued life keeps the β it began with; a run that only starts from the dump gave no spin.
+    let dump = dir.join("asked").join("dumps").join("s_2.bin").display().to_string();
+    let on = run("continued", &["--scene", "preset:sun", "--steps", "4", "--load-dump", &dump, "--continue"]);
+    assert_eq!((&on["spin"], &on["steps"]), (&serde_json::json!(SPIN_SHARE), &serde_json::json!(4)));
+    assert!(run("loaded", &["--scene", &file, "--steps", "1", "--load-dump", &dump]).get("spin").is_none());
+}
+
+/// m1_contrat.md §3.4: a spin that is not a number from 0 to 1 is refused by its path, one on another object is an unknown key,
+/// and `--spin` with a scene file or a dump is refused; each is exit 4 and writes no summary.
+#[test]
+fn a_bad_spin_is_refused_by_its_path() {
+    for bad in ["-0.01", "1.01", "\"slow\"", "true", "null", "[0.01]"] {
+        let err = parse(&preset_scene(&format!(r#", "spin": {bad}"#))).expect_err(bad);
+        println!("refused: {err}");
+        assert!(err.starts_with("objects[0].spin: must be a "), "{bad}: {err}");
+    }
+    for (edge, spin) in [("0", 0.0), ("1", 1.0)] {
+        assert_eq!(parse(&preset_scene(&format!(r#", "spin": {edge}"#))).unwrap().spin(), spin);
+    }
+    let on_a_disk = parse(&base("@disk", r#""spin": 0.01,"#)).expect_err("only a preset spins");
+    assert!(on_a_disk.contains("objects[0].spin: unknown key"), "{on_a_disk}");
+    assert!(Scene::preset("sun", WorldConfig::default()).unwrap().with_spin(1.5).is_err());
+
+    let out = std::env::temp_dir().join(format!("sr-scene-{}-bad-spin", std::process::id()));
+    let bad = scene_file("bad_spin.json", &preset_scene(r#", "spin": 2"#)).display().to_string();
+    let good = scene_file("good_spin.json", &preset_scene(r#", "spin": 0.5"#)).display().to_string();
+    let any_dump = scenes_dir().join("massive_930.bin").display().to_string();
+    let cases: [(&[&str], &str); 4] = [
+        (&["--scene", &bad], "objects[0].spin: must be a number from 0 to 1, got 2"),
+        (&["--scene", &good, "--spin"], "--spin is for --scene preset:<name>"),
+        (&["--scene", "preset:massive", "--spin", "--load-dump", &any_dump], "--spin has no meaning with --load-dump"),
+        (&["--scene", "preset:massive", "--spin=0.5"], "unknown argument"),
+    ];
+    for (args, says) in cases {
+        let _ = std::fs::remove_dir_all(&out);
+        let mut args: Vec<String> = args.iter().map(|s| s.to_string()).collect();
+        args.extend(["--steps", "1", "--out", &out.display().to_string()].map(String::from));
+        let (code, lines) = sr_engine::headless::run_captured(&args);
+        assert_eq!(code, 4, "{args:?}: {lines:?}");
+        assert!(lines.iter().any(|l| l.starts_with("SR-ERROR") && l.contains(says)), "{args:?}: {lines:?}");
+        assert!(!out.join("summary.json").exists(), "a refused run writes no summary");
+    }
 }

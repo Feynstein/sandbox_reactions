@@ -125,7 +125,7 @@ fn the_two_suns_are_far_enough_apart_not_to_be_one_cloud() {
         .objects
         .iter()
         .map(|o| match o {
-            Object::Preset { preset, x, y, mass } => {
+            Object::Preset { preset, x, y, mass, .. } => {
                 assert_eq!(preset, "sun");
                 (*x, *y, *mass)
             }

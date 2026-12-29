@@ -1,0 +1,127 @@
+==== 2026-12-28T19:59:36-05:00 capture · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint e165c24cd416) · 170 keyed file(s) compared in each arm's copy, no clean copy run · no copy record
+==== 2026-12-28T19:57:01-05:00 capture · plant capture-edge-ignored · a fresh scratch copy of the tree
+planted capture-edge-ignored: tests/plants/capture-edge-ignored.patch -> crates/sr-app/src/desktop.rs
+== 2026-12-28T19:57:23-05:00 capture[actions] · task M1-V3 · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[actions] · exit=1 · 54.52 s
+SR-CAPTURE-STATUS star-zoom llvmpipe (LLVM 20.1.2, 256 bits) · 34 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-at drop-at.png 1760x940
+SR-CAPTURE-STATUS drop-at llvmpipe (LLVM 20.1.2, 256 bits) · 39 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-no-room drop-no-room.png 1760x940
+SR-CAPTURE-STATUS drop-no-room llvmpipe (LLVM 20.1.2, 256 bits) · 44 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spin spin.png 1760x940
+SR-CAPTURE-STATUS spin llvmpipe (LLVM 20.1.2, 256 bits) · 48 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 25 /tmp/tmp.76Qy2QfSDX/out
+=== NO-GO: the top bar of edge-leave is the same as edge's: the action did not reach the bar ===
+
+==== 2026-12-28T19:57:01-05:00 capture · plant capture-paint-ignored · a fresh scratch copy of the tree
+planted capture-paint-ignored: tests/plants/capture-paint-ignored.patch -> crates/sr-app/src/desktop.rs
+== 2026-12-28T19:57:24-05:00 capture[actions] · task M1-V3 · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[actions] · exit=1 · 132.00 s
+SR-CAPTURE-STATUS star-zoom llvmpipe (LLVM 20.1.2, 256 bits) · 34 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-at drop-at.png 1760x940
+SR-CAPTURE-STATUS drop-at llvmpipe (LLVM 20.1.2, 256 bits) · 39 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-no-room drop-no-room.png 1760x940
+SR-CAPTURE-STATUS drop-no-room llvmpipe (LLVM 20.1.2, 256 bits) · 44 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spin spin.png 1760x940
+SR-CAPTURE-STATUS spin llvmpipe (LLVM 20.1.2, 256 bits) · 49 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 25 /tmp/tmp.bLSyQnmB6q/out
+=== NO-GO: the world's upper-left corner of paint differs from element's in 0 pixels: the paint did not reach the world ===
+
+==== 2026-12-28T19:57:01-05:00 capture · plant capture-star-panel-blank · a fresh scratch copy of the tree
+planted capture-star-panel-blank: tests/plants/capture-star-panel-blank.patch -> crates/sr-app/src/desktop.rs
+== 2026-12-28T19:57:23-05:00 capture[actions] · task M1-V3 · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[actions] · exit=1 · 63.18 s
+SR-CAPTURE-STATUS star-zoom llvmpipe (LLVM 20.1.2, 256 bits) · 34 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-at drop-at.png 1760x940
+SR-CAPTURE-STATUS drop-at llvmpipe (LLVM 20.1.2, 256 bits) · 38 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-no-room drop-no-room.png 1760x940
+SR-CAPTURE-STATUS drop-no-room llvmpipe (LLVM 20.1.2, 256 bits) · 40 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spin spin.png 1760x940
+SR-CAPTURE-STATUS spin llvmpipe (LLVM 20.1.2, 256 bits) · 37 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 25 /tmp/tmp.d6NKMiqECw/out
+=== NO-GO: the right panel of select holds 3835 lit pixels, start's note 4222: no star readout ===
+
+==== 2026-12-28T19:57:01-05:00 capture · plant capture-hover-ignored · a fresh scratch copy of the tree
+planted capture-hover-ignored: tests/plants/capture-hover-ignored.patch -> crates/sr-app/src/desktop.rs
+== 2026-12-28T19:57:24-05:00 capture[actions] · task M1-V3 · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[actions] · exit=1 · 97.72 s
+SR-CAPTURE-STATUS star-zoom llvmpipe (LLVM 20.1.2, 256 bits) · 34 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-at drop-at.png 1760x940
+SR-CAPTURE-STATUS drop-at llvmpipe (LLVM 20.1.2, 256 bits) · 39 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-no-room drop-no-room.png 1760x940
+SR-CAPTURE-STATUS drop-no-room llvmpipe (LLVM 20.1.2, 256 bits) · 43 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spin spin.png 1760x940
+SR-CAPTURE-STATUS spin llvmpipe (LLVM 20.1.2, 256 bits) · 46 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 25 /tmp/tmp.5nLJk29qT6/out
+=== NO-GO: the right panel of hover is the same as select's: the Cell inspector never read the hovered cell ===
+
+==== 2026-12-28T19:57:01-05:00 capture · plant capture-hover-off-world · a fresh scratch copy of the tree
+planted capture-hover-off-world: tests/plants/capture-hover-off-world.patch -> crates/sr-app/src/desktop.rs
+== 2026-12-28T19:57:24-05:00 capture[actions] · task M1-V3 · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[actions] · exit=1 · 81.83 s
+SR-CAPTURE-STATUS star-zoom llvmpipe (LLVM 20.1.2, 256 bits) · 34 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-at drop-at.png 1760x940
+SR-CAPTURE-STATUS drop-at llvmpipe (LLVM 20.1.2, 256 bits) · 39 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-no-room drop-no-room.png 1760x940
+SR-CAPTURE-STATUS drop-no-room llvmpipe (LLVM 20.1.2, 256 bits) · 44 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spin spin.png 1760x940
+SR-CAPTURE-STATUS spin llvmpipe (LLVM 20.1.2, 256 bits) · 48 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 25 /tmp/tmp.IIpBkjLStA/out
+=== NO-GO: the right panel of hover-outside holds 10511 lit pixels, hover's 10511: a cell off the world left the inspector on the last cell it read ===
+
+==== 2026-12-28T19:57:01-05:00 capture · plant capture-glow-white-ignored · a fresh scratch copy of the tree
+planted capture-glow-white-ignored: tests/plants/capture-glow-white-ignored.patch -> crates/sr-app/src/desktop.rs
+== 2026-12-28T19:57:23-05:00 capture[actions] · task M1-V3 · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[actions] · exit=1 · 46.09 s
+SR-CAPTURE-STATUS star-zoom llvmpipe (LLVM 20.1.2, 256 bits) · 34 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-at drop-at.png 1760x940
+SR-CAPTURE-STATUS drop-at llvmpipe (LLVM 20.1.2, 256 bits) · 38 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-no-room drop-no-room.png 1760x940
+SR-CAPTURE-STATUS drop-no-room llvmpipe (LLVM 20.1.2, 256 bits) · 43 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spin spin.png 1760x940
+SR-CAPTURE-STATUS spin llvmpipe (LLVM 20.1.2, 256 bits) · 42 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 25 /tmp/tmp.1nn5jn3veA/out
+=== NO-GO: the world of star-glow-white is the same as star-glow-reset's: glow_white did not reach the renderer ===
+
+==== 2026-12-28T19:57:01-05:00 capture · plant capture-zoom-ignored · a fresh scratch copy of the tree
+planted capture-zoom-ignored: tests/plants/capture-zoom-ignored.patch -> crates/sr-app/src/desktop.rs
+== 2026-12-28T19:57:24-05:00 capture[actions] · task M1-V3 · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[actions] · exit=1 · 105.04 s
+SR-CAPTURE-STATUS star-zoom llvmpipe (LLVM 20.1.2, 256 bits) · 34 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-at drop-at.png 1760x940
+SR-CAPTURE-STATUS drop-at llvmpipe (LLVM 20.1.2, 256 bits) · 39 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-no-room drop-no-room.png 1760x940
+SR-CAPTURE-STATUS drop-no-room llvmpipe (LLVM 20.1.2, 256 bits) · 44 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spin spin.png 1760x940
+SR-CAPTURE-STATUS spin llvmpipe (LLVM 20.1.2, 256 bits) · 48 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 25 /tmp/tmp.QHZw3UkbT1/out
+=== NO-GO: the world of star-zoom is the same as star-heat-fit's: zoom did not reach the view ===
+
+==== 2026-12-28T19:57:01-05:00 capture · plant capture-preset-at-ignored · a fresh scratch copy of the tree
+planted capture-preset-at-ignored: tests/plants/capture-preset-at-ignored.patch -> crates/sr-app/src/desktop.rs
+== 2026-12-28T19:57:24-05:00 capture[actions] · task M1-V3 · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[actions] · exit=1 · 73.44 s
+SR-CAPTURE-STATUS star-zoom llvmpipe (LLVM 20.1.2, 256 bits) · 34 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-at drop-at.png 1760x940
+SR-CAPTURE-STATUS drop-at llvmpipe (LLVM 20.1.2, 256 bits) · 39 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-no-room drop-no-room.png 1760x940
+SR-CAPTURE-STATUS drop-no-room llvmpipe (LLVM 20.1.2, 256 bits) · 43 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spin spin.png 1760x940
+SR-CAPTURE-STATUS spin llvmpipe (LLVM 20.1.2, 256 bits) · 48 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 25 /tmp/tmp.MoirS2X4bB/out
+=== NO-GO: the world's upper-left of drop-at is the same as star-heat-fit's: a preset with `at` was not dropped at (80, 80) ===
+
+==== 2026-12-28T19:58:10-05:00 capture · plant capture-spin-ignored · a fresh scratch copy of the tree
+planted capture-spin-ignored: tests/plants/capture-spin-ignored.patch -> crates/sr-app/src/desktop.rs
+== 2026-12-28T19:58:12-05:00 capture[actions] · task M1-V3 · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[actions] · exit=1 · 62.72 s
+SR-CAPTURE-STATUS star-zoom llvmpipe (LLVM 20.1.2, 256 bits) · 34 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-at drop-at.png 1760x940
+SR-CAPTURE-STATUS drop-at llvmpipe (LLVM 20.1.2, 256 bits) · 39 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-no-room drop-no-room.png 1760x940
+SR-CAPTURE-STATUS drop-no-room llvmpipe (LLVM 20.1.2, 256 bits) · 44 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spin spin.png 1760x940
+SR-CAPTURE-STATUS spin llvmpipe (LLVM 20.1.2, 256 bits) · 48 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 25 /tmp/tmp.ACctqRqdb6/out
+=== NO-GO: the left panel of spin is the same as drop-no-room's: the spin action did not reach the box ===
+

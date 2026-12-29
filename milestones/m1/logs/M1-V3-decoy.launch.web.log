@@ -1,0 +1,2 @@
+# M1-V3-decoy | launch web | 2026-12-28T19:01:40-0500
+$ python3 -m http.server 47840 --bind 127.0.0.1 --directory web/dist

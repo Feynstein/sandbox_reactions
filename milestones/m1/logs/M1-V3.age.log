@@ -1,0 +1,161 @@
+== 2026-12-28T17:02:24-05:00 age · task M1-V3 · box laserax-ai :: bash tests/gpu.sh age physics
+-- age · exit=0 · 8425.64 s
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 4 tests
+test age::the_age_of_a_sun_like_star_with_iron_painted_into_its_centre_never_jumps ... graders graded on hand-made values
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+PB-PROGRESS age-iron step=3200 of=7000
+iron step=3200 t=38.42 stage=main_sequence banked=main_sequence id=1 M=3122.2 X_H,c=0.725 Σ_c=8.811 R=14.6 age=2.1515e8 yr
+PB-PROGRESS age-iron step=6410 of=7000
+iron step=6410 t=73.36 stage=main_sequence banked=main_sequence id=1 M=3374.7 X_H,c=0.512 Σ_c=12.432 R=17.0 age=3.7000e8 yr
+SR-HEADLESS DONE steps=7000 sim_time=79.879573 until=unmet
+iron: 7000 steps, exit 2, 437 ticks with an age
+iron: X_H,c fell 0.201 with the iron; the age 2.7926e8 → 3.3977e8 years over the 64 ticks after it
+iron: graded from step 672; each stage's share of the age: main_sequence: 2.646e8 yr = 100.00 % (worst 3.2 × its visit's median, 3.2 × the stage's)
+ok
+test age::the_age_of_the_massive_star_never_falls_and_never_jumps_under_a_paint_and_an_erase ... graders graded on hand-made values
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+PB-PROGRESS age-touch step=3200 of=30163
+touch step=3200 t=20.59 stage=main_sequence banked=main_sequence id=1 M=9479.0 X_H,c=0.682 Σ_c=5.732 R=57.4 age=8.1247e5 yr
+PB-PROGRESS age-touch step=6400 of=30163
+touch step=6400 t=52.63 stage=main_sequence banked=main_sequence id=1 M=9104.8 X_H,c=0.534 Σ_c=7.671 R=52.7 age=3.4545e6 yr
+PB-PROGRESS age-touch step=9600 of=30163
+touch step=9600 t=87.73 stage=he_core banked=main_sequence id=1 M=11339.3 X_H,c=0.528 Σ_c=8.457 R=220.5 age=6.3947e6 yr
+PB-PROGRESS age-touch step=12800 of=30163
+touch step=12800 t=120.92 stage=he_core banked=main_sequence id=1 M=10216.9 X_H,c=0.345 Σ_c=12.984 R=187.6 age=9.0714e6 yr
+PB-PROGRESS age-touch step=16002 of=30163
+touch step=16002 t=150.44 stage=he_core banked=main_sequence id=1 M=7940.0 X_H,c=0.153 Σ_c=27.622 R=183.7 age=1.4030e7 yr
+PB-PROGRESS age-touch step=19202 of=30163
+touch step=19202 t=179.60 stage=o_burn banked=o_burn id=1 M=7483.6 X_H,c=0.031 Σ_c=70.590 R=324.0 age=1.5485e7 yr
+PB-PROGRESS age-touch step=22402 of=30163
+touch step=22402 t=203.74 stage=si_burn banked=main_sequence id=1 M=6109.8 X_H,c=0.001 Σ_c=180.266 R=366.5 age=1.5845e7 yr
+PB-PROGRESS age-touch step=25587 of=30163
+touch step=25587 t=223.12 stage=supernova banked=supernova id=1 M=4865.1 X_H,c=0.071 Σ_c=588.642 R=359.3 age=1.7142e7 yr
+PB-PROGRESS age-touch step=28787 of=30163
+touch step=28787 t=239.65 stage=neutron_star banked=neutron_star id=1 M=3562.4 X_H,c=0.018 Σ_c=785.201 R=2.0 age=3.4702e8 yr
+SR-HEADLESS DONE steps=30163 sim_time=246.365749 until=met
+touch: 30163 steps, exit 0, 1886 ticks with an age, summary objects [{"age_years":1018619445.4053404,"at_x_h":{"luminosity":106380.72424247576,"radius":195.32587776678983,"sim_time":120.11316132172942,"t_c":94.26195526123048,"x_h_c":0.35},"ending":"neutron_star","id":1,"mass_sb":3572.58779668808,"mass_suns":1.8881260570263183,"predicted_ending":["white_dwarf"],"stage":"neutron_star","stages":[{"from_step":3,"sim_time":0.04056953825056553,"stage":"protostar"},{"from_step":671,"sim_time":3.95591132203117,"stage":"main_sequence"},{"from_step":7130,"sim_time":60.07549088774249,"stage":"he_core"},{"from_step":19074,"sim_time":178.53788709826767,"stage":"o_burn"},{"from_step":21106,"sim_time":194.4703884245828,"stage":"si_burn"},{"from_step":22722,"sim_time":205.8907078579068,"stage":"he_shell"},{"from_step":24914,"sim_time":219.4659467744641,"stage":"core_collapse"},{"from_step":24915,"sim_time":219.47159005748108,"stage":"supernova"},{"from_step":28131,"sim_time":236.35097834840417,"stage":"neutron_star"}]}]
+touch: the edits: Ok((0.09198421239852905, 0.22031762450762998))
+touch: the paint raised X_H,c by 0.092; the erase took 22.0 % of the mass
+touch: each stage's share of the age: protostar: 1.058e4 yr = 0.00 % (worst 1.1 × its visit's median, 1.1 × the stage's); main_sequence (shown he_core, si_burn, he_shell): 1.255e7 yr = 1.23 % (worst 23.5 × its visit's median, 4.9 × the stage's, 77 increments on the burn clock skipped over steps 7120–22194, 16 of them over 10 ×, 10.05 × at step 22210 no jump: 0.063 % of the age); he_core: 3.300e6 yr = 0.32 % (worst 3.1 × its visit's median, 35.1 × the stage's, 210 increments on the burn clock skipped over steps 7136–19074, 0 of them over 10 ×); o_burn: 2.228e0 yr = 0.00 % (worst 1.2 × its visit's median, 1.2 × the stage's, 127 increments on the burn clock skipped over steps 19074–21106, 0 of them over 10 ×); si_burn: 4.717e-2 yr = 0.00 % (worst 1.1 × its visit's median, 1.1 × the stage's, 52 increments on the burn clock skipped over steps 21106–21938, 0 of them over 10 ×); he_shell: 1.277e6 yr = 0.13 % (worst 1.0 × its visit's median, 1.0 × the stage's); core_collapse: 0.000e0 yr = 0.00 % (worst 0.0 × its visit's median, 0.0 × the stage's); supernova: 0.000e0 yr = 0.00 % (worst 0.0 × its visit's median, 0.0 × the stage's); neutron_star: 1.001e9 yr = 98.32 % (worst 0.0 × its visit's median, 1.0 × the stage's)
+ok
+test age::the_graders_refuse_a_falling_age_a_jump_and_a_clock_off_the_suns_life ... graders graded on hand-made values
+ok
+test age::the_sun_like_star_reaches_its_white_dwarf_reading_about_the_age_the_table_sums_to ... graders graded on hand-made values
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+PB-PROGRESS age-sun step=3201 of=171121
+sun step=3201 t=38.43 stage=main_sequence banked=main_sequence id=1 M=3122.2 X_H,c=0.725 Σ_c=8.811 R=14.6 age=8.8072e7 yr
+PB-PROGRESS age-sun step=6401 of=171121
+sun step=6401 t=74.36 stage=main_sequence banked=main_sequence id=1 M=3125.6 X_H,c=0.714 Σ_c=9.424 R=14.3 age=2.3920e8 yr
+PB-PROGRESS age-sun step=9601 of=171121
+sun step=9601 t=110.03 stage=main_sequence banked=main_sequence id=1 M=3126.3 X_H,c=0.702 Σ_c=9.616 R=14.3 age=4.0247e8 yr
+PB-PROGRESS age-sun step=12801 of=171121
+sun step=12801 t=145.70 stage=main_sequence banked=main_sequence id=1 M=3126.8 X_H,c=0.690 Σ_c=9.756 R=14.3 age=5.6890e8 yr
+PB-PROGRESS age-sun step=16001 of=171121
+sun step=16001 t=181.40 stage=main_sequence banked=main_sequence id=1 M=3126.9 X_H,c=0.677 Σ_c=9.894 R=14.3 age=7.3689e8 yr
+PB-PROGRESS age-sun step=19201 of=171121
+sun step=19201 t=217.16 stage=main_sequence banked=main_sequence id=1 M=3127.2 X_H,c=0.665 Σ_c=9.993 R=14.3 age=9.0468e8 yr
+PB-PROGRESS age-sun step=22401 of=171121
+sun step=22401 t=252.98 stage=main_sequence banked=main_sequence id=1 M=3127.0 X_H,c=0.653 Σ_c=10.123 R=14.4 age=1.0734e9 yr
+PB-PROGRESS age-sun step=25601 of=171121
+sun step=25601 t=288.84 stage=main_sequence banked=main_sequence id=1 M=3126.7 X_H,c=0.640 Σ_c=10.287 R=14.4 age=1.2430e9 yr
+PB-PROGRESS age-sun step=28801 of=171121
+sun step=28801 t=324.72 stage=main_sequence banked=main_sequence id=1 M=3126.4 X_H,c=0.627 Σ_c=10.468 R=14.4 age=1.4168e9 yr
+PB-PROGRESS age-sun step=32001 of=171121
+sun step=32001 t=360.60 stage=main_sequence banked=main_sequence id=1 M=3126.0 X_H,c=0.615 Σ_c=10.641 R=14.4 age=1.5919e9 yr
+PB-PROGRESS age-sun step=35201 of=171121
+sun step=35201 t=396.51 stage=main_sequence banked=main_sequence id=1 M=3125.6 X_H,c=0.602 Σ_c=10.837 R=14.4 age=1.7696e9 yr
+PB-PROGRESS age-sun step=38401 of=171121
+sun step=38401 t=432.43 stage=main_sequence banked=main_sequence id=1 M=3125.1 X_H,c=0.589 Σ_c=11.030 R=14.4 age=1.9481e9 yr
+PB-PROGRESS age-sun step=41601 of=171121
+sun step=41601 t=468.35 stage=main_sequence banked=main_sequence id=1 M=3124.5 X_H,c=0.575 Σ_c=11.251 R=14.4 age=2.1295e9 yr
+PB-PROGRESS age-sun step=44801 of=171121
+sun step=44801 t=504.26 stage=main_sequence banked=main_sequence id=1 M=3123.8 X_H,c=0.562 Σ_c=11.477 R=14.4 age=2.3126e9 yr
+PB-PROGRESS age-sun step=48001 of=171121
+sun step=48001 t=540.17 stage=main_sequence banked=main_sequence id=1 M=3123.1 X_H,c=0.548 Σ_c=11.720 R=14.4 age=2.4990e9 yr
+PB-PROGRESS age-sun step=51201 of=171121
+sun step=51201 t=576.08 stage=main_sequence banked=main_sequence id=1 M=3122.3 X_H,c=0.535 Σ_c=11.975 R=14.4 age=2.6798e9 yr
+PB-PROGRESS age-sun step=54401 of=171121
+sun step=54401 t=611.98 stage=main_sequence banked=main_sequence id=1 M=3121.5 X_H,c=0.521 Σ_c=12.248 R=14.4 age=2.8683e9 yr
+PB-PROGRESS age-sun step=57601 of=171121
+sun step=57601 t=647.85 stage=main_sequence banked=main_sequence id=1 M=3120.7 X_H,c=0.507 Σ_c=12.545 R=14.4 age=3.0611e9 yr
+PB-PROGRESS age-sun step=60801 of=171121
+sun step=60801 t=683.69 stage=main_sequence banked=main_sequence id=1 M=3120.0 X_H,c=0.493 Σ_c=12.851 R=14.5 age=3.2549e9 yr
+PB-PROGRESS age-sun step=64001 of=171121
+sun step=64001 t=719.50 stage=main_sequence banked=main_sequence id=1 M=3119.1 X_H,c=0.478 Σ_c=13.196 R=14.5 age=3.4540e9 yr
+PB-PROGRESS age-sun step=67201 of=171121
+sun step=67201 t=755.25 stage=main_sequence banked=main_sequence id=1 M=3118.3 X_H,c=0.463 Σ_c=13.568 R=14.5 age=3.6564e9 yr
+PB-PROGRESS age-sun step=70401 of=171121
+sun step=70401 t=790.94 stage=main_sequence banked=main_sequence id=1 M=3117.3 X_H,c=0.448 Σ_c=13.965 R=14.5 age=3.8622e9 yr
+PB-PROGRESS age-sun step=73601 of=171121
+sun step=73601 t=826.57 stage=main_sequence banked=main_sequence id=1 M=3116.3 X_H,c=0.433 Σ_c=14.400 R=14.5 age=4.0708e9 yr
+PB-PROGRESS age-sun step=76801 of=171121
+sun step=76801 t=862.11 stage=main_sequence banked=main_sequence id=1 M=3115.3 X_H,c=0.418 Σ_c=14.864 R=14.5 age=4.2816e9 yr
+PB-PROGRESS age-sun step=80001 of=171121
+sun step=80001 t=897.58 stage=main_sequence banked=main_sequence id=1 M=3114.2 X_H,c=0.402 Σ_c=15.374 R=14.5 age=4.4951e9 yr
+PB-PROGRESS age-sun step=83201 of=171121
+sun step=83201 t=932.93 stage=main_sequence banked=main_sequence id=1 M=3113.1 X_H,c=0.386 Σ_c=15.934 R=14.6 age=4.7160e9 yr
+PB-PROGRESS age-sun step=86401 of=171121
+sun step=86401 t=968.16 stage=main_sequence banked=main_sequence id=1 M=3111.9 X_H,c=0.370 Σ_c=16.553 R=14.6 age=4.9402e9 yr
+PB-PROGRESS age-sun step=89601 of=171121
+sun step=89601 t=1003.25 stage=main_sequence banked=main_sequence id=1 M=3110.7 X_H,c=0.353 Σ_c=17.238 R=14.6 age=5.1696e9 yr
+PB-PROGRESS age-sun step=92801 of=171121
+sun step=92801 t=1038.18 stage=main_sequence banked=main_sequence id=1 M=3109.4 X_H,c=0.336 Σ_c=17.995 R=14.6 age=5.4027e9 yr
+PB-PROGRESS age-sun step=96001 of=171121
+sun step=96001 t=1072.93 stage=main_sequence banked=main_sequence id=1 M=3107.8 X_H,c=0.319 Σ_c=18.834 R=14.6 age=5.6333e9 yr
+PB-PROGRESS age-sun step=99201 of=171121
+sun step=99201 t=1107.47 stage=main_sequence banked=main_sequence id=1 M=3106.5 X_H,c=0.302 Σ_c=19.775 R=14.6 age=5.8681e9 yr
+PB-PROGRESS age-sun step=102401 of=171121
+sun step=102401 t=1141.78 stage=main_sequence banked=main_sequence id=1 M=3104.7 X_H,c=0.284 Σ_c=20.838 R=14.6 age=6.1070e9 yr
+PB-PROGRESS age-sun step=105601 of=171121
+sun step=105601 t=1175.84 stage=main_sequence banked=main_sequence id=1 M=3102.7 X_H,c=0.266 Σ_c=22.046 R=14.6 age=6.3528e9 yr
+PB-PROGRESS age-sun step=108801 of=171121
+sun step=108801 t=1209.59 stage=main_sequence banked=main_sequence id=1 M=3100.7 X_H,c=0.248 Σ_c=23.431 R=14.6 age=6.6037e9 yr
+PB-PROGRESS age-sun step=112001 of=171121
+sun step=112001 t=1243.01 stage=main_sequence banked=main_sequence id=1 M=3098.2 X_H,c=0.229 Σ_c=25.033 R=14.6 age=6.8587e9 yr
+PB-PROGRESS age-sun step=115201 of=171121
+sun step=115201 t=1276.04 stage=main_sequence banked=main_sequence id=1 M=3095.3 X_H,c=0.210 Σ_c=26.912 R=14.5 age=7.1202e9 yr
+PB-PROGRESS age-sun step=118401 of=171121
+sun step=118401 t=1308.64 stage=main_sequence banked=main_sequence id=1 M=3092.1 X_H,c=0.191 Σ_c=29.113 R=14.5 age=7.3808e9 yr
+PB-PROGRESS age-sun step=121601 of=171121
+sun step=121601 t=1340.76 stage=main_sequence banked=main_sequence id=1 M=3087.9 X_H,c=0.173 Σ_c=31.717 R=14.4 age=7.6371e9 yr
+PB-PROGRESS age-sun step=124801 of=171121
+sun step=124801 t=1372.38 stage=main_sequence banked=main_sequence id=1 M=3083.1 X_H,c=0.155 Σ_c=34.768 R=14.4 age=7.8769e9 yr
+PB-PROGRESS age-sun step=128001 of=171121
+sun step=128001 t=1403.54 stage=main_sequence banked=main_sequence id=1 M=3077.3 X_H,c=0.138 Σ_c=38.264 R=14.3 age=8.1095e9 yr
+PB-PROGRESS age-sun step=131201 of=171121
+sun step=131201 t=1434.07 stage=main_sequence banked=main_sequence id=1 M=3070.1 X_H,c=0.121 Σ_c=42.851 R=14.3 age=8.3409e9 yr
+PB-PROGRESS age-sun step=134401 of=171121
+sun step=134401 t=1463.99 stage=main_sequence banked=main_sequence id=1 M=3061.5 X_H,c=0.108 Σ_c=47.659 R=13.8 age=8.5253e9 yr
+PB-PROGRESS age-sun step=137601 of=171121
+sun step=137601 t=1493.18 stage=main_sequence banked=main_sequence id=1 M=3052.1 X_H,c=0.091 Σ_c=54.208 R=13.3 age=8.7575e9 yr
+PB-PROGRESS age-sun step=140801 of=171121
+sun step=140801 t=1521.45 stage=main_sequence banked=main_sequence id=1 M=3041.0 X_H,c=0.076 Σ_c=62.408 R=11.7 age=8.9695e9 yr
+PB-PROGRESS age-sun step=144001 of=171121
+sun step=144001 t=1548.76 stage=main_sequence banked=main_sequence id=1 M=3029.5 X_H,c=0.061 Σ_c=70.364 R=10.6 age=9.1723e9 yr
+PB-PROGRESS age-sun step=147201 of=171121
+sun step=147201 t=1576.41 stage=he_core banked=he_core id=1 M=2964.4 X_H,c=0.050 Σ_c=62.532 R=10.7 age=9.3701e9 yr
+PB-PROGRESS age-sun step=150401 of=171121
+sun step=150401 t=1604.19 stage=he_core banked=he_core id=1 M=2858.2 X_H,c=0.027 Σ_c=67.136 R=13.8 age=9.4045e9 yr
+PB-PROGRESS age-sun step=153601 of=171121
+sun step=153601 t=1630.28 stage=si_burn banked=si_burn id=1 M=2755.4 X_H,c=0.003 Σ_c=114.604 R=6.5 age=9.4397e9 yr
+PB-PROGRESS age-sun step=156801 of=171121
+sun step=156801 t=1653.40 stage=si_burn banked=si_burn id=1 M=2714.2 X_H,c=0.008 Σ_c=197.619 R=2.1 age=9.4455e9 yr
+PB-PROGRESS age-sun step=160001 of=171121
+sun step=160001 t=1673.97 stage=iron_core banked=iron_core id=1 M=2722.9 X_H,c=0.000 Σ_c=229.126 R=2.0 age=9.5716e9 yr
+PB-PROGRESS age-sun step=163201 of=171121
+sun step=163201 t=1693.90 stage=iron_core banked=iron_core id=1 M=2727.2 X_H,c=0.000 Σ_c=288.862 R=2.1 age=9.5716e9 yr
+PB-PROGRESS age-sun step=166401 of=171121
+sun step=166401 t=1714.32 stage=iron_core banked=iron_core id=1 M=2730.2 X_H,c=0.000 Σ_c=288.862 R=2.1 age=9.5716e9 yr
+PB-PROGRESS age-sun step=169601 of=171121
+sun step=169601 t=1734.83 stage=white_dwarf banked=white_dwarf id=1 M=2732.5 X_H,c=0.000 Σ_c=288.862 R=2.1 age=9.6024e9 yr
+SR-HEADLESS DONE steps=171121 sim_time=1744.588209 until=met
+sun: 171121 steps, exit 0; each stage's share of the age: collapsing: 9.995e5 yr = 0.01 % (worst 0.0 × its visit's median, 0.0 × the stage's); main_sequence (shown he_core, si_burn): 9.442e9 yr = 89.26 % (worst 0.0 × its visit's median, 0.0 × the stage's); he_core: 1.285e8 yr = 1.21 % (worst 0.0 × its visit's median, 0.0 × the stage's); o_burn (shown si_burn): 2.156e0 yr = 0.00 % (worst 0.0 × its visit's median, 0.0 × the stage's); si_burn: 4.855e-2 yr = 0.00 % (worst 0.0 × its visit's median, 0.0 × the stage's); iron_core: 1.406e-3 yr = 0.00 % (worst 0.0 × its visit's median, 0.0 × the stage's); white_dwarf: 1.007e9 yr = 9.52 % (worst 0.0 × its visit's median, 0.0 × the stage's)
+sun: the white dwarf reads 1.0578e10 years (0.87 × 1.21e10)
+ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 629 filtered out; finished in 8425.45s
+
+

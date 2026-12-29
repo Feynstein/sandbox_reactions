@@ -242,6 +242,8 @@ impl SandboxApp {
                     Err(e) => return Err(format!("preset {name}: {e}")),
                 }
             }
+            // The box's own door (ui::left::Presets::apply), as a click goes through.
+            Action::Spin(on) => self.sim.preset_command(left::PresetCommand::Spin(*on)),
             // The view buttons' door (ui::left::Views::apply), as a click or F1–F4 go through.
             Action::View(view) => self.sim.view_command(left::ViewCommand::Select(*view)),
             // The right click's door (ui::right::Stars::select_at), on the cell as the pointer would name it.
@@ -451,27 +453,10 @@ impl eframe::App for SandboxApp {
             });
         // The left panel (§4.2, 220 px) between the two bars; its clicks reach the tools before the centre reads the pointer.
         let panel = left::view(self.sim.tools(), self.sim.presets(), self.sim.views(), self.sim.elements());
-        let mut tool_commands = Vec::new();
-        let mut preset_commands = Vec::new();
-        let mut view_commands = Vec::new();
-        let mut display_commands = Vec::new();
         let active = self.sim.views().active();
         let display_panel = display::panel(active, self.sim.display());
-        egui::Panel::left("left")
-            .exact_size(LEFT_PANEL_WIDTH)
-            .frame(
-                egui::Frame::NONE
-                    .fill(BG_PANEL)
-                    .stroke(egui::Stroke::new(1.0, BORDER_PANEL))
-                    .inner_margin(egui::Margin::same(8)),
-            )
-            .show(ui, |ui| {
-                let (tools, presets, views, displays) = draw_left_panel(ui, &panel, active, display_panel.as_ref());
-                tool_commands.extend(tools);
-                preset_commands.extend(presets);
-                view_commands.extend(views);
-                display_commands.extend(displays);
-            });
+        let (tool_commands, preset_commands, view_commands, display_commands) =
+            left_panel(ui, &panel, active, display_panel.as_ref());
         for command in tool_commands {
             self.sim.tool_command(command);
         }
@@ -530,21 +515,7 @@ impl eframe::App for SandboxApp {
                 let response = ui.interact(rect, egui::Id::new("world"), egui::Sense::click_and_drag());
                 if !modal {
                     if let Some(pos) = response.hover_pos() {
-                        let notches: Vec<(f32, bool)> = ui.input(|i| {
-                            i.events
-                                .iter()
-                                .filter_map(|e| match e {
-                                    egui::Event::MouseWheel { unit, delta, modifiers, .. } if !modifiers.command => {
-                                        Some((delta.y, *unit != egui::MouseWheelUnit::Point))
-                                    }
-                                    _ => None,
-                                })
-                                .collect()
-                        });
-                        for (delta, lines) in notches {
-                            let steps = self.wheel.steps(delta, lines);
-                            self.zoom.step(steps, pos, rect, world);
-                        }
+                        wheel_zoom(ui, pos, rect, world, &mut self.wheel, &mut self.zoom);
                     }
                     if response.dragged_by(egui::PointerButton::Middle) {
                         self.zoom.pan(response.drag_delta(), rect, world);
@@ -884,7 +855,7 @@ fn draw_left_panel(
     panel: &LeftPanel,
     active: View,
     display_panel: Option<&DisplayPanel>,
-) -> (Vec<left::Command>, Vec<left::PresetCommand>, Vec<left::ViewCommand>, Vec<DisplayCommand>) {
+) -> LeftCommands {
     let mut commands = Vec::new();
     let mut display_commands = Vec::new();
     let mut preset_commands = Vec::new();
@@ -932,6 +903,12 @@ fn draw_left_panel(
 
     ui.add_space(8.0);
     ui.label(heading(&panel.presets.heading));
+    let spin = &panel.presets.spin;
+    let mut ticked = spin.ticked;
+    if ui.checkbox(&mut ticked, text(&spin.label, false)).changed() {
+        preset_commands.push(left::PresetCommand::Spin(ticked));
+    }
+    ui.label(egui::RichText::new(&spin.note).size(STATUS_FONT).color(TEXT_SECONDARY));
     for button in &panel.presets.buttons {
         let widget = egui::Button::new(text(&button.label, button.armed)).selected(button.armed);
         if ui.add_sized([ui.available_width(), 24.0], widget).clicked() {
@@ -984,6 +961,60 @@ fn draw_left_panel(
         });
     }
     (commands, preset_commands, view_commands, display_commands)
+}
+
+/// What was clicked or dragged in the left panel: the tools', the presets', the views' and the display's commands.
+type LeftCommands = (Vec<left::Command>, Vec<left::PresetCommand>, Vec<left::ViewCommand>, Vec<DisplayCommand>);
+
+/// The left panel between the two bars (§4.2, 220 px): [`draw_left_panel`] in a scroll area, so a window too short for it
+/// still reaches every control (M1-D35). egui's floating scroll bar takes no width, and where the panel fits nothing moves.
+pub(crate) fn left_panel(ui: &mut egui::Ui, panel: &LeftPanel, active: View, display_panel: Option<&DisplayPanel>) -> LeftCommands {
+    egui::Panel::left("left")
+        .exact_size(LEFT_PANEL_WIDTH)
+        .frame(
+            egui::Frame::NONE
+                .fill(BG_PANEL)
+                .stroke(egui::Stroke::new(1.0, BORDER_PANEL))
+                // No bottom margin: a panel that scrolls is cut at its edge, and the margin ends the content instead.
+                .inner_margin(egui::Margin { left: 8, right: 8, top: 8, bottom: 0 }),
+        )
+        .show(ui, |ui| {
+            egui::ScrollArea::vertical()
+                .auto_shrink(false)
+                .show(ui, |ui| {
+                    let commands = draw_left_panel(ui, panel, active, display_panel);
+                    ui.add_space(8.0 - ui.spacing().item_spacing.y);
+                    commands
+                })
+                .inner
+        })
+        .inner
+}
+
+/// The wheel's notches with the pointer at `pos` over the world, taken as steps of the zoom. It reads the events themselves,
+/// which the side panel's scroll area never takes.
+pub(crate) fn wheel_zoom(
+    ui: &egui::Ui,
+    pos: egui::Pos2,
+    rect: egui::Rect,
+    world: sr_engine::state::WorldConfig,
+    wheel: &mut zoom::Wheel,
+    zoom: &mut Zoom,
+) {
+    let notches: Vec<(f32, bool)> = ui.input(|i| {
+        i.events
+            .iter()
+            .filter_map(|e| match e {
+                egui::Event::MouseWheel { unit, delta, modifiers, .. } if !modifiers.command => {
+                    Some((delta.y, *unit != egui::MouseWheelUnit::Point))
+                }
+                _ => None,
+            })
+            .collect()
+    });
+    for (delta, lines) in notches {
+        zoom.step(wheel.steps(delta, lines), pos, rect, world);
+    }
 }
 
 /// The Clear dialog (§4.7) or the leave dialog (m1_contrat.md §4.3), modal over the window: the question, then its yes and
@@ -1546,16 +1577,21 @@ mod sim {
         }
 
         /// The left click on the world at `cell` while a preset is armed (§4.5): the engine's `DropPreset` (§3.1) centred
-        /// there, for the next step's P0 — paused, for the next frame's, with no step (§0.5 [M0-D255], which retired M0-T84's
-        /// one step). Dropped, the click is spent; `NoRoom` is shown as `presets.no_room` at egui time
+        /// there, turning if the spin box is ticked (m1_contrat.md §1.9), for the next step's P0 — paused, for the next
+        /// frame's, with no step (§0.5 [M0-D255], which retired M0-T84's one step). Dropped, the click is spent; `NoRoom` is shown as `presets.no_room` at egui time
         /// `now` and the preset stays armed. Another refusal (the step's queue full) is the caller's, and the preset stays
         /// armed for another click. Nothing armed: nothing happens.
         pub fn place(&mut self, cell: [u32; 2], now: f64) -> Result<(), EditError> {
             let Some(preset) = self.presets.armed() else { return Ok(()) };
-            let dropped = Edit::drop_preset(preset.name(), self.preset_mass(preset), cell, self.world, &self.physics, &self.elements)
+            let (mass, share) = (self.preset_mass(preset), self.presets.spin_share());
+            let dropped = Edit::drop_preset_spinning(preset.name(), mass, share, cell, self.world, &self.physics, &self.elements)
                 .and_then(|edit| self.step.queue_edit(&self.queue, &edit));
             match dropped {
                 Ok(()) => {
+                    // The readout marks a star dropped with a spin (m1_contrat.md §1.10).
+                    if share > 0.0 {
+                        self.frames.spun_drop(cell, left::cloud_radius(mass));
+                    }
                     self.presets.placed();
                     Ok(())
                 }
@@ -1571,7 +1607,7 @@ mod sim {
             &self.presets
         }
 
-        /// A preset button or Esc (ui::left).
+        /// A preset button, the spin box or Esc (ui::left).
         pub fn preset_command(&mut self, command: left::PresetCommand) {
             self.presets.apply(command);
         }

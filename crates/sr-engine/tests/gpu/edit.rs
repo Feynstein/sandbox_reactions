@@ -15,7 +15,7 @@
 
 use super::device;
 use sr_engine::gpu::Gpu;
-use sr_engine::scene::{Object, Scene, UNIT_MASS};
+use sr_engine::scene::{spin_rate, Object, Scene, SPIN_SHARE, UNIT_MASS};
 use sr_engine::state::{book_totals, Booking, SideFields, State, WorldConfig, N_CHANNELS, TERMS};
 use sr_engine::step::boxfit::{BoxMode, BoxReport};
 use sr_engine::step::edit::{stroke_spread, Edit, EditError, MAX_EDITS};
@@ -406,7 +406,7 @@ fn a_preset_drop_writes_the_cloud_centred_on_the_cell_and_books_it() {
 
     // The scene's own cloud at the same centre (the middle of cell (128, 128)).
     let mut scene = Scene::preset_mass("sun", UNIT_MASS, world).unwrap();
-    scene.objects = vec![Object::Preset { preset: "sun".into(), x: 128.5, y: 128.5, mass: UNIT_MASS }];
+    scene.objects = vec![Object::Preset { preset: "sun".into(), x: 128.5, y: 128.5, mass: UNIT_MASS, spin: 0.0 }];
     let (want, _) = scene.planes(world, &c.physics, &c.elements).unwrap();
     let n = world.cells();
     let mut cells = 0;
@@ -1397,4 +1397,131 @@ fn a_paused_drop_reads_back_in_a_frame_with_no_step() {
     let masses = |s: &sr_engine::summary::BlockSummary| s.blocks.iter().map(|b| b.mass.to_bits()).collect::<Vec<_>>();
     assert_eq!((frames[0].summary.origin, frames[0].summary.columns), (state.origin, state.columns), "the edited state's box");
     assert!(masses(&frames[0].summary) == masses(&state), "every block's mass the edited state's own, bit for bit");
+}
+
+/// M1-T14 (m1_contrat.md §1.9, G-SPIN): a cloud dropped with a spin into a running game is the loaded one — Σ, momentum and
+/// E of `Scene::planes`'s turning cloud at the same centre and β, all of its energy in `energy.tools.preset`.
+#[test]
+fn a_spinning_drop_is_the_loaded_cloud() {
+    let c = constants();
+    let world = WorldConfig::new(256, 256).unwrap();
+    let before = floor_field(world, &c);
+    let rig = Rig::new(&c, world, &before, true, false);
+    rig.queue(Edit::drop_preset_spinning("sun", UNIT_MASS, SPIN_SHARE, [128, 128], world, &c.physics, &c.elements).unwrap());
+    rig.run(1);
+    let after = rig.planes();
+
+    let mut scene = Scene::preset_mass("sun", UNIT_MASS, world).unwrap();
+    scene.objects = vec![Object::Preset { preset: "sun".into(), x: 128.5, y: 128.5, mass: UNIT_MASS, spin: SPIN_SHARE }];
+    let (want, _) = scene.planes(world, &c.physics, &c.elements).unwrap();
+    let n = world.cells();
+    let mut fastest = 0f64;
+    for i in 0..n {
+        let w = f64::from(want[i]);
+        if w < 1e-3 {
+            continue;
+        }
+        let s = f64::from(after[i]) - c.get("sigma_floor");
+        assert!((s - w).abs() <= 1e-6 * w + 2e-7, "cell {i}: Σ {s} against the scene's {w}");
+        for ch in [1, 2] {
+            let (a, b) = (f64::from(after[ch * n + i]), f64::from(want[ch * n + i]));
+            assert!((a - b).abs() <= 1e-6 * b.abs() + 1e-9, "cell {i}: momentum {a} against the scene's {b}");
+        }
+        let (a, b) = (f64::from(after[3 * n + i]), f64::from(want[3 * n + i]));
+        assert!(close(a, b, TABLE_TOL), "cell {i}: E {a} against the scene's {b}");
+        fastest = fastest.max(f64::from(want[n + i]).hypot(f64::from(want[2 * n + i])) / w);
+    }
+    assert!(fastest > 1.0, "the loaded cloud turns: its fastest cell moves at {fastest}");
+    let dropped = rig.booked("mass.preset_dropped");
+    assert!(close(dropped, UNIT_MASS, 1e-5), "preset_dropped {dropped} against the cloud's mass {UNIT_MASS}");
+    assert_balanced(&rig, &before, &after, dropped, &["energy.tools.preset"], "spinning drop");
+    let share = |share: f64| Edit::drop_preset_spinning("sun", UNIT_MASS, share, [128, 128], world, &c.physics, &c.elements);
+    assert_eq!(share(0.0), Edit::drop_preset("sun", UNIT_MASS, [128, 128], world, &c.physics, &c.elements), "a spin of 0");
+    assert!(matches!(share(1.5), Err(EditError::Invalid(_))) && matches!(share(f64::NAN), Err(EditError::Invalid(_))));
+}
+
+/// M1-T14 (m1_contrat.md §1.9): a spinning cloud dropped half onto a moving star — a cell's mass, momentum and energy are
+/// sums, the turning about the cloud's own centre, not the middle of what lands; what it does not cover keeps Σ and momentum.
+#[test]
+fn a_spinning_drop_on_moving_gas_adds_its_mass_momentum_and_energy() {
+    let c = constants();
+    let world = WorldConfig::new(128, 128).unwrap();
+    let mut before = floor_field(world, &c);
+    disk(&mut before, world, &c, (96, 64), 24, 0.5, 2.0, &HE_MIX, [0.3, -0.2]);
+    let rig = Rig::new(&c, world, &before, true, false);
+    let drop = Edit::drop_preset_spinning("sun", UNIT_MASS, SPIN_SHARE, [64, 64], world, &c.physics, &c.elements).unwrap();
+    let Edit::DropPreset(cloud) = drop.clone() else { unreachable!("a preset drop") };
+    rig.queue(drop);
+    rig.run(1);
+    let after = rig.planes();
+
+    let omega = spin_rate(UNIT_MASS, SPIN_SHARE);
+    let xp: [f64; N_SPECIES] = cloud.composition.map(f64::from);
+    let eps_p = f64::from(cloud.t) * c.inv_mu(&xp);
+    let (mut cells, mut on_the_star) = (0, 0);
+    for y in 0..world.height {
+        for x in 0..world.width {
+            let (ox, oy) = (x.wrapping_sub(cloud.x0), y.wrapping_sub(cloud.y0));
+            let ds = if ox < cloud.w && oy < cloud.h { f64::from(cloud.sigma[(oy * cloud.w + ox) as usize]) } else { 0.0 };
+            if ds == 0.0 {
+                for ch in 0..3 {
+                    assert_eq!(bits(&after, world, x, y, ch), bits(&before, world, x, y, ch), "({x}, {y}) channel {ch}: not under the cloud");
+                }
+                // E to P8's own floor, which may rewrite an empty cell's by a unit in the last place.
+                assert!(close(read(&after, world, x, y).energy, read(&before, world, x, y).energy, 1e-6), "({x}, {y}): E, not under the cloud");
+                continue;
+            }
+            if ds < 1e-3 {
+                continue;
+            }
+            cells += 1;
+            let (was, got) = (read(&before, world, x, y), read(&after, world, x, y));
+            on_the_star += u32::from(was.mom != [0.0, 0.0]);
+            let v = [-omega * (f64::from(y) - 64.0), omega * (f64::from(x) - 64.0)];
+            assert!(close(got.sigma, was.sigma + ds, 1e-6), "({x}, {y}): Σ {} against {}", got.sigma, was.sigma + ds);
+            for a in 0..2 {
+                let want = was.mom[a] + ds * v[a];
+                let scale = was.mom[a].abs() + (ds * v[a]).abs();
+                assert!((got.mom[a] - want).abs() <= 1e-6 * scale + 1e-9, "({x}, {y}): momentum {} against {want}", got.mom[a]);
+            }
+            let s1 = was.sigma + ds;
+            let x1: [f64; N_SPECIES] = std::array::from_fn(|i| (was.sigma * was.x[i] + ds * xp[i]) / s1);
+            let cold = |s: f64, comp: &[f64; N_SPECIES]| s * c.eos.eps_cold(s, c.elements.composition(comp).y_e, comp[N_SPECIES - 1]);
+            let want = was.energy + ds * (eps_p + 0.5 * (v[0] * v[0] + v[1] * v[1])) + cold(s1, &x1) - cold(was.sigma, &was.x);
+            assert!(close(got.energy, want, TABLE_TOL), "({x}, {y}): E {} against {want}", got.energy);
+        }
+    }
+    assert!(cells > 4000 && on_the_star > 300, "{cells} cells under the cloud, {on_the_star} of them on the moving star");
+    let dropped = rig.booked("mass.preset_dropped");
+    assert!(close(dropped, UNIT_MASS, 1e-5), "preset_dropped {dropped} against the cloud's mass {UNIT_MASS}");
+    assert_balanced(&rig, &before, &after, dropped, &["energy.tools.preset"], "spinning drop on a star");
+}
+
+/// The planes' and booking's fingerprints of [`a_still_drop_is_m0s_bit_for_bit`], a card's own (the two differ), taken on the
+/// tree before M1-T14's first engine edit (logs/M1-T14.baseline.log). They move when assets/physics.json, assets/elements.json
+/// or the cloud's profile does: take them again then, on a tree without the change to shaders/edit.wgsl.
+const M0_STILL_DROP: [(&str, u64, u64); 2] =
+    [("RTX 5090", 0x70da_696f_163d_8ef0, 0xb2c5_6050_9f9f_ea1d), ("Quadro RTX 4000", 0xfa58_95ae_7355_c709, 0xc567_fc00_1c02_d30a)];
+
+/// M1-T14 (m1_contrat.md §1.9): `Edit::drop_preset` stays M0's — a still drop, partly on gas already moving, leaves every
+/// cell's momentum as it was, bit for bit, and on a card of [`M0_STILL_DROP`] the planes and the booking M0's shader left.
+#[test]
+fn a_still_drop_is_m0s_bit_for_bit() {
+    let c = constants();
+    let world = WorldConfig::new(128, 128).unwrap();
+    let mut before = floor_field(world, &c);
+    disk(&mut before, world, &c, (84, 64), 20, 0.5, 2.0, &HE_MIX, [0.3, -0.2]);
+    let rig = Rig::new(&c, world, &before, true, false);
+    rig.queue(Edit::drop_preset("sun", UNIT_MASS, [64, 64], world, &c.physics, &c.elements).unwrap());
+    rig.run(1);
+    let after = rig.planes();
+    let n = world.cells();
+    assert!((n..3 * n).all(|i| after[i].to_bits() == before[i].to_bits()), "a still drop moved momentum");
+    let planes = fingerprint(&after);
+    let book = fingerprint(&rig.booking.readback(&rig.gpu.device, &rig.gpu.queue));
+    println!("still drop fingerprint: planes {planes:016x}, booking {book:016x}");
+    match M0_STILL_DROP.iter().find(|(card, ..)| rig.gpu.info.name.contains(card)) {
+        Some(&(_, m0_planes, m0_book)) => assert_eq!((planes, book), (m0_planes, m0_book), "the still drop is not M0's"),
+        None => println!("still drop: no M0 fingerprint for {}: its bits NOT RUN", rig.gpu.info.name),
+    }
 }

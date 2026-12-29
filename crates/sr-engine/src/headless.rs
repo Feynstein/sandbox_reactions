@@ -57,7 +57,7 @@ use crate::dump::{dump_state, load_dump, Dump, Resume};
 use crate::gpu::Gpu;
 use crate::ledger::{take_booked, At, BookedReader, Ledger};
 use crate::render::{Renderer, View, IMAGE_FORMAT};
-use crate::scene::{EdgeMode, Object, Scene, Switches};
+use crate::scene::{EdgeMode, Object, Scene, Switches, SPIN_SHARE};
 use crate::state::{Booking, SideFields, State, WorldConfig, CHANNELS};
 use crate::step::boxfit::BoxMode;
 use crate::step::edit::{Edit, EditError, MAX_EDITS, RADIUS};
@@ -116,6 +116,8 @@ pub struct Args {
     pub edits: Option<PathBuf>,
     /// `--frames-every N` (needs `--out`) with `--view`: a PNG of the state at every step index N divides (M0-T82).
     pub frames: Option<Frames>,
+    /// `--spin`: the cloud of `--scene preset:<name>` turns at [`SPIN_SHARE`] (m1_contrat.md §1.9, §3.4).
+    pub spin: bool,
 }
 
 /// `--frames-every` and `--view` (§3.3).
@@ -125,14 +127,14 @@ pub struct Frames {
     pub view: View,
 }
 
-/// Parses what follows `headless`. `--flag value` or `--flag=value`, `--timing`, `--continue` and `--cpu-reference` alone;
+/// Parses what follows `headless`. `--flag value` or `--flag=value`, `--timing`, `--continue`, `--cpu-reference` and `--spin` alone;
 /// anything else is an error naming it.
 pub fn parse_args(args: &[String]) -> Result<Args, String> {
     let (mut scene, mut steps, mut world, mut edge, mut max_steps, mut out, mut adapter) =
         (None, None, None, None, DEFAULT_MAX_STEPS, None, None);
     let (mut dump_every, mut load_dump, mut until, mut edits) = (None, None, None, None);
     let (mut frames_every, mut view) = (None, None);
-    let (mut timing, mut cpu_reference, mut continue_life) = (false, false, false);
+    let (mut timing, mut cpu_reference, mut continue_life, mut spin) = (false, false, false, false);
     let mut it = args.iter();
     while let Some(arg) = it.next() {
         if arg == "--timing" {
@@ -145,6 +147,10 @@ pub fn parse_args(args: &[String]) -> Result<Args, String> {
         }
         if arg == "--continue" {
             continue_life = true;
+            continue;
+        }
+        if arg == "--spin" {
+            spin = true;
             continue;
         }
         let (flag, inline) = match arg.split_once('=') {
@@ -213,6 +219,12 @@ pub fn parse_args(args: &[String]) -> Result<Args, String> {
     if continue_life && load_dump.is_none() {
         return Err("--continue needs --load-dump (the dump it goes on from)".to_string());
     }
+    if spin && load_dump.is_some() {
+        return Err("--spin has no meaning with --load-dump: the dump has its own motion".to_string());
+    }
+    if spin && !scene.starts_with("preset:") {
+        return Err("--spin is for --scene preset:<name>: a scene file gives its own, a preset's \"spin\"".to_string());
+    }
     if cpu_reference {
         let refused =
             [("--adapter", adapter.is_some()), ("--timing", timing), ("--load-dump", load_dump.is_some()), ("--until", until.is_some()), ("--edits", edits.is_some()), ("--frames-every", frames_every.is_some())];
@@ -221,7 +233,7 @@ pub fn parse_args(args: &[String]) -> Result<Args, String> {
         }
     }
     let frames = frames_every.map(|every| Frames { every, view: view.unwrap_or(View::Glow) });
-    Ok(Args { scene, steps, until, world, edge, max_steps, out, adapter, timing, dump_every, load_dump, continue_life, cpu_reference, edits, frames })
+    Ok(Args { scene, steps, until, world, edge, max_steps, out, adapter, timing, dump_every, load_dump, continue_life, cpu_reference, edits, frames, spin })
 }
 
 /// When an entry of the edits file fires (§2.12.5).
@@ -443,6 +455,8 @@ struct Carried {
     ledger: Ledger,
     /// [M0-D214] The take-back's sum at the cut (§2.9 [M0-D214]); 0 in a snapshot without the key.
     taken_back: f64,
+    /// The β the life's cloud was given (m1_contrat.md §3.4); 0 in a snapshot without the key, a still cloud's.
+    spin: f64,
 }
 
 /// The snapshot beside `path` for `dump`, refused unless it is the same step (index and sim time, bit for bit), scene label
@@ -479,6 +493,7 @@ fn read_carried(path: &Path, dump: &Dump, scene: &str, physics: &Physics) -> Res
         watch: Watch::restore(physics, world_width, &v["watch"]).map_err(refused)?,
         ledger: Ledger::restore(dump.world, physics, &v["ledger"]).map_err(refused)?,
         taken_back: if v.get("taken_back").is_some() { read_exact(&v["taken_back"], "taken_back").map_err(refused)? } else { 0.0 },
+        spin: if v.get("spin").is_some() { read_exact(&v["spin"], "spin").map_err(refused)? } else { 0.0 },
     })
 }
 
@@ -670,6 +685,7 @@ fn run_twin(
     planes: &[f32],
     warnings: &[String],
     switches: Switches,
+    spin: f64,
 ) -> i32 {
     let edge_of = match edge {
         EdgeMode::Leave => Edge::Leave,
@@ -738,7 +754,7 @@ fn run_twin(
     let met = target == wanted;
     let sim_time = twin.sim_time();
     if let Some(dir) = &args.out {
-        let summary = json!({
+        let mut summary = json!({
             "version": 1,
             "tool": format!("sandbox-reactions {}", env!("CARGO_PKG_VERSION")),
             "git": git_rev(),
@@ -754,6 +770,9 @@ fn run_twin(
             "standins": standins_json(physics),
             "until": {"condition": format!("steps:{wanted}"), "met": met},
         });
+        if spin > 0.0 {
+            summary["spin"] = json!(spin);
+        }
         let text = serde_json::to_string_pretty(&summary).expect("a json! value serialises");
         let written = std::fs::write(dir.join("summary.json"), text + "\n").and_then(|()| std::fs::write(dir.join("events.jsonl"), ""));
         if let Err(e) = written {
@@ -961,7 +980,8 @@ fn execute(args: Args, given: Option<Scene>, mut progress: Option<Progress>) -> 
     let mut names_preset = false;
     let mut calibrated = Ok(None);
     let built = given.is_some();
-    let prepared = given.map_or_else(|| load_scene(&args.scene, args.world), Ok).and_then(|scene| {
+    let load = || load_scene(&args.scene, args.world).and_then(|s| if args.spin { s.with_spin(SPIN_SHARE) } else { Ok(s) });
+    let prepared = given.map_or_else(load, Ok).and_then(|scene| {
         names_preset = !built && scene.objects.iter().any(|o| matches!(o, Object::Preset { .. }));
         // §2.10: the presets a file or `preset:<name>` names are at calibration's masses. A stale or missing file is exit 6
         // below, where the gate always stood; the scene is built on the nominal masses meanwhile.
@@ -974,14 +994,15 @@ fn execute(args: Args, given: Option<Scene>, mut progress: Option<Progress>) -> 
         let elements = Elements::shipped().map_err(|e| e.to_string())?;
         let edge = args.edge.unwrap_or(scene.edge);
         if let Some(d) = &dump {
-            return Ok((d.world, edge, physics, elements, Vec::new(), scene.warnings(), (scene.switches, scene.test)));
+            return Ok((d.world, edge, physics, elements, Vec::new(), scene.warnings(), (scene.switches, scene.test), 0.0));
         }
         let world = args.world.unwrap_or(scene.world);
         let (planes, mut warnings) = scene.planes(world, &physics, &elements)?;
         warnings.splice(0..0, scene.warnings());
-        Ok((world, edge, physics, elements, planes, warnings, (scene.switches, scene.test)))
+        Ok((world, edge, physics, elements, planes, warnings, (scene.switches, scene.test), scene.spin()))
     });
-    let (world, edge, physics, elements, planes, warnings, (switches, test)) = match prepared {
+    // `spin`: the β this run gave its cloud, 0 from a dump, whose motion is its own.
+    let (world, edge, physics, elements, planes, warnings, (switches, test), spin) = match prepared {
         Ok(p) => p,
         Err(e) => {
             say(&format!("SR-ERROR bad scene: {e}"));
@@ -999,6 +1020,7 @@ fn execute(args: Args, given: Option<Scene>, mut progress: Option<Progress>) -> 
         },
         _ => None,
     };
+    let spin = carried.as_ref().map_or(spin, |c| c.spin);
     // §2.11 (G-CAL): a scene that names a preset reads calibration, so a stale one stops the run here (exit 6) — before
     // the registry, the GPU or any output; a scene that names none never reads it, and runs without one.
     let calibrated = match calibrated {
@@ -1047,7 +1069,7 @@ fn execute(args: Args, given: Option<Scene>, mut progress: Option<Progress>) -> 
     }
 
     if args.cpu_reference {
-        return run_twin(&args, world, edge, &physics, &elements, &planes, &warnings, switches);
+        return run_twin(&args, world, edge, &physics, &elements, &planes, &warnings, switches, spin);
     }
 
     let gpu = match pollster::block_on(Gpu::new_headless(args.adapter.as_deref())) {
@@ -1186,9 +1208,13 @@ fn execute(args: Args, given: Option<Scene>, mut progress: Option<Progress>) -> 
     // What the observers' snapshot carries beside the observers.
     let carry = |done: u64, dt_next: f64, unconverged: u64, one_step: bool, watch: &Watch, ledger: &Ledger| {
         let wall_s = wall_before + started.elapsed().as_secs_f64();
-        json!({"done": done, "wall_s": exact(wall_s), "dt_next": exact(dt_next), "heat_unconverged": unconverged,
+        let mut kept = json!({"done": done, "wall_s": exact(wall_s), "dt_next": exact(dt_next), "heat_unconverged": unconverged,
                "one_step": one_step, "watch": watch.snapshot(), "ledger": ledger.snapshot(),
-               "taken_back": exact(step.taken_back(&gpu.device, &gpu.queue))})
+               "taken_back": exact(step.taken_back(&gpu.device, &gpu.queue))});
+        if spin > 0.0 {
+            kept["spin"] = exact(spin);
+        }
+        kept
     };
     while done < target && !until_met {
         let mut n = (target - done).min(if args.until.is_some() { FRAME } else { CHUNK });
@@ -1363,6 +1389,10 @@ fn execute(args: Args, given: Option<Scene>, mut progress: Option<Progress>) -> 
             "max_gas_speed": watch.max_gas_speed(),
             "until": {"condition": condition, "met": met},
         });
+        // The β the cloud was given, beside `scene`; a still one has no such key (m1_contrat.md §3.4).
+        if spin > 0.0 {
+            summary["spin"] = json!(spin);
+        }
         // [M0-D214] The momentum the commit took back over this process's steps (§2.9 [M0-D214]), beside the records.
         summary["ledger"]["taken_back"] = json!(step.taken_back(&gpu.device, &gpu.queue));
         // The life's ending names its object (§0.5 [M0-D95]): the heaviest of the last frame, a lighter one's never.

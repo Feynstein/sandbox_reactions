@@ -1,0 +1,61 @@
+== 2026-12-28T17:19:39-05:00 fps[life] · task M1-V3 · box laserax-ai :: bash tests/gpu.sh fps physics the_whole_life
+== 2026-12-28T18:55:12-05:00 fps[rungs] · task M1-V3 · box laserax-ai :: bash tests/gpu.sh fps physics rung_
+-- fps[rungs] · exit=0 · 82.25 s
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 7 tests
+test fps::rung_0_1 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=0.1 from=mid_main_sequence frames=600 frame_ms p50=8.35 p95=22.83 max=57.38 | p95 over 16.7 ms, slowest over 50 ms | steps_per_frame p50=0 max=1 | off_cap=0 f_target_switches=0 sim_time=781.011 life_wall_s=10.529
+ok
+test fps::rung_0_3 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=0.3 from=mid_main_sequence frames=600 frame_ms p50=9.70 p95=25.06 max=59.96 | p95 over 16.7 ms, slowest over 50 ms | steps_per_frame p50=0 max=1 | off_cap=0 f_target_switches=0 sim_time=783.012 life_wall_s=11.043
+ok
+test fps::rung_1 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=1 from=mid_main_sequence frames=600 frame_ms p50=19.93 p95=27.83 max=59.96 | p95 over 16.7 ms, slowest over 50 ms | steps_per_frame p50=1 max=1 | off_cap=0 f_target_switches=0 sim_time=786.860 life_wall_s=12.437
+ok
+test fps::rung_10 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=10 from=mid_main_sequence frames=600 frame_ms p50=19.56 p95=27.26 max=59.58 | p95 over 16.7 ms, slowest over 50 ms | steps_per_frame p50=1 max=1 | off_cap=0 f_target_switches=0 sim_time=786.860 life_wall_s=12.112
+ok
+test fps::rung_100 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=100 from=mid_main_sequence frames=600 frame_ms p50=19.74 p95=27.62 max=56.54 | p95 over 16.7 ms, slowest over 50 ms | steps_per_frame p50=1 max=1 | off_cap=0 f_target_switches=0 sim_time=786.860 life_wall_s=12.309
+ok
+test fps::rung_3 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=3 from=mid_main_sequence frames=600 frame_ms p50=20.30 p95=28.50 max=52.58 | p95 over 16.7 ms, slowest over 50 ms | steps_per_frame p50=1 max=1 | off_cap=0 f_target_switches=0 sim_time=786.860 life_wall_s=12.653
+ok
+test fps::rung_30 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=30 from=mid_main_sequence frames=600 frame_ms p50=20.59 p95=29.15 max=66.40 | p95 over 16.7 ms, slowest over 50 ms | steps_per_frame p50=1 max=1 | off_cap=0 f_target_switches=0 sim_time=786.860 life_wall_s=12.873
+ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 626 filtered out; finished in 82.09s
+
+
+== 2026-12-28T19:01:44-05:00 fps[refuse] · task M1-V3 · box laserax-ai :: bash tests/gpu.sh fps physics refuses
+-- fps[refuse] · exit=0 · 0.11 s
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test fps::refuses_a_software_adapter ... 
+thread 'fps::refuses_a_software_adapter' (854819) panicked at crates/sr-engine/tests/gpu/fps.rs:131:53:
+G-FPS is read on a hardware card only (§5.3, R21): "llvmpipe" is a software rasteriser, refused
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 632 filtered out; finished in 0.00s
+
+
+-- fps[life] · exit=0 · 6645.31 s
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test fps::the_whole_life_at_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-FPS adapter="NVIDIA GeForce RTX 5090" rung=max from=drop until=stage:white_dwarf frames=110249 frame_ms p50=54.74 p95=92.96 max=300.45 | p95 over 33.3 ms, slowest over 50 ms | steps_per_frame p50=1 max=4 | off_cap=0 f_target_switches=0 sim_time=1721.789 life_wall_s=6505.235
+SR-FPS adapter="NVIDIA GeForce RTX 5090" life frames=110249 life_wall_s=6505.2 sim_time=1721.8 mean_speed=0.26 met=true
+SR-FPS life trail=cloud@3/t0.089,collapsing@26/t0.631,protostar@279/t4.305,failed_star@580/t7.595,main_sequence@666/t8.751,he_core@144187/t1550.325,o_burn@151255/t1611.482,si_burn@153557/t1629.947,iron_core@157721/t1659.443,white_dwarf@167568/t1721.789
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 632 filtered out; finished in 6645.16s
+
+

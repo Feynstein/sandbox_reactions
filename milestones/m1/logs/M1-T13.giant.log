@@ -1,0 +1,6 @@
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1 sim_time=0.012864 until=none
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1 sim_time=0.013621 until=none
+SR-ERROR bad arguments: --spin is for --scene preset:<name>: a scene file gives its own, a preset's "spin"
+exit 4

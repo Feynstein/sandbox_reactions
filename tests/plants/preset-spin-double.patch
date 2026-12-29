@@ -1,0 +1,9 @@
+--- a/crates/sr-engine/src/scene.rs
++++ b/crates/sr-engine/src/scene.rs
+@@ -514,5 +514,5 @@
+         match *object {
+             Object::Preset { x, y, mass, spin, .. } if spin > 0.0 => {
+-                Some(Turning { centre: [x + shift[0] as f64, y + shift[1] as f64], omega: spin_rate(mass, spin) })
++                Some(Turning { centre: [x + shift[0] as f64, y + shift[1] as f64], omega: 2.0 * spin_rate(mass, spin) })
+             }
+             _ => None,

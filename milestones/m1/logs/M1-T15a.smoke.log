@@ -1,0 +1,13 @@
+headless-boot: ready - exit 0, 4.1s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-T15a.launch.headless-boot.log)
+headless-boot: pid 2650582 not signalled - gone
+headless-boot: log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-T15a.launch.headless-boot.log
+game-xvfb: ready on http://127.0.0.1:47811/status, 3.8s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-T15a.launch.game-xvfb.log)
+game-xvfb: pid 2650913 stopped; its X server :99, pid 2650912 stopped
+game-xvfb: log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-T15a.launch.game-xvfb.log
+game-offscreen: port 47811 held by a process we did not start - not reusing it, nothing started
+web: ready on port 47840, 0.1s (log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-T15a.launch.web.log)
+web: pid 2651205 stopped
+web: log /home/ybelanger/private/sandbox_reactions/milestones/m1/logs/M1-T15a.launch.web.log
+services: 4, ready: 3, failures: 1
+FAIL game-offscreen: port 47811 held by a process we did not start - not reusing it, nothing started
+=== NO-GO: 1 failure(s) ===

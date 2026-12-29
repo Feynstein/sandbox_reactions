@@ -1,0 +1,29 @@
+r25: base f08cbb0d7c67812384948dfe08f9f78298d370ed, new f08cbb0d7c67812384948dfe08f9f78298d370ed and the tree's edits
+run | RTX 5090 | giant | base | 1 | 19.397723039999995 ms | gpu-timestamp
+run | RTX 5090 | giant | new | 1 | 20.535083040000004 ms | gpu-timestamp
+run | RTX 5090 | giant | base | 2 | 20.373945279999997 ms | gpu-timestamp
+run | RTX 5090 | giant | new | 2 | 20.361900159999994 ms | gpu-timestamp
+run | RTX 5090 | giant | base | 3 | 20.670678719999998 ms | gpu-timestamp
+run | RTX 5090 | giant | new | 3 | 18.277827360000007 ms | gpu-timestamp
+r25 | RTX 5090 | giant | base 20.374 | new 20.362 | -0.06% | NOT QUIET
+run | RTX 5090 | sun | base | 1 | 2.6937372799999997 ms | gpu-timestamp
+run | RTX 5090 | sun | new | 1 | 2.694156799999999 ms | gpu-timestamp
+run | RTX 5090 | sun | base | 2 | 2.6924300800000007 ms | gpu-timestamp
+run | RTX 5090 | sun | new | 2 | 2.6925007999999986 ms | gpu-timestamp
+run | RTX 5090 | sun | base | 3 | 2.6917019199999985 ms | gpu-timestamp
+run | RTX 5090 | sun | new | 3 | 2.69050256 ms | gpu-timestamp
+r25 | RTX 5090 | sun | base 2.692 | new 2.693 | +0.00% | OK
+run | Quadro RTX 4000 | giant | base | 1 | 96.45050223999996 ms | gpu-timestamp
+run | Quadro RTX 4000 | giant | new | 1 | 98.99780783999996 ms | gpu-timestamp
+run | Quadro RTX 4000 | giant | base | 2 | 100.15677872 ms | gpu-timestamp
+run | Quadro RTX 4000 | giant | new | 2 | 101.63778767999992 ms | gpu-timestamp
+run | Quadro RTX 4000 | giant | base | 3 | 102.30826303999999 ms | gpu-timestamp
+run | Quadro RTX 4000 | giant | new | 3 | 102.81966447999996 ms | gpu-timestamp
+r25 | Quadro RTX 4000 | giant | base 100.157 | new 101.638 | +1.48% | NOT QUIET
+run | Quadro RTX 4000 | sun | base | 1 | 5.795250879999995 ms | gpu-timestamp
+run | Quadro RTX 4000 | sun | new | 1 | 5.688197599999998 ms | gpu-timestamp
+run | Quadro RTX 4000 | sun | base | 2 | 5.688396 ms | gpu-timestamp
+run | Quadro RTX 4000 | sun | new | 2 | 5.6787449599999995 ms | gpu-timestamp
+run | Quadro RTX 4000 | sun | base | 3 | 5.6399326400000005 ms | gpu-timestamp
+run | Quadro RTX 4000 | sun | new | 3 | 5.8716979199999955 ms | gpu-timestamp
+r25 | Quadro RTX 4000 | sun | base 5.688 | new 5.688 | -0.00% | OK

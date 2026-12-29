@@ -1,0 +1,50 @@
+[
+ {
+  "id": "box-off",
+  "caption": "Game just started: «Make it spin» off, empty world",
+  "actions": [
+   {
+    "slowdown": false
+   },
+   {
+    "pause": true
+   },
+   {
+    "hover": [
+     900,
+     900
+    ]
+   }
+  ],
+  "frames": 60
+ },
+ {
+  "id": "box-on",
+  "caption": "«Make it spin» ticked, empty world",
+  "actions": [
+   {
+    "spin": true
+   }
+  ],
+  "frames": 40
+ },
+ {
+  "id": "box-on-after-drop",
+  "caption": "Box ticked, a Sun-like star just dropped with it, selected",
+  "actions": [
+   {
+    "preset": "sun"
+   },
+   {
+    "steps": 30
+   },
+   {
+    "select": [
+     400,
+     400
+    ]
+   }
+  ],
+  "frames": 90
+ }
+]

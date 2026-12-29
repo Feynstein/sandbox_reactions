@@ -1,0 +1,24 @@
+== 2026-12-27T22:19:50-05:00 ui_presets · task M1-T15a · box laserax-ai :: bash tests/cpu.sh sr-app --bin ui::left::presets_tests
+-- ui_presets · exit=0 · 8.23 s
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+   Compiling sr-app v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-app)
+    Finished `release` profile [optimized] target(s) in 7.48s
+     Running unittests src/main.rs (build/target/release/deps/sandbox_reactions-2151d31dcc418aca)
+
+running 9 tests
+test ui::left::presets_tests::a_refusal_shows_for_three_seconds_and_the_preset_stays_armed ... ok
+test ui::left::presets_tests::arming_leaves_the_tools_alone ... ok
+test ui::left::presets_tests::esc_disarms_and_no_other_key_is ... ok
+test ui::left::presets_tests::the_hint_shows_while_armed_and_a_drop_spends_the_click ... ok
+test ui::left::presets_tests::a_button_arms_its_preset_and_only_one_is_armed ... ok
+test ui::left::presets_tests::the_texts_are_byte_exact ... ok
+test ui::left::presets_tests::the_spin_box_is_off_at_the_start_and_that_drop_is_m0s ... ok
+test ui::left::presets_tests::a_ticked_box_spins_the_drop_and_only_the_box_changes_it ... ok
+test ui::left::presets_tests::the_outline_is_the_clouds_radius_and_agrees_with_the_refusal ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 209 filtered out; finished in 0.67s
+
+

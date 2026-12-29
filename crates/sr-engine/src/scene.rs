@@ -42,6 +42,9 @@ pub const UNIT_MASS: f64 = 2.0 * std::f64::consts::PI * SUN_SIGMA_C * SUN_RADIUS
 const THERMAL_OVER_W: f64 = 0.1;
 /// §2.10 [M0-D163]: the ratio's cap — U_th = ½|W|, the sheet's virial ratio (2U_th + W = 0).
 const THERMAL_OVER_W_MAX: f64 = 0.5;
+/// m1_contrat.md §1.9: the β a cloud asked to spin gets — the share of gravity's pull its turning holds up. Never a key of
+/// assets/physics.json: a new key there changes the physics hash and makes the calibration stale.
+pub const SPIN_SHARE: f64 = 0.01;
 /// A composition's fractions must sum to 1 within this.
 const COMPOSITION_TOLERANCE: f64 = 1e-6;
 
@@ -118,8 +121,8 @@ pub struct Gas {
 #[derive(Clone, Debug, PartialEq)]
 pub enum Object {
     /// The preset cloud (§2.10) of `mass` centred at (x, y); a scene file's is the nominal [`UNIT_MASS`], whatever the
-    /// preset, until M0-T74.
-    Preset { preset: String, x: f64, y: f64, mass: f64 },
+    /// preset, until M0-T74. `spin` is the β of m1_contrat.md §1.9, from 0 (still, M0's cloud) to 1.
+    Preset { preset: String, x: f64, y: f64, mass: f64, spin: f64 },
     /// A Maclaurin disk Σ(r) = Σc √(1 − r²/a²) inside r < a.
     Disk { x: f64, y: f64, a: f64, sigma_c: f64, gas: Gas },
     /// A uniform Σ over w × h cells from (x0, y0).
@@ -248,12 +251,16 @@ fn parse_object(value: &Value, at: &str, elements: &Elements) -> Result<Object, 
     let kind = value.get("kind").and_then(Value::as_str);
     let object = match kind {
         Some("preset") => {
-            let f = Fields::new(value, at, &["kind", "preset", "x", "y"])?;
+            let f = Fields::new(value, at, &["kind", "preset", "x", "y", "spin"])?;
             let name = f.get("preset").and_then(Value::as_str).unwrap_or_default();
             if !PRESETS.contains(&name) {
                 return Err(format!("{}: unknown preset {name:?} (known: {})", f.path("preset"), PRESETS.join(", ")));
             }
-            Object::Preset { preset: name.to_string(), x: f.required("x")?, y: f.required("y")?, mass: UNIT_MASS }
+            let spin = f.number("spin")?.unwrap_or(0.0);
+            if !(0.0..=1.0).contains(&spin) {
+                return Err(format!("{}: must be a number from 0 to 1, got {spin}", f.path("spin")));
+            }
+            Object::Preset { preset: name.to_string(), x: f.required("x")?, y: f.required("y")?, mass: UNIT_MASS, spin }
         }
         Some("disk") => {
             let f = Fields::new(value, at, &["kind", "x", "y", "a", "sigma_c", "t", "pressure", "composition", "v"])?;
@@ -295,8 +302,30 @@ impl Scene {
             slowdown: true,
             switches: Switches::default(),
             test: TestSettings::default(),
-            objects: vec![Object::Preset { preset: name.to_string(), x, y, mass }],
+            objects: vec![Object::Preset { preset: name.to_string(), x, y, mass, spin: 0.0 }],
             overrides: Vec::new(),
+        })
+    }
+
+    /// The scene with every preset's cloud turning at β = `share` (m1_contrat.md §1.9), from 0 to 1. Asked for by name alone:
+    /// no other constructor gives a spin.
+    pub fn with_spin(mut self, share: f64) -> Result<Scene, String> {
+        if !(0.0..=1.0).contains(&share) {
+            return Err(format!("the spin must be a number from 0 to 1, got {share}"));
+        }
+        for object in &mut self.objects {
+            if let Object::Preset { spin, .. } = object {
+                *spin = share;
+            }
+        }
+        Ok(self)
+    }
+
+    /// The largest β among the scene's presets, 0 when none turns: summary.json's `spin` (m1_contrat.md §3.4).
+    pub fn spin(&self) -> f64 {
+        self.objects.iter().fold(0.0, |most, o| match o {
+            Object::Preset { spin, .. } => spin.max(most),
+            _ => most,
         })
     }
 
@@ -445,9 +474,11 @@ impl Scene {
                 Object::Preset { mass, .. } => sun_gas(&cells, *mass, physics, elements)?,
                 Object::Disk { gas, .. } | Object::Rect { gas, .. } => *gas,
             };
+            let turning = Turning::of(object, shift);
             let comp = elements.composition(&gas.composition);
             let (mu, x_n) = (1.0 / comp.inv_mu, gas.composition[N_SPECIES - 1]);
             for &(x, y, sigma) in &cells {
+                let gas = turning.map_or(gas, |t| Gas { v: t.velocity(x, y), ..gas });
                 let eps_th = match gas.heat {
                     Heat::T(t) => Eos::eps_th_of_t(t, mu),
                     Heat::Pressure(p) => {
@@ -467,6 +498,31 @@ impl Scene {
         let hydrogen = elements.composition(&std::array::from_fn(|s| f64::from(u8::from(s == 0))));
         let floor_eps = Eos::eps_th_of_t(eos.t_floor(), 1.0 / hydrogen.inv_mu) + eos.eps_cold(sigma_floor, hydrogen.y_e, 0.0);
         Ok((sum.planes(sigma_floor, sigma_floor * floor_eps), warnings))
+    }
+}
+
+/// A cloud turning as one piece about its own centre (m1_contrat.md §1.9), clockwise on the screen (y runs down).
+#[derive(Clone, Copy)]
+struct Turning {
+    centre: [f64; 2],
+    omega: f64,
+}
+
+impl Turning {
+    /// The turning of a preset given a spin, in a world shifted by `shift`; none for a still one or any other object.
+    fn of(object: &Object, shift: [i64; 2]) -> Option<Turning> {
+        match *object {
+            Object::Preset { x, y, mass, spin, .. } if spin > 0.0 => {
+                Some(Turning { centre: [x + shift[0] as f64, y + shift[1] as f64], omega: spin_rate(mass, spin) })
+            }
+            _ => None,
+        }
+    }
+
+    /// Ω × r at the centre of cell (x, y).
+    fn velocity(&self, x: usize, y: usize) -> [f64; 2] {
+        let (dx, dy) = (x as f64 + 0.5 - self.centre[0], y as f64 + 0.5 - self.centre[1]);
+        [-self.omega * dy, self.omega * dx]
     }
 }
 
@@ -586,6 +642,13 @@ pub fn cloud_shape(mass: f64) -> CloudShape {
     CloudShape { a, sigma_c: 3.0 * mass / (2.0 * std::f64::consts::PI * a * a) }
 }
 
+/// m1_contrat.md §1.9: the rate Ω = √(β π² G Σc / (2a)) at which a preset cloud of mass `mass` turns when the turning holds up
+/// the share β of gravity's pull, the same share at every radius (SM-E6's disk). G = 1 (§2.1).
+pub fn spin_rate(mass: f64, share: f64) -> f64 {
+    let CloudShape { a, sigma_c } = cloud_shape(mass);
+    (share * std::f64::consts::PI.powi(2) * sigma_c / (2.0 * a)).sqrt()
+}
+
 /// §2.10 [M0-D163]: a preset cloud's U_th / |W| at mass `mass` (sandbox units) — min(0.5, 0.1 · max(1, M/M₀)²): exactly 0.1
 /// up to the unit mass, so the Sun-like and every lighter cloud keep their cold collapse, and warmer above it, so a heavier
 /// cloud's bounce no longer overshoots past hydrogen's and the primordial helium's runaway (M0-D163: the cold Massive's
@@ -620,7 +683,8 @@ fn sun_gas(cells: &[(usize, usize, f64)], preset_mass: f64, physics: &Physics, e
 
 /// A preset cloud ready to drop into a running world (§1.12; M0-T76): the Σ of its cells in the bounding rectangle
 /// (x0, y0, w, h), row-major, and the uniform temperature and composition of its gas — what [`Scene::planes`] would
-/// lay down for the same `Object::Preset`, the energy left to the edit pass, which adds it to the gas it lands on.
+/// lay down for the same `Object::Preset`, the energy left to the edit pass, which adds it to the gas it lands on. A cloud
+/// that turns (m1_contrat.md §1.9) does so at the rate `omega` about `centre`, the point it was made at; 0 is M0's still one.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Cloud {
     pub x0: u32,
@@ -630,6 +694,8 @@ pub struct Cloud {
     pub sigma: Vec<f32>,
     pub t: f32,
     pub composition: [f32; N_SPECIES],
+    pub centre: [f32; 2],
+    pub omega: f32,
 }
 
 /// Why a preset cloud could not be made.
@@ -659,7 +725,7 @@ pub fn preset_cloud(
     }
     let CloudShape { a, sigma_c } = cloud_shape(mass);
     let (w, h) = (world.width as usize, world.height as usize);
-    let object = Object::Preset { preset: name.to_string(), x: centre[0], y: centre[1], mass };
+    let object = Object::Preset { preset: name.to_string(), x: centre[0], y: centre[1], mass, spin: 0.0 };
     let cells = cells_of(&object, [0, 0], w, h);
     if cells.is_empty() || cells.len() < disk_samples(centre[0], centre[1], a, sigma_c).count() {
         return Err(CloudError::NoRoom);
@@ -681,6 +747,8 @@ pub fn preset_cloud(
         sigma,
         t: t as f32,
         composition: gas.composition.map(|x| x as f32),
+        centre: centre.map(|v| v as f32),
+        omega: 0.0,
     })
 }
 

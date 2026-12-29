@@ -1,0 +1,2 @@
+# M1-T15a | launch web | 2026-12-27T22:21:37-0500
+$ python3 -m http.server 47840 --bind 127.0.0.1 --directory web/dist

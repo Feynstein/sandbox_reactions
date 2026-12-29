@@ -1,0 +1,121 @@
+[
+ {
+  "id": "warm",
+  "caption": "not kept",
+  "actions": [
+   {
+    "slowdown": false
+   },
+   {
+    "pause": true
+   },
+   {
+    "spin": true
+   },
+   {
+    "preset": "giant"
+   },
+   {
+    "select": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     900,
+     900
+    ]
+   }
+  ],
+  "frames": 30
+ },
+ {
+  "id": "spun-s22000",
+  "caption": "Spun Giant, step 22000, zoom 1, paused",
+  "actions": [
+   {
+    "steps": 22000
+   },
+   {
+    "select": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     900,
+     900
+    ]
+   }
+  ],
+  "frames": 120
+ },
+ {
+  "id": "spun-s24000",
+  "caption": "Spun Giant, step 24000, zoom 1, paused",
+  "actions": [
+   {
+    "steps": 2000
+   },
+   {
+    "select": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     900,
+     900
+    ]
+   }
+  ],
+  "frames": 120
+ },
+ {
+  "id": "spun-s26000",
+  "caption": "Spun Giant, step 26000, zoom 1, paused",
+  "actions": [
+   {
+    "steps": 2000
+   },
+   {
+    "select": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     900,
+     900
+    ]
+   }
+  ],
+  "frames": 120
+ },
+ {
+  "id": "spun-s28000",
+  "caption": "Spun Giant, step 28000, zoom 1, paused",
+  "actions": [
+   {
+    "steps": 2000
+   },
+   {
+    "select": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     900,
+     900
+    ]
+   }
+  ],
+  "frames": 120
+ }
+]

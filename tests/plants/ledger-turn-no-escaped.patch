@@ -1,0 +1,11 @@
+--- a/crates/sr-engine/src/ledger.rs
++++ b/crates/sr-engine/src/ledger.rs
+@@ -151,7 +151,7 @@
+ impl Angular {
+     /// m1_contrat.md §2.1: grid + sinks + escaped + held (`swallowed` joins at M1-T12b).
+     pub fn invariant(&self) -> f64 {
+-        self.grid + self.sinks + self.escaped + self.held
++        self.grid + self.sinks + self.held
+     }
+ }
+ 

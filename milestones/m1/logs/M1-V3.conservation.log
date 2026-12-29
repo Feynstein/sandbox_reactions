@@ -1,0 +1,48 @@
+== 2026-12-28T15:43:05-05:00 conservation · task M1-V3 · box laserax-ai :: bash tests/gpu.sh conservation physics
+-- conservation · exit=0 · 10017.72 s
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Finished `release` profile [optimized] target(s) in 0.28s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 7 tests
+test conservation::the_grader_is_graded_on_hand_made_records ... ok
+test conservation::the_sun_like_life_in_a_bounce_world_keeps_the_energy_invariant_within_g_cons ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+sun step=64001 t=719.53 stage=main_sequence
+sun step=128001 t=1402.36 stage=main_sequence
+SR-HEADLESS DONE steps=166753 sim_time=1713.819016 until=met
+sun: 166753 steps, 166 checkpoints, t 0.03 → 1708.81; edge "bounce"; invariants at the end: mass 3.136724e3 (start 3.136724e3), momentum (-7.2359e-4, +3.8511e-3) (start (+2.6263e-7, +2.6263e-7)), energy -1.788929e5 (start -1.805928e5); |W| 2.6012e6
+sun: energy invariant drift 7.867e-6 |W| per τ_dyn at worst, bound 1e-3
+sun: 0 of 166 windows over the bound; the five worst — 1..1009: 7.87e-6 · 1009..2001: 2.62e-6 · 98001..99009: 2.11e-6 · 94001..95009: 2.09e-6 · 101009..102001: 2.09e-6
+sun: the worst window — steps 1..1009, Δinvariant +6.8305e0: potential -2.4894e5 · cold +1.0013e5 · radiated +9.3800e4 · thermal +8.2648e4 · nuclear_released -2.8627e4 · kinetic +9.6310e2 · floor_added +2.9931e1 · neutrino_lost +0.0000e0 · neutrino_deposited +0.0000e0 · escaped +0.0000e0 · swallowed +0.0000e0 · tools +0.0000e0 · edit_potential +0.0000e0
+sun: the whole life — steps 1..166001, Δinvariant +1.7000e3: radiated +2.4033e7 · nuclear_released -2.2640e7 · potential -2.3620e6 · cold +9.3049e5 · thermal +2.5325e4 · neutrino_lost +9.4505e3 · kinetic +2.6190e3 · floor_added +2.4544e3 · neutrino_deposited +0.0000e0 · escaped +0.0000e0 · swallowed +0.0000e0 · tools +0.0000e0 · edit_potential +0.0000e0
+ok
+test conservation::the_sun_like_life_in_a_bounce_world_keeps_the_mass_invariant ... sun: mass invariant drift 1.053e-7 relative at worst (step 159009); bound 1e-6
+ok
+test conservation::the_sun_like_life_in_a_bounce_world_keeps_the_momentum_invariant ... sun: momentum invariant drift 1.384e-6 of the running peak Σm|u| at worst (step 160001); over the instant Σm|u| 4.132e-6 (step 164001, not graded); at the end Δp (-7.2385e-4, +3.8508e-3) of Σm|u| 1.0533e3; bound 1e-5
+sun: the whole life's momentum terms — steps 1..166001, Δinvariant (-7.2385e-4, +3.8508e-3): grid (-8.8404e0, +6.9768e0) · sinks (+0.0000e0, +0.0000e0) · escaped (-2.5256e0, -2.4888e0) · held (+1.1365e1, -4.4842e0)
+sun: |Δp| along the life — 1009: 2.66e-6 (Σm|u| 1.08e3) · 14001: 1.50e-6 (Σm|u| 8.05e1) · 27009: 3.79e-6 (Σm|u| 7.40e1) · 40001: 4.11e-6 (Σm|u| 8.36e1) · 53009: 3.08e-6 (Σm|u| 9.43e1) · 66001: 2.85e-6 (Σm|u| 1.14e2) · 79009: 6.93e-6 (Σm|u| 1.40e2) · 92001: 6.78e-6 (Σm|u| 1.85e2) · 105009: 1.41e-5 (Σm|u| 2.54e2) · 118001: 3.06e-5 (Σm|u| 3.96e2) · 131009: 8.90e-6 (Σm|u| 6.71e2) · 144001: 8.73e-6 (Σm|u| 1.52e3) · 157009: 9.98e-4 (Σm|u| 3.62e3)
+sun: taken back over the life 4.551075e0 = 1.114e-3 of the running peak Σm|u| 4.0846e3 (166753 steps); at worst 2.624e-3 of the running peak (step 141009), bound 5e-3 at every checkpoint and at the end (M0-D246); an f32 sum of 166753 steps: ulp 4.768e-7, so a step's take-back under 2.384e-7 (8.74e-3 of the mean step's 2.729e-5) adds nothing at the end, and the sum's rounding is at most 3.976e-2 = 8.74e-3 of it (9.73e-6 of the peak)
+sun: taken back along the life — 1009: 1.298e-2 = 1.20e-5 of the peak · 14001: 8.032e-2 = 7.42e-5 of the peak · 27009: 1.769e-1 = 1.63e-4 of the peak · 40001: 2.630e-1 = 2.43e-4 of the peak · 53009: 5.417e-1 = 5.01e-4 of the peak · 66001: 1.148e0 = 1.06e-3 of the peak · 79009: 1.390e0 = 1.28e-3 of the peak · 92001: 1.618e0 = 1.49e-3 of the peak · 105009: 1.815e0 = 1.68e-3 of the peak · 118001: 2.246e0 = 2.08e-3 of the peak · 131009: 2.534e0 = 2.34e-3 of the peak · 144001: 2.960e0 = 1.95e-3 of the peak · 157009: 3.702e0 = 1.01e-3 of the peak
+ok
+test conservation::the_supernova_in_a_leave_world_keeps_the_energy_invariant_within_g_cons ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=25986 sim_time=200.384710 until=met
+supernova: 25986 steps, 51 checkpoints, t 0.02 → 198.13; edge "leave"; invariants at the end: mass 9.643942e3 (start 9.643941e3), momentum (+1.5176e-4, -3.6849e-2) (start (+2.0053e-7, +1.1958e-6)), energy -5.508710e5 (start -5.508975e5); |W| 8.4995e6
+supernova: energy invariant drift 2.084e-5 |W| per τ_dyn at worst, bound 1e-3
+supernova: 0 of 51 windows over the bound; the five worst — 21506..22002: 2.08e-5 · 20514..21010: 1.58e-5 · 513..1009: 1.41e-5 · 1009..1505: 1.35e-5 · 22514..23010: 1.26e-5
+supernova: the worst window — steps 21506..22002, Δinvariant -3.5898e0: nuclear_released +1.6272e6 · potential -1.3391e6 · floor_added -1.0244e6 · radiated +4.1577e5 · thermal +2.8905e5 · escaped +1.5064e4 · neutrino_lost +1.2507e4 · kinetic +4.4044e3 · neutrino_deposited -4.6386e2 · cold +6.6644e0 · swallowed +0.0000e0 · tools +0.0000e0 · edit_potential +0.0000e0
+supernova: the whole life — steps 1..25506, Δinvariant +2.6593e1: radiated +3.7458e7 · nuclear_released -3.0524e7 · potential -7.2091e6 · cold +1.9197e6 · floor_added -1.8086e6 · escaped +3.9251e5 · thermal -3.8402e5 · neutrino_lost +1.2312e5 · kinetic +3.3591e4 · neutrino_deposited -7.0127e2 · swallowed +0.0000e0 · tools +0.0000e0 · edit_potential +0.0000e0
+ok
+test conservation::the_supernova_in_a_leave_world_keeps_the_mass_invariant ... supernova: mass invariant drift 6.909e-8 relative at worst (step 25506); bound 1e-6
+ok
+test conservation::the_supernova_in_a_leave_world_keeps_the_momentum_invariant ... supernova: momentum invariant drift 1.229e-6 of the running peak Σm|u| at worst (step 24002); over the instant Σm|u| 4.540e-6 (step 25010, not graded); at the end Δp (+1.5156e-4, -3.6850e-2) of Σm|u| 8.3061e3; bound 1e-5
+supernova: the whole life's momentum terms — steps 1..25506, Δinvariant (+1.5156e-4, -3.6850e-2): grid (-1.7609e3, +1.1759e3) · sinks (+0.0000e0, +0.0000e0) · escaped (-4.3677e1, -3.5093e1) · held (+1.8046e3, -1.1409e3)
+supernova: |Δp| along the life — 513: 2.70e-5 (Σm|u| 2.50e4) · 2513: 9.51e-6 (Σm|u| 8.80e3) · 4513: 1.42e-6 (Σm|u| 4.12e3) · 6513: 1.83e-6 (Σm|u| 2.12e3) · 8513: 3.96e-6 (Σm|u| 3.26e3) · 10513: 3.08e-6 (Σm|u| 6.84e3) · 12513: 1.77e-5 (Σm|u| 1.36e4) · 14513: 5.41e-5 (Σm|u| 2.40e4) · 16513: 1.17e-4 (Σm|u| 3.20e4) · 18513: 8.32e-5 (Σm|u| 3.21e4) · 20514: 3.64e-3 (Σm|u| 2.62e4) · 22514: 2.13e-2 (Σm|u| 2.37e4) · 24514: 3.70e-2 (Σm|u| 9.05e3)
+supernova: taken back over the life 4.093573e0 = 1.220e-4 of the running peak Σm|u| 3.3560e4 (25986 steps); at worst 1.220e-4 of the running peak (step 25986), bound 5e-3 at every checkpoint and at the end (M0-D246); an f32 sum of 25986 steps: ulp 4.768e-7, so a step's take-back under 2.384e-7 (1.51e-3 of the mean step's 1.575e-4) adds nothing at the end, and the sum's rounding is at most 6.196e-3 = 1.51e-3 of it (1.85e-7 of the peak)
+supernova: taken back along the life — 513: 2.902e-3 = 1.16e-7 of the peak · 2513: 3.308e-2 = 1.32e-6 of the peak · 4513: 5.312e-2 = 2.12e-6 of the peak · 6513: 6.305e-2 = 2.52e-6 of the peak · 8513: 7.494e-2 = 2.99e-6 of the peak · 10513: 8.961e-2 = 3.58e-6 of the peak · 12513: 1.214e-1 = 4.85e-6 of the peak · 14513: 1.589e-1 = 6.35e-6 of the peak · 16513: 2.444e-1 = 7.63e-6 of the peak · 18513: 4.453e-1 = 1.33e-5 of the peak · 20514: 9.996e-1 = 2.98e-5 of the peak · 22514: 2.192e0 = 6.53e-5 of the peak · 24514: 3.319e0 = 9.89e-5 of the peak
+ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 626 filtered out; finished in 10017.15s
+
+

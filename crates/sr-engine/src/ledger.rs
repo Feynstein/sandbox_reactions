@@ -33,14 +33,20 @@
 //!   lagged each step's own motion by half (a hot paint expanding in its first step: 1 % of its ΔW, M0-D101; at the bounce
 //!   up to 5,300 at a record). A step without the half step (P2 alone, a test's synthetic φ) still reads φⁿ, and that lag
 //!   is the step's: no term books it.
+//!
+//! The turning motion (m1_contrat.md §2.1, M1-T11b), L = Σ m (x·v_y − y·v_x) from the world's centre, positive clockwise on
+//! the screen, sits beside the momentum in each record as `angular`. The floor gas outside the box is static and adds none.
+//! `escaped` and `held` need each slot's position, so [`take_booked`] sums them beside the totals ([`Booked`]); they are
+//! kept here and in the snapshot, not in [`TERMS`]. What a hole swallows has no term yet (M1-T12b): the invariant holds in
+//! a world without a hole.
 
 use serde_json::{json, Value};
 use sr_physics::observe::tracker::{exact, read_exact, read_list, read_whole};
 use sr_physics::registry::Physics;
 
-use crate::state::{Booking, WorldConfig, BOOK_GROUPS, N_TERMS, TERMS};
+use crate::state::{Booking, Domain, WorldConfig, BOOK_GROUPS, N_TERMS, TERMS};
 use crate::step::Pass;
-use crate::summary::BlockSummary;
+use crate::summary::{BlockSummary, BLOCK};
 
 /// Where a record was taken: the step count and the sim time at the summary.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -56,6 +62,7 @@ pub struct Record {
     pub mass: Mass,
     pub energy: Energy,
     pub momentum: Momentum,
+    pub angular: Angular,
 }
 
 #[derive(Clone, Debug, PartialEq, Default)]
@@ -101,6 +108,18 @@ pub struct Momentum {
     pub held: [f64; 2],
 }
 
+/// The turning motion about the world's centre (m1_contrat.md §2.1).
+#[derive(Clone, Debug, PartialEq, Default)]
+pub struct Angular {
+    pub grid: f64,
+    /// The holes on their paths, Σ r × M v.
+    pub sinks: f64,
+    /// `escaped.mom_*` at its face's centre and `vacuum_reset.mom_*` at its cell's, as the momentum's `escaped` sums them.
+    pub escaped: f64,
+    /// `held.mom_*` and `held.spared.mom_*` at their cell's centre.
+    pub held: f64,
+}
+
 impl Mass {
     /// §2.9: grid + sinks + escaped + erased + vacuum_reset − painted − preset_dropped.
     pub fn invariant(&self) -> f64 {
@@ -129,15 +148,22 @@ impl Momentum {
     }
 }
 
+impl Angular {
+    /// m1_contrat.md §2.1: grid + sinks + escaped + held (`swallowed` joins at M1-T12b).
+    pub fn invariant(&self) -> f64 {
+        self.grid + self.sinks + self.escaped + self.held
+    }
+}
+
 impl Record {
-    /// The record as summary.json's `ledger.start` / `ledger.end` (§2.12.2): every term and the three invariants.
+    /// The record as summary.json's `ledger.start` / `ledger.end` (§2.12.2): every term and the invariants.
     pub fn json(&self) -> Value {
         self.json_with(|x| json!(x))
     }
 
     /// [`Record::json`]'s layout with every f64 written by `num` — the observers' snapshot writes [`exact`] (§0.5 [M0-D76]).
     fn json_with(&self, num: impl Fn(f64) -> Value) -> Value {
-        let (m, e, p) = (&self.mass, &self.energy, &self.momentum);
+        let (m, e, p, l) = (&self.mass, &self.energy, &self.momentum, &self.angular);
         let pair = |v: [f64; 2]| json!([num(v[0]), num(v[1])]);
         json!({
             "step": self.at.step,
@@ -158,13 +184,19 @@ impl Record {
                 "grid": pair(p.grid), "sinks": pair(p.sinks), "escaped": pair(p.escaped), "held": pair(p.held),
                 "invariant": pair(p.invariant()),
             },
+            "angular": {
+                "grid": num(l.grid), "sinks": num(l.sinks), "escaped": num(l.escaped), "held": num(l.held),
+                "invariant": num(l.invariant()),
+            },
         })
     }
 
     /// The record the snapshot wrote with [`exact`] numbers (the invariants are recomputed, not read). A record written
-    /// before [M0-TG2] has no `momentum.held`, one written before [M0-D109] no `energy.edit_potential`; each reads 0 (§2.9).
+    /// before [M0-TG2] has no `momentum.held`, one written before [M0-D109] no `energy.edit_potential`; each reads 0 (§2.9);
+    /// one written before M1-T11b has no `angular`, whose terms read 0 (m1_contrat.md §2.1).
     fn restore(v: &Value) -> Result<Record, String> {
         let n = |group: &str, k: &str| read_exact(&v[group][k], &format!("ledger.{group}.{k}"));
+        let turning = |k: &str| if v["angular"][k].is_null() { Ok(0.0) } else { n("angular", k) };
         let pair = |k: &str| -> Result<[f64; 2], String> {
             let at = format!("ledger.momentum.{k}");
             Ok([read_exact(&v["momentum"][k][0], &at)?, read_exact(&v["momentum"][k][1], &at)?])
@@ -202,6 +234,7 @@ impl Record {
                 escaped: pair("escaped")?,
                 held: if v["momentum"]["held"].is_null() { [0.0; 2] } else { pair("held")? },
             },
+            angular: Angular { grid: turning("grid")?, sinks: turning("sinks")?, escaped: turning("escaped")?, held: turning("held")? },
         })
     }
 }
@@ -213,6 +246,9 @@ pub struct Ledger {
     /// The booked terms' cumulative totals since the start ([`TERMS`]' order; the accumulators' entries stay 0 — they
     /// come from the summaries).
     booked: [f64; N_TERMS],
+    /// The booked turning's cumulative: `angular.escaped`, `angular.held`.
+    turning_escaped: f64,
+    turning_held: f64,
     /// The frame accumulators' cumulative: radiated, nuclear (the seven groups), neutrino lost, neutrino deposited.
     radiated: f64,
     nuclear: f64,
@@ -229,6 +265,8 @@ impl Ledger {
             world,
             sigma_floor,
             booked: [0.0; N_TERMS],
+            turning_escaped: 0.0,
+            turning_held: 0.0,
             radiated: 0.0,
             nuclear: 0.0,
             neutrino_lost: 0.0,
@@ -243,6 +281,7 @@ impl Ledger {
     /// read to clear the booking.
     pub fn restart(&mut self, summary: &BlockSummary, at: At) -> &Record {
         self.booked = [0.0; N_TERMS];
+        (self.turning_escaped, self.turning_held) = (0.0, 0.0);
         (self.radiated, self.nuclear, self.neutrino_lost, self.neutrino_deposited) = (0.0, 0.0, 0.0, 0.0);
         let record = self.record(summary, at);
         self.start = Some(record.clone());
@@ -251,13 +290,15 @@ impl Ledger {
 
     /// Adds one interval: `booked` the booked terms' totals since the last call ([`take_booked`]), `summary` the state and
     /// the accumulators at its end. Returns the record there.
-    pub fn update(&mut self, summary: &BlockSummary, booked: &[f64; N_TERMS], at: At) -> &Record {
+    pub fn update(&mut self, summary: &BlockSummary, booked: &Booked, at: At) -> &Record {
         assert!(self.start.is_some(), "the ledger is updated after it started");
-        for (total, (add, term)) in self.booked.iter_mut().zip(booked.iter().zip(&TERMS)) {
+        for (total, (add, term)) in self.booked.iter_mut().zip(booked.totals.iter().zip(&TERMS)) {
             if !term.accumulator {
                 *total += add;
             }
         }
+        self.turning_escaped += booked.turning_escaped;
+        self.turning_held += booked.turning_held;
         self.accumulate(summary);
         let record = self.record(summary, at);
         self.last.insert(record)
@@ -277,6 +318,7 @@ impl Ledger {
         let record = |r: &Option<Record>| r.as_ref().map_or(Value::Null, |r| r.json_with(exact));
         json!({
             "booked": self.booked.iter().map(|&x| exact(x)).collect::<Vec<_>>(),
+            "turning": {"escaped": exact(self.turning_escaped), "held": exact(self.turning_held)},
             "radiated": exact(self.radiated),
             "nuclear": exact(self.nuclear),
             "neutrino_lost": exact(self.neutrino_lost),
@@ -288,7 +330,8 @@ impl Ledger {
 
     /// The ledger [`Ledger::snapshot`] wrote, in `world` under `physics` (the run's own). A snapshot written before
     /// [M0-TG2] books no hold: its list ends before the `held.*` terms, which read 0 (§2.9); one written before [M0-D109]
-    /// ends before `energy.edit_potential`, which reads 0; one written before [M0-D199] before `vacuum_reset.mom_*`, 0.
+    /// ends before `energy.edit_potential`, which reads 0; one written before [M0-D199] before `vacuum_reset.mom_*`, 0;
+    /// one written before M1-T11b has no `turning`, read 0.
     pub fn restore(world: WorldConfig, physics: &Physics, v: &Value) -> Result<Ledger, String> {
         let mut ledger = Ledger::new(world, physics);
         let booked = read_list(v, "booked")?;
@@ -304,6 +347,11 @@ impl Ledger {
         }
         for (slot, x) in ledger.booked.iter_mut().zip(booked) {
             *slot = read_exact(x, "ledger.booked")?;
+        }
+        for (total, k) in [(&mut ledger.turning_escaped, "escaped"), (&mut ledger.turning_held, "held")] {
+            if !v["turning"][k].is_null() {
+                *total = read_exact(&v["turning"][k], &format!("ledger.turning.{k}"))?;
+            }
         }
         ledger.radiated = read_exact(&v["radiated"], "ledger.radiated")?;
         ledger.nuclear = read_exact(&v["nuclear"], "ledger.nuclear")?;
@@ -336,7 +384,13 @@ impl Ledger {
     fn record(&self, summary: &BlockSummary, at: At) -> Record {
         let t = |name: &str| self.booked[TERMS.iter().position(|t| t.name == name).expect("a booked term of that name")];
         let (mut grid, mut px, mut py, mut kinetic, mut thermal, mut cold, mut phi_m) = (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
-        for b in &summary.blocks {
+        // The turning about the world's centre: each block's own, then its centre × its momentum.
+        let centre = [0.5 * f64::from(self.world.width), 0.5 * f64::from(self.world.height)];
+        let mut turning = 0.0;
+        for (i, b) in summary.blocks.iter().enumerate() {
+            let at = |k: usize, block: usize| f64::from(summary.origin[k]) + (block as f64 + 0.5) * f64::from(BLOCK) - centre[k];
+            let (x, y) = (at(0, i % summary.columns as usize), at(1, i / summary.columns as usize));
+            turning += f64::from(b.turning) + x * f64::from(b.momentum[1]) - y * f64::from(b.momentum[0]);
             grid += f64::from(b.mass);
             px += f64::from(b.momentum[0]);
             py += f64::from(b.momentum[1]);
@@ -348,11 +402,12 @@ impl Ledger {
         let cells = f64::from(self.world.width) * f64::from(self.world.height);
         let inside = f64::from(summary.size[0]) * f64::from(summary.size[1]);
         grid += self.sigma_floor * (cells - inside);
-        let (mut sink_mass, mut sink_px, mut sink_py, mut sink_kinetic) = (0.0, 0.0, 0.0, 0.0);
+        let (mut sink_mass, mut sink_px, mut sink_py, mut sink_kinetic, mut sink_turning) = (0.0, 0.0, 0.0, 0.0, 0.0);
         for s in &summary.sinks {
             sink_mass += s.m;
             sink_px += s.m * s.vx;
             sink_py += s.m * s.vy;
+            sink_turning += s.m * ((s.x - centre[0]) * s.vy - (s.y - centre[1]) * s.vx);
             sink_kinetic += 0.5 * s.m * (s.vx * s.vx + s.vy * s.vy);
         }
         let tools = ["painted", "erased", "heated", "cooled", "preset", "cleared"].iter().map(|n| t(&format!("energy.tools.{n}"))).sum();
@@ -389,6 +444,7 @@ impl Ledger {
                 escaped: [t("escaped.mom_x") + t("vacuum_reset.mom_x"), t("escaped.mom_y") + t("vacuum_reset.mom_y")],
                 held: [t("held.mom_x") + t("held.spared.mom_x"), t("held.mom_y") + t("held.spared.mom_y")],
             },
+            angular: Angular { grid: turning, sinks: sink_turning, escaped: self.turning_escaped, held: self.turning_held },
         }
     }
 }
@@ -429,13 +485,49 @@ impl BookedReader {
     }
 }
 
+/// What [`take_booked`] read: each booked term's total, and the turning about the world's centre of the booked momenta,
+/// each slot's at its own place (m1_contrat.md §2.1).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Booked {
+    /// In [`TERMS`]' order.
+    pub totals: [f64; N_TERMS],
+    /// Of `escaped.mom_*` and `vacuum_reset.mom_*`.
+    pub turning_escaped: f64,
+    /// Of `held.mom_*` and `held.spared.mom_*`.
+    pub turning_held: f64,
+}
+
+/// The summation rows of `domain` ([`Domain::rows`]' order) as lines: a row's first slot from the world's centre — a cell's
+/// centre, a boundary face's — and the axis its slots run along, one cell apart.
+fn lines(domain: Domain, world: WorldConfig) -> Vec<([f64; 2], usize)> {
+    let (hx, hy) = (0.5 * f64::from(world.width), 0.5 * f64::from(world.height));
+    match domain {
+        Domain::Cells => (0..world.height).map(|y| ([0.5 - hx, f64::from(y) + 0.5 - hy], 0)).collect(),
+        Domain::EdgeFaces => vec![([-hx, 0.5 - hy], 1), ([hx, 0.5 - hy], 1), ([0.5 - hx, -hy], 0), ([0.5 - hx, hy], 0)],
+    }
+}
+
+/// Σ i · v_i over a row's f32s, in eight lanes (the headless loop takes it after every chunk), always in the same order.
+fn index_moment(row: &[[u8; 4]]) -> f64 {
+    let v = |b: &[u8; 4]| f64::from(f32::from_le_bytes(*b));
+    let (chunks, rest) = row.as_chunks::<8>();
+    let (mut lanes, mut first) = ([0f64; 8], 0.0);
+    for chunk in chunks {
+        for (k, lane) in lanes.iter_mut().enumerate() {
+            *lane += (first + k as f64) * v(&chunk[k]);
+        }
+        first += 8.0;
+    }
+    lanes.iter().sum::<f64>() + rest.iter().enumerate().map(|(k, b)| (first + k as f64) * v(b)).sum::<f64>()
+}
+
 /// Reads every booked term's total since the booking was last cleared and clears the booking buffers that hold booked
 /// terms; the frame accumulators' buffers are left to the summary, which clears them
 /// ([`Step::summarise`](crate::step::Step::summarise)). Only `reader`'s groups are copied: the totals are
 /// [`book_totals`](crate::state::book_totals)' of the whole booking, bit for bit (f64, term by term, row by row, slot by
-/// slot), with 0 for the accumulators and for the groups no pass of the run writes. Blocks on the device (native and
-/// headless only, §6.3).
-pub fn take_booked(device: &wgpu::Device, queue: &wgpu::Queue, booking: &Booking, reader: &BookedReader) -> [f64; N_TERMS] {
+/// slot), with 0 for the accumulators and for the groups no pass of the run writes. The turning of the booked momenta is
+/// summed in the same walk. Blocks on the device (native and headless only, §6.3).
+pub fn take_booked(device: &wgpu::Device, queue: &wgpu::Queue, booking: &Booking, reader: &BookedReader) -> Booked {
     let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("ledger.booked") });
     let mut offset = 0;
     for &g in &reader.groups {
@@ -455,22 +547,39 @@ pub fn take_booked(device: &wgpu::Device, queue: &wgpu::Queue, booking: &Booking
     });
     device.poll(wgpu::PollType::wait_indefinitely()).unwrap_or_else(|e| panic!("ledger.booked: device lost: {e}"));
     rx.recv().expect("map callback dropped").unwrap_or_else(|e| panic!("ledger.booked: map failed: {e}"));
-    let mut totals = [0f64; N_TERMS];
+    let mut booked = Booked { totals: [0f64; N_TERMS], turning_escaped: 0.0, turning_held: 0.0 };
     {
         let view = reader.staging.get_mapped_range(..).expect("mapped for reading");
         let (values, mut base) = (view.as_chunks::<4>().0, 0);
         for &g in &reader.groups {
             let group = &BOOK_GROUPS[g];
             let (slots, rows) = (group.domain.slots(booking.world()), group.domain.rows(booking.world()));
-            for total in &mut totals[group.terms.clone()] {
+            let lines = lines(group.domain, booking.world());
+            for t in group.terms.clone() {
                 let plane = &values[base..base + slots];
-                for row in &rows {
-                    *total += plane[row.clone()].iter().map(|&b| f64::from(f32::from_le_bytes(b))).sum::<f64>();
+                // A momentum's component `k` turns by its arm along the other axis: L = x·p_y − y·p_x.
+                let (route, k) = match TERMS[t].name {
+                    "escaped.mom_x" | "vacuum_reset.mom_x" => (Some(&mut booked.turning_escaped), 0),
+                    "escaped.mom_y" | "vacuum_reset.mom_y" => (Some(&mut booked.turning_escaped), 1),
+                    "held.mom_x" | "held.spared.mom_x" => (Some(&mut booked.turning_held), 0),
+                    "held.mom_y" | "held.spared.mom_y" => (Some(&mut booked.turning_held), 1),
+                    _ => (None, 0),
+                };
+                let mut moment = 0.0;
+                for (row, (from, along)) in rows.iter().zip(&lines) {
+                    let sum = plane[row.clone()].iter().map(|&b| f64::from(f32::from_le_bytes(b))).sum::<f64>();
+                    booked.totals[t] += sum;
+                    if route.is_some() {
+                        moment += from[1 - k] * sum + if *along == 1 - k { index_moment(&plane[row.clone()]) } else { 0.0 };
+                    }
+                }
+                if let Some(turning) = route {
+                    *turning += if k == 1 { moment } else { -moment };
                 }
                 base += slots;
             }
         }
     }
     reader.staging.unmap();
-    totals
+    booked
 }

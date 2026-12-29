@@ -1,0 +1,25 @@
+==== 2026-12-28T19:50:16-05:00 boot · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint 8dd1084ffe2f) · 160 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-V1 2026-12-25T16:00:48-05:00
+==== 2026-12-28T19:49:23-05:00 boot · plant scene-refuse · a fresh scratch copy of the tree
+planted scene-refuse: tests/plants/scene-refuse.patch -> crates/sr-engine/src/scene.rs
+== 2026-12-28T19:49:32-05:00 boot · task M1-V3 · box laserax-ai :: bash tests/smoke.sh headless-boot
+-- boot · exit=1 · 43.15 s
+headless-boot: exited 4 (log /tmp/pb-redarm-cn51z9w7/arm1/milestones/m1/logs/M1-V3.launch.headless-boot.log)
+headless-boot: pid 1138449 not signalled - gone
+headless-boot: log /tmp/pb-redarm-cn51z9w7/arm1/milestones/m1/logs/M1-V3.launch.headless-boot.log
+services: 1, ready: 0, failures: 1
+FAIL headless-boot: exited 4 (log /tmp/pb-redarm-cn51z9w7/arm1/milestones/m1/logs/M1-V3.launch.headless-boot.log)
+=== NO-GO: launch.py smoke headless-boot did not end GO ===
+
+==== 2026-12-28T19:49:23-05:00 boot · plant git-dirty-mark-dropped · a fresh scratch copy of the tree
+planted git-dirty-mark-dropped: tests/plants/git-dirty-mark-dropped.patch -> crates/sr-engine/src/headless.rs
+== 2026-12-28T19:49:31-05:00 boot · task M1-V3 · box laserax-ai :: bash tests/smoke.sh headless-boot
+-- boot · exit=1 · 43.70 s
+headless-boot: ready - exit 0, 7.5s (log /tmp/pb-redarm-cn51z9w7/arm2/milestones/m1/logs/M1-V3.launch.headless-boot.log)
+headless-boot: pid 1130967 not signalled - gone
+headless-boot: log /tmp/pb-redarm-cn51z9w7/arm2/milestones/m1/logs/M1-V3.launch.headless-boot.log
+services: 1, ready: 1, failures: 0
+summary.json: 13 keys of §2.12.2, steps = 200
+git revision: a clean tree -> 57118c5
+git revision: only assets/calibration.json rewritten and a log written -> 57118c5
+=== NO-GO: summary.json git is "57118c5" with a source changed, expected "57118c5-dirty" ===
+

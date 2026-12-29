@@ -1,0 +1,40 @@
+[
+ {
+  "id": "warm",
+  "caption": "not kept: the window is resized during this step",
+  "actions": [
+   {
+    "slowdown": false
+   },
+   {
+    "pause": true
+   },
+   {
+    "preset": "sun"
+   },
+   {
+    "hover": [
+     900,
+     900
+    ]
+   }
+  ],
+  "frames": 1500
+ },
+ {
+  "id": "small",
+  "caption": "Small window: a Sun-like dropped and selected, before Phase 2",
+  "actions": [
+   {
+    "steps": 30
+   },
+   {
+    "select": [
+     400,
+     400
+    ]
+   }
+  ],
+  "frames": 120
+ }
+]

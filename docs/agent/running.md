@@ -227,6 +227,7 @@ for `steps`.
 | `pause` | `true` / `false` | the clock paused or running (the bar's Pause/Play) | not a boolean |
 | `steps` | whole number n | n simulation steps through the real frame loop, paused or not | not a whole number |
 | `preset` | `"sun"` / `"massive"` / `"giant"`, with an optional `"at": [x, y]` | the panel's path: arms the preset and drops it on cell (x, y) — **the world's centre without `at`** (`Sim::place`); a drop that does not fit (a cell of its cloud off the world) leaves it **armed with `presets.no_room` on screen** and the capture goes on | any other name; `at` not a cell; any other second key |
+| `spin` | `true` / `false` | the panel's box «Make it spin», ticked or cleared as a click does; it is read at the drop, so it spins the stars a later `preset` drops and leaves those already in the world as they are | not a boolean |
 | `rung` | key 0–9 | the bar's key: 1–9 the numbered rungs, 0 Max; a key past the ladder does nothing | past 9, not a whole number |
 | `slowdown` | `true` / `false` | the bar's checkbox | not a boolean |
 | `edge` | `"leave"` / `"bounce"` | the bar's edge choice | any other word |
@@ -248,10 +249,10 @@ the line, a window already open): `glow_white` outside the Glow view, `range` or
 **not** one: as in the window, the refusal is shown and the preset stays armed (M0-D145). A pointer click, a key and the Clear dialog are not scriptable. A capture shows the brush's outline at the Xvfb pointer (pre-existing,
 M0-T93b).
 - **The harness**: `bash tests/capture/check.sh smoke|refuse|actions` (scope `capture`, `docs/agent/testing.md`). `actions` runs
-  `tests/capture/actions.json` (24 steps: `start` … `drop-no-room`; the Massive preset paused at step 768 for the star's shots, then `drop-at` — a Sun-like star at cell (80, 80) — and `drop-no-room` — one at (10, 10), the refusal in red under the legend) and compares the
+  `tests/capture/actions.json` (25 steps: `start` … `spin`; the Massive preset paused at step 768 for the star's shots, then `drop-at` — a Sun-like star at cell (80, 80) — and `drop-no-room` — one at (10, 10), the refusal in red under the legend) and compares the
   regions each action must change — the top bar, the left panel (220 px), the right panel (300 px) with its lit pixels, the world — and that
   `display_reset` equals the default pixel for pixel and a `zoom` shot's six probed cells keep their colours; `refuse` runs the malformed ones.
-  Nine plants hold it red (`capture-*.patch`). Shots are lavapipe's on linux-pc (`xvfb-run`) and `--offscreen-window` on win-laptop; a real
+  Ten plants hold it red (`capture-*.patch`). Shots are lavapipe's on linux-pc (`xvfb-run`) and `--offscreen-window` on win-laptop; a real
   GPU's picture is M0-TW's.
 - **Checked against the code** (M0-T96's adversarial): the table's seventeen actions, all in one script, parse in the built binary (the script's last
   step carried a bad id, so the run stops there with exit 4 naming the id — never an action; logs/M0-T96.capture_actions.log); `preset` with
@@ -285,7 +286,8 @@ until the key is there.
 ready signal is one of three kinds (§3.4): `exit` (headless-boot), `url` (the desktop's `/status` reads `ready` once the
 first frame is **presented** — an egui screenshot round trip, never the window's creation), `port` (the web's static
 server). `smoke` starts, waits for ready, stops. The services in `launch.json` today: `headless-boot`, `game`,
-`game-xvfb`, `game-offscreen`, `web` (M0-T15). **Never reuse or stop a stack you did not start**; `smoke`
+`game-xvfb`, `game-offscreen`, `web` (M0-T15). `stop` says « stopped » once the process's last thread is gone, its port
+free with it (M1-D34), so the next service on 47811 starts straight behind. **Never reuse or stop a stack you did not start**; `smoke`
 probes the port first.
 
 ## Adapters (§6.1, §6.6)
@@ -308,7 +310,8 @@ Results agree across adapters within G-REF's tolerances, never bit for bit (§6.
   winit prefers `WAYLAND_DISPLAY` over `DISPLAY` — a command under `xvfb-run` also needs `env -u WAYLAND_DISPLAY -u
   XDG_SESSION_TYPE`, or the window opens on the lead's desktop (found at M0-T8; `tests/capture/check.sh` shows it).
   Wayland ignores a window position, so `--offscreen-window` alone does not hide a window there: `game-offscreen` also
-  takes the private Xvfb on Linux.
+  takes the private Xvfb on Linux, and there runs without the flag (M1-D34): X11 calls a window outside the screen covered, egui draws
+  no frame for it, and `/status` stays `booting` at frame 3.
   NVIDIA's Vulkan presents into a private Xvfb too: `--adapter "RTX 5090"` under `Xvfb :97` draws on the real card
   (`SR-ADAPTER` backend=Vulkan driver=NVIDIA), driven by `xdotool` after `xdotool windowfocus` (the Xvfb has no window
   manager) and shot by `import -window root` (`milestones/m0/tasks/M0-TW.md` § Route).

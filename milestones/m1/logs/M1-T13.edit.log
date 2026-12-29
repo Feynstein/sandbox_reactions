@@ -1,0 +1,18 @@
+
+running 13 tests
+test edit::a_drop_that_would_leave_the_world_is_refused_with_no_room ... ok
+test edit::a_frame_applies_the_queued_edit_once_in_its_first_step ... ok
+test edit::a_held_tool_acts_per_second_held_at_60_and_390_fps ... ok
+test edit::a_paint_queued_before_the_first_step_steps_on_its_bound ... ok
+test edit::a_painted_stroke_does_not_glow_at_its_edge ... ok
+test edit::a_paused_clear_empties_the_world_with_no_step ... ok
+test edit::a_paused_drop_reads_back_in_a_frame_with_no_step ... ok
+test edit::a_paused_edit_behind_a_carried_step_ends_that_step_then_lands ... ok
+test edit::a_paused_held_tool_lands_every_frame_past_the_queues_eight ... ok
+test edit::a_paused_paint_lands_at_once_with_no_step_as_on_its_own_step ... ok
+test edit::a_preset_drop_writes_the_cloud_centred_on_the_cell_and_books_it ... ok
+test edit::a_still_stroke_is_the_held_press_bit_for_bit ... ok
+test edit::a_two_frame_stroke_paints_its_whole_path_and_spreads_the_still_press_paint ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 617 filtered out; finished in 6.57s
+

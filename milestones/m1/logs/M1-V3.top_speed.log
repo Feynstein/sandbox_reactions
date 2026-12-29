@@ -1,0 +1,46 @@
+== 2026-12-28T17:57:08-05:00 top_speed[life] · task M1-V3 · box laserax-ai :: bash tests/gpu.sh top physics the_life
+== 2026-12-28T19:00:17-05:00 top_speed[frames] · task M1-V3 · box laserax-ai :: bash tests/gpu.sh top physics max_plans
+-- top_speed[frames] · exit=0 · 3.27 s
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test top::max_plans_exactly_n_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-TOP adapter="NVIDIA GeForce RTX 5090" rung=max from=drop frames_only frames=60 frame_ms p50=39.42 p95=49.35 max=60.44 | steps_per_frame p50=2 max=3 | off_cap=0 f_target_switches=0 sim_time=2.587 life_wall_s=2.377 mean_speed=1.088 met=true
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 632 filtered out; finished in 3.14s
+
+
+== 2026-12-28T19:01:44-05:00 top_speed[refuse] · task M1-V3 · box laserax-ai :: bash tests/gpu.sh top physics refuses
+-- top_speed[refuse] · exit=0 · 0.11 s
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+    Finished `release` profile [optimized] target(s) in 0.07s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test top::refuses_a_software_adapter ... 
+thread 'top::refuses_a_software_adapter' (854750) panicked at crates/sr-engine/tests/gpu/top.rs:100:53:
+G-TOP is read on a hardware card only (§5.3, R21): "llvmpipe" is a software rasteriser, refused
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 632 filtered out; finished in 0.00s
+
+
+-- top_speed[life] · exit=0 · 4968.21 s
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test top::the_life_at_max ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-TOP adapter="NVIDIA GeForce RTX 5090" rung=max from=drop until=stage:white_dwarf frames=103824 frame_ms p50=41.77 p95=86.68 max=218.85 | steps_per_frame p50=1 max=5 | off_cap=0 f_target_switches=0 sim_time=1721.789 life_wall_s=4990.811 mean_speed=0.345 met=true
+SR-TOP life trail=cloud@3/t0.089,collapsing@26/t0.631,protostar@279/t4.305,failed_star@577/t7.555,main_sequence@668/t8.776,he_core@144187/t1550.325,o_burn@151255/t1611.482,si_burn@153557/t1629.947,iron_core@157721/t1659.443,white_dwarf@167568/t1721.789
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 632 filtered out; finished in 4968.06s
+
+

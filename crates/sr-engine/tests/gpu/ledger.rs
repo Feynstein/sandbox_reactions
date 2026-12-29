@@ -30,6 +30,9 @@
 //! cells 2.6e-3); `held` and the drift without it stay printed (§0.5 [M0-D71]).
 //! A snapshot written before [M0-TG2] is restored with the hold's terms 0.
 //!
+//! M1-T11b: G-TURN (m1_contrat.md §5) — a cloud turning at β 0.2 keeps the angular invariant (§2.1) within 0.5 % of the
+//! turning it started with over 500 steps, inside its world and leaving by its edge.
+//!
 //! M1-D21: the booked terms' read-back copies only the groups a pass of the run writes; its totals against the whole
 //! booking's, bit for bit.
 //!
@@ -47,8 +50,8 @@ use serde_json::Value;
 use sr_engine::calibrate::{cold_disk_scene, radius_holding, Matter};
 use sr_engine::dump::{Dump, Sink};
 use sr_engine::headless::{parse_args, run_scene_captured};
-use sr_engine::ledger::{take_booked, At, BookedReader, Energy, Ledger};
-use sr_engine::state::{book_totals, Booking, WorldConfig, BOOK_GROUPS, N_TERMS, TERMS};
+use sr_engine::ledger::{take_booked, Angular, At, Booked, BookedReader, Energy, Ledger};
+use sr_engine::state::{book_totals, Booking, Domain, WorldConfig, BOOK_GROUPS, N_TERMS, TERMS};
 use sr_engine::summary::{Block, BlockSummary};
 use sr_physics::registry::{Elements, Physics};
 
@@ -78,13 +81,18 @@ const TAKEN_BACK: f64 = 1e-4;
 const DISK_T: f64 = 2.3;
 
 fn scene(edge: &str, x: f64, v: f64, gravity: bool) -> String {
+    scene_at(edge, x, v, gravity, DISK_T)
+}
+
+/// As [`scene`], the disk at temperature `t`.
+fn scene_at(edge: &str, x: f64, v: f64, gravity: bool, t: f64) -> String {
     format!(
         r#"{{"version": 1,
  "world": {{"width": {N}, "height": {N}, "edge": "{edge}"}},
  "slowdown": false,
  "switches": {{"gravity": {gravity}, "hydro": true, "heat": false, "reactions": false, "neutrinos": false, "sinks": false}},
  "objects": [
-   {{"kind": "disk", "x": {x}, "y": 64, "a": 24, "sigma_c": 1.0, "t": {DISK_T}, "composition": {{"H": 1.0}}, "v": [{v}, 0]}}
+   {{"kind": "disk", "x": {x}, "y": 64, "a": 24, "sigma_c": 1.0, "t": {t}, "composition": {{"H": 1.0}}, "v": [{v}, 0]}}
  ],
  "overrides": {{"k1e": 0, "k2e": 0, "k1n": 0, "k2n": 0}}}}"#
     )
@@ -340,6 +348,120 @@ fn leave_500_steps_without_gravity_the_momentum_holds_to_what_a_vacuum_reset_rem
     assert_grid_matches_the_state(&out);
 }
 
+/// G-TURN's band (m1_contrat.md §5): how far the angular invariant may move, of the turning the cloud started with.
+const TURN_BAND: f64 = 5e-3;
+/// The cloud's rotational support (M0-R14's β): rigid, Ω² = β π² G Σc / (2a), the Maclaurin disk's.
+const TURN_BETA: f64 = 0.2;
+/// The turning disk's radius ([`scene`]'s) and its temperature: with β 0.2 the pressure must carry the other 0.8 of the
+/// virial balance, U_th ≈ 0.4 |W|₀, four times [`DISK_T`]'s 0.1. G-TURN is a cloud that does not collapse: colder ones
+/// contract, and the flow turns a sharper cloud less well (a = 24, T 6: 3.6e-3; a = 16, T 4: 7.6e-3, past the band; RTX 5090).
+const TURN_A: f64 = 24.0;
+const TURN_T: f64 = 9.2;
+
+/// The turning about the world's centre of a dump's gas, Σ (x·p_y − y·p_x) in f64 over every cell, and the same sum of
+/// magnitudes, |r|·|p|.
+fn turning(dump: &Dump) -> (f64, f64) {
+    let (w, cells) = (dump.world.width as usize, dump.world.cells());
+    let half = [0.5 * f64::from(dump.world.width), 0.5 * f64::from(dump.world.height)];
+    (0..cells).fold((0.0, 0.0), |(l, scale), i| {
+        let (x, y) = ((i % w) as f64 + 0.5 - half[0], (i / w) as f64 + 0.5 - half[1]);
+        let (px, py) = (f64::from(dump.planes[cells + i]), f64::from(dump.planes[2 * cells + i]));
+        (l + x * py - y * px, scale + x.hypot(y) * px.hypot(py))
+    })
+}
+
+/// [`scene`]'s disk at [`TURN_T`], at (`x`, 64), drifting at `v`, set turning rigidly clockwise at [`TURN_BETA`], [`STEPS`]
+/// steps in a leave world: no scene turns a cloud before M1-T13, so the scene's own first step is dumped, the spin added to
+/// its momentum and energy, and that dump loaded. Returns the run and the loaded dump.
+fn turning_run(name: &str, x: f64, v: f64) -> (Out, Dump) {
+    let scene = scene_at("leave", x, v, true, TURN_T);
+    let mut start = run_for(&format!("{name}-still"), &scene, 1).dump;
+    let (w, cells) = (start.world.width as usize, start.world.cells());
+    let omega = (TURN_BETA * std::f64::consts::PI.powi(2) / (2.0 * TURN_A)).sqrt();
+    for i in 0..cells {
+        let (dx, dy) = ((i % w) as f64 + 0.5 - x, (i / w) as f64 + 0.5 - 64.0);
+        let sigma = f64::from(start.planes[i]);
+        if dx.hypot(dy) > TURN_A + 1.0 || sigma <= 1e-6 {
+            continue;
+        }
+        let was = [f64::from(start.planes[cells + i]), f64::from(start.planes[2 * cells + i])];
+        let now = [was[0] - sigma * omega * dy, was[1] + sigma * omega * dx];
+        start.planes[cells + i] = now[0] as f32;
+        start.planes[2 * cells + i] = now[1] as f32;
+        start.planes[3 * cells + i] += (0.5 * (now[0].powi(2) + now[1].powi(2) - was[0].powi(2) - was[1].powi(2)) / sigma) as f32;
+    }
+    let dir = temp(name);
+    let (file, dump, out) = (dir.join("scene.json"), dir.join("turning.bin"), dir.join("out"));
+    std::fs::write(&file, scene).unwrap();
+    start.write(&dump).unwrap();
+    let mut args: Vec<String> =
+        ["--scene", &file.display().to_string(), "--load-dump", &dump.display().to_string(), "--steps", &STEPS.to_string(), "--out", &out.display().to_string()]
+            .map(String::from)
+            .to_vec();
+    if let Ok(adapter) = std::env::var("SR_TEST_ADAPTER") {
+        args.extend(["--adapter".to_string(), adapter]);
+    }
+    assert_eq!(sr_engine::headless::run(&args), 0, "headless");
+    let summary = read_as_written(&out.join("summary.json"));
+    let last = Dump::read(&out.join("dumps").join(format!("s_{}.bin", num(&summary["ledger"]["end"], &["step"])))).unwrap();
+    (Out { summary, dump: last }, start)
+}
+
+/// G-TURN on a [`turning_run`]: the ledger starts on the turning the dump was given, ends on the final dump's, and its
+/// invariant moves by at most [`TURN_BAND`] of the start's, the cloud not collapsing. Returns the turning that escaped, of
+/// the start's.
+fn assert_turning_holds(what: &str, out: &Out, start: &Dump) -> f64 {
+    let at = |v: &Value, k: &str| num(v, &["angular", k]);
+    let (s, e) = (out.start(), out.end());
+    let ((given, _), (left, scale)) = (turning(start), turning(&out.dump));
+    let l0 = at(s, "invariant");
+    let drift = (at(e, "invariant") - l0) / l0;
+    let escaped = (at(e, "escaped") - at(s, "escaped")) / l0;
+    let cells = out.dump.world.cells();
+    let peak = |d: &Dump| d.planes[..cells].iter().copied().fold(0.0, f32::max);
+    println!(
+        "SR-TURN {what}: given {given:.6e}, the ledger's start {l0:.6e} (step {}), end grid {:.6e} + escaped {:.6e} + held {:.6e} = {:.6e} \
+         (step {}, sim time {:.2}): drift {drift:.3e} (band {TURN_BAND:.0e}), escaped {escaped:.3e} of the start; mass escaped {:.3e} of {:.3e}, \
+         densest cell {:.3} → {:.3}, momentum drift {:.3e} of Σm|u|, taken back {:.3e}",
+        num(s, &["step"]),
+        at(e, "grid"),
+        at(e, "escaped"),
+        at(e, "held"),
+        at(e, "invariant"),
+        num(e, &["step"]),
+        num(e, &["sim_time"]),
+        num(e, &["mass", "escaped"]),
+        num(s, &["mass", "grid"]),
+        peak(start),
+        peak(&out.dump),
+        self::drift(out).momentum,
+        out.taken_back(),
+    );
+    assert!(given > 0.0 && (l0 - given).abs() <= TURN_BAND * given, "{what}: the ledger starts on {l0:e}, the dump was given {given:e}");
+    assert!((at(e, "grid") - left).abs() <= BAND * scale, "{what}: the ledger's grid {:e} against the dump's {left:e}", at(e, "grid"));
+    assert!(peak(&out.dump) < 2.0 * peak(start), "{what}: the cloud collapsed, its densest cell at {}", peak(&out.dump));
+    assert!(drift.abs() <= TURN_BAND, "{what}: the invariant moved by {drift:.3e} of the turning it started with");
+    escaped
+}
+
+#[test]
+fn a_turning_cloud_inside_its_world_keeps_its_turning() {
+    let (out, start) = turning_run("turn-inside", 64.0, 0.0);
+    assert_turning_holds("inside", &out, &start);
+    let (escaped, gas) = (num(out.end(), &["mass", "escaped"]), num(out.start(), &["mass", "grid"]));
+    assert!(escaped < 1e-2 * gas, "the cloud stays inside but for its thin halo: {escaped} of {gas} left");
+}
+
+/// The cloud starts whole, its rim 4 cells from the edge: one the edge already cuts at the start drifts more under gravity
+/// (x 112: 4.9e-3; x 116: 1.8e-2, of a start a fifth as large), and not without it (2.5e-3 with 0.89 of the turning through the edge), so
+/// the edge's count is not what moves (RTX 5090, 2026-12-27).
+#[test]
+fn a_turning_cloud_leaving_by_an_edge_keeps_its_turning_with_what_escaped() {
+    let (out, start) = turning_run("turn-leave", 100.0, 1.0);
+    let escaped = assert_turning_holds("leaving", &out, &start);
+    assert!(escaped > 10.0 * TURN_BAND, "the turning that left stands out of the band: {escaped:.3e} of the start");
+}
+
 /// G-CONS's energy bound (§5.3): the invariant's drift at most 10⁻³ |W| per τ_dyn.
 const CONS_PER_TAU: f64 = 1e-3;
 
@@ -412,6 +534,7 @@ fn block(mass: f32, px: f32, py: f32, kinetic: f32) -> Block {
         unbound: 0.0,
         sinks: 0,
         outflow: 0.0,
+        turning: 0.0,
     };
     b.thermal = 0.5 * mass;
     b.cold = 0.25 * mass;
@@ -430,12 +553,13 @@ fn index(name: &str) -> usize {
 fn the_terms_and_the_invariants_on_a_hand_made_summary() {
     let physics = Physics::shipped().unwrap();
     let floor = physics.get("sigma_floor").unwrap();
-    let world = WorldConfig::new(64, 64).unwrap();
+    let world = WorldConfig::new(64, 96).unwrap();
     // A box of 8 × 8 cells: two blocks of 4 × 4, then two more.
     let summary = |blocks: Vec<Block>, sinks: Vec<Sink>| BlockSummary { origin: [8, 8], size: [8, 8], columns: 2, blocks, held: false, sinks };
-    let blocks = vec![block(3.0, 1.0, -2.0, 0.5), block(5.0, 0.5, 0.0, 1.5), block(7.0, 0.0, 0.25, 2.0), block(9.0, 0.0, 0.0, 0.0)];
+    let mut blocks = vec![block(3.0, 1.0, -2.0, 0.5), block(5.0, 0.5, 0.0, 1.5), block(7.0, 0.0, 0.25, 2.0), block(9.0, 0.0, 0.0, 0.0)];
+    (blocks[0].turning, blocks[3].turning) = (0.5, -0.25);
     let sink = Sink { x: 10.0, y: 10.0, vx: 0.5, vy: -0.25, m: 100.0 };
-    let outside = floor * (64.0 * 64.0 - 64.0);
+    let outside = floor * (64.0 * 96.0 - 64.0);
     let mut ledger = Ledger::new(world, &physics);
     let a = At { step: 1, sim_time: 0.5 };
     let start = ledger.restart(&summary(blocks.clone(), vec![sink]), a).clone();
@@ -445,6 +569,10 @@ fn the_terms_and_the_invariants_on_a_hand_made_summary() {
     assert_eq!(start.energy.kinetic, 4.0 + 0.5 * 100.0 * (0.25 + 0.0625));
     assert_eq!((start.energy.thermal, start.energy.cold, start.energy.potential), (12.0, 6.0, -24.0));
     assert_eq!(start.mass.escaped, 0.0);
+    // m1_contrat.md §2.1, from the world's centre (32, 48): the blocks' centres at x −22 and −18, y −38 and −34, the sink at
+    // (−22, −38); x·p_y − y·p_x of each, and the blocks' own.
+    let (grid, sinks) = ((44.0 + 38.0) + 19.0 - 5.5 + 0.5 - 0.25, 100.0 * (5.5 + 19.0));
+    assert_eq!(start.angular, Angular { grid, sinks, escaped: 0.0, held: 0.0 });
 
     // Two intervals, each booking some escaped mass, momentum and energy, some erased, some floor energy: cumulative.
     let mut booked = [0f64; N_TERMS];
@@ -464,6 +592,7 @@ fn the_terms_and_the_invariants_on_a_hand_made_summary() {
     booked[index("energy.edit_potential")] = -0.75;
     // The accumulators in `booked` are ignored: the summaries' own are the ledger's.
     booked[index("radiated")] = 1e6;
+    let booked = Booked { totals: booked, turning_escaped: 2.0, turning_held: -0.5 };
     let mut acc = blocks.clone();
     acc[0].radiated = 0.5;
     acc[1].radiated = 0.25;
@@ -484,19 +613,23 @@ fn the_terms_and_the_invariants_on_a_hand_made_summary() {
     let want = e.kinetic + 12.0 + 6.0 - 24.0 + 1.5 + 4.0 - 1.0 + 6.0 + 0.25 - 1.0 - 1.0 + 1.5 + 1.5;
     assert!((e.invariant() - want).abs() < 1e-12, "{} against {want}", e.invariant());
     assert_eq!(end.momentum.invariant(), [1.5 + 50.0 + 1.25, -1.75 - 25.0 - 0.375]);
-    // The json carries the start, the end and the three invariants.
+    assert_eq!(end.angular, Angular { grid, sinks, escaped: 4.0, held: -1.0 });
+    assert_eq!(end.angular.invariant(), grid + sinks + 3.0);
+    // The json carries the start, the end and the invariants.
     let json = ledger.json();
     assert_eq!(json["start"]["step"], 1);
     assert_eq!(json["end"]["step"], 3);
     assert_eq!(json["end"]["mass"]["escaped"], 4.0);
     assert_eq!(json["end"]["mass"]["invariant"].as_f64().unwrap(), end.mass.invariant());
     assert_eq!(json["end"]["energy"]["edit_potential"], -1.5);
+    assert_eq!(json["end"]["angular"], serde_json::json!({"grid": grid, "sinks": sinks, "escaped": 4.0, "held": -1.0, "invariant": grid + sinks + 3.0}));
     assert_eq!(json["end"]["energy"]["invariant"].as_f64().unwrap(), end.energy.invariant());
 
     // A restart is a new start: every booked term and accumulator zero again.
     let again = ledger.restart(&summary(blocks, Vec::new()), At { step: 9, sim_time: 4.0 }).clone();
     assert_eq!((again.mass.escaped, again.mass.erased, again.energy.radiated, again.energy.tools), (0.0, 0.0, 0.0, 0.0));
     assert_eq!(again.energy.edit_potential, 0.0);
+    assert_eq!(again.angular, Angular { grid, ..Angular::default() });
     assert_eq!(ledger.start(), Some(&again));
 }
 
@@ -624,7 +757,7 @@ fn gas_driven_against_a_held_block_books_held_and_the_momentum_holds() {
 /// records carry no `momentum.held` — restored, they read 0, every other term as written; today's snapshot keeps `held`
 /// through the round trip; a list of any other length is refused. [M0-D109]: one written before `energy.edit_potential`
 /// (41 terms, no `energy.edit_potential` in its records) restores it 0. [M0-D199]: one written before `vacuum_reset.mom_*`
-/// (42 terms) restores them 0, its `momentum.escaped` as written. NOT PROVEN (synthetic): a hand-made ledger.
+/// (42 terms) restores them 0, its `momentum.escaped` as written. M1-T11b: one written before the turning reads it 0. NOT PROVEN (synthetic): a hand-made ledger.
 #[test]
 fn a_snapshot_from_before_the_hold_restores_with_the_held_terms_zero() {
     let physics = Physics::shipped().unwrap();
@@ -640,8 +773,10 @@ fn a_snapshot_from_before_the_hold_restores_with_the_held_terms_zero() {
         booked[index(name)] = 0.25 * (k + 1) as f64;
     }
     booked[index("energy.edit_potential")] = -2.0;
+    let booked = Booked { totals: booked, turning_escaped: 0.1, turning_held: -0.7 };
     let end = ledger.update(&summary, &booked, At { step: 2, sim_time: 1.0 }).clone();
     assert_eq!(end.energy.edit_potential, -2.0);
+    assert_eq!((end.angular.escaped, end.angular.held), (0.1, -0.7));
     assert_eq!(end.momentum.held, [0.25 + 0.75, 0.5 + 1.0]);
     assert_eq!(end.momentum.escaped, [0.5 + 0.125, -0.25], "escaped.mom_* + vacuum_reset.mom_*");
     assert_eq!(end.momentum.invariant(), [4.0 + 0.625 + 1.0, -8.0 - 0.25 + 1.5]);
@@ -651,6 +786,18 @@ fn a_snapshot_from_before_the_hold_restores_with_the_held_terms_zero() {
     let now = ledger.snapshot();
     let back = Ledger::restore(world, &physics, &now).unwrap();
     assert_eq!(back.last(), Some(&end));
+    assert_eq!(back.snapshot(), now);
+
+    // The same ledger as a tree before M1-T11b wrote it: no `turning`, no `angular` in either record, each read 0.
+    let mut now = now;
+    now.as_object_mut().unwrap().remove("turning").expect("today's snapshot carries it");
+    for r in ["start", "last"] {
+        now[r].as_object_mut().unwrap().remove("angular").expect("today's record carries it");
+    }
+    let back = Ledger::restore(world, &physics, &now).unwrap();
+    let last = back.last().unwrap();
+    assert_eq!((&last.angular, &last.momentum), (&Angular::default(), &end.momentum));
+    assert_eq!(back.snapshot()["turning"], serde_json::json!({"escaped": "0.0", "held": "0.0"}));
 
     // The same ledger as a pre-[M0-D199] tree wrote it: 42 terms, no `vacuum_reset.mom_*`; the records, `momentum.escaped`
     // among them, as written.
@@ -711,12 +858,47 @@ fn a_snapshot_from_before_the_hold_restores_with_the_held_terms_zero() {
 }
 
 
+/// The turning about the world's centre of the escaped and of the held momenta in a whole read-back, each slot at its own
+/// place (m1_contrat.md §2.1), with the sum of the magnitudes: what [`take_booked`] sums by rows, slot by slot.
+fn booked_turning(world: WorldConfig, planes: &[f32]) -> [(f64, f64); 2] {
+    let (w, h) = (world.width as usize, world.height as usize);
+    let place = |domain: Domain, i: usize| match domain {
+        Domain::Cells => [(i % w) as f64 + 0.5, (i / w) as f64 + 0.5],
+        Domain::EdgeFaces if i < h => [0.0, i as f64 + 0.5],
+        Domain::EdgeFaces if i < 2 * h => [w as f64, (i - h) as f64 + 0.5],
+        Domain::EdgeFaces if i < 2 * h + w => [(i - 2 * h) as f64 + 0.5, 0.0],
+        Domain::EdgeFaces => [(i - 2 * h - w) as f64 + 0.5, h as f64],
+    };
+    let (mut base, mut sums) = (0, [(0.0, 0.0); 2]);
+    for group in &BOOK_GROUPS {
+        for term in &TERMS[group.terms.clone()] {
+            let slots = group.domain.slots(world);
+            let (route, axis) = match term.name.rsplit_once(".mom_") {
+                Some(("escaped" | "vacuum_reset", axis)) => (0, axis),
+                Some(("held" | "held.spared", axis)) => (1, axis),
+                _ => {
+                    base += slots;
+                    continue;
+                }
+            };
+            for (i, &p) in planes[base..base + slots].iter().enumerate() {
+                let [x, y] = place(group.domain, i);
+                let l = f64::from(p) * if axis == "y" { x - w as f64 / 2.0 } else { h as f64 / 2.0 - y };
+                (sums[route].0, sums[route].1) = (sums[route].0 + l, sums[route].1 + l.abs());
+            }
+            base += slots;
+        }
+    }
+    sums
+}
+
 /// M1-D21: [`take_booked`] copies only the booked groups a pass of the run writes ([`BookedReader`]), into one staging
 /// buffer kept from call to call, and its totals are [`book_totals`]' of the whole read-back, bit for bit. Every slot of
 /// every group the run writes holds a value of its own, the large ones cancelling in part, so that the order of the sum
 /// shows; twice over the same reader, with other values. With P0's edits every booked group is written; without them the
 /// three groups only P0 and its edit chain write stay as cleared. The booked groups are cleared after the read, the frame
-/// accumulators' are not.
+/// accumulators' are not. M1-T11b: the turning it sums in the same walk against a sum slot by slot, within 1e-12 of the
+/// magnitudes' sum.
 #[test]
 fn the_booked_read_back_equals_the_whole_read_backs_totals_bit_for_bit() {
     const EDIT_ONLY: [&str; 3] = ["booking.tools_mass", "booking.tools_energy", "booking.edit_potential"];
@@ -748,13 +930,17 @@ fn the_booked_read_back_equals_the_whole_read_backs_totals_bit_for_bit() {
                 gpu.queue.write_buffer(booking.group(g), 0, &bytes);
             }
             let want = whole();
+            let turning = booked_turning(world, &booking.readback(&gpu.device, &gpu.queue));
             let got = take_booked(&gpu.device, &gpu.queue, &booking, &reader);
             let after = whole();
+            for (what, got, (want, scale)) in [("escaped", got.turning_escaped, turning[0]), ("held", got.turning_held, turning[1])] {
+                assert!(want != 0.0 && (got - want).abs() <= 1e-12 * scale, "turning {what} (edits {edits}, call {call}): {got:e} against {want:e}");
+            }
             for (k, term) in TERMS.iter().enumerate() {
                 let at = format!("{} (edits {edits}, call {call})", term.name);
                 assert!(!written[k] || want[k] != 0.0, "{at}: written, and its total is 0");
                 let read = if term.accumulator { 0.0 } else { want[k] };
-                assert_eq!(got[k].to_bits(), read.to_bits(), "{at}: read {:e}, the whole booking holds {read:e}", got[k]);
+                assert_eq!(got.totals[k].to_bits(), read.to_bits(), "{at}: read {:e}, the whole booking holds {read:e}", got.totals[k]);
                 let left = if term.accumulator { want[k] } else { 0.0 };
                 assert_eq!(after[k].to_bits(), left.to_bits(), "{at}: {:e} left after the read, expected {left:e}", after[k]);
             }

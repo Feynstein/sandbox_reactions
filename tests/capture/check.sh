@@ -9,7 +9,7 @@
 #            centre (W / 2, H / 2) — where a preset with no `at` drops, the star's centre — and "@off-world" the cell (W + 100,
 #            H + 100), off the world; W × H is sr_physics::calibration::DEFAULT_WORLD (§2.8), the one constant the app starts on,
 #            and the world's place in the window is §1.11's rule (s, centred with the legend between the panels, §4.2) — the
-#            status line's «W × H cells» must agree. One step per action built (pause, steps, preset, rung, slowdown, edge x2, tool, element, paint, view, select, hover x2, glow_white, display_reset, fit, zoom, preset's at), run on the same
+#            status line's «W × H cells» must agree. One step per action built (pause, steps, preset, rung, slowdown, edge x2, tool, element, paint, view, select, hover x2, glow_white, display_reset, fit, zoom, preset's at, spin), run on the same
 #            route. Pass: exit 0; a PNG per step, in the script's order, each the window's size; the top bar (§4.2's 44 px)
 #            differs from the previous step's after `paused`, `rung`, `slowdown`, `rung-max` and `edge-leave` (a paused readout both times, so only the radios differ); the accent (the selected
 #            rung's text) sits further right in `rung` than in `start`, and further right again in `rung-max`. The left panel
@@ -27,7 +27,8 @@
 #            Then `drop-at` and `drop-no-room` (M0-D145): the preset's `at` — a Sun-like star dropped at cell (80, 80) shows as a cloud centred
 #            within 3 cells of that cell's place on screen, over 60 cells wide, in the world's upper-left; the one armed at (10, 10), too near the edge, shows `presets.no_room` in red under the world
 #            (100 pixels or more, none after the drop that fit), the left panel holds the armed button, and the world is as `drop-at`'s.
-#   refuse — a malformed hover, a malformed select, a malformed glow_white, range, fit, display_reset and zoom, an unknown action and a bad id each → exit 4 and an `SR-ERROR` line naming the
+#            Then `spin` (M1-T15b): the box «Make it spin» ticked — the left panel differs from `drop-no-room`'s.
+#   refuse — a malformed hover, a malformed select, a malformed glow_white, range, fit, display_reset, zoom and spin, an unknown action and a bad id each → exit 4 and an `SR-ERROR` line naming the
 #            culprit, before any window opens (no display needed).
 # Ends in `=== GO ===` or `=== NO-GO: <reason> ===`.
 source "$(dirname "${BASH_SOURCE[0]}")/../cargo.sh"
@@ -112,7 +113,7 @@ PY
     out="$("${runner[@]}" "$bin" "${window[@]}" --capture "$dir/actions.json" --out "$dir/out" 2>&1)"; rc=$?
     echo "$out" | grep -v '^$' | tail -n 8
     [ $rc -eq 0 ] || { echo "=== NO-GO: the capture run exited $rc, expected 0 ==="; exit 1; }
-    echo "$out" | grep -q '^SR-CAPTURE DONE 24 ' || { echo "=== NO-GO: no 'SR-CAPTURE DONE 24' line ==="; exit 1; }
+    echo "$out" | grep -q '^SR-CAPTURE DONE 25 ' || { echo "=== NO-GO: no 'SR-CAPTURE DONE 25' line ==="; exit 1; }
     printf '%s\n' "$out" > "$dir/stdout.txt"
     why="$($PY -I - "$dir/out" "$dir/actions.json" "$dir/stdout.txt" $world 2>&1 <<'PY'
 import json, re, struct, sys, zlib
@@ -121,7 +122,7 @@ script = {step["id"]: step for step in json.load(open(sys.argv[2], encoding="utf
 m = re.search(r"^SR-CAPTURE-STATUS start .* · (\d+) × (\d+) cells$", open(sys.argv[3], encoding="utf-8").read(), re.M)
 if not m or (int(m.group(1)), int(m.group(2))) != (W, H):
     sys.exit(f"the status line reads {m and m.group(0)!r}: expected the default world's {W} × {H} cells")
-WANT = ["start", "paused", "dropped", "stepped", "rung", "slowdown", "rung-max", "edge", "edge-leave", "tool", "element", "paint", "view", "select", "hover", "hover-outside", "star-glow", "star-glow-white", "star-glow-reset", "star-heat", "star-heat-fit", "star-zoom", "drop-at", "drop-no-room"]
+WANT = ["start", "paused", "dropped", "stepped", "rung", "slowdown", "rung-max", "edge", "edge-leave", "tool", "element", "paint", "view", "select", "hover", "hover-outside", "star-glow", "star-glow-white", "star-glow-reset", "star-heat", "star-heat-fit", "star-zoom", "drop-at", "drop-no-room", "spin"]
 caps = json.load(open(f"{d}/captions.json", encoding="utf-8"))
 if [c.get("id") for c in caps] != WANT:
     sys.exit(f"captions.json ids {[c.get('id') for c in caps]}, expected {WANT}")
@@ -279,7 +280,9 @@ if left_panel("drop-no-room") == left_panel("drop-at"):
     sys.exit("the left panel of drop-no-room is the same as drop-at's: the refused preset is not armed")
 if moved("drop-at", "drop-no-room") is not None:
     sys.exit("the world's upper-left changed between drop-at and drop-no-room: a drop that did not fit changed the world")
-print(f"24 PNGs of {next(iter(size))}; the bar changed after each action; accent at x = {x_start:.0f} (x1), {x_rung:.0f} (x10), {x_max:.0f} (Max); the left panel's accent at y = {y_edge:.0f} (Brush), {y_tool:.0f} (Heat), {y_element:.0f} (Iron); {changed} pixels painted; the right panel {lit('start')} lit pixels without a star, {lit('select')} with one, {lit('hover-outside')} with the pointer off the world; Glow toned down differs, its Reset matches the default, Heat fitted differs; the world {W} x {H} at s = {s} from ({x0}, {y0}); zoom {z} about ({cx}, {cy}) matches the whole world on 6 probed cells ({len(colours)} colours), {z * s} px a cell; the preset dropped at {tuple(drop)} spans x {box[0]}..{box[1]} px about ({bx:.0f}, {by:.0f}), the one at (10, 10) refused ({error_text('drop-no-room')} red pixels, preset armed, world as it was)")
+if left_panel("spin") == left_panel("drop-no-room"):
+    sys.exit("the left panel of spin is the same as drop-no-room's: the spin action did not reach the box")
+print(f"25 PNGs of {next(iter(size))}; the bar changed after each action; accent at x = {x_start:.0f} (x1), {x_rung:.0f} (x10), {x_max:.0f} (Max); the left panel's accent at y = {y_edge:.0f} (Brush), {y_tool:.0f} (Heat), {y_element:.0f} (Iron); {changed} pixels painted; the right panel {lit('start')} lit pixels without a star, {lit('select')} with one, {lit('hover-outside')} with the pointer off the world; Glow toned down differs, its Reset matches the default, Heat fitted differs; the world {W} x {H} at s = {s} from ({x0}, {y0}); zoom {z} about ({cx}, {cy}) matches the whole world on 6 probed cells ({len(colours)} colours), {z * s} px a cell; the preset dropped at {tuple(drop)} spans x {box[0]}..{box[1]} px about ({bx:.0f}, {by:.0f}), the one at (10, 10) refused ({error_text('drop-no-room')} red pixels, preset armed, world as it was); the box «Make it spin» ticked")
 PY
 )" || { echo "=== NO-GO: ${why##*$'\n'} ==="; exit 1; }
     echo "$why"
@@ -300,6 +303,7 @@ PY
     expect '[{"id":"a","caption":"c","actions":[{"range":[5,3]}],"frames":1}]' '"range"'
     expect '[{"id":"a","caption":"c","actions":[{"fit":false}],"frames":1}]' '"fit"'
     expect '[{"id":"a","caption":"c","actions":[{"display_reset":1}],"frames":1}]' '"display_reset"'
+    expect '[{"id":"a","caption":"c","actions":[{"spin":"yes"}],"frames":1}]' '"spin"'
     expect '[{"id":"a","caption":"c","actions":[{"zoom":9,"at":[1,1]}],"frames":1}]' '"zoom"'
     expect '[{"id":"a","caption":"c","actions":[{"zoom":2}],"frames":1}]' '"zoom"'
     expect '[{"id":"a","caption":"c","actions":[{"zoom":2,"at":[1,1],"x":3}],"frames":1}]' '"zoom"'
@@ -309,7 +313,7 @@ PY
     expect '[{"id":"a","caption":"c","actions":[{"preset":"moon","at":[1,1]}],"frames":1}]' '"preset"'
     expect '[{"id":"a","caption":"c","actions":[{"frobnicate":1}],"frames":1}]' '"frobnicate"'
     expect '[{"id":"-a","caption":"c","actions":[],"frames":1}]' '"-a"'
-    echo "capture refuse: a malformed hover, select, glow_white, range, fit, display_reset, zoom and preset (a bad or extra key beside it), an unknown action and a bad id each refused, exit 4"
+    echo "capture refuse: a malformed hover, select, glow_white, range, fit, display_reset, zoom, spin and preset (a bad or extra key beside it), an unknown action and a bad id each refused, exit 4"
     echo "=== GO ==="
     ;;
   *) echo "=== NO-GO: usage: bash tests/capture/check.sh smoke|refuse|actions ==="; exit 1 ;;

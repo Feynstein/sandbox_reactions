@@ -1,0 +1,321 @@
+==== 2026-12-28T02:29:52-05:00 capture · clean: proven by M1-T15b 2026-12-28T02:26:53-05:00 (fingerprint 706ea18c3047) · 170 keyed file(s) compared in each arm's copy, no clean copy run · no copy record
+==== 2026-12-28T02:27:02-05:00 capture · plant capture-no-captions · a fresh scratch copy of the tree
+planted capture-no-captions: tests/plants/capture-no-captions.patch -> crates/sr-app/src/capture.rs
+==== 2026-12-28T02:27:30-05:00 capture · plant capture-no-captions · tests/capture/check.sh moved since its red: the whole scope
+== 2026-12-28T02:27:31-05:00 capture[actions] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[actions] · exit=1 · 44.02 s
+SR-CAPTURE-STATUS star-zoom llvmpipe (LLVM 20.1.2, 256 bits) · 34 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-at drop-at.png 1760x940
+SR-CAPTURE-STATUS drop-at llvmpipe (LLVM 20.1.2, 256 bits) · 39 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-no-room drop-no-room.png 1760x940
+SR-CAPTURE-STATUS drop-no-room llvmpipe (LLVM 20.1.2, 256 bits) · 44 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spin spin.png 1760x940
+SR-CAPTURE-STATUS spin llvmpipe (LLVM 20.1.2, 256 bits) · 48 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 25 /tmp/tmp.IJzCeWEPjx/out
+=== NO-GO: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp.IJzCeWEPjx/out/captions.json' ===
+
+== 2026-12-28T02:28:15-05:00 capture[smoke] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[smoke] · exit=1 · 23.64 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-CAPTURE paused paused.png 1760x940
+SR-CAPTURE-STATUS paused llvmpipe (LLVM 20.1.2, 256 bits) · 6 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE running running.png 1760x940
+SR-CAPTURE-STATUS running llvmpipe (LLVM 20.1.2, 256 bits) · 13 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE DONE 2 /tmp/tmp.s493k9jKlb
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp.s493k9jKlb/captions.json'
+=== NO-GO: the captures do not match §3.3 ===
+
+== 2026-12-28T02:28:38-05:00 capture[refuse] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[refuse] · exit=0 · 0.17 s
+capture refuse: a malformed hover, select, glow_white, range, fit, display_reset, zoom, spin and preset (a bad or extra key beside it), an unknown action and a bad id each refused, exit 4
+=== GO ===
+
+==== 2026-12-28T02:27:02-05:00 capture · plant capture-edge-ignored · a fresh scratch copy of the tree
+planted capture-edge-ignored: tests/plants/capture-edge-ignored.patch -> crates/sr-app/src/desktop.rs
+==== 2026-12-28T02:27:31-05:00 capture · plant capture-edge-ignored · tests/capture/check.sh moved since its red: the whole scope
+== 2026-12-28T02:27:31-05:00 capture[actions] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[actions] · exit=1 · 112.40 s
+SR-CAPTURE-STATUS star-zoom llvmpipe (LLVM 20.1.2, 256 bits) · 34 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-at drop-at.png 1760x940
+SR-CAPTURE-STATUS drop-at llvmpipe (LLVM 20.1.2, 256 bits) · 39 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-no-room drop-no-room.png 1760x940
+SR-CAPTURE-STATUS drop-no-room llvmpipe (LLVM 20.1.2, 256 bits) · 43 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spin spin.png 1760x940
+SR-CAPTURE-STATUS spin llvmpipe (LLVM 20.1.2, 256 bits) · 43 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 25 /tmp/tmp.JHgQdlSVx6/out
+=== NO-GO: the top bar of edge-leave is the same as edge's: the action did not reach the bar ===
+
+== 2026-12-28T02:29:24-05:00 capture[smoke] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[smoke] · exit=0 · 3.32 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-CAPTURE paused paused.png 1760x940
+SR-CAPTURE-STATUS paused llvmpipe (LLVM 20.1.2, 256 bits) · 6 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE running running.png 1760x940
+SR-CAPTURE-STATUS running llvmpipe (LLVM 20.1.2, 256 bits) · 13 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE DONE 2 /tmp/tmp.mZNs1FznsE
+2 PNGs of (1760, 940) with different pixels, captions.json valid
+capture smoke: ok
+=== GO ===
+
+== 2026-12-28T02:29:27-05:00 capture[refuse] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[refuse] · exit=0 · 0.16 s
+capture refuse: a malformed hover, select, glow_white, range, fit, display_reset, zoom, spin and preset (a bad or extra key beside it), an unknown action and a bad id each refused, exit 4
+=== GO ===
+
+==== 2026-12-28T02:27:02-05:00 capture · plant capture-paint-ignored · a fresh scratch copy of the tree
+planted capture-paint-ignored: tests/plants/capture-paint-ignored.patch -> crates/sr-app/src/desktop.rs
+==== 2026-12-28T02:27:31-05:00 capture · plant capture-paint-ignored · tests/capture/check.sh moved since its red: the whole scope
+== 2026-12-28T02:27:31-05:00 capture[actions] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[actions] · exit=1 · 131.39 s
+SR-CAPTURE-STATUS star-zoom llvmpipe (LLVM 20.1.2, 256 bits) · 34 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-at drop-at.png 1760x940
+SR-CAPTURE-STATUS drop-at llvmpipe (LLVM 20.1.2, 256 bits) · 39 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-no-room drop-no-room.png 1760x940
+SR-CAPTURE-STATUS drop-no-room llvmpipe (LLVM 20.1.2, 256 bits) · 44 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spin spin.png 1760x940
+SR-CAPTURE-STATUS spin llvmpipe (LLVM 20.1.2, 256 bits) · 49 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 25 /tmp/tmp.lMnumLkkZZ/out
+=== NO-GO: the world's upper-left corner of paint differs from element's in 0 pixels: the paint did not reach the world ===
+
+== 2026-12-28T02:29:42-05:00 capture[smoke] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[smoke] · exit=0 · 7.20 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-CAPTURE paused paused.png 1760x940
+SR-CAPTURE-STATUS paused llvmpipe (LLVM 20.1.2, 256 bits) · 6 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE running running.png 1760x940
+SR-CAPTURE-STATUS running llvmpipe (LLVM 20.1.2, 256 bits) · 11 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE DONE 2 /tmp/tmp.14woHhHCP0
+2 PNGs of (1760, 940) with different pixels, captions.json valid
+capture smoke: ok
+=== GO ===
+
+== 2026-12-28T02:29:49-05:00 capture[refuse] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[refuse] · exit=0 · 0.22 s
+capture refuse: a malformed hover, select, glow_white, range, fit, display_reset, zoom, spin and preset (a bad or extra key beside it), an unknown action and a bad id each refused, exit 4
+=== GO ===
+
+==== 2026-12-28T02:27:02-05:00 capture · plant capture-star-panel-blank · a fresh scratch copy of the tree
+planted capture-star-panel-blank: tests/plants/capture-star-panel-blank.patch -> crates/sr-app/src/desktop.rs
+==== 2026-12-28T02:27:31-05:00 capture · plant capture-star-panel-blank · tests/capture/check.sh moved since its red: the whole scope
+== 2026-12-28T02:27:31-05:00 capture[actions] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[actions] · exit=1 · 83.54 s
+SR-CAPTURE-STATUS star-zoom llvmpipe (LLVM 20.1.2, 256 bits) · 34 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-at drop-at.png 1760x940
+SR-CAPTURE-STATUS drop-at llvmpipe (LLVM 20.1.2, 256 bits) · 38 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-no-room drop-no-room.png 1760x940
+SR-CAPTURE-STATUS drop-no-room llvmpipe (LLVM 20.1.2, 256 bits) · 43 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spin spin.png 1760x940
+SR-CAPTURE-STATUS spin llvmpipe (LLVM 20.1.2, 256 bits) · 45 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 25 /tmp/tmp.7v9LjvtZOb/out
+=== NO-GO: the right panel of select holds 3835 lit pixels, start's note 4222: no star readout ===
+
+== 2026-12-28T02:28:55-05:00 capture[smoke] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[smoke] · exit=0 · 11.45 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-CAPTURE paused paused.png 1760x940
+SR-CAPTURE-STATUS paused llvmpipe (LLVM 20.1.2, 256 bits) · 6 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE running running.png 1760x940
+SR-CAPTURE-STATUS running llvmpipe (LLVM 20.1.2, 256 bits) · 13 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE DONE 2 /tmp/tmp.mSDQyXDLyc
+2 PNGs of (1760, 940) with different pixels, captions.json valid
+capture smoke: ok
+=== GO ===
+
+== 2026-12-28T02:29:06-05:00 capture[refuse] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[refuse] · exit=0 · 0.16 s
+capture refuse: a malformed hover, select, glow_white, range, fit, display_reset, zoom, spin and preset (a bad or extra key beside it), an unknown action and a bad id each refused, exit 4
+=== GO ===
+
+==== 2026-12-28T02:27:02-05:00 capture · plant capture-hover-ignored · a fresh scratch copy of the tree
+planted capture-hover-ignored: tests/plants/capture-hover-ignored.patch -> crates/sr-app/src/desktop.rs
+==== 2026-12-28T02:27:31-05:00 capture · plant capture-hover-ignored · tests/capture/check.sh moved since its red: the whole scope
+== 2026-12-28T02:27:31-05:00 capture[actions] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[actions] · exit=1 · 104.32 s
+SR-CAPTURE-STATUS star-zoom llvmpipe (LLVM 20.1.2, 256 bits) · 34 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-at drop-at.png 1760x940
+SR-CAPTURE-STATUS drop-at llvmpipe (LLVM 20.1.2, 256 bits) · 39 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-no-room drop-no-room.png 1760x940
+SR-CAPTURE-STATUS drop-no-room llvmpipe (LLVM 20.1.2, 256 bits) · 43 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spin spin.png 1760x940
+SR-CAPTURE-STATUS spin llvmpipe (LLVM 20.1.2, 256 bits) · 42 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 25 /tmp/tmp.vooo3OphzI/out
+=== NO-GO: the right panel of hover is the same as select's: the Cell inspector never read the hovered cell ===
+
+== 2026-12-28T02:29:16-05:00 capture[smoke] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[smoke] · exit=0 · 4.13 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-CAPTURE paused paused.png 1760x940
+SR-CAPTURE-STATUS paused llvmpipe (LLVM 20.1.2, 256 bits) · 6 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE running running.png 1760x940
+SR-CAPTURE-STATUS running llvmpipe (LLVM 20.1.2, 256 bits) · 13 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE DONE 2 /tmp/tmp.4kl8iQriHZ
+2 PNGs of (1760, 940) with different pixels, captions.json valid
+capture smoke: ok
+=== GO ===
+
+== 2026-12-28T02:29:20-05:00 capture[refuse] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[refuse] · exit=0 · 0.16 s
+capture refuse: a malformed hover, select, glow_white, range, fit, display_reset, zoom, spin and preset (a bad or extra key beside it), an unknown action and a bad id each refused, exit 4
+=== GO ===
+
+==== 2026-12-28T02:27:02-05:00 capture · plant capture-hover-off-world · a fresh scratch copy of the tree
+planted capture-hover-off-world: tests/plants/capture-hover-off-world.patch -> crates/sr-app/src/desktop.rs
+==== 2026-12-28T02:27:30-05:00 capture · plant capture-hover-off-world · tests/capture/check.sh moved since its red: the whole scope
+== 2026-12-28T02:27:30-05:00 capture[actions] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[actions] · exit=1 · 55.32 s
+SR-CAPTURE-STATUS star-zoom llvmpipe (LLVM 20.1.2, 256 bits) · 34 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-at drop-at.png 1760x940
+SR-CAPTURE-STATUS drop-at llvmpipe (LLVM 20.1.2, 256 bits) · 39 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-no-room drop-no-room.png 1760x940
+SR-CAPTURE-STATUS drop-no-room llvmpipe (LLVM 20.1.2, 256 bits) · 44 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spin spin.png 1760x940
+SR-CAPTURE-STATUS spin llvmpipe (LLVM 20.1.2, 256 bits) · 48 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 25 /tmp/tmp.97zOvlAF1u/out
+=== NO-GO: the right panel of hover-outside holds 10511 lit pixels, hover's 10511: a cell off the world left the inspector on the last cell it read ===
+
+== 2026-12-28T02:28:26-05:00 capture[smoke] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[smoke] · exit=0 · 12.35 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-CAPTURE paused paused.png 1760x940
+SR-CAPTURE-STATUS paused llvmpipe (LLVM 20.1.2, 256 bits) · 6 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE running running.png 1760x940
+SR-CAPTURE-STATUS running llvmpipe (LLVM 20.1.2, 256 bits) · 13 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE DONE 2 /tmp/tmp.HKldUlqfyu
+2 PNGs of (1760, 940) with different pixels, captions.json valid
+capture smoke: ok
+=== GO ===
+
+== 2026-12-28T02:28:38-05:00 capture[refuse] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[refuse] · exit=0 · 0.16 s
+capture refuse: a malformed hover, select, glow_white, range, fit, display_reset, zoom, spin and preset (a bad or extra key beside it), an unknown action and a bad id each refused, exit 4
+=== GO ===
+
+==== 2026-12-28T02:27:02-05:00 capture · plant capture-glow-white-ignored · a fresh scratch copy of the tree
+planted capture-glow-white-ignored: tests/plants/capture-glow-white-ignored.patch -> crates/sr-app/src/desktop.rs
+==== 2026-12-28T02:27:31-05:00 capture · plant capture-glow-white-ignored · tests/capture/check.sh moved since its red: the whole scope
+== 2026-12-28T02:27:31-05:00 capture[actions] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[actions] · exit=1 · 94.22 s
+SR-CAPTURE-STATUS star-zoom llvmpipe (LLVM 20.1.2, 256 bits) · 34 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-at drop-at.png 1760x940
+SR-CAPTURE-STATUS drop-at llvmpipe (LLVM 20.1.2, 256 bits) · 39 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-no-room drop-no-room.png 1760x940
+SR-CAPTURE-STATUS drop-no-room llvmpipe (LLVM 20.1.2, 256 bits) · 43 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spin spin.png 1760x940
+SR-CAPTURE-STATUS spin llvmpipe (LLVM 20.1.2, 256 bits) · 47 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 25 /tmp/tmp.spzwZkO13Y/out
+=== NO-GO: the world of star-glow-white is the same as star-glow-reset's: glow_white did not reach the renderer ===
+
+== 2026-12-28T02:29:05-05:00 capture[smoke] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[smoke] · exit=0 · 4.13 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-CAPTURE paused paused.png 1760x940
+SR-CAPTURE-STATUS paused llvmpipe (LLVM 20.1.2, 256 bits) · 6 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE running running.png 1760x940
+SR-CAPTURE-STATUS running llvmpipe (LLVM 20.1.2, 256 bits) · 13 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE DONE 2 /tmp/tmp.AfkbY8pPEe
+2 PNGs of (1760, 940) with different pixels, captions.json valid
+capture smoke: ok
+=== GO ===
+
+== 2026-12-28T02:29:09-05:00 capture[refuse] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[refuse] · exit=0 · 0.16 s
+capture refuse: a malformed hover, select, glow_white, range, fit, display_reset, zoom, spin and preset (a bad or extra key beside it), an unknown action and a bad id each refused, exit 4
+=== GO ===
+
+==== 2026-12-28T02:27:02-05:00 capture · plant capture-zoom-ignored · a fresh scratch copy of the tree
+planted capture-zoom-ignored: tests/plants/capture-zoom-ignored.patch -> crates/sr-app/src/desktop.rs
+==== 2026-12-28T02:27:30-05:00 capture · plant capture-zoom-ignored · tests/capture/check.sh moved since its red: the whole scope
+== 2026-12-28T02:27:30-05:00 capture[actions] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[actions] · exit=1 · 45.50 s
+SR-CAPTURE-STATUS star-zoom llvmpipe (LLVM 20.1.2, 256 bits) · 34 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-at drop-at.png 1760x940
+SR-CAPTURE-STATUS drop-at llvmpipe (LLVM 20.1.2, 256 bits) · 38 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-no-room drop-no-room.png 1760x940
+SR-CAPTURE-STATUS drop-no-room llvmpipe (LLVM 20.1.2, 256 bits) · 43 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spin spin.png 1760x940
+SR-CAPTURE-STATUS spin llvmpipe (LLVM 20.1.2, 256 bits) · 46 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 25 /tmp/tmp.XDHX5vwQnt/out
+=== NO-GO: the world of star-zoom is the same as star-heat-fit's: zoom did not reach the view ===
+
+== 2026-12-28T02:28:16-05:00 capture[smoke] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[smoke] · exit=0 · 22.90 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-CAPTURE paused paused.png 1760x940
+SR-CAPTURE-STATUS paused llvmpipe (LLVM 20.1.2, 256 bits) · 6 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE running running.png 1760x940
+SR-CAPTURE-STATUS running llvmpipe (LLVM 20.1.2, 256 bits) · 13 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE DONE 2 /tmp/tmp.55TD6gFYb6
+2 PNGs of (1760, 940) with different pixels, captions.json valid
+capture smoke: ok
+=== GO ===
+
+== 2026-12-28T02:28:39-05:00 capture[refuse] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[refuse] · exit=0 · 0.12 s
+capture refuse: a malformed hover, select, glow_white, range, fit, display_reset, zoom, spin and preset (a bad or extra key beside it), an unknown action and a bad id each refused, exit 4
+=== GO ===
+
+==== 2026-12-28T02:28:39-05:00 capture · plant capture-preset-at-ignored · a fresh scratch copy of the tree
+planted capture-preset-at-ignored: tests/plants/capture-preset-at-ignored.patch -> crates/sr-app/src/desktop.rs
+==== 2026-12-28T02:28:44-05:00 capture · plant capture-preset-at-ignored · tests/capture/check.sh moved since its red: the whole scope
+== 2026-12-28T02:28:44-05:00 capture[actions] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[actions] · exit=1 · 53.18 s
+SR-CAPTURE-STATUS star-zoom llvmpipe (LLVM 20.1.2, 256 bits) · 34 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-at drop-at.png 1760x940
+SR-CAPTURE-STATUS drop-at llvmpipe (LLVM 20.1.2, 256 bits) · 39 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-no-room drop-no-room.png 1760x940
+SR-CAPTURE-STATUS drop-no-room llvmpipe (LLVM 20.1.2, 256 bits) · 43 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spin spin.png 1760x940
+SR-CAPTURE-STATUS spin llvmpipe (LLVM 20.1.2, 256 bits) · 42 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 25 /tmp/tmp.Q1I3CVsSns/out
+=== NO-GO: the world's upper-left of drop-at is the same as star-heat-fit's: a preset with `at` was not dropped at (80, 80) ===
+
+== 2026-12-28T02:29:37-05:00 capture[smoke] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[smoke] · exit=0 · 7.64 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-CAPTURE paused paused.png 1760x940
+SR-CAPTURE-STATUS paused llvmpipe (LLVM 20.1.2, 256 bits) · 6 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE running running.png 1760x940
+SR-CAPTURE-STATUS running llvmpipe (LLVM 20.1.2, 256 bits) · 12 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE DONE 2 /tmp/tmp.36W0lkvHXA
+2 PNGs of (1760, 940) with different pixels, captions.json valid
+capture smoke: ok
+=== GO ===
+
+== 2026-12-28T02:29:45-05:00 capture[refuse] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[refuse] · exit=0 · 0.27 s
+capture refuse: a malformed hover, select, glow_white, range, fit, display_reset, zoom, spin and preset (a bad or extra key beside it), an unknown action and a bad id each refused, exit 4
+=== GO ===
+
+==== 2026-12-28T02:28:39-05:00 capture · plant capture-spin-ignored · a fresh scratch copy of the tree
+planted capture-spin-ignored: tests/plants/capture-spin-ignored.patch -> crates/sr-app/src/desktop.rs
+== 2026-12-28T02:28:45-05:00 capture[actions] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[actions] · exit=1 · 60.09 s
+SR-CAPTURE-STATUS star-zoom llvmpipe (LLVM 20.1.2, 256 bits) · 34 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-at drop-at.png 1760x940
+SR-CAPTURE-STATUS drop-at llvmpipe (LLVM 20.1.2, 256 bits) · 39 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE drop-no-room drop-no-room.png 1760x940
+SR-CAPTURE-STATUS drop-no-room llvmpipe (LLVM 20.1.2, 256 bits) · 44 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spin spin.png 1760x940
+SR-CAPTURE-STATUS spin llvmpipe (LLVM 20.1.2, 256 bits) · 49 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 25 /tmp/tmp.wLhBKNYoTw/out
+=== NO-GO: the left panel of spin is the same as drop-no-room's: the spin action did not reach the box ===
+
+== 2026-12-28T02:29:45-05:00 capture[smoke] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[smoke] · exit=0 · 6.79 s
+SR-ADAPTER name=llvmpipe (LLVM 20.1.2, 256 bits) backend=Vulkan driver=llvmpipe
+SR-CAPTURE paused paused.png 1760x940
+SR-CAPTURE-STATUS paused llvmpipe (LLVM 20.1.2, 256 bits) · 6 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE running running.png 1760x940
+SR-CAPTURE-STATUS running llvmpipe (LLVM 20.1.2, 256 bits) · 13 fps · 1 step per frame · 800 × 800 cells
+SR-CAPTURE DONE 2 /tmp/tmp.2ChvaUf3OP
+2 PNGs of (1760, 940) with different pixels, captions.json valid
+capture smoke: ok
+=== GO ===
+
+== 2026-12-28T02:29:51-05:00 capture[refuse] · task M1-T15b · box laserax-ai :: bash tests/capture/check.sh {case}
+-- capture[refuse] · exit=0 · 0.22 s
+capture refuse: a malformed hover, select, glow_white, range, fit, display_reset, zoom, spin and preset (a bad or extra key beside it), an unknown action and a bad id each refused, exit 4
+=== GO ===
+

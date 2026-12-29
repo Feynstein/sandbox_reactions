@@ -1,0 +1,31 @@
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-CAPTURE still-s0 still-s0.png 1760x940
+SR-CAPTURE-STATUS still-s0 NVIDIA GeForce RTX 5090 · 63 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE still-jump300 still-jump300.png 1760x940
+SR-CAPTURE-STATUS still-jump300 NVIDIA GeForce RTX 5090 · 9 fps · 14 steps per frame · 800 × 800 cells
+SR-CAPTURE still-s300 still-s300.png 1760x940
+SR-CAPTURE-STATUS still-s300 NVIDIA GeForce RTX 5090 · 100 fps · 30 steps per frame · 800 × 800 cells
+SR-CAPTURE still-jump3000 still-jump3000.png 1760x940
+SR-CAPTURE-STATUS still-jump3000 NVIDIA GeForce RTX 5090 · 1 fps · 256 steps per frame · 800 × 800 cells
+SR-CAPTURE still-s3000 still-s3000.png 1760x940
+SR-CAPTURE-STATUS still-s3000 NVIDIA GeForce RTX 5090 · 89 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE still-jump9600 still-jump9600.png 1760x940
+SR-CAPTURE-STATUS still-jump9600 NVIDIA GeForce RTX 5090 · 1 fps · 256 steps per frame · 800 × 800 cells
+SR-CAPTURE still-s9600 still-s9600.png 1760x940
+SR-CAPTURE-STATUS still-s9600 NVIDIA GeForce RTX 5090 · 37 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE still-jump12000 still-jump12000.png 1760x940
+SR-CAPTURE-STATUS still-jump12000 NVIDIA GeForce RTX 5090 · 1 fps · 66 steps per frame · 800 × 800 cells
+SR-CAPTURE still-s12000 still-s12000.png 1760x940
+SR-CAPTURE-STATUS still-s12000 NVIDIA GeForce RTX 5090 · 49 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE still-s12000-z8 still-s12000-z8.png 1760x940
+SR-CAPTURE-STATUS still-s12000-z8 NVIDIA GeForce RTX 5090 · 41 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE still-s12000-z8b still-s12000-z8b.png 1760x940
+SR-CAPTURE-STATUS still-s12000-z8b NVIDIA GeForce RTX 5090 · 38 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE still-s12000-z8d still-s12000-z8d.png 1760x940
+SR-CAPTURE-STATUS still-s12000-z8d NVIDIA GeForce RTX 5090 · 43 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE still-back12000 still-back12000.png 1760x940
+SR-CAPTURE-STATUS still-back12000 NVIDIA GeForce RTX 5090 · 44 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 13 build/m1-tv2/still
+milestones/m1/tasks/M1-TV2_probe/cap.sh: line 15: : command not found
+milestones/m1/tasks/M1-TV2_probe/cap.sh: line 16: syntax error near unexpected token `fi'
+milestones/m1/tasks/M1-TV2_probe/cap.sh: line 16: `  fi'

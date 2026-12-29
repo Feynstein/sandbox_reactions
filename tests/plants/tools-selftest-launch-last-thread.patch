@@ -1,0 +1,11 @@
+--- a/tools/pb/launch.py
++++ b/tools/pb/launch.py
+@@ -153,7 +153,7 @@
+         # An exited-but-not-waited zombie is gone — unless other threads of it still run (num_threads, 20):
+         # its files and its port close with its LAST thread, not its main one [measured on a Linux box: a
+         # stopped game's port still answered ~30 ms after « stopped », and the next service on it was refused].
+-        return None if fields[0] == 'Z' and int(fields[17]) < 2 else fields[19]
++        return None if fields[0] == 'Z' else fields[19]
+     except (OSError, ValueError, IndexError):
+         if PROC:  # a box with /proc answers from it alone: one format, never compared against ps's
+             return None

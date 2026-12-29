@@ -1,0 +1,13 @@
+--- a/crates/sr-app/src/ui/right.rs
++++ b/crates/sr-app/src/ui/right.rs
+@@ -263,7 +263,10 @@
+ 
+     /// A new world's observers: no object, no selection, the sim time running from `start_sim_time`.
+     pub fn restart(&mut self, start_sim_time: f64) {
++        // Planted: the marks carried into the new world, whose tracker hands the same ids out again.
++        let spun = std::mem::take(&mut self.spun);
+         *self = Stars::new(&self.physics, &self.cal, self.world_width, start_sim_time).expect("the same inputs built the observers once");
++        self.spun = spun;
+     }
+ 
+     /// A frame of whole steps in ([`Stars::update_ended`]).

@@ -1,0 +1,43 @@
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-CAPTURE spun-s0 spun-s0.png 1760x940
+SR-CAPTURE-STATUS spun-s0 NVIDIA GeForce RTX 5090 · 63 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spun-jump300 spun-jump300.png 1760x940
+SR-CAPTURE-STATUS spun-jump300 NVIDIA GeForce RTX 5090 · 9 fps · 14 steps per frame · 800 × 800 cells
+SR-CAPTURE spun-s300 spun-s300.png 1760x940
+SR-CAPTURE-STATUS spun-s300 NVIDIA GeForce RTX 5090 · 101 fps · 22 steps per frame · 800 × 800 cells
+SR-CAPTURE spun-jump3000 spun-jump3000.png 1760x940
+SR-CAPTURE-STATUS spun-jump3000 NVIDIA GeForce RTX 5090 · 1 fps · 256 steps per frame · 800 × 800 cells
+SR-CAPTURE spun-s3000 spun-s3000.png 1760x940
+SR-CAPTURE-STATUS spun-s3000 NVIDIA GeForce RTX 5090 · 89 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spun-jump9600 spun-jump9600.png 1760x940
+SR-CAPTURE-STATUS spun-jump9600 NVIDIA GeForce RTX 5090 · 1 fps · 256 steps per frame · 800 × 800 cells
+SR-CAPTURE spun-s9600 spun-s9600.png 1760x940
+SR-CAPTURE-STATUS spun-s9600 NVIDIA GeForce RTX 5090 · 49 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spun-jump12000 spun-jump12000.png 1760x940
+SR-CAPTURE-STATUS spun-jump12000 NVIDIA GeForce RTX 5090 · 1 fps · 66 steps per frame · 800 × 800 cells
+SR-CAPTURE spun-s12000 spun-s12000.png 1760x940
+SR-CAPTURE-STATUS spun-s12000 NVIDIA GeForce RTX 5090 · 45 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spun-s12000-z8 spun-s12000-z8.png 1760x940
+SR-CAPTURE-STATUS spun-s12000-z8 NVIDIA GeForce RTX 5090 · 39 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spun-s12000-z8b spun-s12000-z8b.png 1760x940
+SR-CAPTURE-STATUS spun-s12000-z8b NVIDIA GeForce RTX 5090 · 38 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spun-s12000-z8d spun-s12000-z8d.png 1760x940
+SR-CAPTURE-STATUS spun-s12000-z8d NVIDIA GeForce RTX 5090 · 42 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spun-back12000 spun-back12000.png 1760x940
+SR-CAPTURE-STATUS spun-back12000 NVIDIA GeForce RTX 5090 · 41 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spun-jump21000 spun-jump21000.png 1760x940
+SR-CAPTURE-STATUS spun-jump21000 NVIDIA GeForce RTX 5090 · 1 fps · 256 steps per frame · 800 × 800 cells
+SR-CAPTURE spun-s21000 spun-s21000.png 1760x940
+SR-CAPTURE-STATUS spun-s21000 NVIDIA GeForce RTX 5090 · 63 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spun-s21000-z8 spun-s21000-z8.png 1760x940
+SR-CAPTURE-STATUS spun-s21000-z8 NVIDIA GeForce RTX 5090 · 48 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spun-s21000-z8b spun-s21000-z8b.png 1760x940
+SR-CAPTURE-STATUS spun-s21000-z8b NVIDIA GeForce RTX 5090 · 39 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spun-s21000-z8d spun-s21000-z8d.png 1760x940
+SR-CAPTURE-STATUS spun-s21000-z8d NVIDIA GeForce RTX 5090 · 51 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE spun-back21000 spun-back21000.png 1760x940
+SR-CAPTURE-STATUS spun-back21000 NVIDIA GeForce RTX 5090 · 47 fps · 0 steps per frame · 800 × 800 cells
+SR-CAPTURE DONE 19 build/m1-tv2/spun
+milestones/m1/tasks/M1-TV2_probe/cap.sh: line 15: : command not found
+milestones/m1/tasks/M1-TV2_probe/cap.sh: line 16: syntax error near unexpected token `fi'
+milestones/m1/tasks/M1-TV2_probe/cap.sh: line 16: `  fi'

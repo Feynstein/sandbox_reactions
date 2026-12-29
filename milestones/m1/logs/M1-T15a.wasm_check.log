@@ -1,0 +1,16 @@
+== cargo check wasm32 sr-app
+     |                ^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `centre_on` is never used
+  --> crates/sr-app/src/ui/zoom.rs:78:12
+   |
+26 | impl Zoom {
+   | --------- method in this implementation
+...
+78 |     pub fn centre_on(&mut self, z: u32, cell: [u32; 2], world: WorldConfig) {
+   |            ^^^^^^^^^
+
+warning: `sr-app` (bin "sandbox-reactions") generated 3 warnings (run `cargo fix --bin "sandbox-reactions" -p sr-app` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.69s

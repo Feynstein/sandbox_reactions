@@ -1,0 +1,9 @@
+progress: still running warp · elapsed 30 s · ETA ~15 min — basis: last run of warp on laserax-ai (2026-12-28)
+progress: still running warp · elapsed 1 min · ETA ~15 min — basis: last run of warp on laserax-ai (2026-12-28)
+progress: scope warp GO 1 min wall · 1/1 scopes · elapsed 1 min · ETA ~0.00 s — basis: nothing to run on laserax-ai
+warp      5/0/0         1 min  GO
+logs: milestones/m1/logs/M1-V3.<scope>.log · record: loop_times.jsonl · tree f08cbb0d7c67+df709f747de6
+anchor: 137 path×scope entries moved by this run
+anchor: 603 paths checked · 20457 skipped (4 classes) · 0 never checked · 1 stale · 0 unclassified · 0 owed · 604 covered of 21061 visible
+verify: 5 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 1 min · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 0.94->0.95
+=== GO ===

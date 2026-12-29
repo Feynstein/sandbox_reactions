@@ -1,0 +1,215 @@
+[
+ {
+  "id": "still-s0",
+  "caption": "Still Giant just dropped, paused, no step yet",
+  "actions": [
+   {
+    "slowdown": false
+   },
+   {
+    "pause": true
+   },
+   {
+    "spin": false
+   },
+   {
+    "preset": "giant"
+   },
+   {
+    "select": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     900,
+     900
+    ]
+   }
+  ],
+  "frames": 60
+ },
+ {
+  "id": "still-jump300",
+  "caption": "settling (not kept)",
+  "actions": [
+   {
+    "steps": 270
+   }
+  ],
+  "frames": 10
+ },
+ {
+  "id": "still-s300",
+  "caption": "Still Giant, step 300, zoom 1, paused",
+  "actions": [
+   {
+    "steps": 30
+   },
+   {
+    "select": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     900,
+     900
+    ]
+   }
+  ],
+  "frames": 90
+ },
+ {
+  "id": "still-jump3000",
+  "caption": "settling (not kept)",
+  "actions": [
+   {
+    "steps": 2670
+   }
+  ],
+  "frames": 10
+ },
+ {
+  "id": "still-s3000",
+  "caption": "Still Giant, step 3000, zoom 1, paused",
+  "actions": [
+   {
+    "steps": 30
+   },
+   {
+    "select": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     900,
+     900
+    ]
+   }
+  ],
+  "frames": 90
+ },
+ {
+  "id": "still-jump9600",
+  "caption": "settling (not kept)",
+  "actions": [
+   {
+    "steps": 6570
+   }
+  ],
+  "frames": 10
+ },
+ {
+  "id": "still-s9600",
+  "caption": "Still Giant, step 9600, zoom 1, paused",
+  "actions": [
+   {
+    "steps": 30
+   },
+   {
+    "select": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     900,
+     900
+    ]
+   }
+  ],
+  "frames": 90
+ },
+ {
+  "id": "still-jump12000",
+  "caption": "settling (not kept)",
+  "actions": [
+   {
+    "steps": 2370
+   }
+  ],
+  "frames": 10
+ },
+ {
+  "id": "still-s12000",
+  "caption": "Still Giant, step 12000, zoom 1, paused",
+  "actions": [
+   {
+    "steps": 30
+   },
+   {
+    "select": [
+     400,
+     400
+    ]
+   },
+   {
+    "hover": [
+     900,
+     900
+    ]
+   }
+  ],
+  "frames": 90
+ },
+ {
+  "id": "still-s12000-z8",
+  "caption": "Still Giant, step 12000, zoom 8 on the world's centre",
+  "actions": [
+   {
+    "zoom": 8,
+    "at": [
+     400,
+     400
+    ]
+   }
+  ],
+  "frames": 40
+ },
+ {
+  "id": "still-s12000-z8b",
+  "caption": "Still Giant, 12 steps after step 12000, zoom 8",
+  "actions": [
+   {
+    "steps": 12
+   }
+  ],
+  "frames": 40
+ },
+ {
+  "id": "still-s12000-z8d",
+  "caption": "Still Giant, step 12000+12, zoom 8, Density view",
+  "actions": [
+   {
+    "view": "density"
+   },
+   {
+    "fit": true
+   }
+  ],
+  "frames": 40
+ },
+ {
+  "id": "still-back12000",
+  "caption": "zoom 1 again (not kept)",
+  "actions": [
+   {
+    "view": "glow"
+   },
+   {
+    "zoom": 1,
+    "at": [
+     400,
+     400
+    ]
+   }
+  ],
+  "frames": 5
+ }
+]

@@ -2,7 +2,8 @@
 //! physics adapter (R12), graded against an f64 sum of the same dump: the state, φ, the booking and the sinks read back after
 //! the summarised frame, each block's 16 cells summed in f64 from their f32 values. Each field's band is K · 2⁻²⁴ · S, S the
 //! block's sum of the field's per-cell magnitudes (below, `fields_f64`): K = 16 for sums of stored values (mass, momentum,
-//! the accumulators, the unbound mass), 17 for one product a cell (Σx·m, the species, Σm·φ), 20 for the kinetic energy, 288
+//! the accumulators, the unbound mass), 17 for one product a cell (Σx·m, the species, Σm·φ),
+//! 18 for the turning's two (m1_contrat.md §2.1), 20 for the kinetic energy, 288
 //! for what goes through the cold table (ε_cold, ε_th, Π, T, Π_cold / Π: ln u stored in f32 and WGSL's log and exp, ~2 × 10⁻⁵
 //! relative at worst); the max-Σ cell's index, Σ, X and the sinks' masks exact. The world is hand-made — 64 × 64, a block of
 //! gas off the world's centre so the box (0, 8, 56, 48) has an origin — the formula is proven, a star's summary is
@@ -10,6 +11,7 @@
 
 use sr_engine::dump::Sink;
 use sr_engine::gpu::Gpu;
+use sr_engine::ledger::{At, Ledger};
 use sr_engine::scene::EdgeMode;
 use sr_engine::state::{Booking, SideFields, State as GpuState, WorldConfig, BOOK_GROUPS, TERMS};
 use sr_engine::step::boxfit::BoxMode;
@@ -192,7 +194,7 @@ fn accumulators(book: &[f32]) -> Vec<&[f32]> {
 fn fields(b: &Block) -> (Vec<(String, f32)>, Vec<u32>) {
     let mut f: Vec<(String, f32)> = [("mass", b.mass), ("Σx·m", b.mx), ("Σy·m", b.my), ("p_x", b.momentum[0]), ("p_y", b.momentum[1])]
         .into_iter()
-        .chain([("kinetic", b.kinetic), ("thermal", b.thermal), ("cold", b.cold), ("∫Π dA", b.pressure), ("Σm·φ", b.phi_m)])
+        .chain([("kinetic", b.kinetic), ("thermal", b.thermal), ("cold", b.cold), ("∫Π dA", b.pressure), ("Σm·φ", b.phi_m), ("turning", b.turning)])
         .chain([("unbound", b.unbound), ("T max", b.max_t), ("Π_cold/Π max", b.cold_ratio)])
         .map(|(n, v)| (n.to_string(), v))
         .collect();
@@ -212,6 +214,11 @@ fn fields_f64(r: &Rig, cells: &[f32], book: &[f32], s: &BlockSummary, col: u32, 
     let all: Vec<CellF64> = ids.iter().map(|&c| r.cell(&eos, cells, c)).collect();
     let sum = |f: &dyn Fn(usize, &CellF64) -> (f64, f64)| ids.iter().zip(&all).fold((0.0, 0.0), |(a, m), (&c, q)| (a + f(c, q).0, m + f(c, q).1.abs()));
     let at = |c: usize| [(c % N) as f64 + 0.5, (c / N) as f64 + 0.5];
+    // Two products a cell from the block's centre: the arms are exact, so S is |x·p_y| + |y·p_x|.
+    let turning = ids.iter().zip(&all).fold((0.0, 0.0), |(l, m), (&c, q)| {
+        let (a, b) = ((at(c)[0] - x0 as f64 - 2.0) * q.mom[1], (at(c)[1] - y0 as f64 - 2.0) * q.mom[0]);
+        (l + a - b, m + a.abs() + b.abs())
+    });
     let thermal_scale = |q: &CellF64| q.sigma * (q.abs_e + q.ke + q.ec);
     let best = (0..16).fold(0, |b, k| if all[k].sigma > all[b].sigma { k } else { b });
     let q = &all[best];
@@ -228,6 +235,7 @@ fn fields_f64(r: &Rig, cells: &[f32], book: &[f32], s: &BlockSummary, col: u32, 
         ("cold", sum(&|_, q| (q.sigma * q.ec, q.sigma * q.ec)), 288.0),
         ("∫Π dA", sum(&|_, q| (q.pi, thermal_scale(q) + q.pi_cold)), 288.0),
         ("Σm·φ", sum(&|c, q| (q.sigma * f64::from(r.phi[c]), q.sigma * f64::from(r.phi[c]))), 17.0),
+        ("turning", (turning.0, turning.1), 18.0),
         ("unbound", sum(&|c, q| (if q.specific + f64::from(r.phi[c]) > 0.0 { q.sigma } else { 0.0 }, q.sigma)), 16.0),
         ("T max", (t, tol_t), 288.0),
         ("Π_cold/Π max", (q.pi_cold / q.pi, (thermal_scale(q) + 2.0 * q.pi_cold) / q.pi.abs()), 288.0),
@@ -289,6 +297,31 @@ fn gpu_every_field_is_an_f64_sum_of_the_dump() {
     let unbound: f32 = frame.summary.blocks.iter().map(|b| b.unbound).sum();
     let mass: f32 = frame.summary.blocks.iter().map(|b| b.mass).sum();
     assert!(unbound > 0.1 * mass && unbound < 0.9 * mass, "φ splits the gas into bound and unbound: {unbound} of {mass}");
+}
+
+/// M1-T11b (m1_contrat.md §2.1): the turning about the world's centre the ledger makes of the summary — each block's own and
+/// its centre × its momentum, the sinks' r × M v — against x·p_y − y·p_x summed over the dump's cells in f64. The box starts
+/// 8 cells down, so a block placed without the box's origin shows.
+#[test]
+fn gpu_the_turning_is_the_sum_over_the_cells() {
+    let r = rig(true, false);
+    let sinks = [Sink { x: 33.5, y: 38.5, vx: 0.25, vy: -0.5, m: 10.0 }, Sink { x: 6.5, y: 12.5, vx: -1.0, vy: 0.125, m: 40.0 }];
+    r.step.set_sinks(&r.gpu.queue, &sinks).unwrap();
+    let s = r.frame(0).summary;
+    let cells = r.state.readback(&r.gpu.device, &r.gpu.queue);
+    let half = N as f64 / 2.0;
+    let (want, scale) = (0..CELLS).fold((0.0, 0.0), |(l, m), c| {
+        let (a, b) = (((c % N) as f64 + 0.5 - half) * f64::from(cells[2 * CELLS + c]), ((c / N) as f64 + 0.5 - half) * f64::from(cells[CELLS + c]));
+        (l + a - b, m + a.abs() + b.abs())
+    });
+    let mut ledger = Ledger::new(WorldConfig::new(N as u32, N as u32).unwrap(), &r.physics);
+    let got = ledger.restart(&s, At { step: 1, sim_time: 0.0 }).angular.clone();
+    let own: f64 = s.blocks.iter().map(|b| f64::from(b.turning)).sum();
+    println!("turning {:.9e} against the cells' {want:.9e} (|Δ| {:.3e} of Σ|r × p| {scale:.3e}; the blocks' own {own:.3e}), sinks {}", got.grid, (got.grid - want).abs() / scale, got.sinks);
+    assert!(want.abs() > 1e-3 * scale && own.abs() > 1e-4 * want.abs(), "the gas turns: {want:e} of {scale:e}, the blocks' own {own:e}");
+    // The blocks' f32 sums: a block's momentum is off by 16 · 2⁻²⁴ of its magnitudes at worst, its own turning by 18.
+    assert!((got.grid - want).abs() <= 18.0 * U * scale * 2.0, "the grid's turning {} against the cells' {want}", got.grid);
+    assert_eq!(got.sinks, 10.0 * (1.5 * -0.5 - 6.5 * 0.25) + 40.0 * (-25.5 * 0.125 - -19.5 * -1.0), "Σ r × M v from (32, 32)");
 }
 
 #[test]

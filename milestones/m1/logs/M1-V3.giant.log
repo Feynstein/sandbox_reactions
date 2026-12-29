@@ -1,0 +1,4 @@
+=== M1-V3 the spun Giant's life 2026-12-28T15:37:29-05:00 ===
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=19320 sim_time=116.652170 until=met
+=== life ended rc 0 2026-12-28T15:42:13-05:00 ===

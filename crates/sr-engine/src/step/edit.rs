@@ -158,6 +158,27 @@ impl Edit {
         }
     }
 
+    /// [`Edit::drop_preset`]'s cloud turning about its own centre at β = `share` (m1_contrat.md §1.9), from 0 to 1: the gas
+    /// lands with its velocity, its momentum and ½ Σ Ω² r² added to what it lands on. A share of 0 is [`Edit::drop_preset`].
+    pub fn drop_preset_spinning(
+        preset: &str,
+        mass: f64,
+        share: f64,
+        cell: [u32; 2],
+        world: WorldConfig,
+        physics: &Physics,
+        elements: &Elements,
+    ) -> Result<Edit, EditError> {
+        if !(0.0..=1.0).contains(&share) {
+            return Err(EditError::Invalid(format!("the spin must be a number from 0 to 1, got {share}")));
+        }
+        let mut edit = Edit::drop_preset(preset, mass, cell, world, physics, elements)?;
+        if let Edit::DropPreset(cloud) = &mut edit {
+            cloud.omega = scene::spin_rate(mass, share) as f32;
+        }
+        Ok(edit)
+    }
+
     /// Whether the ledger restarts with this edit (§1.12: Clear world).
     pub fn restarts_ledger(&self) -> bool {
         matches!(self, Edit::Clear)
@@ -385,6 +406,10 @@ impl Step {
                 r[10] = cloud.t.to_bits();
                 for (word, x) in r[11..].iter_mut().zip(cloud.composition) {
                     *word = x.to_bits();
+                }
+                // A turning cloud's Ω and centre (words 21 to 23); a still one's stay 0, M0's record.
+                if cloud.omega != 0.0 {
+                    r[21..24].copy_from_slice(&[cloud.omega.to_bits(), cloud.centre[0].to_bits(), cloud.centre[1].to_bits()]);
                 }
                 r
             }

@@ -1,0 +1,60 @@
+==== 2026-12-28T19:56:59-05:00 web · clean: proven by M1-V3 2026-12-28T19:22:52-05:00 (fingerprint dfdccd1c62e1) · 178 keyed file(s) compared in each arm's copy, no clean copy run · a copy passed for M1-V1 2026-12-25T16:05:04-05:00
+==== 2026-12-28T19:54:01-05:00 web · plant web-no-port-range · a fresh scratch copy of the tree
+planted web-no-port-range: tests/plants/web-no-port-range.patch -> tools/pb/launch.json
+== 2026-12-28T19:54:14-05:00 web[ready-held] · task M1-V3 · box laserax-ai :: bash tests/web/check.sh {case}
+-- web[ready-held] · exit=1 · 39.89 s
+web build: trunk 0.21.14, 5.6M wasm; check on line 41, wasm on line 70
+web: port 47840 held by a process we did not start - not reusing it, nothing started
+services: 1, ready: 0
+FAIL web: port 47840 held by a process we did not start - not reusing it, nothing started
+=== NO-GO: 1 failure(s) ===
+web ready-held: launch.py start web did not end GO
+=== NO-GO: launch.py start web did not end GO ===
+
+==== 2026-12-28T19:54:01-05:00 web · plant web-port-literal · a fresh scratch copy of the tree
+planted web-port-literal: tests/plants/web-port-literal.patch -> tools/pb/launch.json
+== 2026-12-28T19:54:15-05:00 web[ready-held] · task M1-V3 · box laserax-ai :: bash tests/web/check.sh {case}
+-- web[ready-held] · exit=1 · 77.22 s
+web build: trunk 0.21.14, 5.6M wasm; check on line 41, wasm on line 70
+web: died before ready, exit 1 (log /tmp/pb-redarm-h5gibwk1/arm7/milestones/m1/logs/M1-V3.launch.web.log)
+services: 1, ready: 0
+FAIL web: died before ready, exit 1 (log /tmp/pb-redarm-h5gibwk1/arm7/milestones/m1/logs/M1-V3.launch.web.log)
+=== NO-GO: 1 failure(s) ===
+# port 47840 held by a process we did not start - not reusing it, took 47841
+$ python3 -m http.server 47840 --bind 127.0.0.1 --directory web/dist
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/lib/python3.12/http/server.py", line 1314, in <module>
+    test(
+  File "/usr/lib/python3.12/http/server.py", line 1261, in test
+    with ServerClass(addr, HandlerClass) as httpd:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socketserver.py", line 457, in __init__
+    self.server_bind()
+  File "/usr/lib/python3.12/http/server.py", line 1308, in server_bind
+    return super().server_bind()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/server.py", line 136, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/usr/lib/python3.12/socketserver.py", line 473, in server_bind
+    self.socket.bind(self.server_address)
+OSError: [Errno 98] Address already in use
+web ready-held: launch.py start web did not end GO
+=== NO-GO: launch.py start web did not end GO ===
+
+==== 2026-12-28T19:54:01-05:00 web · plant web-preset-not-dropped · a fresh scratch copy of the tree
+planted web-preset-not-dropped: tests/plants/web-preset-not-dropped.patch -> crates/sr-app/src/desktop.rs
+== 2026-12-28T19:54:16-05:00 web[preset] · task M1-V3 · box laserax-ai :: bash tests/web/check.sh {case}
+-- web[preset] · exit=1 · 162.86 s
+web build: trunk 0.21.14, 5.6M wasm; check on line 41, wasm on line 70
+web: ready on port 47840, 0.2s (log /tmp/pb-redarm-h5gibwk1/arm9/milestones/m1/logs/M1-V3.launch.web.log)
+services: 1, ready: 1
+web smoke preset: /usr/bin/google-chrome (159.0.8154.112) on linux, flags --headless=new --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu, http://127.0.0.1:47840
+sandbox: on (--no-sandbox absent from Chrome's command line)
+SR-ADAPTER  (BrowserWebGpu, Other, driver )
+SR-CHROME-ADAPTER vendor=nvidia architecture=turing device= description= fallback=false
+preset: srState "ready" after 16.3 s
+SR-PIXELS world 440 44 800 800 (CSS px), canvas image 1760x940: 0 of the 100x100 at the world's centre (790, 394) drawn off bg.space #05070D (more than 2 levels); world corners 05070dff 05070dff (2/2 bg.space, ±1)
+=== NO-GO: preset: no pixel of the 100 x 100 at the world's centre is drawn off bg.space: the preset's star is not on the canvas ===
+

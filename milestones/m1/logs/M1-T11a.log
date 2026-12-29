@@ -1,0 +1,3 @@
+$ git status --short crates assets
+(end of status; HEAD f08cbb0d7c67812384948dfe08f9f78298d370ed)
+    Finished `release` profile [optimized] target(s) in 0.06s

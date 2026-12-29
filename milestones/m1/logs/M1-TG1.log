@@ -1,0 +1,72 @@
+append: checks=3 failed=1 warnings=0 · flow=per-task · flow_row=none
+FAIL: no `TB=<n>` counter in the `- Counters:` line of the Pipeline state - nothing was written; add it first, e.g. `python3 tools/pb/plan.py --plan milestones/m1/m1_implementation_plan.md register --set "Counters=<the whole line> · TB=0"`, then re-run this append
+REFUSED: append wrote nothing - the failed check(s) above blocked the write
+=== NO-GO: 1 violation(s) ===
+append: checks=1 failed=1 warnings=0
+FAIL: no anchor block M1-TB2 in milestones/m1/m1_implementation_plan.md
+REFUSED: append wrote nothing - the failed check(s) above blocked the write
+=== NO-GO: 1 violation(s) ===
+append: checks=1 failed=1 warnings=0
+FAIL: no anchor block M1-T11 in milestones/m1/m1_implementation_plan.md
+REFUSED: append wrote nothing - the failed check(s) above blocked the write
+=== NO-GO: 1 violation(s) ===
+append: checks=1 failed=1 warnings=0
+FAIL: no anchor block M1-T12 in milestones/m1/m1_implementation_plan.md
+REFUSED: append wrote nothing - the failed check(s) above blocked the write
+=== NO-GO: 1 violation(s) ===
+append: checks=1 failed=1 warnings=0
+FAIL: no anchor block M1-T13 in milestones/m1/m1_implementation_plan.md
+REFUSED: append wrote nothing - the failed check(s) above blocked the write
+=== NO-GO: 1 violation(s) ===
+append: checks=1 failed=1 warnings=0
+FAIL: no anchor block M1-T14 in milestones/m1/m1_implementation_plan.md
+REFUSED: append wrote nothing - the failed check(s) above blocked the write
+=== NO-GO: 1 violation(s) ===
+append: checks=1 failed=1 warnings=0
+FAIL: no anchor block M1-T15a in milestones/m1/m1_implementation_plan.md
+REFUSED: append wrote nothing - the failed check(s) above blocked the write
+=== NO-GO: 1 violation(s) ===
+append: checks=1 failed=1 warnings=0
+FAIL: no anchor block M1-T15b in milestones/m1/m1_implementation_plan.md
+REFUSED: append wrote nothing - the failed check(s) above blocked the write
+=== NO-GO: 1 violation(s) ===
+append: checks=1 failed=1 warnings=0
+FAIL: no anchor block M1-T16 in milestones/m1/m1_implementation_plan.md
+REFUSED: append wrote nothing - the failed check(s) above blocked the write
+=== NO-GO: 1 violation(s) ===
+append: checks=1 failed=1 warnings=0
+FAIL: no anchor block M1-TV2 in milestones/m1/m1_implementation_plan.md
+REFUSED: append wrote nothing - the failed check(s) above blocked the write
+=== NO-GO: 1 violation(s) ===
+append: checks=3 failed=0 warnings=0 · flow=per-task · flow_row=written
+=== GO ===
+append: checks=3 failed=0 warnings=0 · flow=per-task · flow_row=written
+=== GO ===
+append: checks=3 failed=0 warnings=0 · flow=per-task · flow_row=written
+=== GO ===
+append: checks=3 failed=0 warnings=0 · flow=per-task · flow_row=written
+=== GO ===
+append: checks=3 failed=0 warnings=0 · flow=per-task · flow_row=written
+=== GO ===
+append: checks=3 failed=0 warnings=0 · flow=per-task · flow_row=written
+=== GO ===
+append: checks=2 failed=0 warnings=0 · flow=per-task · flow_row=written
+=== GO ===
+append: checks=3 failed=0 warnings=0 · flow=per-task · flow_row=written
+=== GO ===
+append: checks=3 failed=0 warnings=0 · flow=per-task · flow_row=written
+=== GO ===
+append: checks=3 failed=0 warnings=0 · flow=per-task · flow_row=written
+=== GO ===
+== 2026-12-27T15:25:26Z Verify 1
+lint: checks=180 failed=0 warnings=2 · blocks=75 · flow_rows=75 · verify_fences=0 · history=0 · flow=per-task · header=216/600 · pipeline=9/60 · budgets=Rules · plan=747/4000 · ladder=8 rungs
+WARN: M1-TC1: DONE outside the current phase and 8 lines long - stub it (§2.6)
+WARN: M1-T10: DONE outside the current phase and 19 lines long - stub it (§2.6)
+=== GO ===
+== Verify 2
+1
+- **End date:** 2027-01-06
+== Verify 3
+0
+== Phase 3's, for M1-TG2
+0

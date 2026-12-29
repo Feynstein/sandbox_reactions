@@ -1,0 +1,57 @@
+== 2026-12-28T18:58:27-05:00 timing · task M1-V3 · box laserax-ai :: bash tests/gpu.sh timing physics
+-- timing · exit=0 · 29.36 s
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 5 tests
+test timing::a_frame_longer_than_the_query_set_times_its_first_whole_steps ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+a 240-step frame: encoded 22.62ms, submitted 2.11s, done 2.18s (wall)
+a 240-step frame: StepCost { source: GpuTimestamp, steps: 204, ended: 240, step_ms: 7.630293019607839, pass_ms: [Some(0.0358723137254902), Some(0.03210964705882362), Some(0.29649521568627435), Some(0.583929411764706), Some(1.1265319215686271), Some(4.775808156862745), Some(0.237721725490196), Some(0.192221333333333), Some(0.12463796078431386), Some(0.013211137254901962)], frame_ms: Some(0.006304000000000001) }
+a 240-step frame: 204 steps recorded for 240 ended
+a 240-step frame: passes sum 7.418539 ms, step 7.630293 ms, off by 2.8 %
+a 10-step frame: encoded 538.21µs, submitted 35.96ms, done 117.58ms (wall)
+the next frame starts a fresh query set: StepCost { source: GpuTimestamp, steps: 10, ended: 10, step_ms: 10.4679488, pass_ms: [Some(0.008617600000000001), Some(0.0025088), Some(0.0256608), Some(2.2638688), Some(0.15559679999999998), Some(7.2872544), Some(0.070448), Some(0.0129856), Some(0.0102112), Some(0.0133664)], frame_ms: Some(0.00656) }
+the next frame starts a fresh query set: 10 steps recorded for 10 ended
+the next frame starts a fresh query set: passes sum 9.850518 ms, step 10.467949 ms, off by 5.9 %
+ok
+test timing::bare_steps_time_every_pass_at_its_boundaries ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+recorded passes: ["P0 edits", "P1 dt", "P2 gravity", "P3 sinks", "P4 hydro", "P5 heat", "P6 reactions", "P7 neutrino heating", "P8 floors", "P9 reductions"]
+steps 0–63: StepCost { source: GpuTimestamp, steps: 64, ended: 64, step_ms: 25.100717500000012, pass_ms: [Some(0.12274949999999989), Some(0.2240834999999999), Some(0.11881099999999997), Some(0.6758785000000002), Some(1.5552404999999996), Some(21.4719305), Some(0.21429449999999992), Some(0.0130155), Some(0.08164499999999993), Some(0.10532550000000002)], frame_ms: None }
+steps 0–63: 64 steps recorded for 64 ended
+steps 0–63: passes sum 24.582974 ms, step 25.100718 ms, off by 2.1 %
+steps 64–78: StepCost { source: GpuTimestamp, steps: 15, ended: 15, step_ms: 17.020398933333333, pass_ms: [Some(0.008537600000000001), Some(0.0021376000000000004), Some(0.48070399999999996), Some(1.2048981333333333), Some(1.4530517333333335), Some(13.405177599999998), Some(0.38746240000000004), Some(0.013435733333333335), Some(0.012460800000000001), Some(0.01386666666666667)], frame_ms: None }
+steps 64–78: 15 steps recorded for 15 ended
+steps 64–78: passes sum 16.981732 ms, step 17.020399 ms, off by 0.2 %
+ok
+test timing::frames_report_their_cost_per_step_and_per_pass ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+a 8-step frame: encoded 8.96ms, submitted 271.54ms, done 318.42ms (wall)
+a 40-step frame: encoded 5.91ms, submitted 884.47ms, done 921.42ms (wall)
+frame 0: StepCost { source: GpuTimestamp, steps: 40, ended: 40, step_ms: 19.665921599999997, pass_ms: [Some(0.16056399999999998), Some(0.0024999999999999996), Some(0.2045056), Some(0.7832608000000001), Some(1.1664567999999995), Some(16.8634536), Some(0.037836800000000004), Some(0.014127200000000001), Some(0.0118808), Some(0.12429360000000007)], frame_ms: Some(0.008448) }
+frame 0: 40 steps recorded for 40 ended
+frame 0: passes sum 19.368879 ms, step 19.665922 ms, off by 1.5 %
+a 40-step frame: encoded 6.78ms, submitted 634.37ms, done 671.98ms (wall)
+frame 1: StepCost { source: GpuTimestamp, steps: 40, ended: 40, step_ms: 14.446855199999993, pass_ms: [Some(0.0087016), Some(0.0023255999999999997), Some(0.5193248000000004), Some(0.356188), Some(1.0565552000000005), Some(11.798619999999998), Some(0.11905280000000004), Some(0.37775119999999984), Some(0.15620239999999988), Some(0.013475200000000001)], frame_ms: Some(0.0066560000000000005) }
+frame 1: 40 steps recorded for 40 ended
+frame 1: passes sum 14.408197 ms, step 14.446855 ms, off by 0.3 %
+a 40-step frame: encoded 3.48ms, submitted 524.80ms, done 565.45ms (wall)
+frame 2: StepCost { source: GpuTimestamp, steps: 40, ended: 40, step_ms: 12.356043999999999, pass_ms: [Some(0.008579200000000002), Some(0.0026135999999999998), Some(0.5355783999999999), Some(0.780692), Some(1.4112623999999998), Some(9.263496), Some(0.1827856), Some(0.0133744), Some(0.012181600000000004), Some(0.10694960000000002)], frame_ms: Some(0.006752) }
+frame 2: 40 steps recorded for 40 ended
+frame 2: passes sum 12.317513 ms, step 12.356044 ms, off by 0.3 %
+ok
+test timing::headless_timing_writes_every_pass_of_the_nominal_disk ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=300 sim_time=4.508263 until=none
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=300 sim_time=4.508263 until=none
+summary.json timing: {"per_pass_ms":{"P0 edits":0.009362152156862752,"P1 dt":0.09266059503267976,"P2 gravity":0.31144615738562076,"P3 sinks":0.592580519738562,"P4 hydro":1.530003739607842,"P5 heat":19.253698681307196,"P6 reactions":0.2284677437908496,"P7 neutrino heating":0.10749964549019608,"P8 floors":0.013237053071895424,"P9 reductions":0.10337434143790848},"source":"gpu-timestamp","step_ms_mean":22.449432154771245}
+headless: passes sum 22.242331 ms, step 22.449432 ms, off by 0.9 %
+ok
+test timing::the_wall_clock_fallback_is_named_and_times_no_pass ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+bare, wall: StepCost { source: Wall, steps: 20, ended: 20, step_ms: 23.98865464999999, pass_ms: [None, None, None, None, None, None, None, None, None, None], frame_ms: None }
+a 20-step frame: encoded 2.13ms, submitted 271.32ms, done 305.96ms (wall)
+frame, wall: StepCost { source: Wall, steps: 20, ended: 20, step_ms: 15.300035849999949, pass_ms: [None, None, None, None, None, None, None, None, None, None], frame_ms: None }
+ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 628 filtered out; finished in 29.12s
+
+

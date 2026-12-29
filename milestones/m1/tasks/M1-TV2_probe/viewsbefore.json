@@ -1,0 +1,41 @@
+[
+ {
+  "id": "warm",
+  "caption": "not kept",
+  "actions": [
+   {
+    "slowdown": false
+   },
+   {
+    "pause": true
+   },
+   {
+    "hover": [
+     900,
+     900
+    ]
+   }
+  ],
+  "frames": 60
+ },
+ {
+  "id": "density",
+  "caption": "The density view's controls, default window, before Phase 2",
+  "actions": [
+   {
+    "view": "density"
+   }
+  ],
+  "frames": 30
+ },
+ {
+  "id": "heat",
+  "caption": "The heat view's controls, default window, before Phase 2",
+  "actions": [
+   {
+    "view": "heat"
+   }
+  ],
+  "frames": 30
+ }
+]

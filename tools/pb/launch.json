@@ -1,5 +1,5 @@
 {
-  "_note": "Contract \u00a73.6 as amended [M0-TG, M0-TJ3]. M0-T4 wrote headless-boot; M0-T5 game, game-xvfb, game-offscreen (game-offscreen also takes launch.py's private Xvfb on Linux, where Wayland ignores a window position \u2014 so it never lands on the lead's desktop; on Windows it runs as declared); M0-T15 added web (the static server over web/dist, kind port, contract \u00a73.4/\u00a73.6).",
+  "_note": "Contract \u00a73.6 as amended [M0-TG, M0-TJ3]. M0-T4 wrote headless-boot; M0-T5 game, game-xvfb, game-offscreen (game-offscreen also takes launch.py's private Xvfb on Linux, where Wayland ignores a window position \u2014 so it never lands on the lead's desktop, and goes without --offscreen-window there: X11 calls a window outside the screen covered, egui then draws no frame and /status never reads ready [M1-D34]; on Windows it runs as declared); M0-T15 added web (the static server over web/dist, kind port, contract \u00a73.4/\u00a73.6).",
   "services": {
     "headless-boot": {
       "cmd": {
@@ -97,8 +97,7 @@
         "posix": [
           "build/target/release/sandbox-reactions",
           "--status-port",
-          "47811",
-          "--offscreen-window"
+          "47811"
         ],
         "nt": [
           "build\\target\\release\\sandbox-reactions.exe",

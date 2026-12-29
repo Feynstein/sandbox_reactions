@@ -1,0 +1,12 @@
+--- a/crates/sr-engine/shaders/edit.wgsl
++++ b/crates/sr-engine/shaders/edit.wgsl
+@@ -371,7 +371,8 @@
+                         xp[i] = bitcast<f32>(word(k, W_X0 + i));
+                     }
+                     let eps_p = bitcast<f32>(word(k, W_T)) * composition(xp).inv_mu;
+-                    let omega = bitcast<f32>(word(k, W_OMEGA));
++                    // Planted: the drop's spin lost — a turning cloud lands at rest (M1-T14's plant).
++                    let omega = 0.0;
+                     var d: vec2<f32>;
+                     if (omega == 0.0) {
+                         d = deposit(&c, sp, xp, eps_p);

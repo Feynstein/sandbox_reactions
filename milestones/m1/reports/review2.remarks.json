@@ -1,0 +1,33 @@
+{
+ "report": "review2.md",
+ "remarks": {
+  "hole-12000-z1": {
+   "text": "The panel says «Black hole», then «Fate: black hole», then «Spinning: the ending may differ». It IS a black hole. The warning is now wrong and makes me doubt what I am looking at. I know the text allows it until the panel says «Ending», but the warning should go as soon as the first line names the black hole.",
+   "time": "2026-12-28T12:38:30-05:00"
+  },
+  "late-26000": {
+   "text": "5.14 billion years and still «the ending may differ». The captures show this warning under a finished black hole from step 12,000 to step 26,000. That is not a short wait, it is most of what I watch after the collapse.",
+   "time": "2026-12-28T12:38:30-05:00"
+  },
+  "box-off": {
+   "text": "The box is where I look for it, right under «Drop a star» and above the three buttons, and it is off at start as I asked. «Turns slowly · its ending may change» fits on one line and warns me before I click. Good. ‖ The empty tick box is hard to see: a dark grey square on a nearly identical dark panel, no outline (contrast about 1.3 to 1). It looks like a smudge beside the words. «Slow down for big events» in the top bar has the same faint box.",
+   "time": "2026-12-28T12:38:30-05:00"
+  },
+  "small-800x600": {
+   "text": "Only «Sun-like star» is left. No Massive, no Giant, no View. The top bar stops at «Slow down for big…». The game lets me shrink the window this far and gives me no way to reach what is hidden.",
+   "time": "2026-12-28T12:38:30-05:00"
+  },
+  "pair-12000": {
+   "text": "Two black holes that look the same: same ring, same blue patch, same grey haze. After ticking «Make it spin» and waiting for the whole life, this is a let-down. I know the disk's look comes later.",
+   "time": "2026-12-28T12:38:30-05:00"
+  },
+  "hole-12000-z8": {
+   "text": "I came for a glowing disk and I see a pale blue smudge around a black plus sign, inside an orange ring. No disk and no sense of turning. The hole itself is a cross of five cells, not a round hole. ‖ The faint dark streaks are only in the upper half, mostly upper right. Below the hole the gas is smooth.",
+   "time": "2026-12-28T12:38:30-05:00"
+  },
+  "hole-21000-z8-density": {
+   "text": "The best picture of the set: a tight green and yellow knot around the hole, clearly denser than the rest. So there is gas for a disk, but it is small and blocky, a few cells on each side. ‖ Dark spikes fan out from the hole in the upper half only; the lower half is smooth. The star was round and dropped alone, so I expect the same all the way round. It looks like a flaw, not like turning gas. I cannot tell the cause from stills. Please check it before a disk is drawn on top.",
+   "time": "2026-12-28T12:38:30-05:00"
+  }
+ }
+}

@@ -8,6 +8,9 @@
 // in f32 in that order — no atomic, no other invocation's words: the same state gives the same bits (§1.3.4). The summary
 // feeds observers only; nothing here writes the state.
 //
+// The turning (m1_contrat.md §2.1, M1-T11b) is Σ (x·p_y − y·p_x), x and y from the block's centre, so its f32 sum loses
+// nothing to a far origin; ledger.rs adds the block's centre × its momentum in f64.
+//
 // Per cell, Σ is its mass (dA = 1); its position the cell's centre (i + ½, j + ½), as the sinks read it; ε_th = E/Σ −
 // ½|u|² − ε_cold as the state holds it (P8 floored it); unbound when ½|u|² + ε_th + φ > 0, φ 0 when the step has no φ.
 // The max-Σ cell is the first of the block's largest Σ in row-major order (the lowest y, then the lowest x); its T is
@@ -89,6 +92,7 @@ const F_NU_DEPOSITED: u32 = 43u;
 const F_UNBOUND: u32 = 44u;
 const F_SINKS: u32 = 45u;
 const F_OUTFLOW: u32 = 46u;
+const F_TURNING: u32 = 47u;
 const NUCLEAR_GROUPS: u32 = 7u;
 const SINK_WORDS: u32 = 8u;
 const SINKS_FROM: u32 = 8u;
@@ -136,6 +140,7 @@ fn summary_cells(@builtin(global_invocation_id) gid: vec3<u32>) {
     var mx = 0.0;
     var my = 0.0;
     var p = vec2<f32>(0.0);
+    var turning = 0.0;
     var kinetic = 0.0;
     var thermal = 0.0;
     var cold = 0.0;
@@ -155,6 +160,8 @@ fn summary_cells(@builtin(global_invocation_id) gid: vec3<u32>) {
         mx += at.x * s;
         my += at.y * s;
         p += mom;
+        let arm = vec2<f32>(f32(k % BLOCK), f32(k / BLOCK)) + 0.5 - 0.5 * f32(BLOCK);
+        turning += arm.x * mom.y - arm.y * mom.x;
         for (var i = 0u; i < N_SPECIES; i++) {
             species[i] += s * x[i];
         }
@@ -192,6 +199,7 @@ fn summary_cells(@builtin(global_invocation_id) gid: vec3<u32>) {
     put(base, F_MY, my);
     put(base, F_PX, p.x);
     put(base, F_PY, p.y);
+    put(base, F_TURNING, turning);
     put(base, F_KINETIC, kinetic);
     put(base, F_THERMAL, thermal);
     put(base, F_COLD, cold);

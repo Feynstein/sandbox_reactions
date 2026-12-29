@@ -713,6 +713,7 @@ fn one_block(mass: f32) -> BlockSummary {
         unbound: 0.0,
         sinks: 0,
         outflow: 0.0,
+        turning: 0.0,
     };
     BlockSummary { origin: [0, 0], size: [8, 8], columns: 2, blocks: vec![block(mass), block(0.0), block(0.0), block(0.0)], held: false, sinks: Vec::new() }
 }
