@@ -1,0 +1,516 @@
+diff --git a/tools/pb/verify.py b/tools/pb/verify.py
+index b0b52083..b0fb0b75 100755
+--- a/tools/pb/verify.py
++++ b/tools/pb/verify.py
+@@ -20,6 +20,7 @@
+   <any run call above> --eta               what it would run and read, and ~how long on this box from the records -
+                                            nothing started; while a run lasts, <logs_dir>/<TASK>.progress holds its line
+   a run on a pipe (not --json) prints `progress:` lines on stderr - each scope, each campaign, a heartbeat after 30 s
++      each starts with the whole run's figure, `~<elapsed / (elapsed + ETA)> % · <units done>/<total>` (a sweep: scopes)
+   carry --from <passes.json> --task <ID>   after an edit to the harness alone (this runner, the manifest's `harness` scripts): the
+                                            passes and red arms that file's hashes stood for, kept on today's - nothing run; a
+                                            scope with any other file or its entry moved is not carried, the file named
+@@ -194,6 +195,7 @@ HEARTBEAT_S = 30                                         # a piped run's `progre
+ PIPE = None                                              # this call's plain progress lines (`Pipe`), set by `main`; None: none
+ PIPE_CLOCK = time.monotonic                              # the selftest's seams: the clock the heartbeat reads,
+ PIPE_POLL_S = 1.0                                        # and the seconds between its looks
++BEFORE = None                                            # while a run's plant check arms: (units its scopes ended, its start)
+ WIN32_LOAD_WINDOW_S = 0.25                               # the GetSystemTimes window, never inside `seconds`
+ DEFAULT_LOAD_K = 0.15                                    # seconds / (1 + k x load / cpus): the fleet's median, M0-T64d
+ TR_LOOPS = 3                                             # the TR line reads the median of a box's last 3 counted loops
+@@ -1561,6 +1563,17 @@ def duration_text(s):
+     return f"{m} min" if m < 60 else f"{m // 60} h {m % 60:02d} min"
+ 
+ 
++def run_figure(elapsed, eta, done, total, more=False):
++    """The whole run's figure (M1-T17), at one place on every progress line: `~<share> % · <done>/<total>` - the share
++    elapsed / (elapsed + ETA), both as the line that carries it prints them, whole, never held up when the ETA grows;
++    at most 99 while a unit runs or is left, or `more` may follow. `total` None: nothing counted yet, `~0 % · 0/?`."""
++    if total is None:
++        return "~0 % · 0/?"
++    span = elapsed + eta
++    share = int((100 * elapsed / span if span > 0 else 100 if done >= total else 0) + 0.5)
++    return f"~{min(share, 99) if more or done < total else share} % · {done}/{total}"
++
++
+ class Pipe:
+     """A call whose output is not a terminal - an agent's call, `tee`, a log - is never silent (m1_contrat.md §14.3,
+     item 4, the lead's R2 at M1-TJ2, reversing DEC-10's pipe reading): whole plain lines on stderr, never a carriage
+@@ -1569,7 +1582,9 @@ class Pipe:
+     printed for `HEARTBEAT_S` seconds, <what> the newest `Live` open (`doing`), else the call. `main` opens one per call
+     (`pipe_for`) and stops it before the counts line, so the counts line and the verdict stay last and no line is
+     written after them: `stop` turns it off under its lock, then joins the heartbeat's thread. `--json` and
+-    `--no-progress` open none; on a terminal the live line stands alone, unchanged. Display only, never the record."""
++    `--no-progress` open none; on a terminal the live line stands alone. Display only, never the record.
++    M1-T17: each of these lines starts with the whole run's figure (`run_figure`), its writer's to put there; with no
++    `Live` open the heartbeat reads the count the last one left (`counted`), `~0 % · 0/?` before any."""
+ 
+     def __init__(self, stream, what, clock=None, every=None):
+         self.stream, self.what = stream, what
+@@ -1577,6 +1592,7 @@ class Pipe:
+         self.every = HEARTBEAT_S if every is None else every
+         self.t0 = self.last = self.clock()
+         self.lives, self.lock, self.halt, self.thread, self.on = [], threading.Lock(), threading.Event(), None, True
++        self.counted = None                                    # (done, total) as the last Live left them
+ 
+     def say(self, text):
+         """One whole line, `progress: ` first; False once stopped - nothing is written after `stop`."""
+@@ -1589,8 +1605,9 @@ class Pipe:
+             self.last = self.clock()
+             return True
+ 
+-    def elapsed(self):
+-        return duration_text(self.clock() - self.t0)
++    def gone(self):
++        """seconds since the call began - the `elapsed` its lines print"""
++        return self.clock() - self.t0
+ 
+     def enter(self, live):
+         with self.lock:
+@@ -1600,19 +1617,23 @@ class Pipe:
+         with self.lock:
+             if live in self.lives:
+                 self.lives.remove(live)
++                self.counted = live.counts()
+ 
+     def beat(self):
+         """One look: the heartbeat line when nothing was printed for `every` seconds -> True if it printed."""
+         with self.lock:
+             if not self.on or self.clock() - self.last < self.every:
+                 return False
+-            live = self.lives[-1] if self.lives else None
++            live, counted = self.lives[-1] if self.lives else None, self.counted
++        gone = self.gone()
+         if live is None:
+-            what, eta = self.what, f"~{duration_text(self.clock() - self.t0)} — thin basis: as long again as the time so far (no unit is open yet)"
++            what, eta = self.what, f"~{duration_text(gone)} — thin basis: as long again as the time so far (no unit is open yet)"
++            figure = run_figure(gone, gone, *(counted or (0, None)))
+         else:
+             with live.lock:
+-                what, eta = live.doing(), live.eta_phrase()
+-        return self.say(f"still running {what} · elapsed {self.elapsed()} · ETA {eta}")
++                secs, eta = live.eta_figure()
++                what, figure = live.doing(), live.figure(gone, secs)
++        return self.say(f"{figure} · still running {what} · elapsed {duration_text(gone)} · ETA {eta}")
+ 
+     def start(self):
+         def look():
+@@ -1639,8 +1660,8 @@ def pipe_for(what, as_json):
+ 
+ class Live:
+     """The running test on ONE line of a terminal's stderr, overwritten in place (`\\r`, never a newline): the
+-    units done of the total, the one running (+ how many more), the time spent and an ETA - the units left, each
+-    at its last recorded seconds on this box (a unit with none: the mean of those done so far), over the workers
++    whole run's figure first (M1-T17, `run_figure`: how far, the units done of the total), the one running (+ how
++    many more), the time spent and an ETA - the units left, each at its last recorded seconds on this box (a unit with none: the mean of those done so far), over the workers
+     in use. Cleared when the run ends, so only the run's last lines stay on the screen. Display only; Live itself
+     never writes to a stream that is not a terminal (`tee`, a log, a pipe) - no carriage return there; `--no-progress`
+     writes nothing anywhere. `clock` and `stream` are the selftest's seams.
+@@ -1662,6 +1683,8 @@ class Live:
+         self.pipe = PIPE if show and PROGRESS and total else None
+         self.total, self.est, self.jobs, self.clock, self.width = total, est, max(1, jobs), clock, width
+         self.t0, self.running, self.done_s, self.shown, self.lock = clock(), {}, {}, 0, threading.Lock()
++        self.before = BEFORE if show else None                 # M1-T17: a plant check's campaign counts on from its run
++        self.since = self.before[1] if self.before else self.t0
+         self.stop, self.head, self.basis = threading.Event(), head, basis
+         self.ticker = None
+ 
+@@ -1692,40 +1715,59 @@ class Live:
+                    for label, x in zip(labels, left))        # past its figure: as long again as the time so far
+         return work / min(self.jobs, len(left))
+ 
++    def counts(self):
++        """(done, total) of the whole run: this Live's units, after those the run ended before it (M1-T17)."""
++        base = self.before[0] if self.before else 0
++        return base + len(self.done_s), base + self.total
++
++    def figure(self, elapsed, eta):
++        """`run_figure` for a line that prints this `elapsed` and this `eta` (seconds); a run's plant check may arm
++        another scope after this one, so there it never reads 100."""
++        return run_figure(elapsed, eta, *self.counts(), more=bool(self.running) or self.before is not None)
++
+     def eta_phrase(self):
+-        """`~<duration> — basis: ...` (item 5): the recorded seconds, else the mean of the units done, else the time so
++        """the text alone of `eta_figure`"""
++        return self.eta_figure()[1]
++
++    def eta_figure(self):
++        """(seconds, `~<duration> — basis: ...`) (item 5): the recorded seconds, else the mean of the units done, else the time so
+         far over the units left - a number each time, its basis named. A unit running past its figure reads as long
+         again as the time so far (M1-D48); nothing left reads `basis: nothing to run on <box>`, the one `~0.00 s`."""
+         eta = self.eta()
+         left = [label for label in self.est if label not in self.done_s]
+         if not left:
+-            return f"~{duration_text(0.0)} — basis: nothing to run on {this_box()}"
++            return 0.0, f"~{duration_text(0.0)} — basis: nothing to run on {this_box()}"
+         if eta is None:
+-            spent = self.clock() - self.t0
+-            return (f"~{duration_text(spent * len(left) / min(self.jobs, max(1, len(left))))} — thin basis: the time so far "
+-                    f"x the {len(left)} unit(s) left (nothing has ended, none has a record)")
++            eta = (self.clock() - self.t0) * len(left) / min(self.jobs, max(1, len(left)))
++            return eta, (f"~{duration_text(eta)} — thin basis: the time so far x the {len(left)} unit(s) left (nothing has "
++                         f"ended, none has a record)")
+         over = self.over()
+         if over:
+-            return (f"~{duration_text(eta)} — thin basis: as long again as the time so far for the {len(over)} unit(s) "
+-                    f"running past their estimate")
+-        if any(self.est.get(label) is None for label in left):
+-            return (f"~{duration_text(eta)} — thin basis: the mean of the {len(self.done_s)} unit(s) done for "
+-                    f"{sum(self.est.get(label) is None for label in left)} with no record")
+-        return f"~{duration_text(eta)} — " + (self.basis or f"basis: each unit's last recorded seconds on {this_box()}")
+-
+-    def text(self):
+-        names = sorted(self.running, key=self.running.get)
+-        what = (names[0] + (f" +{len(names) - 1}" if len(names) > 1 else "")) if names else "..."
+-        return (f"{self.head}[{len(self.done_s)}/{self.total}] {what} · {duration_text(self.clock() - self.t0)} · "
+-                f"ETA {self.eta_phrase()}")
++            why = f"thin basis: as long again as the time so far for the {len(over)} unit(s) running past their estimate"
++        elif any(self.est.get(label) is None for label in left):
++            why = (f"thin basis: the mean of the {len(self.done_s)} unit(s) done for "
++                   f"{sum(self.est.get(label) is None for label in left)} with no record")
++        else:
++            why = self.basis or f"basis: each unit's last recorded seconds on {this_box()}"
++        return eta, f"~{duration_text(eta)} — {why}"
+ 
+     def doing(self):
+-        """What the heartbeat names (M1-T80): the head and the unit running longest (+ how many more), else the head
+-        and `[done/total]`."""
++        """What the line and the heartbeat name (M1-T80): the head and the unit running longest (+ how many more),
++        else the head and `...`."""
+         names = sorted(self.running, key=self.running.get)
+-        what = (names[0] + (f" +{len(names) - 1}" if len(names) > 1 else "")) if names else f"[{len(self.done_s)}/{self.total}]"
++        what = (names[0] + (f" +{len(names) - 1}" if len(names) > 1 else "")) if names else "..."
+         return f"{self.head}{what}"
+ 
++    def line(self, what, gone):
++        """A pipe's line (M1-T17): `<figure> · <what> · elapsed <gone> · ETA <phrase>`, `gone` the call's."""
++        secs, phrase = self.eta_figure()
++        return f"{self.figure(gone, secs)} · {what} · elapsed {duration_text(gone)} · ETA {phrase}"
++
++    def text(self):
++        gone = self.clock() - self.since
++        secs, phrase = self.eta_figure()
++        return f"{self.figure(gone, secs)} · {self.doing()} · {duration_text(gone)} · ETA {phrase}"
++
+     def draw(self, clear=False):
+         if not self.on:
+             return
+@@ -1782,6 +1824,8 @@ class Live:
+             self.ticker.join(2)
+         if self.pipe:
+             self.pipe.leave(self)
++        if self.before:
++            self.before[0] += len(self.done_s)                  # the run's next campaign counts on from here
+         with self.lock:
+             self.draw(clear=True)
+             if self.path is not None:
+@@ -4160,7 +4204,7 @@ def redarm_gate(man, name, root, box):
+ 
+ def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracked_fn=None, tool=None,
+            clean="auto", given=None, claim=False, all_plants=False, tier="smoke", show=True, only=None, force=(), skip=(),
+-           settle=(), slots=None):
++           settle=(), slots=None, say=None):
+     """The red-arm campaign of one scope: a fresh scratch copy per arm - the clean copy must go GO (a red
+     with no plant proves nothing), each declared plant, planted in its own copy, must go NO-GO; a timeout
+     or a command that did not start is an error, never a red. The arms run side by side, up to `jobs`
+@@ -4210,7 +4254,9 @@ def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracke
+     with nothing to arm writes that word alone (`"settled": true`, no clean, no arm). Each record keeps its landing's
+     `landing` {plants, workers, seconds} - `--eta`'s basis for the next landing.
+     M1-D16: `slots` - the sweep's (`Slots`): each arm starts once it holds its share of them (`arm_slots`), whatever other
+-    campaign runs beside this one; none, the arms are bounded by `arm_workers` alone."""
++    campaign runs beside this one; none, the arms are bounded by `arm_workers` alone.
++    M1-T17: `say` - the sweep's: it takes the campaign's `progress:` text and prints it under the sweep's own figure;
++    none, the line is printed here under the campaign's."""
+     box, root = box or this_box(), Path(root)
+     logs = Path(logs) if logs else logs_of(man, root)
+     s, keep = redarm_gate(man, name, root, box), tuple(man.get("scratch_keep") or ())
+@@ -4574,8 +4620,14 @@ def redarm(man, name, root, task, jobs, box=None, logs=None, record=True, tracke
+               + (f"{len(cut)} stopped (ended at {stop}) · " if cut else "")
+               + f"scope {name} · {duration_text(secs)} · {workers} arm(s) at a time · box {box} · log {rel(log, root)}")
+     if PROGRESS and PIPE is not None:                      # the campaign's line on a pipe (item 4, M1-T80)
+-        PIPE.say(f"campaign {name} {sum(v in ('RED', 'GREEN', 'ERROR') for v in arms.values())}/{len(plants)} plants · "
+-                 f"RED {red} · GREEN {green} · ERROR {errors} · {duration_text(secs)}")
++        said = (f"campaign {name} {sum(v in ('RED', 'GREEN', 'ERROR') for v in arms.values())}/{len(plants)} plants · "
++                f"RED {red} · GREEN {green} · ERROR {errors} · {duration_text(secs)}")
++        if say is not None:
++            say(said)
++        else:
++            with live.lock:
++                said = live.line(said, PIPE.gone())
++            PIPE.say(said)
+     return result(counts, failures=fails, lines=lines,
+                   nogo=None if not fails and proven else ("zero plants red" if not fails else None),
+                   red=red, green=green, errors=errors, clean=clean, workers=workers, vouched=vouch,
+@@ -4646,26 +4698,36 @@ def moved_sweep(man, root, task, jobs, box=None, logs=None, tool=None):
+     est = {i: c["secs"] for i, c in price.items()}            # each campaign at its last seconds on this box (else its basis chain)
+     beside, alone = sweep_order(man, est, jobs)
+     slots, done = Slots(jobs), {}
++    by = {p["name"]: p for p in plan}
++    will = {i: len(set(price[i]["arms"]) | (set(by[i]["owed"]) - by[i]["unlanded"])) for i in moved}   # plants to arm
++    caught = dict.fromkeys(moved, 0)                          # M1-T17: the planted bugs read RED, per scope
+     live = Live(len(est), est, max(1, min(len(beside), int(jobs))), path=logs / f"{task}.progress",
+                 head="redarm --moved: ").begin()              # one line, the sweep's
+ 
+     def campaign(p, shared=None):
+         """One scope's campaign -> (its lines, its failures, its counts)."""
+-        name = p["name"]
++        name, said, r = p["name"], [], None
+         live.start(name)
+         try:
+             r = redarm(man, name, root, task, jobs, box=box, logs=logs, tool=tool, tier="complete", show=False,
+-                       force=set(p["owed"]) - p["unlanded"], settle=p["unlanded"], slots=shared)
++                       force=set(p["owed"]) - p["unlanded"], settle=p["unlanded"], slots=shared, say=said.append)
+         except Refused as exc:
++            will[name] = 0
+             return [f"{name} · refused ({exc})"], [f"redarm {name}: {exc}"], {}
+         finally:
+             live.end(name)
++            if r is not None and "rearmed" in r["data"]:      # what it did arm, over what the price expected
++                will[name], caught[name] = len(r["data"]["rearmed"]), r["data"]["red"]
++            if said and live.pipe:                            # its scope counted: the line under the sweep's figure
++                with live.lock:
++                    text = live.line(f"{said[0]} · {sum(caught.values())}/{sum(will.values())} bugs caught",
++                                     live.pipe.gone())
++                live.pipe.say(text)
+         owed = [f"{name} · arm owed by {t}: {(r['data'].get('arms') or {}).get(i, 'not armed')}"
+                 for i, t in sorted(p["owed"].items())]        # §14.5 (3): one line per owed plant
+         return (r["lines"] + [r["counts"]] + owed,
+                 [f"redarm {name}: {x}" for x in (r["failures"] or ([r["nogo"]] if r["nogo"] else []))], r["data"])
+ 
+-    by = {p["name"]: p for p in plan}
+     try:
+         if beside:
+             with ThreadPoolExecutor(max_workers=max(1, int(jobs))) as pool:
+@@ -5703,9 +5765,9 @@ def run_scopes(man, names, root, task, jobs, case=None, mode="scope", box=None,
+                 return
+             scopes_done.append(sr.name)                   # the scope's last unit: its line on a pipe (item 4, M1-T80)
+             said = (f"scope {sr.name} {'NO-GO' if sr.red() else 'GO'} {duration_text(sr.ended - sr.started)} wall · "
+-                    f"{len(scopes_done)}/{len(units_left)} scopes · elapsed {live.pipe.elapsed()} · ETA ")
++                    f"{len(scopes_done)}/{len(units_left)} scopes")
+         with live.lock:
+-            said += live.eta_phrase()
++            said = live.line(said, live.pipe.gone())
+         live.pipe.say(said)
+ 
+     try:
+@@ -5760,8 +5822,13 @@ def run_scopes(man, names, root, task, jobs, case=None, mode="scope", box=None,
+                      for sr in unrun]
+     if hook:
+         th = time.monotonic()
+-        hook_lines, hook_fails = hook({**{sr.name: None for sr in ran + still if sr.red() or sr.known},  # red: no campaign
+-                                       **{sr.name: (task, rec["ts"], sr.fp) for sr in whole if sr.fp and not sr.red()}})
++        global BEFORE
++        outer, BEFORE = BEFORE, [len(live.done_s), live.since]    # its campaigns count on from these units (M1-T17)
++        try:
++            hook_lines, hook_fails = hook({**{sr.name: None for sr in ran + still if sr.red() or sr.known},  # red: none
++                                           **{sr.name: (task, rec["ts"], sr.fp) for sr in whole if sr.fp and not sr.red()}})
++        finally:
++            BEFORE = outer
+         lines += hook_lines
+         failures += hook_fails
+         rec.update(loop_bill(elapsed, rec.get("loop_seconds") or 0.0, time.monotonic() - th))
+@@ -5948,7 +6015,7 @@ def campaign_eta(man, name, root, jobs, box, logs, clean, given=False, all_plant
+     basis) and named in the line; the claim's plant check prices its landing itself (`eta_plants`), so it leaves this off."""
+     s, logs = man["scopes"][name], Path(logs)
+     plants = [a for a in s.get("plants") or [] if isinstance(a, dict)]
+-    out = {"run": 0, "read": 0, "secs": 0.0, "ests": [], "nogo": None, "workers": 0}
++    out = {"run": 0, "read": 0, "secs": 0.0, "ests": [], "nogo": None, "workers": 0, "arms": []}
+     if not plants:
+         return dict(out, line=f"{name} · no plant", nogo=f"`{name}` declares no plant - an unarmed scope (§8)")
+     n_land = sum(1 for a in plants if fn_plant(a) and a.get("id") not in set(skip)) if landing else 0
+@@ -5966,7 +6033,7 @@ def campaign_eta(man, name, root, jobs, box, logs, clean, given=False, all_plant
+         armed = [a for a in plants if a["id"] in set(arm_)]
+     else:
+         owe, armed = [], [a for a in plants if a["id"] not in vouch]
+-    out["read"] = len(vouch)
++    out["read"], out["arms"] = len(vouch), [a["id"] for a in armed]
+     if not armed:
+         return dict(out, line=f"{name} · {lnote}0 arm(s) to run · {len(vouch)} plant(s) read and not run (each vouched by its red)"
+                     + (f" · {len(owe)} arm(s) owed to the phase-closing V" if owe else ""))
+@@ -7505,7 +7572,7 @@ def selftest(progress=None):
+     reason. Never touches the real logs, the real anchor or the tree it sits in. One line over its sections on a
+     terminal, and in `progress` (`selftest --task <ID>`: `<logs_dir>/<ID>.progress`) - never when the runner runs it,
+     whose own file names it (M1-T68)."""
+-    global PROGRESS, SCRATCH_ROOT
++    global PROGRESS, SCRATCH_ROOT, BEFORE
+     checks, failed, plants = [], [], [0, 0]           # plants: [planted, red]
+     sections, at = selftest_sections(), [-1]
+     sx_units, sx_named = selftest_plan()
+@@ -12906,8 +12973,9 @@ def selftest(progress=None):
+                 lx.finish()
+             wrote = tty_s.getvalue()
+             check("live line, a terminal: one line overwritten in place - carriage returns, never a newline, the case "
+-                  "running, done of total, an ETA", "\n" not in wrote and wrote.count("\r") >= 6 and "[0/3] x" in first
+-                  and "ETA ~7.00 s" in first and "[1/3] y" in second and "ETA ~5.00 s" in second, repr(wrote[-160:]) + repr(first) + repr(second))
++                  "running, done of total, an ETA", "\n" not in wrote and wrote.count("\r") >= 6
++                  and first.startswith("~30 % · 0/3 · x · 3.00 s · ETA ~7.00 s")
++                  and second.startswith("~44 % · 1/3 · y · 4.00 s · ETA ~5.00 s"), repr(wrote[-160:]) + repr(first) + repr(second))
+             check("live line, a terminal: cleared at the end - the last write blanks the line and returns to column 0",
+                   wrote.endswith("\r") and wrote.split("\r")[-2].strip() == "" and not wrote.rstrip(" \r").endswith("]"),
+                   repr(wrote[-80:]))
+@@ -13030,11 +13098,13 @@ def selftest(progress=None):
+             def live_run(task, *flags):
+                 out, err, real_err = io.StringIO(), Tty(), sys.stderr
+                 sys.stderr = err
++                cols, os.environ["COLUMNS"] = os.environ.get("COLUMNS"), "160"   # wide: the figure and the basis whole
+                 try:
+                     with contextlib.redirect_stdout(out):
+                         rc = main(["--manifest", str(lmf), "--root", str(tmp), "live_a", "--task", task, "--force"] + list(flags))
+                 finally:
+                     sys.stderr = real_err
++                    os.environ.pop("COLUMNS") if cols is None else os.environ.update(COLUMNS=cols)
+                 return rc, out.getvalue(), err.getvalue()
+ 
+             PROGRESS = True
+@@ -13104,13 +13174,53 @@ def selftest(progress=None):
+             check("the heartbeat: none before 30 s of silence, one at 31 s naming the call; a line printed resets it; then it "
+                   "names the Live open, its unit and its ETA - whole lines, no carriage return",
+                   not b29 and b31 and not b60 and b62 and "\r" not in text_
+-                  and text_.splitlines()[0].startswith("progress: still running claim · elapsed 31 s · ETA ~31 s — thin basis: ")
++                  and text_.splitlines()[0].startswith("progress: ~0 % · 0/? · still running claim · elapsed 31 s · ETA ~31 s — "
++                                                       "thin basis: ")
+                   and "ETA ?" not in text_
+-                  and text_.splitlines()[2].startswith("progress: still running u1 · elapsed 1 min · ETA ~7.00 s — basis: "), text_)
++                  and text_.splitlines()[2].startswith("progress: ~90 % · 0/2 · still running u1 · elapsed 1 min · ETA ~7.00 s — "
++                                                       "basis: "), text_)
+             check("the heartbeat stops with the run: after `stop` no line is written - no heartbeat, no scope's line",
+                   not b200 and not s200 and "after the verdict" not in text_ and pp.lives == [] and len(text_.splitlines()) == 3,
+                   text_)
+ 
++            def figured(est, steps, **k):
++                """a Live over `est` on this case's clock, `steps` [(seconds, "start" | "end", label)] -> it"""
++                ticks[0] = 0.0
++                lv_ = Live(len(est), est, 1, stream=io.StringIO(), clock=fake_clock, path=tmp / "figured.progress", **k)
++                for at_, what_, label_ in steps:
++                    ticks[0] = at_
++                    getattr(lv_, what_)(label_)
++                return lv_
++
++            uneven = figured({"big": 30.0, "s1": 5.0, "s2": 5.0}, [(0.0, "start", "big"), (30.0, "end", "big"),
++                                                                   (30.0, "start", "s1")])
++            check("the whole run's figure (M1-T17): one long unit done, two short left - a third of the units, three quarters "
++                  "of the time, the percentage read from the time", uneven.text().startswith(
++                      "~75 % · 1/3 · s1 · 30 s · ETA ~10 s"), uneven.text())
++            late = figured({"a": 1.0, "long": 600.0}, [(0.0, "start", "a"), (4800.0, "end", "a"), (4800.0, "start", "long")])
++            ticks[0] = 7200.0
++            check("a unit left past its estimate: the figure is elapsed / (elapsed + ETA), 40 min left after 2 h reads 75 %, "
++                  "never 99 by rounding", late.text().startswith("~75 % · 1/2 · long · 2 h 00 min · ETA ~40 min"),
++                  late.text())
++            near = figured({"u": 10000.0}, [(0.0, "start", "u")])
++            ticks[0] = 9999.0
++            running_ = near.text()
++            near.end("u")
++            check("99 % at most while a unit runs, 100 once every unit ended", running_.startswith("~99 % · 0/1 · u · ")
++                  and near.text().startswith("~100 % · 1/1 · ... · "), (running_, near.text()))
++            outer_b, BEFORE = BEFORE, [3, -10.0]
++            try:
++                camp_ = figured({"clean": 2.0, "plant": 2.0}, [(0.0, "start", "clean"), (2.0, "end", "clean"),
++                                                                (2.0, "start", "plant"), (4.0, "end", "plant")])
++                said_ = camp_.text()
++                camp_.finish()
++                after_ = BEFORE[0]
++            finally:
++                BEFORE = outer_b
++            check("a run's plant check: its campaign counts on from the units already ended, elapsed since the run began, "
++                  "never 100 while another may follow; the next one counts on from it",
++                  said_.startswith("~99 % · 5/5 · ... · 14 s · ETA ~0.00 s") and after_ == 5, (said_, after_))
++
+             class LongPipe(Pipe):                               # the plant: a stop that ends the thread, the pipe left on
+                 def stop(self):
+                     self.halt.set()
+@@ -13149,10 +13259,11 @@ def selftest(progress=None):
+             def piped_ok(rc_, out, err):
+                 pl = err.splitlines()
+                 return (rc_ == 0 and "\r" not in err + out and bool(pl) and all(x.startswith("progress: ") for x in pl)
+-                        and any(re.match(r"progress: scope pipe_a GO \S+ s wall · [12]/2 scopes · elapsed .+ · ETA [~?]", x)
+-                                for x in pl)
+-                        and any(x.startswith("progress: scope pipe_b GO ") for x in pl) and any(" · 2/2 scopes · " in x for x in pl)
+-                        and any(re.match(r"progress: still running .+ · elapsed .+ · ETA [~?]", x) for x in pl)
++                        and all(re.match(r"progress: ~\d+ % · \d+/(\d+|\?) · ", x) for x in pl)
++                        and any(re.match(r"progress: ~\d+ % · [12]/2 · scope pipe_a GO \S+ s wall · [12]/2 scopes · elapsed .+ · "
++                                         r"ETA ~", x) for x in pl)
++                        and any(" · scope pipe_b GO " in x for x in pl) and any(" · 2/2 scopes · " in x for x in pl)
++                        and any(re.match(r"progress: ~\d+ % · \d+/(\d+|\?) · still running .+ · elapsed .+ · ETA ~", x) for x in pl)
+                         and out.splitlines()[-1] == "=== GO ===" and out.splitlines()[-2].startswith("verify: "))
+ 
+             outer_pipe, beats_before = PIPE, set(threading.enumerate())
+@@ -13294,11 +13405,12 @@ def selftest(progress=None):
+             PROGRESS = False
+             camp = [json.loads(x) for x in erecs.read_text(encoding="utf-8").splitlines()][-1]
+             check("the red arm on a terminal: one campaign line (`redarm ea: [done/2] ...`), the arms' own lines off",
+-                  rcc == 0 and "\rredarm ea: [0/2]" in tty_e.getvalue()
+-                  and re.search(r"\r\[\d+/\d+\] ea", tty_e.getvalue()) is None and "\n" not in tty_e.getvalue(),
++                  rcc == 0 and re.search(r"\r~\d+ % · 0/2 · redarm ea: ", tty_e.getvalue()) is not None
++                  and re.search(r"\r~\d+ % · \d+/\d+ · ea[\[ ]", tty_e.getvalue()) is None and "\n" not in tty_e.getvalue(),
+                   repr(tty_e.getvalue()[-200:]))
+             check("the red arm's progress file: the campaign's line alone, gone when the campaign ends",
+-                  bool(RecLive.said) and all(x.startswith("redarm ea: [") for x in RecLive.said) and not prog("E5").exists(),
++                  bool(RecLive.said) and all(re.match(r"~\d+ % · \d+/2 · redarm ea: ", x) for x in RecLive.said)
++                  and not prog("E5").exists(),
+                   RecLive.said[:4])
+             RecLive.said = []
+             PROGRESS = True
+@@ -13307,8 +13419,8 @@ def selftest(progress=None):
+                                                                                  "--task", "E5p", err=tty_p)))
+             PROGRESS = False
+             plant_("`arm_lines_on`: each arm's run draws its own line - red, a line and a file write that is not the campaign's",
+-                   re.search(r"\r\[\d+/\d+\] ea", tty_p.getvalue()) is not None
+-                   or any(not x.startswith("redarm ea:") for x in RecLive.said), RecLive.said[:4])
++                   re.search(r"\r~\d+ % · \d+/\d+ · ea[\[ ]", tty_p.getvalue()) is not None
++                   or any(" · redarm ea: " not in x for x in RecLive.said), RecLive.said[:4])
+             rc, res, still = quiet("--redarm", "ea", "--with-clean", "--task", "E6")
+             camp = [json.loads(x) for x in erecs.read_text(encoding="utf-8").splitlines()][-1]
+             whole = next(r_["scopes"]["ea"]["seconds"] for r_ in reversed(                  # the scope's last whole run here
+@@ -13400,8 +13512,22 @@ def selftest(progress=None):
+                   (res["data"], resm["data"], resm["lines"]))
+             RecLive.said = []
+             (eroot / "data.txt").write_text("ok\n\n", encoding="utf-8")       # its plant's proof moves: the sweep re-arms it
+-            swap_("Live", RecLive, lambda: ecli("--redarm", "--moved", "--task", "E7"))
++            sweep_e = io.StringIO()
++            real_err, sys.stderr = sys.stderr, sweep_e
++            PROGRESS = True
++            try:
++                with contextlib.redirect_stdout(io.StringIO()):
++                    swap_("Live", RecLive, lambda: main(["--manifest", str(emf), "--root", str(eroot), "-j", "2",
++                                                         "--redarm", "--moved", "--task", "E7"]))
++            finally:
++                sys.stderr, PROGRESS = real_err, False
+             (eroot / "data.txt").write_text("ok\n", encoding="utf-8")
++            swept_ = [x for x in sweep_e.getvalue().splitlines() if " · campaign " in x]
++            last_ = re.match(r"progress: ~\d+ % · (\d+)/(\d+) · campaign \S+ \d+/\d+ plants · RED \d+ · GREEN \d+ · ERROR \d+ · "
++                             r".+ · (\d+)/(\d+) bugs caught · elapsed .+ · ETA ~", swept_[-1]) if swept_ else None
++            check("the sweep's campaign line: the figure counts the scopes swept of those to sweep, the campaign keeps its own "
++                  "plants, the bugs caught so far of those it arms - the last one full",
++                  last_ is not None and last_[1] == last_[2] == str(len(swept_)) and last_[3] == last_[4] != "0", swept_)
+             PROGRESS = True                                     # item 4 (M1-T80): a campaign on a pipe ends in its line
+             cp_err, cp_out, real_err = io.StringIO(), io.StringIO(), sys.stderr
+             sys.stderr = cp_err
+@@ -13414,11 +13540,12 @@ def selftest(progress=None):
+                 PROGRESS = False
+             check("a red-arm campaign on a pipe: one `progress: campaign` line as it ends - the plants armed of its total, RED, "
+                   "GREEN, ERROR, its duration - the counts line and the verdict after it, on stdout",
+-                  rc_cp == 0 and re.search(r"^progress: campaign ea 1/1 plants · RED 1 · GREEN 0 · ERROR 0 · \S+ s$",
++                  rc_cp == 0 and re.search(r"^progress: ~100 % · 2/2 · campaign ea 1/1 plants · RED 1 · GREEN 0 · ERROR 0 · "
++                                           r"\S+ s · elapsed .+ · ETA ~",
+                                            cp_err.getvalue(), re.M) is not None and "\r" not in cp_err.getvalue()
+                   and cp_out.getvalue().splitlines()[-1] == "=== GO ===", repr(cp_err.getvalue()[-300:]))
+             check("the sweep: one line over its campaigns, no campaign's own", bool(RecLive.said)
+-                  and all(x.startswith("redarm --moved: [") for x in RecLive.said) and not prog("E7").exists(),
++                  and all(re.match(r"~\d+ % · \d+/\d+ · redarm --moved: ", x) for x in RecLive.said) and not prog("E7").exists(),
+                   RecLive.said[:4])
+             PROGRESS = True
+             pipe_e = io.StringIO()
+@@ -13447,9 +13574,10 @@ def selftest(progress=None):
+             second_f = (eroot / "lf.progress").read_text(encoding="utf-8")
+             lf.finish()
+             check("the progress file holds the terminal's one line, rewritten at each unit's start and end, removed at the end",
+-                  first_f.startswith("h: [0/2] x · 0.00 s · ETA ~0.00 s — thin basis: the time so far x the 2 unit(s) left")
+-                  and second_f == "h: [1/2] ... · 1.00 s · ETA ~1.00 s — thin basis: the mean of the 1 unit(s) done for 1 with "
+-                  "no record\n"
++                  first_f.startswith("~0 % · 0/2 · h: x · 0.00 s · ETA ~0.00 s — thin basis: the time so far x the 2 "
++                                     "unit(s) left")
++                  and second_f == "~50 % · 1/2 · h: ... · 1.00 s · ETA ~1.00 s — thin basis: the mean of the 1 unit(s) "
++                  "done for 1 with no record\n"
+                   and not (eroot / "lf.progress").exists() and not lf.on, (first_f, second_f))
+             here_ = next((i for i, (_l, t_) in enumerate(sections) if t_.startswith("J3 ")), None)
+             check("selftest: one line over its sections, read from its own `# -- ` markers - this one is J3",

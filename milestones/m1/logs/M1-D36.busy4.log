@@ -1,0 +1,36 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+    Finished `release` profile [optimized] target(s) in 0.28s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 5 tests
+test warp::every_run_stops_at_exactly_step_2000 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test warp::max_dump_is_the_references ... ok
+test warp::the_clocks_really_differ ... SR-WARP x0.1 slow-down off: 15004 frames, 0 of them at Max, steps a frame up to 1, sim_time 24.643052
+SR-WARP x0.1 slow-down on: 15004 frames, 0 of them at Max, steps a frame up to 1, sim_time 24.643052
+SR-WARP x1 slow-down off: 1994 frames, 0 of them at Max, steps a frame up to 2, sim_time 24.643052
+SR-WARP x1 slow-down on: 1954 frames, 0 of them at Max, steps a frame up to 4, sim_time 24.643052
+SR-WARP xmax slow-down off: 1758 frames, 1758 of them at Max, steps a frame up to 3, sim_time 24.643052
+SR-WARP xmax slow-down on: 1821 frames, 469 of them at Max, steps a frame up to 3, sim_time 24.643052
+SR-WARP xmax slow-down on left Max at frame 469 of 1821
+ok
+test warp::x0_1_dump_is_the_references ... ok
+test warp::x1_dump_is_the_references ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 628 filtered out; finished in 475.41s
+

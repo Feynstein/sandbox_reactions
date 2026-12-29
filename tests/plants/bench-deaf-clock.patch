@@ -1,0 +1,12 @@
+--- a/crates/sr-engine/src/bench.rs
++++ b/crates/sr-engine/src/bench.rs
+@@ -223,7 +223,8 @@
+             return;
+         }
+         self.fired.push((object, event));
+-        time.on_event(event);
++        // planted: the observers' event never reaches the clock
++        let _ = (time, event);
+     }
+ }
+ 

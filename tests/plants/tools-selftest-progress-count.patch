@@ -1,0 +1,11 @@
+--- a/tools/pb/verify.py
++++ b/tools/pb/verify.py
+@@ -1569,7 +1569,7 @@
+     if total is None:
+         return "~0 % · 0/?"
+     span = elapsed + eta
+-    share = int((100 * elapsed / span if span > 0 else 100 if done >= total else 0) + 0.5)
++    share = int(100 * done / max(1, total) + 0.5)
+     return f"~{min(share, 99) if more or done < total else share} % · {done}/{total}"
+ 
+ 

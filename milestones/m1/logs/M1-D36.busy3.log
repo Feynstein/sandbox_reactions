@@ -1,0 +1,35 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Finished `release` profile [optimized] target(s) in 0.25s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 5 tests
+test warp::every_run_stops_at_exactly_step_2000 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test warp::max_dump_is_the_references ... ok
+test warp::the_clocks_really_differ ... SR-WARP x0.1 slow-down off: 15004 frames, 0 of them at Max, steps a frame up to 1, sim_time 24.643052
+SR-WARP x0.1 slow-down on: 15004 frames, 0 of them at Max, steps a frame up to 1, sim_time 24.643052
+SR-WARP x1 slow-down off: 1993 frames, 0 of them at Max, steps a frame up to 2, sim_time 24.643052
+SR-WARP x1 slow-down on: 1955 frames, 0 of them at Max, steps a frame up to 3, sim_time 24.643052
+SR-WARP xmax slow-down off: 1766 frames, 1766 of them at Max, steps a frame up to 3, sim_time 24.643052
+SR-WARP xmax slow-down on: 1823 frames, 472 of them at Max, steps a frame up to 3, sim_time 24.643052
+SR-WARP xmax slow-down on left Max at frame 472 of 1823
+ok
+test warp::x0_1_dump_is_the_references ... ok
+test warp::x1_dump_is_the_references ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 628 filtered out; finished in 477.75s
+

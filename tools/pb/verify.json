@@ -88,6 +88,11 @@
           "case": "verify"
         },
         {
+          "id": "progress-count",
+          "patch": "tests/plants/tools-selftest-progress-count.patch",
+          "case": "verify"
+        },
+        {
           "id": "carry-moved",
           "patch": "tests/plants/tools-selftest-carry-moved.patch",
           "case": "verify"
@@ -2574,7 +2579,7 @@
       ]
     },
     "warp": {
-      "desc": "G-WARP, warps never touch the physics (contract §5.3, §1.3.4, §1.8.7; M0-T110): crates/sr-engine/tests/gpu/warp.rs on the Sun-like preset (`preset:sun`, the calibrated mass), 2,000 steps at x0.1, x1 and Max, the slow-down on and off — six runs through the bench's frame loop (`bench::execute_steps`: TimeControl's plan, the frame's steps, the offscreen drawing, the report read back; the last frame's plan cut to the steps left, the count the reports'), each dumped after its last step (`dump_state`): (1) every run stops at exactly step 2,000 (the dump's step; the frames planned at least that many — a step P5 carries over a frame's end is planned again), the adversarial case; (2) the clocks really differ — frame counts x0.1 > x1 > Max, x0.1 with frames planning no step, Max planning the most per frame, the slow-down on at Max taking more frames than off (an observers' ignition drops it to x1, §1.8.5); (3-5) the dump of each speed, the slow-down on and off, is the reference's (x1, slow-down off) bit for bit — step, sim_time, every plane's f32 bits, the resume records, sinks, flux, rate, hold. One adapter (the physics adapter, R12): across adapters the contract promises agreement within a tolerance only. NOT PROVEN: a latch's cut frame inside 2,000 steps (none fires; G-LATCH's `latch` grades the cut). A mechanism scope, not ⏱: no speed is graded. [M0-D243] timeout_s 3,600 (900 until M0-D243, 2026-12-08; R21: sized to the slowest card that runs it, never a re-run): the six runs' ≈ 34,000–37,000 frames each wait on a card other processes share, so the scope's time grows with the GPU lives beside it — linux-pc's RTX 5090 alone 93 s; beside four lives (stages and endings, giant and massive) 377 s, GO 5/5; beside seven to eight cut at 579 s, three of six runs done (≥ 87 % of the frames), the card at 97–99 %; laserax-ai-server's RTX 4090 in M0-V16-4090's forced loop cut at 900 s, two runs done (≥ 82 %), ≈ 1,000–1,100 s by its frames. 3,600 s is ≥ 3.3 × that projection, 9.5 × the four lives' 377 s. arms_at_once 1 (the plant's arm alone on its card).",
+      "desc": "G-WARP, warps never touch the physics (contract §5.3, §1.3.4, §1.8.7; M0-T110): crates/sr-engine/tests/gpu/warp.rs on the Sun-like preset (`preset:sun`, the calibrated mass), 2,000 steps at x0.1, x1 and Max, the slow-down on and off — six runs through the bench's frame loop (`bench::execute_steps`: TimeControl's plan, the frame's steps, the offscreen drawing, the report read back; the last frame's plan cut to the steps left, the count the reports'), each dumped after its last step (`dump_state`): (1) every run stops at exactly step 2,000 (the dump's step; the frames planned at least that many — a step P5 carries over a frame's end is planned again), the adversarial case; (2) the clocks really differ, read from facts the card's load cannot move (M1-D36: never Max's frame count or its most steps a frame against another run's — at N_max 1 Max plans as x1 does): more frames at x0.1 than at x1, x0.1 with frames planning no step and none planning two, no frame at Max at x0.1 or x1, every frame at Max with the slow-down off and planning its N_max (bar what the stop at 2,000 cuts), and with the slow-down on the run starting at Max, leaving it and never returning (`FrameRec.at_max`; an observers' ignition drops it to x1, §1.8.5); (3-5) the dump of each speed, the slow-down on and off, is the reference's (x1, slow-down off) bit for bit — step, sim_time, every plane's f32 bits, the resume records, sinks, flux, rate, hold. One adapter (the physics adapter, R12): across adapters the contract promises agreement within a tolerance only. NOT PROVEN: a latch's cut frame inside 2,000 steps (none fires; G-LATCH's `latch` grades the cut). A mechanism scope, not ⏱: no speed is graded. [M0-D243] timeout_s 3,600 (900 until M0-D243, 2026-12-08; R21: sized to the slowest card that runs it, never a re-run): the six runs' ≈ 34,000–37,000 frames each wait on a card other processes share, so the scope's time grows with the GPU lives beside it — linux-pc's RTX 5090 alone 93 s; beside four lives (stages and endings, giant and massive) 377 s, GO 5/5; beside seven to eight cut at 579 s, three of six runs done (≥ 87 % of the frames), the card at 97–99 %; laserax-ai-server's RTX 4090 in M0-V16-4090's forced loop cut at 900 s, two runs done (≥ 82 %), ≈ 1,000–1,100 s by its frames. 3,600 s is ≥ 3.3 × that projection, 9.5 × the four lives' 377 s. arms_at_once 1 (the plant's arm alone on its card).",
       "cmd": "bash tests/gpu.sh warp physics",
       "parse": "regex",
       "regex": "test result: \\w+\\. (?P<passed>\\d+) passed; (?P<failed>\\d+) failed; (?P<skipped>\\d+) ignored",
@@ -2593,12 +2598,17 @@
         "rust-toolchain.toml",
         ".cargo/**",
         "tests/cargo.sh",
-        "tests/plants/dt-from-frame.patch"
+        "tests/plants/dt-from-frame.patch",
+        "tests/plants/bench-deaf-clock.patch"
       ],
       "plants": [
         {
           "id": "dt-from-frame",
           "patch": "tests/plants/dt-from-frame.patch"
+        },
+        {
+          "id": "bench-deaf-clock",
+          "patch": "tests/plants/bench-deaf-clock.patch"
         }
       ]
     },

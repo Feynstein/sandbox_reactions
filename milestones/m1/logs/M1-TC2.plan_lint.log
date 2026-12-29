@@ -1,0 +1,6 @@
+== 2026-12-28T20:59:05-05:00 plan_lint · task M1-TC2 · box laserax-ai :: {python} tools/pb/plan.py lint --plan milestones/m1/m1_implementation_plan.md
+-- plan_lint · exit=0 · 0.22 s
+lint: checks=188 failed=0 warnings=1 · blocks=83 · flow_rows=83 · verify_fences=0 · history=0 · flow=per-task · header=224/600 · pipeline=9/60 · budgets=Rules · plan=739/4000 · ladder=8 rungs
+WARN: M1-TC2: DONE outside the current phase and 7 lines long - stub it (§2.6)
+=== GO ===
+

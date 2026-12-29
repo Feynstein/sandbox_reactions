@@ -1,0 +1,16 @@
+M1-T17 verify start 2026-12-28T20:14:15-05:00 box laserax-ai
+== v1.out
+verify: 13 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 33 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 1.85->2.51
+=== GO ===
+== v2.out
+redarm: 12 plants · 12 red · 0 vouched · 0 green · 0 errors · scope tools_selftest · 1 min · 8 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-T17.tools_selftest.redarm.log
+=== GO ===
+== v3.out
+verify: 94 passed, 0 failed, 0 skipped · 3/3 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 3 min · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 1.85->4.82
+=== GO ===
+== v4
+copies: 13 files · OK 11 · PROPOSED 2 · DRIFT 0 · ADOPTION OWED 0 · ABSENT 0
+=== GO ===
+== v5
+eta: 0 unit(s) to run, 114 read and not run, ~0.00 s — basis: nothing to run on laserax-ai · mode all · jobs 8 · nothing started · base: M1-T17's start 2026-12-28T20:08:03-05:00
+=== GO ===

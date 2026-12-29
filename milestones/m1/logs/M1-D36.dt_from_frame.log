@@ -1,0 +1,54 @@
+   Compiling sr-physics v0.0.0 (/tmp/claude-1000/s/623797302130/scratchpad/redarm/crates/sr-physics)
+   Compiling sr-engine v0.0.0 (/tmp/claude-1000/s/623797302130/scratchpad/redarm/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 26.50s
+     Running tests/gpu/main.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 5 tests
+test warp::every_run_stops_at_exactly_step_2000 ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test warp::max_dump_is_the_references ... 
+thread 'warp::max_dump_is_the_references' (1780863) panicked at crates/sr-engine/tests/gpu/warp.rs:101:13:
+xmax slow-down off differs from x1 slow-down off after 2000 steps: sim_time 1.4087804509297712e1 against 2.108329866958229e1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test warp::the_clocks_really_differ ... SR-WARP x0.1 slow-down off: 2420 frames, 0 of them at Max, steps a frame up to 2, sim_time 2.058730
+SR-WARP x0.1 slow-down on: 2420 frames, 0 of them at Max, steps a frame up to 2, sim_time 2.058730
+SR-WARP x1 slow-down off: 990 frames, 0 of them at Max, steps a frame up to 4, sim_time 14.087805
+SR-WARP x1 slow-down on: 980 frames, 0 of them at Max, steps a frame up to 4, sim_time 14.210428
+SR-WARP xmax slow-down off: 329 frames, 329 of them at Max, steps a frame up to 22, sim_time 21.083299
+SR-WARP xmax slow-down on: 677 frames, 123 of them at Max, steps a frame up to 17, sim_time 17.206431
+
+thread 'warp::the_clocks_really_differ' (1780864) panicked at crates/sr-engine/tests/gpu/warp.rs:141:5:
+x0.1 plans at most one step a frame, the most is 2
+FAILED
+test warp::x0_1_dump_is_the_references ... 
+thread 'warp::x0_1_dump_is_the_references' (1780865) panicked at crates/sr-engine/tests/gpu/warp.rs:101:13:
+x0.1 slow-down off differs from x1 slow-down off after 2000 steps: sim_time 1.4087804509297712e1 against 2.058730254182592e0
+FAILED
+test warp::x1_dump_is_the_references ... 
+thread 'warp::x1_dump_is_the_references' (1780866) panicked at crates/sr-engine/tests/gpu/warp.rs:101:13:
+x1 slow-down on differs from x1 slow-down off after 2000 steps: sim_time 1.4087804509297712e1 against 1.4210427722893655e1
+FAILED
+
+failures:
+
+failures:
+    warp::max_dump_is_the_references
+    warp::the_clocks_really_differ
+    warp::x0_1_dump_is_the_references
+    warp::x1_dump_is_the_references
+
+test result: FAILED. 1 passed; 4 failed; 0 ignored; 0 measured; 628 filtered out; finished in 165.81s
+
+error: test failed, to rerun pass `-p sr-engine --test gpu`
