@@ -1,0 +1,5 @@
+{"version": 1,
+ "world": {"width": 800, "height": 800, "edge": "leave"},
+ "objects": [
+   {"kind": "preset", "preset": "giant", "x": 400.5, "y": 400.5, "spin": 0.01}
+ ]}

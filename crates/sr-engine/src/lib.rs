@@ -6,6 +6,7 @@ pub mod dump;
 pub mod gpu;
 pub mod headless;
 pub mod ledger;
+pub mod lens;
 pub mod render;
 pub mod scene;
 pub mod state;

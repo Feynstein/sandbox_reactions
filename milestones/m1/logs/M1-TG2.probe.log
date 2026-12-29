@@ -1,0 +1,46 @@
+sub 1: max |du| 1.44e-07  p99.9 6.11e-08  entries whose fate differs 0 of 786432  numpy 0.05 s, 3 M evaluations
+sub 2: max |du| 8.88e-09  p99.9 3.76e-09  entries whose fate differs 0 of 786432  numpy 0.08 s, 6 M evaluations
+sub 4: max |du| 5.48e-10  p99.9 2.33e-10  entries whose fate differs 0 of 786432  numpy 0.14 s, 13 M evaluations
+sub 8: max |du| 3.23e-11  p99.9 1.43e-11  entries whose fate differs 0 of 786432  numpy 0.30 s, 25 M evaluations
+deflection b 100.0 0.04122 second order 0.04118
+deflection b 30.0 0.14825 second order 0.14642
+deflection b 10.0 0.5904 second order 0.51781
+face-on rings [(6, 6.932), (10, 10.956), (20, 20.976)]
+drawn over true size: 35109
+## step 12,000, star dropped at (400.5, 400.5), RTX 5090
+step 12000 t 77.44 hole 7739 at 400.5 400.5
+  r  8-12 rms of ln sigma: whole 0.0325 | fine, up 0.0302 down 0.0339
+  r 16-20 rms of ln sigma: whole 0.0119 | fine, up 0.0109 down 0.0124
+  r 24-28 rms of ln sigma: whole 0.0093 | fine, up 0.0076 down 0.0101
+  r 36-40 rms of ln sigma: whole 0.0085 | fine, up 0.0064 down 0.0099
+  r 60-64 rms of ln sigma: whole 0.0060 | fine, up 0.0061 down 0.0057
+step    t       hole_sb  | R16: gas  up    offset dir | R64: gas  up    offset dir | R200: gas up   offset dir | hole from centre
+12000   77.44   7739     | 18.4     0.480 0.001 282° | 178.6    0.494 0.001 321° | 1560.6   0.498 0.000  11° | +0.50 +0.50
+15000   87.58   8122     | 10.3     0.480 0.001 272° | 94.6     0.494 0.000 313° | 725.3    0.498 0.000 313° | +0.50 +0.50
+r0 25.0 [(0.01, 1.0, 25.031, 1.767), (0.02, 1.0, 25.063, 2.497), (0.04, 1.0, 25.126, 3.526), (0.06, 1.0, 25.19, 4.313), (0.1, 1.0, 25.319, 5.552), (0.2, 1.0, 25.668, 7.762)]
+r0 40.0 [(0.01, 1.0, 40.05, 2.827), (0.02, 1.0, 40.1, 3.995), (0.04, 1.0, 40.202, 5.642), (0.06, 1.0, 40.304, 6.901), (0.1, 1.0, 40.51, 8.883), (0.2, 1.0, 41.069, 12.42)]
+r 6 8 torque/closed 1.0079 heat/closed 1.0061
+r 10 12 torque/closed 1.0021 heat/closed 1.0024
+r 15 20 torque/closed 1.0011 heat/closed 1.001
+r 25 30 torque/closed 1.0004 heat/closed 1.0004
+r 50 60 torque/closed 1.0001 heat/closed 1.0001
+solid turn: worst force 7.105427357601002e-15 7.105427357601002e-15
+solid turn: worst force 7.105427357601002e-15 7.105427357601002e-15
+couple across R, pass over 3 pi nu S sqrt(M R), ring r0 25
+ tau 0.02 [(18, 0.931), (20, 0.993), (22, 0.995), (25, 0.983), (28, 0.949), (30, 0.973), (32, 1.114)] | heat, whole ring: 0.9834 | momentum left 1.8e-17 | turning left 2.5e-03 | energy left 3.4e-17
+ tau 0.04 [(18, 0.984), (20, 1.006), (22, 1.001), (25, 0.992), (28, 0.977), (30, 0.986), (32, 0.965)] | heat, whole ring: 0.9913 | momentum left 1.2e-17 | turning left 1.8e-03 | energy left 0.0e+00
+ tau 0.1 [(18, 0.999), (20, 1.005), (22, 1.002), (25, 0.997), (28, 0.992), (30, 0.996), (32, 0.984)] | heat, whole ring: 0.9599 | momentum left 1.8e-17 | turning left 1.2e-03 | energy left 0.0e+00
+alpha 0.1, c 1, even gas, gate 64: couple at R over 3 pi alpha c2 S R^2: [(12, 0.813), (20, 0.942), (30, 0.972), (50, 0.991)] | turning left 1.7e-03
+## step 21,000 of the same run
+step 21000 t 107.5 hole 8538 at 400.5 400.5
+  r  8-12 rms of ln sigma: whole 0.0392 | fine, up 0.0347 down 0.0423
+  r 16-20 rms of ln sigma: whole 0.0242 | fine, up 0.0204 down 0.0271
+  r 24-28 rms of ln sigma: whole 0.0189 | fine, up 0.0174 down 0.0201
+  r 36-40 rms of ln sigma: whole 0.0123 | fine, up 0.0094 down 0.0145
+  r 60-64 rms of ln sigma: whole 0.0080 | fine, up 0.0061 down 0.0094
+step    t       hole_sb  | R16: gas  up    offset dir | R64: gas  up    offset dir | R200: gas up   offset dir | hole from centre
+12000   77.44   7739     | 18.4     0.480 0.001 282° | 178.6    0.494 0.001 321° | 1560.6   0.498 0.000  11° | +0.50 +0.50
+15000   87.58   8122     | 10.3     0.480 0.001 272° | 94.6     0.494 0.000 313° | 725.3    0.498 0.000 313° | +0.50 +0.50
+18000   97.59   8364     | 7.0      0.480 0.001 233° | 62.1     0.494 0.001 276° | 441.4    0.498 0.000 298° | +0.50 +0.50
+21000   107.50  8538     | 5.1      0.480 0.001 259° | 45.2     0.494 0.001 262° | 306.6    0.498 0.000 283° | +0.50 +0.50
+21012   107.54  8538     | 5.1      0.480 0.001 263° | 45.2     0.494 0.001 262° | 306.2    0.498 0.000 283° | +0.50 +0.50

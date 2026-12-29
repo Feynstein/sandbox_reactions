@@ -1,0 +1,11 @@
+--- a/crates/sr-engine/src/lens.rs
++++ b/crates/sr-engine/src/lens.rs
+@@ -43,7 +43,7 @@
+     let across = frame_cells(mass);
+     let cells_per_texel = (across / f64::from(size.width)).max(1.0);
+     let down = across * f64::from(size.height) / f64::from(size.width);
+-    (((across / cells_per_texel).ceil() as u32, (down / cells_per_texel).ceil() as u32), cells_per_texel)
++    ((size.width, size.height), across / f64::from(size.width))
+ }
+ 
+ /// What [`Lens::render`] holds for its bleed, built for a small picture and a picture of these sizes: Glow's passes over

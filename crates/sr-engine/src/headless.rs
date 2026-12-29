@@ -50,12 +50,14 @@ use sr_physics::calibration::{self, Calibration};
 use sr_physics::observe::tracker::{exact, read_exact, read_whole};
 use sr_physics::observe::translate::temp_anchors;
 use sr_physics::reference::hydro::Edge;
+use sr_physics::reference::lens::Table;
 use sr_physics::reference::{Switches as TwinSwitches, Twin, GUARD_EVERY};
 use sr_physics::registry::{Elements, Physics, Reactions};
 
-use crate::dump::{dump_state, load_dump, Dump, Resume};
+use crate::dump::{dump_state, load_dump, Dump, Resume, Sink};
 use crate::gpu::Gpu;
 use crate::ledger::{take_booked, At, BookedReader, Ledger};
+use crate::lens::Lens;
 use crate::render::{Renderer, View, IMAGE_FORMAT};
 use crate::scene::{EdgeMode, Object, Scene, Switches, SPIN_SHARE};
 use crate::state::{Booking, SideFields, State, WorldConfig, CHANNELS};
@@ -788,11 +790,22 @@ fn run_twin(
     }
 }
 
-/// `--frames-every`'s image (§3.3, §6.3): the cell image of `view` drawn offscreen into an RGBA8 texture of the world's size,
-/// copied to a mappable buffer (rows padded to the copy's 256-byte alignment) and written as a PNG.
+/// The side view's size in a headless run's `h_<step>.png` (m1_contrat.md §3.5): 320 × 190 points at 2 pixels a point.
+const SIDE_SIZE: (u32, u32) = (640, 380);
+
+/// `--frames-every`'s images: the cell image of `view` at the world's size (§3.3, §6.3), and, for a state that holds a hole,
+/// the side view of the heaviest one (m1_contrat.md §1.11, §3.5; M1-T19b), whatever the view.
 struct FrameOut {
     renderer: Renderer,
     view: View,
+    cells: Picture,
+    /// The side view's passes and picture, built at the first state that holds a hole.
+    side: Option<(Lens, Picture)>,
+}
+
+/// An RGBA8 picture drawn offscreen, copied to a mappable buffer (rows padded to the copy's 256-byte alignment) and
+/// written as a PNG.
+struct Picture {
     texture: wgpu::Texture,
     staging: wgpu::Buffer,
     width: u32,
@@ -801,9 +814,8 @@ struct FrameOut {
     row: u32,
 }
 
-impl FrameOut {
-    fn new(device: &wgpu::Device, renderer: Renderer, view: View, world: WorldConfig) -> FrameOut {
-        let (width, height) = (world.width, world.height);
+impl Picture {
+    fn new(device: &wgpu::Device, width: u32, height: u32) -> Picture {
         let texture = device.create_texture(&wgpu::TextureDescriptor {
             label: Some("frame.image"),
             size: wgpu::Extent3d { width, height, depth_or_array_layers: 1 },
@@ -821,15 +833,15 @@ impl FrameOut {
             usage: wgpu::BufferUsages::MAP_READ | wgpu::BufferUsages::COPY_DST,
             mapped_at_creation: false,
         });
-        FrameOut { renderer, view, texture, staging, width, height, row }
+        Picture { texture, staging, width, height, row }
     }
 
-    /// Draws the state as it stands, waits for the GPU, and writes `path` (a temporary beside it, renamed into place).
-    fn write(&self, gpu: &Gpu, path: &Path) -> Result<(), String> {
+    /// Records `draw` into the picture, waits for the GPU, and writes `path` (a temporary beside it, renamed into place).
+    fn write(&self, gpu: &Gpu, path: &Path, draw: impl FnOnce(&wgpu::TextureView, &mut wgpu::CommandEncoder)) -> Result<(), String> {
         let (device, queue) = (&gpu.device, &gpu.queue);
         let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("frame") });
         let target = self.texture.create_view(&wgpu::TextureViewDescriptor::default());
-        self.renderer.render(self.view, 1.0, &target, &mut encoder);
+        draw(&target, &mut encoder);
         encoder.copy_texture_to_buffer(
             wgpu::TexelCopyTextureInfo { texture: &self.texture, mip_level: 0, origin: wgpu::Origin3d::ZERO, aspect: wgpu::TextureAspect::All },
             wgpu::TexelCopyBufferInfo {
@@ -865,6 +877,25 @@ impl FrameOut {
             writer.finish().map_err(|e| e.to_string())
         });
         written.and_then(|()| std::fs::rename(&temp, path).map_err(|e| e.to_string()))
+    }
+}
+
+impl FrameOut {
+    fn new(device: &wgpu::Device, renderer: Renderer, view: View, world: WorldConfig) -> FrameOut {
+        FrameOut { renderer, view, cells: Picture::new(device, world.width, world.height), side: None }
+    }
+
+    /// Draws the state as it stands into `path`.
+    fn write(&self, gpu: &Gpu, path: &Path) -> Result<(), String> {
+        self.cells.write(gpu, path, |target, encoder| self.renderer.render(self.view, 1.0, target, encoder))
+    }
+
+    /// Draws the side view of `hole` from the state as it stands into `path`.
+    fn write_side(&mut self, gpu: &Gpu, eos: &EosGpu, physics: &Physics, hole: &Sink, path: &Path) -> Result<(), String> {
+        let (lens, picture) = self.side.get_or_insert_with(|| {
+            (Lens::new(&gpu.device, eos, &Table::new(), physics), Picture::new(&gpu.device, SIDE_SIZE.0, SIDE_SIZE.1))
+        });
+        picture.write(gpu, path, |target, encoder| lens.render(&self.renderer, hole, target, encoder, None))
     }
 }
 
@@ -1147,7 +1178,7 @@ fn execute(args: Args, given: Option<Scene>, mut progress: Option<Progress>) -> 
         }
     };
     // The frames' renderer (M0-T82): the state drawn as it stands (α = 1), so the previous state it blends with is the state.
-    let frames = args.frames.map(|f| {
+    let mut frames = args.frames.map(|f| {
         let anchors = temp_anchors(sun_anchors.0, sun_anchors.1, &physics).expect("physics.json holds the temperature anchors");
         (f, FrameOut::new(&gpu.device, Renderer::new(&gpu.device, &state, &state, &eos, anchors, &elements), f.view, world))
     });
@@ -1302,12 +1333,20 @@ fn execute(args: Args, given: Option<Scene>, mut progress: Option<Progress>) -> 
         }
         // A frame of the state this chunk left, whose step index the chunk's end is on a multiple of `every` (the chunk was cut
         // there); the chunk was waited for above, so no later step is in the image.
-        if let (Some((f, out)), Some(dir)) = (&frames, &args.out) {
+        if let (Some((f, out)), Some(dir)) = (&mut frames, &args.out) {
             if (first + done).is_multiple_of(f.every) {
-                let path = dir.join("frames").join(format!("f_{}.png", first + done));
-                if let Err(e) = out.write(&gpu, &path) {
-                    say(&format!("SR-ERROR bad arguments: --out {}: {e}", path.display()));
+                let path = |kind| dir.join("frames").join(format!("{kind}_{}.png", first + done));
+                if let Err(e) = out.write(&gpu, &path("f")) {
+                    say(&format!("SR-ERROR bad arguments: --out {}: {e}", path("f").display()));
                     return EXIT_ARGS;
+                }
+                // The side view draws the heaviest hole the state holds, where it holds one.
+                let hole = summary.sinks.iter().filter(|s| s.m > 0.0).max_by(|a, b| a.m.total_cmp(&b.m));
+                if let Some(hole) = hole {
+                    if let Err(e) = out.write_side(&gpu, &eos, &physics, hole, &path("h")) {
+                        say(&format!("SR-ERROR bad arguments: --out {}: {e}", path("h").display()));
+                        return EXIT_ARGS;
+                    }
                 }
             }
         }

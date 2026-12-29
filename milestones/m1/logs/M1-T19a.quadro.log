@@ -1,0 +1,10 @@
+    Finished `release` profile [optimized] target(s) in 0.16s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 1 test
+test lens::the_cost ... SR-ADAPTER name=Quadro RTX 4000 backend=Vulkan driver=NVIDIA
+the side view at 320 × 190: median 0.156 ms of 200 draws (0.148 to 0.170) on Quadro RTX 4000
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 638 filtered out; finished in 2.44s
+

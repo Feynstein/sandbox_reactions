@@ -1,0 +1,53 @@
+==== 2026-12-28T21:55:17-05:00 lens_path · clean: proven by M1-T18 2026-12-28T21:55:03-05:00 (fingerprint 537f11398443) · 21 keyed file(s) compared in each arm's copy, no clean copy run · no copy record
+==== 2026-12-28T21:55:09-05:00 lens_path · plant lens-half-bend · a fresh scratch copy of the tree
+planted lens-half-bend: tests/plants/lens-half-bend.patch -> crates/sr-physics/src/reference/lens.rs
+== 2026-12-28T21:55:11-05:00 lens_path · task M1-T18 · box laserax-ai :: bash tests/cpu.sh sr-physics reference::lens
+-- lens_path · exit=101 · 6.04 s
+   Compiling sr-physics v0.0.0 (/tmp/pb-redarm-wu69_ghq/arm1/crates/sr-physics)
+    Finished `release` profile [optimized] target(s) in 5.90s
+     Running unittests src/lib.rs (/home/ybelanger/.cache/sandbox-reactions/redarm-target/release/deps/sr_physics-966c57c717c01f2d)
+
+running 6 tests
+test reference::lens::tests::at_100_m_d_it_bends_by_the_weak_fields_two_terms ... FAILED
+test reference::lens::tests::with_no_hole_the_ray_is_straight ... ok
+test reference::lens::tests::a_ring_seen_from_above_shows_at_its_radius_plus_m_d ... FAILED
+test reference::lens::tests::gas_on_a_circular_orbit_shifts_by_root_one_minus_three_m_over_r ... ok
+test reference::lens::tests::a_path_read_between_its_entries_comes_as_close_as_the_first_integral_allows ... FAILED
+test reference::lens::tests::a_ray_falls_in_under_three_root_three_and_not_over_it ... FAILED
+
+failures:
+
+---- reference::lens::tests::at_100_m_d_it_bends_by_the_weak_fields_two_terms stdout ----
+
+thread 'reference::lens::tests::at_100_m_d_it_bends_by_the_weak_fields_two_terms' (2775360) panicked at crates/sr-physics/src/reference/lens.rs:222:9:
+bend 0.020300003096296315 rad, the formula 0.041178097245096176
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- reference::lens::tests::a_ring_seen_from_above_shows_at_its_radius_plus_m_d stdout ----
+
+thread 'reference::lens::tests::a_ring_seen_from_above_shows_at_its_radius_plus_m_d' (2775359) panicked at crates/sr-physics/src/reference/lens.rs:242:13:
+the ring at 6 M_d shows at 6.481230252194972 M_d
+
+---- reference::lens::tests::a_path_read_between_its_entries_comes_as_close_as_the_first_integral_allows stdout ----
+
+thread 'reference::lens::tests::a_path_read_between_its_entries_comes_as_close_as_the_first_integral_allows' (2775357) panicked at crates/sr-physics/src/reference/lens.rs:290:13:
+b = 6 M_d: u reaches 0.18456277102283827, the integral says 0.22454939255564343
+
+---- reference::lens::tests::a_ray_falls_in_under_three_root_three_and_not_over_it stdout ----
+
+thread 'reference::lens::tests::a_ray_falls_in_under_three_root_three_and_not_over_it' (2775358) panicked at crates/sr-physics/src/reference/lens.rs:213:9:
+assertion `left == right` failed: under 3√3 M_d
+  left: (false, true)
+ right: (true, false)
+
+
+failures:
+    reference::lens::tests::a_path_read_between_its_entries_comes_as_close_as_the_first_integral_allows
+    reference::lens::tests::a_ray_falls_in_under_three_root_three_and_not_over_it
+    reference::lens::tests::a_ring_seen_from_above_shows_at_its_radius_plus_m_d
+    reference::lens::tests::at_100_m_d_it_bends_by_the_weak_fields_two_terms
+
+test result: FAILED. 2 passed; 4 failed; 0 ignored; 0 measured; 245 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p sr-physics --lib`
+

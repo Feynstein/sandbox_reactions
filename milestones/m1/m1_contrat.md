@@ -62,6 +62,9 @@ in §0.3's first column, which is M0's throughout.
 | [M1-TG1] §2.12.1's keys of a `preset` object, §2.12.2's keys, §3.3's headless flags and capture actions (added, none removed) | §3.4 | the same spin, in a run without a window | M1-T13, M1-T15b (the capture action) |
 | [M1-TG1] §4.2's «`presets.heading` — three buttons, each with its note» and §4.6's star lines (one control and one line added) | §1.9, §1.10 | Q18, Q19 | M1-T15a, M1-T16 |
 | [M1-D34] §3.6 `game-offscreen` «the same as `game` plus `--offscreen-window`», on Linux alone | on Linux it is `game` under launch.py's private Xvfb, without the flag; on Windows §3.6 stands | X11 calls a window outside the screen covered, egui then draws no frame, so /status stayed « booting »; the Xvfb already hides the window | M1-D34 |
+| [M1-TG2] §4.2 «**Centre:** the world at integer scale s (§1.11), centred on `bg.space`» (the side view lies over one corner of it), §3.3's headless frames and capture actions (added, none removed) | §1.11, §3.5 | the lead's look C, «we go with c» (M1-TJ1, 2026-12-22) | M1-T19a, M1-T19b, M1-T20 |
+| [M1-TG2] §1.3.2's table of passes, for a world with a hole: friction runs after P4's own work and before P5; §2.12.1's scene keys, §2.9's terms and §2.12.2's ledger records (added, none removed) | §1.12, §2.2, §3.5 | the lead's go: «then friction, its strength picked by the lead on pictures» (R25) | M1-T22a, M1-T22b, M1-T23 |
+| [M1-TG2] §4.4 «Brush, Eraser, Heat and Cool», §4.2's lists of tools and of views, §4.10's keys, §1.12's tools, §1.11's views, §2.12.5's edits (added, none removed) | §1.13, §1.14, §3.5 | «then the Stir tool and the view that shows motion, if days are left» (R25) | M1-T25 to M1-T29 |
 
 - **0.4 Corrections to M0's text** — read these where M0's file says otherwise; nothing in the code changes:
   - M0 §5.1 **G-HEAT2** still names the scope `heat-rkl2` and the plant `rkl2-s-minus-one`. In force since [M0-TJ4]: scope
@@ -79,11 +82,15 @@ in §0.3's first column, which is M0's throughout.
   [M1-T9] §4.3's «an empty world leaves at once», the leave dialog's words, and that empty means no cell at or over Σ_vac and no sink. ·
   [M1-TG1] §1.9's sense of turning, and that the box stays as the player leaves it, a drop included · §1.10's mark, given at the drop and not read
   from the gas (after a collapse an unspun star's own count is as large as a spun one's, M0-R14) · §2.1's count about the world's centre, and
-  that the tools' share waits for the Stir tool · §3.4's `--spin` with no value.
+  that the tools' share waits for the Stir tool · §3.4's `--spin` with no value ·
+  [M1-TG2] §1.11's corner, caption, fold and widening frame, and that the side view shows in all the views and draws the last step alone · that the gas's
+  own pull is left out of its circular speed · §1.12's nearest pull when there are several holes, and that friction acts round every hole, spun or not ·
+  §1.13's strength, sense and key · §1.14's line of sight, scale, colours and key. The lead sees each of them in M1-TV3 or M1-TV4.
 
 ## §1 Architecture & registries — what the tools do and what the readout says
 Source layout, dependencies, passes, gravity and registries: M0 §1.1 to §1.8, unchanged. No clause of this section changes the
-physics, a file in `assets/`, or a headless run. [M1-TG1] §1.9 alone reaches the engine, and only where a spin was asked for.
+physics, a file in `assets/`, or a headless run. [M1-TG1] §1.9 alone reaches the engine, and only where a spin was asked for. [M1-TG2] §1.12
+changes the gas round a black hole, once its strength is above 0, and §1.13 acts where a player stirs; §1.11 and §1.14 only draw.
 
 ### 1.1 Painting across the world's edge (M1-T1)
 - **The path is cut at the edge.** While the left button is held, each frame's tool covers the part of the pointer's path that lies
@@ -229,6 +236,66 @@ With r the rate of M0 §1.10.4 («1 s ≈ …»), in years per wall second:
   new id has none. Clear forgets every mark.
 - **Where.** In the app's readout alone (crates/sr-app/src/ui/right.rs): no observer and no `summary.json` reads it, so no ⏱ scope can move.
 
+### 1.11 The side view of a black hole (M1-T18 the light's paths, M1-T19a the drawing, M1-T19b its bleed, M1-T20 its place in the window)
+- **What it is.** Look C: the world as it is today, and over one corner of it a small picture of the heaviest hole, seen from the side with the light bent
+  round it. It is there whenever the last summary holds a hole, in every view.
+- **The eye** stands far off, 75° from straight above, over the world's bottom edge. Gas that moves down the screen comes toward it.
+- **The frame.** 50 cells across, the hole in its middle, drawn 320 × 190 points at the screen's own pixels, 4 samples a pixel. For a hole over 10,000 sb it is
+  50 × m / 10,000 cells across, so the black disc never fills it.
+- **How large the hole is drawn.** M_d = 1.5 × m / 7,000 cells stands for GM/c²: a radius 2 M_d of 3 cells at 7,000 sb, about 35,000 times 2Gm/c_sb²,
+  whatever the mass. This is the one free number, and it is drawing.
+- **The path of light** (Schwarzschild; sources in reports/hole_look.md). u = M_d / r, ψ the angle swept from the eye's direction, b the ray's distance from the
+  hole in the picture: u″ + u = 3u², u(0) = 0, u′(0) = M_d / b. u ≥ ½ is inside the hole, u ≤ 0 has left for good.
+- **The table.** u over 1,536 values of b / M_d, 0.05 to 60 spaced as tasks/M1-R2_probe/build_tables.py's `b_of`, and 512 of ψ, 0 to 3π, by one RK4 step an entry.
+  Between entries bilinear; the nearest entry where one of the four has left or is inside. Past 60 M_d, u = (M_d / b) sin ψ + (M_d / b)² (1 − cos ψ)². One table for
+  every mass, made once at the start, on the CPU.
+- **What a point shows.** (X, Y) in cells from the hole, Y up, b = √(X² + Y²), θ = 75°, o = (0, −sin θ, cos θ), n = (X, Y cos θ, Y sin θ) / b. The ray meets the
+  sheet at ψ_k = atan2(cos θ, −Y sin θ / b) + kπ, k = 0, 1, 2, ψ_k ≤ 3π, at r_k (cos ψ_k · o + sin ψ_k · n) from the hole. A meeting off the world, or with gas
+  under Σ_vac, shows nothing and the ray goes on. A ray that meets nothing is `bg.space`; one that falls in having met nothing is black.
+- **The shift.** g = s √(1 − β²) / (1 − β b_z s / r), s = √(1 − 2M_d / r), b_z = −X sin θ, β = f √(M_d / (r − 2M_d)) kept within ±0.99. f is the gas's speed round
+  the hole, anticlockwise on the screen positive, over the circular speed about the hole alone, √(m r² / (r² + r_acc²)^{3/2}), kept within ±1.2.
+- **The colour.** T′ = max(g · T_K, 10 K). With Glow's own blackbody colour B, brightness b, emissivity ε and haze H (M0 §1.11, S the player's setting) and l = b(T′) · ε:
+  the first gas met gives lin(B l + H (1 − l)) × (1 + l (0.75 g⁴ − 1)); each gas behind it adds lin(B) · l · 0.75 g⁴, times the (1 − ε) of all in front. Then Glow's bleed,
+  its passes and constants, on the picture brought down to one texel a cell.
+- **The state drawn** is the last step's, never slow motion's blend: a shader may bind 8 storage buffers, and the state before would take three more.
+- **Earned, at the drawn size:** the light's paths, the black disc, which gas is seen and where, its reddening, and the gas's own temperature, density and
+  sense of turning. **Drawing:** the hole's size, the eye's place, the gas's speed (its share of the circular speed, put on the drawn hole), the 0.75, Glow's colours,
+  a sheet with no thickness. No colour is added: with no gas it is a black disc on the sky's colour. Until §1.12 is on, the disk's light is the heat of gas falling in.
+- **Its place.** The lower right corner of the part of the world that shows, 8 points in, a 1-px `border.panel` line round it, the caption on a `bg.panel` strip
+  above it. When the hole itself would lie under it, the upper left corner. It never covers the legend.
+- **The caption** (key `side.caption`): «Side view · hole drawn 35,000× its size».
+- **A click on it** folds it to its caption, a click on the caption opens it. A press on either is its own: no tool, no drop, no selection, no inspector. It stays as the
+  player left it until the game closes.
+
+### 1.12 The friction of gas round a black hole (M1-T21 the twin, M1-T22a the GPU, M1-T22b the scene key, M1-T24 its strength)
+- **The law.** The α law of Shakura and Sunyaev (1973): ν = α c² / Ω. c² is P4's own squared wave speed; Ω² = m / (d² + r_acc²)^{3/2} about the hole whose pull on the cell is
+  the strongest, d the cell's distance to it. ν never passes 0.2 / Δt, the explicit scheme's limit, so friction never shortens a step.
+- **The stress.** τ_xx = Σν(∂_x u − ∂_y v) = −τ_yy, τ_xy = Σν(∂_y u + ∂_x v), taken on the faces: Σ the harmonic mean of the two cells, ν their mean, the slope along the
+  face the mean of the two cells' central differences, 0 where one of the four cells it needs carries none. The scheme is tasks/M1-R1a_probe/friction_probe.wgsl's.
+- **What it does.** The faces' stress moves momentum, its work τ·u moves energy. Mass and composition do not move, both sums are kept, and the motion lost
+  stays in the cell as heat, which P5 then carries off as light. That heat is what the disk earns its glow with.
+- **Where.** On a face whose two cells both lie within 64 cells of a hole, both at or over Σ_vac, neither held. Any other face carries nothing.
+- **When.** After P4's commit, on the gas it left, before P5. With no hole, no pass runs and the state is today's bit for bit; likewise at α = 0.
+- **Its strength:** α is the constant `FRICTION_ALPHA` of crates/sr-engine/src/step/friction.rs, 0 until the lead picks it on pictures (M1-T24), 0 among the choices. Never a key of
+  assets/physics.json, for §1.9's reason.
+- **Below α 0.01 it cannot be told** from the grid's own smearing (reports/spin_disk.md), which no reference grades. No clause promises how fast a disk drains.
+
+### 1.13 The Stir tool (M1-T25 the count, M1-T26 the engine, M1-T27 the button)
+- **What it does.** While it is held, the gas in the brush's disk is turned about the cursor, clockwise as §1.9's stars. A frame's share s (M0 §1.12's, a moving stroke spread as
+  the Brush's) adds to a cell at d from the cursor's cell, |d| ≤ R, the velocity s · `STIR_SPEED` / 60 · (−d_y, d_x) / R. `STIR_SPEED` = 2: held still for a second, it leaves the
+  disk's rim 2 cells a unit of time faster, about the edge speed of a star dropped with a spin.
+- **What it leaves:** mass, heat and composition. The cell's energy gains the motion's own, booked `energy.tools.stirred`. Gas under Σ_vac and held cells are not touched.
+- **The button:** `tools.stir`, «Stir», the fifth tool, key S. The element list does not matter to it.
+
+### 1.14 The view that shows motion (M1-T28 the drawing, M1-T29 the button)
+- **What it shows.** The gas's speed along one line of sight, the side view's own: from the world's bottom edge, up the screen. Gas that moves down the screen comes toward the
+  eye and is blue; gas that moves up is red. A star that turns is blue on one side and red on the other.
+- **The colour.** k = min(asinh(|v_y| / 0.5) / asinh(100), 1), so 50 cells a unit of time and more is full. The cell is `#1B2233` · (1 − k) + C · k in linear RGB, C `#5B8CFF` down and
+  `#FF6B5B` up, times Element's own dimming by Σ (M0 §1.11). A cell under Σ_vac is black.
+- **The button:** `views.motion`, «Motion», the fifth view, key M ([M1-TB3]: F5 reloads the browser's page), with no control of its own, as Element. Its legend: the title `legend.motion`, «Motion · blue comes down, red goes
+  up», and the scale from 50 up through 0 to 50 down, with no mark for the cursor.
+- **It is drawing alone:** no step, no summary and no observer reads it.
+
 ## §2 Data model
 - Phase 1 changes nothing in M0 §2: no channel, constant, preset, file format or saved data. [M1-R3] One key is added under `assets/`: `calibration.json`'s `render_reserve_ms` (1.267), a measured time and no physics, outside the physics hash; `git diff 5cd09d97 HEAD -- assets/` shows that key alone.
 - [M1-TG1] Phase 2 adds §2.1's count to the ledger and nothing else: no channel, no file under `assets/`, no saved data.
@@ -256,6 +323,16 @@ With r the rate of M0 §1.10.4 («1 s ≈ …»), in years per wall second:
 - **Not counted yet:** the turning the tools bring or take (a drop with a spin in a running game, the Eraser, Clear). The Stir tool's block books it. M0's
   ledger leaves out the Eraser's momentum too. A headless preset spins before its ledger starts, so its count is whole.
 - **Cost:** nothing in a step without a hole. The block's sum is made once a frame, outside `step_ms_mean`.
+
+### 2.2 What friction heats, and what the tools bring (M1-T23, M1-T25)
+- **`friction.heat`** (M1-T23): the heat §1.12's pass leaves in each cell, its energy's change less its motion's, booked by that pass alone and appended last to `TERMS`. Its sum
+  is the motion friction took. `summary.json`'s ledger records carry it as `energy.friction_heat`, cumulative as M0 §2.9's terms. It is a reading, never part of the energy
+  invariant: the energy stayed in the gas.
+- **`tools.mom_x`, `tools.mom_y`** (M1-T25): the momentum every edit brings to a cell or takes from it, the cell's after less its before, for each tool, a drop and the
+  Eraser. With `energy.tools.stirred` (§1.13, 0 until M1-T26) they are appended after it, in one booking buffer of P0's.
+- **`angular.tools`** (M1-T25) is their Σ r × p, and §2.1's invariant takes it off: grid + sinks + escaped + held + swallowed − tools. M0's `momentum` invariant stays as it is. Clear needs
+  none: it restarts the ledger.
+- A record or a snapshot written before reads 0 for each term it lacks.
 
 ## §3 The engine's interfaces — the web page
 ### 3.1 Page attributes (M1-T5a)
@@ -302,6 +379,15 @@ On `document.body.dataset`, beside M0 §3.5's `srState`, `srAdapter`, `srWorld`,
 - **`summary.json`** carries `"spin": <β>` beside `scene` when β is above 0, and no such key otherwise.
 - **Capture action** `{"spin": true|false}` sets the box, as a click does.
 
+### 3.5 Phase 3's additions (each by the block named)
+- **Frames** (M1-T19b): with `--frames-every`, a state that holds a hole also writes `frames/h_<step>.png`, §1.11's side view at 640 × 380 pixels, whatever `--view` says.
+- **Scene file** (M1-T22b): a top-level `"friction": α`, a number from 0 to 1, in the place of `FRICTION_ALPHA`. Anything else is refused by its path (exit 4). `summary.json` carries
+  `"friction": <α>` when the scene gave one, and no such key otherwise. [M1-TB3] It stands with `--load-dump`, a dump keeping no strength of its own; `--cpu-reference` refuses one above 0
+  by its path (exit 4), the twin's step having no friction.
+- **Edits file** (M1-T26): the kind `stir`, with M0 §2.12.5's keys and no species.
+- **Capture actions:** `{"side_view": true|false}` opens or folds the side view (M1-T20); `tool` takes `stir` (M1-T27) and `view` takes `motion` (M1-T29).
+- **`--view motion`** (M1-T28).
+
 ## §4 UI — exact English strings
 ### 4.1 The string table, M1's rows
 The app's table is M0 §4.1's block plus this one. A key in both blocks takes this block's text; there is none today. Characters as
@@ -316,6 +402,9 @@ home.yes = "Leave"
 presets.spin = "Make it spin"
 presets.spin_note = "Turns slowly · its ending may change"
 ```
+[M1-TG2] Four rows more, each written here and in strings.rs by the block that shows it, since G-STR compares the two both ways: `side.caption` (M1-T20), `tools.stir` (M1-T27),
+`views.motion` and `legend.motion` (M1-T29), with the words of §1.11, §1.13 and §1.14.
+
 ### 4.2 The Star panel's lines
 Order and layout as M0 §4.6. `star.surface_dark` takes `star.surface`'s place and `star.rate_still` takes `star.rate`'s, so no line
 moves when the words change. Both fit on one line: at 14 px in the app's own font they
@@ -355,3 +444,9 @@ row is frozen once its plant has been seen red.
 | G-SPIN | [M1-TG1] The turning given is (2/5) M a² Ω within 0.5 % (the exact disk's, SM-E6); at β 1, Ω² r balances the grid's own gravity within 2 % from r = 5 cells to a − 5 (G-GRAV1's band); the cloud dropped in a running game is the loaded one; without a spin both are M0's bit for bit (§1.9) | `preset_cloud`, `scene`, `edits` | `preset-spin-double`, `scene-spin-ignored`, `edit-spin-lost` | M1-T13, M1-T14 |
 | G-TICK | [M1-TG1] The box is off when the game starts and stays as left through a drop, Esc and Clear; a star dropped with it off is M0's (§1.9); a capture's `spin` sets it; the page's `spin=on` ticks it, and `spin=yes` is refused by name (§3.2, §3.4) | `ui_presets`, `capture`, `web` | `preset-spin-on-at-start`, `capture-spin-ignored`, `web-spin-ignored` | M1-T15a, M1-T15b, M1-T15c |
 | G-WARN | [M1-TG1] A marked star reads the warning right under «Fate» and not under «Ending»; an unmarked star, a piece that split off and a star dropped after Clear never do (§1.10) | `ui_star` | `star-spin-on-all`, `star-spin-kept-at-clear` | M1-T16 |
+| G-LENS | [M1-TG2] The paths, on the twin: a ray falls in under b = 3√3 M_d and not over it, within 0.01 M_d; at 100 M_d it bends by 4/100 + 15π/(4 × 100²) rad within 0.5 %; a ring seen from above at 6, 10 and 20 M_d shows at its radius + M_d within 0.1 M_d; with no hole r = b / sin ψ; gas on a circular orbit seen from above has g = √(1 − 3M_d / r). The picture, on the GPU: each pixel is the twin's within 2 levels of 255 but on the edges of what it meets; the black disc's radius is 3√3 M_d within a pixel; the side that comes toward the eye is the brighter, and it swaps when the turn does; no gas adds no colour. [M1-TB3] Those lines are read before the bleed; the bleed is Glow's own at one texel a cell, within 1 level of its CPU model, and adds nothing where no part is bright enough for Glow (§1.11) | `lens_path`, `lens` | `lens-half-bend`, `lens-doppler-sign`, `lens-bleed-narrow` | M1-T18, M1-T19a, M1-T19b |
+| G-SIDE | [M1-TG2] The side view is there with a hole and never without; it leaves the corner the hole is under; a press on it or on its caption paints, drops, selects and inspects nothing, and one beside it does as before; it folds and opens and stays so (§1.11) | `ui_side` | `side-press-paints`, `side-without-hole` | M1-T20 |
+| G-FRICTION | [M1-TG2] On the twin, gas of even Σν on circular orbits, from 6 cells out: the push is −¾ Σν √m r^{−5/2} a unit area and the heat 9/4 Σν Ω², within 1 %. Across a radius R of 20 to 30 cells of Lynden-Bell and Pringle's ring (1974; r₀ 25, τ 0.1, as Speith and Kley write it), the turning passed on is 3π Σν √(mR) within 1 %. Gas turning as one piece feels nothing; momentum and energy sums are kept to 10⁻¹²; past 64 cells, beside vacuum and beside a held cell, nothing. The GPU gives the twin's change within 10⁻³ of its largest (*UNVERIFIED*: a miss is a question to the lead, never a wider number, R13); with no hole, or at α 0, 200 steps are today's bit for bit; a step the latch stopped applies nothing; a scene's `friction` stands in the constant's place, and a bad one is refused by its path (§1.12, §3.5) | `friction_law`, `friction`, `scene` | `friction-shear-half`, `friction-gate-open`, `friction-left-open`, `scene-friction-ignored` | M1-T21, M1-T22a, M1-T22b |
+| G-FRICHEAT | [M1-TG2] The booked `friction.heat` is the motion the pass took within 10⁻³, positive in sum, and 0 with no hole; the energy invariant does not move with it (§2.2) | `friction`, `ledger` | `friction-heat-unbooked` | M1-T23 |
+| G-STIR | [M1-TG2] A still Stir of one second gives the rim `STIR_SPEED` within 1 % and the disk ½ Σ (πR⁴) `STIR_SPEED` / R of turning, clockwise; mass, heat and composition stay; `angular.tools` takes a stir, a drop with a spin and the Eraser out of the invariant to 10⁻⁶ of what they brought (§1.13, §2.2) | `edits`, `ledger`, `ui_tools` | `stir-turns-back`, `ledger-tools-turn-unbooked`, `tools-stir-quartered` | M1-T25, M1-T26, M1-T27 |
+| G-MOTION | [M1-TG2] Gas that moves down is blue, up red, still gas neither; a cloud that turns clockwise is blue on its right; the four older views are bit for bit theirs (§1.14) | `views`, `ui_display`, `ui_legend` | `views-motion-swapped`, `legend-motion-reversed` | M1-T28, M1-T29 |

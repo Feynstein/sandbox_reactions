@@ -1,0 +1,15 @@
+{
+  // Folders Pylance skips when it scans for Python files.
+  // The first three are its own defaults: setting this list replaces them, so they are repeated here.
+  "python.analysis.exclude": [
+    "**/node_modules",
+    "**/__pycache__",
+    "**/.*",
+    "**/target",
+    "build",
+    "output",
+    "web/dist",
+    "milestones/*/logs",
+    "milestones/*/images"
+  ]
+}

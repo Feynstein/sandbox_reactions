@@ -1,0 +1,5 @@
+Verify 4, linux-pc, headless s_12000
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=1 sim_time=80.607588 until=none
+exit 0
+37 single lit pixels inside the shadow, brightest 54 of 255, at 1.3 to 4.3 M_d

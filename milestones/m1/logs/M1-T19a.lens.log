@@ -1,0 +1,63 @@
+== 2026-12-28T22:55:21-05:00 lens · task M1-T19a · box laserax-ai :: bash tests/gpu.sh lens physics
+-- lens · exit=0 · 10.07 s
+    Finished `release` profile [optimized] target(s) in 0.14s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 6 tests
+test lens::a_heavy_hole_widens_the_frame ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+m = 40000 sb: 3√3 M_d is 71.26 px, the disc reads [71.07, 71.00, 71.00, 71.00, 71.00] px
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+m = 5000 sb: 3√3 M_d is 35.63 px, the disc reads [35.53, 35.47, 35.47, 35.47, 35.47] px
+ok
+test lens::no_gas_adds_no_colour ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test lens::the_black_disc_is_three_root_three_m_d_in_radius ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+m = 7000 sb: 3√3 M_d is 49.88 px, the disc reads [49.76, 50.00, 50.00, 50.00, 49.47] px
+ok
+test lens::the_cost ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+the side view at 320 × 190: median 0.026 ms of 200 draws (0.024 to 0.030) on NVIDIA GeForce RTX 5090
+ok
+test lens::the_picture_is_the_twins_within_two_levels ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+S = 3000 K: 56677 pixels off the edges, 37645 of them on gas, worst 0.611 levels
+S = 8000 K: 56677 pixels off the edges, 37645 of them on gas, worst 0.628 levels
+ok
+test lens::the_side_that_comes_toward_the_eye_is_the_brighter_and_swaps ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+anticlockwise: left 10992, right 6754; clockwise: left 6754, right 10992
+ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 633 filtered out; finished in 9.66s
+
+
+== 2026-12-28T22:58:36-05:00 lens · task M1-T19a · box laserax-ai :: bash tests/gpu.sh lens physics
+-- lens · exit=0 · 38.69 s
+   Compiling sr-engine v0.0.0 (/home/ybelanger/private/sandbox_reactions/crates/sr-engine)
+    Finished `release` profile [optimized] target(s) in 34.99s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 6 tests
+test lens::a_heavy_hole_widens_the_frame ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+m = 40000 sb: 3√3 M_d is 71.26 px, the disc reads [71.07, 71.00, 71.00, 71.00, 71.00] px
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+m = 5000 sb: 3√3 M_d is 35.63 px, the disc reads [35.53, 35.47, 35.47, 35.47, 35.47] px
+ok
+test lens::no_gas_adds_no_colour ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test lens::the_black_disc_is_three_root_three_m_d_in_radius ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+m = 7000 sb: 3√3 M_d is 49.88 px, the disc reads [49.76, 50.00, 50.00, 50.00, 49.47] px
+ok
+test lens::the_cost ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+the side view at 320 × 190: median 0.025 ms of 200 draws (0.023 to 0.031) on NVIDIA GeForce RTX 5090
+ok
+test lens::the_picture_is_the_twins_within_two_levels ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+S = 3000 K: 56677 pixels off the edges, 37645 of them on gas, worst 0.611 levels
+S = 8000 K: 56677 pixels off the edges, 37645 of them on gas, worst 0.628 levels
+ok
+test lens::the_side_that_comes_toward_the_eye_is_the_brighter_and_swaps ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+anticlockwise: left 10992, right 6754; clockwise: left 6754, right 10992
+ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 633 filtered out; finished in 3.52s
+
+

@@ -1,0 +1,12 @@
+progress: ~100 % · 1/1 · scope lens_path GO 6.69 s wall · 1/1 scopes · elapsed 8.60 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+lens_path  6/0/0        6.69 s  GO
+logs: milestones/m1/logs/M1-T18.<scope>.log · record: loop_times.jsonl · tree 0f4a8b718765+3b37d1ded00a
+anchor: 21 path×scope entries moved by this run
+anchor: 603 paths checked · 20466 skipped (4 classes) · 2 never checked · 3 stale · 0 unclassified · 0 owed · 608 covered of 21074 visible
+verify: 6 passed, 0 failed, 0 skipped · 1/1 scopes GO · 0 skipped · 0 owed · 0 NOT RUN · 0 not impacted · 6.98 s · mode scope · jobs 8 · box laserax-ai · python 3.12.3 · load 22.28->23.26
+=== GO ===
+progress: ~100 % · 1/1 · campaign lens_path 1/1 plants · RED 1 · GREEN 0 · ERROR 0 · 9.23 s · elapsed 10 s · ETA ~0.00 s — basis: nothing to run on laserax-ai
+lens_path · clean: proven by M1-T18 2026-12-28T21:55:03-05:00 (fingerprint 537f11398443) · 21 keyed file(s) compared in each arm's copy, no clean copy run · no copy record
+lens_path · plant lens-half-bend · RED (proven: 4 failed) · re-armed: (a) no red proof yet · no copy record: its failing check must be the plant's own - reference::lens::tests::a_path_read_between_its_entries_comes_as_close_as_the_first_integral_allows, reference::lens::tests::a_ray_falls_in_under_three_root_three_and_not_over_it, reference::lens::tests::a_ring_seen_from_above_shows_at_its_radius_plus_m_d ...
+redarm: 1 plants · 1 red · 0 vouched · 0 green · 0 errors · scope lens_path · 9.23 s · 1 arm(s) at a time · box laserax-ai · log milestones/m1/logs/M1-T18.lens_path.redarm.log
+=== GO ===

@@ -21,6 +21,7 @@ pub mod floors;
 pub mod grav;
 pub mod heat;
 pub mod hydro;
+pub mod lens;
 pub mod nuheat;
 pub mod react;
 pub mod riemann;

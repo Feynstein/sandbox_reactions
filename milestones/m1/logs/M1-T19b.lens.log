@@ -1,0 +1,44 @@
+== 2026-12-29T10:30:20-05:00 lens · task M1-T19b · box laserax-ai :: bash tests/gpu.sh lens physics
+-- lens · exit=0 · 16.30 s
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+    Finished `release` profile [optimized] target(s) in 11.96s
+     Running tests/gpu/main.rs (build/target/release/deps/gpu-2b2e5ebd221682e6)
+
+running 7 tests
+test lens::a_heavy_hole_widens_the_frame ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+m = 40000 sb: 3√3 M_d is 71.26 px, the disc reads [71.07, 71.00, 71.00, 71.00, 71.00] px
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+m = 5000 sb: 3√3 M_d is 35.63 px, the disc reads [35.53, 35.47, 35.47, 35.47, 35.47] px
+ok
+test lens::no_gas_adds_no_colour ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+ok
+test lens::the_black_disc_is_three_root_three_m_d_in_radius ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+m = 7000 sb: 3√3 M_d is 49.88 px, the disc reads [49.76, 50.00, 50.00, 50.00, 49.47] px
+ok
+test lens::the_bleed_is_glows_at_one_texel_a_cell_and_nothing_where_nothing_is_bright ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+m = 7000 sb: the bleed adds up to 73 levels, worst 0.618 levels from the model
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+m = 40000 sb: the bleed adds up to 101 levels, worst 0.636 levels from the model
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+dim gas: the small picture's brightest channel is 96 of 255, 57300 pixels neither sky nor black
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+no gas: the small picture's brightest channel is 13 of 255, 206 pixels neither sky nor black
+ok
+test lens::the_cost ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+the side view with its bleed at 320 × 190: median 0.071 ms of 200 draws (0.067 to 0.136) on NVIDIA GeForce RTX 5090
+ok
+test lens::the_picture_is_the_twins_within_two_levels ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+S = 3000 K: 56677 pixels off the edges, 37645 of them on gas, worst 0.611 levels
+S = 8000 K: 56677 pixels off the edges, 37645 of them on gas, worst 0.628 levels
+ok
+test lens::the_side_that_comes_toward_the_eye_is_the_brighter_and_swaps ... SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+anticlockwise: left 10992, right 6754; clockwise: left 6754, right 10992
+ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 633 filtered out; finished in 4.26s
+
+

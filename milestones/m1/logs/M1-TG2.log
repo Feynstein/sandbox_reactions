@@ -1,0 +1,10 @@
+# M1-TG2 · task generation, Phase 3 · 2026-12-28 21:04 · linux-pc (laserax-ai)
+## The spun Giant dropped where the window drops it (400.5, 400.5): are the rays of M1-TV2's captures in the state?
+SR-ADAPTER name=NVIDIA GeForce RTX 5090 backend=Vulkan driver=NVIDIA
+SR-HEADLESS DONE steps=21012 sim_time=107.543382 until=none
+exit 0
+## Closing checks, 2026-12-28 21:20
+lint: checks=239 failed=0 warnings=1 · blocks=100 · flow_rows=100 · verify_fences=0 · history=0 · flow=per-task · header=242/600 · pipeline=9/60 · budgets=Rules · plan=940/4000 · ladder=8 rungs
+WARN: M1-TC2: DONE outside the current phase and 7 lines long - stub it (§2.6)
+=== GO ===
+blocks of Phase 3 that do not read R25: 0

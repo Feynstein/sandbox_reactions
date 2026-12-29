@@ -90,6 +90,9 @@ mod glow;
 /// M0-T82 — frames from headless runs (contract §3.3, §6.3, §1.11).
 mod frames;
 
+/// M1-T19a — the side view of a black hole, its picture without the bleed (m1_contrat.md §1.11, G-LENS).
+mod lens;
+
 /// M0-T2 — the adapter choice (contract §6.1–§6.3, §6.2.2).
 mod adapter {
     use super::device;

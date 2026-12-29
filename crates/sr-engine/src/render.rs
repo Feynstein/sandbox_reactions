@@ -304,7 +304,7 @@ pub enum View {
 }
 
 /// shaders/render.wgsl, the cell image's pass.
-const RENDER_WGSL: &str = include_str!("../shaders/render.wgsl");
+pub(crate) const RENDER_WGSL: &str = include_str!("../shaders/render.wgsl");
 /// The pass's tile edge (render.wgsl `@workgroup_size(8, 8)`).
 const TILE: u32 = 8;
 const N_ANCHORS: usize = 8;
@@ -313,7 +313,7 @@ const N_SPECIES: usize = 10;
 /// shaders/glow.wgsl, the glow's four passes.
 const GLOW_WGSL: &str = include_str!("../shaders/glow.wgsl");
 /// The format of the glow's half-resolution textures: a lone cell's halo is under one level of an 8-bit image.
-const HALF_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba16Float;
+pub(crate) const HALF_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba16Float;
 
 /// The format of the cell image's target: a storage texture of RGBA8, sRGB-encoded values (the display draws it as is).
 pub const IMAGE_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba8Unorm;
@@ -350,10 +350,13 @@ fn image_texture(device: &wgpu::Device, label: &str, format: wgpu::TextureFormat
 }
 
 /// The glow's passes (shaders/glow.wgsl) and the textures between them: the Glow view's cell image, and two half-resolution
-/// textures the bright pass and the two blurs ping-pong between (`half_b` lives in the bind groups).
-struct Glow {
-    cells: wgpu::TextureView,
-    half_a: wgpu::TextureView,
+/// textures the bright pass and the two blurs ping-pong between (`half_b` lives in the bind groups). The side view's bleed
+/// (lens.rs; M1-T19b) holds one of its own, over its picture at one texel a cell.
+pub(crate) struct Glow {
+    /// The image the bright pass reads.
+    pub(crate) cells: wgpu::TextureView,
+    /// The blurred bright pass at half resolution, after [`Glow::halo`].
+    pub(crate) half_a: wgpu::TextureView,
     bright: (wgpu::ComputePipeline, wgpu::BindGroup),
     blur_h: (wgpu::ComputePipeline, wgpu::BindGroup),
     blur_v: (wgpu::ComputePipeline, wgpu::BindGroup),
@@ -363,7 +366,7 @@ struct Glow {
 }
 
 impl Glow {
-    fn new(device: &wgpu::Device, width: u32, height: u32) -> Glow {
+    pub(crate) fn new(device: &wgpu::Device, width: u32, height: u32) -> Glow {
         let module = device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("glow.wgsl"),
             source: wgpu::ShaderSource::Wgsl(GLOW_WGSL.into()),
@@ -392,8 +395,8 @@ impl Glow {
         }
     }
 
-    /// Records the four passes: the cell image in `self.cells`, the glow added into `target`.
-    fn encode(&self, device: &wgpu::Device, target: &wgpu::TextureView, width: u32, height: u32, encoder: &mut wgpu::CommandEncoder) {
+    /// Records the bright pass and the two blurs: from `self.cells` (`width` × `height`) into `self.half_a`.
+    pub(crate) fn halo(&self, width: u32, height: u32, encoder: &mut wgpu::CommandEncoder) {
         let (hw, hh) = (width.div_ceil(2), height.div_ceil(2));
         for (label, (pipeline, group)) in [("glow.bright", &self.bright), ("glow.blur_h", &self.blur_h), ("glow.blur_v", &self.blur_v)] {
             let mut pass = encoder.begin_compute_pass(&wgpu::ComputePassDescriptor { label: Some(label), timestamp_writes: None });
@@ -401,6 +404,11 @@ impl Glow {
             pass.set_bind_group(0, group, &[]);
             pass.dispatch_workgroups(hw.div_ceil(TILE), hh.div_ceil(TILE), 1);
         }
+    }
+
+    /// Records the four passes: the cell image in `self.cells`, the glow added into `target`.
+    fn encode(&self, device: &wgpu::Device, target: &wgpu::TextureView, width: u32, height: u32, encoder: &mut wgpu::CommandEncoder) {
+        self.halo(width, height, encoder);
         let group = device.create_bind_group(&wgpu::BindGroupDescriptor {
             label: Some("glow.composite"),
             layout: &self.composite.get_bind_group_layout(0),
@@ -547,6 +555,14 @@ impl Renderer {
     /// views, and what the glow is added to (`target` as for `render`).
     pub fn render_cells(&self, view: View, alpha: f32, target: &wgpu::TextureView, encoder: &mut wgpu::CommandEncoder) {
         self.cell_image(view, alpha, target, encoder);
+    }
+
+    /// What the side view's pass (lens.rs) binds of this renderer, by render.wgsl's binding numbers: the world's size,
+    /// the current state, the palette and the display settings. `load` names the state before too, so its three slots
+    /// are bound to the current state again: the side view draws the last step's alone (m1_contrat.md §1.11).
+    pub(crate) fn lens_bindings(&self) -> [(u32, &wgpu::Buffer); 9] {
+        let [hydro, a, b] = &self.state;
+        [(0, &self.dims), (1, hydro), (2, a), (3, b), (4, hydro), (5, a), (6, b), (8, &self.palette), (10, &self.display_buf)]
     }
 
     /// The range «Fit to view» sets for `view` (§1.11 [M0-R12]): log₁₀ T_K ends for Heat, log₁₀ Σ ends for Density, from the

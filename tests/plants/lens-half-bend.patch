@@ -1,0 +1,11 @@
+--- a/crates/sr-physics/src/reference/lens.rs
++++ b/crates/sr-physics/src/reference/lens.rs
+@@ -57,7 +57,7 @@
+ /// The path of the ray at `b` = b / M_d, by one RK4 step an entry.
+ pub fn path(b: f64) -> Path {
+     let h = PSI_MAX / (ANGLES - 1) as f64;
+-    let acc = |u: f64| 3.0 * u * u - u;
++    let acc = |u: f64| 1.5 * u * u - u;
+     let (mut u, mut w) = (0.0_f64, 1.0 / b);
+     let mut out = Path { u: Vec::with_capacity(ANGLES), left_at: None };
+     out.u.push(0.0);
